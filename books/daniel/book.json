@@ -1,0 +1,44 @@
+{
+ "slug": "daniel",
+ "status": "live",
+ "order": 1,
+ "title": "The Life of Daniel",
+ "titleAr": "حياة دانيال",
+ "summary": "Daniel’s life as a storyline timeline, from Hezekiah’s treasures to Daniel 12, with a map of reigns, story mode and Warren Wiersbe’s teaching.",
+ "summaryAr": "حياة دانيال كخط زمني بالقصة، من كنوز حزقيا لحد دانيال 12، مع خريطة الملوك ووضع القصة وتعليم وارن ويرزبي.",
+ "span": "c. 701–536 BC",
+ "kind": "Timeline",
+ "kindAr": "خط زمني",
+ "page": {
+  "shell": "src/page.html",
+  "css": [
+   "src/style.css"
+  ],
+  "globals": {
+   "BOOKS": "data/books.json",
+   "GROUPS": "data/groups.json",
+   "M": "data/milestones.json",
+   "THREADS": "data/threads.json",
+   "VD": "data/avd-verses.json",
+   "WB": "data/wiersbe.json"
+  },
+  "scripts": [
+   "src/strings.ar.js"
+  ],
+  "assign": {
+   "AR.groups": "data/ar-groups.json",
+   "AR.m": "data/ar-milestones.json"
+  },
+  "app": "src/app.js",
+  "inline": {
+   "/*@strings*/": "src/strings.en.js"
+  }
+ },
+ "commentary": [
+  {
+   "name": "Warren W. Wiersbe, Be Resolute (Daniel)",
+   "data": "data/wiersbe.json",
+   "source": "commentary/wiersbe-be-resolute-daniel.md"
+  }
+ ]
+}

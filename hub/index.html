@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bible Studies · Kamel Nabil</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Cdefs%3E%3ClinearGradient id=%22g%22 x2=%221%22 y2=%221%22%3E%3Cstop stop-color=%22%237AF5E6%22/%3E%3Cstop offset=%221%22 stop-color=%22%233D6CF2%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=%2232%22 height=%2232%22 rx=%227%22 fill=%22url(%23g)%22/%3E%3C/svg%3E">
+<meta name="description" content="Visual Bible studies, book by book, in English and simple Egyptian Arabic.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&family=Montserrat:wght@400;600&family=Outfit:wght@300&family=Sora:wght@600&display=swap">
+<style>
+:root{--bg:#0a0a0b;--ink:#f5f5f7;--sub:#a7a7ae;--muted:#8d8d94;--line:rgba(255,255,255,.1);--panel:rgba(255,255,255,.05);--accent:#7AF5E6;--btn:#f5f5f7;--btn-ink:#0b0b0d;--rib:.32}
+[data-theme="light"]{--bg:#fafafa;--ink:#0b0b0d;--sub:#45454c;--muted:#6b6b74;--line:rgba(10,10,11,.1);--panel:rgba(255,255,255,.75);--accent:#0978be;--btn:#0b0b0d;--btn-ink:#fafafa;--rib:.22}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font:300 16px/1.6 Outfit,system-ui,sans-serif;min-height:100vh;overflow-x:hidden}
+[lang="ar"] body{font-family:Cairo,sans-serif;font-weight:400;font-size:18px;line-height:1.8}
+.rib-wrap{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.ribbon{position:absolute;inset:0;opacity:var(--rib);filter:blur(3.5px);transform:translateX(-62%) scaleX(-1) scale(2.35) rotate(-6deg);transform-origin:95% 45%}
+.wrap{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:0 24px}
+nav{display:flex;gap:8px;justify-content:flex-end;padding:20px 0}
+.ghost{font:600 11px/1 Montserrat,sans-serif;letter-spacing:.14em;text-transform:uppercase;padding:10px 16px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+[lang="ar"] .ghost{font-family:Cairo,sans-serif;font-weight:700;letter-spacing:0;font-size:13px}
+.label{display:block;font:600 11px/1.4 Montserrat,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+[lang="ar"] .label{font-family:Cairo,sans-serif;font-weight:700;font-size:13px;letter-spacing:0}
+header{padding:9vh 0 6vh;max-width:760px}
+h1{font:600 clamp(40px,6vw,64px)/1.08 Sora,sans-serif;margin:12px 0 0;letter-spacing:-.01em}
+[lang="ar"] h1{font-family:Cairo,sans-serif;font-weight:700;line-height:1.3}
+.grad{background:linear-gradient(90deg,#7AF5E6,#2EA8F5,#3D6CF2);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{margin:18px 0 0;font-size:19px;color:var(--sub)}
+h2{font:600 22px/1.25 Sora,sans-serif;margin:0}
+[lang="ar"] h2{font-family:Cairo,sans-serif;font-weight:700}
+.sec{margin:0 0 48px}
+.sec>.label{margin-bottom:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.card{position:relative;display:flex;flex-direction:column;gap:10px;padding:22px;border:1px solid var(--line);border-radius:6px;background:var(--panel);backdrop-filter:blur(8px);color:inherit;text-decoration:none;transition:border-color .25s,transform .25s}
+a.card:hover,a.card:focus-visible{border-color:var(--accent);transform:translateY(-2px)}
+.card p{margin:0;color:var(--sub);font-size:15px}
+.meta{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.pill{font:600 10px/1 Montserrat,sans-serif;letter-spacing:.12em;text-transform:uppercase;padding:6px 9px;border-radius:4px;border:1px solid var(--line);color:var(--muted)}
+[lang="ar"] .pill{font-family:Cairo,sans-serif;font-size:12px;letter-spacing:0}
+.pill.live{color:var(--btn-ink);background:var(--accent);border-color:transparent}
+.go{margin-top:auto;font:600 13px/1 Montserrat,sans-serif;color:var(--accent)}
+[lang="ar"] .go{font-family:Cairo,sans-serif}
+.card.soon{border-style:dashed}
+footer{padding:24px 0 48px;color:var(--muted);font:400 12px/1.5 Montserrat,sans-serif}
+[lang="ar"] footer{font-family:Cairo,sans-serif;font-size:13px}
+.rise{opacity:0;transform:translateY(14px);animation:rise .42s cubic-bezier(.22,1,.36,1) forwards}
+@keyframes rise{to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.rise{animation:none;opacity:1;transform:none}a.card:hover{transform:none}}
+</style>
+</head>
+<body>
+<div class="rib-wrap" aria-hidden="true"><div class="ribbon"><svg viewBox="0 0 800 520" preserveAspectRatio="xMaxYMid slice" style="position:absolute;inset:0;width:100%;height:100%"><defs><linearGradient id="rb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7AF5E6"/><stop offset=".5" stop-color="#2EA8F5"/><stop offset="1" stop-color="#3D6CF2"/></linearGradient><filter id="rbb"><feGaussianBlur stdDeviation="2"/></filter></defs><g filter="url(#rbb)" fill="none" stroke="url(#rb)" stroke-linecap="round"><path d="M560,-60 C380,160 820,300 600,600" stroke-width="34" opacity="0.92"/><path d="M586,-60 C410,166 798,292 640,600" stroke-width="32" opacity="0.86"/><path d="M612,-60 C440,172 776,284 680,600" stroke-width="30" opacity="0.80"/><path d="M638,-60 C470,178 754,276 720,600" stroke-width="28" opacity="0.74"/><path d="M664,-60 C500,184 732,268 760,600" stroke-width="26" opacity="0.68"/><path d="M690,-60 C530,190 710,260 800,600" stroke-width="24" opacity="0.62"/><path d="M716,-60 C560,196 688,252 840,600" stroke-width="22" opacity="0.56"/><path d="M742,-60 C590,202 666,244 880,600" stroke-width="20" opacity="0.50"/><path d="M768,-60 C620,208 644,236 920,600" stroke-width="18" opacity="0.44"/><path d="M794,-60 C650,214 622,228 960,600" stroke-width="16" opacity="0.38"/></g></svg></div></div>
+<div class="wrap">
+  <nav><button class="ghost" id="lang">عربي</button><button class="ghost" id="theme">Light</button></nav>
+  <header class="rise"><span class="label" id="eyebrow"></span><h1 id="h1"></h1><p class="lead" id="lead"></p></header>
+  <section class="sec"><span class="label" id="l-live"></span><div class="grid" id="live"></div></section>
+  <section class="sec"><span class="label" id="l-soon"></span><div class="grid" id="soon"></div></section>
+  <footer id="foot"></footer>
+</div>
+<script>
+const DATA=/*@books*/null;
+const T={en:{eyebrow:"Bible studies · Kamel Nabil",h1:'Walk through Scripture, <span class="grad">book by book</span>.',lead:"Visual studies that keep to the text of Scripture, in English and simple Egyptian Arabic. Every scene links to the NLT and the Van Dyke Arabic.",live:"Open now",soon:"Coming next",open:"Open the study →",next:"In planning",foot:"Story points restate the Scripture text. History and interpretation are labelled. Arabic verses: Smith & Van Dyke (public domain); NLT links open Bible.com.",lang:"عربي",light:"Light",dark:"Dark"},
+ar:{eyebrow:"دراسات في الكتاب المقدس · كامل نبيل",h1:'امشي في الكتاب المقدس، <span class="grad">سفر ورا سفر</span>.',lead:"دراسات بالصورة ماشية على نص الكتاب المقدس، بالإنجليزي وبالعربي المصري البسيط. كل مشهد بيفتح على NLT وترجمة فاندايك.",live:"متاح دلوقتي",soon:"جاي بعد كده",open:"افتح الدراسة ←",next:"بنخطّط له",foot:"نقط القصة بتعيد قول نص الكتاب. والتاريخ والتفسير متعلّم عليهم. الآيات العربي: سميث وفاندايك (ملكية عامة)؛ وروابط NLT بتفتح Bible.com.",lang:"English",light:"فاتح",dark:"غامق"}};
+let lang="en",theme="dark";
+try{lang=localStorage.getItem("hub-lang")||"en";theme=localStorage.getItem("hub-theme")||"dark"}catch(e){}
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");
+function card(b,live,i){const a=lang==="ar";const tag=live?"a":"div";
+  return `<${tag} class="card rise ${live?"":"soon"}" style="animation-delay:${120+i*90}ms" ${live?`href="/${b.slug}/"`:""}>
+   <div class="meta"><span class="pill ${live?"live":""}">${esc(a?b.kindAr:b.kind)}</span>${b.span?`<span class="pill" dir="ltr">${esc(b.span)}</span>`:""}</div>
+   <h2>${esc(a?b.titleAr:b.title)}</h2><p>${esc(a?b.summaryAr:b.summary)}</p>
+   <span class="go">${live?T[lang].open:T[lang].next}</span></${tag}>`;}
+function render(){const t=T[lang],a=lang==="ar";
+  document.documentElement.lang=lang;document.documentElement.dir=a?"rtl":"ltr";document.documentElement.dataset.theme=theme;
+  for(const k of ["eyebrow","lead"])document.getElementById(k).textContent=t[k];
+  document.getElementById("h1").innerHTML=t.h1;
+  document.getElementById("l-live").textContent=t.live;document.getElementById("l-soon").textContent=t.soon;
+  document.getElementById("foot").textContent=t.foot;
+  document.getElementById("lang").textContent=t.lang;document.getElementById("theme").textContent=theme==="dark"?t.light:t.dark;
+  const live=DATA.books.filter(b=>b.status==="live");
+  document.getElementById("live").innerHTML=live.map((b,i)=>card(b,true,i)).join("");
+  document.getElementById("soon").innerHTML=DATA.upcoming.map((b,i)=>card(b,false,i+live.length)).join("");}
+document.getElementById("lang").onclick=()=>{lang=lang==="en"?"ar":"en";try{localStorage.setItem("hub-lang",lang)}catch(e){}render();};
+document.getElementById("theme").onclick=()=>{theme=theme==="dark"?"light":"dark";try{localStorage.setItem("hub-theme",theme)}catch(e){}render();};
+render();
+</script>
+</body>
+</html>

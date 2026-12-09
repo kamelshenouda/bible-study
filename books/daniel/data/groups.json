@@ -1,0 +1,30 @@
+[
+ {
+  "id": "g1",
+  "label": "Part 1",
+  "title": "The road to exile",
+  "hl": "exile",
+  "sub": "About a hundred years of warnings, from Hezekiah to Jehoiakim."
+ },
+ {
+  "id": "g2",
+  "label": "Part 2",
+  "title": "Babylon under Nebuchadnezzar",
+  "hl": "Babylon",
+  "sub": "Daniel arrives as a captive youth and rises in the court."
+ },
+ {
+  "id": "g3",
+  "label": "Part 3",
+  "title": "Babylon’s last years",
+  "hl": "last years",
+  "sub": "New kings, Daniel’s own visions, and the night the empire falls."
+ },
+ {
+  "id": "g4",
+  "label": "Part 4",
+  "title": "Under the Medes and Persians",
+  "hl": "Medes and Persians",
+  "sub": "An old man still praying, still serving, still receiving revelation."
+ }
+]

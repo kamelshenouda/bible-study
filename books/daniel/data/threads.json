@@ -1,0 +1,215 @@
+[
+ {
+  "id": "vessels",
+  "en": [
+   "The temple vessels",
+   "Taken from God’s house, used at Belshazzar’s feast, sent home by Cyrus."
+  ],
+  "ar": [
+   "آنية الهيكل",
+   "اتاخدت من بيت الله، واتشرب بيها في وليمة بيلشاصر، وكورش رجّعها."
+  ],
+  "pts": [
+   [
+    701,
+    "hezekiah",
+    "2KI 20:17",
+    "Isaiah: everything in the palace will be carried to Babylon",
+    "إشعياء: كل اللي في القصر هيتاخد لبابل"
+   ],
+   [
+    605,
+    "dan1a",
+    "DAN 1:2",
+    "Vessels taken to the house of Babylon’s god",
+    "الآنية بتتاخد لبيت إله بابل"
+   ],
+   [
+    597,
+    "jehoiachin597",
+    "2KI 24:13",
+    "Temple treasures carried off, Solomon’s gold cut up",
+    "خزاين الهيكل بتتاخد ودهب سليمان بيتكسّر"
+   ],
+   [
+    586,
+    "fall586",
+    "2KI 25:13-15",
+    "Bronze, gold and silver taken to Babylon",
+    "النحاس والدهب والفضة بيتاخدوا لبابل"
+   ],
+   [
+    539.45,
+    "dan5a",
+    "DAN 5:2-3",
+    "Belshazzar and his guests drink from them",
+    "بيلشاصر وضيوفه بيشربوا بيها"
+   ],
+   [
+    538,
+    "cyrus",
+    "EZR 1:7-11",
+    "5,400 articles counted out and sent home",
+    "5400 قطعة بتتعدّ وترجع"
+   ]
+  ]
+ },
+ {
+  "id": "roles",
+  "en": [
+   "Daniel’s rising roles",
+   "From captive trainee to one of the three highest officials of the empire."
+  ],
+  "ar": [
+   "مناصب دانيال",
+   "من شاب مسبي تحت التدريب لواحد من أعلى تلات مسؤولين في الإمبراطورية."
+  ],
+  "pts": [
+   [
+    604.2,
+    "dan1e",
+    "DAN 1:19",
+    "Enters the king’s service",
+    "بيقف في خدمة الملك"
+   ],
+   [
+    602.6,
+    "dan2e",
+    "DAN 2:48",
+    "Ruler of the province of Babylon, chief of the wise men",
+    "حاكم ولاية بابل ورئيس الحكما"
+   ],
+   [
+    550.6,
+    "dan8c",
+    "DAN 8:27",
+    "Back at the king’s business after the vision",
+    "بيرجع لشغل الملك بعد الرؤيا"
+   ],
+   [
+    539.38,
+    "dan5d",
+    "DAN 5:29",
+    "Proclaimed third ruler in the kingdom",
+    "بيتنادى التالت في المملكة"
+   ],
+   [
+    537.6,
+    "dan6a",
+    "DAN 6:2-3",
+    "One of three administrators over 120 satraps",
+    "واحد من تلات وزرا على 120 مرزبان"
+   ],
+   [
+    537.3,
+    "dan6d",
+    "DAN 6:28",
+    "Prospers under Darius and Cyrus",
+    "بينجح أيام داريوس وكورش"
+   ]
+  ]
+ },
+ {
+  "id": "babylon",
+  "en": [
+   "Babylon’s fall foretold",
+   "Prophets named Babylon’s end long before the hand wrote on the wall."
+  ],
+  "ar": [
+   "سقوط بابل متنبأ بيه",
+   "الأنبيا اتكلموا عن نهاية بابل قبل الإيد ما تكتب على الحيطة بزمان."
+  ],
+  "pts": [
+   [
+    700,
+    null,
+    "ISA 13:17-19",
+    "Isaiah: the Medes will overthrow Babylon like Sodom",
+    "إشعياء: الماديين هيقلبوا بابل زي سدوم"
+   ],
+   [
+    606,
+    "year605",
+    "JER 25:12",
+    "Jeremiah: after seventy years, Babylon will be punished",
+    "إرميا: بعد سبعين سنة بابل هتتعاقب"
+   ],
+   [
+    602.8,
+    "dan2d",
+    "DAN 2:38-39",
+    "The head of gold, and another kingdom after it",
+    "الراس الدهب، ومملكة تانية بعدها"
+   ],
+   [
+    594,
+    null,
+    "JER 51:59-64",
+    "Jeremiah’s scroll against Babylon sunk in the Euphrates",
+    "دَرج إرميا ضد بابل بيغرق في الفرات"
+   ],
+   [
+    550.6,
+    "dan8c",
+    "DAN 8:20",
+    "Gabriel names Media and Persia",
+    "جبرائيل بيسمّي مادي وفارس"
+   ],
+   [
+    539.38,
+    "dan5d",
+    "DAN 5:26-31",
+    "Weighed and found wanting; taken that night",
+    "اتوزنت واتلقت ناقصة، واتاخدت في نفس الليلة"
+   ]
+  ]
+ },
+ {
+  "id": "seventy",
+  "en": [
+   "Seventy years",
+   "Jeremiah’s number, read by Daniel, fulfilled by Cyrus."
+  ],
+  "ar": [
+   "السبعين سنة",
+   "رقم إرميا، اللي دانيال قراه، وكورش تمّمه."
+  ],
+  "pts": [
+   [
+    606,
+    "year605",
+    "JER 25:11",
+    "These nations will serve Babylon seventy years",
+    "الأمم دي هتخدم بابل سبعين سنة"
+   ],
+   [
+    595,
+    "exile597",
+    "JER 29:10",
+    "When seventy years are completed, I will bring you back",
+    "لما تكمل سبعين سنة هرجّعكم"
+   ],
+   [
+    586,
+    "fall586",
+    "2CH 36:21",
+    "The land keeps its sabbaths for seventy years",
+    "الأرض بتستوفي سبوتها سبعين سنة"
+   ],
+   [
+    538.5,
+    "dan9a",
+    "DAN 9:2",
+    "Daniel reads the seventy years in Jeremiah",
+    "دانيال بيقرا السبعين سنة في إرميا"
+   ],
+   [
+    538,
+    "cyrus",
+    "EZR 1:1",
+    "Cyrus’s decree fulfils Jeremiah’s word",
+    "أمر كورش بيتمّم كلمة إرميا"
+   ]
+  ]
+ }
+]

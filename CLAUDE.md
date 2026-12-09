@@ -1,0 +1,74 @@
+# Bible Studies: project guide for Claude
+
+Kamel's visual Bible studies, one site with a folder per book. Live at **https://bible.kamelnabil.com** (the hub), with each study at `/<slug>/` (Daniel: https://bible.kamelnabil.com/daniel/). The old address daniel.kamelnabil.com redirects there.
+
+Kamel is Egyptian, fully bilingual, and a devoted Christian. These pages are for his own deep study first, and they are public. Answer him in English unless he asks for Arabic.
+
+## How to work with Kamel
+
+- Ask before building anything new or expensive. Ask in multiple choice, at most 3 questions at a time. Give every option a short code and explain the codes first (e.g. "R: Repo, R1/R2"); he replies like "R2, D1, not C3". Mark your recommended option.
+- Each round, say in one short list what is decided, the one open question, and where to look.
+- He chooses designs by gut: show real rendered options, never ask him to describe a font or colour in words.
+- He gives short feedback ("too heavy", "it reads very fast"). Say how you read it, then adjust.
+- When he asks "what next", offer 2–3 concrete options with codes.
+
+## Content rules (all books)
+
+- **Scripture first.** Every story bullet restates what the text says. No invented details, motives, dialogue or feelings.
+- **Writing style:** numbered scenes with a short descriptive title, each with sub-points. One bullet is one story moment of 1–2 sentences. No paragraphs disguised as bullets, no fixed bullet count. Include the key dialogue, decisions and turning points.
+- **History outside Scripture** is labelled as such (e.g. "Outside the Scripture text: history and interpretation") and kept minimal.
+- **Where books differ** (e.g. Kings vs Chronicles), follow what the Scriptures say and show both references.
+- **Verses:** every scene carries its references as links to Bible.com in **NLT** (English) and **AVD**, the Smith & Van Dyke Arabic. The Van Dyke text is public domain, so it can be shown in tooltips (`shared/bible/ar_svd.json`, look up with `node tools/avd.mjs DAN 6 10-13`). NLT is copyrighted: never embed NLT text, only link to it.
+- **Two languages:** English first, plus a **simple Egyptian Arabic** version of all content and interface text (Arabic is not a later phase). Arabic is right-to-left; numbers stay Western digits and left-to-right.
+- **Commentary** (Warren Wiersbe, and maybe Charles Stanley later): use his exact headings and **one short exact quote (under 15 words) per milestone**; everything else is a summary in our words, and the page says so. Label his interpretations of prophecy as his view and note where others differ. Never paste long passages, even though Kamel owns the books. Run `node tools/check-quotes.mjs` after any commentary change: every heading and quote must match the book word for word.
+- The commentary books themselves are copyrighted, so they stay out of git: keep your copies in `commentary/` (gitignored). Expected file names are in each `book.json` under `commentary`.
+
+## Design rules
+
+- Use Kamel's design system (the `kamel-design-system` skill, if available). For these studies he chose **Premium mode without the background grid**, **dark theme by default**, with a light theme toggle.
+- Fonts: Sora 600 headlines, Outfit 300 body, Montserrat for labels and small text, Cairo for all Arabic. No serif or monospace, nothing heavy.
+- Colour: the aqua → sky → blue gradient (#7AF5E6 → #2EA8F5 → #3D6CF2) and the blurred ribbon are the accent. Cards 6px corners, pill buttons.
+- Motion is part of the experience: calm fade-and-rise, staggered reveals, and respect `prefers-reduced-motion`.
+- Every page works in English and Arabic, dark and light, desktop and mobile. Check all of them before shipping.
+
+## Project layout
+
+```
+books/<slug>/          one folder per study
+  book.json            title, status (live / planning), hub card text, and how to build its page
+  src/                 the page itself: page.html (shell), style.css, app.js, strings.en.js, strings.ar.js
+  data/                the content, as JSON (milestones, Arabic text, verses, commentary)
+  NOTES.md             decisions specific to this book
+hub/                   the home page (index.html) and upcoming.json (studies being planned)
+shared/bible/          the whole Smith & Van Dyke Arabic Bible (public domain)
+tools/                 build.mjs, avd.mjs (verse lookup), check-quotes.mjs
+tests/smoke.py         browser test: every page in EN/AR, dark/light, desktop/mobile, no errors
+commentary/            your copies of commentary books (gitignored, never commit)
+dist/                  build output (gitignored; Vercel builds it)
+```
+
+Each book can have its own kind of page (C2): Daniel is a timeline, and Paul's journeys will be an animated map. When a second book needs something Daniel already has (verse tooltips, the Arabic switch, the theme toggle, story mode), move that piece into `shared/` and have both books use it. Don't copy it. Pull it out when the second book actually needs it, not in advance.
+
+## Build, test, deploy
+
+```
+node tools/build.mjs            # builds every book + the hub into dist/
+node tools/build.mjs daniel     # one book
+node tools/check-quotes.mjs     # commentary headings and quotes match the books
+python3 tests/smoke.py          # needs: pip install playwright && playwright install chromium
+```
+
+- Open `dist/index.html` or `dist/<slug>/index.html` in a browser to look.
+- **Deploy = push to `main`.** Vercel (project "daniel", id prj_BiEIvP3TI6BA8y6Om46x2KWuChDu, team team_T63cKq45JhwnLLhimPJiA4Nf) runs `node tools/build.mjs` and serves `dist/`. Settings are in `vercel.json`, which also holds the daniel.kamelnabil.com redirect.
+- Commit as Kamel: `git -c user.name="Kamel Nabil" -c user.email="kamelnabil@gmail.com" commit ...`.
+- A new book goes live when its `book.json` has `"status": "live"`. The hub lists it automatically. Add the idea to `hub/upcoming.json` while it's being planned.
+- Before pushing a content change, run the build, the quote check and the smoke test, and look at the pages you touched in both languages.
+
+## Adding a new study
+
+1. Ask Kamel the scoping questions first (codes, max 3): scope and where it starts, views, commentary, Arabic.
+2. Create `books/<slug>/` with `book.json`, `src/`, `data/` and `NOTES.md`. For a timeline study, start from `books/daniel/` as the template.
+3. Write the content in the data files, following the content rules above. Pull AVD verses with `tools/avd.mjs`.
+4. Build, test, show him, iterate, then set `"status": "live"`.
+
+See `ROADMAP.md` for what's planned.

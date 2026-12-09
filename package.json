@@ -1,0 +1,11 @@
+{
+  "name": "bible-study",
+  "private": true,
+  "type": "module",
+  "description": "Kamel's visual Bible studies: one site, one folder per book.",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "check": "node tools/check-quotes.mjs",
+    "avd": "node tools/avd.mjs"
+  }
+}

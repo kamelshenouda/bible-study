@@ -1,9 +1,25 @@
-# The Life of Daniel
+# Bible Studies
 
-A storyline timeline Bible study of the book of Daniel, from Hezekiah's treasures to Daniel 12, in English and simple Egyptian Arabic.
+Visual Bible studies, book by book, in English and simple Egyptian Arabic.
 
-Live at https://daniel.kamelnabil.com
+Live at **https://bible.kamelnabil.com**
 
-- Story bullets restate the Scripture text; history and interpretation sit in labelled boxes.
-- Verse tooltips show the Arabic Smith & Van Dyke text (public domain). NLT passages are links to Bible.com.
-- Single self-contained `index.html`, deployed on Vercel.
+| Study | Status | Folder |
+|---|---|---|
+| The Life of Daniel: a storyline timeline | Live at [/daniel](https://bible.kamelnabil.com/daniel/) | `books/daniel` |
+| Paul's Journeys: Acts and the letters on an animated map | Planning | see `ROADMAP.md` |
+| Jesus in the Four Gospels: animated map | Planning | see `ROADMAP.md` |
+
+- Story points restate the Scripture text; history and interpretation sit in labelled boxes.
+- Arabic verse tooltips use the Smith & Van Dyke text (public domain). NLT references link to Bible.com.
+- Commentary appears as exact headings, one short quote and summaries, credited to the author.
+
+## Build
+
+```
+node tools/build.mjs        # → dist/
+node tools/check-quotes.mjs # needs your commentary copies in commentary/
+python3 tests/smoke.py
+```
+
+Pushing to `main` deploys on Vercel. Working on this with Claude Code? Start with `CLAUDE.md`.

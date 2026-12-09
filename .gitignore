@@ -1,2 +1,8 @@
 node_modules
 .vercel
+dist/
+tests/out/
+__pycache__/
+# commentary books are copyrighted: keep your copies here, never commit them
+commentary/*
+!commentary/README.md
