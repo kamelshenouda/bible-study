@@ -24,7 +24,7 @@ for (const d of fs.readdirSync(path.join(ROOT, "books"))) {
         if (!text.includes(part.toLowerCase())) { failed++; console.log(`MISSING  ${d} ${label}: ${part}`); }
       }
     };
-    for (const [id, w] of Object.entries(W.m || {})) {
+    for (const [id, ws] of Object.entries(W.m || {})) for (const w of [ws].flat()) {
       test(id + " quote", w.q);
       // headings: split "A (1:1) · B: sub" into its heading phrases, dropping verse refs
       w.sec.split("·").forEach(h => h.replace(/\(.*?\)/g, "").split(":").map(x => x.trim()).filter(Boolean).forEach(x => test(id + " heading", x)));

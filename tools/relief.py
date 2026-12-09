@@ -7,7 +7,7 @@ import sys, os, json, urllib.request
 import numpy as np
 from PIL import Image
 book = sys.argv[1]
-Z, X0, X1, Y0, Y1 = 7, 67, 78, 46, 53          # lon 8.44..42.19, lat 27.06..45.08
+Z, X0, X1, Y0, Y1 = 7, 67, 78, 45, 53          # lon 8.44..42.19, lat 27.06..47.99
 cache = "/tmp/terrarium"; os.makedirs(cache, exist_ok=True)
 n = 2 ** Z
 M = np.zeros(((Y1 - Y0 + 1) * 256, (X1 - X0 + 1) * 256, 3))

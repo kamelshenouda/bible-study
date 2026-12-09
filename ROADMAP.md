@@ -6,7 +6,7 @@
 
 ## In progress: Paul's journeys (`books/paul`, status planning)
 
-- First journey (Acts 13–14) is written in English and Arabic, on the terrain map with a switch to the clean map, with Wiersbe's Be Daring. Next: the Damascus road, the Jerusalem council, journeys 2 and 3, the voyage to Rome, the letters pinned where he wrote them, and the later travels. See `books/paul/NOTES.md`.
+- All seven parts are written in English and Arabic (Damascus road to Rome, plus the later travels, labelled reconstructed), with the letters pinned where he wrote them and Wiersbe for every part. Next: Kamel's review, then set it live. See `books/paul/NOTES.md`.
 
 ## Next: Jesus in the Gospels (animated map)
 

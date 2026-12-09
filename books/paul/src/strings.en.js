@@ -17,5 +17,9 @@ const EN={
  zoomIn:"Zoom in",zoomOut:"Zoom out",fit:"Back to this stop",
  tripTxt:(t,by)=>`about <span dir="ltr">${t.km}</span> km · about <span dir="ltr">${t.days}</span> ${t.one?"day":"days"} ${by==="sea"?"by ship":"on foot"}`,
  est:"estimate",estNote:"Estimate from outside the Scripture text: the straight distance plus a little for the road or the sea route, at about 20 to 30 km a day on foot, or 80 to 150 km a day by ship, depending on the wind. Acts does not say how long each stage took.",
- books:{ACT:"Acts",ROM:"Romans","1TI":"1 Timothy","2TI":"2 Timothy",TIT:"Titus"}
+ byUnk:"Way not stated",regionTxt:"The text names a region here, not a town, so no distance is estimated.",unkTxt:"The text does not say how they travelled or by which road.",
+ recon:"Reconstructed: the letters name these places, but not the order or the route.",reconChip:"Reconstructed from the letters",
+ letterHere:"Letter pinned here",lettersHere:"Letters pinned here",otherView:"Other view",
+ letterNote:"Where Paul wrote each letter is worked out from clues in the letters and in Acts. Where the text does not say, the place is a view, not the text.",
+ books:{ACT:"Acts",ROM:"Romans","1CO":"1 Corinthians","2CO":"2 Corinthians",GAL:"Galatians",EPH:"Ephesians",PHP:"Philippians",COL:"Colossians","1TH":"1 Thessalonians","2TH":"2 Thessalonians","1TI":"1 Timothy","2TI":"2 Timothy",TIT:"Titus",PHM:"Philemon"}
 };

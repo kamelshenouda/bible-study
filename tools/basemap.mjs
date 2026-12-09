@@ -14,6 +14,6 @@ const countries = gj.features.filter(f => KEEP.includes(f.properties.ADM0_A3)).m
   const g = f.geometry, polys = g.type === "Polygon" ? [g.coordinates] : g.coordinates;
   return { id: f.properties.ADM0_A3, d: polys.flatMap(p => p.map(ring)).join("") };
 });
-const relief = { x0: 8.4375, x1: 42.1875, y0: -50.625, y1: -28.125 };
+const relief = { x0: 8.4375, x1: 42.1875, y0: -53.4375, y1: -28.125 };
 fs.writeFileSync(`${book}/data/basemap.json`, JSON.stringify({ src: "Natural Earth (public domain); relief from AWS Terrain Tiles", relief, countries }));
 console.log(countries.length, "countries,", (fs.statSync(`${book}/data/basemap.json`).size / 1024).toFixed(0), "KB");

@@ -16,6 +16,7 @@
    "PLACES": "data/places.json",
    "COUNTRIES": "data/countries.json",
    "PARTS": "data/parts.json",
+   "LETTERS": "data/letters.json",
    "BASE": "data/basemap.json",
    "VD": "data/avd-verses.json",
    "WB": "data/wiersbe.json"
@@ -27,6 +28,6 @@
   "assets": {"relief-dark.webp": "assets/relief-dark.webp", "relief-light.webp": "assets/relief-light.webp"}
  },
  "commentary": [
-  {"name": "Warren W. Wiersbe, Be Daring (Acts 13–28)", "data": "data/wiersbe.json", "source": "commentary/ww/Warren Wiersbe NT 05 - Acts.md"}
+  {"name": "Warren W. Wiersbe, Be Dynamic (Acts 1–12) and Be Daring (Acts 13–28)", "data": "data/wiersbe.json", "source": "commentary/ww/Warren Wiersbe NT 05 - Acts.md"}
  ]
 }

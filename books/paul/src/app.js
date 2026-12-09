@@ -1,5 +1,6 @@
-/* Paul's Journeys: animated map of Acts. Data globals: PLACES, COUNTRIES, PARTS, BASE, VD, WB, AR (with AR.parts). */
+/* Paul's Journeys: animated map of Acts. Data globals: PLACES, COUNTRIES, PARTS, LETTERS, BASE, VD, WB, AR (with AR.parts). */
 const $=s=>document.querySelector(s);
+const ENV=`<svg class="env" viewBox="0 0 14 10" aria-hidden="true"><rect x=".7" y=".7" width="12.6" height="8.6" rx="1.4"/><path d="M1.2 1.6 7 5.8l5.8-4.2"/></svg>`;
 const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");
 /*@strings*/
 const store={get:k=>{try{return localStorage.getItem("paul-"+k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem("paul-"+k,v)}catch(e){}}};
@@ -40,7 +41,7 @@ const pname=id=>isAr()?PLACES[id].ar:PLACES[id].en;
 const pmod=id=>isAr()?PLACES[id].modAr:PLACES[id].mod;
 
 /* ---------- state ---------- */
-let part=PARTS.find(p=>p.id==="j1"),P=partL(part),cur=0,playing=false,timer=null,started=false;
+let part=PARTS.find(p=>p.id===store.get("part")&&!p.soon)||PARTS[0],P=partL(part),cur=0,playing=false,timer=null,started=false;
 let vb={x:28,y:-42,w:10,h:6},anim=null;
 
 /* ---------- map ---------- */
@@ -67,6 +68,7 @@ function buildRoutes(){
   const g=$("#rg");g.setAttribute("x1",Math.max(...xs));g.setAttribute("y1",Math.min(...ys));g.setAttribute("x2",Math.min(...xs));g.setAttribute("y2",Math.max(...ys));
   for(let i=1;i<part.stops.length;i++){
     const a=part.stops[i-1].p,b=part.stops[i].p,flip=seen.has(b+">"+a);seen.add(a+">"+b);
+    if(a===b){LEGS[i]=null;continue;}
     const d=legPath(a,b,flip),ns="http://www.w3.org/2000/svg";
     const p=document.createElementNS(ns,"path");p.setAttribute("d",d);p.setAttribute("class","leg "+part.stops[i].by+(flip?" via-back":""));routesEl.appendChild(p);
     const L=p.getTotalLength();
@@ -74,7 +76,7 @@ function buildRoutes(){
   }
 }
 function showLegs(upto,animateLast){
-  for(let i=1;i<LEGS.length;i++){const l=LEGS[i],want=i<=upto,an=animateLast&&i===upto&&!l.shown&&!RM;
+  for(let i=1;i<LEGS.length;i++){const l=LEGS[i];if(!l)continue;const want=i<=upto,an=animateLast&&i===upto&&!l.shown&&!RM;
     l.shown=want;l.done=want&&!an;l.el.style.transition="none";
     if(an){l.el.style.strokeDasharray=l.L+"px "+l.L+"px";l.el.style.strokeDashoffset=l.L+"px";l.el.getBoundingClientRect();
       l.el.style.transition="stroke-dashoffset 1.3s cubic-bezier(.45,0,.2,1)";l.el.style.strokeDashoffset="0px";
@@ -84,9 +86,9 @@ function showLegs(upto,animateLast){
 }
 function strokes(){
   const u=vb.w/box.clientWidth;
-  for(let i=1;i<LEGS.length;i++){const l=LEGS[i];l.el.style.strokeWidth=(l.by==="sea"?2.2:2.8)*u+"px";
+  for(let i=1;i<LEGS.length;i++){const l=LEGS[i];if(!l)continue;l.el.style.strokeWidth=(l.by==="land"?2.8:l.by==="unk"?3.2:2.2)*u+"px";
     if(!l.shown){l.el.style.strokeDasharray=l.L+"px "+l.L+"px";l.el.style.strokeDashoffset=l.L+"px";}
-    else if(l.done){l.el.style.strokeDasharray=l.by==="sea"?`${7*u}px ${6*u}px`:"none";l.el.style.strokeDashoffset="0px";}}
+    else if(l.done){l.el.style.strokeDasharray=l.by==="sea"?`${7*u}px ${6*u}px`:l.by==="unk"?`${.01*u}px ${7*u}px`:"none";l.el.style.strokeDashoffset="0px";}}
   land.style.strokeWidth=.8*u+"px";
 }
 /* pins and country labels */
@@ -98,10 +100,11 @@ function buildPins(){
   const ctx=Object.keys(PLACES).filter(k=>PLACES[k].ctx&&!ids.includes(k));
   for(const id of [...ctx,...ids]){
     const p=PLACES[id],d=document.createElement("div");
-    d.className="pin"+(p.ctx&&!ids.includes(id)?" ctx":"");d.dataset.p=id;
-    d.innerHTML=`<i></i><div class="pl ${p.pos||"r"}"><b>${esc(pname(id))}</b><span>${esc(pmod(id))}${p.ctx&&!ids.includes(id)?" · "+U.ctx:""}</span></div>`;
+    d.className="pin"+(p.ctx&&!ids.includes(id)?" ctx":"")+(p.region?" region":"")+(part.stops&&ids.includes(id)&&part.stops.every(s=>s.p!==id||s.via)?" minor":"");d.dataset.p=id;
+    const lt=part.stops?part.stops.flatMap((s,k)=>s.p===id?(s.letters||[]).map(b=>[k,b]):[]):[];
+    d.innerHTML=`<i></i><div class="pl ${p.pos||"r"}"><b>${esc(pname(id))}</b><span>${esc(pmod(id))}${p.ctx&&!ids.includes(id)?" · "+U.ctx:""}</span>${lt.length?`<em class="lt"></em>`:""}</div>`;
     if(ids.includes(id))d.addEventListener("click",()=>{const n=part.stops.findIndex((s,i)=>i>cur&&s.p===id&&!s.via);go(n>=0?n:part.stops.findIndex(s=>s.p===id),true);});
-    pinsEl.appendChild(d);PINS.push({el:d,xy:XY(id),id});
+    pinsEl.appendChild(d);PINS.push({el:d,xy:XY(id),id,lt});
   }
 }
 function place(){
@@ -113,19 +116,22 @@ function place(){
 function pinState(){
   const visited=new Set(part.stops?part.stops.slice(0,cur+1).map(s=>s.p):[]);
   const now=part.stops&&part.stops[cur].p;
-  for(const p of PINS){if(!p.id)continue;p.el.classList.toggle("now",p.id===now);p.el.classList.toggle("off",!visited.has(p.id)&&!p.el.classList.contains("ctx"));}
+  for(const p of PINS){if(!p.id)continue;
+    if(p.lt&&p.lt.length){const e=p.el.querySelector(".lt"),ls=p.lt.filter(x=>x[0]<=cur).map(x=>esc(U.books[x[1]]));e.innerHTML=ls.length?ENV+ls.join(" · "):"";}
+    p.el.classList.toggle("now",p.id===now);p.el.classList.toggle("off",!visited.has(p.id)&&!p.el.classList.contains("ctx"));}
 }
 /* camera */
 function target(ids){
   const W=box.clientWidth,H=box.clientHeight,d=desk(),card=d?440:16;
-  const av={l:isAr()?card:24,r:isAr()?24:card,t:d?150:80,b:d?110:64};
-  if(!d){av.l=20;av.r=20;}
+  const hd=$("#head"),ht=hd?hd.offsetTop+hd.offsetHeight+24:150;
+  const av={l:isAr()?card:96,r:isAr()?96:card,t:Math.max(d?150:80,ht),b:d?110:120};
+  if(!d){av.l=56;av.r=56;}
   const pts=ids.map(XY),xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]);
   let x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
   const aw=Math.max(W-av.l-av.r,120),ah=Math.max(H-av.t-av.b,120);
   const minW=d?6:3.6;
   let bw=Math.max(x1-x0,minW),bh=Math.max(y1-y0,minW*ah/aw);
-  bw*=1.12;bh*=1.12;
+  bw*=1.25;bh*=1.25;
   const s=Math.min(aw/bw,ah/bh),cx=(x0+x1)/2,cy=(y0+y1)/2;
   return {w:W/s,h:H/s,x:cx-(av.l+aw/2)/s,y:cy-(av.t+ah/2)/s};
 }
@@ -148,8 +154,8 @@ const overview=()=>target(part.stops.map(s=>s.p));
 
 /* ---------- card, controls, head ---------- */
 function head(){
-  const r=P.refs.map(c=>ref(c).label).join(", ");
-  $("#head").innerHTML=`<div class="label">${U.eyebrow}</div><h1>${esc(P.title)}</h1><div class="sub">${r} · <span title="${esc(U.dateNote)}">${esc(P.date)}</span></div>${P.with?`<div class="with">${esc(P.with)}</div>`:""}`;
+  const r=P.refs.map(c=>`<span class="nw">${ref(c).label}</span>`).join(isAr()?"، ":", ");
+  $("#head").innerHTML=`<div class="label">${U.eyebrow}</div><h1>${esc(P.title)}</h1><div class="sub">${r} · <span title="${esc(U.dateNote)}">${esc(P.date)}</span></div>${P.with?`<div class="with">${esc(P.with)}</div>`:""}${part.recon?`<div class="with"><span class="chip rc">${U.reconChip}</span></div>`:""}`;
 }
 /* travel estimate (outside the Scripture text): on foot 20-30 km a day, by ship 80-150 km a day */
 function hav(a,b){const A=PLACES[a],B=PLACES[b],r=Math.PI/180,dl=(B.lat-A.lat)*r,dn=(B.lon-A.lon)*r;
@@ -167,15 +173,25 @@ function card(){
   let title=esc(pname(s.p)),sub=esc(pmod(s.p)),tr="";
   if(prev){
     title=`<span class="from">${esc(pname(prev.p))}</span> <span class="arr">${arrow}</span> ${esc(pname(s.p))}`;
-    const t=trip(prev.p,s.p,s.by);
-    tr=`<div class="trip"><span class="chip">${s.by==="sea"?U.bySea:U.byLand}</span> ${U.tripTxt(t,s.by)} <span class="est" tabindex="0" title="${esc(U.estNote)}">${U.est}</span></div>`;
+    if(prev.p===s.p)title=esc(pname(s.p));
+    else if(s.by==="unk")tr=`<div class="trip"><span class="chip">${U.byUnk}</span> ${U.unkTxt}</div>`;
+    else if(PLACES[s.p].region||PLACES[prev.p].region)tr=`<div class="trip"><span class="chip">${s.by==="sea"?U.bySea:U.byLand}</span> ${U.regionTxt}</div>`;
+    else{const t=trip(prev.p,s.p,s.by);
+      tr=`<div class="trip"><span class="chip">${s.by==="sea"?U.bySea:U.byLand}</span> ${U.tripTxt(t,s.by)} <span class="est" tabindex="0" title="${esc(U.estNote)}">${U.est}</span></div>`;}
   }
   let h=`<div class="fade"><div class="label">${cur===0?U.start:U.stop(cur+1,n)}</div><h2>${title}</h2><div class="mod">${sub}</div>${tr}</div>`;
   if(s.via)h+=`<p class="fade sref" style="margin-top:12px">${U.via}</p>`;
+  if(part.recon)h+=`<p class="fade recon">${esc(U.recon)}</p>`;
   for(const sc of s.scenes||[])h+=`<div class="fade"><h3>${esc(sc.t)}</h3>${sceneRef(sc.r)}<ul>${sc.b.map(b=>`<li>${esc(b)}</li>`).join("")}</ul></div>`;
+  if(s.letters)h+=`<div class="fade">${lettersHTML(s.letters)}</div>`;
   h+=`<div class="fade"><button class="pill det" id="det">${U.details}</button></div>`;
   $("#card").innerHTML=h;$("#card").scrollTop=0;
   $("#det").onclick=()=>toStory(artFor(cur));
+}
+/* letters written at (or linked to) a stop: the clue in the text, then other views */
+function lettersHTML(ls){
+  return `<div class="letters"><div class="label">${ls.length>1?U.lettersHere:U.letterHere}</div>${ls.map(b=>{const L=LETTERS[b],a=isAr();
+    return `<div class="letter"><h4>${ENV}${esc(U.books[b])} <small>${esc(a?L.dateAr:L.date)}</small></h4>${sceneRef(L.r)}<p>${esc(a?L.whyAr:L.why)}</p>${L.other?`<p class="other"><span class="tag">${U.otherView}</span>${esc(a?L.otherAr:L.other)}</p>`:""}</div>`;}).join("")}<p class="wbnote">${esc(U.letterNote)}</p></div>`;
 }
 function toStory(i){
   const el=document.querySelector(`.st[data-i="${i}"]`);if(!el)return;
@@ -189,7 +205,7 @@ function ctrl(){
   <button class="pill solid" id="play">${playing?U.pause:(cur>=n-1?U.restart:(started&&cur>0?U.resume:U.play))}</button>
   <button class="pill ic" id="next" aria-label="${U.next}" ${cur>=n-1?"disabled":""}>${isAr()?"←":"→"}</button>
   <div class="dots">${P.stops.map((s,i)=>`<button class="${i<=cur?"on":""} ${i===cur?"now":""} ${s.via?"via":""}" data-i="${i}" aria-label="${esc(pname(s.p))}"></button>`).join("")}</div>
-  <div class="key"><span><i></i>${U.byLand}</span><span><i class="d"></i>${U.bySea}</span></div>`;
+  <div class="key"><span><i></i>${U.byLand}</span><span><i class="d"></i>${U.bySea}</span>${part.stops.some(s=>s.by==="unk")?`<span><i class="u"></i>${U.byUnk}</span>`:""}</div>`;
   $("#prev").onclick=()=>{stop();go(cur-1,true)};
   $("#next").onclick=()=>{stop();go(cur+1,true)};
   $("#play").onclick=()=>playing?stop():play();
@@ -212,7 +228,7 @@ function play(){
 }
 function tick(){
   clearTimeout(timer);
-  const s=part.stops[cur],words=(s.scenes||[]).reduce((a,sc)=>a+sc.b.join(" ").split(" ").length,0);
+  const s=part.stops[cur],words=(s.scenes||[]).reduce((a,sc)=>a+sc.b.join(" ").split(" ").length,0)+(s.letters?s.letters.length*30:0);
   const wait=s.via?1600:Math.min(4000+words*230,16000);
   timer=setTimeout(function again(){
     if(!playing)return;
@@ -229,7 +245,7 @@ function parts(){
   $("#parts").innerHTML=PARTS.map(p=>{const l=partL(p);return `<button role="tab" data-id="${p.id}" aria-selected="${p.id===part.id}" ${p.soon?"disabled":""}>${esc(l.title)}${p.soon?`<small>${U.soon}</small>`:""}</button>`;}).join("");
   $("#parts").onclick=e=>{const b=e.target.closest("button[data-id]");if(b&&!b.disabled)selectPart(b.dataset.id);};
 }
-function selectPart(id){stop();part=PARTS.find(p=>p.id===id);P=partL(part);cur=0;render(true);}
+function selectPart(id){stop();part=PARTS.find(p=>p.id===id);store.set("part",id);P=partL(part);cur=0;render(true);}
 
 /* ---------- story list ---------- */
 const closed=new Set();
@@ -246,16 +262,23 @@ function story(){
     const op=!closed.has(s.id);
     h+=`<article class="st${op?"":" shut"}" data-i="${i}" data-id="${s.id}"><span class="n num">${k+1}</span><div class="top"><button class="tog" aria-expanded="${op}" aria-label="${op?U.collapse:U.expand}"><span class="chev" aria-hidden="true"></span><h3>${esc(pname(s.p))}</h3></button><span class="mod">${esc(pmod(s.p))}</span><button class="go" data-go="${i}">${U.showMap}</button></div><div class="body">`;
     for(const sc of s.scenes)h+=`<div class="sc"><h4>${esc(sc.t)}</h4>${sceneRef(sc.r)}<ul>${sc.b.map(b=>`<li>${esc(b)}</li>`).join("")}</ul></div>`;
-    if(w){const ch=WB.ch[part.id];
-      h+=`<details class="wb"><summary>${U.wb}</summary><div class="label" style="margin-top:10px">${isAr()?ch.ar:ch.en} · ${isAr()?ch.refAr:`<span dir="ltr">${ch.ref}</span>`}</div>
-      <div class="sec">${esc(isAr()?w.secAr:w.sec)}</div>
-      <blockquote><span dir="ltr">“${esc(w.q)}”</span>${isAr()?`<small>${esc(w.qAr)}</small>`:""}</blockquote>
-      <p><span class="tag">${U.wbHis}</span>${esc(isAr()?w.sumAr:w.sum)}</p>
-      <p class="life"><span class="tag">${U.wbLife}</span>${esc(isAr()?w.lifeAr:w.life)}</p>
-      <p class="wbnote">${esc(U.wbNote(WB.src))}</p></details>`;}
+    if(s.letters)h+=lettersHTML(s.letters);
+    if(w){h+=`<details class="wb"><summary>${U.wb}</summary>`;
+      for(const x of [w].flat()){const ch=WB.ch[x.ch||part.id];h+=wbHTML(x,ch);}
+      h+=`<p class="wbnote">${esc(U.wbNote(WB.src))}</p></details>`;}
     h+=`</div></article>`;
   });
   $("#story").innerHTML=h+"</div>";
+  wire();
+}
+function wbHTML(w,ch){
+  return `<div class="wbe"><div class="label" style="margin-top:10px">${isAr()?ch.ar:ch.en} · ${isAr()?ch.refAr:`<span dir="ltr">${ch.ref}</span>`}</div>
+      <div class="sec">${esc(isAr()?w.secAr:w.sec)}</div>
+      <blockquote><span dir="ltr">${/^[“"]/.test(w.q)?"":"“"}${esc(w.q)}${/[”"]$/.test(w.q)?"":"”"}</span>${isAr()?`<small>${esc(w.qAr)}</small>`:""}</blockquote>
+      <p><span class="tag">${U.wbHis}</span>${esc(isAr()?w.sumAr:w.sum)}</p>
+      <p class="life"><span class="tag">${U.wbLife}</span>${esc(isAr()?w.lifeAr:w.life)}</p></div>`;
+}
+function wire(){
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}}),{threshold:.08});
   document.querySelectorAll(".st").forEach((el,k)=>{el.style.transitionDelay=Math.min(k%4,3)*90+"ms";io.observe(el);});
   $("#story").onclick=e=>{
@@ -268,9 +291,9 @@ function story(){
 /* ---------- verse popover: Van Dyke text on AVD links, a note on NLT links ---------- */
 const vpop=document.createElement("div");vpop.className="vpop";vpop.setAttribute("role","tooltip");document.body.appendChild(vpop);
 function avdHTML(code){
-  const m=code.match(/^(\w+) (\d+)(?::(\d+)(?:-(\d+))?)?$/);if(!m)return "";
+  const m=code.match(/^(\w+) (\d+)(?::(\d+)(?:-(\d+)(:\d+)?)?)?$/);if(!m)return "";
   const c=VD[m[1]]&&VD[m[1]][m[2]];if(!c)return "";
-  const a=m[3]?+m[3]:c.o,b=m[4]?+m[4]:(m[3]?+m[3]:c.o+c.v.length-1);
+  const a=m[3]?+m[3]:c.o,b=m[5]?c.o+c.v.length-1:m[4]?+m[4]:(m[3]?+m[3]:c.o+c.v.length-1);
   let h="";for(let v=a;v<=b&&v-a<8;v++){const t=c.v[v-c.o];if(t)h+=`<p><sup dir="ltr">${v}</sup>${esc(t)}</p>`;}
   if(b-a>=8)h+="<p>…</p>";
   return h;

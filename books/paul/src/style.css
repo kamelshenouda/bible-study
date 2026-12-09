@@ -211,3 +211,35 @@ footer p{margin:0 0 8px;max-width:860px}
   *,*::before,*::after{animation:none!important;transition:none!important}
   .st{opacity:1;transform:none}
 }
+
+/* round 3: ways not stated, regions, letters, reconstructed travels */
+.key i.u{border-top:3px dotted #2EA8F5}
+.pin.region i{width:26px;height:26px;left:-13px;top:-13px;background:transparent;border:1.4px dashed var(--pin);opacity:.85}
+.pin.region.now i{transform:none;background:rgba(46,168,245,.12)}
+.pin.region.now::before{display:none}
+.pin.region .pl b{font-style:italic;font-weight:400}
+.pin.region .pl.r{left:20px}.pin.region .pl.l{right:20px}.pin.region .pl.b{top:18px}
+[dir="rtl"] .pin.region .pl b{font-style:normal;font-weight:600}
+.env{display:inline-block;width:13px;height:10px;fill:none;stroke:currentColor;stroke-width:1.3;vertical-align:-1px;margin-inline-end:5px;flex:none}
+.pl .lt{display:block;font-style:normal;font-family:Montserrat,sans-serif;font-weight:600;font-size:11px;color:var(--pin);margin-top:2px}
+[dir="rtl"] .pl .lt{font-family:Cairo,sans-serif;font-size:12px}
+.pin.off .lt{display:none}
+.letters{margin-top:16px;padding:12px 14px;border:1px solid var(--line);border-radius:6px;background:rgba(46,168,245,.06)}
+.letter h4{margin:10px 0 2px;font-size:15px;color:var(--ink);display:flex;align-items:center;gap:2px;flex-wrap:wrap}
+.letter h4 .env{color:var(--pin)}
+.letter h4 small{font-family:Montserrat,sans-serif;font-weight:400;font-size:12px;color:var(--muted);margin-inline-start:6px}
+[dir="rtl"] .letter h4 small{font-family:Cairo,sans-serif;font-size:13px}
+.letter p{margin:6px 0 0;font-size:14px;color:var(--sub)}
+[dir="rtl"] .letter p{font-size:15px}
+.letter .other{color:var(--muted)}
+.letters .wbnote{margin-top:10px}
+.recon{margin:12px 0 0;padding:8px 10px;border-inline-start:2px solid var(--pin);font-size:13px;color:var(--sub);background:rgba(46,168,245,.06);border-radius:0 4px 4px 0}
+[dir="rtl"] .recon{border-radius:4px 0 0 4px}
+.chip.rc{margin-inline-start:0;color:var(--pin);border-color:var(--pin)}
+.wbe+.wbe{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.pin.minor i{width:7px;height:7px;left:-3.5px;top:-3.5px}
+.pin.minor .pl{opacity:0;transition:opacity .3s}
+.pin.minor .pl span{display:none}
+.pin.minor.now .pl,.pin.minor:hover .pl{opacity:1}
+.pin.minor.now .pl span{display:block}
+.nw{white-space:nowrap}
