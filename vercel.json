@@ -6,7 +6,7 @@
   "framework": null,
   "redirects": [
     {
-      "source": "/:path*",
+      "source": "/(.*)",
       "has": [{ "type": "host", "value": "daniel.kamelnabil.com" }],
       "destination": "https://bible.kamelnabil.com/daniel/",
       "permanent": false

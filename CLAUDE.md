@@ -59,7 +59,7 @@ python3 tests/smoke.py          # needs: pip install playwright && playwright in
 ```
 
 - Open `dist/index.html` or `dist/<slug>/index.html` in a browser to look.
-- **Deploy = push to `main`.** Vercel (project "daniel", id prj_BiEIvP3TI6BA8y6Om46x2KWuChDu, team team_T63cKq45JhwnLLhimPJiA4Nf) runs `node tools/build.mjs` and serves `dist/`. Settings are in `vercel.json`, which also holds the daniel.kamelnabil.com redirect.
+- **Deploy = push to `main`.** Vercel (project "daniel", id prj_BiEIvP3TI6BA8y6Om46x2KWuChDu, team team_T63cKq45JhwnLLhimPJiA4Nf) runs `node tools/build.mjs` and serves `dist/`. Settings are in `vercel.json`. The old daniel.kamelnabil.com address is sent to /daniel/ by a redirect in `vercel.json` and, as a fallback, a one-line script at the top of `hub/index.html`.
 - Commit as Kamel: `git -c user.name="Kamel Nabil" -c user.email="kamelnabil@gmail.com" commit ...`.
 - A new book goes live when its `book.json` has `"status": "live"`. The hub lists it automatically. Add the idea to `hub/upcoming.json` while it's being planned.
 - Before pushing a content change, run the build, the quote check and the smoke test, and look at the pages you touched in both languages.
