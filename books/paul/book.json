@@ -1,0 +1,33 @@
+{
+ "slug": "paul",
+ "status": "live",
+ "order": 2,
+ "title": "Paul’s Journeys",
+ "titleAr": "رحلات بولس",
+ "summary": "Acts and Paul’s letters on an animated map: each journey traced city by city, with the Bible place names over today’s countries.",
+ "summaryAr": "سفر الأعمال ورسايل بولس على خريطة متحركة: كل رحلة مدينة بمدينة، بأسامي الأماكن في الكتاب فوق دول النهارده.",
+ "span": "c. AD 34–67",
+ "kind": "Animated map",
+ "kindAr": "خريطة متحركة",
+ "page": {
+  "shell": "src/page.html",
+  "css": ["src/style.css"],
+  "globals": {
+   "PLACES": "data/places.json",
+   "COUNTRIES": "data/countries.json",
+   "PARTS": "data/parts.json",
+   "LETTERS": "data/letters.json",
+   "BASE": "data/basemap.json",
+   "VD": "data/avd-verses.json",
+   "WB": "data/wiersbe.json"
+  },
+  "scripts": ["src/strings.ar.js"],
+  "assign": {"AR.parts": "data/ar-parts.json"},
+  "app": "src/app.js",
+  "inline": {"/*@strings*/": "src/strings.en.js"},
+  "assets": {"relief-dark.webp": "assets/relief-dark.webp", "relief-light.webp": "assets/relief-light.webp"}
+ },
+ "commentary": [
+  {"name": "Warren W. Wiersbe, Be Dynamic (Acts 1–12) and Be Daring (Acts 13–28)", "data": "data/wiersbe.json", "source": "commentary/ww/Warren Wiersbe NT 05 - Acts.md"}
+ ]
+}

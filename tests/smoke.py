@@ -20,7 +20,7 @@ def pages():
     yield "hub", "/"
     for d in sorted((ROOT / "books").iterdir()):
         cfg = d / "book.json"
-        if cfg.exists() and json.loads(cfg.read_text())["status"] == "live":
+        if cfg.exists():  # every built study, live or still in planning
             yield d.name, f"/{d.name}/"
 
 async def main():

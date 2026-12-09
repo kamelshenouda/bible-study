@@ -1,0 +1,506 @@
+{
+ "src": "Warren W. Wiersbe, Be Dynamic (Acts 1–12) and Be Daring (Acts 13–28)",
+ "ch": {
+  "j1": {
+   "en": "God Opens the Doors",
+   "ar": "ربنا بيفتح الأبواب",
+   "ref": "Acts 13—14",
+   "refAr": "أعمال 13–14"
+  },
+  "c9": {
+   "en": "God Arrests Saul",
+   "ar": "ربنا بيقبض على شاول",
+   "ref": "Acts 9:1–31",
+   "refAr": "أعمال 9: 1–31"
+  },
+  "c11": {
+   "en": "Making Room for the Gentiles",
+   "ar": "مكان للأمم",
+   "ref": "Acts 11",
+   "refAr": "أعمال 11"
+  },
+  "c15": {
+   "en": "Don’t Close the Doors!",
+   "ar": "ما تقفلوش الأبواب!",
+   "ref": "Acts 15:1–35",
+   "refAr": "أعمال 15: 1–35"
+  },
+  "c15b": {
+   "en": "More Open Doors",
+   "ar": "أبواب مفتوحة أكتر",
+   "ref": "Acts 15:36—16:40",
+   "refAr": "أعمال 15: 36 – 16: 40"
+  },
+  "c17": {
+   "en": "Responding to God’s Word",
+   "ar": "الرد على كلمة ربنا",
+   "ref": "Acts 17",
+   "refAr": "أعمال 17"
+  },
+  "c18": {
+   "en": "It’s Always Too Soon to Quit",
+   "ar": "دايمًا بدري قوي إنك تستسلم",
+   "ref": "Acts 18:1–22",
+   "refAr": "أعمال 18: 1–22"
+  },
+  "c19": {
+   "en": "Excitement in Ephesus",
+   "ar": "إثارة في أفسس",
+   "ref": "Acts 18:23—19:41",
+   "refAr": "أعمال 18: 23 – 19: 41"
+  },
+  "c20": {
+   "en": "A Minister’s Farewell",
+   "ar": "وداع خادم",
+   "ref": "Acts 20",
+   "refAr": "أعمال 20"
+  },
+  "c21": {
+   "en": "The Misunderstood Missionary",
+   "ar": "المرسل اللي محدش فهمه",
+   "ref": "Acts 21:1—22:29",
+   "refAr": "أعمال 21: 1 – 22: 29"
+  },
+  "c23": {
+   "en": "Paul the Prisoner",
+   "ar": "بولس الأسير",
+   "ref": "Acts 22:30—23:35",
+   "refAr": "أعمال 22: 30 – 23: 35"
+  },
+  "c24": {
+   "en": "Paul the Witness",
+   "ar": "بولس الشاهد",
+   "ref": "Acts 24",
+   "refAr": "أعمال 24"
+  },
+  "c25": {
+   "en": "Paul the Defender",
+   "ar": "بولس المدافع",
+   "ref": "Acts 25—26",
+   "refAr": "أعمال 25–26"
+  },
+  "c27": {
+   "en": "Paul Arrives in Rome",
+   "ar": "بولس بيوصل روما",
+   "ref": "Acts 27—28",
+   "refAr": "أعمال 27–28"
+  }
+ },
+ "m": {
+  "ant1": {
+   "sec": "Antioch in Syria—Decision (13:1–5)",
+   "secAr": "أنطاكية سوريا: القرار",
+   "q": "The gospel was on the move!",
+   "qAr": "الإنجيل كان بيتحرّك!",
+   "sum": "Wiersbe sees Antioch becoming the new centre of the work, and Paul the new leader. The Spirit called the men, and the local church confirmed the call and sent them.",
+   "sumAr": "ويرزبي شايف إن أنطاكية بقت المركز الجديد للخدمة، وبولس القائد الجديد. الروح هو اللي دعا، والكنيسة المحلية أكّدت الدعوة وبعتت.",
+   "life": "Is my church a sending church, and am I open to being sent?",
+   "lifeAr": "هل كنيستي كنيسة بتبعت، وأنا مستعد أتبعت؟"
+  },
+  "pap": {
+   "sec": "Paphos—Deception (13:6–12)",
+   "secAr": "بافوس: الخداع",
+   "q": "Satan comes along and sows a counterfeit",
+   "qAr": "الشيطان بييجي ويزرع حاجة مزيّفة",
+   "sum": "He reads Elymas through the parable of the wheat and the weeds: where God sows his true children, the enemy sows a counterfeit. The blindness was God's judgement, and it showed the governor that these men served the true God.",
+   "sumAr": "بيقرا قصة عليم من خلال مثل الحنطة والزوان: مكان ما ربنا يزرع أولاده الحقيقيين، العدو بيزرع تقليد مزيّف. العمى كان دينونة من ربنا، وورّى الوالي إن الرجالة دول بيخدموا الإله الحقيقي.",
+   "life": "Where do I see a counterfeit standing next to the real work of God?",
+   "lifeAr": "فين بشوف حاجة مزيّفة واقفة جنب شغل ربنا الحقيقي؟"
+  },
+  "per1": {
+   "sec": "Perga—Desertion (13:13)",
+   "secAr": "برجة: الانسحاب",
+   "q": "the light did not completely go out",
+   "qAr": "النور ما انطفاش خالص",
+   "sum": "Luke does not say why John Mark left. Wiersbe lists possible reasons (homesickness, Paul taking the lead from Barnabas, discomfort with Gentile believers, fear of danger) and notes that Mark was later restored and useful to Paul (2 Timothy 4:11). The reasons are his suggestions, not the text.",
+   "sumAr": "لوقا ما قالش ليه يوحنا مرقس مشي. ويرزبي بيذكر أسباب محتملة (الحنين للبيت، بولس بياخد القيادة من برنابا، عدم ارتياح مع المؤمنين من الأمم، الخوف من الخطر) وبيقول إن مرقس رجع بعدين وبقى نافع لبولس (2 تيموثاوس 4: 11). الأسباب دي اقتراحاته هو، مش كلام النص.",
+   "life": "Who around me has stumbled, and needs help to be restored?",
+   "lifeAr": "مين حواليّ وقع، ومحتاج مساعدة عشان يرجع؟"
+  },
+  "pis1": {
+   "sec": "Antioch in Pisidia—Disputation (13:14–52)",
+   "secAr": "أنطاكية بيسيدية: المجادلة",
+   "q": "It was the resurrection of Jesus Christ that was the crucial event",
+   "qAr": "قيامة يسوع المسيح هي الحدث الحاسم",
+   "sum": "He divides Paul's first recorded sermon into preparation (Israel's history up to John), declaration (Jesus died and God raised him) and application (forgiveness and justification that the law could not give). He sees God's choosing in verse 48 and the preacher's part in verse 49: both are needed.",
+   "sumAr": "بيقسّم أول عظة لبولس مكتوبة لتلات أجزاء: التمهيد (تاريخ إسرائيل لحد يوحنا)، والإعلان (يسوع مات وربنا أقامه)، والتطبيق (غفران وتبرير الناموس ما قدرش يدّيهم). وبيشوف اختيار ربنا في عدد 48 ودور الكارز في عدد 49: الاتنين لازمين.",
+   "life": "Do I rest my peace with God on the law, or on what Jesus has done?",
+   "lifeAr": "سلامي مع ربنا مبني على الناموس، ولا على اللي يسوع عمله؟"
+  },
+  "ico1": {
+   "sec": "Iconium—Division (14:1–7)",
+   "secAr": "إيقونية: الانقسام",
+   "q": "Faith is not based on miracles … but faith can be bolstered by miracles",
+   "qAr": "الإيمان مش مبني على المعجزات… لكن المعجزات ممكن تقوّيه",
+   "sum": "The signs and wonders were the apostles' credentials, but the important thing is the word of God's grace. When the danger became real, they did not stay to be stoned; they moved on and kept preaching.",
+   "sumAr": "الآيات والعجايب كانت أوراق اعتماد الرسل، لكن الأهم هو كلمة نعمة ربنا. ولما الخطر بقى حقيقي، ما قعدوش يترجموا؛ مشيوا وفضلوا يبشّروا.",
+   "life": "Is my faith resting on signs, or on the word of his grace?",
+   "lifeAr": "إيماني مسنود على الآيات، ولا على كلمة نعمته؟"
+  },
+  "lys1": {
+   "sec": "Lystra—Delusion (14:8–20)",
+   "secAr": "لسترة: الضلال",
+   "q": "Miracles by themselves do not produce either conviction or faith.",
+   "qAr": "المعجزات لوحدها ما بتنتجش لا تبكيت ولا إيمان.",
+   "sum": "He traces four responses: the lame man trusts the word, the crowd turns the miracle into its own mythology, the apostles refuse the worship, and the new believers stand by Paul after the stoning. Whether Paul actually died, the text does not say.",
+   "sumAr": "بيتابع أربع ردود فعل: الراجل المشلول صدّق الكلمة، والجموع حوّلت المعجزة لأساطيرها، والرسل رفضوا العبادة، والمؤمنين الجداد وقفوا جنب بولس بعد الرجم. وهل بولس مات فعلًا؟ النص ما بيقولش.",
+   "life": "When people praise me, do I point them to the living God?",
+   "lifeAr": "لما الناس تمدحني، بوجّههم للإله الحي؟"
+  },
+  "ant2": {
+   "sec": "Antioch in Syria—Declaration (14:21–28)",
+   "secAr": "أنطاكية سوريا: الإعلان",
+   "q": "That door is still open, to Jews and Gentiles alike",
+   "qAr": "الباب ده لسه مفتوح، لليهود والأمم كمان",
+   "sum": "On the way home they made disciples, strengthened them, appointed leaders, and then reported to the church that sent them. He draws out Paul's pattern: key cities, a different starting point for Jews and Gentiles, local churches, and honest teaching that the Christian life is not easy.",
+   "sumAr": "في طريق الرجوع تلمذوا ناس، وشدّدوهم، وعيّنوا قادة، وبعدين حكوا للكنيسة اللي بعتتهم. وبيطلّع منها طريقة بولس: المدن الكبيرة، وبداية مختلفة مع اليهود ومع الأمم، والكنايس المحلية، وتعليم صادق إن الحياة المسيحية مش سهلة.",
+   "life": "Which open door is in front of me this week?",
+   "lifeAr": "أنهي باب مفتوح قدامي الأسبوع ده؟"
+  },
+  "dam1": {
+   "ch": "c9",
+   "sec": "He Met Jesus Christ (9:1–9) · He Met Ananias (9:10–19)",
+   "secAr": "قابل يسوع المسيح · قابل حنانيا",
+   "q": "Saul was out to arrest others when the Lord arrested him.",
+   "qAr": "شاول كان طالع يقبض على غيره، لما الرب قبض عليه.",
+   "sum": "Wiersbe sees the persecutor become a preacher and the strict Pharisee become the great preacher of grace. He notes that the men with Saul saw the light but not the Lord, and that God used an ordinary disciple, Ananias, at the turning point.",
+   "sumAr": "ويرزبي شايف المضطهِد بيبقى كارز، والفريسي المتشدد بيبقى أعظم مبشّر بالنعمة. وبيلاحظ إن اللي كانوا مع شاول شافوا النور لكن ما شافوش الرب، وإن ربنا استخدم تلميذ عادي، حنانيا، في نقطة التحول.",
+   "life": "Who is my Ananias, and could I be one for someone else?",
+   "lifeAr": "مين حنانيا في حياتي، وأقدر أكون حنانيا لحد تاني؟"
+  },
+  "dam2": {
+   "ch": "c9",
+   "sec": "He Met the Opposition (9:20–25)",
+   "secAr": "قابل المقاومة",
+   "q": "what it meant to be the hunted instead of the hunter",
+   "qAr": "يعني إيه تبقى المطارَد بدل ما تكون الصياد",
+   "sum": "He places the time in Arabia within these verses, and stresses that Saul received his message from the Lord, not from the apostles. The escape in a basket was the start of the great things he would suffer for Christ’s name.",
+   "sumAr": "بيحط فترة العربية جوه الآيات دي، وبيأكد إن شاول خد رسالته من الرب مش من الرسل. والهروب في الزنبيل كان أول الحاجات الكبيرة اللي هيتألمها عشان اسم المسيح.",
+   "life": "Am I ready for faithfulness to cost me something?",
+   "lifeAr": "أنا مستعد إن الأمانة تكلّفني حاجة؟"
+  },
+  "jer2": {
+   "ch": "c9",
+   "sec": "He Met the Jerusalem Believers (9:26–31)",
+   "secAr": "قابل المؤمنين في أورشليم",
+   "q": "This was just the nature of the man",
+   "qAr": "ده كان ببساطة طبع الراجل",
+   "sum": "Wiersbe sees no hidden motive in Barnabas taking Saul to the apostles: encouraging others was simply who he was. He explains that Luke uses apostles here in the wider sense of church leaders, so Acts and Galatians agree.",
+   "sumAr": "ويرزبي مش شايف أي دافع خفي ورا إن برنابا خد شاول للرسل: تشجيع الناس كان ببساطة طبعه. وبيشرح إن لوقا بيستخدم كلمة الرسل هنا بمعنى أوسع، قادة الكنيسة، فالأعمال وغلاطية متفقين.",
+   "life": "Is there someone people are wary of that I could stand beside?",
+   "lifeAr": "فيه حد الناس خايفة منه، أقدر أقف جنبه؟"
+  },
+  "ant0": {
+   "ch": "c11",
+   "sec": "They Encouraged the Gentiles (11:19–26)",
+   "secAr": "شجّعوا الأمم",
+   "q": "New Christians and new churches need people like Barnabas to encourage them",
+   "qAr": "المسيحيين الجداد والكنايس الجديدة محتاجين ناس زي برنابا يشجّعوهم",
+   "sum": "He draws a portrait of Barnabas from Acts 11:24: a good man, full of the Spirit and of faith. Barnabas rejoiced at God’s grace instead of looking for faults, taught the believers to cling to the Lord, and went to find Saul to share the work.",
+   "sumAr": "بيرسم صورة لبرنابا من أعمال 11: 24: راجل صالح، مليان من الروح والإيمان. برنابا فرح بنعمة ربنا بدل ما يدوّر على غلطات، وعلّم المؤمنين يثبتوا في الرب، وراح يدوّر على شاول يشاركه في الشغل.",
+   "life": "When I see God at work in a new place, do I rejoice or criticise?",
+   "lifeAr": "لما أشوف ربنا شغّال في مكان جديد، بفرح ولا بنتقد؟"
+  },
+  "jer3": {
+   "ch": "c11",
+   "sec": "They Received Help from the Gentiles (11:27–30)",
+   "secAr": "خدوا مساعدة من الأمم",
+   "q": "The purpose of true prophecy is not to satisfy our curiosity about the future",
+   "qAr": "هدف النبوة الحقيقية مش إنها تشبع فضولنا عن المستقبل",
+   "sum": "Wiersbe notes that the famine came in the reign of Claudius. The believers could not stop it, but they could send help. Those who had received spiritual blessing from Jerusalem now gave back from their possessions.",
+   "sumAr": "ويرزبي بيلاحظ إن المجاعة جت أيام كلوديوس. المؤمنين ما كانوش يقدروا يوقفوها، لكن قدروا يبعتوا مساعدة. واللي خدوا بركة روحية من أورشليم، رجّعوا من اللي عندهم.",
+   "life": "Whom have I been blessed by, and how can I give back?",
+   "lifeAr": "مين اتباركت بيه، وأقدر أردّ له إزاي؟"
+  },
+  "ant3": {
+   "ch": "c15",
+   "sec": "The Dispute (15:1–5)",
+   "secAr": "الخلاف",
+   "q": "salvation is wholly by God’s grace, through faith in Christ, plus nothing!",
+   "qAr": "الخلاص بالكامل بنعمة ربنا، بالإيمان بالمسيح، ومفيش حاجة زيادة!",
+   "sum": "He sees two issues at stake: the gospel itself, and the church’s mission to the Gentiles. Anyone who says you must join our group or keep our rules to be saved is adding to the gospel, and that is why Paul wrote Galatians.",
+   "sumAr": "بيشوف قضيتين في الموضوع: الإنجيل نفسه، وإرسالية الكنيسة للأمم. أي حد يقول لازم تنضم لجماعتنا أو تحفظ قواعدنا عشان تخلص بيزوّد على الإنجيل، وده السبب إن بولس كتب غلاطية.",
+   "life": "Am I adding anything, even quietly, to faith in Christ?",
+   "lifeAr": "أنا بزوّد حاجة، ولو في السر، على الإيمان بالمسيح؟"
+  },
+  "jer4": {
+   "ch": "c15",
+   "sec": "The Defense (15:6–18) · The Decision (15:19–35)",
+   "secAr": "الدفاع · القرار",
+   "q": "But all doctrine must lead to duty",
+   "qAr": "لكن كل تعليم لازم يقود لواجب",
+   "sum": "Wiersbe reads Galatians 2 as the private and public meetings of this same council. Jews and Gentiles are saved the same way, by faith. The letter then asked the Gentile believers to avoid idolatry and immorality, and to show love to Jewish believers in matters of food.",
+   "sumAr": "ويرزبي بيقرا غلاطية 2 على إنها الاجتماعات الخاصة والعامة لنفس المجمع ده. اليهود والأمم بيخلصوا بنفس الطريقة، بالإيمان. والجواب بعد كده طلب من المؤمنين الأمم يبعدوا عن الوثنية والنجاسة، ويحبّوا المؤمنين اليهود في موضوع الأكل.",
+   "life": "Which truth I believe still needs to become something I do?",
+   "lifeAr": "أنهي حقيقة بآمن بيها لسه محتاجة تبقى حاجة بعملها؟"
+  },
+  "ant5": {
+   "ch": "c15b",
+   "sec": "A New Partner (15:36–41)",
+   "secAr": "شريك جديد",
+   "q": "yet God is able to overrule them",
+   "qAr": "لكن ربنا يقدر يسود عليها",
+   "sum": "He notes that the two men who had just helped bring unity to the church could not settle their own disagreement. Barnabas, Mark’s cousin, wanted to give him a second chance. Wiersbe sees God using the split to send out two teams.",
+   "sumAr": "بيلاحظ إن الراجلين اللي لسه ساعدوا الكنيسة تتوحد ما قدروش يحلّوا خلافهم. برنابا، ابن عم مرقس، كان عايز يدّيه فرصة تانية. وويرزبي شايف إن ربنا استخدم الانقسام عشان يطلع فريقين.",
+   "life": "Where do I need to trust God with a conflict I cannot fix?",
+   "lifeAr": "فين محتاج أسلّم لربنا خلاف مش قادر أحلّه؟"
+  },
+  "lys3": {
+   "ch": "c15b",
+   "sec": "A New Helper (16:1–5)",
+   "secAr": "مساعد جديد",
+   "q": "the enlistment of Timothy to replace John Mark",
+   "qAr": "انضمام تيموثاوس مكان يوحنا مرقس",
+   "sum": "Wiersbe thinks Timothy was probably converted on Paul’s first visit to Lystra, prepared by the faith of his mother and grandmother. Circumcising him was not about salvation, but about removing a barrier to his service among Jews.",
+   "sumAr": "ويرزبي شايف إن تيموثاوس غالبًا آمن في زيارة بولس الأولى للسترة، وإيمان أمه وجدته كان مجهّز الطريق. وختانه ما كانش عشان الخلاص، لكن عشان يشيل عائق قدام خدمته وسط اليهود.",
+   "life": "Who is the young believer I could invest in?",
+   "lifeAr": "مين المؤمن الصغير اللي أقدر أستثمر فيه؟"
+  },
+  "gal1": {
+   "ch": "c15b",
+   "sec": "A New Vision (16:6–40)",
+   "secAr": "رؤيا جديدة",
+   "q": "In His sovereign grace, God led Paul west into Europe, not east into Asia.",
+   "qAr": "بنعمته وسلطانه، ربنا قاد بولس غرب لأوروبا، مش شرق لأسيا.",
+   "sum": "Closed doors must have surprised Paul, Wiersbe says, and even apostles were not always clear about God’s will. God planned for Asia to hear later, and meanwhile led the team to Troas, where Luke joined them.",
+   "sumAr": "ويرزبي بيقول إن الأبواب المقفولة أكيد فاجئت بولس، وحتى الرسل ما كانوش دايمًا واضح لهم مشيئة ربنا. ربنا كان مخطط إن أسيا تسمع بعدين، وفي الوقت ده قاد الفريق لترواس، اللي فيها لوقا انضم لهم.",
+   "life": "Which closed door might be God leading me somewhere better?",
+   "lifeAr": "أنهي باب مقفول ممكن يكون ربنا بيقودني لحاجة أحسن؟"
+  },
+  "phi1": {
+   "ch": "c15b",
+   "sec": "A New Vision (16:6–40)",
+   "secAr": "رؤيا جديدة",
+   "q": "No sooner are lost people saved than Satan begins to hinder the work.",
+   "qAr": "أول ما الناس الضايعة تخلص، الشيطان بيبتدي يعطّل الشغل.",
+   "sum": "He describes Philippi as a series of doors God opened: Lydia’s heart, then the prison doors. Paul refused a testimony from a demon, even a true one. Wiersbe sees Paul using his citizenship to protect the young church, not himself.",
+   "sumAr": "بيوصف فيلبي على إنها أبواب ربنا فتحها: قلب ليدية، وبعدين أبواب السجن. بولس رفض شهادة من شيطان، حتى لو صح. وويرزبي شايف إن بولس استخدم جنسيته الرومانية عشان يحمي الكنيسة الصغيرة، مش نفسه.",
+   "life": "Can I praise God at midnight, before the doors open?",
+   "lifeAr": "أقدر أسبّح ربنا في نص الليل، قبل ما الأبواب تتفتح؟"
+  },
+  "the": {
+   "ch": "c17",
+   "sec": "Thessalonica—Resisting the Word (17:1–9)",
+   "secAr": "تسالونيكي: مقاومة الكلمة",
+   "q": "It was Paul’s policy to minister in the larger cities",
+   "qAr": "كانت سياسة بولس إنه يخدم في المدن الكبيرة",
+   "sum": "Thessalonica was the capital of Macedonia and a centre of trade. Wiersbe notes that Paul reasoned from the Scriptures, explained them, and proclaimed Jesus, and that the jealous opposition still could not stop the word from spreading.",
+   "sumAr": "تسالونيكي كانت عاصمة مكدونية ومركز تجارة. ويرزبي بيلاحظ إن بولس حاور من الكتب، وشرحها، ونادى بيسوع، وإن المقاومة اللي من الغيرة ما قدرتش توقف انتشار الكلمة.",
+   "life": "Do I reason from the Scriptures when I speak about Jesus?",
+   "lifeAr": "أنا بتكلم عن يسوع من الكتاب؟"
+  },
+  "ber": {
+   "ch": "c17",
+   "sec": "Berea—Receiving the Word (17:10–15)",
+   "secAr": "بيرية: قبول الكلمة",
+   "q": "these “noble Bereans” must have really encouraged his heart",
+   "qAr": "البيريين الشرفاء دول أكيد شجّعوا قلبه جدًا",
+   "sum": "Wiersbe holds up the Bereans as an example: they studied the Scriptures daily, discussed them, and tested the message they heard. Many believed, among them Sopater, who later travelled with Paul.",
+   "sumAr": "ويرزبي بيقدّم أهل بيرية كمثال: كانوا بيدرسوا الكتب كل يوم، ويتناقشوا فيها، ويختبروا الكلام اللي بيسمعوه. وكتير آمنوا، منهم سوباترس اللي سافر مع بولس بعد كده.",
+   "life": "Do I check what I hear against the Bible, every day?",
+   "lifeAr": "أنا بختبر اللي بسمعه بالكتاب، كل يوم؟"
+  },
+  "ath": {
+   "ch": "c17",
+   "sec": "Athens—Ridiculing the Word (17:16–34)",
+   "secAr": "أثينا: التريقة على الكلمة",
+   "q": "Like Paul, we must have open eyes and broken hearts.",
+   "qAr": "زي بولس، لازم يبقى لنا عيون مفتوحة وقلوب منكسرة.",
+   "sum": "Paul came to Athens as a soul winner, not a sightseer. Wiersbe walks through the sermon: God is the Creator, the Sustainer and the Judge, and the resurrection of Jesus is the proof. Some mocked, some delayed, and some believed.",
+   "sumAr": "بولس جه أثينا عشان يربح نفوس، مش سايح. ويرزبي بيمشي في العظة: ربنا هو الخالق، والحافظ، والديّان، وقيامة يسوع هي الدليل. ناس اتريقت، وناس أجّلت، وناس آمنت.",
+   "life": "When I walk through my city, what do I really see?",
+   "lifeAr": "لما بمشي في مدينتي، بشوف إيه بجد؟"
+  },
+  "cor1": {
+   "ch": "c18",
+   "sec": "Devoted Helpers (18:1–5) · Opposition (18:6–8) · The Word of Assurance (18:9–17)",
+   "secAr": "مساعدين أمناء · مقاومة · كلمة طمأنينة",
+   "q": "It is just like our Lord to speak to us when we need Him",
+   "qAr": "ده طبع ربنا، إنه يكلّمنا لما نكون محتاجينه",
+   "sum": "Wiersbe lists what kept Paul going in a hard city: friends who worked beside him, the arrival of Silas and Timothy, and the Lord’s own word in the night, do not be afraid. He thinks Paul may have been thinking of leaving when the vision came.",
+   "sumAr": "ويرزبي بيعدّد اللي خلّى بولس يكمّل في مدينة صعبة: أصحاب اشتغلوا جنبه، ووصول سيلا وتيموثاوس، وكلمة الرب نفسه بالليل: ما تخافش. وشايف إن بولس يمكن كان بيفكر يمشي لما الرؤيا جت.",
+   "life": "What word from the Lord do I need to hold on to tonight?",
+   "lifeAr": "أنهي كلمة من الرب محتاج أتمسك بيها الليلة؟"
+  },
+  "eph1": {
+   "ch": "c18",
+   "sec": "God’s Will (18:18–22)",
+   "secAr": "مشيئة ربنا",
+   "q": "“If God will” (Acts 18:21) was more than a religious slogan with Paul",
+   "qAr": "إن شاء الله ما كانتش مجرد شعار ديني عند بولس",
+   "sum": "Knowing and doing God’s will was one of the strengths of Paul’s life, Wiersbe says. He reads the vow at Cenchrea as a voluntary Nazirite vow, not a step back from grace.",
+   "sumAr": "ويرزبي بيقول إن معرفة مشيئة ربنا وعملها كانت من نقط القوة في حياة بولس. وبيقرا النذر في كنخريا على إنه نذر نذير تطوعي، مش رجوع عن النعمة.",
+   "life": "Do my plans leave room for God to say no?",
+   "lifeAr": "خططي سايبة مكان إن ربنا يقول لأ؟"
+  },
+  "eph2": {
+   "ch": "c19",
+   "sec": "Twelve Men with an Inconsistent Witness (19:1–10) · Seven Men with Inadequate Power (19:11–20) · A Mob of Indignant Citizens (19:21–41)",
+   "secAr": "اتناشر راجل بشهادة ناقصة · سبع رجالة بقوة ناقصة · جمع من مواطنين غضبانين",
+   "q": "The enemy had been repeatedly defeated throughout Paul’s three years of ministry in Ephesus.",
+   "qAr": "العدو اتهزم مرة ورا مرة طول تلات سنين خدمة بولس في أفسس.",
+   "sum": "Wiersbe groups Ephesus around three crowds: twelve men who knew only John’s baptism, seven sons of Sceva who tried to use Jesus’ name without knowing him, and a mob stirred up by men who made money from idols. Paul did not picket the temple; he taught the truth daily.",
+   "sumAr": "ويرزبي بيرتّب أفسس حوالين تلات مجموعات: اتناشر راجل كانوا يعرفوا معمودية يوحنا بس، وسبع ولاد لسكاوا حاولوا يستخدموا اسم يسوع من غير ما يعرفوه، وجمع هيّجه ناس بيكسبوا من الأوثان. بولس ما عملش مظاهرة ضد الهيكل؛ كان بيعلّم الحق كل يوم.",
+   "life": "Is my faith borrowed, or do I know Jesus myself?",
+   "lifeAr": "إيماني مستلف، ولا أنا عارف يسوع بنفسي؟"
+  },
+  "mac1": {
+   "ch": "c20",
+   "sec": "A Farewell Journey (20:1–5)",
+   "secAr": "رحلة وداع",
+   "q": "Paul was ready for another journey.",
+   "qAr": "بولس كان مستعد لرحلة كمان.",
+   "sum": "The care of all the churches was Paul’s greatest joy and heaviest burden. Wiersbe connects Acts with 2 Corinthians: Paul hoped to meet Titus at Troas, did not find him, and was finally comforted when they met in Macedonia.",
+   "sumAr": "الاهتمام بكل الكنايس كان أكبر فرحة لبولس وأتقل حمل عليه. ويرزبي بيربط الأعمال بكورنثوس التانية: بولس كان مستني يقابل تيطس في ترواس، وما لقاهوش، واتعزّى في الآخر لما اتقابلوا في مكدونية.",
+   "life": "Which church or friend should I go back and strengthen?",
+   "lifeAr": "أنهي كنيسة أو صاحب لازم أرجع أشدّده؟"
+  },
+  "tro2": {
+   "ch": "c20",
+   "sec": "A Farewell Service (20:6–12)",
+   "secAr": "خدمة وداع",
+   "q": "Paul must have rejoiced to have Luke, Titus, and Timothy at his side again.",
+   "qAr": "أكيد بولس فرح إن لوقا وتيطس وتيموثاوس جنبه تاني.",
+   "sum": "From this one service Wiersbe draws a picture of early worship: they met on the first day of the week, broke bread, and listened to the word. Eutychus fell, but God turned the scare into comfort.",
+   "sumAr": "من الخدمة دي ويرزبي بيرسم صورة للعبادة الأولى: كانوا بيجتمعوا أول الأسبوع، ويكسروا الخبز، ويسمعوا الكلمة. أفتيخوس وقع، لكن ربنا حوّل الخضة لتعزية.",
+   "life": "What does the Lord’s Day look like for me?",
+   "lifeAr": "يوم الرب شكله إيه عندي؟"
+  },
+  "mil": {
+   "ch": "c20",
+   "sec": "A Farewell Message (20:13–38)",
+   "secAr": "رسالة وداع",
+   "q": "A lesser man would have found some way to escape, but not Paul.",
+   "qAr": "راجل أقل كان هيلاقي طريقة يهرب، لكن مش بولس.",
+   "sum": "Wiersbe divides the message into three parts: a review of the past, a testimony about the present, and a warning about the future. He knew prison waited, yet he went on as a steward, a runner and a watchman, and warned the elders about wolves.",
+   "sumAr": "ويرزبي بيقسم الرسالة لتلات أجزاء: مراجعة للماضي، وشهادة عن الحاضر، وتحذير عن المستقبل. كان عارف إن السجن مستنيه، ومع ذلك كمّل كوكيل وعدّاء وحارس، وحذّر القسوس من الديابة.",
+   "life": "Am I finishing my race with joy?",
+   "lifeAr": "أنا بكمّل سعيي بفرح؟"
+  },
+  "cae3": {
+   "ch": "c21",
+   "sec": "Paul’s Friends Misunderstood His Plans (21:1–17)",
+   "secAr": "أصحاب بولس ما فهموش خططه",
+   "q": "so great was his love for them",
+   "qAr": "قد إيه كانت محبته ليهم كبيرة",
+   "sum": "Wiersbe reads the warnings at Tyre and Caesarea as the Spirit telling what would happen, while Paul’s friends added their own conclusion that he should not go. He presents this as one of three times Paul was misunderstood in these chapters.",
+   "sumAr": "ويرزبي بيقرا التحذيرات في صور وقيصرية على إن الروح بيقول اللي هيحصل، وأصحاب بولس زوّدوا استنتاجهم إنه ما يروحش. وبيقدّمها كواحدة من تلات مرات بولس اتفهم فيها غلط في الإصحاحات دي.",
+   "life": "Can I say, the Lord’s will be done, when I fear for someone?",
+   "lifeAr": "أقدر أقول لتكن مشيئة الرب، وأنا خايف على حد؟"
+  },
+  "jer7": [
+   {
+    "ch": "c21",
+    "sec": "His wonderful conversion (22:6–16)",
+    "secAr": "تحوّله العجيب",
+    "q": "In his testimony, Paul affirmed that Jesus of Nazareth was alive.",
+    "qAr": "في شهادته، بولس أكّد إن يسوع الناصري عايش.",
+    "sum": "Paul answered the false charges with his own story. The crowd knew the official claim that Jesus was an impostor whose body was stolen, and Paul, who once believed it, told them he had seen his glory and heard his voice.",
+    "sumAr": "بولس ردّ على التهم الكدب بقصته هو. الجمع كان عارف الكلام الرسمي إن يسوع كان نصّاب وجسمه اتسرق، وبولس، اللي كان مصدّق ده زمان، قال لهم إنه شاف مجده وسمع صوته.",
+    "life": "Could I tell my own story of meeting Jesus in a few minutes?",
+    "lifeAr": "أقدر أحكي قصة لقائي بيسوع في كام دقيقة؟"
+   },
+   {
+    "ch": "c23",
+    "sec": "Paul and the Jewish Council (22:30—23:10) · Paul and the Jewish Conspirators (23:12–35)",
+    "secAr": "بولس والمجلس اليهودي · بولس والمتآمرين اليهود",
+    "q": "Yet nobody seemed to know what Paul’s crimes were.",
+    "qAr": "ومع ذلك محدش كان باين إنه عارف جرايم بولس إيه.",
+    "sum": "Wiersbe follows the Roman commander’s problem: he had a prisoner but no charge. Through the council, the plot, and a nephew who overheard it, he sees God quietly fulfilling his plan to get Paul to Rome.",
+    "sumAr": "ويرزبي بيمشي ورا مشكلة القائد الروماني: عنده مسجون ومفيش تهمة. ومن خلال المجلس، والمؤامرة، وابن الأخت اللي سمعها، شايف ربنا بهدوء بيتمّم خطته عشان يوصّل بولس لروما.",
+    "life": "Where might God be working through ordinary people around me?",
+    "lifeAr": "فين ممكن ربنا يكون شغّال من خلال ناس عاديين حواليّ؟"
+   }
+  ],
+  "cae4": [
+   {
+    "ch": "c24",
+    "sec": "Tertullus: False Accusations (24:1–9) · Paul: Faithful Answers (24:10–21) · Felix: Foolish Attitudes (24:22–27)",
+    "secAr": "ترتلس: اتهامات كدب · بولس: ردود أمينة · فيلكس: مواقف غبية",
+    "q": "He saw the light, but he preferred to live in the darkness.",
+    "qAr": "شاف النور، لكنه فضّل يعيش في الضلمة.",
+    "sum": "Wiersbe follows three men: a flattering lawyer, an apostle with a clear conscience, and a governor who knew the Way well but kept putting off his decision, hoping for a bribe.",
+    "sumAr": "ويرزبي بيتابع تلات رجالة: محامي بيتملّق، ورسول ضميره نضيف، ووالي عارف الطريق كويس لكن فضل يأجّل قراره، مستني رشوة.",
+    "life": "Is there a decision about God I keep postponing?",
+    "lifeAr": "فيه قرار من ناحية ربنا بفضل أأجّله؟"
+   },
+   {
+    "ch": "c25",
+    "sec": "Conciliation: Festus and the Jewish Leaders (25:1–12) · Consultation: Festus and Agrippa (25:13–22)",
+    "secAr": "تهدئة: فستوس وقادة اليهود · مشورة: فستوس وأغريباس",
+    "q": "“Kill Paul!” had been the cry of the unbelieving Jews",
+    "qAr": "اقتلوا بولس! كانت صرخة اليهود اللي ما آمنوش",
+    "sum": "Two years later the leaders still wanted Paul dead, and now it was the council itself plotting. Wiersbe notes that the Lord had promised to take Paul to Rome, and the appeal to Caesar was the road there.",
+    "sumAr": "بعد سنتين القادة كانوا لسه عايزين يقتلوا بولس، والمرة دي المجلس نفسه هو اللي بيتآمر. ويرزبي بيلاحظ إن الرب كان وعد يوصّل بولس لروما، والرفع لقيصر كان هو الطريق.",
+    "life": "Which promise of God do I need to stand on while I wait?",
+    "lifeAr": "أنهي وعد من ربنا محتاج أقف عليه وأنا مستني؟"
+   }
+  ],
+  "fai": {
+   "ch": "c27",
+   "sec": "Paul the Counselor (27:1–20)",
+   "secAr": "بولس المشير",
+   "q": "How Paul must have thanked God for his faithful friends",
+   "qAr": "قد إيه بولس أكيد شكر ربنا على أصحابه الأمناء",
+   "sum": "Wiersbe sees Paul in four roles on the voyage, and here he is the counsellor. He thanks God for Luke and Aristarchus, who gave up their freedom to travel with him, and notes that the experts trusted the pilot over God’s servant.",
+   "sumAr": "ويرزبي شايف بولس في أربع أدوار في السفرية، وهنا هو المشير. بيشكر ربنا على لوقا وأرسترخس اللي سابوا حريتهم عشان يسافروا معاه، وبيلاحظ إن الخبرا صدّقوا الريّس أكتر من خادم ربنا.",
+   "life": "Who are the faithful friends God has put beside me?",
+   "lifeAr": "مين الأصحاب الأمناء اللي ربنا حطّهم جنبي؟"
+  },
+  "cau": {
+   "ch": "c27",
+   "sec": "Paul the Encourager (27:21–44)",
+   "secAr": "بولس المشجّع",
+   "q": "Consider Paul’s four ministries of encouragement to the passengers and crew.",
+   "qAr": "شوف أربع خدمات تشجيع عملها بولس للركاب والبحّارة.",
+   "sum": "The prisoner became the captain. Wiersbe counts four ways Paul encouraged everyone: he shared God’s word, he warned the soldiers, he gave thanks and ate in front of them, and God spared all for his sake.",
+   "sumAr": "المسجون بقى هو القائد. ويرزبي بيعدّ أربع طرق بولس شجّع بيها الكل: قال لهم كلمة ربنا، وحذّر العساكر، وشكر وأكل قدامهم، وربنا نجّى الكل عشانه.",
+   "life": "Who around me needs courage from God’s word today?",
+   "lifeAr": "مين حواليّ محتاج شجاعة من كلمة ربنا النهارده؟"
+  },
+  "mal": {
+   "ch": "c27",
+   "sec": "Paul the Helper (28:1–10)",
+   "secAr": "بولس المساعد",
+   "q": "No task is too small for the servant of God",
+   "qAr": "مفيش شغلانة صغيرة قوي على خادم ربنا",
+   "sum": "After all he had done, Paul could have asked to be served. Instead he gathered sticks for the fire. Wiersbe sees the viper as Satan’s attack turned into an open door, and the healings as Paul helping the people who had helped them.",
+   "sumAr": "بعد كل اللي عمله، بولس كان ممكن يطلب حد يخدمه. لكنه لمّ قش للنار. وويرزبي شايف الأفعى هجوم من الشيطان اتحوّل لباب مفتوح، والشفا مساعدة من بولس للناس اللي ساعدوهم.",
+   "life": "What small task could I take on today to serve others?",
+   "lifeAr": "أنهي شغلانة صغيرة أقدر أعملها النهارده أخدم بيها غيري؟"
+  },
+  "rom": {
+   "ch": "c27",
+   "sec": "Paul the Preacher (28:11–31)",
+   "secAr": "بولس الكارز",
+   "q": "Paul’s greatest concern was his witness to the Jews in Rome.",
+   "qAr": "أكبر هم عند بولس كان شهادته لليهود في روما.",
+   "sum": "Wiersbe notes that the gospel moved from Jerusalem to Rome, from the Jews to the Gentiles, which is a major theme of Acts. He holds that Paul wrote Philippians, Ephesians, Colossians and Philemon during these two years, chained to guards who heard him preach.",
+   "sumAr": "ويرزبي بيلاحظ إن الإنجيل اتنقل من أورشليم لروما، ومن اليهود للأمم، ودي فكرة أساسية في سفر الأعمال. وشايف إن بولس كتب فيلبي وأفسس وكولوسي وفليمون في السنتين دول، وهو مربوط في عساكر بيسمعوه وهو بيكرز.",
+   "life": "Where am I chained, and who is listening?",
+   "lifeAr": "أنا مربوط فين، ومين اللي سامعني؟"
+  },
+  "rom1": {
+   "ch": "c27",
+   "sec": "Paul the Preacher (28:11–31)",
+   "secAr": "بولس الكارز",
+   "q": "He expected to be released",
+   "qAr": "كان مستني يتطلق",
+   "sum": "Wiersbe believes Paul was released, perhaps travelled as far as Spain, and wrote to Timothy and Titus during AD 63 to 66 or 67. This is his view; Scripture does not describe a release.",
+   "sumAr": "ويرزبي شايف إن بولس اتطلق، ويمكن سافر لحد إسبانيا، وكتب لتيموثاوس وتيطس بين 63 و66 أو 67 م. ده رأيه؛ الكتاب ما بيوصفش إطلاق.",
+   "life": "Do I hold my plans with open hands?",
+   "lifeAr": "أنا ماسك خططي بإيد مفتوحة؟"
+  },
+  "rom2": {
+   "ch": "c27",
+   "sec": "Paul the Preacher (28:11–31)",
+   "secAr": "بولس الكارز",
+   "q": "Winter was coming, and he asked Timothy to bring him his cloak",
+   "qAr": "الشتا كان جاي، وطلب من تيموثاوس يجيب له الرداء",
+   "sum": "Wiersbe describes a second, harsher imprisonment around AD 67: a prison, not a house, and many friends gone. He notes the tradition, from outside Scripture, that Paul was beheaded at Rome in AD 67 or 68.",
+   "sumAr": "ويرزبي بيوصف سجن تاني أصعب حوالي 67 م: سجن مش بيت، وأصحاب كتير مشيوا. وبيذكر التقليد، من برّه الكتاب، إن بولس اتقطعت راسه في روما سنة 67 أو 68 م.",
+   "life": "When friends fail, do I still know the Lord stands with me?",
+   "lifeAr": "لما الأصحاب يخذلوني، لسه عارف إن الرب واقف معايا؟"
+  }
+ }
+}

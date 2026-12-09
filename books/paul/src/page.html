@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="dark" data-map="terrain">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paul’s Journeys: An Animated Map of Acts</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&family=Montserrat:wght@400;600&family=Outfit:wght@300&family=Sora:wght@600&display=swap">
+<style>
+/*@css*/
+</style>
+</head>
+<body>
+<nav class="bar" aria-label="Settings">
+  <div class="wrap">
+    <a class="brand" id="brand" href="/"></a>
+    <span class="sp"></span>
+    <div class="seg" role="group" id="style-seg"><button id="s-terrain" aria-pressed="true"></button><button id="s-clean" aria-pressed="false"></button></div>
+    <button class="ghost" id="lang"></button>
+    <button class="ghost" id="theme"></button>
+  </div>
+</nav>
+<main>
+  <section class="stage" id="stage">
+    <div class="mapbox" id="mapbox">
+      <svg id="map" aria-hidden="true"></svg>
+      <div class="pins" id="pins"></div>
+      <div class="head" id="head"></div>
+      <div class="ctrl" id="ctrl"></div>
+    </div>
+    <aside class="card" id="card" aria-live="polite"></aside>
+  </section>
+  <div class="wrap"><div class="parts" id="parts" role="tablist"></div></div>
+  <div class="wrap" id="story"></div>
+  <div class="wrap"><footer id="foot"></footer></div>
+</main>
+<script>
+/*@script*/
+</script>
+</body>
+</html>

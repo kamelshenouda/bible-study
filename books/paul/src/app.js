@@ -1,0 +1,396 @@
+/* Paul's Journeys: animated map of Acts. Data globals: PLACES, COUNTRIES, PARTS, LETTERS, BASE, VD, WB, AR (with AR.parts). */
+const $=s=>document.querySelector(s);
+const ENV=`<svg class="env" viewBox="0 0 14 10" aria-hidden="true"><rect x=".7" y=".7" width="12.6" height="8.6" rx="1.4"/><path d="M1.2 1.6 7 5.8l5.8-4.2"/></svg>`;
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");
+/*@strings*/
+const store={get:k=>{try{return localStorage.getItem("paul-"+k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem("paul-"+k,v)}catch(e){}}};
+let lang=store.get("lang")||"en",theme=store.get("theme")||"dark",look=store.get("map")||"terrain";
+let U=EN;
+const isAr=()=>lang==="ar";
+const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const desk=()=>innerWidth>900;
+
+/* ---------- projection: Mercator in degrees (x = longitude, y = -mercator latitude) ---------- */
+const my=lat=>-(180/Math.PI)*Math.log(Math.tan(Math.PI/4+lat*Math.PI/360));
+const XY=id=>[PLACES[id].lon,my(PLACES[id].lat)];
+
+/* ---------- references and Bible.com links ---------- */
+function ref(code){
+  const m=code.match(/^(\w+) (\d+)(?::(\d+)(?:-(\d+)(?::(\d+))?)?)?$/);
+  const [,bk,ch,v1,v2,v3]=m;
+  let num=ch+(v1?":"+v1:"");
+  if(v3)num+="–"+v2+":"+v3;else if(v2)num+="–"+v2;
+  const tail=bk+"."+ch+(v1&&!v3?"."+v1+(v2?"-"+v2:""):"");
+  const name=U.books[bk]||bk;
+  return {label:`${name} <span dir="ltr">${num}</span>`,plain:name+" "+num,
+    nlt:"https://www.bible.com/bible/116/"+tail+".NLT",avd:"https://www.bible.com/bible/13/"+tail+".AVD"};
+}
+function sceneRef(code){
+  const r=ref(code);
+  return `<p class="sref">${r.label} · <a href="${r.nlt}" target="_blank" rel="noopener" data-nlt="${code}">NLT</a> · <a href="${r.avd}" target="_blank" rel="noopener" data-avd="${code}">AVD</a></p>`;
+}
+
+/* ---------- localisation ---------- */
+function partL(p){
+  if(!isAr())return p;
+  const a=AR.parts[p.id]||{};
+  return {...p,title:a.title||p.title,date:a.date||p.date,with:a.with||p.with,intro:a.intro||p.intro,
+    stops:p.stops&&p.stops.map(s=>({...s,scenes:s.scenes&&s.scenes.map((sc,i)=>({r:sc.r,t:a.stops[s.id][i][0],b:a.stops[s.id][i][1]}))}))};
+}
+const pname=id=>isAr()?PLACES[id].ar:PLACES[id].en;
+const pmod=id=>isAr()?PLACES[id].modAr:PLACES[id].mod;
+
+/* ---------- state ---------- */
+let part=PARTS.find(p=>p.id===store.get("part")&&!p.soon)||PARTS[0],P=partL(part),cur=0,playing=false,timer=null,started=false;
+let vb={x:28,y:-42,w:10,h:6},anim=null;
+
+/* ---------- map ---------- */
+const svg=$("#map"),pinsEl=$("#pins"),box=$("#mapbox");
+const R=BASE.relief;
+svg.innerHTML=`<defs><linearGradient id="rg" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#7AF5E6"/><stop offset=".5" stop-color="#2EA8F5"/><stop offset="1" stop-color="#3D6CF2"/></linearGradient></defs>
+<image id="relief" x="${R.x0}" y="${R.y0}" width="${R.x1-R.x0}" height="${R.y1-R.y0}" preserveAspectRatio="none"/>
+<path id="land" d="${BASE.countries.map(c=>c.d).join("")}"/>
+<g id="routes"></g>`;
+const routesEl=$("#routes"),land=$("#land"),reliefEl=$("#relief");
+let LEGS=[];
+function legPath(a,b,flip){
+  const [x1,y1]=XY(a),[x2,y2]=XY(b),dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy)||1;
+  const k=Math.max(L*.13,flip?.16:.05)*(flip?1:-1);
+  const mx=(x1+x2)/2-dy/L*k,my2=(y1+y2)/2+dx/L*k;
+  return `M${x1.toFixed(3)},${y1.toFixed(3)} Q${mx.toFixed(3)},${my2.toFixed(3)} ${x2.toFixed(3)},${y2.toFixed(3)}`;
+}
+function buildRoutes(){
+  routesEl.innerHTML="";LEGS=[];
+  if(!part.stops)return;
+  const seen=new Set();
+  const pts=part.stops.map(s=>XY(s.p));
+  const xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]);
+  const g=$("#rg");g.setAttribute("x1",Math.max(...xs));g.setAttribute("y1",Math.min(...ys));g.setAttribute("x2",Math.min(...xs));g.setAttribute("y2",Math.max(...ys));
+  for(let i=1;i<part.stops.length;i++){
+    const a=part.stops[i-1].p,b=part.stops[i].p,flip=seen.has(b+">"+a);seen.add(a+">"+b);
+    if(a===b){LEGS[i]=null;continue;}
+    const d=legPath(a,b,flip),ns="http://www.w3.org/2000/svg";
+    const p=document.createElementNS(ns,"path");p.setAttribute("d",d);p.setAttribute("class","leg "+part.stops[i].by+(flip?" via-back":""));routesEl.appendChild(p);
+    const L=p.getTotalLength();
+    LEGS[i]={el:p,L,by:part.stops[i].by,shown:false,done:false};
+  }
+}
+function showLegs(upto,animateLast){
+  for(let i=1;i<LEGS.length;i++){const l=LEGS[i];if(!l)continue;const want=i<=upto,an=animateLast&&i===upto&&!l.shown&&!RM;
+    l.shown=want;l.done=want&&!an;l.el.style.transition="none";
+    if(an){l.el.style.strokeDasharray=l.L+"px "+l.L+"px";l.el.style.strokeDashoffset=l.L+"px";l.el.getBoundingClientRect();
+      l.el.style.transition="stroke-dashoffset 1.3s cubic-bezier(.45,0,.2,1)";l.el.style.strokeDashoffset="0px";
+      clearTimeout(l.t);l.t=setTimeout(()=>{l.el.style.transition="none";l.done=true;strokes();},1350);}
+  }
+  strokes();
+}
+function strokes(){
+  const u=vb.w/box.clientWidth;
+  for(let i=1;i<LEGS.length;i++){const l=LEGS[i];if(!l)continue;l.el.style.strokeWidth=(l.by==="land"?2.8:l.by==="unk"?3.2:2.2)*u+"px";
+    if(!l.shown){l.el.style.strokeDasharray=l.L+"px "+l.L+"px";l.el.style.strokeDashoffset=l.L+"px";}
+    else if(l.done){l.el.style.strokeDasharray=l.by==="sea"?`${7*u}px ${6*u}px`:l.by==="unk"?`${.01*u}px ${7*u}px`:"none";l.el.style.strokeDashoffset="0px";}}
+  land.style.strokeWidth=.8*u+"px";
+}
+/* pins and country labels */
+let PINS=[];
+function buildPins(){
+  pinsEl.innerHTML="";PINS=[];
+  for(const c of COUNTRIES){const d=document.createElement("div");d.className="cty"+(c.sea?" sea":"");d.textContent=isAr()?c.ar:c.en;pinsEl.appendChild(d);PINS.push({el:d,xy:[c.lon,my(c.lat)]});}
+  const ids=part.stops?[...new Set(part.stops.map(s=>s.p))]:[];
+  const ctx=Object.keys(PLACES).filter(k=>PLACES[k].ctx&&!ids.includes(k));
+  for(const id of [...ctx,...ids]){
+    const p=PLACES[id],d=document.createElement("div");
+    d.className="pin"+(p.ctx&&!ids.includes(id)?" ctx":"")+(p.region?" region":"")+(part.stops&&ids.includes(id)&&part.stops.every(s=>s.p!==id||s.via)?" minor":"");d.dataset.p=id;
+    const lt=part.stops?part.stops.flatMap((s,k)=>s.p===id?(s.letters||[]).map(b=>[k,b]):[]):[];
+    d.innerHTML=`<i></i><div class="pl ${p.pos||"r"}"><b>${esc(pname(id))}</b><span>${esc(pmod(id))}${p.ctx&&!ids.includes(id)?" · "+U.ctx:""}</span>${lt.length?`<em class="lt"></em>`:""}</div>`;
+    if(ids.includes(id))d.addEventListener("click",()=>{const n=part.stops.findIndex((s,i)=>i>cur&&s.p===id&&!s.via);go(n>=0?n:part.stops.findIndex(s=>s.p===id),true);});
+    pinsEl.appendChild(d);PINS.push({el:d,xy:XY(id),id,lt});
+  }
+}
+function place(){
+  const W=box.clientWidth,H=box.clientHeight;
+  svg.setAttribute("viewBox",`${vb.x} ${vb.y} ${vb.w} ${vb.h}`);
+  for(const p of PINS){const x=(p.xy[0]-vb.x)/vb.w*W,y=(p.xy[1]-vb.y)/vb.h*H;p.el.style.transform=(p.el.classList.contains("cty")?`translate(${x}px,${y}px) translate(-50%,-50%)`:`translate(${x}px,${y}px)`);}
+  strokes();
+}
+function pinState(){
+  const visited=new Set(part.stops?part.stops.slice(0,cur+1).map(s=>s.p):[]);
+  const now=part.stops&&part.stops[cur].p;
+  for(const p of PINS){if(!p.id)continue;
+    if(p.lt&&p.lt.length){const e=p.el.querySelector(".lt"),ls=p.lt.filter(x=>x[0]<=cur).map(x=>esc(U.books[x[1]]));e.innerHTML=ls.length?ENV+ls.join(" · "):"";}
+    p.el.classList.toggle("now",p.id===now);p.el.classList.toggle("off",!visited.has(p.id)&&!p.el.classList.contains("ctx"));}
+}
+/* camera */
+function target(ids){
+  const W=box.clientWidth,H=box.clientHeight,d=desk(),card=d?440:16;
+  const hd=$("#head"),ht=hd?hd.offsetTop+hd.offsetHeight+24:150;
+  const av={l:isAr()?card:96,r:isAr()?96:card,t:Math.max(d?150:80,ht),b:d?110:120};
+  if(!d){av.l=56;av.r=56;}
+  const pts=ids.map(XY),xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]);
+  let x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
+  const aw=Math.max(W-av.l-av.r,120),ah=Math.max(H-av.t-av.b,120);
+  const minW=d?6:3.6;
+  let bw=Math.max(x1-x0,minW),bh=Math.max(y1-y0,minW*ah/aw);
+  bw*=1.25;bh*=1.25;
+  const s=Math.min(aw/bw,ah/bh),cx=(x0+x1)/2,cy=(y0+y1)/2;
+  return {w:W/s,h:H/s,x:cx-(av.l+aw/2)/s,y:cy-(av.t+ah/2)/s};
+}
+function fly(t,ms){
+  if(anim)cancelAnimationFrame(anim.raf);
+  if(RM||!ms){vb=t;place();return;}
+  const from={...vb},t0=performance.now(),e=k=>k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;
+  const step=now=>{const k=Math.min((now-t0)/ms,1),q=e(k);
+    vb={x:from.x+(t.x-from.x)*q,y:from.y+(t.y-from.y)*q,w:from.w+(t.w-from.w)*q,h:from.h+(t.h-from.h)*q};place();
+    if(k<1)anim={raf:requestAnimationFrame(step)};else anim=null;};
+  anim={raf:requestAnimationFrame(step)};
+}
+function camFor(i){
+  const s=part.stops,ids=[s[i].p];
+  if(i>0)ids.push(s[i-1].p);
+  if(i<s.length-1)ids.push(s[i+1].p);
+  return target(ids);
+}
+const overview=()=>target(part.stops.map(s=>s.p));
+
+/* ---------- card, controls, head ---------- */
+function head(){
+  const r=P.refs.map(c=>`<span class="nw">${ref(c).label}</span>`).join(isAr()?"، ":", ");
+  $("#head").innerHTML=`<div class="label">${U.eyebrow}</div><h1>${esc(P.title)}</h1><div class="sub">${r} · <span title="${esc(U.dateNote)}">${esc(P.date)}</span></div>${P.with?`<div class="with">${esc(P.with)}</div>`:""}${part.recon?`<div class="with"><span class="chip rc">${U.reconChip}</span></div>`:""}`;
+}
+/* travel estimate (outside the Scripture text): on foot 20-30 km a day, by ship 80-150 km a day */
+function hav(a,b){const A=PLACES[a],B=PLACES[b],r=Math.PI/180,dl=(B.lat-A.lat)*r,dn=(B.lon-A.lon)*r;
+  const h=Math.sin(dl/2)**2+Math.cos(A.lat*r)*Math.cos(B.lat*r)*Math.sin(dn/2)**2;return 12742*Math.asin(Math.sqrt(h));}
+function trip(a,b,by){
+  const km=hav(a,b)*(by==="sea"?1.1:1.2),r10=Math.max(10,Math.round(km/10)*10);
+  const [fast,slow]=by==="sea"?[150,80]:[30,20];
+  const lo=Math.max(1,Math.round(km/fast)),hi=Math.max(lo,Math.ceil(km/slow));
+  return {km:r10,days:lo===hi?`${lo}`:`${lo}–${hi}`,one:hi===1};
+}
+const artFor=i=>{const s=part.stops;let k=i;while(k<s.length&&s[k].via)k++;return k<s.length?k:i;};
+function card(){
+  const s=P.stops[cur],n=P.stops.length,prev=cur>0?P.stops[cur-1]:null;
+  const arrow=isAr()?"←":"→";
+  let title=esc(pname(s.p)),sub=esc(pmod(s.p)),tr="";
+  if(prev){
+    title=`<span class="from">${esc(pname(prev.p))}</span> <span class="arr">${arrow}</span> ${esc(pname(s.p))}`;
+    if(prev.p===s.p)title=esc(pname(s.p));
+    else if(s.by==="unk")tr=`<div class="trip"><span class="chip">${U.byUnk}</span> ${U.unkTxt}</div>`;
+    else if(PLACES[s.p].region||PLACES[prev.p].region)tr=`<div class="trip"><span class="chip">${s.by==="sea"?U.bySea:U.byLand}</span> ${U.regionTxt}</div>`;
+    else{const t=trip(prev.p,s.p,s.by);
+      tr=`<div class="trip"><span class="chip">${s.by==="sea"?U.bySea:U.byLand}</span> ${U.tripTxt(t,s.by)} <span class="est" tabindex="0" title="${esc(U.estNote)}">${U.est}</span></div>`;}
+  }
+  let h=`<div class="fade"><div class="label">${cur===0?U.start:U.stop(cur+1,n)}</div><h2>${title}</h2><div class="mod">${sub}</div>${tr}${whenHTML(part.stops[cur])}</div>`;
+  if(s.via)h+=`<p class="fade sref" style="margin-top:12px">${U.via}</p>`;
+  if(part.recon)h+=`<p class="fade recon">${esc(U.recon)}</p>`;
+  for(const sc of s.scenes||[])h+=`<div class="fade"><h3>${esc(sc.t)}</h3>${sceneRef(sc.r)}<ul>${sc.b.map(b=>`<li>${esc(b)}</li>`).join("")}</ul></div>`;
+  if(s.letters)h+=`<div class="fade">${lettersHTML(s.letters)}</div>`;
+  h+=`<div class="fade"><button class="pill det" id="det">${U.details}</button></div>`;
+  $("#card").innerHTML=h;$("#card").scrollTop=0;
+  $("#det").onclick=()=>toStory(artFor(cur));
+}
+/* letters written at (or linked to) a stop: the clue in the text, then other views */
+function lettersHTML(ls){
+  return `<div class="letters"><div class="label">${ls.length>1?U.lettersHere:U.letterHere}</div>${ls.map(b=>{const L=LETTERS[b],a=isAr();
+    return `<div class="letter"><h4>${ENV}${esc(U.books[b])} <small>${esc(a?L.dateAr:L.date)}</small></h4>${sceneRef(L.r)}<p>${esc(a?L.whyAr:L.why)}</p>${L.other?`<p class="other"><span class="tag">${U.otherView}</span>${esc(a?L.otherAr:L.other)}</p>`:""}</div>`;}).join("")}<p class="wbnote">${esc(U.letterNote)}</p></div>`;
+}
+/* when: the text's own time words (with the verse), and an approximate year from outside the text */
+function whenHTML(s){
+  const w=s.when;if(!w)return "";
+  let h=`<div class="when"><span class="yr">${U.yr(w.y)}</span><span class="est" tabindex="0" title="${esc(U.yrNote)}">${U.est}</span>`;
+  if(w.t){const r=ref(w.r);h+=`<span class="tt"><span class="tag">${U.inText}</span>${esc(isAr()?w.tAr:w.t)} <span class="wr">${r.label} · <a href="${r.nlt}" target="_blank" rel="noopener" data-nlt="${w.r}">NLT</a> · <a href="${r.avd}" target="_blank" rel="noopener" data-avd="${w.r}">AVD</a></span></span>`;}
+  return h+`</div>`;
+}
+function toStory(i){
+  const el=document.querySelector(`.st[data-i="${i}"]`);if(!el)return;
+  stop();setOpen(el,true);el.classList.add("in");
+  el.scrollIntoView({behavior:RM?"auto":"smooth",block:"start"});
+  el.classList.remove("flash");void el.offsetWidth;el.classList.add("flash");
+}
+function ctrl(){
+  const n=P.stops.length;
+  $("#ctrl").innerHTML=`<button class="pill ic" id="prev" aria-label="${U.prev}" ${cur<=0?"disabled":""}>${isAr()?"→":"←"}</button>
+  <button class="pill solid" id="play">${playing?U.pause:(cur>=n-1?U.restart:(started&&cur>0?U.resume:U.play))}</button>
+  <button class="pill ic" id="next" aria-label="${U.next}" ${cur>=n-1?"disabled":""}>${isAr()?"←":"→"}</button>
+  <div class="dots">${P.stops.map((s,i)=>`<button class="${i<=cur?"on":""} ${i===cur?"now":""} ${s.via?"via":""}" data-i="${i}" aria-label="${esc(pname(s.p))}"></button>`).join("")}</div>
+  <div class="key"><span><i></i>${U.byLand}</span><span><i class="d"></i>${U.bySea}</span>${part.stops.some(s=>s.by==="unk")?`<span><i class="u"></i>${U.byUnk}</span>`:""}</div>`;
+  $("#prev").onclick=()=>{stop();go(cur-1,true)};
+  $("#next").onclick=()=>{stop();go(cur+1,true)};
+  $("#play").onclick=()=>playing?stop():play();
+  $("#ctrl .dots").onclick=e=>{const b=e.target.closest("[data-i]");if(b){stop();go(+b.dataset.i,true);}};
+}
+function go(i,animate){
+  if(!part.stops)return;
+  i=Math.max(0,Math.min(i,part.stops.length-1));
+  const forward=i===cur+1;cur=i;started=true;
+  showLegs(i,animate&&forward);
+  pinState();card();ctrl();
+  fly(camFor(i),animate?1300:0);
+  document.querySelectorAll(".st").forEach(el=>el.classList.toggle("cur",+el.dataset.i===i));
+}
+/* play: slow enough to read; holds while a verse popover is open or the pointer is on the card */
+let hold=false;
+function play(){
+  if(cur>=part.stops.length-1){showLegs(0,false);cur=0;go(0,true);}
+  playing=true;ctrl();tick();
+}
+function tick(){
+  clearTimeout(timer);
+  const s=part.stops[cur],words=(s.scenes||[]).reduce((a,sc)=>a+sc.b.join(" ").split(" ").length,0)+(s.letters?s.letters.length*30:0);
+  const wait=s.via?1600:Math.min(4000+words*230,16000);
+  timer=setTimeout(function again(){
+    if(!playing)return;
+    if(hold||vpop.classList.contains("on")){timer=setTimeout(again,800);return;}
+    if(cur>=part.stops.length-1){stop();return;}
+    go(cur+1,true);tick();
+  },wait);
+}
+function stop(){playing=false;clearTimeout(timer);ctrl();}
+$("#card").addEventListener("mouseenter",()=>hold=true);$("#card").addEventListener("mouseleave",()=>hold=false);
+
+/* ---------- parts ---------- */
+function parts(){
+  $("#parts").innerHTML=PARTS.map(p=>{const l=partL(p);return `<button role="tab" data-id="${p.id}" aria-selected="${p.id===part.id}" ${p.soon?"disabled":""}>${esc(l.title)}${p.soon?`<small>${U.soon}</small>`:""}</button>`;}).join("");
+  $("#parts").onclick=e=>{const b=e.target.closest("button[data-id]");if(b&&!b.disabled)selectPart(b.dataset.id);};
+}
+function selectPart(id){stop();part=PARTS.find(p=>p.id===id);store.set("part",id);P=partL(part);cur=0;render(true);}
+
+/* ---------- story list ---------- */
+const closed=new Set();
+function setOpen(a,open){
+  a.classList.toggle("shut",!open);open?closed.delete(a.dataset.id):closed.add(a.dataset.id);
+  const t=a.querySelector(".tog");t.setAttribute("aria-expanded",open);t.setAttribute("aria-label",open?U.collapse:U.expand);
+  const all=$("#all");if(all)all.textContent=closed.size?U.expandAll:U.collapseAll;
+}
+function story(){
+  const items=P.stops.map((s,i)=>({s,i})).filter(x=>!x.s.via);
+  let h=`<p class="intro">${esc(P.intro||"")}</p><h2 class="story-h">${U.story}</h2><p class="story-sub">${U.storySub}</p><div class="tools"><button class="ghost" id="all">${closed.size?U.expandAll:U.collapseAll}</button></div><div class="list">`;
+  items.forEach(({s,i},k)=>{
+    const w=WB.m[s.id];
+    const op=!closed.has(s.id);
+    h+=`<article class="st${op?"":" shut"}" data-i="${i}" data-id="${s.id}"><span class="n num">${k+1}</span><div class="top"><button class="tog" aria-expanded="${op}" aria-label="${op?U.collapse:U.expand}"><span class="chev" aria-hidden="true"></span><h3>${esc(pname(s.p))}</h3></button><span class="mod">${esc(pmod(s.p))}</span><button class="go" data-go="${i}">${U.showMap}</button></div><div class="body">${whenHTML(part.stops[i])}`;
+    for(const sc of s.scenes)h+=`<div class="sc"><h4>${esc(sc.t)}</h4>${sceneRef(sc.r)}<ul>${sc.b.map(b=>`<li>${esc(b)}</li>`).join("")}</ul></div>`;
+    if(s.letters)h+=lettersHTML(s.letters);
+    if(w){h+=`<details class="wb"><summary>${U.wb}</summary>`;
+      for(const x of [w].flat()){const ch=WB.ch[x.ch||part.id];h+=wbHTML(x,ch);}
+      h+=`<p class="wbnote">${esc(U.wbNote(WB.src))}</p></details>`;}
+    h+=`</div></article>`;
+  });
+  $("#story").innerHTML=h+"</div>";
+  wire();
+}
+function wbHTML(w,ch){
+  return `<div class="wbe"><div class="label" style="margin-top:10px">${isAr()?ch.ar:ch.en} · ${isAr()?ch.refAr:`<span dir="ltr">${ch.ref}</span>`}</div>
+      <div class="sec">${esc(isAr()?w.secAr:w.sec)}</div>
+      <blockquote><span dir="ltr">${/^[“"]/.test(w.q)?"":"“"}${esc(w.q)}${/[”"]$/.test(w.q)?"":"”"}</span>${isAr()?`<small>${esc(w.qAr)}</small>`:""}</blockquote>
+      <p><span class="tag">${U.wbHis}</span>${esc(isAr()?w.sumAr:w.sum)}</p>
+      <p class="life"><span class="tag">${U.wbLife}</span>${esc(isAr()?w.lifeAr:w.life)}</p></div>`;
+}
+function wire(){
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}}),{threshold:.08});
+  document.querySelectorAll(".st").forEach((el,k)=>{el.style.transitionDelay=Math.min(k%4,3)*90+"ms";io.observe(el);});
+  $("#story").onclick=e=>{
+    const g=e.target.closest("[data-go]");if(g){stop();go(+g.dataset.go,true);$("#stage").scrollIntoView({behavior:RM?"auto":"smooth"});return;}
+    const t=e.target.closest(".tog");if(t){const a=t.closest(".st");setOpen(a,a.classList.contains("shut"));return;}
+    if(e.target.closest("#all")){const any=closed.size>0;document.querySelectorAll(".st").forEach(a=>setOpen(a,any));}
+  };
+}
+
+/* ---------- verse popover: Van Dyke text on AVD links, a note on NLT links ---------- */
+const vpop=document.createElement("div");vpop.className="vpop";vpop.setAttribute("role","tooltip");document.body.appendChild(vpop);
+function avdHTML(code){
+  const m=code.match(/^(\w+) (\d+)(?::(\d+)(?:-(\d+)(:\d+)?)?)?$/);if(!m)return "";
+  const c=VD[m[1]]&&VD[m[1]][m[2]];if(!c)return "";
+  const a=m[3]?+m[3]:c.o,b=m[5]?c.o+c.v.length-1:m[4]?+m[4]:(m[3]?+m[3]:c.o+c.v.length-1);
+  let h="";for(let v=a;v<=b&&v-a<8;v++){const t=c.v[v-c.o];if(t)h+=`<p><sup dir="ltr">${v}</sup>${esc(t)}</p>`;}
+  if(b-a>=8)h+="<p>…</p>";
+  return h;
+}
+let popFor=null;
+function showPop(el){
+  let h;
+  if(el.dataset.avd){const t=avdHTML(el.dataset.avd);if(!t)return;h=`<div class="h">${U.avdHead} · ${ref(el.dataset.avd).label}</div>${t}<div class="f">${U.avdFoot}</div>`;}
+  else h=`<div class="h">${U.nltHead}</div><p class="en" ${isAr()?'style="font-family:Cairo;direction:rtl;text-align:right"':""}>${U.nltBody}</p><div class="f">${U.nltFoot}</div>`;
+  vpop.innerHTML=h;vpop.classList.add("on");popFor=el;
+  const r=el.getBoundingClientRect(),pw=Math.min(380,innerWidth-24);vpop.style.maxWidth=pw+"px";
+  const ph=vpop.offsetHeight;let x=Math.min(Math.max(12,r.left-20),innerWidth-pw-12),y=r.bottom+8;
+  if(y+ph>innerHeight-8)y=Math.max(8,r.top-ph-8);
+  vpop.style.left=x+"px";vpop.style.top=y+"px";
+}
+function hidePop(){vpop.classList.remove("on");popFor=null;}
+document.addEventListener("mouseover",e=>{const el=e.target.closest("[data-avd],[data-nlt]");if(el&&el!==popFor)showPop(el);});
+document.addEventListener("mouseout",e=>{const el=e.target.closest("[data-avd],[data-nlt]");if(el&&!el.contains(e.relatedTarget))hidePop();});
+document.addEventListener("focusin",e=>{const el=e.target.closest("[data-avd],[data-nlt]");if(el)showPop(el);else hidePop();});
+addEventListener("scroll",hidePop,{passive:true});
+
+/* ---------- settings ---------- */
+function settings(){
+  document.documentElement.lang=lang;document.documentElement.dir=isAr()?"rtl":"ltr";
+  document.documentElement.dataset.theme=theme;document.documentElement.dataset.map=look;
+  reliefEl.setAttribute("href",theme==="dark"?"relief-dark.webp":"relief-light.webp");
+  $("#brand").textContent=U.brand;$("#lang").textContent=U.langBtn;
+  $("#theme").textContent=theme==="dark"?U.light:U.dark;
+  $("#s-terrain").textContent=U.terrain;$("#s-clean").textContent=U.clean;
+  $("#s-terrain").setAttribute("aria-pressed",look==="terrain");$("#s-clean").setAttribute("aria-pressed",look==="clean");
+  zoomUI();$("#foot").innerHTML=`<p>${esc(U.foot)}</p><p>${esc(U.dateNote)}</p><p><a href="/">${U.home}</a></p>`;
+  document.title=isAr()?"رحلات بولس: خريطة متحركة لسفر الأعمال":"Paul’s Journeys: An Animated Map of Acts";
+}
+$("#lang").onclick=()=>{lang=isAr()?"en":"ar";U=isAr()?AR:EN;store.set("lang",lang);P=partL(part);render(false);};
+$("#theme").onclick=()=>{theme=theme==="dark"?"light":"dark";store.set("theme",theme);settings();};
+$("#s-terrain").onclick=()=>{look="terrain";store.set("map",look);settings();};
+$("#s-clean").onclick=()=>{look="clean";store.set("map",look);settings();};
+
+function render(intro){
+  settings();buildRoutes();buildPins();head();parts();story();
+  if(intro&&!RM){
+    vb=overview();place();showLegs(0,false);pinState();card();ctrl();
+    setTimeout(()=>go(0,true),700);
+  }else{
+    showLegs(cur,false);pinState();card();ctrl();fly(camFor(cur),0);
+  }
+}
+/* ---------- free map: drag to pan, wheel or pinch to zoom, + / − / fit ---------- */
+const W0=R.x1-R.x0;
+function clampVB(){
+  const ar=vb.h/vb.w,w=Math.min(Math.max(vb.w,1.1),W0);const k=w/vb.w;
+  const cx=vb.x+vb.w/2,cy=vb.y+vb.h/2;vb={w,h:w*ar,x:cx-w/2,y:cy-w*ar/2};
+  const mx=vb.x+vb.w/2,my2=vb.y+vb.h/2;
+  vb.x+=Math.min(Math.max(mx,R.x0),R.x1)-mx;vb.y+=Math.min(Math.max(my2,R.y0),R.y1)-my2;
+}
+function zoomAt(px,py,f){
+  const W=box.clientWidth,H=box.clientHeight,ux=vb.x+px/W*vb.w,uy=vb.y+py/H*vb.h;
+  vb={x:ux-(ux-vb.x)*f,y:uy-(uy-vb.y)*f,w:vb.w*f,h:vb.h*f};clampVB();place();
+}
+function user(){if(anim){cancelAnimationFrame(anim.raf);anim=null;}if(playing)stop();}
+const ptr=new Map();let gest=null,blockClick=false;
+const onMap=e=>!e.target.closest(".head,.ctrl,.zoom");
+box.addEventListener("pointerdown",e=>{if(!onMap(e))return;ptr.set(e.pointerId,{x:e.clientX,y:e.clientY});gest={moved:false};});
+box.addEventListener("pointermove",e=>{
+  if(!ptr.has(e.pointerId))return;
+  const old=ptr.get(e.pointerId),W=box.clientWidth,H=box.clientHeight,r=box.getBoundingClientRect();
+  if(ptr.size===1){
+    const dx=e.clientX-old.x,dy=e.clientY-old.y;
+    if(!gest.moved&&Math.hypot(dx,dy)<4)return;
+    if(!gest.moved){gest.moved=true;user();box.classList.add("dragging");try{box.setPointerCapture(e.pointerId)}catch(_){}}
+    vb.x-=dx*vb.w/W;vb.y-=dy*vb.h/H;clampVB();place();
+  }else{
+    const o=[...ptr.entries()].find(([k])=>k!==e.pointerId)[1];
+    const d0=Math.hypot(old.x-o.x,old.y-o.y),d1=Math.hypot(e.clientX-o.x,e.clientY-o.y);
+    if(!gest.moved){gest.moved=true;user();}
+    if(d1>0)zoomAt((e.clientX+o.x)/2-r.left,(e.clientY+o.y)/2-r.top,d0/d1);
+  }
+  ptr.set(e.pointerId,{x:e.clientX,y:e.clientY});
+});
+const up=e=>{if(!ptr.has(e.pointerId))return;ptr.delete(e.pointerId);if(!ptr.size){if(gest&&gest.moved){blockClick=true;setTimeout(()=>blockClick=false,0);}box.classList.remove("dragging");}};
+box.addEventListener("pointerup",up);box.addEventListener("pointercancel",up);
+box.addEventListener("click",e=>{if(blockClick){e.stopPropagation();e.preventDefault();}},true);
+box.addEventListener("wheel",e=>{if(!onMap(e))return;e.preventDefault();user();const r=box.getBoundingClientRect();zoomAt(e.clientX-r.left,e.clientY-r.top,Math.exp(Math.max(-60,Math.min(60,e.deltaY))*.004));},{passive:false});
+box.addEventListener("dblclick",e=>{if(!onMap(e)||e.target.closest(".pin"))return;user();const r=box.getBoundingClientRect();zoomAt(e.clientX-r.left,e.clientY-r.top,.5);});
+const zoomEl=document.createElement("div");zoomEl.className="zoom";box.appendChild(zoomEl);
+function zoomUI(){zoomEl.innerHTML=`<button class="pill ic" data-z="in" aria-label="${U.zoomIn}">+</button><button class="pill ic" data-z="out" aria-label="${U.zoomOut}">−</button><button class="pill ic" data-z="fit" aria-label="${U.fit}" title="${U.fit}">⤢</button>`;}
+zoomEl.onclick=e=>{const b=e.target.closest("[data-z]");if(!b)return;const W=box.clientWidth,H=box.clientHeight;
+  if(b.dataset.z==="fit"){fly(camFor(cur),RM?0:700);return;}
+  user();const t={...vb};const f=b.dataset.z==="in"?.6:1/.6;const ux=vb.x+vb.w/2,uy=vb.y+vb.h/2;
+  const nv={x:ux-vb.w*f/2,y:uy-vb.h*f/2,w:vb.w*f,h:vb.h*f};vb=nv;clampVB();const tgt={...vb};vb=t;fly(tgt,RM?0:350);};
+let rz;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(()=>fly(camFor(cur),0),120);});
+U=isAr()?AR:EN;P=partL(part);
+render(true);

@@ -1,0 +1,2351 @@
+[
+ {
+  "id": "damascus",
+  "title": "The Damascus road",
+  "refs": [
+   "ACT 9:1-31",
+   "ACT 11:19-30",
+   "GAL 1:13-24"
+  ],
+  "date": "c. AD 34–46",
+  "with": "Saul, then Barnabas and Saul",
+  "intro": "The persecutor meets the risen Jesus outside Damascus. Saul preaches in Damascus, goes away to Arabia, escapes over the wall, meets the apostles in Jerusalem, and waits in Tarsus until Barnabas brings him to Antioch.",
+  "stops": [
+   {
+    "id": "jer1",
+    "p": "jer",
+    "scenes": [
+     {
+      "t": "Letters from the high priest",
+      "r": "ACT 9:1-2",
+      "b": [
+       "Saul, still breathing out threats and murder against the Lord’s disciples, goes to the high priest.",
+       "He asks for letters to the synagogues in Damascus, so that he can bring back to Jerusalem, in chains, any men or women he finds who belong to the Way."
+      ]
+     }
+    ],
+    "when": {
+     "y": "34"
+    }
+   },
+   {
+    "id": "dam1",
+    "p": "dam",
+    "by": "land",
+    "scenes": [
+     {
+      "t": "A light from heaven",
+      "r": "ACT 9:3-9",
+      "b": [
+       "As he comes near Damascus, a light from heaven suddenly flashes around him. He falls to the ground and hears a voice: Saul, Saul, why are you persecuting me?",
+       "Who are you, Lord? he asks. I am Jesus, whom you are persecuting. Get up and go into the city, and you will be told what you must do.",
+       "The men travelling with him stand speechless, hearing the sound but seeing no one.",
+       "Saul gets up, but when he opens his eyes he can see nothing. They lead him by the hand into Damascus, and for three days he is blind and neither eats nor drinks."
+      ]
+     },
+     {
+      "t": "Ananias",
+      "r": "ACT 9:10-19",
+      "b": [
+       "The Lord speaks in a vision to a disciple in Damascus named Ananias: go to Straight Street, to the house of Judas, and ask for Saul of Tarsus. He is praying, and he has seen you in a vision.",
+       "Ananias answers that he has heard how much harm this man has done to the saints in Jerusalem.",
+       "The Lord says: go, for he is my chosen instrument to carry my name to the Gentiles and kings and the people of Israel. I will show him how much he must suffer for my name.",
+       "Ananias lays his hands on him: Brother Saul, the Lord Jesus has sent me so that you may see again and be filled with the Holy Spirit.",
+       "Something like scales falls from his eyes and he can see. He is baptised, eats, and gets his strength back."
+      ]
+     },
+     {
+      "t": "Jesus is the Son of God",
+      "r": "ACT 9:19-21",
+      "b": [
+       "He spends some days with the disciples in Damascus, and at once he preaches in the synagogues that Jesus is the Son of God.",
+       "Everyone who hears him is amazed: isn’t this the man who destroyed those who call on this name in Jerusalem?"
+      ]
+     }
+    ],
+    "when": {
+     "y": "34",
+     "t": "three days without sight, then some days with the disciples",
+     "tAr": "تلات أيام مش شايف، وبعدين كام يوم مع التلاميذ",
+     "r": "ACT 9:9"
+    }
+   },
+   {
+    "id": "ara",
+    "p": "ara",
+    "by": "unk",
+    "scenes": [
+     {
+      "t": "Away to Arabia",
+      "r": "GAL 1:15-17",
+      "b": [
+       "Paul writes that when God, who set him apart from birth, was pleased to reveal his Son in him, he did not consult anyone.",
+       "He did not go up to Jerusalem to the apostles. He went away into Arabia, and then returned to Damascus.",
+       "Acts does not mention this journey; Paul tells it in Galatians. Where it fits in Acts 9, and where in Arabia he went, are not stated."
+      ]
+     }
+    ],
+    "when": {
+     "y": "34–37"
+    }
+   },
+   {
+    "id": "dam2",
+    "p": "dam",
+    "by": "unk",
+    "scenes": [
+     {
+      "t": "Over the wall in a basket",
+      "r": "ACT 9:22-25",
+      "b": [
+       "Saul grows more and more powerful and confounds the Jews living in Damascus by proving that Jesus is the Messiah.",
+       "After many days the Jews plot to kill him, and they watch the city gates day and night. Saul learns of the plot.",
+       "His disciples take him by night and lower him through an opening in the wall in a large basket."
+      ]
+     },
+     {
+      "t": "What Paul adds",
+      "r": "2CO 11:32-33",
+      "b": [
+       "Paul later writes that in Damascus the governor under King Aretas was guarding the city to arrest him, and that he was let down in a basket through a window in the wall and escaped."
+      ]
+     }
+    ],
+    "when": {
+     "y": "37",
+     "t": "after many days",
+     "tAr": "بعد أيام كتير",
+     "r": "ACT 9:23"
+    }
+   },
+   {
+    "id": "jer2",
+    "p": "jer",
+    "by": "land",
+    "scenes": [
+     {
+      "t": "Barnabas stands by him",
+      "r": "ACT 9:26-29",
+      "b": [
+       "In Jerusalem he tries to join the disciples, but they are all afraid of him and do not believe he is a disciple.",
+       "Barnabas takes him to the apostles and tells them how Saul saw the Lord on the road, how the Lord spoke to him, and how he preached boldly in Damascus in the name of Jesus.",
+       "Saul stays with them, moving about freely in Jerusalem and speaking boldly in the name of the Lord.",
+       "He debates with the Greek-speaking Jews, and they try to kill him."
+      ]
+     },
+     {
+      "t": "Fifteen days with Peter",
+      "r": "GAL 1:18-20",
+      "b": [
+       "Paul writes that it was three years later that he went up to Jerusalem to get to know Peter, and stayed with him fifteen days.",
+       "He saw none of the other apostles except James, the Lord’s brother."
+      ]
+     },
+     {
+      "t": "Sent far away",
+      "r": "ACT 22:17-21",
+      "b": [
+       "Paul later tells the crowd in Jerusalem that, while he was praying in the temple, he fell into a trance and saw the Lord.",
+       "The Lord told him to leave Jerusalem quickly, because the people would not accept his testimony.",
+       "Go, the Lord said, for I will send you far away to the Gentiles."
+      ]
+     }
+    ],
+    "when": {
+     "y": "37",
+     "t": "after three years; fifteen days with Peter",
+     "tAr": "بعد تلات سنين؛ خمستاشر يوم مع بطرس",
+     "r": "GAL 1:18"
+    }
+   },
+   {
+    "id": "cae1",
+    "p": "cae",
+    "by": "land",
+    "scenes": [
+     {
+      "t": "Down to the coast",
+      "r": "ACT 9:30-31",
+      "b": [
+       "When the brothers learn of the plot, they take him down to Caesarea and send him off to Tarsus.",
+       "Then the church throughout Judea, Galilee and Samaria has peace and is built up. Living in the fear of the Lord and the comfort of the Holy Spirit, it grows in numbers."
+      ]
+     }
+    ],
+    "when": {
+     "y": "37"
+    }
+   },
+   {
+    "id": "tar1",
+    "p": "tar",
+    "by": "unk",
+    "scenes": [
+     {
+      "t": "Syria and Cilicia",
+      "r": "GAL 1:21-24",
+      "b": [
+       "Paul writes that he then went into the regions of Syria and Cilicia.",
+       "The churches of Judea do not know him by sight. They only hear it said: the man who once persecuted us is now preaching the faith he once tried to destroy.",
+       "And they praise God because of him."
+      ]
+     }
+    ],
+    "when": {
+     "y": "37–45"
+    }
+   },
+   {
+    "id": "ant0",
+    "p": "ant",
+    "by": "unk",
+    "scenes": [
+     {
+      "t": "Barnabas brings Saul to Antioch",
+      "r": "ACT 11:19-26",
+      "b": [
+       "Believers scattered by the persecution after Stephen’s death travel as far as Antioch. Some begin to speak to Greeks as well, telling the good news about the Lord Jesus, and a great number believe.",
+       "The church in Jerusalem sends Barnabas. When he sees the grace of God, he is glad and encourages them all to stay true to the Lord.",
+       "Barnabas goes to Tarsus to look for Saul. When he finds him, he brings him back to Antioch.",
+       "For a whole year they meet with the church and teach large numbers of people. It is at Antioch that the disciples are first called Christians."
+      ]
+     }
+    ],
+    "when": {
+     "y": "45–46",
+     "t": "a whole year",
+     "tAr": "سنة كاملة",
+     "r": "ACT 11:26"
+    }
+   },
+   {
+    "id": "jer3",
+    "p": "jer",
+    "by": "land",
+    "scenes": [
+     {
+      "t": "Help in the famine",
+      "r": "ACT 11:27-30",
+      "b": [
+       "Prophets come down from Jerusalem to Antioch. One of them, Agabus, stands up and predicts by the Spirit a great famine over the whole world, which happens in the reign of Claudius.",
+       "The disciples decide to send help to the believers living in Judea, each as he is able.",
+       "They send their gift to the elders by Barnabas and Saul."
+      ]
+     }
+    ],
+    "when": {
+     "y": "46",
+     "t": "in the reign of Claudius",
+     "tAr": "أيام كلوديوس",
+     "r": "ACT 11:28"
+    }
+   },
+   {
+    "id": "ant00",
+    "p": "ant",
+    "by": "land",
+    "scenes": [
+     {
+      "t": "Back to Antioch with John Mark",
+      "r": "ACT 12:25",
+      "b": [
+       "When Barnabas and Saul have finished their mission, they return from Jerusalem, taking John Mark with them."
+      ]
+     }
+    ],
+    "when": {
+     "y": "46"
+    }
+   }
+  ]
+ },
+ {
+  "id": "j1",
+  "title": "The first journey",
+  "refs": [
+   "ACT 13:1-14:28"
+  ],
+  "date": "c. AD 46–48",
+  "with": "Paul and Barnabas, with John Mark as far as Perga",
+  "intro": "The church in Antioch sends Barnabas and Saul out at the Holy Spirit’s word. They cross Cyprus, climb into the highlands of Galatia, and come home to tell how God opened the door of faith to the Gentiles.",
+  "stops": [
+   {
+    "id": "ant1",
+    "p": "ant",
+    "scenes": [
+     {
+      "t": "The Spirit sets apart Barnabas and Saul",
+      "r": "ACT 13:1-3",
+      "b": [
+       "The church in Antioch has prophets and teachers: Barnabas, Simeon called Niger, Lucius from Cyrene, Manaen who grew up with Herod the ruler, and Saul.",
+       "While they are worshipping the Lord and fasting, the Holy Spirit says: set apart Barnabas and Saul for the work I have called them to.",
+       "After more fasting and prayer, they lay their hands on the two men and send them off."
+      ]
+     }
+    ],
+    "when": {
+     "y": "46–47"
+    }
+   },
+   {
+    "id": "sel1",
+    "p": "sel",
+    "by": "land",
+    "scenes": [
+     {
+      "t": "Down to the coast",
+      "r": "ACT 13:4",
+      "b": [
+       "Sent out by the Holy Spirit, Barnabas and Saul go down to Seleucia and sail from there to Cyprus."
+      ]
+     }
+    ],
+    "when": {
+     "y": "47"
+    }
+   },
+   {
+    "id": "sal",
+    "p": "sal",
+    "by": "sea",
+    "scenes": [
+     {
+      "t": "Preaching in the synagogues",
+      "r": "ACT 13:5",
+      "b": [
+       "In Salamis they preach the word of God in the Jewish synagogues.",
+       "John Mark is with them as their helper."
+      ]
+     }
+    ],
+    "when": {
+     "y": "47"
+    }
+   },
+   {
+    "id": "pap",
+    "p": "pap",
+    "by": "land",
+    "scenes": [
+     {
+      "t": "The governor wants to hear",
+      "r": "ACT 13:6-8",
+      "b": [
+       "They travel across the whole island to Paphos, where they meet Bar-Jesus, a Jewish sorcerer and false prophet.",
+       "He is with the governor, Sergius Paulus, an intelligent man who sends for Barnabas and Saul because he wants to hear the word of God.",
+       "The sorcerer, Elymas, opposes them and tries to turn the governor away from the faith."
+      ]
+     },
+     {
+      "t": "Saul, also called Paul",
+      "r": "ACT 13:9-12",
+      "b": [
+       "Saul, also known as Paul, is filled with the Holy Spirit. He looks the sorcerer in the eye and calls him a son of the devil and an enemy of all that is right.",
+       "He tells him that the Lord’s hand is against him, and he will be blind for a time.",
+       "At once mist and darkness come over him, and he gropes about for someone to lead him by the hand.",
+       "When the governor sees what has happened, he believes, astonished at the teaching about the Lord."
+      ]
+     }
+    ],
+    "when": {
+     "y": "47"
+    }
+   },
+   {
+    "id": "per1",
+    "p": "per",
+    "by": "sea",
+    "scenes": [
+     {
+      "t": "John Mark goes home",
+      "r": "ACT 13:13",
+      "b": [
+       "Paul and his companions sail from Paphos to Perga in Pamphylia.",
+       "There John Mark leaves them and goes back to Jerusalem."
+      ]
+     }
+    ],
+    "when": {
+     "y": "47"
+    }
+   },
+   {
+    "id": "pis1",
+    "p": "pis",
+    "by": "land",
+    "scenes": [
+     {
+      "t": "A word in the synagogue",
+      "r": "ACT 13:14-25",
+      "b": [
+       "On the Sabbath they go into the synagogue. After the reading from the Law and the Prophets, the leaders invite them to speak a word of encouragement.",
+       "Paul stands up and tells Israel’s story: God chose their fathers, brought them out of Egypt, gave them the land, then judges, then Saul and David as king.",
+       "From David’s descendants God has brought Israel the Saviour he promised, Jesus, and John the Baptist prepared the way for him."
+      ]
+     },
+     {
+      "t": "God raised him from the dead",
+      "r": "ACT 13:26-41",
+      "b": [
+       "The people of Jerusalem and their leaders did not recognise Jesus. They asked Pilate to have him killed, and they laid him in a tomb.",
+       "But God raised him from the dead, and for many days he appeared to those who had come up with him from Galilee.",
+       "Paul declares that through Jesus there is forgiveness of sins, and that everyone who believes is made right with God, which the law of Moses could never do.",
+       "He ends with the prophets’ warning not to scoff at what God is doing."
+      ]
+     },
+     {
+      "t": "We turn to the Gentiles",
+      "r": "ACT 13:42-49",
+      "b": [
+       "As they leave, the people beg them to speak again the next Sabbath, and many Jews and devout converts follow Paul and Barnabas.",
+       "The next Sabbath almost the whole city gathers to hear. Some of the Jews are filled with jealousy and speak against Paul.",
+       "Paul and Barnabas answer boldly: the word had to be spoken to you first, but since you reject it, we turn to the Gentiles, for the Lord has made us a light to the nations.",
+       "The Gentiles rejoice, all who were appointed to eternal life believe, and the word of the Lord spreads through the whole region."
+      ]
+     },
+     {
+      "t": "Driven out, and full of joy",
+      "r": "ACT 13:50-52",
+      "b": [
+       "The Jews stir up devout women of high standing and the leaders of the city, and they drive Paul and Barnabas out of their region.",
+       "The two shake the dust off their feet against them and go on to Iconium.",
+       "The disciples are filled with joy and with the Holy Spirit."
+      ]
+     }
+    ],
+    "when": {
+     "y": "47",
+     "t": "the next Sabbath",
+     "tAr": "السبت اللي بعده",
+     "r": "ACT 13:44"
+    }
+   },
+   {
+    "id": "ico1",
+    "p": "ico",
+    "by": "land",
+    "scenes": [
+     {
+      "t": "A divided city",
+      "r": "ACT 14:1-7",
+      "b": [
+       "In the synagogue they speak in such a way that a great number of Jews and Greeks believe.",
+       "The Jews who refuse to believe stir up the Gentiles and turn their minds against the brothers.",
+       "The apostles stay a long time, speaking boldly for the Lord, and he confirms the message of his grace with signs and wonders.",
+       "The city is divided. When a plot forms to mistreat and stone them, they learn of it and flee to Lystra and Derbe in Lycaonia, and keep preaching the good news there."
+      ]
+     }
+    ],
+    "when": {
+     "y": "47",
+     "t": "a long time",
+     "tAr": "مدة طويلة",
+     "r": "ACT 14:3"
+    }
+   },
+   {
+    "id": "lys1",
+    "p": "lys",
+    "by": "land",
+    "scenes": [
+     {
+      "t": "A lame man walks",
+      "r": "ACT 14:8-10",
+      "b": [
+       "In Lystra sits a man who has been lame from birth and has never walked.",
+       "He is listening to Paul. Paul looks at him, sees that he has faith to be healed, and calls out: stand up on your feet!",
+       "The man jumps up and starts walking."
+      ]
+     },
+     {
+      "t": "The crowd calls them gods",
+      "r": "ACT 14:11-18",
+      "b": [
+       "The crowd shouts in their Lycaonian language that the gods have come down to them in human form.",
+       "They call Barnabas Zeus, and Paul Hermes because he is the main speaker. The priest of Zeus brings bulls and wreaths to the gates to offer sacrifices.",
+       "Barnabas and Paul tear their clothes and rush into the crowd: we are only human, like you. Turn from these worthless things to the living God, who made heaven, earth and sea.",
+       "God has never left himself without a witness: he sends rain and good harvests and fills hearts with joy. Even so, they can hardly stop the crowd from sacrificing to them."
+      ]
+     },
+     {
+      "t": "Paul is stoned",
+      "r": "ACT 14:19-20",
+      "b": [
+       "Jews arrive from Antioch and Iconium and win the crowds over. They stone Paul and drag him out of the town, thinking he is dead.",
+       "The disciples gather around him, and he gets up and goes back into the town.",
+       "The next day he leaves with Barnabas for Derbe."
+      ]
+     }
+    ],
+    "when": {
+     "y": "47–48"
+    }
+   },
+   {
+    "id": "der",
+    "p": "der",
+    "by": "land",
+    "scenes": [
+     {
+      "t": "Many disciples",
+      "r": "ACT 14:21",
+      "b": [
+       "They preach the good news in Derbe and make many disciples."
+      ]
+     }
+    ],
+    "when": {
+     "y": "48",
+     "t": "the next day",
+     "tAr": "تاني يوم",
+     "r": "ACT 14:20"
+    }
+   },
+   {
+    "id": "lys2",
+    "p": "lys",
+    "by": "land",
+    "via": true,
+    "when": {
+     "y": "48"
+    }
+   },
+   {
+    "id": "ico2",
+    "p": "ico",
+    "by": "land",
+    "via": true,
+    "when": {
+     "y": "48"
+    }
+   },
+   {
+    "id": "pis2",
+    "p": "pis",
+    "by": "land",
+    "scenes": [
+     {
+      "t": "Back the way they came",
+      "r": "ACT 14:21-23",
+      "b": [
+       "They return to Lystra, Iconium and Antioch, strengthening the disciples and urging them to stay true to the faith.",
+       "They tell them that we must go through many hardships to enter the Kingdom of God.",
+       "In every church they appoint elders, and with prayer and fasting they entrust them to the Lord in whom they had believed."
+      ]
+     }
+    ],
+    "when": {
+     "y": "48"
+    }
+   },
+   {
+    "id": "per2",
+    "p": "per",
+    "by": "land",
+    "scenes": [
+     {
+      "t": "The word in Perga",
+      "r": "ACT 14:24-25",
+      "b": [
+       "They pass through Pisidia into Pamphylia, and this time they preach the word in Perga."
+      ]
+     }
+    ],
+    "when": {
+     "y": "48"
+    }
+   },
+   {
+    "id": "att",
+    "p": "att",
+    "by": "land",
+    "scenes": [
+     {
+      "t": "Down to the harbour",
+      "r": "ACT 14:25-26",
+      "b": [
+       "They go down to Attalia and sail back to Antioch, where they had been entrusted to the grace of God for the work they have now completed."
+      ]
+     }
+    ],
+    "when": {
+     "y": "48"
+    }
+   },
+   {
+    "id": "ant2",
+    "p": "ant",
+    "by": "sea",
+    "scenes": [
+     {
+      "t": "The door of faith",
+      "r": "ACT 14:27-28",
+      "b": [
+       "They gather the church together and report everything God has done through them.",
+       "They tell how he has opened the door of faith to the Gentiles.",
+       "They stay there with the disciples for a long time."
+      ]
+     }
+    ],
+    "when": {
+     "y": "48",
+     "t": "a long time",
+     "tAr": "مدة طويلة",
+     "r": "ACT 14:28"
+    }
+   }
+  ]
+ },
+ {
+  "id": "council",
+  "title": "The Jerusalem council",
+  "refs": [
+   "ACT 15:1-35",
+   "GAL 2:1-14"
+  ],
+  "date": "c. AD 49",
+  "with": "Paul and Barnabas, with others from Antioch",
+  "intro": "Teachers from Judea tell the Gentile believers they must be circumcised to be saved. Antioch sends Paul and Barnabas to Jerusalem, and the apostles and elders, with the whole church, decide that God saves Jews and Gentiles alike by grace.",
+  "stops": [
+   {
+    "id": "ant3",
+    "p": "ant",
+    "scenes": [
+     {
+      "t": "Unless you are circumcised",
+      "r": "ACT 15:1-2",
+      "b": [
+       "Some men come down from Judea to Antioch and teach the believers: unless you are circumcised as Moses taught, you cannot be saved.",
+       "Paul and Barnabas strongly disagree and argue with them.",
+       "The church appoints Paul, Barnabas and some others to go up to Jerusalem to the apostles and elders about this question."
+      ]
+     }
+    ],
+    "letters": [
+     "GAL"
+    ],
+    "when": {
+     "y": "48–49"
+    }
+   },
+   {
+    "id": "jer4",
+    "p": "jer",
+    "by": "land",
+    "scenes": [
+     {
+      "t": "Good news on the way",
+      "r": "ACT 15:3-5",
+      "b": [
+       "On the way they pass through Phoenicia and Samaria, telling how the Gentiles have turned to God, and the news brings great joy to all the believers.",
+       "In Jerusalem the church, the apostles and the elders welcome them, and they report everything God has done through them.",
+       "Some believers who belong to the party of the Pharisees stand up: the Gentiles must be circumcised and told to keep the law of Moses."
+      ]
+     },
+     {
+      "t": "Peter speaks",
+      "r": "ACT 15:6-11",
+      "b": [
+       "The apostles and elders meet to look into the matter. After much discussion, Peter stands up.",
+       "God chose me to bring the good news to the Gentiles, he says, and God, who knows the heart, showed that he accepts them by giving them the Holy Spirit, just as he gave him to us.",
+       "He made no difference between us and them, for he cleansed their hearts by faith.",
+       "Why put a yoke on their necks that neither our fathers nor we have been able to bear? We believe that we are saved through the grace of the Lord Jesus, just as they are."
+      ]
+     },
+     {
+      "t": "Barnabas and Paul, then James",
+      "r": "ACT 15:12-21",
+      "b": [
+       "The whole assembly falls silent as Barnabas and Paul tell about the signs and wonders God has done through them among the Gentiles.",
+       "James answers: Simeon has told how God first visited the Gentiles to take from them a people for his name, and the words of the prophets agree with this.",
+       "So we should not make it difficult for the Gentiles who are turning to God. We should write to them to keep away from food polluted by idols, from sexual immorality, from the meat of strangled animals, and from blood."
+      ]
+     },
+     {
+      "t": "The letter",
+      "r": "ACT 15:22-29",
+      "b": [
+       "The apostles and elders, with the whole church, choose Judas called Barsabbas and Silas, leading men among the brothers, to go to Antioch with Paul and Barnabas.",
+       "Their letter says that the men who troubled them went out without any instructions from Jerusalem.",
+       "It seemed good to the Holy Spirit and to us, it says, to lay no greater burden on you than these necessary things."
+      ]
+     },
+     {
+      "t": "Where Galatians fits",
+      "r": "GAL 2:1-10",
+      "b": [
+       "Paul writes of going up to Jerusalem with Barnabas and Titus after fourteen years, because of a revelation, and laying his gospel before the leaders in private.",
+       "Titus, a Greek, is not forced to be circumcised. James, Peter and John give Paul and Barnabas the right hand of fellowship: they will go to the Gentiles, and the others to the circumcised.",
+       "Whether this visit is the council of Acts 15 or the famine visit of Acts 11 is debated. Both references are shown here."
+      ]
+     }
+    ],
+    "when": {
+     "y": "49",
+     "t": "after fourteen years",
+     "tAr": "بعد أربعتاشر سنة",
+     "r": "GAL 2:1"
+    }
+   },
+   {
+    "id": "ant4",
+    "p": "ant",
+    "by": "land",
+    "scenes": [
+     {
+      "t": "Joy in Antioch",
+      "r": "ACT 15:30-35",
+      "b": [
+       "They gather the church in Antioch and deliver the letter. When the people read it, they rejoice at its encouragement.",
+       "Judas and Silas, who are prophets, encourage and strengthen the believers with many words.",
+       "Paul and Barnabas stay in Antioch, teaching and preaching the word of the Lord with many others."
+      ]
+     },
+     {
+      "t": "Paul opposes Peter",
+      "r": "GAL 2:11-14",
+      "b": [
+       "Paul writes that when Peter came to Antioch, he used to eat with the Gentile believers, but when men came from James he drew back for fear of the circumcision group.",
+       "The other Jewish believers join him, and even Barnabas is led astray.",
+       "Paul opposes Peter to his face in front of them all, because they are not walking in step with the truth of the gospel. Galatians does not say exactly when this happened."
+      ]
+     }
+    ],
+    "when": {
+     "y": "49",
+     "t": "some time",
+     "tAr": "فترة",
+     "r": "ACT 15:33"
+    }
+   }
+  ]
+ },
+ {
+  "id": "j2",
+  "title": "The second journey",
+  "refs": [
+   "ACT 15:36-18:22"
+  ],
+  "date": "c. AD 49–52",
+  "with": "Paul and Silas, with Timothy from Lystra, and Luke from Troas",
+  "intro": "Paul and Barnabas part ways. Paul takes Silas back through the churches, adds Timothy, and is led by the Spirit past closed doors to Troas. A vision calls them over to Macedonia, and the good news reaches Philippi, Thessalonica, Berea, Athens and Corinth.",
+  "stops": [
+   {
+    "id": "ant5",
+    "p": "ant",
+    "scenes": [
+     {
+      "t": "Paul and Barnabas part ways",
+      "r": "ACT 15:36-41",
+      "b": [
+       "After some days Paul says to Barnabas: let us go back and visit the believers in every town where we preached the word of the Lord, and see how they are doing.",
+       "Barnabas wants to take John Mark with them. Paul does not think it wise to take the one who deserted them in Pamphylia and did not go on with them in the work.",
+       "Their disagreement is so sharp that they separate. Barnabas takes Mark and sails to Cyprus.",
+       "Paul chooses Silas, and the believers commend him to the grace of the Lord. He goes through Syria and Cilicia, strengthening the churches."
+      ]
+     }
+    ],
+    "when": {
+     "y": "49",
+     "t": "some days later",
+     "tAr": "بعد كام يوم",
+     "r": "ACT 15:36"
+    }
+   },
+   {
+    "id": "der2",
+    "p": "der",
+    "by": "land",
+    "scenes": [
+     {
+      "t": "Back to Derbe",
+      "r": "ACT 16:1",
+      "b": [
+       "Paul comes to Derbe, and then goes on to Lystra."
+      ]
+     }
+    ],
+    "when": {
+     "y": "49–50"
+    }
+   },
+   {
+    "id": "lys3",
+    "p": "lys",
+    "by": "land",
+    "scenes": [
+     {
+      "t": "Timothy joins them",
+      "r": "ACT 16:1-3",
+      "b": [
+       "At Lystra there is a disciple named Timothy. His mother is a Jewish believer and his father is a Greek.",
+       "The believers in Lystra and Iconium speak well of him, and Paul wants him to come along.",
+       "Because of the Jews in that area, who all know his father is a Greek, Paul circumcises him."
+      ]
+     },
+     {
+      "t": "The churches grow",
+      "r": "ACT 16:4-5",
+      "b": [
+       "As they go from town to town, they deliver the decisions reached by the apostles and elders in Jerusalem for the believers to keep.",
+       "So the churches are strengthened in the faith and grow in numbers every day."
+      ]
+     }
+    ],
+    "when": {
+     "y": "50"
+    }
+   },
+   {
+    "id": "gal1",
+    "p": "gal",
+    "by": "land",
+    "scenes": [
+     {
+      "t": "Doors that close",
+      "r": "ACT 16:6-8",
+      "b": [
+       "They travel through the region of Phrygia and Galatia, because the Holy Spirit has kept them from speaking the word in the province of Asia.",
+       "When they come to the border of Mysia, they try to go into Bithynia, but the Spirit of Jesus does not allow them.",
+       "So they pass by Mysia and go down to Troas."
+      ]
+     }
+    ],
+    "when": {
+     "y": "50"
+    }
+   },
+   {
+    "id": "tro1",
+    "p": "tro",
+    "by": "land",
+    "scenes": [
+     {
+      "t": "Come over to Macedonia",
+      "r": "ACT 16:9-10",
+      "b": [
+       "During the night Paul sees a vision: a man of Macedonia standing and pleading with him, come over to Macedonia and help us.",
+       "At once we try to leave for Macedonia, concluding that God has called us to preach the good news there. Here the writer of Acts begins to say we."
+      ]
+     }
+    ],
+    "when": {
+     "y": "50"
+    }
+   },
+   {
+    "id": "smt",
+    "p": "smt",
+    "by": "sea",
+    "via": true,
+    "when": {
+     "y": "50",
+     "t": "the next day to Neapolis",
+     "tAr": "تاني يوم لنيابوليس",
+     "r": "ACT 16:11"
+    }
+   },
+   {
+    "id": "nea",
+    "p": "nea",
+    "by": "sea",
+    "via": true,
+    "when": {
+     "y": "50"
+    }
+   },
+   {
+    "id": "phi1",
+    "p": "phi",
+    "by": "land",
+    "scenes": [
+     {
+      "t": "Lydia by the river",
+      "r": "ACT 16:11-15",
+      "b": [
+       "They sail straight to Samothrace, the next day to Neapolis, and from there go to Philippi, a Roman colony and a leading city of that part of Macedonia.",
+       "On the Sabbath they go outside the city gate to the river, where they expect a place of prayer, and speak to the women gathered there.",
+       "One of them is Lydia from Thyatira, a dealer in purple cloth who worships God. The Lord opens her heart to respond to Paul’s message.",
+       "She and her household are baptised, and she urges them: if you judge me faithful to the Lord, come and stay at my house."
+      ]
+     },
+     {
+      "t": "The slave girl",
+      "r": "ACT 16:16-18",
+      "b": [
+       "A slave girl with a spirit that tells fortunes, who earns a great deal for her owners, follows Paul and the others, shouting: these men are servants of the Most High God, telling you the way to be saved.",
+       "She does this for many days. Paul, greatly annoyed, turns and says to the spirit: in the name of Jesus Christ I command you to come out of her. And it leaves her at once."
+      ]
+     },
+     {
+      "t": "Beaten and put in stocks",
+      "r": "ACT 16:19-24",
+      "b": [
+       "Her owners see their hope of profit gone. They seize Paul and Silas and drag them before the authorities in the marketplace.",
+       "These men are Jews and are throwing our city into an uproar, they say, teaching customs that we Romans may not accept or practise.",
+       "The crowd joins the attack. The magistrates have them stripped and beaten with rods, and thrown into prison.",
+       "The jailer puts them in the inner cell and fastens their feet in the stocks."
+      ]
+     },
+     {
+      "t": "Songs at midnight",
+      "r": "ACT 16:25-34",
+      "b": [
+       "About midnight Paul and Silas are praying and singing hymns to God, and the other prisoners are listening.",
+       "Suddenly a great earthquake shakes the prison. All the doors fly open and everyone’s chains come loose.",
+       "The jailer wakes, sees the doors open, and draws his sword to kill himself. Paul shouts: don’t harm yourself, we are all here.",
+       "Trembling, he falls down before them: sirs, what must I do to be saved? They answer: believe in the Lord Jesus, and you will be saved, you and your household.",
+       "He washes their wounds, and he and all his household are baptised. He brings them into his house, sets food before them, and rejoices that he and all his house have believed in God."
+      ]
+     },
+     {
+      "t": "Roman citizens",
+      "r": "ACT 16:35-40",
+      "b": [
+       "In the morning the magistrates send word to let them go.",
+       "Paul answers: they beat us publicly without a trial, though we are Roman citizens, and threw us into prison. Now they want to send us away secretly? Let them come themselves and escort us out.",
+       "The magistrates are alarmed to hear they are Roman citizens. They come, apologise, and ask them to leave the city.",
+       "Paul and Silas go to Lydia’s house, see the believers and encourage them, and then leave."
+      ]
+     }
+    ],
+    "when": {
+     "y": "50",
+     "t": "some days, then many days",
+     "tAr": "كام يوم، وبعدين أيام كتير",
+     "r": "ACT 16:12"
+    }
+   },
+   {
+    "id": "amp",
+    "p": "amp",
+    "by": "land",
+    "via": true,
+    "when": {
+     "y": "50"
+    }
+   },
+   {
+    "id": "apo",
+    "p": "apo",
+    "by": "land",
+    "via": true,
+    "when": {
+     "y": "50"
+    }
+   },
+   {
+    "id": "the",
+    "p": "the",
+    "by": "land",
+    "scenes": [
+     {
+      "t": "Three Sabbaths in the synagogue",
+      "r": "ACT 17:1-4",
+      "b": [
+       "They travel through Amphipolis and Apollonia and come to Thessalonica, where there is a synagogue.",
+       "As his custom is, Paul goes in, and on three Sabbath days he reasons with them from the Scriptures, explaining that the Messiah had to suffer and rise from the dead.",
+       "This Jesus I am proclaiming to you is the Messiah, he says.",
+       "Some of the Jews are persuaded and join Paul and Silas, along with a large number of God-fearing Greeks and quite a few leading women."
+      ]
+     },
+     {
+      "t": "The uproar at Jason’s house",
+      "r": "ACT 17:5-9",
+      "b": [
+       "Other Jews become jealous. They gather troublemakers from the marketplace, form a mob, and start a riot in the city.",
+       "They rush to Jason’s house looking for Paul and Silas. Not finding them, they drag Jason and some believers before the city officials.",
+       "These men who have turned the world upside down have come here too, they shout. They defy Caesar’s decrees, saying there is another king, Jesus.",
+       "The officials take a bond from Jason and the others and let them go."
+      ]
+     }
+    ],
+    "when": {
+     "y": "50",
+     "t": "three Sabbath days",
+     "tAr": "تلات سبوت",
+     "r": "ACT 17:2"
+    }
+   },
+   {
+    "id": "ber",
+    "p": "ber",
+    "by": "land",
+    "scenes": [
+     {
+      "t": "They search the Scriptures",
+      "r": "ACT 17:10-15",
+      "b": [
+       "That night the believers send Paul and Silas away to Berea. When they arrive, they go to the synagogue.",
+       "The people of Berea are more open minded than those in Thessalonica. They receive the message eagerly and search the Scriptures day after day to see if these things are so.",
+       "Many of them believe, along with a number of prominent Greek women and men.",
+       "When the Jews of Thessalonica learn that Paul is preaching in Berea, they come and stir up the crowds there too.",
+       "The believers send Paul off to the coast at once, while Silas and Timothy stay behind. Those escorting Paul bring him to Athens."
+      ]
+     }
+    ],
+    "when": {
+     "y": "50"
+    }
+   },
+   {
+    "id": "ath",
+    "p": "ath",
+    "by": "unk",
+    "scenes": [
+     {
+      "t": "A city full of idols",
+      "r": "ACT 17:16-21",
+      "b": [
+       "While Paul waits for Silas and Timothy in Athens, he is deeply troubled to see that the city is full of idols.",
+       "He reasons in the synagogue with the Jews and God-fearing Greeks, and in the marketplace every day with whoever happens to be there.",
+       "Some Epicurean and Stoic philosophers debate with him. What is this babbler trying to say? some ask. Others say he seems to be preaching foreign gods, because he tells about Jesus and the resurrection.",
+       "They bring him to the Areopagus: may we know what this new teaching is?"
+      ]
+     },
+     {
+      "t": "To an unknown god",
+      "r": "ACT 17:22-31",
+      "b": [
+       "Paul stands before the council: men of Athens, I see that in every way you are very religious. I even found an altar with the words, to an unknown god.",
+       "What you worship as unknown, he says, I am going to proclaim to you: the God who made the world and everything in it, the Lord of heaven and earth, who does not live in temples made by hands.",
+       "From one man he made every nation, so that they would seek him and perhaps reach out and find him, though he is not far from any one of us.",
+       "God overlooked the times of ignorance, but now he commands all people everywhere to repent, because he has set a day to judge the world by the man he has appointed, and he has proved this by raising him from the dead."
+      ]
+     },
+     {
+      "t": "Some mock, some believe",
+      "r": "ACT 17:32-34",
+      "b": [
+       "When they hear about the resurrection of the dead, some laugh in contempt. Others say: we want to hear more about this later.",
+       "Some join him and believe, among them Dionysius, a member of the council, a woman named Damaris, and others with them."
+      ]
+     }
+    ],
+    "when": {
+     "y": "50–51"
+    }
+   },
+   {
+    "id": "cor1",
+    "p": "cor",
+    "by": "unk",
+    "scenes": [
+     {
+      "t": "Tentmakers",
+      "r": "ACT 18:1-4",
+      "b": [
+       "Paul leaves Athens and goes to Corinth. There he meets a Jew named Aquila, from Pontus, who has recently come from Italy with his wife Priscilla, because Claudius has ordered all Jews to leave Rome.",
+       "Because they are tentmakers just as he is, he stays and works with them.",
+       "Every Sabbath he reasons in the synagogue, trying to persuade Jews and Greeks."
+      ]
+     },
+     {
+      "t": "Turning to the Gentiles",
+      "r": "ACT 18:5-8",
+      "b": [
+       "When Silas and Timothy arrive from Macedonia, Paul gives himself fully to the word, testifying to the Jews that Jesus is the Messiah.",
+       "When they oppose him and insult him, he shakes the dust from his clothes: your blood be on your own heads. From now on I will go to the Gentiles.",
+       "He goes next door to the house of Titius Justus, who worships God.",
+       "Crispus, the leader of the synagogue, believes in the Lord with all his household, and many of the Corinthians who hear Paul believe and are baptised."
+      ]
+     },
+     {
+      "t": "I have many people in this city",
+      "r": "ACT 18:9-11",
+      "b": [
+       "One night the Lord speaks to Paul in a vision: do not be afraid. Speak out and do not be silent, for I am with you, and no one will attack and harm you, for I have many people in this city.",
+       "So Paul stays there a year and a half, teaching the word of God among them."
+      ]
+     },
+     {
+      "t": "Before Gallio",
+      "r": "ACT 18:12-17",
+      "b": [
+       "While Gallio is governor of Achaia, the Jews rise up together against Paul and bring him before the judgement seat.",
+       "This man is persuading people to worship God against the law, they say.",
+       "Before Paul can speak, Gallio tells them: this is a question of words and names and your own law. Settle it yourselves. I will not be a judge of such things. And he drives them from the court.",
+       "The crowd seizes Sosthenes, the leader of the synagogue, and beats him in front of the court, but Gallio pays no attention."
+      ]
+     }
+    ],
+    "letters": [
+     "1TH",
+     "2TH"
+    ],
+    "when": {
+     "y": "50–52",
+     "t": "a year and a half, while Gallio was governor of Achaia",
+     "tAr": "سنة وستة شهور، وغاليون والي على أخائية",
+     "r": "ACT 18:11"
+    }
+   },
+   {
+    "id": "cen",
+    "p": "cen",
+    "by": "land",
+    "scenes": [
+     {
+      "t": "A vow",
+      "r": "ACT 18:18",
+      "b": [
+       "Paul stays many more days, then says goodbye to the believers and sails for Syria, taking Priscilla and Aquila with him.",
+       "At Cenchrea he has his hair cut, because he has taken a vow."
+      ]
+     }
+    ],
+    "when": {
+     "y": "52",
+     "t": "many days more",
+     "tAr": "أيام كتير كمان",
+     "r": "ACT 18:18"
+    }
+   },
+   {
+    "id": "eph1",
+    "p": "eph",
+    "by": "sea",
+    "scenes": [
+     {
+      "t": "If God wills",
+      "r": "ACT 18:19-21",
+      "b": [
+       "They reach Ephesus, where Paul leaves Priscilla and Aquila. He goes into the synagogue and reasons with the Jews.",
+       "They ask him to stay longer, but he declines.",
+       "As he leaves he says: I will come back to you again, if God wills. Then he sets sail from Ephesus."
+      ]
+     }
+    ],
+    "when": {
+     "y": "52"
+    }
+   },
+   {
+    "id": "cae2",
+    "p": "cae",
+    "by": "sea",
+    "scenes": [
+     {
+      "t": "Landing at Caesarea",
+      "r": "ACT 18:22",
+      "b": [
+       "He lands at Caesarea, goes up and greets the church. Acts does not name the church here; many read it as the church in Jerusalem."
+      ]
+     }
+    ],
+    "when": {
+     "y": "52"
+    }
+   },
+   {
+    "id": "ant6",
+    "p": "ant",
+    "by": "land",
+    "scenes": [
+     {
+      "t": "Home to Antioch",
+      "r": "ACT 18:22-23",
+      "b": [
+       "Then he goes down to Antioch, and spends some time there."
+      ]
+     }
+    ],
+    "when": {
+     "y": "52",
+     "t": "some time",
+     "tAr": "فترة",
+     "r": "ACT 18:23"
+    }
+   }
+  ]
+ },
+ {
+  "id": "j3",
+  "title": "The third journey",
+  "refs": [
+   "ACT 18:23-21:16"
+  ],
+  "date": "c. AD 53–57",
+  "with": "Paul, with Timothy, Erastus, Gaius, Aristarchus, Sopater, Secundus, Tychicus, Trophimus and Luke at different stages",
+  "intro": "Paul strengthens the disciples in Galatia and Phrygia, then spends about three years in Ephesus until a riot ends his work there. He visits Macedonia and Greece, says goodbye to the Ephesian elders at Miletus, and sails for Jerusalem knowing that chains wait for him.",
+  "stops": [
+   {
+    "id": "ant7",
+    "p": "ant",
+    "scenes": [
+     {
+      "t": "Setting out again",
+      "r": "ACT 18:23",
+      "b": [
+       "After spending some time in Antioch, Paul leaves again."
+      ]
+     }
+    ],
+    "when": {
+     "y": "52–53"
+    }
+   },
+   {
+    "id": "gal2",
+    "p": "gal",
+    "by": "land",
+    "scenes": [
+     {
+      "t": "Strengthening the disciples",
+      "r": "ACT 18:23",
+      "b": [
+       "He travels from place to place through the region of Galatia and Phrygia, strengthening all the disciples."
+      ]
+     }
+    ],
+    "when": {
+     "y": "53"
+    }
+   },
+   {
+    "id": "eph2",
+    "p": "eph",
+    "by": "land",
+    "scenes": [
+     {
+      "t": "Before Paul arrives: Apollos",
+      "r": "ACT 18:24-28",
+      "b": [
+       "Meanwhile a Jew named Apollos, a native of Alexandria, comes to Ephesus. He is eloquent, powerful in the Scriptures, and teaches accurately about Jesus, though he knows only the baptism of John.",
+       "When Priscilla and Aquila hear him in the synagogue, they take him aside and explain the way of God to him more accurately.",
+       "He goes on to Achaia, where he is a great help to those who have believed by grace, proving from the Scriptures that Jesus is the Messiah."
+      ]
+     },
+     {
+      "t": "Twelve disciples",
+      "r": "ACT 19:1-7",
+      "b": [
+       "While Apollos is in Corinth, Paul travels through the interior and comes to Ephesus. He finds some disciples there.",
+       "Did you receive the Holy Spirit when you believed? he asks. No, they say, we have not even heard that there is a Holy Spirit.",
+       "They were baptised with John’s baptism. Paul explains that John told the people to believe in the one coming after him, that is, in Jesus.",
+       "They are baptised in the name of the Lord Jesus. When Paul lays his hands on them, the Holy Spirit comes on them, and they speak in tongues and prophesy. There are about twelve men."
+      ]
+     },
+     {
+      "t": "Two years in the hall of Tyrannus",
+      "r": "ACT 19:8-10",
+      "b": [
+       "For three months Paul speaks boldly in the synagogue, reasoning and persuading about the kingdom of God.",
+       "When some become stubborn and speak evil of the Way in public, he leaves them, takes the disciples with him, and reasons daily in the lecture hall of Tyrannus.",
+       "This goes on for two years, so that all who live in the province of Asia, Jews and Greeks, hear the word of the Lord."
+      ]
+     },
+     {
+      "t": "The sons of Sceva",
+      "r": "ACT 19:11-17",
+      "b": [
+       "God does extraordinary miracles through Paul. Even handkerchiefs and aprons that have touched him are carried to the sick, and their diseases and evil spirits leave them.",
+       "Some travelling Jewish exorcists try to use the name of the Lord Jesus: I command you by Jesus, whom Paul preaches. Seven sons of Sceva, a Jewish chief priest, are doing this.",
+       "The evil spirit answers: Jesus I know, and Paul I know, but who are you? The man with the spirit leaps on them and overpowers them, and they run out of the house naked and wounded.",
+       "When this becomes known to everyone in Ephesus, fear falls on them all, and the name of the Lord Jesus is held in high honour."
+      ]
+     },
+     {
+      "t": "Books burned",
+      "r": "ACT 19:18-20",
+      "b": [
+       "Many who believe come and openly confess what they had done.",
+       "A number who had practised magic bring their books together and burn them in public. The value comes to fifty thousand pieces of silver.",
+       "So the word of the Lord spreads widely and grows in power."
+      ]
+     },
+     {
+      "t": "I must also see Rome",
+      "r": "ACT 19:21-22",
+      "b": [
+       "After this, Paul decides by the Spirit to go through Macedonia and Achaia and then to Jerusalem. After I have been there, he says, I must also see Rome.",
+       "He sends two of his helpers, Timothy and Erastus, ahead to Macedonia, while he stays a while longer in Asia."
+      ]
+     },
+     {
+      "t": "Great is Artemis of the Ephesians",
+      "r": "ACT 19:23-34",
+      "b": [
+       "About that time a serious disturbance arises about the Way. A silversmith named Demetrius, who makes silver shrines of Artemis, brings much business to the craftsmen.",
+       "He gathers them: this Paul has persuaded large numbers of people, here and in almost all of Asia, that gods made by hands are no gods at all. Our trade, and the temple of the great goddess Artemis, are in danger.",
+       "They are furious and shout: great is Artemis of the Ephesians! The city fills with confusion, and they rush into the theatre, dragging Gaius and Aristarchus, Paul’s travelling companions from Macedonia.",
+       "Paul wants to go in to the crowd, but the disciples do not let him. Some officials of the province, his friends, also beg him not to go into the theatre.",
+       "When the crowd realises that Alexander, who tries to speak, is a Jew, they all shout with one voice for about two hours: great is Artemis of the Ephesians!"
+      ]
+     },
+     {
+      "t": "The city clerk",
+      "r": "ACT 19:35-41",
+      "b": [
+       "The city clerk quiets the crowd. Everyone knows that Ephesus is the guardian of the temple of the great Artemis, he says, so you ought to be quiet and do nothing rash.",
+       "These men have neither robbed temples nor blasphemed our goddess. If Demetrius has a complaint, the courts are open. Otherwise it must be settled in the lawful assembly.",
+       "We are in danger of being charged with rioting today. And with that he dismisses the assembly."
+      ]
+     }
+    ],
+    "letters": [
+     "1CO"
+    ],
+    "when": {
+     "y": "53–56",
+     "t": "three months, then two years; three years in all",
+     "tAr": "تلات شهور، وبعدين سنتين؛ تلات سنين كلها",
+     "r": "ACT 20:31"
+    }
+   },
+   {
+    "id": "mac1",
+    "p": "mac",
+    "by": "unk",
+    "scenes": [
+     {
+      "t": "Through Macedonia",
+      "r": "ACT 20:1-2",
+      "b": [
+       "When the uproar is over, Paul sends for the disciples, encourages them, says goodbye, and sets out for Macedonia.",
+       "He travels through that region, encouraging the believers with many words."
+      ]
+     },
+     {
+      "t": "What Paul adds: waiting for Titus",
+      "r": "2CO 2:12-13",
+      "b": [
+       "Paul later writes that when he came to Troas to preach the good news, the Lord opened a door for him.",
+       "But he had no peace of mind, because he did not find his brother Titus there. So he said goodbye and went on to Macedonia."
+      ]
+     },
+     {
+      "t": "Comfort in Macedonia",
+      "r": "2CO 7:5-7",
+      "b": [
+       "When we came into Macedonia, Paul writes, our bodies had no rest. There was conflict on every side and fear within.",
+       "But God, who comforts the downhearted, comforted us by the coming of Titus, and by the news of how the Corinthians longed to see him."
+      ]
+     }
+    ],
+    "letters": [
+     "2CO"
+    ],
+    "when": {
+     "y": "56"
+    }
+   },
+   {
+    "id": "cor2",
+    "p": "cor",
+    "by": "unk",
+    "scenes": [
+     {
+      "t": "Three months in Greece",
+      "r": "ACT 20:2-3",
+      "b": [
+       "Then he comes to Greece, where he stays three months.",
+       "As he is about to sail for Syria, the Jews make a plot against him, so he decides to go back through Macedonia."
+      ]
+     },
+     {
+      "t": "Taking the gift to Jerusalem",
+      "r": "ROM 15:25-28",
+      "b": [
+       "Paul writes to Rome that he is going to Jerusalem to serve the believers there.",
+       "The believers in Macedonia and Achaia have gladly made a contribution for the poor among the saints in Jerusalem.",
+       "Once he has delivered it, he plans to visit Rome on his way to Spain."
+      ]
+     }
+    ],
+    "letters": [
+     "ROM"
+    ],
+    "when": {
+     "y": "56–57",
+     "t": "three months",
+     "tAr": "تلات شهور",
+     "r": "ACT 20:3"
+    }
+   },
+   {
+    "id": "phi2",
+    "p": "phi",
+    "by": "land",
+    "scenes": [
+     {
+      "t": "Companions for the road",
+      "r": "ACT 20:4-6",
+      "b": [
+       "He is accompanied by Sopater from Berea, Aristarchus and Secundus from Thessalonica, Gaius from Derbe, Timothy, and Tychicus and Trophimus from the province of Asia.",
+       "They go on ahead and wait for us at Troas. Here the writer says we again.",
+       "We sail from Philippi after the Festival of Unleavened Bread."
+      ]
+     }
+    ],
+    "when": {
+     "y": "57",
+     "t": "after the Festival of Unleavened Bread",
+     "tAr": "بعد أيام الفطير",
+     "r": "ACT 20:6"
+    }
+   },
+   {
+    "id": "tro2",
+    "p": "tro",
+    "by": "sea",
+    "scenes": [
+     {
+      "t": "A long night in Troas",
+      "r": "ACT 20:6-12",
+      "b": [
+       "Five days later they join the others at Troas, and stay there seven days.",
+       "On the first day of the week they gather to break bread. Paul, who means to leave the next day, keeps on talking until midnight.",
+       "In the upstairs room, lit by many lamps, a young man named Eutychus is sitting in a window. He sinks into a deep sleep as Paul talks on, falls from the third storey, and is picked up dead.",
+       "Paul goes down, throws himself on him and embraces him: don’t be alarmed, his life is in him.",
+       "Paul goes back upstairs, breaks bread and eats, and talks with them until daybreak. They take the young man home alive and are greatly comforted."
+      ]
+     }
+    ],
+    "when": {
+     "y": "57",
+     "t": "five days at sea, seven days in Troas, the first day of the week",
+     "tAr": "خمس أيام في البحر، وسبع أيام في ترواس، وأول الأسبوع",
+     "r": "ACT 20:6-7"
+    }
+   },
+   {
+    "id": "ass",
+    "p": "ass",
+    "by": "land",
+    "scenes": [
+     {
+      "t": "Paul walks",
+      "r": "ACT 20:13-14",
+      "b": [
+       "The others go ahead to the ship and sail for Assos, where they are to take Paul on board. He has arranged this because he is going there on foot.",
+       "He meets them at Assos, they take him aboard, and they go on to Mitylene."
+      ]
+     }
+    ],
+    "when": {
+     "y": "57"
+    }
+   },
+   {
+    "id": "mty",
+    "p": "mty",
+    "by": "sea",
+    "via": true,
+    "when": {
+     "y": "57"
+    }
+   },
+   {
+    "id": "chi",
+    "p": "chi",
+    "by": "sea",
+    "via": true,
+    "when": {
+     "y": "57"
+    }
+   },
+   {
+    "id": "sms",
+    "p": "sms",
+    "by": "sea",
+    "via": true,
+    "when": {
+     "y": "57"
+    }
+   },
+   {
+    "id": "mil",
+    "p": "mil",
+    "by": "sea",
+    "scenes": [
+     {
+      "t": "In a hurry for Pentecost",
+      "r": "ACT 20:15-17",
+      "b": [
+       "They sail past Chios and Samos and reach Miletus.",
+       "Paul has decided to sail past Ephesus so as not to spend time in Asia. He is hurrying to be in Jerusalem, if possible, by the day of Pentecost.",
+       "From Miletus he sends to Ephesus for the elders of the church."
+      ]
+     },
+     {
+      "t": "You know how I lived among you",
+      "r": "ACT 20:18-21",
+      "b": [
+       "You know how I lived among you the whole time, he tells them, serving the Lord with all humility and with tears, through the trials that came from the plots of the Jews.",
+       "I did not hold back anything that was helpful, teaching you in public and from house to house.",
+       "I testified to Jews and Greeks that they must turn to God in repentance and have faith in our Lord Jesus."
+      ]
+     },
+     {
+      "t": "Bound by the Spirit",
+      "r": "ACT 20:22-27",
+      "b": [
+       "Now, compelled by the Spirit, I am going to Jerusalem, not knowing what will happen to me there. In every city the Holy Spirit warns me that prison and hardships are waiting.",
+       "But I do not count my life of any value to myself, if only I may finish my race and the ministry I received from the Lord Jesus: to testify to the good news of God’s grace.",
+       "I know that none of you will see my face again. I am innocent of the blood of all, for I did not hold back from declaring to you the whole will of God."
+      ]
+     },
+     {
+      "t": "Watch over the flock",
+      "r": "ACT 20:28-31",
+      "b": [
+       "Keep watch over yourselves and over all the flock, in which the Holy Spirit has made you overseers, to shepherd the church of God, which he bought with his own blood.",
+       "After I leave, savage wolves will come in among you and will not spare the flock. Even from your own number men will arise and distort the truth to draw away disciples.",
+       "So be on your guard. Remember that for three years I never stopped warning each of you, night and day, with tears."
+      ]
+     },
+     {
+      "t": "More blessed to give",
+      "r": "ACT 20:32-35",
+      "b": [
+       "Now I commit you to God and to the word of his grace, which can build you up and give you an inheritance among all those who are sanctified.",
+       "I have not coveted anyone’s silver or gold or clothing. These hands of mine have supplied my own needs and the needs of those who were with me.",
+       "Remember the words of the Lord Jesus himself: it is more blessed to give than to receive."
+      ]
+     },
+     {
+      "t": "Tears on the shore",
+      "r": "ACT 20:36-38",
+      "b": [
+       "When he has finished, he kneels down with them all and prays.",
+       "They all weep, embrace him and kiss him. What grieves them most is his word that they will never see his face again.",
+       "Then they go with him to the ship."
+      ]
+     }
+    ],
+    "when": {
+     "y": "57",
+     "t": "hurrying to reach Jerusalem by Pentecost",
+     "tAr": "مستعجل يوصل أورشليم يوم الخمسين",
+     "r": "ACT 20:16"
+    }
+   },
+   {
+    "id": "cos",
+    "p": "cos",
+    "by": "sea",
+    "via": true,
+    "when": {
+     "y": "57"
+    }
+   },
+   {
+    "id": "rho",
+    "p": "rho",
+    "by": "sea",
+    "via": true,
+    "when": {
+     "y": "57"
+    }
+   },
+   {
+    "id": "pat",
+    "p": "pat",
+    "by": "sea",
+    "scenes": [
+     {
+      "t": "A ship for Phoenicia",
+      "r": "ACT 21:1-2",
+      "b": [
+       "After tearing themselves away from the elders, they sail straight to Cos, the next day to Rhodes, and from there to Patara.",
+       "They find a ship crossing over to Phoenicia, go on board and set sail."
+      ]
+     }
+    ],
+    "when": {
+     "y": "57"
+    }
+   },
+   {
+    "id": "tyr",
+    "p": "tyr",
+    "by": "sea",
+    "scenes": [
+     {
+      "t": "Prayer on the beach",
+      "r": "ACT 21:3-6",
+      "b": [
+       "They sight Cyprus, pass it on the left, sail on to Syria, and land at Tyre, where the ship is to unload its cargo.",
+       "They find the disciples there and stay seven days. Through the Spirit the disciples tell Paul not to go up to Jerusalem.",
+       "When the time is up, all of them, with their wives and children, walk with them out of the city. They kneel on the beach and pray, say goodbye, and board the ship."
+      ]
+     }
+    ],
+    "when": {
+     "y": "57",
+     "t": "seven days",
+     "tAr": "سبع أيام",
+     "r": "ACT 21:4"
+    }
+   },
+   {
+    "id": "pto",
+    "p": "pto",
+    "by": "sea",
+    "scenes": [
+     {
+      "t": "One day with the brothers",
+      "r": "ACT 21:7",
+      "b": [
+       "They finish the voyage from Tyre and land at Ptolemais, greet the believers, and stay with them one day."
+      ]
+     }
+    ],
+    "when": {
+     "y": "57",
+     "t": "one day",
+     "tAr": "يوم واحد",
+     "r": "ACT 21:7"
+    }
+   },
+   {
+    "id": "cae3",
+    "p": "cae",
+    "by": "unk",
+    "scenes": [
+     {
+      "t": "Philip’s house",
+      "r": "ACT 21:8-9",
+      "b": [
+       "The next day they leave and come to Caesarea, and stay at the house of Philip the evangelist, one of the seven.",
+       "He has four unmarried daughters who prophesy."
+      ]
+     },
+     {
+      "t": "Agabus and the belt",
+      "r": "ACT 21:10-14",
+      "b": [
+       "A prophet named Agabus comes down from Judea. He takes Paul’s belt, ties his own hands and feet with it, and says: the Holy Spirit says, this is how the Jews in Jerusalem will bind the owner of this belt and hand him over to the Gentiles.",
+       "When they hear this, the believers there and Paul’s companions plead with him not to go up to Jerusalem.",
+       "Paul answers: why are you weeping and breaking my heart? I am ready not only to be bound, but also to die in Jerusalem for the name of the Lord Jesus.",
+       "When he will not be persuaded, they stop and say: the Lord’s will be done."
+      ]
+     }
+    ],
+    "when": {
+     "y": "57",
+     "t": "many days",
+     "tAr": "أيام كتير",
+     "r": "ACT 21:10"
+    }
+   },
+   {
+    "id": "jer6",
+    "p": "jer",
+    "by": "land",
+    "scenes": [
+     {
+      "t": "Up to Jerusalem",
+      "r": "ACT 21:15-16",
+      "b": [
+       "After this they get ready and go up to Jerusalem.",
+       "Some disciples from Caesarea go with them and bring them to the home of Mnason, a man from Cyprus and one of the early disciples, where they are to stay."
+      ]
+     }
+    ],
+    "when": {
+     "y": "57"
+    }
+   }
+  ]
+ },
+ {
+  "id": "rome",
+  "title": "Prisoner, to Rome",
+  "refs": [
+   "ACT 21:17-28:31"
+  ],
+  "date": "c. AD 57–62",
+  "with": "Paul, a prisoner, with Luke and Aristarchus on the voyage",
+  "intro": "Paul is seized in the temple and kept by the Romans for his own safety. He speaks before the crowd, the council, two governors and a king, appeals to Caesar, survives a storm and a shipwreck, and at last preaches the kingdom of God in Rome without hindrance.",
+  "stops": [
+   {
+    "id": "jer7",
+    "p": "jer",
+    "scenes": [
+     {
+      "t": "James and the elders",
+      "r": "ACT 21:17-26",
+      "b": [
+       "The believers in Jerusalem welcome them warmly. The next day Paul goes with them to see James, and all the elders are there.",
+       "Paul reports in detail what God has done among the Gentiles through his ministry, and they praise God.",
+       "They tell him that thousands of Jewish believers, all zealous for the law, have heard that he teaches Jews to turn away from Moses.",
+       "At their advice, he joins four men who have taken a vow, purifies himself with them, and pays their expenses at the temple."
+      ]
+     },
+     {
+      "t": "Seized in the temple",
+      "r": "ACT 21:27-36",
+      "b": [
+       "Near the end of the seven days, some Jews from Asia see Paul in the temple. They stir up the crowd and grab him: this is the man who teaches everyone everywhere against our people, our law and this place.",
+       "They think he has brought Trophimus, a Greek from Ephesus, into the temple, because they had seen them together in the city.",
+       "The whole city is aroused. They drag Paul out of the temple, the gates are shut, and they try to kill him.",
+       "The commander of the Roman troops runs down with soldiers. He arrests Paul and orders him bound with two chains. The crowd is so violent that the soldiers have to carry him, shouting: away with him!"
+      ]
+     },
+     {
+      "t": "Aren’t you the Egyptian?",
+      "r": "ACT 21:37-40",
+      "b": [
+       "As he is about to be taken into the barracks, Paul asks the commander in Greek: may I say something to you?",
+       "Do you know Greek? the commander asks. Aren’t you the Egyptian who started a revolt and led four thousand men out into the wilderness?",
+       "I am a Jew from Tarsus in Cilicia, Paul answers, a citizen of no ordinary city. Please let me speak to the people.",
+       "Standing on the steps, he motions to the crowd, and when there is silence he speaks to them in Hebrew."
+      ]
+     },
+     {
+      "t": "Paul tells his story",
+      "r": "ACT 22:1-21",
+      "b": [
+       "I am a Jew, born in Tarsus, brought up in this city at the feet of Gamaliel, and zealous for God, just as you are today. I persecuted this Way to the death.",
+       "He tells how a great light from heaven flashed around him near Damascus, and how Jesus of Nazareth spoke to him.",
+       "He tells how Ananias, a devout man respected by all the Jews, restored his sight and said: you will be his witness to all people of what you have seen and heard.",
+       "And he tells how the Lord said to him in the temple: go, for I will send you far away to the Gentiles."
+      ]
+     },
+     {
+      "t": "A Roman citizen",
+      "r": "ACT 22:22-29",
+      "b": [
+       "At the word Gentiles, the crowd shouts: rid the earth of him! He is not fit to live! They throw off their cloaks and fling dust into the air.",
+       "The commander orders him brought into the barracks to be flogged and questioned.",
+       "As they stretch him out to be whipped, Paul asks the centurion: is it legal to flog a Roman citizen who has not been found guilty?",
+       "The commander is alarmed. I bought my citizenship for a large sum, he says. But I was born a citizen, Paul replies."
+      ]
+     },
+     {
+      "t": "Before the council",
+      "r": "ACT 22:30-23:10",
+      "b": [
+       "Wanting to know exactly why Paul is accused, the commander orders the chief priests and the whole council to meet, and brings Paul before them.",
+       "Brothers, Paul begins, I have lived before God with a clear conscience up to this day. The high priest Ananias orders those near him to strike him on the mouth.",
+       "Knowing that some are Sadducees and others Pharisees, Paul calls out: I am a Pharisee, son of Pharisees. I am on trial because of the hope of the resurrection of the dead.",
+       "The council is split. The dispute becomes so violent that the commander fears Paul will be torn to pieces, and orders the soldiers to take him back to the barracks."
+      ]
+     },
+     {
+      "t": "Take courage",
+      "r": "ACT 23:11",
+      "b": [
+       "The following night the Lord stands by Paul and says: take courage. As you have testified about me in Jerusalem, so you must also testify in Rome."
+      ]
+     },
+     {
+      "t": "Forty men and an oath",
+      "r": "ACT 23:12-22",
+      "b": [
+       "The next morning more than forty Jews bind themselves with an oath not to eat or drink until they have killed Paul.",
+       "Their plan is to ask that Paul be brought to the council again, and to kill him on the way.",
+       "Paul’s nephew hears of the ambush, goes into the barracks and tells Paul. Paul sends him to the commander, who tells him: don’t tell anyone you have reported this to me."
+      ]
+     }
+    ],
+    "when": {
+     "y": "57",
+     "t": "near the end of the seven days",
+     "tAr": "قرب آخر السبع أيام",
+     "r": "ACT 21:27"
+    }
+   },
+   {
+    "id": "atp",
+    "p": "atp",
+    "by": "land",
+    "scenes": [
+     {
+      "t": "Out by night",
+      "r": "ACT 23:23-32",
+      "b": [
+       "The commander calls two centurions: get ready two hundred soldiers, seventy horsemen and two hundred spearmen to go to Caesarea at nine tonight. Provide horses for Paul and bring him safely to Governor Felix.",
+       "He writes a letter: Claudius Lysias, to His Excellency Governor Felix. I rescued this man, learned he is a Roman citizen, and found that the charges concern their law, with nothing deserving death or chains.",
+       "The soldiers take Paul by night as far as Antipatris. The next day they let the horsemen go on with him and return to the barracks."
+      ]
+     }
+    ],
+    "when": {
+     "y": "57",
+     "t": "that night, at nine",
+     "tAr": "الليلة دي، الساعة تسعة",
+     "r": "ACT 23:23"
+    }
+   },
+   {
+    "id": "cae4",
+    "p": "cae",
+    "by": "land",
+    "scenes": [
+     {
+      "t": "Handed to Felix",
+      "r": "ACT 23:33-35",
+      "b": [
+       "The horsemen arrive in Caesarea, deliver the letter, and hand Paul over to the governor.",
+       "Felix asks what province he is from, learns he is from Cilicia, and says: I will hear your case when your accusers arrive. He orders him kept under guard in Herod’s palace."
+      ]
+     },
+     {
+      "t": "Tertullus speaks",
+      "r": "ACT 24:1-9",
+      "b": [
+       "Five days later the high priest Ananias comes down with some elders and a lawyer named Tertullus, and they bring their charges against Paul.",
+       "We have found this man a troublemaker, Tertullus says, stirring up riots among the Jews all over the world. He is a ringleader of the sect of the Nazarenes, and he even tried to defile the temple.",
+       "The Jews join in the accusation, saying these things are true."
+      ]
+     },
+     {
+      "t": "Paul answers",
+      "r": "ACT 24:10-21",
+      "b": [
+       "Paul replies that he went up to Jerusalem only twelve days ago to worship, and no one found him arguing or stirring up a crowd.",
+       "I admit that I worship the God of our fathers according to the Way, which they call a sect. I believe everything written in the Law and the Prophets.",
+       "I have the same hope in God as these men, that there will be a resurrection of both the righteous and the wicked, and I always try to keep my conscience clear before God and people."
+      ]
+     },
+     {
+      "t": "Felix waits",
+      "r": "ACT 24:22-27",
+      "b": [
+       "Felix, who knows the Way well, adjourns the case. He orders Paul kept under guard, but given some freedom, and lets his friends take care of his needs.",
+       "Some days later Felix comes with his wife Drusilla, who is Jewish, and listens to Paul speak about faith in Christ Jesus.",
+       "As Paul talks about righteousness, self-control and the judgement to come, Felix is afraid: that’s enough for now. When I find it convenient, I will send for you.",
+       "He also hopes Paul will give him money, so he sends for him often. Two years pass, Porcius Festus succeeds Felix, and Felix leaves Paul in prison to please the Jews."
+      ]
+     },
+     {
+      "t": "I appeal to Caesar",
+      "r": "ACT 25:1-12",
+      "b": [
+       "Three days after arriving, Festus goes up to Jerusalem. The leaders ask him to have Paul brought there, planning to kill him on the way.",
+       "Festus says Paul is being held at Caesarea. Back in Caesarea, the Jews from Jerusalem bring many serious charges, which they cannot prove.",
+       "Festus, wanting to please the Jews, asks Paul: are you willing to go up to Jerusalem and stand trial there?",
+       "Paul answers: I am standing before Caesar’s court, where I ought to be tried. If I have done anything deserving death, I do not refuse to die. But if their charges are not true, no one can hand me over to them. I appeal to Caesar!",
+       "After conferring with his council, Festus declares: you have appealed to Caesar. To Caesar you will go!"
+      ]
+     },
+     {
+      "t": "King Agrippa and Bernice",
+      "r": "ACT 25:13-27",
+      "b": [
+       "Some days later King Agrippa and Bernice arrive to pay their respects to Festus, and Festus tells the king about Paul.",
+       "Their dispute was about their own religion, he says, and about a dead man named Jesus, who Paul claims is alive.",
+       "The next day Agrippa and Bernice come with great pomp into the audience hall, with the commanders and the leading men of the city, and Paul is brought in.",
+       "Festus says he has found nothing deserving death, but has nothing definite to write to the emperor about him."
+      ]
+     },
+     {
+      "t": "Paul before Agrippa",
+      "r": "ACT 26:1-23",
+      "b": [
+       "Paul stretches out his hand: I consider myself fortunate, King Agrippa, to make my defence before you today.",
+       "He tells of his life as a Pharisee, how he persecuted the followers of Jesus, and the light brighter than the sun on the road to Damascus.",
+       "The Lord said: I have appeared to you to appoint you as a servant and witness, to open their eyes and turn them from darkness to light, and from the power of Satan to God.",
+       "So I was not disobedient to the heavenly vision, Paul says. I preached that they should repent and turn to God, and that the Messiah would suffer and be the first to rise from the dead."
+      ]
+     },
+     {
+      "t": "Almost persuaded",
+      "r": "ACT 26:24-32",
+      "b": [
+       "Festus shouts: Paul, you are out of your mind! Your great learning is driving you mad.",
+       "I am not insane, most excellent Festus, Paul replies. What I am saying is true and reasonable. King Agrippa, do you believe the prophets? I know you do.",
+       "Agrippa says: in a short time you are persuading me to be a Christian?",
+       "Paul answers: short or long, I pray to God that not only you but all who are listening to me today may become what I am, except for these chains.",
+       "As they leave, they say: this man is doing nothing that deserves death or chains. Agrippa tells Festus: he could have been set free if he had not appealed to Caesar."
+      ]
+     }
+    ],
+    "when": {
+     "y": "57–59",
+     "t": "two years",
+     "tAr": "سنتين",
+     "r": "ACT 24:27"
+    }
+   },
+   {
+    "id": "sid",
+    "p": "sid",
+    "by": "sea",
+    "scenes": [
+     {
+      "t": "Julius is kind",
+      "r": "ACT 27:1-3",
+      "b": [
+       "When it is decided that we will sail for Italy, Paul and some other prisoners are handed over to a centurion named Julius, of the Imperial Regiment.",
+       "We board a ship from Adramyttium, and Aristarchus, a Macedonian from Thessalonica, is with us. Here the writer says we again.",
+       "The next day we land at Sidon, and Julius kindly lets Paul visit his friends so that they can provide for his needs."
+      ]
+     }
+    ],
+    "when": {
+     "y": "59",
+     "t": "the next day",
+     "tAr": "تاني يوم",
+     "r": "ACT 27:3"
+    }
+   },
+   {
+    "id": "myr",
+    "p": "myr",
+    "by": "sea",
+    "scenes": [
+     {
+      "t": "A ship from Alexandria",
+      "r": "ACT 27:4-6",
+      "b": [
+       "From there they sail under the shelter of Cyprus, because the winds are against them.",
+       "They cross the open sea off Cilicia and Pamphylia and land at Myra in Lycia.",
+       "There the centurion finds an Alexandrian ship sailing for Italy, and puts them on board."
+      ]
+     }
+    ],
+    "when": {
+     "y": "59"
+    }
+   },
+   {
+    "id": "cni",
+    "p": "cni",
+    "by": "sea",
+    "via": true,
+    "when": {
+     "y": "59",
+     "t": "many days",
+     "tAr": "أيام كتير",
+     "r": "ACT 27:7"
+    }
+   },
+   {
+    "id": "fai",
+    "p": "fai",
+    "by": "sea",
+    "scenes": [
+     {
+      "t": "Paul’s warning",
+      "r": "ACT 27:7-12",
+      "b": [
+       "They make slow headway for many days and with difficulty arrive off Cnidus. The wind does not let them hold their course, so they sail under the shelter of Crete, opposite Salmone.",
+       "Moving along the coast with difficulty, they come to a place called Fair Havens, near the town of Lasea.",
+       "Much time has been lost, and sailing has become dangerous because the Fast is already over. Paul warns them: men, I can see that this voyage will bring disaster and great loss, to the ship, the cargo and our own lives.",
+       "But the centurion listens to the pilot and the owner of the ship rather than to Paul. Since the harbour is not suitable to winter in, the majority decide to sail on, hoping to reach Phoenix in Crete."
+      ]
+     }
+    ],
+    "when": {
+     "y": "59",
+     "t": "the Fast was already over",
+     "tAr": "الصوم كان عدّى",
+     "r": "ACT 27:9"
+    }
+   },
+   {
+    "id": "cau",
+    "p": "cau",
+    "by": "sea",
+    "scenes": [
+     {
+      "t": "The northeaster",
+      "r": "ACT 27:13-20",
+      "b": [
+       "When a gentle south wind begins to blow, they think they have what they want. They weigh anchor and sail along the shore of Crete.",
+       "Before long a wind of hurricane force, called the northeaster, sweeps down. The ship is caught and cannot head into the wind, so they give way and are driven along.",
+       "Passing to the lee of a small island called Cauda, they barely manage to secure the lifeboat. They pass ropes under the ship to hold it together.",
+       "The storm batters them so violently that they throw the cargo overboard, and on the third day the ship’s tackle with their own hands.",
+       "When neither sun nor stars appear for many days and the storm keeps raging, they finally give up all hope of being saved."
+      ]
+     },
+     {
+      "t": "Keep up your courage",
+      "r": "ACT 27:21-26",
+      "b": [
+       "After they have gone a long time without food, Paul stands up among them: you should have listened to me and not sailed from Crete.",
+       "But now I urge you to keep up your courage, for not one of you will be lost, only the ship.",
+       "Last night an angel of the God to whom I belong and whom I serve stood beside me and said: do not be afraid, Paul. You must stand before Caesar, and God has graciously given you the lives of all who sail with you.",
+       "So keep up your courage, men, for I have faith in God that it will happen just as he told me. Nevertheless, we must run aground on some island."
+      ]
+     }
+    ],
+    "when": {
+     "y": "59",
+     "t": "many days without sun or stars",
+     "tAr": "أيام كتير من غير شمس ولا نجوم",
+     "r": "ACT 27:20"
+    }
+   },
+   {
+    "id": "mal",
+    "p": "mal",
+    "by": "sea",
+    "scenes": [
+     {
+      "t": "The fourteenth night",
+      "r": "ACT 27:27-38",
+      "b": [
+       "On the fourteenth night, as they are driven across the Adriatic, the sailors sense they are nearing land. They drop four anchors from the stern and pray for daylight.",
+       "The sailors try to escape in the lifeboat. Paul tells the centurion and soldiers: unless these men stay with the ship, you cannot be saved. So the soldiers cut the ropes and let the boat drift away.",
+       "Just before dawn Paul urges them all to eat: not a hair of your heads will perish. He takes bread, gives thanks to God in front of them all, breaks it and begins to eat.",
+       "They are all encouraged and eat. There are 276 people on board."
+      ]
+     },
+     {
+      "t": "Shipwreck",
+      "r": "ACT 27:39-44",
+      "b": [
+       "At daylight they see a bay with a beach, and decide to run the ship aground there if they can.",
+       "The ship strikes a sandbar and runs aground. The bow sticks fast, and the stern is broken to pieces by the waves.",
+       "The soldiers plan to kill the prisoners so that none can swim away and escape. But the centurion wants to save Paul and stops them.",
+       "He orders those who can swim to jump first and get to land, and the rest to follow on planks or pieces of the ship. In this way everyone reaches land safely."
+      ]
+     },
+     {
+      "t": "The viper",
+      "r": "ACT 28:1-6",
+      "b": [
+       "Once safe on shore, they learn the island is called Malta. The islanders show them unusual kindness, building a fire because it is raining and cold.",
+       "Paul gathers a pile of brushwood. As he puts it on the fire, a viper, driven out by the heat, fastens on his hand.",
+       "The islanders say: this man must be a murderer. He escaped the sea, but Justice has not allowed him to live.",
+       "Paul shakes the snake off into the fire and suffers no harm. They wait for him to swell up or drop dead, and when nothing happens they change their minds and say he is a god."
+      ]
+     },
+     {
+      "t": "Publius and the healings",
+      "r": "ACT 28:7-10",
+      "b": [
+       "Nearby is an estate belonging to Publius, the chief official of the island. He welcomes them and shows them generous hospitality for three days.",
+       "His father is sick in bed with fever and dysentery. Paul goes in to see him, prays, lays his hands on him and heals him.",
+       "After this, the rest of the sick on the island come and are healed. They honour them in many ways, and when they sail, they supply them with what they need."
+      ]
+     }
+    ],
+    "when": {
+     "y": "59–60",
+     "t": "the fourteenth night, then three months on the island",
+     "tAr": "الليلة الرابعتاشر، وبعدين تلات شهور في الجزيرة",
+     "r": "ACT 28:11"
+    }
+   },
+   {
+    "id": "syr",
+    "p": "syr",
+    "by": "sea",
+    "scenes": [
+     {
+      "t": "The ship of the Twin Brothers",
+      "r": "ACT 28:11-12",
+      "b": [
+       "After three months they set sail in an Alexandrian ship that had wintered at the island, with the figurehead of the Twin Brothers.",
+       "They put in at Syracuse and stay there three days."
+      ]
+     }
+    ],
+    "when": {
+     "y": "60",
+     "t": "three days",
+     "tAr": "تلات أيام",
+     "r": "ACT 28:12"
+    }
+   },
+   {
+    "id": "rhe",
+    "p": "rhe",
+    "by": "sea",
+    "via": true,
+    "when": {
+     "y": "60"
+    }
+   },
+   {
+    "id": "put",
+    "p": "put",
+    "by": "sea",
+    "scenes": [
+     {
+      "t": "Brothers in Puteoli",
+      "r": "ACT 28:13-14",
+      "b": [
+       "From Syracuse they reach Rhegium. A day later a south wind comes up, and on the second day they reach Puteoli.",
+       "There they find believers, who invite them to stay seven days. And so they come to Rome."
+      ]
+     }
+    ],
+    "when": {
+     "y": "60",
+     "t": "seven days",
+     "tAr": "سبع أيام",
+     "r": "ACT 28:14"
+    }
+   },
+   {
+    "id": "foa",
+    "p": "foa",
+    "by": "land",
+    "scenes": [
+     {
+      "t": "He thanks God and takes courage",
+      "r": "ACT 28:15",
+      "b": [
+       "The believers in Rome hear that they are coming, and travel as far as the Forum of Appius and the Three Taverns to meet them.",
+       "When Paul sees them, he thanks God and takes courage."
+      ]
+     }
+    ],
+    "when": {
+     "y": "60"
+    }
+   },
+   {
+    "id": "rom",
+    "p": "rom",
+    "by": "land",
+    "scenes": [
+     {
+      "t": "Under guard in Rome",
+      "r": "ACT 28:16",
+      "b": [
+       "When they arrive in Rome, Paul is allowed to live by himself, with a soldier guarding him."
+      ]
+     },
+     {
+      "t": "For the hope of Israel",
+      "r": "ACT 28:17-22",
+      "b": [
+       "Three days later he calls together the local Jewish leaders. Though I have done nothing against our people or our customs, he says, I was arrested in Jerusalem and handed over to the Romans.",
+       "When the Jews objected to my release, I was compelled to appeal to Caesar, not that I had any charge to bring against my nation. It is because of the hope of Israel that I am bound with this chain.",
+       "They answer that they have received no letters about him, but they want to hear his views, because people everywhere are speaking against this sect."
+      ]
+     },
+     {
+      "t": "From morning till evening",
+      "r": "ACT 28:23-29",
+      "b": [
+       "On the appointed day large numbers come to where he is staying. From morning till evening he explains and testifies about the kingdom of God, trying to persuade them about Jesus from the Law of Moses and the Prophets.",
+       "Some are convinced by what he says, but others will not believe.",
+       "As they leave, Paul quotes Isaiah: you will keep on hearing but never understand, for this people’s heart has become dull.",
+       "Therefore I want you to know, he says, that this salvation of God has been sent to the Gentiles, and they will listen."
+      ]
+     },
+     {
+      "t": "Two whole years",
+      "r": "ACT 28:30-31",
+      "b": [
+       "For two whole years Paul stays there in his own rented house and welcomes all who come to see him.",
+       "He proclaims the kingdom of God and teaches about the Lord Jesus Christ with all boldness and without hindrance."
+      ]
+     }
+    ],
+    "letters": [
+     "EPH",
+     "PHP",
+     "COL",
+     "PHM"
+    ],
+    "when": {
+     "y": "60–62",
+     "t": "two whole years",
+     "tAr": "سنتين كاملين",
+     "r": "ACT 28:30"
+    }
+   }
+  ]
+ },
+ {
+  "id": "later",
+  "title": "The later travels",
+  "refs": [
+   "1TI 1:3",
+   "TIT 1:5",
+   "TIT 3:12",
+   "2TI 4:6-21"
+  ],
+  "date": "c. AD 62–67",
+  "recon": true,
+  "with": "Paul, with Titus, Timothy and others named in the letters",
+  "intro": "Acts ends with Paul in Rome. His letters to Timothy and Titus name places he went after that: Crete, Ephesus, Macedonia, Nicopolis, Troas, Miletus and Corinth, and at last Rome again, in chains. The letters give the places but not the order or the roads, so the route on this map is one reconstruction, not the text.",
+  "stops": [
+   {
+    "id": "rom1",
+    "p": "rom",
+    "scenes": [
+     {
+      "t": "He hopes to be set free",
+      "r": "PHP 1:25-26",
+      "b": [
+       "Writing as a prisoner, Paul says he is convinced he will remain and continue with the Philippians, so that they can boast in Christ Jesus when he comes to them again."
+      ]
+     },
+     {
+      "t": "Prepare a guest room",
+      "r": "PHM 1:22",
+      "b": [
+       "He asks Philemon to prepare a guest room for him, because he hopes that through their prayers he will be given back to them."
+      ]
+     },
+     {
+      "t": "Spain",
+      "r": "ROM 15:23-24",
+      "b": [
+       "Years earlier he had written to Rome that he hoped to visit them on his way to Spain. Scripture does not say whether he went."
+      ]
+     }
+    ],
+    "when": {
+     "y": "62"
+    }
+   },
+   {
+    "id": "cre",
+    "p": "cre",
+    "by": "unk",
+    "scenes": [
+     {
+      "t": "Titus left in Crete",
+      "r": "TIT 1:5",
+      "b": [
+       "Paul writes to Titus: I left you in Crete so that you might put in order what was left unfinished and appoint elders in every town, as I directed you."
+      ]
+     }
+    ],
+    "when": {
+     "y": "62–63"
+    }
+   },
+   {
+    "id": "eph3",
+    "p": "eph",
+    "by": "unk",
+    "scenes": [
+     {
+      "t": "Timothy stays in Ephesus",
+      "r": "1TI 1:3-4",
+      "b": [
+       "Paul reminds Timothy: as I urged you when I went into Macedonia, stay on at Ephesus.",
+       "There he is to command certain people not to teach false doctrines or give themselves to myths and endless genealogies."
+      ]
+     }
+    ],
+    "when": {
+     "y": "63"
+    }
+   },
+   {
+    "id": "mac2",
+    "p": "mac",
+    "by": "unk",
+    "scenes": [
+     {
+      "t": "On to Macedonia",
+      "r": "1TI 3:14-15",
+      "b": [
+       "Paul writes that he hopes to come to Timothy soon.",
+       "If he is delayed, he writes so that Timothy will know how people ought to conduct themselves in God’s household, the church of the living God, the pillar and foundation of the truth."
+      ]
+     }
+    ],
+    "letters": [
+     "1TI"
+    ],
+    "when": {
+     "y": "63–64"
+    }
+   },
+   {
+    "id": "nic",
+    "p": "nic",
+    "by": "unk",
+    "scenes": [
+     {
+      "t": "Winter at Nicopolis",
+      "r": "TIT 3:12-13",
+      "b": [
+       "As soon as I send Artemas or Tychicus to you, Paul writes to Titus, do your best to come to me at Nicopolis, because I have decided to spend the winter there.",
+       "He asks Titus to help Zenas the lawyer and Apollos on their way, and see that they have everything they need."
+      ]
+     }
+    ],
+    "letters": [
+     "TIT"
+    ],
+    "when": {
+     "y": "64",
+     "t": "for the winter",
+     "tAr": "عشان الشتا",
+     "r": "TIT 3:12"
+    }
+   },
+   {
+    "id": "tro3",
+    "p": "tro",
+    "by": "unk",
+    "scenes": [
+     {
+      "t": "A cloak left at Troas",
+      "r": "2TI 4:13",
+      "b": [
+       "When you come, Paul writes to Timothy, bring the cloak that I left with Carpus at Troas, and my scrolls, especially the parchments."
+      ]
+     },
+     {
+      "t": "Corinth and Miletus",
+      "r": "2TI 4:20",
+      "b": [
+       "Erastus stayed at Corinth, and I left Trophimus sick at Miletus."
+      ]
+     }
+    ],
+    "when": {
+     "y": "64–66"
+    }
+   },
+   {
+    "id": "rom2",
+    "p": "rom",
+    "by": "unk",
+    "scenes": [
+     {
+      "t": "In chains again",
+      "r": "2TI 1:16-17",
+      "b": [
+       "Paul writes that Onesiphorus often refreshed him and was not ashamed of his chains.",
+       "When he was in Rome, he searched hard for Paul until he found him."
+      ]
+     },
+     {
+      "t": "Only Luke is with me",
+      "r": "2TI 4:9-12",
+      "b": [
+       "Do your best to come to me quickly, Paul writes to Timothy. Demas, because he loved this world, has deserted me and gone to Thessalonica.",
+       "Crescens has gone to Galatia and Titus to Dalmatia. Only Luke is with me.",
+       "Get Mark and bring him with you, because he is helpful to me in my ministry."
+      ]
+     },
+     {
+      "t": "The Lord stood with me",
+      "r": "2TI 4:16-18",
+      "b": [
+       "At my first defence no one came to support me. Everyone deserted me. May it not be held against them.",
+       "But the Lord stood at my side and gave me strength, so that through me the message might be fully proclaimed and all the Gentiles might hear it.",
+       "The Lord will rescue me from every evil attack and bring me safely into his heavenly kingdom. To him be the glory for ever and ever."
+      ]
+     },
+     {
+      "t": "I have finished the race",
+      "r": "2TI 4:6-8",
+      "b": [
+       "I am already being poured out like a drink offering, and the time of my departure has come.",
+       "I have fought the good fight, I have finished the race, I have kept the faith.",
+       "Now there is in store for me the crown of righteousness, which the Lord, the righteous Judge, will award to me on that day, and not only to me, but to all who have longed for his appearing."
+      ]
+     }
+    ],
+    "letters": [
+     "2TI"
+    ],
+    "when": {
+     "y": "66–67",
+     "t": "come before winter",
+     "tAr": "تعالى قبل الشتا",
+     "r": "2TI 4:21"
+    }
+   }
+  ]
+ }
+]

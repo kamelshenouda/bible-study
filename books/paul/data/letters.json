@@ -1,0 +1,103 @@
+{
+ "GAL": {
+  "date": "c. AD 48–49, or later",
+  "dateAr": "حوالي 48–49 م، أو بعد كده",
+  "r": "GAL 1:1-2",
+  "why": "Paul writes to the churches of Galatia, the area of the first journey if the early view is right. He does not say where he is. One view places the letter at Antioch, just before the council, because it does not mention the council’s decision.",
+  "whyAr": "بولس بيكتب لكنايس غلاطية، منطقة الرحلة الأولى لو الرأي المبكر صح. وما بيقولش هو فين. فيه رأي بيحط الرسالة في أنطاكية، قبل المجمع على طول، لأنها ما بتذكرش قرار المجمع.",
+  "other": "Another view, which Wiersbe follows in reading Galatians 2 as the council, places it later, from Ephesus or Macedonia, around AD 53–57.",
+  "otherAr": "رأي تاني، وويرزبي ماشي معاه لما بيعتبر غلاطية 2 هي المجمع، بيحطها بعد كده، من أفسس أو مكدونية، حوالي 53–57 م."
+ },
+ "1TH": {
+  "date": "c. AD 50–51",
+  "dateAr": "حوالي 50–51 م",
+  "r": "1TH 3:6",
+  "why": "Paul says Timothy has just come back from Thessalonica with good news, as Acts says Silas and Timothy came to him at Corinth.",
+  "whyAr": "بولس بيقول إن تيموثاوس لسه راجع من تسالونيكي بأخبار حلوة، زي ما سفر الأعمال بيقول إن سيلا وتيموثاوس جم له في كورنثوس."
+ },
+ "2TH": {
+  "date": "c. AD 51",
+  "dateAr": "حوالي 51 م",
+  "r": "2TH 1:1",
+  "why": "Silas and Timothy are still with Paul as he writes, as they were during his time in Corinth.",
+  "whyAr": "سيلا وتيموثاوس لسه مع بولس وهو بيكتب، زي ما كانوا معاه في كورنثوس."
+ },
+ "1CO": {
+  "date": "c. AD 54–55",
+  "dateAr": "حوالي 54–55 م",
+  "r": "1CO 16:8-9",
+  "why": "I will stay here at Ephesus until Pentecost, Paul writes, for a wide door for effective work has opened to me.",
+  "whyAr": "بولس بيكتب: هقعد هنا في أفسس لحد يوم الخمسين، لأن باب كبير وفعّال اتفتح لي."
+ },
+ "2CO": {
+  "date": "c. AD 55–56",
+  "dateAr": "حوالي 55–56 م",
+  "r": "2CO 7:5-7",
+  "why": "Paul writes that he came into Macedonia, that Titus met him there, and that he is boasting about the Corinthians to the Macedonians. The town is not named.",
+  "whyAr": "بولس بيكتب إنه جه مكدونية، وإن تيطس قابله هناك، وإنه بيفتخر بأهل كورنثوس قدام المكدونيين. المدينة مش مذكورة."
+ },
+ "ROM": {
+  "date": "c. AD 57",
+  "dateAr": "حوالي 57 م",
+  "r": "ROM 16:1-2",
+  "why": "Paul is about to take the gift to Jerusalem. He commends Phoebe of Cenchrea, Corinth’s port, and sends greetings from Gaius his host and Erastus the city treasurer, so most place the letter at Corinth during the three months in Greece.",
+  "whyAr": "بولس على وشك ياخد العطية لأورشليم. وبيوصّي على فيبي من كنخريا، مينا كورنثوس، وبيبعت سلامات من غايوس اللي مضيّفه وأراستس خازن المدينة، فأغلب الناس بيحطّوا الرسالة في كورنثوس في التلات شهور اللي في اليونان."
+ },
+ "EPH": {
+  "date": "c. AD 60–62",
+  "dateAr": "حوالي 60–62 م",
+  "r": "EPH 3:1",
+  "why": "Paul writes as a prisoner for Christ Jesus. Many place this letter in Rome, during the two years of Acts 28.",
+  "whyAr": "بولس بيكتب كأسير المسيح يسوع. كتير بيحطّوا الرسالة دي في روما، في السنتين اللي في أعمال 28.",
+  "other": "Some suggest Caesarea, where he was held two years, or an imprisonment in Ephesus that Acts does not describe.",
+  "otherAr": "فيه اللي بيقترح قيصرية، اللي اتحبس فيها سنتين، أو سجن في أفسس سفر الأعمال ما بيوصفوش."
+ },
+ "PHP": {
+  "date": "c. AD 60–62",
+  "dateAr": "حوالي 60–62 م",
+  "r": "PHP 1:12-14",
+  "why": "Paul’s chains have become known to the whole palace guard, and he sends greetings from those of Caesar’s household, so many place the letter in Rome.",
+  "whyAr": "قيود بولس بقت معروفة في كل دار الولاية، وبيبعت سلامات من اللي من بيت قيصر، فكتير بيحطّوا الرسالة في روما.",
+  "other": "Some suggest Caesarea or Ephesus.",
+  "otherAr": "فيه اللي بيقترح قيصرية أو أفسس."
+ },
+ "COL": {
+  "date": "c. AD 60–62",
+  "dateAr": "حوالي 60–62 م",
+  "r": "COL 4:18",
+  "why": "Remember my chains, Paul writes in his own hand. Tychicus carries this letter, and Onesimus goes with him, so it was sent with Philemon.",
+  "whyAr": "بولس بيكتب بخط إيده: افتكروا قيودي. وتيخيكس هو اللي شايل الرسالة، وأنسيمس معاه، فاتبعتت مع رسالة فليمون.",
+  "other": "Some suggest Caesarea or Ephesus.",
+  "otherAr": "فيه اللي بيقترح قيصرية أو أفسس."
+ },
+ "PHM": {
+  "date": "c. AD 60–62",
+  "dateAr": "حوالي 60–62 م",
+  "r": "PHM 1:1",
+  "why": "Paul calls himself a prisoner of Christ Jesus and sends Onesimus back to Philemon.",
+  "whyAr": "بولس بيسمّي نفسه أسير يسوع المسيح، وبيرجّع أنسيمس لفليمون.",
+  "other": "Some suggest Caesarea or Ephesus.",
+  "otherAr": "فيه اللي بيقترح قيصرية أو أفسس."
+ },
+ "1TI": {
+  "date": "c. AD 62–64",
+  "dateAr": "حوالي 62–64 م",
+  "r": "1TI 1:3",
+  "why": "Paul urged Timothy to stay at Ephesus when he went into Macedonia. He does not say where he is when he writes; many suggest Macedonia.",
+  "whyAr": "بولس طلب من تيموثاوس يفضل في أفسس وهو رايح مكدونية. وما بيقولش هو فين وهو بيكتب؛ كتير بيقترحوا مكدونية."
+ },
+ "TIT": {
+  "date": "c. AD 62–64",
+  "dateAr": "حوالي 62–64 م",
+  "r": "TIT 3:12",
+  "why": "Paul says where he plans to spend the winter, not where he is writing. It is pinned here at Nicopolis for that reason.",
+  "whyAr": "بولس بيقول هيقضّي الشتا فين، مش هو بيكتب منين. عشان كده متعلّقة هنا في نيكوبوليس."
+ },
+ "2TI": {
+  "date": "c. AD 64–67",
+  "dateAr": "حوالي 64–67 م",
+  "r": "2TI 4:6",
+  "why": "Paul is in chains, Onesiphorus found him in Rome, and he writes that the time of his departure has come. This is usually read as his last letter.",
+  "whyAr": "بولس مقيّد، وأنيسيفورس لقاه في روما، وبيكتب إن وقت انحلاله قرّب. وعادة بتتقري على إنها آخر رسالة ليه."
+ }
+}
