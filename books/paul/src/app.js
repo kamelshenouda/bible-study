@@ -179,7 +179,7 @@ function card(){
     else{const t=trip(prev.p,s.p,s.by);
       tr=`<div class="trip"><span class="chip">${s.by==="sea"?U.bySea:U.byLand}</span> ${U.tripTxt(t,s.by)} <span class="est" tabindex="0" title="${esc(U.estNote)}">${U.est}</span></div>`;}
   }
-  let h=`<div class="fade"><div class="label">${cur===0?U.start:U.stop(cur+1,n)}</div><h2>${title}</h2><div class="mod">${sub}</div>${tr}</div>`;
+  let h=`<div class="fade"><div class="label">${cur===0?U.start:U.stop(cur+1,n)}</div><h2>${title}</h2><div class="mod">${sub}</div>${tr}${whenHTML(part.stops[cur])}</div>`;
   if(s.via)h+=`<p class="fade sref" style="margin-top:12px">${U.via}</p>`;
   if(part.recon)h+=`<p class="fade recon">${esc(U.recon)}</p>`;
   for(const sc of s.scenes||[])h+=`<div class="fade"><h3>${esc(sc.t)}</h3>${sceneRef(sc.r)}<ul>${sc.b.map(b=>`<li>${esc(b)}</li>`).join("")}</ul></div>`;
@@ -192,6 +192,13 @@ function card(){
 function lettersHTML(ls){
   return `<div class="letters"><div class="label">${ls.length>1?U.lettersHere:U.letterHere}</div>${ls.map(b=>{const L=LETTERS[b],a=isAr();
     return `<div class="letter"><h4>${ENV}${esc(U.books[b])} <small>${esc(a?L.dateAr:L.date)}</small></h4>${sceneRef(L.r)}<p>${esc(a?L.whyAr:L.why)}</p>${L.other?`<p class="other"><span class="tag">${U.otherView}</span>${esc(a?L.otherAr:L.other)}</p>`:""}</div>`;}).join("")}<p class="wbnote">${esc(U.letterNote)}</p></div>`;
+}
+/* when: the text's own time words (with the verse), and an approximate year from outside the text */
+function whenHTML(s){
+  const w=s.when;if(!w)return "";
+  let h=`<div class="when"><span class="yr">${U.yr(w.y)}</span><span class="est" tabindex="0" title="${esc(U.yrNote)}">${U.est}</span>`;
+  if(w.t){const r=ref(w.r);h+=`<span class="tt"><span class="tag">${U.inText}</span>${esc(isAr()?w.tAr:w.t)} <span class="wr">${r.label} · <a href="${r.nlt}" target="_blank" rel="noopener" data-nlt="${w.r}">NLT</a> · <a href="${r.avd}" target="_blank" rel="noopener" data-avd="${w.r}">AVD</a></span></span>`;}
+  return h+`</div>`;
 }
 function toStory(i){
   const el=document.querySelector(`.st[data-i="${i}"]`);if(!el)return;
@@ -260,7 +267,7 @@ function story(){
   items.forEach(({s,i},k)=>{
     const w=WB.m[s.id];
     const op=!closed.has(s.id);
-    h+=`<article class="st${op?"":" shut"}" data-i="${i}" data-id="${s.id}"><span class="n num">${k+1}</span><div class="top"><button class="tog" aria-expanded="${op}" aria-label="${op?U.collapse:U.expand}"><span class="chev" aria-hidden="true"></span><h3>${esc(pname(s.p))}</h3></button><span class="mod">${esc(pmod(s.p))}</span><button class="go" data-go="${i}">${U.showMap}</button></div><div class="body">`;
+    h+=`<article class="st${op?"":" shut"}" data-i="${i}" data-id="${s.id}"><span class="n num">${k+1}</span><div class="top"><button class="tog" aria-expanded="${op}" aria-label="${op?U.collapse:U.expand}"><span class="chev" aria-hidden="true"></span><h3>${esc(pname(s.p))}</h3></button><span class="mod">${esc(pmod(s.p))}</span><button class="go" data-go="${i}">${U.showMap}</button></div><div class="body">${whenHTML(part.stops[i])}`;
     for(const sc of s.scenes)h+=`<div class="sc"><h4>${esc(sc.t)}</h4>${sceneRef(sc.r)}<ul>${sc.b.map(b=>`<li>${esc(b)}</li>`).join("")}</ul></div>`;
     if(s.letters)h+=lettersHTML(s.letters);
     if(w){h+=`<details class="wb"><summary>${U.wb}</summary>`;

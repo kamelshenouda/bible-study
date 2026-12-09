@@ -23,7 +23,10 @@
        "He asks for letters to the synagogues in Damascus, so that he can bring back to Jerusalem, in chains, any men or women he finds who belong to the Way."
       ]
      }
-    ]
+    ],
+    "when": {
+     "y": "34"
+    }
    },
    {
     "id": "dam1",
@@ -59,7 +62,13 @@
        "Everyone who hears him is amazed: isn’t this the man who destroyed those who call on this name in Jerusalem?"
       ]
      }
-    ]
+    ],
+    "when": {
+     "y": "34",
+     "t": "three days without sight, then some days with the disciples",
+     "tAr": "تلات أيام مش شايف، وبعدين كام يوم مع التلاميذ",
+     "r": "ACT 9:9"
+    }
    },
    {
     "id": "ara",
@@ -75,7 +84,10 @@
        "Acts does not mention this journey; Paul tells it in Galatians. Where it fits in Acts 9, and where in Arabia he went, are not stated."
       ]
      }
-    ]
+    ],
+    "when": {
+     "y": "34–37"
+    }
    },
    {
     "id": "dam2",
@@ -98,7 +110,13 @@
        "Paul later writes that in Damascus the governor under King Aretas was guarding the city to arrest him, and that he was let down in a basket through a window in the wall and escaped."
       ]
      }
-    ]
+    ],
+    "when": {
+     "y": "37",
+     "t": "after many days",
+     "tAr": "بعد أيام كتير",
+     "r": "ACT 9:23"
+    }
    },
    {
     "id": "jer2",
@@ -132,7 +150,13 @@
        "Go, the Lord said, for I will send you far away to the Gentiles."
       ]
      }
-    ]
+    ],
+    "when": {
+     "y": "37",
+     "t": "after three years; fifteen days with Peter",
+     "tAr": "بعد تلات سنين؛ خمستاشر يوم مع بطرس",
+     "r": "GAL 1:18"
+    }
    },
    {
     "id": "cae1",
@@ -147,7 +171,10 @@
        "Then the church throughout Judea, Galilee and Samaria has peace and is built up. Living in the fear of the Lord and the comfort of the Holy Spirit, it grows in numbers."
       ]
      }
-    ]
+    ],
+    "when": {
+     "y": "37"
+    }
    },
    {
     "id": "tar1",
@@ -163,7 +190,10 @@
        "And they praise God because of him."
       ]
      }
-    ]
+    ],
+    "when": {
+     "y": "37–45"
+    }
    },
    {
     "id": "ant0",
@@ -180,7 +210,13 @@
        "For a whole year they meet with the church and teach large numbers of people. It is at Antioch that the disciples are first called Christians."
       ]
      }
-    ]
+    ],
+    "when": {
+     "y": "45–46",
+     "t": "a whole year",
+     "tAr": "سنة كاملة",
+     "r": "ACT 11:26"
+    }
    },
    {
     "id": "jer3",
@@ -196,7 +232,13 @@
        "They send their gift to the elders by Barnabas and Saul."
       ]
      }
-    ]
+    ],
+    "when": {
+     "y": "46",
+     "t": "in the reign of Claudius",
+     "tAr": "أيام كلوديوس",
+     "r": "ACT 11:28"
+    }
    },
    {
     "id": "ant00",
@@ -210,7 +252,10 @@
        "When Barnabas and Saul have finished their mission, they return from Jerusalem, taking John Mark with them."
       ]
      }
-    ]
+    ],
+    "when": {
+     "y": "46"
+    }
    }
   ]
  },
@@ -237,7 +282,10 @@
        "After more fasting and prayer, they lay their hands on the two men and send them off."
       ]
      }
-    ]
+    ],
+    "when": {
+     "y": "46–47"
+    }
    },
    {
     "id": "sel1",
@@ -251,7 +299,10 @@
        "Sent out by the Holy Spirit, Barnabas and Saul go down to Seleucia and sail from there to Cyprus."
       ]
      }
-    ]
+    ],
+    "when": {
+     "y": "47"
+    }
    },
    {
     "id": "sal",
@@ -266,7 +317,10 @@
        "John Mark is with them as their helper."
       ]
      }
-    ]
+    ],
+    "when": {
+     "y": "47"
+    }
    },
    {
     "id": "pap",
@@ -292,7 +346,10 @@
        "When the governor sees what has happened, he believes, astonished at the teaching about the Lord."
       ]
      }
-    ]
+    ],
+    "when": {
+     "y": "47"
+    }
    },
    {
     "id": "per1",
@@ -307,7 +364,10 @@
        "There John Mark leaves them and goes back to Jerusalem."
       ]
      }
-    ]
+    ],
+    "when": {
+     "y": "47"
+    }
    },
    {
     "id": "pis1",
@@ -352,7 +412,13 @@
        "The disciples are filled with joy and with the Holy Spirit."
       ]
      }
-    ]
+    ],
+    "when": {
+     "y": "47",
+     "t": "the next Sabbath",
+     "tAr": "السبت اللي بعده",
+     "r": "ACT 13:44"
+    }
    },
    {
     "id": "ico1",
@@ -369,7 +435,13 @@
        "The city is divided. When a plot forms to mistreat and stone them, they learn of it and flee to Lystra and Derbe in Lycaonia, and keep preaching the good news there."
       ]
      }
-    ]
+    ],
+    "when": {
+     "y": "47",
+     "t": "a long time",
+     "tAr": "مدة طويلة",
+     "r": "ACT 14:3"
+    }
    },
    {
     "id": "lys1",
@@ -404,7 +476,10 @@
        "The next day he leaves with Barnabas for Derbe."
       ]
      }
-    ]
+    ],
+    "when": {
+     "y": "47–48"
+    }
    },
    {
     "id": "der",
@@ -418,19 +493,31 @@
        "They preach the good news in Derbe and make many disciples."
       ]
      }
-    ]
+    ],
+    "when": {
+     "y": "48",
+     "t": "the next day",
+     "tAr": "تاني يوم",
+     "r": "ACT 14:20"
+    }
    },
    {
     "id": "lys2",
     "p": "lys",
     "by": "land",
-    "via": true
+    "via": true,
+    "when": {
+     "y": "48"
+    }
    },
    {
     "id": "ico2",
     "p": "ico",
     "by": "land",
-    "via": true
+    "via": true,
+    "when": {
+     "y": "48"
+    }
    },
    {
     "id": "pis2",
@@ -446,7 +533,10 @@
        "In every church they appoint elders, and with prayer and fasting they entrust them to the Lord in whom they had believed."
       ]
      }
-    ]
+    ],
+    "when": {
+     "y": "48"
+    }
    },
    {
     "id": "per2",
@@ -460,7 +550,10 @@
        "They pass through Pisidia into Pamphylia, and this time they preach the word in Perga."
       ]
      }
-    ]
+    ],
+    "when": {
+     "y": "48"
+    }
    },
    {
     "id": "att",
@@ -474,7 +567,10 @@
        "They go down to Attalia and sail back to Antioch, where they had been entrusted to the grace of God for the work they have now completed."
       ]
      }
-    ]
+    ],
+    "when": {
+     "y": "48"
+    }
    },
    {
     "id": "ant2",
@@ -490,7 +586,13 @@
        "They stay there with the disciples for a long time."
       ]
      }
-    ]
+    ],
+    "when": {
+     "y": "48",
+     "t": "a long time",
+     "tAr": "مدة طويلة",
+     "r": "ACT 14:28"
+    }
    }
   ]
  },
@@ -521,7 +623,10 @@
     ],
     "letters": [
      "GAL"
-    ]
+    ],
+    "when": {
+     "y": "48–49"
+    }
    },
    {
     "id": "jer4",
@@ -574,7 +679,13 @@
        "Whether this visit is the council of Acts 15 or the famine visit of Acts 11 is debated. Both references are shown here."
       ]
      }
-    ]
+    ],
+    "when": {
+     "y": "49",
+     "t": "after fourteen years",
+     "tAr": "بعد أربعتاشر سنة",
+     "r": "GAL 2:1"
+    }
    },
    {
     "id": "ant4",
@@ -599,7 +710,13 @@
        "Paul opposes Peter to his face in front of them all, because they are not walking in step with the truth of the gospel. Galatians does not say exactly when this happened."
       ]
      }
-    ]
+    ],
+    "when": {
+     "y": "49",
+     "t": "some time",
+     "tAr": "فترة",
+     "r": "ACT 15:33"
+    }
    }
   ]
  },
@@ -627,7 +744,13 @@
        "Paul chooses Silas, and the believers commend him to the grace of the Lord. He goes through Syria and Cilicia, strengthening the churches."
       ]
      }
-    ]
+    ],
+    "when": {
+     "y": "49",
+     "t": "some days later",
+     "tAr": "بعد كام يوم",
+     "r": "ACT 15:36"
+    }
    },
    {
     "id": "der2",
@@ -641,7 +764,10 @@
        "Paul comes to Derbe, and then goes on to Lystra."
       ]
      }
-    ]
+    ],
+    "when": {
+     "y": "49–50"
+    }
    },
    {
     "id": "lys3",
@@ -665,7 +791,10 @@
        "So the churches are strengthened in the faith and grow in numbers every day."
       ]
      }
-    ]
+    ],
+    "when": {
+     "y": "50"
+    }
    },
    {
     "id": "gal1",
@@ -681,7 +810,10 @@
        "So they pass by Mysia and go down to Troas."
       ]
      }
-    ]
+    ],
+    "when": {
+     "y": "50"
+    }
    },
    {
     "id": "tro1",
@@ -696,19 +828,31 @@
        "At once we try to leave for Macedonia, concluding that God has called us to preach the good news there. Here the writer of Acts begins to say we."
       ]
      }
-    ]
+    ],
+    "when": {
+     "y": "50"
+    }
    },
    {
     "id": "smt",
     "p": "smt",
     "by": "sea",
-    "via": true
+    "via": true,
+    "when": {
+     "y": "50",
+     "t": "the next day to Neapolis",
+     "tAr": "تاني يوم لنيابوليس",
+     "r": "ACT 16:11"
+    }
    },
    {
     "id": "nea",
     "p": "nea",
     "by": "sea",
-    "via": true
+    "via": true,
+    "when": {
+     "y": "50"
+    }
    },
    {
     "id": "phi1",
@@ -764,19 +908,31 @@
        "Paul and Silas go to Lydia’s house, see the believers and encourage them, and then leave."
       ]
      }
-    ]
+    ],
+    "when": {
+     "y": "50",
+     "t": "some days, then many days",
+     "tAr": "كام يوم، وبعدين أيام كتير",
+     "r": "ACT 16:12"
+    }
    },
    {
     "id": "amp",
     "p": "amp",
     "by": "land",
-    "via": true
+    "via": true,
+    "when": {
+     "y": "50"
+    }
    },
    {
     "id": "apo",
     "p": "apo",
     "by": "land",
-    "via": true
+    "via": true,
+    "when": {
+     "y": "50"
+    }
    },
    {
     "id": "the",
@@ -803,7 +959,13 @@
        "The officials take a bond from Jason and the others and let them go."
       ]
      }
-    ]
+    ],
+    "when": {
+     "y": "50",
+     "t": "three Sabbath days",
+     "tAr": "تلات سبوت",
+     "r": "ACT 17:2"
+    }
    },
    {
     "id": "ber",
@@ -821,7 +983,10 @@
        "The believers send Paul off to the coast at once, while Silas and Timothy stay behind. Those escorting Paul bring him to Athens."
       ]
      }
-    ]
+    ],
+    "when": {
+     "y": "50"
+    }
    },
    {
     "id": "ath",
@@ -856,7 +1021,10 @@
        "Some join him and believe, among them Dionysius, a member of the council, a woman named Damaris, and others with them."
       ]
      }
-    ]
+    ],
+    "when": {
+     "y": "50–51"
+    }
    },
    {
     "id": "cor1",
@@ -904,7 +1072,13 @@
     "letters": [
      "1TH",
      "2TH"
-    ]
+    ],
+    "when": {
+     "y": "50–52",
+     "t": "a year and a half, while Gallio was governor of Achaia",
+     "tAr": "سنة وستة شهور، وغاليون والي على أخائية",
+     "r": "ACT 18:11"
+    }
    },
    {
     "id": "cen",
@@ -919,7 +1093,13 @@
        "At Cenchrea he has his hair cut, because he has taken a vow."
       ]
      }
-    ]
+    ],
+    "when": {
+     "y": "52",
+     "t": "many days more",
+     "tAr": "أيام كتير كمان",
+     "r": "ACT 18:18"
+    }
    },
    {
     "id": "eph1",
@@ -935,7 +1115,10 @@
        "As he leaves he says: I will come back to you again, if God wills. Then he sets sail from Ephesus."
       ]
      }
-    ]
+    ],
+    "when": {
+     "y": "52"
+    }
    },
    {
     "id": "cae2",
@@ -949,7 +1132,10 @@
        "He lands at Caesarea, goes up and greets the church. Acts does not name the church here; many read it as the church in Jerusalem."
       ]
      }
-    ]
+    ],
+    "when": {
+     "y": "52"
+    }
    },
    {
     "id": "ant6",
@@ -963,7 +1149,13 @@
        "Then he goes down to Antioch, and spends some time there."
       ]
      }
-    ]
+    ],
+    "when": {
+     "y": "52",
+     "t": "some time",
+     "tAr": "فترة",
+     "r": "ACT 18:23"
+    }
    }
   ]
  },
@@ -988,7 +1180,10 @@
        "After spending some time in Antioch, Paul leaves again."
       ]
      }
-    ]
+    ],
+    "when": {
+     "y": "52–53"
+    }
    },
    {
     "id": "gal2",
@@ -1002,7 +1197,10 @@
        "He travels from place to place through the region of Galatia and Phrygia, strengthening all the disciples."
       ]
      }
-    ]
+    ],
+    "when": {
+     "y": "53"
+    }
    },
    {
     "id": "eph2",
@@ -1087,7 +1285,13 @@
     ],
     "letters": [
      "1CO"
-    ]
+    ],
+    "when": {
+     "y": "53–56",
+     "t": "three months, then two years; three years in all",
+     "tAr": "تلات شهور، وبعدين سنتين؛ تلات سنين كلها",
+     "r": "ACT 20:31"
+    }
    },
    {
     "id": "mac1",
@@ -1121,7 +1325,10 @@
     ],
     "letters": [
      "2CO"
-    ]
+    ],
+    "when": {
+     "y": "56"
+    }
    },
    {
     "id": "cor2",
@@ -1148,7 +1355,13 @@
     ],
     "letters": [
      "ROM"
-    ]
+    ],
+    "when": {
+     "y": "56–57",
+     "t": "three months",
+     "tAr": "تلات شهور",
+     "r": "ACT 20:3"
+    }
    },
    {
     "id": "phi2",
@@ -1164,7 +1377,13 @@
        "We sail from Philippi after the Festival of Unleavened Bread."
       ]
      }
-    ]
+    ],
+    "when": {
+     "y": "57",
+     "t": "after the Festival of Unleavened Bread",
+     "tAr": "بعد أيام الفطير",
+     "r": "ACT 20:6"
+    }
    },
    {
     "id": "tro2",
@@ -1182,7 +1401,13 @@
        "Paul goes back upstairs, breaks bread and eats, and talks with them until daybreak. They take the young man home alive and are greatly comforted."
       ]
      }
-    ]
+    ],
+    "when": {
+     "y": "57",
+     "t": "five days at sea, seven days in Troas, the first day of the week",
+     "tAr": "خمس أيام في البحر، وسبع أيام في ترواس، وأول الأسبوع",
+     "r": "ACT 20:6-7"
+    }
    },
    {
     "id": "ass",
@@ -1197,25 +1422,37 @@
        "He meets them at Assos, they take him aboard, and they go on to Mitylene."
       ]
      }
-    ]
+    ],
+    "when": {
+     "y": "57"
+    }
    },
    {
     "id": "mty",
     "p": "mty",
     "by": "sea",
-    "via": true
+    "via": true,
+    "when": {
+     "y": "57"
+    }
    },
    {
     "id": "chi",
     "p": "chi",
     "by": "sea",
-    "via": true
+    "via": true,
+    "when": {
+     "y": "57"
+    }
    },
    {
     "id": "sms",
     "p": "sms",
     "by": "sea",
-    "via": true
+    "via": true,
+    "when": {
+     "y": "57"
+    }
    },
    {
     "id": "mil",
@@ -1276,19 +1513,31 @@
        "Then they go with him to the ship."
       ]
      }
-    ]
+    ],
+    "when": {
+     "y": "57",
+     "t": "hurrying to reach Jerusalem by Pentecost",
+     "tAr": "مستعجل يوصل أورشليم يوم الخمسين",
+     "r": "ACT 20:16"
+    }
    },
    {
     "id": "cos",
     "p": "cos",
     "by": "sea",
-    "via": true
+    "via": true,
+    "when": {
+     "y": "57"
+    }
    },
    {
     "id": "rho",
     "p": "rho",
     "by": "sea",
-    "via": true
+    "via": true,
+    "when": {
+     "y": "57"
+    }
    },
    {
     "id": "pat",
@@ -1303,7 +1552,10 @@
        "They find a ship crossing over to Phoenicia, go on board and set sail."
       ]
      }
-    ]
+    ],
+    "when": {
+     "y": "57"
+    }
    },
    {
     "id": "tyr",
@@ -1319,7 +1571,13 @@
        "When the time is up, all of them, with their wives and children, walk with them out of the city. They kneel on the beach and pray, say goodbye, and board the ship."
       ]
      }
-    ]
+    ],
+    "when": {
+     "y": "57",
+     "t": "seven days",
+     "tAr": "سبع أيام",
+     "r": "ACT 21:4"
+    }
    },
    {
     "id": "pto",
@@ -1333,7 +1591,13 @@
        "They finish the voyage from Tyre and land at Ptolemais, greet the believers, and stay with them one day."
       ]
      }
-    ]
+    ],
+    "when": {
+     "y": "57",
+     "t": "one day",
+     "tAr": "يوم واحد",
+     "r": "ACT 21:7"
+    }
    },
    {
     "id": "cae3",
@@ -1358,7 +1622,13 @@
        "When he will not be persuaded, they stop and say: the Lord’s will be done."
       ]
      }
-    ]
+    ],
+    "when": {
+     "y": "57",
+     "t": "many days",
+     "tAr": "أيام كتير",
+     "r": "ACT 21:10"
+    }
    },
    {
     "id": "jer6",
@@ -1373,7 +1643,10 @@
        "Some disciples from Caesarea go with them and bring them to the home of Mnason, a man from Cyprus and one of the early disciples, where they are to stay."
       ]
      }
-    ]
+    ],
+    "when": {
+     "y": "57"
+    }
    }
   ]
  },
@@ -1467,7 +1740,13 @@
        "Paul’s nephew hears of the ambush, goes into the barracks and tells Paul. Paul sends him to the commander, who tells him: don’t tell anyone you have reported this to me."
       ]
      }
-    ]
+    ],
+    "when": {
+     "y": "57",
+     "t": "near the end of the seven days",
+     "tAr": "قرب آخر السبع أيام",
+     "r": "ACT 21:27"
+    }
    },
    {
     "id": "atp",
@@ -1483,7 +1762,13 @@
        "The soldiers take Paul by night as far as Antipatris. The next day they let the horsemen go on with him and return to the barracks."
       ]
      }
-    ]
+    ],
+    "when": {
+     "y": "57",
+     "t": "that night, at nine",
+     "tAr": "الليلة دي، الساعة تسعة",
+     "r": "ACT 23:23"
+    }
    },
    {
     "id": "cae4",
@@ -1568,7 +1853,13 @@
        "As they leave, they say: this man is doing nothing that deserves death or chains. Agrippa tells Festus: he could have been set free if he had not appealed to Caesar."
       ]
      }
-    ]
+    ],
+    "when": {
+     "y": "57–59",
+     "t": "two years",
+     "tAr": "سنتين",
+     "r": "ACT 24:27"
+    }
    },
    {
     "id": "sid",
@@ -1584,7 +1875,13 @@
        "The next day we land at Sidon, and Julius kindly lets Paul visit his friends so that they can provide for his needs."
       ]
      }
-    ]
+    ],
+    "when": {
+     "y": "59",
+     "t": "the next day",
+     "tAr": "تاني يوم",
+     "r": "ACT 27:3"
+    }
    },
    {
     "id": "myr",
@@ -1600,13 +1897,22 @@
        "There the centurion finds an Alexandrian ship sailing for Italy, and puts them on board."
       ]
      }
-    ]
+    ],
+    "when": {
+     "y": "59"
+    }
    },
    {
     "id": "cni",
     "p": "cni",
     "by": "sea",
-    "via": true
+    "via": true,
+    "when": {
+     "y": "59",
+     "t": "many days",
+     "tAr": "أيام كتير",
+     "r": "ACT 27:7"
+    }
    },
    {
     "id": "fai",
@@ -1623,7 +1929,13 @@
        "But the centurion listens to the pilot and the owner of the ship rather than to Paul. Since the harbour is not suitable to winter in, the majority decide to sail on, hoping to reach Phoenix in Crete."
       ]
      }
-    ]
+    ],
+    "when": {
+     "y": "59",
+     "t": "the Fast was already over",
+     "tAr": "الصوم كان عدّى",
+     "r": "ACT 27:9"
+    }
    },
    {
     "id": "cau",
@@ -1651,7 +1963,13 @@
        "So keep up your courage, men, for I have faith in God that it will happen just as he told me. Nevertheless, we must run aground on some island."
       ]
      }
-    ]
+    ],
+    "when": {
+     "y": "59",
+     "t": "many days without sun or stars",
+     "tAr": "أيام كتير من غير شمس ولا نجوم",
+     "r": "ACT 27:20"
+    }
    },
    {
     "id": "mal",
@@ -1697,7 +2015,13 @@
        "After this, the rest of the sick on the island come and are healed. They honour them in many ways, and when they sail, they supply them with what they need."
       ]
      }
-    ]
+    ],
+    "when": {
+     "y": "59–60",
+     "t": "the fourteenth night, then three months on the island",
+     "tAr": "الليلة الرابعتاشر، وبعدين تلات شهور في الجزيرة",
+     "r": "ACT 28:11"
+    }
    },
    {
     "id": "syr",
@@ -1712,13 +2036,22 @@
        "They put in at Syracuse and stay there three days."
       ]
      }
-    ]
+    ],
+    "when": {
+     "y": "60",
+     "t": "three days",
+     "tAr": "تلات أيام",
+     "r": "ACT 28:12"
+    }
    },
    {
     "id": "rhe",
     "p": "rhe",
     "by": "sea",
-    "via": true
+    "via": true,
+    "when": {
+     "y": "60"
+    }
    },
    {
     "id": "put",
@@ -1733,7 +2066,13 @@
        "There they find believers, who invite them to stay seven days. And so they come to Rome."
       ]
      }
-    ]
+    ],
+    "when": {
+     "y": "60",
+     "t": "seven days",
+     "tAr": "سبع أيام",
+     "r": "ACT 28:14"
+    }
    },
    {
     "id": "foa",
@@ -1748,7 +2087,10 @@
        "When Paul sees them, he thanks God and takes courage."
       ]
      }
-    ]
+    ],
+    "when": {
+     "y": "60"
+    }
    },
    {
     "id": "rom",
@@ -1795,7 +2137,13 @@
      "PHP",
      "COL",
      "PHM"
-    ]
+    ],
+    "when": {
+     "y": "60–62",
+     "t": "two whole years",
+     "tAr": "سنتين كاملين",
+     "r": "ACT 28:30"
+    }
    }
   ]
  },
@@ -1838,7 +2186,10 @@
        "Years earlier he had written to Rome that he hoped to visit them on his way to Spain. Scripture does not say whether he went."
       ]
      }
-    ]
+    ],
+    "when": {
+     "y": "62"
+    }
    },
    {
     "id": "cre",
@@ -1852,7 +2203,10 @@
        "Paul writes to Titus: I left you in Crete so that you might put in order what was left unfinished and appoint elders in every town, as I directed you."
       ]
      }
-    ]
+    ],
+    "when": {
+     "y": "62–63"
+    }
    },
    {
     "id": "eph3",
@@ -1867,7 +2221,10 @@
        "There he is to command certain people not to teach false doctrines or give themselves to myths and endless genealogies."
       ]
      }
-    ]
+    ],
+    "when": {
+     "y": "63"
+    }
    },
    {
     "id": "mac2",
@@ -1885,7 +2242,10 @@
     ],
     "letters": [
      "1TI"
-    ]
+    ],
+    "when": {
+     "y": "63–64"
+    }
    },
    {
     "id": "nic",
@@ -1903,7 +2263,13 @@
     ],
     "letters": [
      "TIT"
-    ]
+    ],
+    "when": {
+     "y": "64",
+     "t": "for the winter",
+     "tAr": "عشان الشتا",
+     "r": "TIT 3:12"
+    }
    },
    {
     "id": "tro3",
@@ -1924,7 +2290,10 @@
        "Erastus stayed at Corinth, and I left Trophimus sick at Miletus."
       ]
      }
-    ]
+    ],
+    "when": {
+     "y": "64–66"
+    }
    },
    {
     "id": "rom2",
@@ -1969,7 +2338,13 @@
     ],
     "letters": [
      "2TI"
-    ]
+    ],
+    "when": {
+     "y": "66–67",
+     "t": "come before winter",
+     "tAr": "تعالى قبل الشتا",
+     "r": "2TI 4:21"
+    }
    }
   ]
  }

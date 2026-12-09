@@ -243,3 +243,11 @@ footer p{margin:0 0 8px;max-width:860px}
 .pin.minor.now .pl,.pin.minor:hover .pl{opacity:1}
 .pin.minor.now .pl span{display:block}
 .nw{white-space:nowrap}
+.when{margin-top:8px;font-family:Montserrat,sans-serif;font-size:12px;color:var(--sub);display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px}
+[dir="rtl"] .when{font-family:Cairo,sans-serif;font-size:13px}
+.when .yr{font-weight:600;color:var(--ink)}
+.when .est{margin-inline-start:0}
+.when .tt{flex-basis:100%;color:var(--sub)}
+.when .wr{color:var(--muted);white-space:nowrap}
+.when .wr a{font-weight:600}
+.st .body>.when{margin:0 0 10px}

@@ -17,6 +17,7 @@ const EN={
  zoomIn:"Zoom in",zoomOut:"Zoom out",fit:"Back to this stop",
  tripTxt:(t,by)=>`about <span dir="ltr">${t.km}</span> km · about <span dir="ltr">${t.days}</span> ${t.one?"day":"days"} ${by==="sea"?"by ship":"on foot"}`,
  est:"estimate",estNote:"Estimate from outside the Scripture text: the straight distance plus a little for the road or the sea route, at about 20 to 30 km a day on foot, or 80 to 150 km a day by ship, depending on the wind. Acts does not say how long each stage took.",
+ yr:y=>`c. AD <span dir="ltr">${y}</span>`,inText:"In the text",yrNote:"Approximate year, from outside the Scripture text. It is counted from a few fixed points in history: Herod Agrippa I died in AD 44 (Acts 12), Claudius ordered the Jews out of Rome about AD 49 (Acts 18:2), Gallio governed Achaia about AD 51–52, known from an inscription at Delphi (Acts 18:12), and Festus replaced Felix about AD 59–60 (Acts 24:27). Scholars differ by a year or two.",
  byUnk:"Way not stated",regionTxt:"The text names a region here, not a town, so no distance is estimated.",unkTxt:"The text does not say how they travelled or by which road.",
  recon:"Reconstructed: the letters name these places, but not the order or the route.",reconChip:"Reconstructed from the letters",
  letterHere:"Letter pinned here",lettersHere:"Letters pinned here",otherView:"Other view",
