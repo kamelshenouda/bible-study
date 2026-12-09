@@ -4,7 +4,11 @@
 
 - **The Life of Daniel** (`books/daniel`): storyline timeline from Hezekiah to Daniel 12, with the map of reigns, River and Descent timelines, story mode and reading journey, Daniel's estimated age, Van Dyke verse tooltips, and Warren Wiersbe's teaching (collapsed sections, his readings of the visions, his closing review).
 
-## Next: Paul's journeys and Jesus in the Gospels (animated maps)
+## In progress: Paul's journeys (`books/paul`, status planning)
+
+- First journey (Acts 13–14) is written in English and Arabic, on the terrain map with a switch to the clean map, with Wiersbe's Be Daring. Next: the Damascus road, the Jerusalem council, journeys 2 and 3, the voyage to Rome, the letters pinned where he wrote them, and the later travels. See `books/paul/NOTES.md`.
+
+## Next: Jesus in the Gospels (animated map)
 
 Kamel's idea (9 Dec 2026), in his words:
 

@@ -1,0 +1,15 @@
+{
+ "ant": {"en":"Antioch","ar":"انطاكية","mod":"Antakya, Türkiye","modAr":"أنطاكيا، تركيا","lon":36.160,"lat":36.202,"pos":"r"},
+ "sel": {"en":"Seleucia","ar":"سلوكية","mod":"near Samandağ, Türkiye","modAr":"جنب سمنداغ، تركيا","lon":35.925,"lat":36.123,"pos":"bl"},
+ "sal": {"en":"Salamis","ar":"سلاميس","mod":"near Famagusta, Cyprus","modAr":"جنب فاماغوستا، قبرص","lon":33.900,"lat":35.185,"pos":"r"},
+ "pap": {"en":"Paphos","ar":"بافوس","mod":"Paphos, Cyprus","modAr":"بافوس، قبرص","lon":32.407,"lat":34.757,"pos":"b"},
+ "per": {"en":"Perga","ar":"برجة","mod":"near Aksu, Türkiye","modAr":"جنب أكسو، تركيا","lon":30.854,"lat":36.961,"pos":"r"},
+ "att": {"en":"Attalia","ar":"اتالية","mod":"Antalya, Türkiye","modAr":"أنطاليا، تركيا","lon":30.705,"lat":36.886,"pos":"bl"},
+ "pis": {"en":"Pisidian Antioch","ar":"انطاكية بيسيدية","mod":"near Yalvaç, Türkiye","modAr":"جنب يالفاتش، تركيا","lon":31.189,"lat":38.306,"pos":"r"},
+ "ico": {"en":"Iconium","ar":"ايقونية","mod":"Konya, Türkiye","modAr":"قونية، تركيا","lon":32.485,"lat":37.871,"pos":"r"},
+ "lys": {"en":"Lystra","ar":"لسترة","mod":"near Hatunsaray, Türkiye","modAr":"جنب خاتون سراي، تركيا","lon":32.453,"lat":37.578,"pos":"bl"},
+ "der": {"en":"Derbe","ar":"دربة","mod":"near Karaman, Türkiye","modAr":"جنب كارامان، تركيا","lon":33.364,"lat":37.350,"pos":"r"},
+ "tar": {"en":"Tarsus","ar":"طرسوس","mod":"Tarsus, Türkiye","modAr":"طرسوس، تركيا","lon":34.895,"lat":36.918,"pos":"r","ctx":true},
+ "jer": {"en":"Jerusalem","ar":"اورشليم","mod":"Jerusalem","modAr":"القدس","lon":35.235,"lat":31.778,"pos":"r","ctx":true},
+ "dam": {"en":"Damascus","ar":"دمشق","mod":"Damascus, Syria","modAr":"دمشق، سوريا","lon":36.292,"lat":33.513,"pos":"r","ctx":true}
+}

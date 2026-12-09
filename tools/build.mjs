@@ -23,6 +23,7 @@ function buildBook(dir) {
   const out = path.join(DIST, cfg.slug);
   fs.mkdirSync(out, { recursive: true });
   fs.writeFileSync(path.join(out, "index.html"), html);
+  for (const [name, file] of Object.entries(p.assets || {})) fs.copyFileSync(f(file), path.join(out, name));
   console.log(`built ${cfg.slug} → dist/${cfg.slug}/index.html (${(html.length / 1024).toFixed(0)} KB)`);
   return cfg;
 }

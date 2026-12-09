@@ -1,0 +1,98 @@
+[
+ {"id":"damascus","title":"The Damascus road","refs":["ACT 9:1-31"],"date":"c. AD 34–37","soon":true},
+ {"id":"j1","title":"The first journey","refs":["ACT 13:1-14:28"],"date":"c. AD 46–48","with":"Paul and Barnabas, with John Mark as far as Perga",
+  "intro":"The church in Antioch sends Barnabas and Saul out at the Holy Spirit’s word. They cross Cyprus, climb into the highlands of Galatia, and come home to tell how God opened the door of faith to the Gentiles.",
+  "stops":[
+   {"id":"ant1","p":"ant","scenes":[
+     {"t":"The Spirit sets apart Barnabas and Saul","r":"ACT 13:1-3","b":[
+       "The church in Antioch has prophets and teachers: Barnabas, Simeon called Niger, Lucius from Cyrene, Manaen who grew up with Herod the ruler, and Saul.",
+       "While they are worshipping the Lord and fasting, the Holy Spirit says: set apart Barnabas and Saul for the work I have called them to.",
+       "After more fasting and prayer, they lay their hands on the two men and send them off."]}]},
+   {"id":"sel1","p":"sel","by":"land","scenes":[
+     {"t":"Down to the coast","r":"ACT 13:4","b":[
+       "Sent out by the Holy Spirit, Barnabas and Saul go down to Seleucia and sail from there to Cyprus."]}]},
+   {"id":"sal","p":"sal","by":"sea","scenes":[
+     {"t":"Preaching in the synagogues","r":"ACT 13:5","b":[
+       "In Salamis they preach the word of God in the Jewish synagogues.",
+       "John Mark is with them as their helper."]}]},
+   {"id":"pap","p":"pap","by":"land","scenes":[
+     {"t":"The governor wants to hear","r":"ACT 13:6-8","b":[
+       "They travel across the whole island to Paphos, where they meet Bar-Jesus, a Jewish sorcerer and false prophet.",
+       "He is with the governor, Sergius Paulus, an intelligent man who sends for Barnabas and Saul because he wants to hear the word of God.",
+       "The sorcerer, Elymas, opposes them and tries to turn the governor away from the faith."]},
+     {"t":"Saul, also called Paul","r":"ACT 13:9-12","b":[
+       "Saul, also known as Paul, is filled with the Holy Spirit. He looks the sorcerer in the eye and calls him a son of the devil and an enemy of all that is right.",
+       "He tells him that the Lord’s hand is against him, and he will be blind for a time.",
+       "At once mist and darkness come over him, and he gropes about for someone to lead him by the hand.",
+       "When the governor sees what has happened, he believes, astonished at the teaching about the Lord."]}]},
+   {"id":"per1","p":"per","by":"sea","scenes":[
+     {"t":"John Mark goes home","r":"ACT 13:13","b":[
+       "Paul and his companions sail from Paphos to Perga in Pamphylia.",
+       "There John Mark leaves them and goes back to Jerusalem."]}]},
+   {"id":"pis1","p":"pis","by":"land","scenes":[
+     {"t":"A word in the synagogue","r":"ACT 13:14-25","b":[
+       "On the Sabbath they go into the synagogue. After the reading from the Law and the Prophets, the leaders invite them to speak a word of encouragement.",
+       "Paul stands up and tells Israel’s story: God chose their fathers, brought them out of Egypt, gave them the land, then judges, then Saul and David as king.",
+       "From David’s descendants God has brought Israel the Saviour he promised, Jesus, and John the Baptist prepared the way for him."]},
+     {"t":"God raised him from the dead","r":"ACT 13:26-41","b":[
+       "The people of Jerusalem and their leaders did not recognise Jesus. They asked Pilate to have him killed, and they laid him in a tomb.",
+       "But God raised him from the dead, and for many days he appeared to those who had come up with him from Galilee.",
+       "Paul declares that through Jesus there is forgiveness of sins, and that everyone who believes is made right with God, which the law of Moses could never do.",
+       "He ends with the prophets’ warning not to scoff at what God is doing."]},
+     {"t":"We turn to the Gentiles","r":"ACT 13:42-49","b":[
+       "As they leave, the people beg them to speak again the next Sabbath, and many Jews and devout converts follow Paul and Barnabas.",
+       "The next Sabbath almost the whole city gathers to hear. Some of the Jews are filled with jealousy and speak against Paul.",
+       "Paul and Barnabas answer boldly: the word had to be spoken to you first, but since you reject it, we turn to the Gentiles, for the Lord has made us a light to the nations.",
+       "The Gentiles rejoice, all who were appointed to eternal life believe, and the word of the Lord spreads through the whole region."]},
+     {"t":"Driven out, and full of joy","r":"ACT 13:50-52","b":[
+       "The Jews stir up devout women of high standing and the leaders of the city, and they drive Paul and Barnabas out of their region.",
+       "The two shake the dust off their feet against them and go on to Iconium.",
+       "The disciples are filled with joy and with the Holy Spirit."]}]},
+   {"id":"ico1","p":"ico","by":"land","scenes":[
+     {"t":"A divided city","r":"ACT 14:1-7","b":[
+       "In the synagogue they speak in such a way that a great number of Jews and Greeks believe.",
+       "The Jews who refuse to believe stir up the Gentiles and turn their minds against the brothers.",
+       "The apostles stay a long time, speaking boldly for the Lord, and he confirms the message of his grace with signs and wonders.",
+       "The city is divided. When a plot forms to mistreat and stone them, they learn of it and flee to Lystra and Derbe in Lycaonia, and keep preaching the good news there."]}]},
+   {"id":"lys1","p":"lys","by":"land","scenes":[
+     {"t":"A lame man walks","r":"ACT 14:8-10","b":[
+       "In Lystra sits a man who has been lame from birth and has never walked.",
+       "He is listening to Paul. Paul looks at him, sees that he has faith to be healed, and calls out: stand up on your feet!",
+       "The man jumps up and starts walking."]},
+     {"t":"The crowd calls them gods","r":"ACT 14:11-18","b":[
+       "The crowd shouts in their Lycaonian language that the gods have come down to them in human form.",
+       "They call Barnabas Zeus, and Paul Hermes because he is the main speaker. The priest of Zeus brings bulls and wreaths to the gates to offer sacrifices.",
+       "Barnabas and Paul tear their clothes and rush into the crowd: we are only human, like you. Turn from these worthless things to the living God, who made heaven, earth and sea.",
+       "God has never left himself without a witness: he sends rain and good harvests and fills hearts with joy. Even so, they can hardly stop the crowd from sacrificing to them."]},
+     {"t":"Paul is stoned","r":"ACT 14:19-20","b":[
+       "Jews arrive from Antioch and Iconium and win the crowds over. They stone Paul and drag him out of the town, thinking he is dead.",
+       "The disciples gather around him, and he gets up and goes back into the town.",
+       "The next day he leaves with Barnabas for Derbe."]}]},
+   {"id":"der","p":"der","by":"land","scenes":[
+     {"t":"Many disciples","r":"ACT 14:21","b":[
+       "They preach the good news in Derbe and make many disciples."]}]},
+   {"id":"lys2","p":"lys","by":"land","via":true},
+   {"id":"ico2","p":"ico","by":"land","via":true},
+   {"id":"pis2","p":"pis","by":"land","scenes":[
+     {"t":"Back the way they came","r":"ACT 14:21-23","b":[
+       "They return to Lystra, Iconium and Antioch, strengthening the disciples and urging them to stay true to the faith.",
+       "They tell them that we must go through many hardships to enter the Kingdom of God.",
+       "In every church they appoint elders, and with prayer and fasting they entrust them to the Lord in whom they had believed."]}]},
+   {"id":"per2","p":"per","by":"land","scenes":[
+     {"t":"The word in Perga","r":"ACT 14:24-25","b":[
+       "They pass through Pisidia into Pamphylia, and this time they preach the word in Perga."]}]},
+   {"id":"att","p":"att","by":"land","scenes":[
+     {"t":"Down to the harbour","r":"ACT 14:25-26","b":[
+       "They go down to Attalia and sail back to Antioch, where they had been entrusted to the grace of God for the work they have now completed."]}]},
+   {"id":"ant2","p":"ant","by":"sea","scenes":[
+     {"t":"The door of faith","r":"ACT 14:27-28","b":[
+       "They gather the church together and report everything God has done through them.",
+       "They tell how he has opened the door of faith to the Gentiles.",
+       "They stay there with the disciples for a long time."]}]}
+  ]},
+ {"id":"council","title":"The Jerusalem council","refs":["ACT 15:1-35"],"date":"c. AD 49","soon":true},
+ {"id":"j2","title":"The second journey","refs":["ACT 15:36-18:22"],"date":"c. AD 49–52","soon":true},
+ {"id":"j3","title":"The third journey","refs":["ACT 18:23-21:16"],"date":"c. AD 53–57","soon":true},
+ {"id":"rome","title":"Prisoner, to Rome","refs":["ACT 21:17-28:31"],"date":"c. AD 57–62","soon":true},
+ {"id":"later","title":"The later travels","refs":["1TI 1:3","TIT 1:5","2TI 4:6-21"],"date":"c. AD 62–67","soon":true}
+]

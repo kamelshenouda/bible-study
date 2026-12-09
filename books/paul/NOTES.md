@@ -1,0 +1,11 @@
+# Paul's Journeys: decisions
+
+- **Scope (S3, 9 Dec 2026):** from the Damascus road (Acts 9) to Rome (Acts 28), each letter pinned to where and when Paul wrote it (debated places and dates show the main views, labelled), plus the later travels the Pastoral letters suggest (Crete, Nicopolis), labelled as reconstructed. Hebrews is left out because its author is debated.
+- **Parts:** Damascus road · first journey · Jerusalem council · second journey · third journey · prisoner, to Rome · later travels. Only the first journey (Acts 13–14) is written so far; the others show "Coming soon".
+- **Map look:** Kamel chose soft terrain (M3), with a switch to the clean atlas (M1). Terrain is the default. Bible name on each place, today's town and country underneath; ancient sites that are near (not under) a modern town say "near".
+- **Map data:** `data/basemap.json` from Natural Earth 1:50m countries (public domain) via `tools/basemap.mjs`; relief images in `assets/` from AWS Terrain Tiles (zoom 7) via `tools/relief.py`. Everything is in Mercator degrees (x = longitude, y = −mercator latitude) so the SVG, the relief and the pins line up. Place coordinates are approximate site locations.
+- **Routes:** simple arcs between towns, solid for land and dashed for sea; a return along the same road is drawn on the other side, fainter. They are not the exact Roman roads. Attalia to Antioch is drawn as a sea leg straight to Antioch (Acts 14:26 says they sailed to Antioch).
+- **Stops:** one stop per place visit; a stop can have several scenes. "via" stops (Lystra and Iconium on the way back) are only route points; their scene is at Pisidian Antioch (Acts 14:21–23).
+- **Play:** advances stop by stop, waiting longer for longer stops, and holds while a verse popover is open or the pointer is on the card.
+- **Wiersbe:** Be Daring (Acts 13–28), chapter "God Opens the Doors". His six city headings for Acts 13–14 are used on the matching stops, with one short quote each. Where he guesses (why John Mark left), the summary says so. Commentary file: `commentary/ww/Warren Wiersbe NT 05 - Acts.md` (Kamel's whole set of Wiersbe books lives in his `WW` folder).
+- **Dates** are approximate and labelled as coming from outside the Scripture text.
