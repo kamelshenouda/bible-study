@@ -151,13 +151,37 @@ function head(){
   const r=P.refs.map(c=>ref(c).label).join(", ");
   $("#head").innerHTML=`<div class="label">${U.eyebrow}</div><h1>${esc(P.title)}</h1><div class="sub">${r} · <span title="${esc(U.dateNote)}">${esc(P.date)}</span></div>${P.with?`<div class="with">${esc(P.with)}</div>`:""}`;
 }
+/* travel estimate (outside the Scripture text): on foot 20-30 km a day, by ship 80-150 km a day */
+function hav(a,b){const A=PLACES[a],B=PLACES[b],r=Math.PI/180,dl=(B.lat-A.lat)*r,dn=(B.lon-A.lon)*r;
+  const h=Math.sin(dl/2)**2+Math.cos(A.lat*r)*Math.cos(B.lat*r)*Math.sin(dn/2)**2;return 12742*Math.asin(Math.sqrt(h));}
+function trip(a,b,by){
+  const km=hav(a,b)*(by==="sea"?1.1:1.2),r10=Math.max(10,Math.round(km/10)*10);
+  const [fast,slow]=by==="sea"?[150,80]:[30,20];
+  const lo=Math.max(1,Math.round(km/fast)),hi=Math.max(lo,Math.ceil(km/slow));
+  return {km:r10,days:lo===hi?`${lo}`:`${lo}–${hi}`,one:hi===1};
+}
+const artFor=i=>{const s=part.stops;let k=i;while(k<s.length&&s[k].via)k++;return k<s.length?k:i;};
 function card(){
-  const s=P.stops[cur],n=P.stops.length;
-  const by=s.by?`<span class="chip">${s.by==="sea"?U.bySea:U.byLand}</span>`:"";
-  let h=`<div class="fade"><div class="label">${cur===0?U.start:U.stop(cur+1,n)}</div><h2>${esc(pname(s.p))}${by}</h2><div class="mod">${esc(pmod(s.p))}</div></div>`;
+  const s=P.stops[cur],n=P.stops.length,prev=cur>0?P.stops[cur-1]:null;
+  const arrow=isAr()?"←":"→";
+  let title=esc(pname(s.p)),sub=esc(pmod(s.p)),tr="";
+  if(prev){
+    title=`<span class="from">${esc(pname(prev.p))}</span> <span class="arr">${arrow}</span> ${esc(pname(s.p))}`;
+    const t=trip(prev.p,s.p,s.by);
+    tr=`<div class="trip"><span class="chip">${s.by==="sea"?U.bySea:U.byLand}</span> ${U.tripTxt(t,s.by)} <span class="est" tabindex="0" title="${esc(U.estNote)}">${U.est}</span></div>`;
+  }
+  let h=`<div class="fade"><div class="label">${cur===0?U.start:U.stop(cur+1,n)}</div><h2>${title}</h2><div class="mod">${sub}</div>${tr}</div>`;
   if(s.via)h+=`<p class="fade sref" style="margin-top:12px">${U.via}</p>`;
   for(const sc of s.scenes||[])h+=`<div class="fade"><h3>${esc(sc.t)}</h3>${sceneRef(sc.r)}<ul>${sc.b.map(b=>`<li>${esc(b)}</li>`).join("")}</ul></div>`;
+  h+=`<div class="fade"><button class="pill det" id="det">${U.details}</button></div>`;
   $("#card").innerHTML=h;$("#card").scrollTop=0;
+  $("#det").onclick=()=>toStory(artFor(cur));
+}
+function toStory(i){
+  const el=document.querySelector(`.st[data-i="${i}"]`);if(!el)return;
+  stop();setOpen(el,true);el.classList.add("in");
+  el.scrollIntoView({behavior:RM?"auto":"smooth",block:"start"});
+  el.classList.remove("flash");void el.offsetWidth;el.classList.add("flash");
 }
 function ctrl(){
   const n=P.stops.length;
@@ -208,12 +232,19 @@ function parts(){
 function selectPart(id){stop();part=PARTS.find(p=>p.id===id);P=partL(part);cur=0;render(true);}
 
 /* ---------- story list ---------- */
+const closed=new Set();
+function setOpen(a,open){
+  a.classList.toggle("shut",!open);open?closed.delete(a.dataset.id):closed.add(a.dataset.id);
+  const t=a.querySelector(".tog");t.setAttribute("aria-expanded",open);t.setAttribute("aria-label",open?U.collapse:U.expand);
+  const all=$("#all");if(all)all.textContent=closed.size?U.expandAll:U.collapseAll;
+}
 function story(){
   const items=P.stops.map((s,i)=>({s,i})).filter(x=>!x.s.via);
-  let h=`<p class="intro">${esc(P.intro||"")}</p><h2 class="story-h">${U.story}</h2><p class="story-sub">${U.storySub}</p><div class="list">`;
+  let h=`<p class="intro">${esc(P.intro||"")}</p><h2 class="story-h">${U.story}</h2><p class="story-sub">${U.storySub}</p><div class="tools"><button class="ghost" id="all">${closed.size?U.expandAll:U.collapseAll}</button></div><div class="list">`;
   items.forEach(({s,i},k)=>{
     const w=WB.m[s.id];
-    h+=`<article class="st" data-i="${i}"><span class="n num">${k+1}</span><div class="top"><h3 data-go="${i}">${esc(pname(s.p))}</h3><span class="mod">${esc(pmod(s.p))}</span><button class="go" data-go="${i}">${U.showMap}</button></div>`;
+    const op=!closed.has(s.id);
+    h+=`<article class="st${op?"":" shut"}" data-i="${i}" data-id="${s.id}"><span class="n num">${k+1}</span><div class="top"><button class="tog" aria-expanded="${op}" aria-label="${op?U.collapse:U.expand}"><span class="chev" aria-hidden="true"></span><h3>${esc(pname(s.p))}</h3></button><span class="mod">${esc(pmod(s.p))}</span><button class="go" data-go="${i}">${U.showMap}</button></div><div class="body">`;
     for(const sc of s.scenes)h+=`<div class="sc"><h4>${esc(sc.t)}</h4>${sceneRef(sc.r)}<ul>${sc.b.map(b=>`<li>${esc(b)}</li>`).join("")}</ul></div>`;
     if(w){const ch=WB.ch[part.id];
       h+=`<details class="wb"><summary>${U.wb}</summary><div class="label" style="margin-top:10px">${isAr()?ch.ar:ch.en} · ${isAr()?ch.refAr:`<span dir="ltr">${ch.ref}</span>`}</div>
@@ -222,12 +253,16 @@ function story(){
       <p><span class="tag">${U.wbHis}</span>${esc(isAr()?w.sumAr:w.sum)}</p>
       <p class="life"><span class="tag">${U.wbLife}</span>${esc(isAr()?w.lifeAr:w.life)}</p>
       <p class="wbnote">${esc(U.wbNote(WB.src))}</p></details>`;}
-    h+=`</article>`;
+    h+=`</div></article>`;
   });
   $("#story").innerHTML=h+"</div>";
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}}),{threshold:.08});
   document.querySelectorAll(".st").forEach((el,k)=>{el.style.transitionDelay=Math.min(k%4,3)*90+"ms";io.observe(el);});
-  $("#story").onclick=e=>{const g=e.target.closest("[data-go]");if(g){stop();go(+g.dataset.go,true);$("#stage").scrollIntoView({behavior:RM?"auto":"smooth"});}};
+  $("#story").onclick=e=>{
+    const g=e.target.closest("[data-go]");if(g){stop();go(+g.dataset.go,true);$("#stage").scrollIntoView({behavior:RM?"auto":"smooth"});return;}
+    const t=e.target.closest(".tog");if(t){const a=t.closest(".st");setOpen(a,a.classList.contains("shut"));return;}
+    if(e.target.closest("#all")){const any=closed.size>0;document.querySelectorAll(".st").forEach(a=>setOpen(a,any));}
+  };
 }
 
 /* ---------- verse popover: Van Dyke text on AVD links, a note on NLT links ---------- */
@@ -266,7 +301,7 @@ function settings(){
   $("#theme").textContent=theme==="dark"?U.light:U.dark;
   $("#s-terrain").textContent=U.terrain;$("#s-clean").textContent=U.clean;
   $("#s-terrain").setAttribute("aria-pressed",look==="terrain");$("#s-clean").setAttribute("aria-pressed",look==="clean");
-  $("#foot").innerHTML=`<p>${esc(U.foot)}</p><p>${esc(U.dateNote)}</p><p><a href="/">${U.home}</a></p>`;
+  zoomUI();$("#foot").innerHTML=`<p>${esc(U.foot)}</p><p>${esc(U.dateNote)}</p><p><a href="/">${U.home}</a></p>`;
   document.title=isAr()?"رحلات بولس: خريطة متحركة لسفر الأعمال":"Paul’s Journeys: An Animated Map of Acts";
 }
 $("#lang").onclick=()=>{lang=isAr()?"en":"ar";U=isAr()?AR:EN;store.set("lang",lang);P=partL(part);render(false);};
@@ -283,6 +318,49 @@ function render(intro){
     showLegs(cur,false);pinState();card();ctrl();fly(camFor(cur),0);
   }
 }
+/* ---------- free map: drag to pan, wheel or pinch to zoom, + / − / fit ---------- */
+const W0=R.x1-R.x0;
+function clampVB(){
+  const ar=vb.h/vb.w,w=Math.min(Math.max(vb.w,1.1),W0);const k=w/vb.w;
+  const cx=vb.x+vb.w/2,cy=vb.y+vb.h/2;vb={w,h:w*ar,x:cx-w/2,y:cy-w*ar/2};
+  const mx=vb.x+vb.w/2,my2=vb.y+vb.h/2;
+  vb.x+=Math.min(Math.max(mx,R.x0),R.x1)-mx;vb.y+=Math.min(Math.max(my2,R.y0),R.y1)-my2;
+}
+function zoomAt(px,py,f){
+  const W=box.clientWidth,H=box.clientHeight,ux=vb.x+px/W*vb.w,uy=vb.y+py/H*vb.h;
+  vb={x:ux-(ux-vb.x)*f,y:uy-(uy-vb.y)*f,w:vb.w*f,h:vb.h*f};clampVB();place();
+}
+function user(){if(anim){cancelAnimationFrame(anim.raf);anim=null;}if(playing)stop();}
+const ptr=new Map();let gest=null,blockClick=false;
+const onMap=e=>!e.target.closest(".head,.ctrl,.zoom");
+box.addEventListener("pointerdown",e=>{if(!onMap(e))return;ptr.set(e.pointerId,{x:e.clientX,y:e.clientY});gest={moved:false};});
+box.addEventListener("pointermove",e=>{
+  if(!ptr.has(e.pointerId))return;
+  const old=ptr.get(e.pointerId),W=box.clientWidth,H=box.clientHeight,r=box.getBoundingClientRect();
+  if(ptr.size===1){
+    const dx=e.clientX-old.x,dy=e.clientY-old.y;
+    if(!gest.moved&&Math.hypot(dx,dy)<4)return;
+    if(!gest.moved){gest.moved=true;user();box.classList.add("dragging");try{box.setPointerCapture(e.pointerId)}catch(_){}}
+    vb.x-=dx*vb.w/W;vb.y-=dy*vb.h/H;clampVB();place();
+  }else{
+    const o=[...ptr.entries()].find(([k])=>k!==e.pointerId)[1];
+    const d0=Math.hypot(old.x-o.x,old.y-o.y),d1=Math.hypot(e.clientX-o.x,e.clientY-o.y);
+    if(!gest.moved){gest.moved=true;user();}
+    if(d1>0)zoomAt((e.clientX+o.x)/2-r.left,(e.clientY+o.y)/2-r.top,d0/d1);
+  }
+  ptr.set(e.pointerId,{x:e.clientX,y:e.clientY});
+});
+const up=e=>{if(!ptr.has(e.pointerId))return;ptr.delete(e.pointerId);if(!ptr.size){if(gest&&gest.moved){blockClick=true;setTimeout(()=>blockClick=false,0);}box.classList.remove("dragging");}};
+box.addEventListener("pointerup",up);box.addEventListener("pointercancel",up);
+box.addEventListener("click",e=>{if(blockClick){e.stopPropagation();e.preventDefault();}},true);
+box.addEventListener("wheel",e=>{if(!onMap(e))return;e.preventDefault();user();const r=box.getBoundingClientRect();zoomAt(e.clientX-r.left,e.clientY-r.top,Math.exp(Math.max(-60,Math.min(60,e.deltaY))*.004));},{passive:false});
+box.addEventListener("dblclick",e=>{if(!onMap(e)||e.target.closest(".pin"))return;user();const r=box.getBoundingClientRect();zoomAt(e.clientX-r.left,e.clientY-r.top,.5);});
+const zoomEl=document.createElement("div");zoomEl.className="zoom";box.appendChild(zoomEl);
+function zoomUI(){zoomEl.innerHTML=`<button class="pill ic" data-z="in" aria-label="${U.zoomIn}">+</button><button class="pill ic" data-z="out" aria-label="${U.zoomOut}">−</button><button class="pill ic" data-z="fit" aria-label="${U.fit}" title="${U.fit}">⤢</button>`;}
+zoomEl.onclick=e=>{const b=e.target.closest("[data-z]");if(!b)return;const W=box.clientWidth,H=box.clientHeight;
+  if(b.dataset.z==="fit"){fly(camFor(cur),RM?0:700);return;}
+  user();const t={...vb};const f=b.dataset.z==="in"?.6:1/.6;const ux=vb.x+vb.w/2,uy=vb.y+vb.h/2;
+  const nv={x:ux-vb.w*f/2,y:uy-vb.h*f/2,w:vb.w*f,h:vb.h*f};vb=nv;clampVB();const tgt={...vb};vb=t;fly(tgt,RM?0:350);};
 let rz;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(()=>fly(camFor(cur),0),120);});
 U=isAr()?AR:EN;P=partL(part);
 render(true);

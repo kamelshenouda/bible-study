@@ -9,3 +9,6 @@
 - **Play:** advances stop by stop, waiting longer for longer stops, and holds while a verse popover is open or the pointer is on the card.
 - **Wiersbe:** Be Daring (Acts 13–28), chapter "God Opens the Doors". His six city headings for Acts 13–14 are used on the matching stops, with one short quote each. Where he guesses (why John Mark left), the summary says so. Commentary file: `commentary/ww/Warren Wiersbe NT 05 - Acts.md` (Kamel's whole set of Wiersbe books lives in his `WW` folder).
 - **Dates** are approximate and labelled as coming from outside the Scripture text.
+- **Free map (Kamel, 9 Dec):** drag to pan, wheel or pinch to zoom, double-click to zoom in, + / − / fit buttons. Any move stops play; the fit button flies back to the current stop.
+- **Card title** is "From → To" from the second stop on, with the distance and an estimated travel time (straight distance × 1.2 on land or × 1.1 at sea; 20–30 km a day on foot, 80–150 km a day by ship), labelled as an estimate from outside the Scripture text.
+- **Details below ↓** on the card scrolls to that stop in the story (opening it); "Show on the map ↑" goes back up. Story stops collapse and expand (open by default), with Collapse all / Open all.
