@@ -11,7 +11,9 @@
  "kindAr": "خريطة متحركة",
  "page": {
   "shell": "src/page.html",
-  "css": ["../../shared/map/style.css"],
+  "css": [
+   "../../shared/map/style.css"
+  ],
   "globals": {
    "PLACES": "data/places.json",
    "COUNTRIES": "data/countries.json",
@@ -20,17 +22,36 @@
    "VD": "data/avd-verses.json",
    "WB": "data/wiersbe.json"
   },
-  "scripts": ["src/config.js", "src/strings.ar.js"],
-  "assign": {"AR.parts": "data/ar-parts.json"},
+  "scripts": [
+   "src/config.js",
+   "src/strings.ar.js"
+  ],
+  "assign": {
+   "AR.parts": "data/ar-parts.json"
+  },
   "app": "../../shared/map/app.js",
-  "inline": {"/*@strings*/": "src/strings.en.js"},
+  "inline": {
+   "/*@strings*/": "src/strings.en.js"
+  },
   "assets": {
-   "relief-dark.webp": "assets/relief-dark.webp", "relief-light.webp": "assets/relief-light.webp",
-   "core-dark.webp": "assets/core-dark.webp", "core-light.webp": "assets/core-light.webp",
-   "jerusalem-dark.webp": "assets/jerusalem-dark.webp", "jerusalem-light.webp": "assets/jerusalem-light.webp"
+   "relief-dark.webp": "assets/relief-dark.webp",
+   "relief-light.webp": "assets/relief-light.webp",
+   "core-dark.webp": "assets/core-dark.webp",
+   "core-light.webp": "assets/core-light.webp",
+   "jerusalem-dark.webp": "assets/jerusalem-dark.webp",
+   "jerusalem-light.webp": "assets/jerusalem-light.webp"
   }
  },
  "commentary": [
-  {"name": "Warren W. Wiersbe, Be Loyal (Matthew)", "data": "data/wiersbe.json", "source": "commentary/ww/Warren Wiersbe NT 01 - Matthew.md"}
+  {
+   "name": "Warren W. Wiersbe, Be Loyal (Matthew), Be Diligent (Mark), Be Compassionate and Be Courageous (Luke), Be Alive and Be Transformed (John)",
+   "data": "data/wiersbe.json",
+   "source": [
+    "commentary/ww/Warren Wiersbe NT 01 - Matthew.md",
+    "commentary/ww/Warren Wiersbe NT 02 - Mark.md",
+    "commentary/ww/Warren Wiersbe NT 03 - Luke.md",
+    "commentary/ww/Warren Wiersbe NT 04 - John.md"
+   ]
+  }
  ]
 }

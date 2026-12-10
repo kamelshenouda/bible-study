@@ -1,1 +1,1046 @@
-{"src": "Warren W. Wiersbe, Be Loyal (Matthew), Be Diligent (Mark), Be Compassionate and Be Courageous (Luke), Be Alive and Be Transformed (John)", "ch": {}, "m": {}}
+{
+ "src": "Warren W. Wiersbe’s Be Loyal (Matthew), Be Diligent (Mark), Be Compassionate and Be Courageous (Luke), and Be Alive and Be Transformed (John)",
+ "srcAr": "تفاسير وارن ويرزبي للأناجيل الأربعة (سلسلة Be)",
+ "ch": {
+  "L1": {
+   "en": "Hear the Good News!",
+   "ar": "اسمعوا الخبر الحلو!",
+   "ref": "Be Compassionate, Luke 1",
+   "refAr": "«كن رحيمًا»، لوقا 1"
+  },
+  "L2": {
+   "en": "The Lord Is Come!",
+   "ar": "الرب جه!",
+   "ref": "Be Compassionate, Luke 2",
+   "refAr": "«كن رحيمًا»، لوقا 2"
+  },
+  "L34": {
+   "en": "This Is the Son of God!",
+   "ar": "ده ابن الله!",
+   "ref": "Be Compassionate, Luke 3—4",
+   "refAr": "«كن رحيمًا»، لوقا 3–4"
+  },
+  "L5": {
+   "en": "The Difference Jesus Makes",
+   "ar": "الفرق اللي يسوع بيعمله",
+   "ref": "Be Compassionate, Luke 5",
+   "refAr": "«كن رحيمًا»، لوقا 5"
+  },
+  "L7": {
+   "en": "Compassion in Action",
+   "ar": "حنان بيتحرّك",
+   "ref": "Be Compassionate, Luke 7",
+   "refAr": "«كن رحيمًا»، لوقا 7"
+  },
+  "L9": {
+   "en": "A Many-Sided Ministry",
+   "ar": "خدمة ليها جوانب كتير",
+   "ref": "Be Compassionate, Luke 9",
+   "refAr": "«كن رحيمًا»، لوقا 9"
+  },
+  "L10": {
+   "en": "What in the World Does a Christian Do?",
+   "ar": "المسيحي بيعمل إيه في الدنيا؟",
+   "ref": "Be Compassionate, Luke 10",
+   "refAr": "«كن رحيمًا»، لوقا 10"
+  },
+  "L15": {
+   "en": "The Joys of Salvation",
+   "ar": "أفراح الخلاص",
+   "ref": "Be Courageous, Luke 15",
+   "refAr": "«كن شجاعًا»، لوقا 15"
+  },
+  "L19": {
+   "en": "Jerusalem at Last!",
+   "ar": "أورشليم أخيرًا!",
+   "ref": "Be Courageous, Luke 19",
+   "refAr": "«كن شجاعًا»، لوقا 19"
+  },
+  "L21": {
+   "en": "Questions about Tomorrow",
+   "ar": "أسئلة عن بكرة",
+   "ref": "Be Courageous, Luke 21",
+   "refAr": "«كن شجاعًا»، لوقا 21"
+  },
+  "L22a": {
+   "en": "In the Upper Room",
+   "ar": "في العلّية",
+   "ref": "Be Courageous, Luke 22:1–38",
+   "refAr": "«كن شجاعًا»، لوقا 22: 1–38"
+  },
+  "L22b": {
+   "en": "The Night They Arrested God",
+   "ar": "الليلة اللي قبضوا فيها على الله",
+   "ref": "Be Courageous, Luke 22:39–71",
+   "refAr": "«كن شجاعًا»، لوقا 22: 39–71"
+  },
+  "L24": {
+   "en": "The Son of Man Triumphs!",
+   "ar": "ابن الإنسان بينتصر!",
+   "ref": "Be Courageous, Luke 24",
+   "refAr": "«كن شجاعًا»، لوقا 24"
+  },
+  "M12": {
+   "en": "The King’s Birth",
+   "ar": "ميلاد الملك",
+   "ref": "Be Loyal, Matthew 1—2",
+   "refAr": "«كن أمينًا»، متى 1–2"
+  },
+  "M34": {
+   "en": "The King’s Credentials",
+   "ar": "أوراق اعتماد الملك",
+   "ref": "Be Loyal, Matthew 3—4",
+   "refAr": "«كن أمينًا»، متى 3–4"
+  },
+  "M5": {
+   "en": "The King’s Principles: True Righteousness",
+   "ar": "مبادئ الملك: البر الحقيقي",
+   "ref": "Be Loyal, Matthew 5",
+   "refAr": "«كن أمينًا»، متى 5"
+  },
+  "M14": {
+   "en": "The King’s Withdrawal",
+   "ar": "الملك بينسحب",
+   "ref": "Be Loyal, Matthew 14",
+   "refAr": "«كن أمينًا»، متى 14"
+  },
+  "M15": {
+   "en": "The King’s Concern",
+   "ar": "اهتمام الملك",
+   "ref": "Be Loyal, Matthew 15",
+   "refAr": "«كن أمينًا»، متى 15"
+  },
+  "M16": {
+   "en": "The King’s Surprise",
+   "ar": "مفاجأة الملك",
+   "ref": "Be Loyal, Matthew 16",
+   "refAr": "«كن أمينًا»، متى 16"
+  },
+  "M17": {
+   "en": "The King’s Glory",
+   "ar": "مجد الملك",
+   "ref": "Be Loyal, Matthew 17",
+   "refAr": "«كن أمينًا»، متى 17"
+  },
+  "M18": {
+   "en": "The King’s Rebuke",
+   "ar": "توبيخ الملك",
+   "ref": "Be Loyal, Matthew 18",
+   "refAr": "«كن أمينًا»، متى 18"
+  },
+  "M21": {
+   "en": "The King’s Judgments",
+   "ar": "أحكام الملك",
+   "ref": "Be Loyal, Matthew 21:1—22:14",
+   "refAr": "«كن أمينًا»، متى 21: 1 – 22: 14"
+  },
+  "M28": {
+   "en": "The King’s Victory",
+   "ar": "نصرة الملك",
+   "ref": "Be Loyal, Matthew 28",
+   "refAr": "«كن أمينًا»، متى 28"
+  },
+  "K1": {
+   "en": "God’s Servant Is Here!",
+   "ar": "عبد الله وصل!",
+   "ref": "Be Diligent, Mark 1",
+   "refAr": "«كن مجتهدًا»، مرقس 1"
+  },
+  "K2": {
+   "en": "What the Servant Offers You",
+   "ar": "العبد بيقدّم لك إيه",
+   "ref": "Be Diligent, Mark 2:1—3:12",
+   "refAr": "«كن مجتهدًا»، مرقس 2: 1 – 3: 12"
+  },
+  "K3": {
+   "en": "The Servant, the Crowds, and the Kingdom",
+   "ar": "العبد والجموع والملكوت",
+   "ref": "Be Diligent, Mark 3:13—4:34",
+   "refAr": "«كن مجتهدًا»، مرقس 3: 13 – 4: 34"
+  },
+  "K4": {
+   "en": "The Servant Conquers!",
+   "ar": "العبد بينتصر!",
+   "ref": "Be Diligent, Mark 4:35—5:43",
+   "refAr": "«كن مجتهدًا»، مرقس 4: 35 – 5: 43"
+  },
+  "K6": {
+   "en": "Will Anyone Trust God’s Servant?",
+   "ar": "حد هيثق في عبد الله؟",
+   "ref": "Be Diligent, Mark 6",
+   "refAr": "«كن مجتهدًا»، مرقس 6"
+  },
+  "K7": {
+   "en": "The Servant-Teacher",
+   "ar": "العبد المعلّم",
+   "ref": "Be Diligent, Mark 7:1—8:26",
+   "refAr": "«كن مجتهدًا»، مرقس 7: 1 – 8: 26"
+  },
+  "K11": {
+   "en": "The Servant in Jerusalem",
+   "ar": "العبد في أورشليم",
+   "ref": "Be Diligent, Mark 11—12",
+   "refAr": "«كن مجتهدًا»، مرقس 11–12"
+  },
+  "K14": {
+   "en": "The Servant Suffers",
+   "ar": "العبد بيتألّم",
+   "ref": "Be Diligent, Mark 14:1—15:20",
+   "refAr": "«كن مجتهدًا»، مرقس 14: 1 – 15: 20"
+  },
+  "K15": {
+   "en": "The Servant Finishes His Work",
+   "ar": "العبد بيكمّل شغله",
+   "ref": "Be Diligent, Mark 15:21—16:20",
+   "refAr": "«كن مجتهدًا»، مرقس 15: 21 – 16: 20"
+  },
+  "J1": {
+   "en": "God Is Here!",
+   "ar": "الله هنا!",
+   "ref": "Be Alive, John 1",
+   "refAr": "«كن حيًّا»، يوحنا 1"
+  },
+  "J2": {
+   "en": "Learning about Jesus",
+   "ar": "بنتعلّم عن يسوع",
+   "ref": "Be Alive, John 2",
+   "refAr": "«كن حيًّا»، يوحنا 2"
+  },
+  "J3": {
+   "en": "A Matter of Life and Death",
+   "ar": "مسألة حياة أو موت",
+   "ref": "Be Alive, John 3",
+   "refAr": "«كن حيًّا»، يوحنا 3"
+  },
+  "J4": {
+   "en": "The Bad Samaritan",
+   "ar": "السامرية الخاطية",
+   "ref": "Be Alive, John 4",
+   "refAr": "«كن حيًّا»، يوحنا 4"
+  },
+  "J5": {
+   "en": "The Man Who Was Equal with God",
+   "ar": "الإنسان اللي كان معادل لله",
+   "ref": "Be Alive, John 5",
+   "refAr": "«كن حيًّا»، يوحنا 5",
+   "chk": "The Man Who Was Equal with … God"
+  },
+  "J6": {
+   "en": "Jesus Loses His Crowd",
+   "ar": "يسوع بيخسر الجمع",
+   "ref": "Be Alive, John 6",
+   "refAr": "«كن حيًّا»، يوحنا 6"
+  },
+  "J7": {
+   "en": "Feast Fight",
+   "ar": "خناقة العيد",
+   "ref": "Be Alive, John 7",
+   "refAr": "«كن حيًّا»، يوحنا 7"
+  },
+  "J9": {
+   "en": "The Blind Man Calls Their Bluff",
+   "ar": "الأعمى بيكشف خداعهم",
+   "ref": "Be Alive, John 9",
+   "refAr": "«كن حيًّا»، يوحنا 9"
+  },
+  "J10": {
+   "en": "The Good Shepherd and His Sheep",
+   "ar": "الراعي الصالح وخرافه",
+   "ref": "Be Alive, John 10",
+   "refAr": "«كن حيًّا»، يوحنا 10"
+  },
+  "J11": {
+   "en": "The Last Miracle—The Last Enemy",
+   "ar": "آخر معجزة، آخر عدو",
+   "ref": "Be Alive, John 11",
+   "refAr": "«كن حيًّا»، يوحنا 11",
+   "chk": "The Last Miracle—The Last … Enemy"
+  },
+  "J12": {
+   "en": "Christ and the Crisis",
+   "ar": "المسيح والأزمة",
+   "ref": "Be Alive, John 12",
+   "refAr": "«كن حيًّا»، يوحنا 12"
+  },
+  "J18": {
+   "en": "“Suffered under Pontius Pilate”",
+   "ar": "«تألّم على عهد بيلاطس البنطي»",
+   "ref": "Be Transformed, John 18:28—19:16",
+   "refAr": "«كن متغيّرًا»، يوحنا 18: 28 – 19: 16"
+  },
+  "J19": {
+   "en": "“Even the Death of the Cross”",
+   "ar": "«حتى موت الصليب»",
+   "ref": "Be Transformed, John 19:17–42",
+   "refAr": "«كن متغيّرًا»، يوحنا 19: 17–42"
+  },
+  "J20a": {
+   "en": "The Dawning of a New Day",
+   "ar": "فجر يوم جديد",
+   "ref": "Be Transformed, John 20:1–18",
+   "refAr": "«كن متغيّرًا»، يوحنا 20: 1–18"
+  },
+  "J20b": {
+   "en": "The Power of His Resurrection",
+   "ar": "قوة قيامته",
+   "ref": "Be Transformed, John 20:19–31",
+   "refAr": "«كن متغيّرًا»، يوحنا 20: 19–31"
+  },
+  "J21": {
+   "en": "Transformed to Serve",
+   "ar": "متغيّرين علشان نخدم",
+   "ref": "Be Transformed, John 21",
+   "refAr": "«كن متغيّرًا»، يوحنا 21"
+  }
+ },
+ "m": {
+  "naz1": {
+   "ch": "L1",
+   "sec": "Faith (1:26–38)",
+   "secAr": "الإيمان",
+   "q": "But God in His grace chose a girl from Nazareth",
+   "qAr": "لكن ربنا بنعمته اختار بنت من الناصرة",
+   "sum": "Nazareth was a despised town, yet God chose Mary there. Wiersbe warns against two extremes: lifting Mary so high that Jesus takes second place, or ignoring the honour Scripture gives her as “the mother of my Lord.”",
+   "sumAr": "الناصرة كانت بلد محتقرة، ومع ذلك ربنا اختار مريم منها. ويرزبي بيحذّر من طرفين: إننا نرفع مريم لدرجة إن يسوع ياخد المكان التاني، أو إننا نتجاهل الكرامة اللي الكتاب بيديها لها كـ«أم ربي».",
+   "life": "Do I let God use the small, overlooked places of my life?",
+   "lifeAr": "هل بسيب ربنا يستخدم الأماكن الصغيرة والمنسية في حياتي؟"
+  },
+  "jud1": {
+   "ch": "L1",
+   "sec": "Joy (1:39–56)",
+   "secAr": "الفرح",
+   "q": "Because Mary believed the Word of God",
+   "qAr": "علشان مريم صدّقت كلمة الله",
+   "sum": "Joy fills this scene: Elizabeth, the unborn John and Mary all rejoice. What Elizabeth praises most is Mary’s faith, and because she believed God’s word she saw God’s power.",
+   "sumAr": "الفرح مالي المشهد ده: أليصابات ويوحنا اللي لسه ما اتولدش ومريم، كلهم بيفرحوا. أكتر حاجة أليصابات مدحتها هي إيمان مريم، وعلشان صدّقت كلمة ربنا شافت قوته.",
+   "life": "Whose faith can I encourage this week, the way Elizabeth encouraged Mary?",
+   "lifeAr": "مين اللي أقدر أشجّع إيمانه الأسبوع ده، زي ما أليصابات شجّعت مريم؟"
+  },
+  "naz2": {
+   "ch": "M12",
+   "sec": "The Heredity of the King (1:1–25)",
+   "secAr": "نسب الملك",
+   "q": "It shows that Jesus Christ is a part of history",
+   "qAr": "بيورّي إن يسوع المسيح جزء من التاريخ",
+   "sum": "A king needs a royal line, so Matthew gives both Jesus’ human line through Joseph and his divine origin by the Holy Spirit. Wiersbe sees God ruling and overruling through all of Israel’s history to bring his Son into the world.",
+   "sumAr": "الملك محتاج نسب ملوكي، فمتى بيدّي نسب يسوع البشري عن طريق يوسف، وأصله الإلهي من الروح القدس. ويرزبي شايف ربنا بيحكم ويدبّر في كل تاريخ إسرائيل علشان يجيب ابنه للعالم.",
+   "life": "Can I trust God to be working through the long, ordinary stretches of my own story?",
+   "lifeAr": "أقدر أثق إن ربنا شغّال في الفترات الطويلة العادية من قصتي أنا كمان؟"
+  },
+  "bet1": {
+   "ch": "L2",
+   "sec": "The Newborn Baby (2:1–20)",
+   "secAr": "الطفل المولود",
+   "q": "Augustus Caesar was ruling, but God was in charge",
+   "qAr": "أغسطس قيصر كان حاكم، لكن ربنا كان هو المسيطر",
+   "sum": "The emperor’s census looked like politics, but God used it to move Mary and Joseph to Bethlehem and fulfil his word. The baby who looked weak was, as far as heaven was concerned, the centre of power.",
+   "sumAr": "تعداد الإمبراطور كان شكله سياسة، لكن ربنا استخدمه علشان ينقل مريم ويوسف لبيت لحم ويتمّم كلمته. الطفل اللي شكله ضعيف كان، في نظر السما، مركز القوة.",
+   "life": "Where do I see only “Caesar’s decree” when God may be moving me into his plan?",
+   "lifeAr": "فين أنا شايف بس «أمر القيصر» وربنا يمكن بيحرّكني جوه خطته؟"
+  },
+  "tem1": {
+   "ch": "L2",
+   "sec": "Simeon (vv. 25–35)",
+   "secAr": "سمعان",
+   "q": "How important it is for people to see God’s salvation",
+   "qAr": "قد إيه مهم إن الناس تشوف خلاص الله",
+   "sum": "Simeon belonged to the faithful few who waited for the Messiah. Led by the Spirit, taught by the word and obedient to God’s will, he was allowed to see God’s salvation before he saw death. Wiersbe notes that the idea that he was very old comes from tradition, not Scripture.",
+   "sumAr": "سمعان كان من البقية الأمينة اللي مستنية المسيا. الروح كان بيقوده، والكلمة بتعلّمه، وكان طايع لمشيئة ربنا، فاتسمح له يشوف خلاص الله قبل ما يشوف الموت. ويرزبي بيقول إن فكرة إنه كان عجوز جدًا جاية من التقليد مش من الكتاب.",
+   "life": "Am I waiting for the Lord with the same eager, Spirit-led readiness?",
+   "lifeAr": "هل أنا مستني الرب بنفس الشوق والاستعداد اللي الروح بيقود له؟"
+  },
+  "bet2": {
+   "ch": "M12",
+   "sec": "The Homage to the King (2:1–12)",
+   "secAr": "السجود للملك",
+   "q": "We must confess that we know little about these men.",
+   "qAr": "لازم نعترف إننا نعرف حاجات قليلة عن الرجالة دول.",
+   "sum": "The magi were scholars of the stars, and Scripture does not say how many came. Wiersbe stresses that they were Gentiles: from the very start Jesus came as the Saviour of the world, and these strangers came to worship him.",
+   "sumAr": "المجوس كانوا علماء بيدرسوا النجوم، والكتاب ما قالش كانوا كام واحد. ويرزبي بيركّز إنهم كانوا من الأمم: من الأول خالص يسوع جه مخلّص للعالم كله، والغُرب دول جم يسجدوا له.",
+   "life": "What would it look like for me to bring Jesus my best gifts this week?",
+   "lifeAr": "إزاي أقدّم ليسوع أحسن هداياي الأسبوع ده؟"
+  },
+  "egy": {
+   "ch": "M12",
+   "sec": "Hostility against the King (2:13–18)",
+   "secAr": "العداوة ضد الملك",
+   "q": "A person is identified not only by his friends, but also by his enemies.",
+   "qAr": "الإنسان بيتعرف مش بس بأصحابه، لكن كمان بأعدائه.",
+   "sum": "Herod pretended he wanted to worship, but he wanted to kill. God warned Joseph, and Egypt was near, with many Jews living there, and the magi’s gifts could pay for the trip. Wiersbe thinks the babies killed in a village the size of Bethlehem were probably not more than about twenty.",
+   "sumAr": "هيرودس عمل نفسه عايز يسجد، لكنه كان عايز يقتل. ربنا نبّه يوسف، ومصر كانت قريبة وفيها يهود كتير، وهدايا المجوس تكفّي مصاريف الرحلة. ويرزبي شايف إن الأطفال اللي اتقتلوا في قرية قد بيت لحم غالبًا ما زادوش عن عشرين تقريبًا.",
+   "life": "When I feel threatened, do I listen for God’s direction as quickly as Joseph did?",
+   "lifeAr": "لما أحس بخطر، هل بسمع توجيه ربنا بسرعة زي يوسف؟"
+  },
+  "naz3": {
+   "ch": "M12",
+   "sec": "The Humility of the King (2:19–23)",
+   "secAr": "تواضع الملك",
+   "q": "It took courage for Joseph and his family to leave Egypt",
+   "qAr": "كان محتاج شجاعة إن يوسف وعيلته يسيبوا مصر",
+   "sum": "Wiersbe dates Herod’s death to 4 BC, and so places Jesus’ birth around 6–5 BC. He notes the echo of Moses: God called Moses back into Egypt, and he called his Son out of Egypt. Archelaus was as cruel as his father, so the family settled in humble Nazareth.",
+   "sumAr": "ويرزبي بيأرّخ موت هيرودس سنة 4 ق.م، فبيحط ميلاد يسوع حوالي 6–5 ق.م. وبيلاحظ الصدى مع موسى: ربنا رجّع موسى لمصر، ونادى ابنه من مصر. أرخيلاوس كان قاسي زي أبوه، فالعيلة سكنت في الناصرة المتواضعة.",
+   "life": "Am I willing to live in the humble place God chooses for me?",
+   "lifeAr": "أنا مستعد أعيش في المكان المتواضع اللي ربنا يختاره لي؟"
+  },
+  "tem2": {
+   "ch": "L2",
+   "sec": "The Youth (2:39–52)",
+   "secAr": "الصبي",
+   "q": "Jesus Christ took to heaven and made glorious!",
+   "qAr": "يسوع المسيح أخده للسما وخلّاه مجيد!",
+   "sum": "Jesus grew up in Nazareth, a name men scorned and Pilate even wrote over the cross, yet Jesus used it himself when he spoke from heaven. In the hidden years he grew in body, mind, and in favour with God and people, and he did no miracles as a boy.",
+   "sumAr": "يسوع كبر في الناصرة، اسم الناس احتقروه وبيلاطس كتبه كمان على الصليب، لكن يسوع نفسه استخدمه لما اتكلّم من السما. في السنين المستخبية نمي في الجسم والفهم والنعمة قدام ربنا والناس، وما عملش معجزات وهو صغير.",
+   "life": "Am I growing in every part of life, not just the parts people see?",
+   "lifeAr": "هل أنا بانمو في كل جوانب حياتي، مش بس اللي الناس شايفاه؟"
+  },
+  "bap1": {
+   "ch": "M34",
+   "sec": "John the Baptist (3:1–15)",
+   "secAr": "يوحنا المعمدان",
+   "q": "There had to be evidence of a changed mind and a changed life.",
+   "qAr": "لازم يكون فيه دليل على فكر اتغيّر وحياة اتغيّرت.",
+   "sum": "After four hundred silent years a prophet spoke again. John preached repentance, which Wiersbe defines as changing your mind and acting on it. Sinners came humbly, but the religious leaders thought they were good enough already.",
+   "sumAr": "بعد أربعمية سنة سكوت، نبي اتكلّم تاني. يوحنا كرز بالتوبة، وويرزبي بيعرّفها إنك تغيّر فكرك وتتصرّف على أساس التغيير ده. الخطاة جم بتواضع، لكن القادة الدينيين افتكروا إنهم كويسين كفاية.",
+   "life": "What fruit in my life shows that I have truly repented?",
+   "lifeAr": "إيه الثمر في حياتي اللي بيورّي إني تبت بجد؟"
+  },
+  "wil1": {
+   "ch": "L34",
+   "sec": "Satan (4:1–13)",
+   "secAr": "الشيطان",
+   "q": "Even the enemy must admit that Jesus is the Son of God.",
+   "qAr": "حتى العدو لازم يعترف إن يسوع هو ابن الله.",
+   "sum": "Satan’s “if you are the Son of God” means “since you are”. He wanted Jesus to use his power apart from the Father’s will. The first Adam failed in a garden; the Last Adam won in a wilderness, and so he can help us when we are tempted.",
+   "sumAr": "كلمة الشيطان «إن كنت ابن الله» معناها «بما إنك ابن الله». كان عايز يسوع يستخدم قوته بعيد عن مشيئة الآب. آدم الأول سقط في جنينة، وآدم الأخير انتصر في برية، وعلشان كده يقدر يساعدنا لما نتجرّب.",
+   "life": "Which verse am I ready to answer temptation with today?",
+   "lifeAr": "أنهي آية أنا جاهز أرد بيها على التجربة النهارده؟"
+  },
+  "bap2": {
+   "ch": "J1",
+   "sec": "The Messiah (1:35–42)",
+   "secAr": "المسيا",
+   "q": "John the Baptist was happy when people left him to follow Jesus",
+   "qAr": "يوحنا المعمدان كان فرحان لما الناس سابوه وتبعوا يسوع",
+   "sum": "John and Andrew follow Jesus. John the Baptist rejoiced, because his ministry pointed to Jesus. Jesus’ question “What are you seeking?” made them name what they really wanted.",
+   "sumAr": "يوحنا وأندراوس تبعوا يسوع. يوحنا المعمدان فرح، لأن خدمته كلها كانت بتشاور على يسوع. وسؤال يسوع «ماذا تطلبان؟» خلّاهم يقولوا هم عايزين إيه بجد.",
+   "life": "If Jesus asked me today “What are you seeking?”, what would I honestly say?",
+   "lifeAr": "لو يسوع سألني النهارده «بتدوّر على إيه؟»، هقول إيه بصراحة؟"
+  },
+  "can1": {
+   "ch": "J2",
+   "sec": "His Glory (2:1–12)",
+   "secAr": "مجده",
+   "q": "Jesus was on a divine schedule, obeying the will of the Father.",
+   "qAr": "يسوع كان ماشي بجدول إلهي، طايع لمشيئة الآب.",
+   "sum": "Wiersbe reads Cana as the seventh day of a “new creation week” in John’s opening chapters. Throughout the Gospel Jesus moves on the Father’s timetable, and at this wedding he first showed his glory.",
+   "sumAr": "ويرزبي بيقرا قانا كاليوم السابع في «أسبوع خليقة جديدة» في أول إنجيل يوحنا. في الإنجيل كله يسوع ماشي بتوقيت الآب، وفي الفرح ده أظهر مجده لأول مرة.",
+   "life": "Can I trust that Jesus’ “hour” in my situation will come at the right time?",
+   "lifeAr": "أقدر أثق إن «ساعة» يسوع في ظروفي هتيجي في وقتها الصح؟"
+  },
+  "tem3": {
+   "ch": "J3",
+   "sec": "Jesus Christ the Teacher (3:1–21)",
+   "secAr": "يسوع المسيح المعلّم",
+   "q": "Nicodemus was deeply sincere in his quest for truth.",
+   "qAr": "نيقوديموس كان صادق جدًا في بحثه عن الحق.",
+   "sum": "Nicodemus, a respected Pharisee and teacher, was drawn by the signs and came to learn. Wiersbe thinks he came at night for a quiet talk, not out of fear, and that not every Pharisee was a hypocrite.",
+   "sumAr": "نيقوديموس، فرّيسي ومعلّم محترم، انجذب للآيات وجه يتعلّم. ويرزبي شايف إنه جه بالليل علشان كلام هادي، مش من الخوف، وإن مش كل الفريسيين كانوا مرائين.",
+   "life": "Have I been born from above, or only become more religious?",
+   "lifeAr": "أنا اتولدت من فوق، ولا بس بقيت متديّن أكتر؟"
+  },
+  "jco1": {
+   "ch": "J3",
+   "sec": "Jesus the Bridegroom (3:22–30)",
+   "secAr": "يسوع العريس",
+   "q": "John did not want anyone to follow him",
+   "qAr": "يوحنا ما كانش عايز حد يتبعه هو",
+   "sum": "When two preachers work side by side, people start comparing them. John’s disciples were troubled, but John saw himself as the friend of the bridegroom: his joy was to see Jesus increase.",
+   "sumAr": "لما اتنين وعّاظ يشتغلوا جنب بعض، الناس بتبتدي تقارن. تلاميذ يوحنا اتضايقوا، لكن يوحنا شاف نفسه صديق العريس: فرحته إن يسوع يزيد.",
+   "life": "Where am I competing for attention that should go to Jesus?",
+   "lifeAr": "فين أنا بنافس على اهتمام المفروض يروح ليسوع؟"
+  },
+  "syc1": {
+   "ch": "J4",
+   "sec": "The Samaritan Woman (4:1–30)",
+   "secAr": "المرأة السامرية",
+   "q": "This only fanned the fires of prejudice.",
+   "qAr": "ده زوّد نار التعصّب أكتر.",
+   "sum": "Strict Jews went around Samaria because of a long, bitter hatred. Jesus went straight through it and spoke with a Samaritan woman, crossing walls of race, religion and shame to offer her living water.",
+   "sumAr": "اليهود المتشدّدين كانوا بيلفّوا حوالين السامرة بسبب كره قديم ومرّ. يسوع عدّى من جوّاها واتكلّم مع ست سامرية، وعدّى حيطان العِرق والدين والعار علشان يقدّم لها الماء الحي.",
+   "life": "Who is the “Samaritan” I avoid, and how could I cross that wall this week?",
+   "lifeAr": "مين «السامري» اللي بتجنّبه، وإزاي أعدّي الحيطة دي الأسبوع ده؟"
+  },
+  "can2": {
+   "ch": "J4",
+   "sec": "The Nobleman (4:43–54)",
+   "secAr": "خادم الملك",
+   "q": "This man began with crisis faith.",
+   "qAr": "الراجل ده ابتدا بإيمان الأزمة.",
+   "sum": "The official came because his son was dying. He believed Jesus’ word and went home before seeing anything, and his servants told him the boy was healed at the very hour Jesus spoke. His faith grew from crisis faith to a faith his whole household shared.",
+   "sumAr": "الموظف جه علشان ابنه بيموت. صدّق كلمة يسوع ورجع بيته قبل ما يشوف حاجة، وعبيده قالوا له إن الولد خف في نفس الساعة اللي يسوع اتكلّم فيها. إيمانه كبر من إيمان أزمة لإيمان بيته كله شاركه فيه.",
+   "life": "Has a crisis brought me to Jesus, and am I letting my faith keep growing after it?",
+   "lifeAr": "هل أزمة جابتني ليسوع، وهل بسيب إيماني يكبر بعدها؟"
+  },
+  "naz6": {
+   "ch": "L34",
+   "sec": "The Scriptures (4:14–30)",
+   "secAr": "الكتب",
+   "q": "It was our Lord’s custom to attend public worship",
+   "qAr": "كانت عادة ربنا إنه يحضر العبادة الجماعية",
+   "sum": "Jesus went to the synagogue on the Sabbath as he always did, though the religious system was corrupt. He read Isaiah and said it was fulfilled. His home town admired his words, then rejected him when he spoke of God’s grace to outsiders.",
+   "sumAr": "يسوع راح المجمع يوم السبت زي عادته، مع إن النظام الديني كان فاسد. قرا من إشعياء وقال إنها اتمّت. أهل بلده أُعجبوا بكلامه، وبعدين رفضوه لما اتكلّم عن نعمة ربنا للغُرب.",
+   "life": "Do I keep the habit of worship even when church disappoints me?",
+   "lifeAr": "هل بحافظ على عادة العبادة حتى لما الكنيسة تضايقني؟"
+  },
+  "cap2": {
+   "ch": "M34",
+   "sec": "Christ’s Ministry of Power (4:12–15)",
+   "secAr": "خدمة المسيح بالقوة",
+   "q": "Jesus Christ brought the Light to them.",
+   "qAr": "يسوع المسيح جاب لهم النور.",
+   "sum": "Matthew arranges his book by topic, not always by time, so the early Judean ministry in John 1–3 fits before this point. Jesus made Capernaum his base in “Galilee of the Gentiles”, where people sat in darkness, a sign that the gospel is for everyone.",
+   "sumAr": "متى بيرتّب كتابه حسب الموضوع مش دايمًا حسب الوقت، فخدمة اليهودية الأولى في يوحنا 1–3 تيجي قبل النقطة دي. يسوع خلّى كفرناحوم مركزه في «جليل الأمم»، حيث الناس قاعدين في الظلمة، علامة إن الإنجيل للكل.",
+   "life": "Where is there darkness around me that needs the light of Jesus?",
+   "lifeAr": "فين فيه ظلمة حواليّ محتاجة نور يسوع؟"
+  },
+  "cap3": {
+   "ch": "L5",
+   "sec": "From Failure to Success (5:1–11)",
+   "secAr": "من الفشل للنجاح",
+   "q": "Now He would call them to a life of full-time discipleship.",
+   "qAr": "دلوقتي هيدعوهم لحياة تلمذة كاملة.",
+   "sum": "Wiersbe sees this as a later call than Matthew 4 and Mark 1: the men already knew Jesus but had gone back to fishing. After a night of failure, Jesus filled their nets and called them to leave everything. The courage and patience of fishermen suit God’s work.",
+   "sumAr": "ويرزبي شايف إن دي دعوة بعد اللي في متى 4 ومرقس 1: الرجالة كانوا عارفين يسوع بس رجعوا للصيد. بعد ليلة فشل، يسوع ملا شباكهم ودعاهم يسيبوا كل حاجة. شجاعة الصيادين وصبرهم مناسبين لشغل ربنا.",
+   "life": "Where have I “toiled all night” and need to obey Jesus’ word once more?",
+   "lifeAr": "فين أنا «تعبت الليل كله» ومحتاج أطيع كلمة يسوع مرة كمان؟"
+  },
+  "gal1": {
+   "ch": "K1",
+   "sec": "The Servant’s Sympathy (1:29–45)",
+   "secAr": "تعاطف العبد",
+   "q": "both of which reveal the compassion of the Savior for those in need",
+   "qAr": "الاتنين بيكشفوا حنان المخلّص على المحتاجين",
+   "sum": "Mark tells of Peter’s mother-in-law and a leper. When the Sabbath ended the whole town came, and Jesus served them all. Then he rose early to pray and moved on to preach in other towns.",
+   "sumAr": "مرقس بيحكي عن حماة بطرس والأبرص. لما السبت خلص البلد كلها جت، ويسوع خدمهم كلهم. وبعدين قام بدري يصلّي وكمّل يكرز في بلاد تانية.",
+   "life": "Does my service flow out of time alone with God?",
+   "lifeAr": "هل خدمتي طالعة من وقت لوحدي مع ربنا؟"
+  },
+  "cap4": {
+   "ch": "K2",
+   "sec": "Forgiveness (2:1–12)",
+   "secAr": "الغفران",
+   "q": "Consider this scene through the eyes of the Lord Jesus.",
+   "qAr": "بُصّ على المشهد ده بعيون الرب يسوع.",
+   "sum": "Four friends broke open a flat roof to bring the paralysed man to Jesus. Jesus saw their faith and forgave the man first, then healed him to show he has authority to forgive sins.",
+   "sumAr": "أربع أصحاب فتحوا السقف علشان يوصّلوا المشلول ليسوع. يسوع شاف إيمانهم وغفر للراجل الأول، وبعدين شفاه علشان يورّي إن عنده سلطان يغفر الخطايا.",
+   "life": "Who can I carry to Jesus in prayer, even if it means “breaking through the roof”?",
+   "lifeAr": "مين أقدر أشيله ليسوع بالصلاة، حتى لو محتاج «أفتح السقف»؟"
+  },
+  "bsd1": {
+   "ch": "J5",
+   "sec": "The Controversy (5:16–18)",
+   "secAr": "الجدال",
+   "q": "they did begin to persecute the Lord Jesus",
+   "qAr": "ابتدوا يضطهدوا الرب يسوع",
+   "sum": "The leaders left the healed man alone but turned on Jesus for healing on the Sabbath. Jesus answered that his Father is always working and so is he, and they understood he was making himself equal with God.",
+   "sumAr": "القادة سابوا الراجل اللي خف وانقلبوا على يسوع علشان شفى يوم السبت. يسوع رد إن أبوه بيعمل لحد دلوقتي وهو كمان، وهم فهموا إنه بيعادل نفسه بالله.",
+   "life": "Do I let religious habits keep me from seeing what God is doing?",
+   "lifeAr": "هل بسيب العادات الدينية تمنعني إني أشوف ربنا بيعمل إيه؟"
+  },
+  "gal2": {
+   "ch": "K2",
+   "sec": "Freedom (2:23—3:12)",
+   "secAr": "الحرية",
+   "q": "it was like declaring war against the religious establishment",
+   "qAr": "كان زي إعلان حرب على المؤسسة الدينية",
+   "sum": "The Sabbath was Israel’s special sign, and tradition had added thirty-nine forbidden kinds of work. By openly setting aside these traditions, Jesus showed that he is Lord of the Sabbath and that God made it to serve people.",
+   "sumAr": "السبت كان علامة خاصة لإسرائيل، والتقليد زوّد تسعة وتلاتين نوع شغل ممنوع. لما يسوع تجاهل التقاليد دي قدام الكل، ورّى إنه رب السبت وإن ربنا عمله علشان يخدم الإنسان.",
+   "life": "Which rules of my own have become heavier than God’s heart?",
+   "lifeAr": "أنهي قواعد من عندي بقت أتقل من قلب ربنا؟"
+  },
+  "mnt1": {
+   "ch": "M5",
+   "sec": "What True Righteousness Is (5:1–16)",
+   "secAr": "البر الحقيقي إيه",
+   "q": "Jesus described Christian character that flowed from within.",
+   "qAr": "يسوع وصف شخصية مسيحية طالعة من جوّه.",
+   "sum": "Jesus began not with criticism but with blessing. The Pharisees measured righteousness from the outside; the Beatitudes describe character that grows from within, and such people are salt and light in the world.",
+   "sumAr": "يسوع ابتدا مش بالانتقاد لكن بالتطويب. الفريسيين كانوا بيقيسوا البر من برّه؛ التطويبات بتوصف شخصية بتنمو من جوّه، والناس دول ملح ونور للعالم.",
+   "life": "Which Beatitude do I most need God to grow in me now?",
+   "lifeAr": "أنهي تطويبة أنا محتاج ربنا ينمّيها فيّ دلوقتي؟"
+  },
+  "cap5": {
+   "ch": "L7",
+   "sec": "The Servant: His Response to Faith (7:1–10)",
+   "secAr": "العبد: رده على الإيمان",
+   "q": "He had a heart of concern, even for his lowly servant boy",
+   "qAr": "كان عنده قلب مهتم، حتى بعبده الصغير",
+   "sum": "This Roman officer loved the Jewish people, built their synagogue and cared about a dying servant. Wiersbe sees no contradiction with Matthew: the elders and friends spoke for him, as messengers speak for a ruler.",
+   "sumAr": "الضابط الروماني ده كان بيحب اليهود، وبنى لهم المجمع، واهتم بعبد بيموت. ويرزبي شايف إن مفيش تناقض مع متى: الشيوخ والأصحاب اتكلّموا باسمه، زي الرسل ما بيتكلموا باسم الحاكم.",
+   "life": "Do I care for the “lowly” people around me as this officer did?",
+   "lifeAr": "هل بهتم بالناس «البسيطة» اللي حواليّ زي الضابط ده؟"
+  },
+  "nai1": {
+   "ch": "L7",
+   "sec": "The Widow: Jesus’ Response to Despair (7:11–17)",
+   "secAr": "الأرملة: رد يسوع على اليأس",
+   "q": "He lived on a divine timetable as He obeyed the will of His Father",
+   "qAr": "عاش بتوقيت إلهي وهو طايع لمشيئة أبوه",
+   "sum": "No one asked Jesus to come to Nain, about a day’s walk from Capernaum, yet he met the funeral at the gate at just the right moment. A crowd of life met a crowd of death, and Jesus gave the widow back her son.",
+   "sumAr": "محدش طلب من يسوع ييجي نايين، على بُعد يوم مشي من كفرناحوم، لكنه قابل الجنازة عند الباب في اللحظة الصح بالظبط. جمع الحياة قابل جمع الموت، ويسوع رجّع للأرملة ابنها.",
+   "life": "Can I trust that Jesus meets me at the right time, even when I have not asked?",
+   "lifeAr": "أقدر أثق إن يسوع بيقابلني في الوقت الصح، حتى لو ما طلبتش؟"
+  },
+  "cap6": {
+   "ch": "K3",
+   "sec": "He Established a New Family (3:20–21, 31–35)",
+   "secAr": "أسّس عيلة جديدة",
+   "q": "Our Lord’s friends were sure that Jesus was confused",
+   "qAr": "أصحاب ربنا كانوا متأكدين إن يسوع ملخبط",
+   "sum": "His own people thought he was out of his mind and came to take him home. Wiersbe notes that God’s servants are often misjudged, even by family. Jesus said that whoever does God’s will is his brother, sister and mother.",
+   "sumAr": "أهله افتكروه مختل وجم ياخدوه البيت. ويرزبي بيلاحظ إن خدام ربنا كتير بيتفهموا غلط، حتى من عيلتهم. يسوع قال إن اللي يعمل مشيئة ربنا هو أخوه وأخته وأمه.",
+   "life": "Do I treat other believers as true family?",
+   "lifeAr": "هل بعامل المؤمنين التانيين كأنهم عيلتي بجد؟"
+  },
+  "ger1": {
+   "ch": "K4",
+   "sec": "Victory over Danger (4:35–41)",
+   "secAr": "الانتصار على الخطر",
+   "q": "Jesus can be trusted in the storms of life.",
+   "qAr": "يسوع ممكن نثق فيه في عواصف الحياة.",
+   "sum": "After a day of teaching, the storm was a practical test. Jesus knew it was coming; it was part of the lesson. Storms do not always mean we have disobeyed; sometimes they come because we obeyed.",
+   "sumAr": "بعد يوم تعليم، العاصفة كانت امتحان عملي. يسوع كان عارف إنها جاية؛ كانت جزء من الدرس. العواصف مش دايمًا معناها إننا عصينا؛ أحيانًا بتيجي علشان أطعنا.",
+   "life": "In my current storm, what is Jesus teaching me to trust?",
+   "lifeAr": "في العاصفة اللي أنا فيها، يسوع بيعلّمني أثق في إيه؟"
+  },
+  "cap7": {
+   "ch": "K4",
+   "sec": "Victory over Death (5:35–43)",
+   "secAr": "الانتصار على الموت",
+   "q": "it was our Lord’s words that made the difference",
+   "qAr": "كلام ربنا هو اللي عمل الفرق",
+   "sum": "Jairus risked his friends and his position to come to Jesus. When the news came that his daughter was dead, Jesus said “Don’t be afraid; just believe.” Each word Jesus spoke led Jairus step by step to joy.",
+   "sumAr": "يايرس خاطر بأصحابه ومركزه علشان ييجي ليسوع. لما الخبر جه إن بنته ماتت، يسوع قال «لا تخف، آمن فقط». كل كلمة قالها يسوع قادت يايرس خطوة خطوة للفرح.",
+   "life": "Which word of Jesus do I need to hold on to while I wait?",
+   "lifeAr": "أنهي كلمة من يسوع محتاج أتمسّك بيها وأنا مستني؟"
+  },
+  "naz7": {
+   "ch": "K6",
+   "sec": "The Unbelief of His Acquaintances (6:1–6)",
+   "secAr": "عدم إيمان معارفه",
+   "q": "they simply did not take Him seriously.",
+   "qAr": "ببساطة ما أخدوهوش بجد.",
+   "sum": "Jesus gave his home town a second chance. This time they did not throw him out; they just did not take him seriously. They were amazed at his works and wisdom, yet their familiarity kept them from faith.",
+   "sumAr": "يسوع إدّى بلده فرصة تانية. المرة دي ما طردوهوش؛ بس ما أخدوهوش بجد. اتعجّبوا من أعماله وحكمته، لكن إنهم متعوّدين عليه منعهم من الإيمان.",
+   "life": "Has familiarity with Jesus made me stop taking him seriously?",
+   "lifeAr": "هل التعوّد على يسوع خلّاني ما آخدهوش بجد؟"
+  },
+  "bsa1": {
+   "ch": "J6",
+   "sec": "Jesus Feeds the Multitude (6:1–14)",
+   "secAr": "يسوع بيشبّع الجموع",
+   "q": "Too often, we think that money is the answer to every need.",
+   "qAr": "كتير بنفتكر إن الفلوس هي حل كل احتياج.",
+   "sum": "Wiersbe lists four answers to the hungry crowd: send them away, find money, use what we have, or give it to Jesus. Only the last one worked, when a boy’s small lunch was put in Jesus’ hands.",
+   "sumAr": "ويرزبي بيعدّ أربع حلول للجمع الجعان: نمشّيهم، نلاقي فلوس، نستخدم اللي معانا، أو نديه ليسوع. الأخير بس هو اللي نفع، لما غدا ولد صغير اتحط في إيد يسوع.",
+   "life": "What small thing do I have that I could put in Jesus’ hands?",
+   "lifeAr": "إيه الحاجة الصغيرة اللي معايا وأقدر أحطها في إيد يسوع؟"
+  },
+  "gen1": {
+   "ch": "M14",
+   "sec": "The Disciples: Care and Concern (14:22–36)",
+   "secAr": "التلاميذ: رعاية واهتمام",
+   "q": "The storm came because they were in the will of God",
+   "qAr": "العاصفة جت علشان كانوا في مشيئة ربنا",
+   "sum": "Jesus sent the disciples away quickly because the crowd wanted to make him king. The storm came while they were obeying. Wiersbe draws assurances for our storms: he brought me here, he is praying for me, and he will come to me.",
+   "sumAr": "يسوع مشّى التلاميذ بسرعة علشان الجمع كان عايز يعمله ملك. العاصفة جت وهم بيطيعوا. ويرزبي بيطلّع تطمينات لعواصفنا: هو اللي جابني هنا، وهو بيصلّي لي، وهييجي لي.",
+   "life": "Can I see my present storm as a place where Jesus will come to me?",
+   "lifeAr": "أقدر أشوف عاصفتي دلوقتي كمكان يسوع هييجي لي فيه؟"
+  },
+  "cap8": {
+   "ch": "J6",
+   "sec": "Jesus Teaches the Multitude (6:22–71)",
+   "secAr": "يسوع بيعلّم الجموع",
+   "q": "He lost His crowd with one sermon!",
+   "qAr": "خسر الجمع بتاعه بعظة واحدة!",
+   "sum": "The sign of the loaves led to the sermon on the Bread of Life. In grace Jesus fed them; in truth he gave them God’s word. They wanted the food but not the truth, and many walked away.",
+   "sumAr": "آية الأرغفة قادت لعظة خبز الحياة. بالنعمة يسوع أكّلهم؛ وبالحق إدّاهم كلمة ربنا. كانوا عايزين الأكل مش الحق، وكتير منهم مشيوا.",
+   "life": "Do I follow Jesus for what he gives, or for who he is?",
+   "lifeAr": "أنا بتبع يسوع علشان اللي بيديه، ولا علشان هو مين؟"
+  },
+  "gen2": {
+   "ch": "K7",
+   "sec": "Teaching the Jews (7:1–23)",
+   "secAr": "تعليم اليهود",
+   "q": "true holiness is a matter of inward affection and attitude",
+   "qAr": "القداسة الحقيقية مسألة مشاعر واتجاه من جوّه",
+   "sum": "The washings were tradition, not hygiene and not God’s law. Over time a good reminder became an empty ritual that bred pride and separation. Jesus taught that what defiles a person comes from the heart.",
+   "sumAr": "الغسلات دي كانت تقليد، مش نظافة ومش شريعة ربنا. ومع الوقت تذكير كويس بقى طقس فاضي بيولّد كبرياء وانعزال. يسوع علّم إن اللي بينجّس الإنسان طالع من القلب.",
+   "life": "Which outward habit am I trusting instead of a clean heart?",
+   "lifeAr": "أنهي عادة خارجية أنا متّكل عليها بدل قلب نضيف؟"
+  },
+  "tyr1": {
+   "ch": "M15",
+   "sec": "Compassion: He Responded to Gentile Needs (15:21–39)",
+   "secAr": "الحنان: استجاب لاحتياج الأمم",
+   "q": "not to destroy her faith, but to develop it",
+   "qAr": "مش علشان يهدم إيمانها، لكن علشان ينمّيه",
+   "sum": "Jesus went into Gentile land, practising what he had just taught about clean and unclean. He answered the Canaanite mother the way he did to grow her faith, and her replies show it growing.",
+   "sumAr": "يسوع دخل أرض الأمم، وطبّق اللي لسه معلّمه عن الطاهر والنجس. ورد على الأم الكنعانية بالطريقة دي علشان ينمّي إيمانها، وردودها بتورّي إنه بينمو.",
+   "life": "When God seems silent, could he be growing my faith?",
+   "lifeAr": "لما ربنا يبان ساكت، ممكن يكون بينمّي إيماني؟"
+  },
+  "dec1": {
+   "ch": "K7",
+   "sec": "Helping the Gentiles (7:24—8:9)",
+   "secAr": "مساعدة الأمم",
+   "q": "there is no difference between Jews and Gentiles, for all are sinners",
+   "qAr": "مفيش فرق بين اليهود والأمم، لأن الكل خطاة",
+   "sum": "Mark records three miracles among Gentiles: the Syrophoenician girl, the deaf man in the Decapolis, and the feeding of four thousand. Wiersbe calls this the only recorded time Jesus actually left the land.",
+   "sumAr": "مرقس بيسجّل تلات معجزات وسط الأمم: بنت الفينيقية السورية، والأصم في العشر مدن، وإشباع الأربع آلاف. ويرزبي بيقول دي المرة الوحيدة المسجّلة اللي يسوع فعلًا خرج فيها برّه البلد.",
+   "life": "Do I believe the gospel is just as much for “outsiders” as for me?",
+   "lifeAr": "هل مصدّق إن الإنجيل لـ«اللي برّه» زي ما هو ليّ؟"
+  },
+  "mag1": {
+   "ch": "K7",
+   "sec": "Warning the Disciples (8:10–26)",
+   "secAr": "تحذير التلاميذ",
+   "q": "faith does not ask for signs",
+   "qAr": "الإيمان ما بيطلبش علامات",
+   "sum": "The Pharisees demanded a sign from heaven, and Jesus sighed deeply. True faith takes God at his word. Then he warned the disciples about the yeast of the Pharisees and of Herod, and they thought he meant bread.",
+   "sumAr": "الفريسيين طلبوا آية من السما، ويسوع تنهّد من قلبه. الإيمان الحقيقي بياخد ربنا على كلمته. وبعدين حذّر التلاميذ من خميرة الفريسيين وهيرودس، وهم افتكروه بيتكلّم عن عيش.",
+   "life": "Am I asking God for signs when he has already given me his word?",
+   "lifeAr": "هل بطلب من ربنا علامات وهو اداني كلمته خلاص؟"
+  },
+  "cph1": {
+   "ch": "M16",
+   "sec": "Saving Faith—Confessing Christ (16:13–20)",
+   "secAr": "إيمان الخلاص: الاعتراف بالمسيح",
+   "q": "a right confession of who He is is basic to salvation",
+   "qAr": "الاعتراف الصح بمين هو أساس الخلاص",
+   "sum": "Caesarea Philippi was full of pagan shrines and a temple to Caesar, and there Peter confessed Jesus as the Son of God. Wiersbe reads the “rock” as Christ himself, the foundation of the church; others read it as Peter or as Peter’s confession.",
+   "sumAr": "قيصرية فيلبس كانت مليانة معابد وثنية وهيكل لقيصر، وهناك بطرس اعترف إن يسوع هو ابن الله. ويرزبي بيفهم «الصخرة» إنها المسيح نفسه، أساس الكنيسة؛ وناس تانية بتفهمها إنها بطرس أو اعتراف بطرس.",
+   "life": "If Jesus asked me “Who do you say I am?”, what would my life answer?",
+   "lifeAr": "لو يسوع سألني «وأنت بتقول أنا مين؟»، حياتي هترد بإيه؟"
+  },
+  "hmt1": {
+   "ch": "M17",
+   "sec": "The King in His Glory (17:1–13)",
+   "secAr": "الملك في مجده",
+   "q": "this is the only time Jesus revealed His glory in this way",
+   "qAr": "دي المرة الوحيدة اللي يسوع أظهر فيها مجده بالشكل ده",
+   "sum": "Six days in Matthew and Mark, and about eight in Luke, are, Wiersbe says, the same “about a week later”. Scripture does not name the mountain; he thinks it was probably Mount Hermon, near Caesarea Philippi.",
+   "sumAr": "ستة أيام في متى ومرقس، وحوالي تمانية في لوقا، هم بحسب ويرزبي نفس «بعد حوالي أسبوع». الكتاب ما سمّاش الجبل؛ وهو شايف إنه غالبًا جبل حرمون، قريب من قيصرية فيلبس.",
+   "life": "Do I see Jesus’ glory clearly enough to follow him on the way to the cross?",
+   "lifeAr": "هل شايف مجد يسوع بوضوح كفاية علشان أتبعه في طريق الصليب؟"
+  },
+  "cap9": {
+   "ch": "M18",
+   "sec": "Humility (18:1–14)",
+   "secAr": "التواضع",
+   "q": "True humility is not thinking meanly of oneself",
+   "qAr": "التواضع الحقيقي مش إنك تفكّر في نفسك باحتقار",
+   "sum": "“Who is the greatest?” kept coming back among the disciples, while Jesus spoke of his suffering. He set a child among them: greatness in the kingdom begins with humility and with caring for the little ones.",
+   "sumAr": "سؤال «مين الأعظم؟» كان بيرجع كل شوية بين التلاميذ، ويسوع بيتكلّم عن آلامه. حط طفل في وسطهم: العظمة في الملكوت بتبتدي بالتواضع والاهتمام بالصغيرين.",
+   "life": "Where am I quietly competing to be “the greatest”?",
+   "lifeAr": "فين أنا بنافس في السر علشان أكون «الأعظم»؟"
+  },
+  "cap10": {
+   "ch": "J7",
+   "sec": "Before the Feast: Disbelief (7:1–10)",
+   "secAr": "قبل العيد: عدم الإيمان",
+   "q": "How easy it is to follow tradition and miss eternal truth.",
+   "qAr": "قد إيه سهل نمشي ورا التقليد ونفوّت الحق الأبدي.",
+   "sum": "Jesus’ brothers had lived closest to him, yet they did not believe and mocked him. They were going up to a religious feast while rejecting their own Messiah. (Wiersbe takes them as Mary’s later sons; the Orthodox and Catholic churches understand them as close relatives.)",
+   "sumAr": "إخوة يسوع كانوا أقرب ناس ليه، ومع ذلك ما آمنوش وكانوا بيتريقوا عليه. طالعين عيد ديني وهم رافضين المسيا بتاعهم. (ويرزبي بيعتبرهم ولاد مريم بعدين؛ والكنيسة الأرثوذكسية والكاثوليكية بيفهموهم إنهم أقارب.)",
+   "life": "Can I be close to religious things and still far from Jesus?",
+   "lifeAr": "ممكن أكون قريب من الحاجات الدينية وبعيد عن يسوع؟"
+  },
+  "sam1": {
+   "ch": "L9",
+   "sec": "Enduring (9:37–62)",
+   "secAr": "الاحتمال",
+   "q": "He was grieved over the failures of His followers.",
+   "qAr": "كان حزين على فشل اللي بيتبعوه.",
+   "sum": "Wiersbe gathers Luke 9’s failures: the disciples could not cast out a demon, argued about greatness, wanted fire on a Samaritan village, and would-be followers put themselves first. Jesus bore patiently with them all.",
+   "sumAr": "ويرزبي بيجمع إخفاقات لوقا 9: التلاميذ ما قدروش يخرجوا شيطان، اتخانقوا على مين الأعظم، عايزين نار على قرية سامرية، واللي عايزين يتبعوه حطّوا نفسهم الأول. يسوع احتملهم كلهم بصبر.",
+   "life": "Where do I need Jesus’ patience, and where should I show it to others?",
+   "lifeAr": "فين أنا محتاج صبر يسوع، وفين لازم أظهره للتانيين؟"
+  },
+  "tem10": {
+   "ch": "J7",
+   "sec": "The End of the Feast: Division (7:37–52)",
+   "secAr": "آخر العيد: انقسام",
+   "q": "Jesus stood and shouted His great invitation to thirsty sinners.",
+   "qAr": "يسوع وقف ونادى دعوته العظيمة للخطاة العطشانين.",
+   "sum": "On the last great day, as the priests poured out water, Jesus cried out: whoever is thirsty may come to him and drink. The crowd divided over him, and even the officers sent to arrest him came back saying no one ever spoke like this.",
+   "sumAr": "في اليوم الأخير العظيم، والكهنة بيسكبوا المية، يسوع صرخ: اللي عطشان ييجي ليّ ويشرب. الجمع انقسم عليه، وحتى الخدام اللي اتبعتوا يقبضوا عليه رجعوا يقولوا محدش اتكلّم كده قبل كده.",
+   "life": "What thirst in me am I trying to fill somewhere other than Jesus?",
+   "lifeAr": "إيه العطش اللي جوّايا بحاول أرويه بعيد عن يسوع؟"
+  },
+  "sil1": {
+   "ch": "J9",
+   "sec": "“A Man Called” (9:1–12)",
+   "secAr": "«الإنسان الذي يُقال له يسوع»",
+   "q": "The disciples did not look at the man as an object of mercy",
+   "qAr": "التلاميذ ما بصّوش للراجل كشخص محتاج رحمة",
+   "sum": "The disciples saw a blind beggar as a question for debate: whose sin caused this? Jesus saw a person to help. Wiersbe notes it is easier to discuss “sin” in the abstract than to meet a real need.",
+   "sumAr": "التلاميذ شافوا الشحّات الأعمى كسؤال للنقاش: خطية مين السبب؟ يسوع شاف إنسان محتاج مساعدة. ويرزبي بيقول أسهل نتناقش عن «الخطية» بشكل نظري من إننا نسدّ احتياج حقيقي.",
+   "life": "Am I discussing people’s problems more than helping them?",
+   "lifeAr": "هل بتكلّم عن مشاكل الناس أكتر ما بساعدهم؟"
+  },
+  "bny1": {
+   "ch": "L10",
+   "sec": "Worshippers: Listening to the Lord (10:38–42)",
+   "secAr": "العابدين: بيسمعوا للرب",
+   "q": "Worship is at the heart of all that we are",
+   "qAr": "العبادة في قلب كل اللي إحنا عليه",
+   "sum": "Before we can serve Christ well, we must spend time with him. Mary is seen three times in the Gospels, and each time she is at Jesus’ feet: listening, sharing her grief, and pouring out worship.",
+   "sumAr": "قبل ما نقدر نخدم المسيح كويس، لازم نقضي وقت معاه. مريم بتظهر تلات مرات في الأناجيل، وكل مرة عند رجلين يسوع: بتسمع، وبتحكي حزنها، وبتسكب عبادتها.",
+   "life": "Have I sat at Jesus’ feet today before getting busy for him?",
+   "lifeAr": "قعدت عند رجلين يسوع النهارده قبل ما أنشغل في خدمته؟"
+  },
+  "tem11": {
+   "ch": "J10",
+   "sec": "“I Am the Son of God” (10:22–42)",
+   "secAr": "«أنا ابن الله»",
+   "q": "passing by a great opportunity",
+   "qAr": "بيفوّتوا فرصة عظيمة",
+   "sum": "At the Feast of Dedication in winter, the leaders demanded a plain answer. Jesus pointed to his works and said his sheep hear his voice. They were celebrating a great event in history while missing the One standing among them.",
+   "sumAr": "في عيد التجديد في الشتا، القادة طلبوا إجابة صريحة. يسوع شاور على أعماله وقال إن خرافه بتسمع صوته. كانوا بيحتفلوا بحدث عظيم في التاريخ وهم بيفوّتوا اللي واقف في وسطهم.",
+   "life": "Am I celebrating God’s past works but missing what he is saying now?",
+   "lifeAr": "هل بحتفل بأعمال ربنا اللي فاتت وبفوّت اللي بيقوله دلوقتي؟"
+  },
+  "per1": {
+   "ch": "L15",
+   "sec": "The Joy of Returning (15:11–24)",
+   "secAr": "فرحة الرجوع",
+   "q": "the parable of the loving father",
+   "qAr": "مثل الأب المحب",
+   "sum": "Wiersbe says the story stresses the father’s grace more than the son’s sin. The father did not go out looking; the memory of his goodness brought the boy home. He follows the son through rebellion, repentance and rejoicing.",
+   "sumAr": "ويرزبي بيقول القصة بتركّز على نعمة الأب أكتر من خطية الابن. الأب ما خرجش يدوّر؛ ذكرى طيبته هي اللي رجّعت الولد. وبيتابع الابن في التمرّد، وبعدين التوبة، وبعدين الفرح.",
+   "life": "Is there a “far country” I need to come home from?",
+   "lifeAr": "فيه «كورة بعيدة» محتاج أرجع منها؟"
+  },
+  "bny2": {
+   "ch": "J11",
+   "sec": "The Sisters (11:17–40)",
+   "secAr": "الأختين",
+   "q": "Each experience of suffering and trial ought to increase our faith",
+   "qAr": "كل تجربة ألم وضيق المفروض تزوّد إيماننا",
+   "sum": "Jesus cared about the faith of Martha and Mary as well as his disciples. Martha the active one and Mary the quiet one each met him in grief, and each was led to trust him as the resurrection and the life.",
+   "sumAr": "يسوع كان مهتم بإيمان مرثا ومريم زي تلاميذه. مرثا النشيطة ومريم الهادية قابلوه كل واحدة في حزنها، وكل واحدة اتقادت إنها تثق فيه كالقيامة والحياة.",
+   "life": "Is my present grief growing my faith or shrinking it?",
+   "lifeAr": "حزني دلوقتي بيكبّر إيماني ولا بيصغّره؟"
+  },
+  "eph1": {
+   "ch": "J11",
+   "sec": "The Jews (11:41–57)",
+   "secAr": "اليهود",
+   "q": "Jesus called Lazarus and raised him from the dead.",
+   "qAr": "يسوع نادى لعازر وأقامه من الموت.",
+   "sum": "Jesus prayed aloud for the sake of the onlookers, that they might believe the Father sent him. Then he called Lazarus out. Many believed, but the council decided Jesus must die, and he withdrew to Ephraim.",
+   "sumAr": "يسوع صلّى بصوت عالي علشان اللي واقفين، علشان يصدّقوا إن الآب بعته. وبعدين نادى لعازر يطلع. كتير آمنوا، لكن المجمع قرّر إن يسوع لازم يموت، فراح على أفرايم.",
+   "life": "When God works, do I respond with faith or with plans to protect myself?",
+   "lifeAr": "لما ربنا يعمل، بارد بإيمان ولا بخطط أحمي بيها نفسي؟"
+  },
+  "jri1": {
+   "ch": "L19",
+   "sec": "The Savior Who Seeks the Lost (19:1–10)",
+   "secAr": "المخلّص اللي بيدوّر على الضالين",
+   "q": "he was a precious lost sinner in the eyes of Jesus",
+   "qAr": "كان خاطي ضال غالي في عيون يسوع",
+   "sum": "The name Zacchaeus means “righteous one”, but he was a chief tax collector working for the Romans. Wiersbe traces the changes of that day: a rich man ran like a child, met Jesus, and became generous.",
+   "sumAr": "اسم زكا معناه «البار»، لكنه كان رئيس عشّارين شغّال للرومان. ويرزبي بيتتبّع التغييرات في اليوم ده: راجل غني جري زي طفل، وقابل يسوع، وبقى كريم.",
+   "life": "Who do I write off whom Jesus might be seeking today?",
+   "lifeAr": "مين أنا شاطبه ويسوع يمكن بيدوّر عليه النهارده؟"
+  },
+  "bny3": {
+   "ch": "J12",
+   "sec": "Jesus and His Friends (John 12:1–11)",
+   "secAr": "يسوع وأصحابه",
+   "q": "So that He might spend a quiet time with His dear friends",
+   "qAr": "علشان يقضي وقت هادي مع أصحابه الغاليين",
+   "sum": "Though his enemies were near, Jesus came back to Bethany to be with Martha, Mary and Lazarus. Martha served and Mary worshipped. Wiersbe keeps this anointing apart from the one in Luke 7 in Galilee.",
+   "sumAr": "مع إن أعداءه كانوا قريبين، يسوع رجع بيت عنيا علشان يكون مع مرثا ومريم ولعازر. مرثا خدمت ومريم سجدت. ويرزبي بيفصل الدهنة دي عن اللي في لوقا 7 في الجليل.",
+   "life": "Is my home a place where Jesus is welcome and refreshed?",
+   "lifeAr": "بيتي مكان يسوع مرحّب بيه ومرتاح فيه؟"
+  },
+  "tem12": {
+   "ch": "M21",
+   "sec": "Spiritual Blindness (21:1–11)",
+   "secAr": "العمى الروحي",
+   "q": "Jesus actually planned and promoted a public demonstration",
+   "qAr": "يسوع فعلًا خطّط وعمل استعراض علني",
+   "sum": "Until now Jesus had avoided public scenes, but this time he planned one, fulfilling Zechariah 9:9. The donkey was a royal animal for Israel’s kings. The crowd cheered, yet the city was blind to who he really was.",
+   "sumAr": "لحد دلوقتي يسوع كان بيتجنّب المشاهد العلنية، لكن المرة دي هو اللي رتّب، وتمّم زكريا 9: 9. الحمار كان دابة ملوكية لملوك إسرائيل. الجمع هتف، لكن المدينة كانت عامية عن حقيقته.",
+   "life": "Do I welcome Jesus as King only when it is exciting?",
+   "lifeAr": "هل برحّب بيسوع كملك بس لما الموضوع يكون مثير؟"
+  },
+  "tem13": {
+   "ch": "M21",
+   "sec": "Hypocrisy (21:12–22)",
+   "secAr": "الرياء",
+   "q": "Inward corruption and outward fruitlessness were evidences of their hypocrisy.",
+   "qAr": "الفساد من جوّه وعدم الثمر من برّه كانوا دليل على ريائهم.",
+   "sum": "Cleansing the temple and cursing the fig tree were unusual acts of judgment for Jesus, who came to save. The temple had become a den of thieves, and the nation, like the leafy fig tree, had no fruit.",
+   "sumAr": "تطهير الهيكل ولعن التينة كانوا أعمال دينونة مش معتادة من يسوع اللي جه يخلّص. الهيكل بقى مغارة لصوص، والأمة زي التينة المليانة ورق كانت من غير ثمر.",
+   "life": "Are there leaves in my life with no fruit underneath?",
+   "lifeAr": "فيه ورق في حياتي من غير ثمر تحته؟"
+  },
+  "tem14": {
+   "ch": "K11",
+   "sec": "The Servant-Prophet (11:27—12:44)",
+   "secAr": "العبد النبي",
+   "q": "God does not teach us new truth if we have rejected the truth",
+   "qAr": "ربنا ما بيعلّمناش حق جديد لو رفضنا الحق",
+   "sum": "In the temple the leaders came with question after question to trap him. Jesus answered four of them, then asked one that silenced them. He took them back to John the Baptist, because they had already refused the truth God gave them.",
+   "sumAr": "في الهيكل القادة جم بسؤال ورا سؤال علشان يمسكوا عليه حاجة. يسوع رد على أربعة، وبعدين سأل سؤال سكّتهم. رجّعهم ليوحنا المعمدان، لأنهم كانوا رفضوا الحق اللي ربنا إدّاهولهم.",
+   "life": "Is there truth God already showed me that I have not yet obeyed?",
+   "lifeAr": "فيه حق ربنا ورّاهولي وأنا لسه ما أطعتوش؟"
+  },
+  "mol1": {
+   "ch": "L21",
+   "sec": "The Responsibilities of the Believers (21:29–38)",
+   "secAr": "مسؤوليات المؤمنين",
+   "q": "Be awake! Be alert! Don’t get caught unprepared!",
+   "qAr": "اصحى! خلّيك منتبه! ما تتمسكش مش جاهز!",
+   "sum": "Jesus’ two commands are “Know!” and “Watch!”. Wiersbe gives his own view of the signs and the end times, which other Bible teachers read differently. The practical point is for every age: stay awake, pray, and be ready.",
+   "sumAr": "وصيّتين يسوع هما «اعرفوا!» و«اسهروا!». ويرزبي بيقدّم رأيه هو في العلامات والأيام الأخيرة، ومعلمين تانيين بيفهموها بشكل مختلف. النقطة العملية لكل زمن: اصحى، وصلّي، وخلّيك جاهز.",
+   "life": "If Jesus came today, would he find me awake?",
+   "lifeAr": "لو يسوع جه النهارده، هيلاقيني صاحي؟"
+  },
+  "bny5": {
+   "ch": "K14",
+   "sec": "In Bethany—Adored (14:1–11)",
+   "secAr": "في بيت عنيا: معبود",
+   "q": "The ugliness of their sins makes the beauty of her sacrifice even more meaningful.",
+   "qAr": "قبح خطيتهم بيخلّي جمال تضحيتها له معنى أكبر.",
+   "sum": "Mark places Mary’s anointing between the plot and Judas’ betrayal to set her love against their treachery. Wiersbe dates the anointing six days before Passover (John 12:1), and notes Mary is always found at Jesus’ feet.",
+   "sumAr": "مرقس بيحط دهن مريم بين المؤامرة وخيانة يهوذا علشان يقارن حبها بغدرهم. ويرزبي بيأرّخ الدهنة قبل الفصح بستة أيام (يوحنا 12: 1)، وبيلاحظ إن مريم دايمًا موجودة عند رجلين يسوع.",
+   "life": "What costly love can I pour out for Jesus this week?",
+   "lifeAr": "إيه الحب الغالي اللي أقدر أسكبه ليسوع الأسبوع ده؟"
+  },
+  "upr1": {
+   "ch": "L22a",
+   "sec": "After the Supper: Commemoration (22:17–20)",
+   "secAr": "بعد العشا: الذكرى",
+   "q": "Jesus sanctified the simple things of life",
+   "qAr": "يسوع قدّس الحاجات البسيطة في الحياة",
+   "sum": "Near the end of the Passover meal Jesus took bread and the cup. Wiersbe sees the Supper as a memorial that also proclaims his death until he comes, calls us to examine our hearts, and shows the church’s unity. (He reads it as a memorial; the Orthodox and Catholic churches believe Christ’s body and blood are truly present.)",
+   "sumAr": "قرب آخر عشا الفصح يسوع أخد العيش والكاس. ويرزبي شايف العشا تذكار بيخبّر كمان بموته لحد ما ييجي، وبيدعونا نفحص قلوبنا، وبيورّي وحدة الكنيسة. (هو بيفهمه كتذكار؛ والكنيسة الأرثوذكسية والكاثوليكية بيؤمنوا بحضور جسد المسيح ودمه الحقيقي.)",
+   "life": "When I come to the Lord’s table, do I look back, look within and look ahead?",
+   "lifeAr": "لما آجي لمائدة الرب، هل ببص لورا، ولجوّه، ولقدّام؟"
+  },
+  "gth1": {
+   "ch": "L22b",
+   "sec": "A Costly Cup (22:40–46)",
+   "secAr": "كاس غالي",
+   "q": "Here in the garden, Jesus was surrendered to death.",
+   "qAr": "هنا في الجنينة، يسوع استسلم للموت.",
+   "sum": "Jesus took Peter, James and John further in, as he had at Jairus’ house and on the mountain. Wiersbe, following G. Campbell Morgan, links the three: victory over death, glory through death, and here surrender to death.",
+   "sumAr": "يسوع أخد بطرس ويعقوب ويوحنا لجوّه أكتر، زي ما عمل في بيت يايرس وعلى الجبل. ويرزبي، متابع ج. كامبل مورجان، بيربط التلاتة: انتصار على الموت، ومجد من خلال الموت، وهنا استسلام للموت.",
+   "life": "Can I pray “not my will but yours” in what I face now?",
+   "lifeAr": "أقدر أصلّي «لتكن لا إرادتي بل إرادتك» في اللي أنا قدّامه دلوقتي؟"
+  },
+  "cai1": {
+   "ch": "K14",
+   "sec": "In the High Priest’s Palace—Rejected (14:53–72)",
+   "secAr": "في قصر رئيس الكهنة: مرفوض",
+   "q": "but Peter was cold and sat by the enemy fire!",
+   "qAr": "لكن بطرس كان بردان وقعد عند نار العدو!",
+   "sum": "Wiersbe explains that both the Jewish and the Roman trials had three stages. While Jesus had sweat drops like blood in prayer, Peter followed at a distance, sat at the enemy’s fire, and denied him.",
+   "sumAr": "ويرزبي بيشرح إن المحاكمة اليهودية والرومانية كل واحدة كانت على تلات مراحل. ويسوع عرقه كان زي قطرات دم في الصلاة، بطرس مشي وراه من بعيد، وقعد عند نار العدو، وأنكره.",
+   "life": "Whose fire am I warming myself at when I should be standing with Jesus?",
+   "lifeAr": "عند نار مين أنا بدفّي نفسي وأنا المفروض واقف مع يسوع؟"
+  },
+  "pra1": {
+   "ch": "J18",
+   "sec": "“Are You the King of the Jews?” (18:33–38)",
+   "secAr": "«أأنت ملك اليهود؟»",
+   "q": "However, he was not prepared for His answer.",
+   "qAr": "لكنه ما كانش مستعد لإجابته.",
+   "sum": "As governor, Pilate had to take any claim to kingship seriously at Passover. Jesus answered with a question of his own: what kind of king did Pilate mean? His kingdom is not of this world, and he came to bear witness to the truth.",
+   "sumAr": "بيلاطس كوالي كان لازم ياخد أي ادعاء بالمُلك بجد وقت الفصح. يسوع رد بسؤال: ملك من أنهي نوع؟ مملكته مش من العالم ده، وهو جه يشهد للحق.",
+   "life": "Am I asking “What is truth?” while Truth stands in front of me?",
+   "lifeAr": "هل بسأل «ما هو الحق؟» والحق واقف قدّامي؟"
+  },
+  "gol1": {
+   "ch": "J19",
+   "sec": "Dead (19:28–30)",
+   "secAr": "مات",
+   "q": "He was fully in control as He obeyed the Father’s will.",
+   "qAr": "كان مسيطر تمامًا وهو بيطيع مشيئة الآب.",
+   "sum": "Jesus had refused the drugged wine, but said “I thirst” to fulfil Scripture. His thirst was real, for his body was real. He did not die as a helpless victim: he finished the work and gave up his spirit.",
+   "sumAr": "يسوع كان رفض الخمر المخدّرة، لكنه قال «أنا عطشان» علشان يتمّم الكتاب. عطشه كان حقيقي، لأن جسمه حقيقي. ما ماتش كضحية عاجزة: كمّل الشغل وسلّم روحه.",
+   "life": "Do I rest in the work Jesus said is “finished”?",
+   "lifeAr": "هل أنا مرتاح في الشغل اللي يسوع قال عليه «قد أُكمل»؟"
+  },
+  "gol2": {
+   "ch": "J20a",
+   "sec": "Faith Shining (20:11–18)",
+   "secAr": "إيمان بيلمع",
+   "q": "Mary loved her Lord and came early to the garden",
+   "qAr": "مريم حبّت ربها وجت بدري للجنينة",
+   "sum": "Mary Magdalene stayed at the tomb weeping, still thinking Jesus was dead. Wiersbe recalls “weeping may endure for a night, but joy comes in the morning”: Jesus called her by name and turned her sorrow into joy.",
+   "sumAr": "مريم المجدلية فضلت عند القبر بتعيّط، لسه فاكرة إن يسوع ميّت. ويرزبي بيفتكر «عند المساء يبيت البكاء، وفي الصباح ترنّم»: يسوع ناداها باسمها وقلب حزنها فرح.",
+   "life": "Can I hear Jesus call my name in my own sorrow?",
+   "lifeAr": "أقدر أسمع يسوع بينادي اسمي في حزني؟"
+  },
+  "emm1": {
+   "ch": "L24",
+   "sec": "Discouraged Hearts: He Opens Their Eyes (24:13–35)",
+   "secAr": "قلوب محبطة: بيفتح عينيهم",
+   "q": "Jesus graciously walked with them and listened",
+   "qAr": "يسوع بلطف مشي معاهم وسمع لهم",
+   "sum": "The two had heard the empty-tomb reports but did not believe them; God had not done what they wanted. Jesus walked with them, listened, then opened the Scriptures and was known to them in the breaking of bread.",
+   "sumAr": "الاتنين سمعوا أخبار القبر الفاضي بس ما صدّقوش؛ ربنا ما عملش اللي هم عايزينه. يسوع مشي معاهم، وسمع لهم، وبعدين فتح لهم الكتب، واتعرف عليه وهو بيكسر العيش.",
+   "life": "Is my disappointment really about God not doing what I wanted?",
+   "lifeAr": "هل خيبة أملي في الحقيقة علشان ربنا ما عملش اللي أنا عايزه؟"
+  },
+  "upr2": {
+   "ch": "J20b",
+   "sec": "From Unbelief to Confidence (20:26–28)",
+   "secAr": "من عدم الإيمان للثقة",
+   "q": "Jesus did not rebuke him for his doubts.",
+   "qAr": "يسوع ما وبّخهوش على شكوكه.",
+   "sum": "Thomas was missing when Jesus came, and Wiersbe notes that solitude feeds discouragement. Thomas was brave and honest with his questions. Jesus met him with his wounds, and Thomas said “My Lord and my God!”",
+   "sumAr": "توما ما كانش موجود لما يسوع جه، وويرزبي بيقول إن الوحدة بتغذّي الإحباط. توما كان شجاع وصريح في أسئلته. يسوع قابله بجروحه، وتوما قال «ربي وإلهي!»",
+   "life": "Am I staying close to other believers when doubt comes?",
+   "lifeAr": "هل بفضل قريب من المؤمنين لما الشك ييجي؟"
+  },
+  "tib1": {
+   "ch": "J21",
+   "sec": "We Are Shepherds—Love Him (21:9–18)",
+   "secAr": "إحنا رعاة: حبّه",
+   "q": "It is good for us to remember the past",
+   "qAr": "كويس إننا نفتكر اللي فات",
+   "sum": "Breakfast on the beach by a charcoal fire would remind Peter of his first great catch and of the fire where he denied Jesus. Jesus asked three times “Do you love me?” and gave him the care of his sheep.",
+   "sumAr": "الفطار على الشط جنب نار فحم كان هيفكّر بطرس بأول صيدة كبيرة وبالنار اللي أنكر يسوع عندها. يسوع سأله تلات مرات «أتحبني؟» وسلّمه رعاية خرافه.",
+   "life": "How would I answer if Jesus asked me today, “Do you love me?”",
+   "lifeAr": "هرد بإيه لو يسوع سألني النهارده «أتحبني؟»"
+  },
+  "mgl1": {
+   "ch": "M28",
+   "sec": "They Shared the Good News with Others (28:16–20)",
+   "secAr": "شاركوا الخبر الحلو مع غيرهم",
+   "q": "this declaration does apply to us as believers",
+   "qAr": "الإعلان ده بينطبق علينا إحنا كمؤمنين",
+   "sum": "Some link this mountain meeting with the appearance to more than five hundred (1 Corinthians 15:6), since some there still doubted. Wiersbe notes the ascension came later, near Jerusalem. The commission rests on Jesus’ authority and applies to every believer.",
+   "sumAr": "فيه ناس بتربط لقاء الجبل ده بالظهور لأكتر من خمسمية (1 كورنثوس 15: 6)، لأن فيه ناس هناك كانت لسه بتشك. ويرزبي بيقول إن الصعود جه بعدين قرب أورشليم. الإرسالية قايمة على سلطان يسوع وبتنطبق على كل مؤمن.",
+   "life": "Who is one person I can help become a disciple of Jesus?",
+   "lifeAr": "مين شخص واحد أقدر أساعده يبقى تلميذ ليسوع؟"
+  },
+  "mol2": {
+   "ch": "K15",
+   "sec": "The Servant’s Ascension (16:19–20)",
+   "secAr": "صعود العبد",
+   "q": "Our Lord’s ascension marked the completion of His earthly ministry",
+   "qAr": "صعود ربنا كان علامة على اكتمال خدمته على الأرض",
+   "sum": "Mark follows the shape of Philippians 2: the Servant came, died on a cross, and was exalted. At God’s right hand Jesus now serves as High Priest and Advocate, and he works with his people as they take the message out.",
+   "sumAr": "مرقس ماشي على شكل فيلبي 2: العبد جه، ومات على صليب، واترفّع. عن يمين الله يسوع دلوقتي بيخدم كرئيس كهنة وشفيع، وبيشتغل مع شعبه وهم بيوصّلوا الرسالة.",
+   "life": "Do I serve knowing the ascended Lord is working with me?",
+   "lifeAr": "هل بخدم وأنا عارف إن الرب الصاعد شغّال معايا؟"
+  }
+ }
+}

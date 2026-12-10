@@ -327,7 +327,7 @@ function story(){
     h+=diffHTML(s);
     if(w){h+=`<details class="wb"><summary>${U.wb}</summary>`;
       for(const x of [w].flat()){const ch=WB.ch[x.ch||part.id];h+=wbHTML(x,ch);}
-      h+=`<p class="wbnote">${esc(U.wbNote(WB.src))}</p></details>`;}
+      h+=`<p class="wbnote">${esc(U.wbNote(isAr()&&WB.srcAr||WB.src))}</p></details>`;}
     h+=`</div></article>`;
   });
   $("#story").innerHTML=h+"</div>";
