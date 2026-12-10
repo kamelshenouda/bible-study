@@ -45,5 +45,337 @@
   "lat": 30.5,
   "pos": "r",
   "region": true
+ },
+ "bap": {
+  "en": "Bethany beyond the Jordan",
+  "ar": "بيت عبرة عبر الأردن",
+  "mod": "near Al-Maghtas, Jordan (the baptism site)",
+  "modAr": "جنب المغطس، الأردن (موقع المعمودية)",
+  "lon": 35.553,
+  "lat": 31.837,
+  "pos": "r"
+ },
+ "wil": {
+  "en": "The wilderness",
+  "ar": "البرية",
+  "mod": "the Judean wilderness (the text does not say where)",
+  "modAr": "برية اليهودية (النص مش بيقول فين)",
+  "lon": 35.33,
+  "lat": 31.6,
+  "pos": "r",
+  "region": true
+ },
+ "can": {
+  "en": "Cana",
+  "ar": "قانا الجليل",
+  "mod": "Kafr Kanna, Israel (or Khirbet Qana nearby)",
+  "modAr": "كفر كنا، إسرائيل (أو خربة قانا جنبها)",
+  "lon": 35.342,
+  "lat": 32.747,
+  "pos": "l"
+ },
+ "cap": {
+  "en": "Capernaum",
+  "ar": "كفرناحوم",
+  "mod": "Kfar Nahum, Israel",
+  "modAr": "كفر ناحوم، إسرائيل",
+  "lon": 35.575,
+  "lat": 32.881,
+  "pos": "r"
+ },
+ "jco": {
+  "en": "The Judean countryside",
+  "ar": "أرض اليهودية",
+  "mod": "near the Jordan (the text does not name a town)",
+  "modAr": "جنب الأردن (النص مش بيسمّي مدينة)",
+  "lon": 35.42,
+  "lat": 32.0,
+  "pos": "r",
+  "region": true
+ },
+ "syc": {
+  "en": "Sychar",
+  "ar": "سوخار",
+  "mod": "near Jacob’s Well, Nablus, West Bank",
+  "modAr": "جنب بير يعقوب، نابلس، الضفة الغربية",
+  "lon": 35.285,
+  "lat": 32.209,
+  "pos": "l"
+ },
+ "gal": {
+  "en": "Towns of Galilee",
+  "ar": "مدن الجليل",
+  "mod": "the text names no town",
+  "modAr": "النص مش بيسمّي مدينة",
+  "lon": 35.22,
+  "lat": 32.93,
+  "pos": "l",
+  "region": true
+ },
+ "mnt": {
+  "en": "The mountain",
+  "ar": "الجبل",
+  "mod": "tradition: Mount of the Beatitudes, above the lake",
+  "modAr": "التقليد: جبل التطويبات، فوق البحيرة",
+  "lon": 35.556,
+  "lat": 32.881,
+  "pos": "l"
+ },
+ "bsd": {
+  "en": "Pool of Bethesda",
+  "ar": "بركة بيت حسدا",
+  "mod": "Old City of Jerusalem, near St Anne’s Church",
+  "modAr": "القدس القديمة، جنب كنيسة القديسة حنة",
+  "lon": 35.236,
+  "lat": 31.7815,
+  "pos": "r",
+  "near": true
+ },
+ "nai": {
+  "en": "Nain",
+  "ar": "نايين",
+  "mod": "Nein, Israel",
+  "modAr": "نين، إسرائيل",
+  "lon": 35.348,
+  "lat": 32.631,
+  "pos": "r"
+ },
+ "ger": {
+  "en": "Region of the Gerasenes",
+  "ar": "كورة الجدريين",
+  "mod": "east shore of the lake (tradition: Kursi)",
+  "modAr": "الشط الشرقي للبحيرة (التقليد: الكرسي)",
+  "lon": 35.651,
+  "lat": 32.826,
+  "pos": "r",
+  "region": true
+ },
+ "bsa": {
+  "en": "Bethsaida",
+  "ar": "بيت صيدا",
+  "mod": "near et-Tell, north of the lake, Israel",
+  "modAr": "جنب التل، شمال البحيرة، إسرائيل",
+  "lon": 35.63,
+  "lat": 32.91,
+  "pos": "r"
+ },
+ "gen": {
+  "en": "Gennesaret",
+  "ar": "جنيسارت",
+  "mod": "the plain near Ginosar, Israel",
+  "modAr": "السهل جنب جينوسار، إسرائيل",
+  "lon": 35.522,
+  "lat": 32.848,
+  "pos": "bl"
+ },
+ "tyr": {
+  "en": "Tyre",
+  "ar": "صور",
+  "mod": "Tyre (Sour), Lebanon",
+  "modAr": "صور، لبنان",
+  "lon": 35.195,
+  "lat": 33.271,
+  "pos": "l"
+ },
+ "sid": {
+  "en": "Sidon",
+  "ar": "صيدا",
+  "mod": "Saida, Lebanon",
+  "modAr": "صيدا، لبنان",
+  "lon": 35.371,
+  "lat": 33.563,
+  "pos": "l"
+ },
+ "dec": {
+  "en": "The Ten Towns (Decapolis)",
+  "ar": "العشر المدن",
+  "mod": "east of the lake, Jordan and the Golan",
+  "modAr": "شرق البحيرة، الأردن والجولان",
+  "lon": 35.82,
+  "lat": 32.68,
+  "pos": "r",
+  "region": true
+ },
+ "mag": {
+  "en": "Dalmanutha (Magadan)",
+  "ar": "دلمانوثة (مجدل)",
+  "mod": "tradition: near Magdala (Migdal), Israel",
+  "modAr": "التقليد: جنب مجدل، إسرائيل",
+  "lon": 35.516,
+  "lat": 32.825,
+  "pos": "bl"
+ },
+ "cph": {
+  "en": "Caesarea Philippi",
+  "ar": "قيصرية فيلبس",
+  "mod": "Banias, Golan Heights",
+  "modAr": "بانياس، الجولان",
+  "lon": 35.694,
+  "lat": 33.248,
+  "pos": "r"
+ },
+ "hmt": {
+  "en": "A high mountain",
+  "ar": "جبل عالي",
+  "mod": "the text does not name it (tradition: Mount Tabor; others: Hermon)",
+  "modAr": "النص مش بيسمّيه (التقليد: جبل طابور؛ وناس تقول حرمون)",
+  "lon": 35.39,
+  "lat": 32.687,
+  "pos": "l",
+  "region": true
+ },
+ "sam": {
+  "en": "A Samaritan village",
+  "ar": "قرية للسامريين",
+  "mod": "Samaria, West Bank (the text names no village)",
+  "modAr": "السامرة، الضفة الغربية (النص مش بيسمّي القرية)",
+  "lon": 35.2,
+  "lat": 32.36,
+  "pos": "l",
+  "region": true
+ },
+ "sil": {
+  "en": "Pool of Siloam",
+  "ar": "بركة سلوام",
+  "mod": "City of David, south of the Old City, Jerusalem",
+  "modAr": "مدينة داود، جنوب القدس القديمة",
+  "lon": 35.2353,
+  "lat": 31.7697,
+  "pos": "r",
+  "near": true
+ },
+ "bny": {
+  "en": "Bethany",
+  "ar": "بيت عنيا",
+  "mod": "al-Eizariya, West Bank",
+  "modAr": "العيزرية، الضفة الغربية",
+  "lon": 35.2615,
+  "lat": 31.7712,
+  "pos": "r"
+ },
+ "per": {
+  "en": "Beyond the Jordan",
+  "ar": "عبر الأردن",
+  "mod": "east of the Jordan, Jordan (the text names no town)",
+  "modAr": "شرق الأردن، الأردن (النص مش بيسمّي مدينة)",
+  "lon": 35.66,
+  "lat": 32.02,
+  "pos": "r",
+  "region": true
+ },
+ "eph": {
+  "en": "Ephraim",
+  "ar": "أفرايم",
+  "mod": "probably Taybeh, West Bank",
+  "modAr": "غالبًا الطيبة، الضفة الغربية",
+  "lon": 35.3,
+  "lat": 31.955,
+  "pos": "r"
+ },
+ "jri": {
+  "en": "Jericho",
+  "ar": "أريحا",
+  "mod": "Jericho, West Bank",
+  "modAr": "أريحا، الضفة الغربية",
+  "lon": 35.444,
+  "lat": 31.857,
+  "pos": "r"
+ },
+ "bnp": {
+  "en": "Bethphage",
+  "ar": "بيت فاجي",
+  "mod": "on the Mount of Olives, near at-Tur, Jerusalem",
+  "modAr": "على جبل الزيتون، جنب الطور، القدس",
+  "lon": 35.252,
+  "lat": 31.7785,
+  "pos": "b",
+  "near": true
+ },
+ "mol": {
+  "en": "Mount of Olives",
+  "ar": "جبل الزيتون",
+  "mod": "east of the Old City, Jerusalem",
+  "modAr": "شرق القدس القديمة",
+  "lon": 35.2446,
+  "lat": 31.7785,
+  "pos": "r"
+ },
+ "upr": {
+  "en": "The upper room",
+  "ar": "العلية",
+  "mod": "tradition: Mount Zion, Jerusalem (the text names no house)",
+  "modAr": "التقليد: جبل صهيون، القدس (النص مش بيسمّي البيت)",
+  "lon": 35.229,
+  "lat": 31.7718,
+  "pos": "l",
+  "near": true
+ },
+ "gth": {
+  "en": "Gethsemane",
+  "ar": "جثسيماني",
+  "mod": "foot of the Mount of Olives, across the Kidron Valley",
+  "modAr": "تحت جبل الزيتون، عبر وادي قدرون",
+  "lon": 35.2398,
+  "lat": 31.7795,
+  "pos": "t",
+  "near": true
+ },
+ "cai": {
+  "en": "The high priest’s house",
+  "ar": "بيت رئيس الكهنة",
+  "mod": "tradition: St Peter in Gallicantu, Mount Zion",
+  "modAr": "التقليد: كنيسة صياح الديك، جبل صهيون",
+  "lon": 35.2315,
+  "lat": 31.7702,
+  "pos": "r",
+  "near": true
+ },
+ "pra": {
+  "en": "Pilate’s headquarters",
+  "ar": "دار الولاية",
+  "mod": "Herod’s palace near Jaffa Gate, or the Antonia fortress (views differ)",
+  "modAr": "قصر هيرودس جنب باب الخليل، أو قلعة أنطونيا (الآراء بتختلف)",
+  "lon": 35.2285,
+  "lat": 31.7765,
+  "pos": "l",
+  "near": true
+ },
+ "gol": {
+  "en": "Golgotha",
+  "ar": "الجلجثة",
+  "mod": "tradition: Church of the Holy Sepulchre, Old City",
+  "modAr": "التقليد: كنيسة القيامة، القدس القديمة",
+  "lon": 35.2296,
+  "lat": 31.7785,
+  "pos": "l",
+  "near": true
+ },
+ "emm": {
+  "en": "Emmaus",
+  "ar": "عمواس",
+  "mod": "site uncertain; about 11 km from Jerusalem (Luke 24:13)",
+  "modAr": "المكان مش أكيد؛ حوالي 11 كم من أورشليم (لوقا 24: 13)",
+  "lon": 35.13,
+  "lat": 31.84,
+  "pos": "l"
+ },
+ "tib": {
+  "en": "Shore of the Sea of Tiberias",
+  "ar": "شط بحر طبرية",
+  "mod": "tradition: Tabgha, Israel",
+  "modAr": "التقليد: الطابغة، إسرائيل",
+  "lon": 35.549,
+  "lat": 32.873,
+  "pos": "bl"
+ },
+ "mgl": {
+  "en": "A mountain in Galilee",
+  "ar": "جبل في الجليل",
+  "mod": "the text does not name it",
+  "modAr": "النص مش بيسمّيه",
+  "lon": 35.36,
+  "lat": 32.76,
+  "pos": "l",
+  "region": true
  }
 }

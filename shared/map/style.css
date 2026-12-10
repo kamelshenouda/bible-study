@@ -281,3 +281,5 @@ footer p{margin:0 0 8px;max-width:860px}
 .diff.out .label{color:var(--muted)}
 /* crowded maps (Jesus): today's name only under the current place, or on hover */
 .modnow .pin:not(.now):not(:hover) .pl span{display:none}
+.pl.t{left:0;bottom:10px;transform:translateX(-50%);text-align:center}
+.pl.t span{display:none}

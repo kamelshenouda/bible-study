@@ -76,7 +76,7 @@ const routesEl=$("#routes"),land=$("#land"),lakesEl=$("#lakes"),riversEl=$("#riv
 let LEGS=[];
 function legPath(a,b,flip){
   const [x1,y1]=XY(a),[x2,y2]=XY(b),dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy)||1;
-  const k=Math.max(L*.13,flip?.16:.05)*(flip?1:-1);
+  const k=Math.max(L*.13,(flip?.16:.05)*(CFG.arc||1))*(flip?1:-1);
   const mx=(x1+x2)/2-dy/L*k,my2=(y1+y2)/2+dx/L*k;
   return `M${x1.toFixed(3)},${y1.toFixed(3)} Q${mx.toFixed(3)},${my2.toFixed(3)} ${x2.toFixed(3)},${y2.toFixed(3)}`;
 }

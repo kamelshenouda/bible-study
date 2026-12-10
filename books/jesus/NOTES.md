@@ -1,6 +1,9 @@
 # Jesus' Journeys: decisions
 
-- **Scope (S3, 10 Dec 2026):** from the announcement to Mary to the ascension, in seven parts: birth and childhood · baptism and the first year · ministry in Galilee · beyond Galilee · the road to Jerusalem · passion week in Jerusalem (with a close-up map of the city) · risen, and the ascension. Part 1 is written; the rest show as "Coming soon".
+- **Scope (S3, 10 Dec 2026):** from the announcement to Mary to the ascension, in seven parts: birth and childhood · baptism and the first year · ministry in Galilee · beyond Galilee · the road to Jerusalem · passion week in Jerusalem (with a close-up map of the city) · risen, and the ascension. All seven are written in English and Egyptian Arabic (61 stops).
+- **Harmony order** follows the usual outline: John’s early Judean year (John 1–4) before the Galilee ministry; the feast of John 5 inside the Galilee ministry; Luke’s travel section (9:51–19:27) woven with John 7–11 (Shelters, Dedication, Lazarus, Ephraim); Jericho last before Bethany. Where the order is debated, the stop has a “Gospels differ” note.
+- **Passion week** uses `minW` on the part for the close-up camera, and the Jerusalem sites (Bethphage, Gethsemane, the upper room, the high priest’s house, Pilate’s headquarters, Golgotha, Siloam, Bethesda) are `near` pins with traditional locations named as tradition. Herod’s whereabouts during the trial are not stated, so that scene sits at Pilate’s stop.
+- **Data is written** with small generator scripts (scenes hold English and Arabic side by side) and merged into `data/parts.json` and `data/ar-parts.json`; edit the JSON directly from now on.
 - **Gospel harmony (H1 + H2 + H3, all three):**
   - *Harmony (default):* one route in a harmony order. Each scene carries its main reference `r` and, when other Gospels tell the same moment, their references in `also`.
   - *One Gospel at a time:* the Follow switch (All four · Matthew · Mark · Luke · John) keeps only the stops that Gospel tells, puts them in that Gospel's own order (by its first reference), and shows only its scenes. A part the Gospel does not tell shows `none[gospel]` (e.g. Mark and John for the birth).
