@@ -1,0 +1,442 @@
+[
+ {
+  "id": "birth",
+  "title": "Birth and childhood",
+  "refs": [
+   "MAT 1:18-2:23",
+   "LUK 1:26-2:52"
+  ],
+  "date": "c. 6 BC – AD 8",
+  "with": "Mary and Joseph, with the child Jesus",
+  "intro": "Only Matthew and Luke tell how Jesus came into the world, and each tells it from a different side: Luke from Mary, Matthew from Joseph. From Nazareth to Bethlehem, to the temple, to Egypt and back, and to the temple again at twelve.",
+  "none": {
+   "MRK": {
+    "t": "Mark begins with John the Baptist in the wilderness and Jesus as a grown man. He does not tell the birth.",
+    "tAr": "مرقس بيبدأ بيوحنا المعمدان في البرية ويسوع وهو راجل كبير. مش بيحكي الميلاد.",
+    "r": "MRK 1:1-9"
+   },
+   "JHN": {
+    "t": "John begins before the birth, before time itself: the Word was with God and was God, and the Word became flesh and lived among us.",
+    "tAr": "يوحنا بيبدأ قبل الميلاد، قبل الزمن نفسه: الكلمة كان عند الله وكان الكلمة الله، والكلمة صار جسد وحلّ بينّا.",
+    "r": "JHN 1:1-14"
+   }
+  },
+  "stops": [
+   {
+    "id": "naz1",
+    "p": "naz",
+    "scenes": [
+     {
+      "t": "The angel Gabriel",
+      "r": "LUK 1:26-38",
+      "b": [
+       "In the sixth month of Elizabeth’s pregnancy, God sends the angel Gabriel to Nazareth, a town in Galilee, to a virgin named Mary, engaged to Joseph, a descendant of David.",
+       "Greetings, favoured woman! The Lord is with you. Mary is confused and disturbed, wondering what this greeting means.",
+       "Don’t be afraid, Mary. You will conceive and give birth to a son, and you will name him Jesus. He will be called the Son of the Most High, and his Kingdom will never end.",
+       "Mary asks: how can this happen, since I am a virgin? The Holy Spirit will come upon you, the angel says, so the baby will be holy, the Son of God.",
+       "Your relative Elizabeth, who was called barren, is now in her sixth month. Nothing is impossible with God.",
+       "Mary answers: I am the Lord’s servant. May everything you have said about me come true. And the angel leaves her."
+      ]
+     }
+    ],
+    "when": {
+     "y": "7–5 BC",
+     "t": "in the sixth month of Elizabeth’s pregnancy",
+     "tAr": "في الشهر السادس من حَبَل أليصابات",
+     "r": "LUK 1:26"
+    }
+   },
+   {
+    "id": "jud1",
+    "p": "jud",
+    "by": "land",
+    "scenes": [
+     {
+      "t": "Mary visits Elizabeth",
+      "r": "LUK 1:39-45",
+      "b": [
+       "Mary hurries to a town in the hill country of Judea, to Zechariah’s house, and greets Elizabeth.",
+       "At the sound of her greeting, Elizabeth’s child leaps within her, and Elizabeth is filled with the Holy Spirit.",
+       "She cries out: God has blessed you above all women, and your child is blessed. Why am I so honoured, that the mother of my Lord should visit me?"
+      ]
+     },
+     {
+      "t": "Mary’s song",
+      "r": "LUK 1:46-56",
+      "b": [
+       "Mary says: my soul praises the Lord, and my spirit rejoices in God my Saviour, for he took notice of his lowly servant.",
+       "He has brought down princes from their thrones and exalted the humble; he has filled the hungry and sent the rich away with empty hands, as he promised Abraham.",
+       "Mary stays with Elizabeth about three months, then goes back to her own home."
+      ]
+     },
+     {
+      "t": "John is born",
+      "r": "LUK 1:57-80",
+      "b": [
+       "Elizabeth gives birth to a son. On the eighth day the relatives want to name him Zechariah, after his father.",
+       "Elizabeth says no, his name is John. Zechariah, still unable to speak, writes on a tablet: his name is John. At once he can speak again, and he praises God.",
+       "Filled with the Holy Spirit, Zechariah prophesies: God has visited his people and raised up a mighty Saviour from the house of David; and you, my child, will be called the prophet of the Most High.",
+       "The child grows and becomes strong in spirit, and lives in the wilderness until he appears publicly to Israel."
+      ]
+     }
+    ],
+    "when": {
+     "y": "7–5 BC",
+     "t": "Mary stays about three months",
+     "tAr": "مريم قعدت حوالي تلات شهور",
+     "r": "LUK 1:56"
+    }
+   },
+   {
+    "id": "naz2",
+    "p": "naz",
+    "by": "land",
+    "scenes": [
+     {
+      "t": "Joseph’s dream",
+      "r": "MAT 1:18-24",
+      "b": [
+       "Mary is engaged to Joseph, but before the marriage takes place she is found to be pregnant through the Holy Spirit.",
+       "Joseph, a righteous man, does not want to disgrace her publicly, so he decides to break the engagement quietly.",
+       "An angel of the Lord appears to him in a dream: Joseph, son of David, do not be afraid to take Mary as your wife. The child within her was conceived by the Holy Spirit.",
+       "She will have a son, and you are to name him Jesus, for he will save his people from their sins.",
+       "All this fulfils the prophet’s words: the virgin will conceive a child, and they will call him Immanuel, which means God is with us.",
+       "When Joseph wakes up, he does as the angel commanded and takes Mary as his wife.",
+       "Matthew does not name the town here; Luke says Joseph and Mary lived in Nazareth (Luke 1:26–27; 2:4)."
+      ]
+     }
+    ],
+    "when": {
+     "y": "6–5 BC"
+    }
+   },
+   {
+    "id": "bet1",
+    "p": "bet",
+    "by": "land",
+    "scenes": [
+     {
+      "t": "The census",
+      "r": "LUK 2:1-5",
+      "b": [
+       "Caesar Augustus decrees that a census be taken throughout the Roman Empire, the first while Quirinius is governor of Syria.",
+       "Because Joseph is a descendant of David, he goes up from Nazareth in Galilee to Bethlehem in Judea, David’s town, to register with Mary, who is now expecting her child."
+      ]
+     },
+     {
+      "t": "No room",
+      "r": "LUK 2:6-7",
+      "b": [
+       "While they are there, the time comes for her baby to be born. She gives birth to her firstborn son.",
+       "She wraps him snugly in strips of cloth and lays him in a manger, because there is no room for them in the inn."
+      ]
+     },
+     {
+      "t": "He named him Jesus",
+      "r": "MAT 1:25",
+      "b": [
+       "Joseph does not have sexual relations with Mary until her son is born, and he names him Jesus."
+      ]
+     },
+     {
+      "t": "The shepherds",
+      "r": "LUK 2:8-20",
+      "b": [
+       "Shepherds are staying in the fields nearby, guarding their flocks at night. An angel of the Lord appears, and the glory of the Lord shines around them.",
+       "Don’t be afraid! I bring you good news that will bring great joy to all people. The Saviour, Christ the Lord, has been born today in the city of David.",
+       "You will recognise him by this sign: a baby wrapped in strips of cloth, lying in a manger.",
+       "A vast host of heaven joins the angel, praising God: Glory to God in highest heaven, and peace on earth to those with whom God is pleased.",
+       "The shepherds hurry to Bethlehem and find Mary, Joseph and the baby in the manger, then tell everyone what they were told about this child.",
+       "Mary keeps all these things in her heart and thinks about them often."
+      ]
+     },
+     {
+      "t": "Named on the eighth day",
+      "r": "LUK 2:21",
+      "b": [
+       "Eight days later, when the baby is circumcised, he is named Jesus, the name the angel gave him before he was conceived."
+      ]
+     }
+    ],
+    "when": {
+     "y": "6–4 BC",
+     "t": "while Quirinius was governor of Syria; named on the eighth day",
+     "tAr": "وكيرينيوس والي سوريا؛ واتسمّى في اليوم التامن",
+     "r": "LUK 2:2"
+    }
+   },
+   {
+    "id": "tem1",
+    "p": "tem",
+    "by": "land",
+    "scenes": [
+     {
+      "t": "Presented to the Lord",
+      "r": "LUK 2:22-24",
+      "b": [
+       "When the time of purification required by the law of Moses is over, his parents take him to Jerusalem to present him to the Lord.",
+       "The law says every firstborn son must be dedicated to the Lord, and they offer the sacrifice the law allows: a pair of turtledoves or two young pigeons."
+      ]
+     },
+     {
+      "t": "Simeon",
+      "r": "LUK 2:25-35",
+      "b": [
+       "A righteous and devout man named Simeon is waiting for the Messiah to come and rescue Israel. The Holy Spirit has told him he will not die before he sees the Lord’s Messiah.",
+       "Led by the Spirit, he goes into the temple, takes the child in his arms and praises God: Sovereign Lord, now let your servant die in peace, for I have seen your salvation.",
+       "He is a light to reveal God to the nations, and the glory of your people Israel.",
+       "Simeon tells Mary: this child is destined to cause many in Israel to fall and many to rise, and a sword will pierce your very soul."
+      ]
+     },
+     {
+      "t": "Anna",
+      "r": "LUK 2:36-38",
+      "b": [
+       "Anna, a very old prophet who never leaves the temple, worshipping night and day with fasting and prayer, comes up at that moment.",
+       "She begins praising God and talks about the child to everyone who has been waiting for God to rescue Jerusalem."
+      ]
+     }
+    ],
+    "when": {
+     "y": "6–4 BC",
+     "t": "when the time of purification was over",
+     "tAr": "لما أيام التطهير خلصت",
+     "r": "LUK 2:22"
+    }
+   },
+   {
+    "id": "bet2",
+    "p": "bet",
+    "by": "unk",
+    "scenes": [
+     {
+      "t": "Wise men from the east",
+      "r": "MAT 2:1-8",
+      "b": [
+       "Jesus is born in Bethlehem in Judea during the reign of King Herod. Wise men from eastern lands arrive in Jerusalem asking: where is the newborn king of the Jews? We saw his star as it rose, and we have come to worship him.",
+       "King Herod is deeply disturbed, as is everyone in Jerusalem. He calls the leading priests and teachers of the law and asks where the Messiah is to be born.",
+       "In Bethlehem in Judea, they say, for the prophet wrote: you, O Bethlehem, are not least among the ruling cities of Judah, for a ruler will come from you who will be the shepherd for my people Israel.",
+       "Herod secretly learns from the wise men when the star first appeared, then sends them to Bethlehem: search carefully for the child, and when you find him, come back so that I can go and worship him too."
+      ]
+     },
+     {
+      "t": "The star stops over the house",
+      "r": "MAT 2:9-12",
+      "b": [
+       "The star they saw in the east guides them to Bethlehem and stops over the place where the child is. They are filled with joy.",
+       "They enter the house, see the child with his mother Mary, bow down and worship him.",
+       "They open their treasure chests and give him gifts of gold, frankincense and myrrh.",
+       "Warned in a dream not to go back to Herod, they return to their own country by another route."
+      ]
+     }
+    ],
+    "when": {
+     "y": "5–4 BC",
+     "t": "in the days of King Herod; they found the child in a house",
+     "tAr": "في أيام هيرودس الملك؛ لقوا الطفل في بيت",
+     "r": "MAT 2:11"
+    },
+    "diff": [
+     {
+      "t": "Luke says that after the temple visit the family went back to Nazareth in Galilee. Matthew tells of the wise men in Bethlehem and the escape to Egypt, and only then Nazareth. Luke does not mention the wise men or Egypt, and Matthew does not mention the temple visit. Many harmonies place the wise men and Egypt between the temple visit and the return to Nazareth, as here; others think the family went home to Nazareth first and later came back to Bethlehem. Herod’s order for boys two years old and under suggests the wise men came some months after the birth.",
+      "tAr": "لوقا بيقول إن بعد زيارة الهيكل العيلة رجعت الناصرة في الجليل. متى بيحكي عن المجوس في بيت لحم والهروب لمصر، وبعدين بس الناصرة. لوقا مش بيذكر المجوس ولا مصر، ومتى مش بيذكر زيارة الهيكل. ترتيبات كتير بتحط المجوس ومصر بين زيارة الهيكل والرجوع للناصرة، زي هنا؛ وناس تانية شايفة إن العيلة رجعت الناصرة الأول وبعدين رجعت بيت لحم. وأمر هيرودس بقتل الولاد من سنتين ونازل بيلمّح إن المجوس جم بعد الميلاد بكام شهر.",
+      "refs": [
+       "LUK 2:39",
+       "MAT 2:11",
+       "MAT 2:16"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "egy",
+    "p": "egy",
+    "by": "land",
+    "scenes": [
+     {
+      "t": "Escape to Egypt",
+      "r": "MAT 2:13-15",
+      "b": [
+       "After the wise men leave, an angel of the Lord appears to Joseph in a dream: get up, flee to Egypt with the child and his mother, and stay there until I tell you to return, because Herod is going to search for the child to kill him.",
+       "That night Joseph leaves for Egypt with the child and Mary, and they stay there until Herod’s death.",
+       "This fulfils what the Lord had spoken through the prophet: I called my Son out of Egypt."
+      ]
+     },
+     {
+      "t": "Weeping in Ramah",
+      "r": "MAT 2:16-18",
+      "b": [
+       "Herod is furious when he realises the wise men have outwitted him. He sends soldiers to kill all the boys in and around Bethlehem who are two years old and under, based on what the wise men told him.",
+       "This fulfils Jeremiah’s words: a cry is heard in Ramah, weeping and great mourning. Rachel weeps for her children and refuses to be comforted, for they are dead."
+      ]
+     }
+    ],
+    "when": {
+     "y": "5–4 BC",
+     "t": "they stayed until Herod’s death",
+     "tAr": "قعدوا لحد موت هيرودس",
+     "r": "MAT 2:15"
+    },
+    "out": {
+     "t": "Matthew does not say where in Egypt they stayed. The Coptic Church keeps a tradition of the Holy Family’s journey through many places in Egypt, from Sinai and the Delta to Upper Egypt; it is tradition, not the Scripture text.",
+     "tAr": "متى مش بيقول فين في مصر قعدوا. الكنيسة القبطية عندها تقليد عن رحلة العيلة المقدسة في أماكن كتير في مصر، من سينا والدلتا لحد الصعيد؛ ده تقليد، مش نص الكتاب."
+    }
+   },
+   {
+    "id": "naz3",
+    "p": "naz",
+    "by": "land",
+    "scenes": [
+     {
+      "t": "Out of Egypt",
+      "r": "MAT 2:19-23",
+      "b": [
+       "When Herod dies, an angel of the Lord appears in a dream to Joseph in Egypt: get up and take the child and his mother back to the land of Israel, because those who were trying to kill the child are dead.",
+       "Joseph returns, but when he learns that Herod’s son Archelaus is ruling Judea, he is afraid to go there. Warned in a dream, he leaves for the region of Galilee.",
+       "The family lives in a town called Nazareth, fulfilling what the prophets said: he will be called a Nazarene."
+      ]
+     },
+     {
+      "t": "The child grows",
+      "r": "LUK 2:39-40",
+      "b": [
+       "When Jesus’ parents have fulfilled all the requirements of the law of the Lord, they return home to Nazareth in Galilee.",
+       "There the child grows up healthy and strong. He is filled with wisdom, and God’s favour is on him."
+      ]
+     }
+    ],
+    "when": {
+     "y": "4 BC",
+     "t": "when Herod died",
+     "tAr": "لما هيرودس مات",
+     "r": "MAT 2:19"
+    }
+   },
+   {
+    "id": "tem2",
+    "p": "tem",
+    "by": "land",
+    "scenes": [
+     {
+      "t": "Twelve years old at the Passover",
+      "r": "LUK 2:41-45",
+      "b": [
+       "Every year Jesus’ parents go to Jerusalem for the Passover festival. When he is twelve, they attend as usual.",
+       "After the festival, they start home to Nazareth, but Jesus stays behind in Jerusalem. His parents do not miss him at first, thinking he is among the other travellers.",
+       "After a day’s journey they begin looking for him among relatives and friends, and when they cannot find him, they go back to Jerusalem."
+      ]
+     },
+     {
+      "t": "In my Father’s house",
+      "r": "LUK 2:46-50",
+      "b": [
+       "Three days later they find him in the temple, sitting among the religious teachers, listening to them and asking questions. All who hear him are amazed at his understanding and his answers.",
+       "His mother says: Son, why have you done this to us? Your father and I have been frantic, searching for you everywhere.",
+       "Why did you need to search? he asks. Didn’t you know that I must be in my Father’s house?",
+       "But they do not understand what he means."
+      ]
+     }
+    ],
+    "when": {
+     "y": "7–8",
+     "t": "when he was twelve, at Passover; found after three days",
+     "tAr": "لما كان عنده اتناشر سنة، في عيد الفصح؛ لقوه بعد تلات أيام",
+     "r": "LUK 2:42"
+    }
+   },
+   {
+    "id": "naz4",
+    "p": "naz",
+    "by": "land",
+    "scenes": [
+     {
+      "t": "Growing in wisdom",
+      "r": "LUK 2:51-52",
+      "b": [
+       "He returns to Nazareth with them and is obedient to them. His mother stores all these things in her heart.",
+       "Jesus grows in wisdom and in stature, and in favour with God and all the people."
+      ]
+     }
+    ],
+    "when": {
+     "y": "8–27",
+     "t": "until he was about thirty",
+     "tAr": "لحد ما كان عنده حوالي تلاتين سنة",
+     "r": "LUK 3:23"
+    }
+   }
+  ]
+ },
+ {
+  "id": "early",
+  "title": "Baptism and the first year",
+  "refs": [
+   "MAT 3:1-4:17",
+   "MRK 1:1-15",
+   "LUK 3:1-4:30",
+   "JHN 1:19-4:54"
+  ],
+  "date": "c. AD 27–28",
+  "soon": true
+ },
+ {
+  "id": "galilee",
+  "title": "Ministry in Galilee",
+  "refs": [
+   "MAT 4:18-14:36",
+   "MRK 1:16-6:56",
+   "LUK 4:31-9:17",
+   "JHN 5:1-6:71"
+  ],
+  "date": "c. AD 28–29",
+  "soon": true
+ },
+ {
+  "id": "north",
+  "title": "Beyond Galilee",
+  "refs": [
+   "MAT 15:1-18:35",
+   "MRK 7:1-9:50",
+   "LUK 9:18-50"
+  ],
+  "date": "c. AD 29",
+  "soon": true
+ },
+ {
+  "id": "road",
+  "title": "The road to Jerusalem",
+  "refs": [
+   "LUK 9:51-19:27",
+   "JHN 7:1-11:57",
+   "MAT 19:1-20:34",
+   "MRK 10:1-52"
+  ],
+  "date": "c. AD 29–30",
+  "soon": true
+ },
+ {
+  "id": "passion",
+  "title": "Passion week in Jerusalem",
+  "refs": [
+   "MAT 21:1-27:66",
+   "MRK 11:1-15:47",
+   "LUK 19:28-23:56",
+   "JHN 12:1-19:42"
+  ],
+  "date": "c. AD 30",
+  "soon": true
+ },
+ {
+  "id": "risen",
+  "title": "Risen, and the ascension",
+  "refs": [
+   "MAT 28:1-20",
+   "MRK 16:1-20",
+   "LUK 24:1-53",
+   "JHN 20:1-21:25",
+   "ACT 1:1-12"
+  ],
+  "date": "c. AD 30",
+  "soon": true
+ }
+]

@@ -1,0 +1,49 @@
+{
+ "naz": {
+  "en": "Nazareth",
+  "ar": "الناصرة",
+  "mod": "Nazareth, Israel",
+  "modAr": "الناصرة، إسرائيل",
+  "lon": 35.297,
+  "lat": 32.702,
+  "pos": "r"
+ },
+ "jud": {
+  "en": "Hill country of Judea",
+  "ar": "جبال اليهودية",
+  "mod": "Judean hills; tradition: Ein Karem",
+  "modAr": "جبال اليهودية؛ التقليد: عين كارم",
+  "lon": 34.98,
+  "lat": 31.58,
+  "pos": "l",
+  "region": true
+ },
+ "bet": {
+  "en": "Bethlehem",
+  "ar": "بيت لحم",
+  "mod": "Bethlehem, West Bank",
+  "modAr": "بيت لحم، الضفة الغربية",
+  "lon": 35.2003,
+  "lat": 31.7043,
+  "pos": "b"
+ },
+ "tem": {
+  "en": "The temple",
+  "ar": "الهيكل",
+  "mod": "Jerusalem: Temple Mount, Old City",
+  "modAr": "أورشليم: ساحة الحرم، القدس القديمة",
+  "lon": 35.2354,
+  "lat": 31.7781,
+  "pos": "r"
+ },
+ "egy": {
+  "en": "Egypt",
+  "ar": "مصر",
+  "mod": "Egypt (the text does not say where)",
+  "modAr": "مصر (النص مش بيقول فين)",
+  "lon": 31.2,
+  "lat": 30.5,
+  "pos": "r",
+  "region": true
+ }
+}

@@ -1,6 +1,6 @@
 /* English interface strings for Paul's Journeys. */
 const EN={
- brand:"Paul’s Journeys",eyebrow:"Bible study · Acts and Paul’s letters",
+ docTitle:"Paul’s Journeys: An Animated Map of Acts",brand:"Paul’s Journeys",eyebrow:"Bible study · Acts and Paul’s letters",
  terrain:"Terrain",clean:"Clean",dark:"Dark",light:"Light",langBtn:"عربي",
  play:"Play the journey",pause:"Pause",resume:"Resume",prev:"Previous stop",next:"Next stop",restart:"Start again",
  stop:(i,n)=>`Stop ${i} of ${n}`,start:"Start",soon:"Coming soon",with:"Who travels",

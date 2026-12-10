@@ -1,6 +1,6 @@
 /* Arabic (simple Egyptian) interface strings for Paul's Journeys. Content comes from data/ar-parts.json. */
 const AR={
- brand:"رحلات بولس",eyebrow:"دراسة كتابية · سفر الأعمال ورسايل بولس",
+ docTitle:"رحلات بولس: خريطة متحركة لسفر الأعمال",brand:"رحلات بولس",eyebrow:"دراسة كتابية · سفر الأعمال ورسايل بولس",
  terrain:"تضاريس",clean:"بسيطة",dark:"غامق",light:"فاتح",langBtn:"English",
  play:"شغّل الرحلة",pause:"وقّف",resume:"كمّل",prev:"المحطة اللي فاتت",next:"المحطة الجاية",restart:"من الأول",
  stop:(i,n)=>`المحطة ${i} من ${n}`,start:"البداية",soon:"قريب",with:"مين مسافر",

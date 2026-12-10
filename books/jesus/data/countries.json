@@ -1,0 +1,12 @@
+[
+ {"en": "Israel", "ar": "إسرائيل", "lon": 34.82, "lat": 31.0},
+ {"en": "West Bank", "ar": "الضفة الغربية", "lon": 35.42, "lat": 32.15},
+ {"en": "Jordan", "ar": "الأردن", "lon": 36.4, "lat": 31.1},
+ {"en": "Lebanon", "ar": "لبنان", "lon": 35.75, "lat": 33.82},
+ {"en": "Syria", "ar": "سوريا", "lon": 36.8, "lat": 33.0},
+ {"en": "Egypt", "ar": "مصر", "lon": 30.2, "lat": 29.4},
+ {"en": "Sinai", "ar": "سينا", "lon": 33.8, "lat": 29.8},
+ {"en": "Mediterranean Sea", "ar": "البحر المتوسط", "lon": 32.6, "lat": 32.9, "sea": true},
+ {"en": "Sea of Galilee", "ar": "بحر الجليل", "lon": 35.98, "lat": 32.78, "sea": true},
+ {"en": "Dead Sea", "ar": "البحر الميت", "lon": 35.75, "lat": 31.45, "sea": true}
+]
