@@ -12,9 +12,11 @@ for (const d of fs.readdirSync(path.join(ROOT, "books"))) {
   if (!fs.existsSync(cfgPath)) continue;
   const cfg = JSON.parse(fs.readFileSync(cfgPath, "utf8"));
   for (const c of cfg.commentary || []) {
-    const src = path.join(ROOT, c.source);
-    if (!fs.existsSync(src)) { console.log(`skip ${d}: ${c.source} not found (put your copy there to check quotes)`); continue; }
-    const text = fs.readFileSync(src, "utf8").replace(/\s+/g, " ").toLowerCase();
+    // source may be one file or a list (e.g. the four Gospel commentaries)
+    const srcs = [c.source].flat().map(x => path.join(ROOT, x));
+    const lost = srcs.filter(x => !fs.existsSync(x));
+    if (lost.length) { console.log(`skip ${d}: ${lost.map(x => path.relative(ROOT, x)).join(", ")} not found (put your copy there to check quotes)`); continue; }
+    const text = srcs.map(x => fs.readFileSync(x, "utf8")).join(" ").replace(/\s+/g, " ").toLowerCase();
     const W = JSON.parse(fs.readFileSync(path.join(ROOT, "books", d, c.data), "utf8"));
     const test = (label, s) => {
       for (let part of s.split("…")) {
@@ -29,7 +31,7 @@ for (const d of fs.readdirSync(path.join(ROOT, "books"))) {
       // headings: split "A (1:1) · B: sub" into its heading phrases, dropping verse refs
       w.sec.split("·").forEach(h => h.replace(/\(.*?\)/g, "").split(":").map(x => x.trim()).filter(Boolean).forEach(x => test(id + " heading", x)));
     }
-    for (const [k, ch] of Object.entries(W.ch || {})) test("chapter " + k, ch.en.replace(/[“”]/g, ""));
+    for (const [k, ch] of Object.entries(W.ch || {})) test("chapter " + k, (ch.chk || ch.en).replace(/[“”]/g, "")); // chk: the title as the OCR text breaks it
     if (W.review) { test("review title", W.review.t); test("review quote", W.review.q); W.review.traits.forEach(t => test("trait", t.t)); }
   }
 }

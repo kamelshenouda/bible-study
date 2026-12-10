@@ -1,9 +1,13 @@
-/* Paul's Journeys: animated map of Acts. Data globals: PLACES, COUNTRIES, PARTS, LETTERS, BASE, VD, WB, AR (with AR.parts). */
+/* Map study engine, shared by Paul's Journeys and Jesus' Journeys.
+   Data globals: CFG (src/config.js), PLACES, COUNTRIES, PARTS, BASE, VD, WB, AR (with AR.parts); optional LETTERS (Paul).
+   CFG: key (storage prefix), minW [desktop, mobile] (smallest camera width in degrees), minZoom (smallest view width),
+   gospels (Jesus: the four Gospel book codes, which turns on the harmony / one-Gospel switch and the badges),
+   hours (show short trips in hours). */
 const $=s=>document.querySelector(s);
 const ENV=`<svg class="env" viewBox="0 0 14 10" aria-hidden="true"><rect x=".7" y=".7" width="12.6" height="8.6" rx="1.4"/><path d="M1.2 1.6 7 5.8l5.8-4.2"/></svg>`;
 const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");
 /*@strings*/
-const store={get:k=>{try{return localStorage.getItem("paul-"+k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem("paul-"+k,v)}catch(e){}}};
+const store={get:k=>{try{return localStorage.getItem(CFG.key+"-"+k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(CFG.key+"-"+k,v)}catch(e){}}};
 let lang=store.get("lang")||"en",theme=store.get("theme")||"dark",look=store.get("map")||"terrain";
 let U=EN;
 const isAr=()=>lang==="ar";
@@ -37,25 +41,42 @@ function partL(p){
   return {...p,title:a.title||p.title,date:a.date||p.date,with:a.with||p.with,intro:a.intro||p.intro,
     stops:p.stops&&p.stops.map(s=>({...s,scenes:s.scenes&&s.scenes.map((sc,i)=>({r:sc.r,t:a.stops[s.id][i][0],b:a.stops[s.id][i][1]}))}))};
 }
+/* ---------- Gospels: harmony order, or one Gospel at a time in its own order ---------- */
+const GOS=CFG.gospels||null;
+let view=GOS&&GOS.includes(store.get("view"))?store.get("view"):"all";
+const refsOf=sc=>[sc.r,...(sc.also||[])];
+const tellsIn=(s,g)=>(s.scenes||[]).some(sc=>refsOf(sc).some(r=>r.startsWith(g+" ")));
+const posIn=(s,g)=>{for(const sc of s.scenes||[])for(const r of refsOf(sc))if(r.startsWith(g+" ")){const m=r.match(/ (\d+)(?::(\d+))?/);return +m[1]*1000+(+m[2]||0);}return 1e9;};
+function viewPart(p){
+  if(!GOS||view==="all"||!p.stops)return p;
+  const stops=p.stops.filter(s=>tellsIn(s,view)).sort((a,b)=>posIn(a,view)-posIn(b,view));
+  return {...p,stops:stops.length?stops:null,none:!stops.length};
+}
+function sceneView(P){
+  if(!GOS||view==="all"||!P.stops)return P;
+  return {...P,stops:P.stops.map(s=>({...s,scenes:s.scenes.filter(sc=>refsOf(sc).some(r=>r.startsWith(view+" ")))}))};
+}
 const pname=id=>isAr()?PLACES[id].ar:PLACES[id].en;
 const pmod=id=>isAr()?PLACES[id].modAr:PLACES[id].mod;
 
 /* ---------- state ---------- */
-let part=PARTS.find(p=>p.id===store.get("part")&&!p.soon)||PARTS[0],P=partL(part),cur=0,playing=false,timer=null,started=false;
+let base=PARTS.find(p=>p.id===store.get("part")&&!p.soon)||PARTS[0],part=viewPart(base),P=sceneView(partL(part)),cur=0,playing=false,timer=null,started=false;
 let vb={x:28,y:-42,w:10,h:6},anim=null;
 
 /* ---------- map ---------- */
 const svg=$("#map"),pinsEl=$("#pins"),box=$("#mapbox");
-const R=BASE.relief;
+/* relief: one image (Paul) or layers from coarse to fine (Jesus: the region, the hill country, Jerusalem) */
+const LAYERS=BASE.layers||[{name:"relief",...BASE.relief}],R=LAYERS[0];
 svg.innerHTML=`<defs><linearGradient id="rg" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#7AF5E6"/><stop offset=".5" stop-color="#2EA8F5"/><stop offset="1" stop-color="#3D6CF2"/></linearGradient></defs>
-<image id="relief" x="${R.x0}" y="${R.y0}" width="${R.x1-R.x0}" height="${R.y1-R.y0}" preserveAspectRatio="none"/>
+<g id="relief">${LAYERS.map(L=>`<image data-n="${L.name}" x="${L.x0}" y="${L.y0}" width="${L.x1-L.x0}" height="${L.y1-L.y0}" preserveAspectRatio="none"/>`).join("")}</g>
 <path id="land" d="${BASE.countries.map(c=>c.d).join("")}"/>
+${BASE.lakes?`<path id="lakes" d="${BASE.lakes}"/>`:""}${BASE.rivers?`<path id="rivers" d="${BASE.rivers}"/>`:""}
 <g id="routes"></g>`;
-const routesEl=$("#routes"),land=$("#land"),reliefEl=$("#relief");
+const routesEl=$("#routes"),land=$("#land"),lakesEl=$("#lakes"),riversEl=$("#rivers");
 let LEGS=[];
 function legPath(a,b,flip){
   const [x1,y1]=XY(a),[x2,y2]=XY(b),dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy)||1;
-  const k=Math.max(L*.13,flip?.16:.05)*(flip?1:-1);
+  const k=Math.max(L*.13,(flip?.16:.05)*(CFG.arc||1))*(flip?1:-1);
   const mx=(x1+x2)/2-dy/L*k,my2=(y1+y2)/2+dx/L*k;
   return `M${x1.toFixed(3)},${y1.toFixed(3)} Q${mx.toFixed(3)},${my2.toFixed(3)} ${x2.toFixed(3)},${y2.toFixed(3)}`;
 }
@@ -90,6 +111,7 @@ function strokes(){
     if(!l.shown){l.el.style.strokeDasharray=l.L+"px "+l.L+"px";l.el.style.strokeDashoffset=l.L+"px";}
     else if(l.done){l.el.style.strokeDasharray=l.by==="sea"?`${7*u}px ${6*u}px`:l.by==="unk"?`${.01*u}px ${7*u}px`:"none";l.el.style.strokeDashoffset="0px";}}
   land.style.strokeWidth=.8*u+"px";
+  if(lakesEl)lakesEl.style.strokeWidth=.8*u+"px";if(riversEl)riversEl.style.strokeWidth=1.2*u+"px";
 }
 /* pins and country labels */
 let PINS=[];
@@ -104,17 +126,18 @@ function buildPins(){
     const lt=part.stops?part.stops.flatMap((s,k)=>s.p===id?(s.letters||[]).map(b=>[k,b]):[]):[];
     d.innerHTML=`<i></i><div class="pl ${p.pos||"r"}"><b>${esc(pname(id))}</b><span>${esc(pmod(id))}${p.ctx&&!ids.includes(id)?" · "+U.ctx:""}</span>${lt.length?`<em class="lt"></em>`:""}</div>`;
     if(ids.includes(id))d.addEventListener("click",()=>{const n=part.stops.findIndex((s,i)=>i>cur&&s.p===id&&!s.via);go(n>=0?n:part.stops.findIndex(s=>s.p===id),true);});
-    pinsEl.appendChild(d);PINS.push({el:d,xy:XY(id),id,lt});
+    if(p.near)d.classList.add("near");pinsEl.appendChild(d);PINS.push({el:d,xy:XY(id),id,lt,near:p.near});
   }
 }
 function place(){
   const W=box.clientWidth,H=box.clientHeight;
   svg.setAttribute("viewBox",`${vb.x} ${vb.y} ${vb.w} ${vb.h}`);
-  for(const p of PINS){const x=(p.xy[0]-vb.x)/vb.w*W,y=(p.xy[1]-vb.y)/vb.h*H;p.el.style.transform=(p.el.classList.contains("cty")?`translate(${x}px,${y}px) translate(-50%,-50%)`:`translate(${x}px,${y}px)`);}
+  const close=vb.w<(CFG.nearW||0);
+  for(const p of PINS){if(p.near)p.el.classList.toggle("show",close);const x=(p.xy[0]-vb.x)/vb.w*W,y=(p.xy[1]-vb.y)/vb.h*H;p.el.style.transform=(p.el.classList.contains("cty")?`translate(${x}px,${y}px) translate(-50%,-50%)`:`translate(${x}px,${y}px)`);}
   strokes();
 }
 function pinState(){
-  const visited=new Set(part.stops?part.stops.slice(0,cur+1).map(s=>s.p):[]);
+  const visited=new Set(part.stops?part.stops.slice(0,cur+1).map(s=>s.p):[]);if(!part.stops)return;
   const now=part.stops&&part.stops[cur].p;
   for(const p of PINS){if(!p.id)continue;
     if(p.lt&&p.lt.length){const e=p.el.querySelector(".lt"),ls=p.lt.filter(x=>x[0]<=cur).map(x=>esc(U.books[x[1]]));e.innerHTML=ls.length?ENV+ls.join(" · "):"";}
@@ -129,7 +152,7 @@ function target(ids){
   const pts=ids.map(XY),xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]);
   let x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
   const aw=Math.max(W-av.l-av.r,120),ah=Math.max(H-av.t-av.b,120);
-  const minW=d?6:3.6;
+  const mw=part.minW||CFG.minW||[6,3.6],minW=d?mw[0]:mw[1];
   let bw=Math.max(x1-x0,minW),bh=Math.max(y1-y0,minW*ah/aw);
   bw*=1.25;bh*=1.25;
   const s=Math.min(aw/bw,ah/bh),cx=(x0+x1)/2,cy=(y0+y1)/2;
@@ -155,13 +178,16 @@ const overview=()=>target(part.stops.map(s=>s.p));
 /* ---------- card, controls, head ---------- */
 function head(){
   const r=P.refs.map(c=>`<span class="nw">${ref(c).label}</span>`).join(isAr()?"، ":", ");
-  $("#head").innerHTML=`<div class="label">${U.eyebrow}</div><h1>${esc(P.title)}</h1><div class="sub">${r} · <span title="${esc(U.dateNote)}">${esc(P.date)}</span></div>${P.with?`<div class="with">${esc(P.with)}</div>`:""}${part.recon?`<div class="with"><span class="chip rc">${U.reconChip}</span></div>`:""}`;
+  $("#head").innerHTML=`<div class="label">${U.eyebrow}</div><h1>${esc(P.title)}</h1><div class="sub">${r} · <span title="${esc(U.dateNote)}">${esc(P.date)}</span></div>${P.with?`<div class="with">${esc(P.with)}</div>`:""}${part.recon?`<div class="with"><span class="chip rc">${U.reconChip}</span></div>`:""}${GOS&&view!=="all"?`<div class="with"><span class="chip rc">${U.following(view)}</span></div>`:""}`;
 }
 /* travel estimate (outside the Scripture text): on foot 20-30 km a day, by ship 80-150 km a day */
 function hav(a,b){const A=PLACES[a],B=PLACES[b],r=Math.PI/180,dl=(B.lat-A.lat)*r,dn=(B.lon-A.lon)*r;
   const h=Math.sin(dl/2)**2+Math.cos(A.lat*r)*Math.cos(B.lat*r)*Math.sin(dn/2)**2;return 12742*Math.asin(Math.sqrt(h));}
 function trip(a,b,by){
   const km=hav(a,b)*(by==="sea"?1.1:1.2),r10=Math.max(10,Math.round(km/10)*10);
+  if(CFG.hours&&km<=CFG.hours){ /* short trips in hours: 4-5 km an hour on foot, 4-8 by boat on the lake */
+    const [f,sl]=by==="sea"?[8,4]:[5,4],lo=Math.max(1,Math.round(km/f)),hi=Math.max(lo,Math.ceil(km/sl));
+    return {km:Math.max(1,Math.round(km)),hrs:lo===hi?`${lo}`:`${lo}–${hi}`,oneH:hi===1};}
   const [fast,slow]=by==="sea"?[150,80]:[30,20];
   const lo=Math.max(1,Math.round(km/fast)),hi=Math.max(lo,Math.ceil(km/slow));
   return {km:r10,days:lo===hi?`${lo}`:`${lo}–${hi}`,one:hi===1};
@@ -179,11 +205,12 @@ function card(){
     else{const t=trip(prev.p,s.p,s.by);
       tr=`<div class="trip"><span class="chip">${s.by==="sea"?U.bySea:U.byLand}</span> ${U.tripTxt(t,s.by)} <span class="est" tabindex="0" title="${esc(U.estNote)}">${U.est}</span></div>`;}
   }
-  let h=`<div class="fade"><div class="label">${cur===0?U.start:U.stop(cur+1,n)}</div><h2>${title}</h2><div class="mod">${sub}</div>${tr}${whenHTML(part.stops[cur])}</div>`;
+  let h=`<div class="fade"><div class="label">${cur===0?U.start:U.stop(cur+1,n)}</div><h2>${title}</h2><div class="mod">${sub}</div>${badges(s)}${tr}${whenHTML(part.stops[cur])}</div>`;
   if(s.via)h+=`<p class="fade sref" style="margin-top:12px">${U.via}</p>`;
   if(part.recon)h+=`<p class="fade recon">${esc(U.recon)}</p>`;
   for(const sc of s.scenes||[])h+=`<div class="fade"><h3>${esc(sc.t)}</h3>${sceneRef(sc.r)}<ul>${sc.b.map(b=>`<li>${esc(b)}</li>`).join("")}</ul></div>`;
   if(s.letters)h+=`<div class="fade">${lettersHTML(s.letters)}</div>`;
+  if(s.diff||s.out)h+=`<div class="fade">${diffHTML(s)}</div>`;
   h+=`<div class="fade"><button class="pill det" id="det">${U.details}</button></div>`;
   $("#card").innerHTML=h;$("#card").scrollTop=0;
   $("#det").onclick=()=>toStory(artFor(cur));
@@ -207,6 +234,7 @@ function toStory(i){
   el.classList.remove("flash");void el.offsetWidth;el.classList.add("flash");
 }
 function ctrl(){
+  if(!P.stops)return;
   const n=P.stops.length;
   $("#ctrl").innerHTML=`<button class="pill ic" id="prev" aria-label="${U.prev}" ${cur<=0?"disabled":""}>${isAr()?"→":"←"}</button>
   <button class="pill solid" id="play">${playing?U.pause:(cur>=n-1?U.restart:(started&&cur>0?U.resume:U.play))}</button>
@@ -249,10 +277,36 @@ $("#card").addEventListener("mouseenter",()=>hold=true);$("#card").addEventListe
 
 /* ---------- parts ---------- */
 function parts(){
-  $("#parts").innerHTML=PARTS.map(p=>{const l=partL(p);return `<button role="tab" data-id="${p.id}" aria-selected="${p.id===part.id}" ${p.soon?"disabled":""}>${esc(l.title)}${p.soon?`<small>${U.soon}</small>`:""}</button>`;}).join("");
+  $("#parts").innerHTML=PARTS.map(p=>{const l=partL(p),dim=GOS&&view!=="all"&&p.stops&&!p.stops.some(s=>tellsIn(s,view));return `<button role="tab" data-id="${p.id}" aria-selected="${p.id===base.id}" ${p.soon?"disabled":""} class="${dim?"dim":""}">${esc(l.title)}${p.soon?`<small>${U.soon}</small>`:""}</button>`;}).join("");
   $("#parts").onclick=e=>{const b=e.target.closest("button[data-id]");if(b&&!b.disabled)selectPart(b.dataset.id);};
 }
-function selectPart(id){stop();part=PARTS.find(p=>p.id===id);store.set("part",id);P=partL(part);cur=0;render(true);}
+function selectPart(id){stop();base=PARTS.find(p=>p.id===id);store.set("part",id);cur=0;relocal();render(true);}
+function relocal(){part=viewPart(base);P=sceneView(partL(part));}
+function setView(g){if(g===view)return;stop();view=g;store.set("view",g);cur=0;relocal();render(true);}
+/* the four Gospel buttons, and which Gospels tell a stop (badges; a filled badge switches to that Gospel) */
+function gviewUI(){
+  const el=$("#gview");if(!el)return;
+  if(!GOS){el.remove();return;}
+  el.innerHTML=`<span class="label">${U.follow}</span><div class="seg" role="group">${["all",...GOS].map(g=>`<button data-g="${g}" aria-pressed="${view===g}">${g==="all"?U.harmony:U.gName[g]}</button>`).join("")}</div>`;
+  el.onclick=e=>{const b=e.target.closest("[data-g]");if(b)setView(b.dataset.g);};
+}
+function badges(s){
+  if(!GOS)return "";
+  return `<div class="gbs">${GOS.map(g=>{const rs=(s.scenes||[]).flatMap(refsOf).filter(r=>r.startsWith(g+" "));
+    return rs.length?`<button class="gb on${view===g?" cur":""}" data-g="${g}" title="${esc(rs.map(r=>ref(r).plain).join(", "))}">${U.gAbbr[g]}</button>`:`<span class="gb" title="${esc(U.notIn(g))}">${U.gAbbr[g]}</span>`;}).join("")}</div>`;
+}
+document.addEventListener("click",e=>{const b=e.target.closest(".gb.on[data-g]");if(b){setView(b.dataset.g===view?"all":b.dataset.g);}});
+/* where the Gospels differ: both accounts, with their references */
+function diffHTML(s){
+  const out=s.out?`<div class="diff out"><div class="label">${U.outside}</div><p>${esc(isAr()?s.out.tAr:s.out.t)}</p></div>`:"";
+  if(!s.diff)return out;
+  return out+s.diff.map(d=>`<div class="diff"><div class="label">${U.differ}</div><p>${esc(isAr()?d.tAr:d.t)}</p><p class="sref">${d.refs.map(c=>{const r=ref(c);return `<span class="nw">${r.label} · <a href="${r.nlt}" target="_blank" rel="noopener" data-nlt="${c}">NLT</a> · <a href="${r.avd}" target="_blank" rel="noopener" data-avd="${c}">AVD</a></span>`;}).join(" &nbsp;|&nbsp; ")}</p></div>`).join("");
+}
+/* a part this Gospel does not tell */
+function noneHTML(){
+  const n=base.none&&base.none[view];
+  return `<p>${esc(U.noneIn(view))}</p>${n?`<p class="sub2">${esc(isAr()?n.tAr:n.t)}</p>${n.r?sceneRef(n.r):""}`:""}<button class="pill det" data-g="all" id="toall">${U.showAll}</button>`;
+}
 
 /* ---------- story list ---------- */
 const closed=new Set();
@@ -267,12 +321,13 @@ function story(){
   items.forEach(({s,i},k)=>{
     const w=WB.m[s.id];
     const op=!closed.has(s.id);
-    h+=`<article class="st${op?"":" shut"}" data-i="${i}" data-id="${s.id}"><span class="n num">${k+1}</span><div class="top"><button class="tog" aria-expanded="${op}" aria-label="${op?U.collapse:U.expand}"><span class="chev" aria-hidden="true"></span><h3>${esc(pname(s.p))}</h3></button><span class="mod">${esc(pmod(s.p))}</span><button class="go" data-go="${i}">${U.showMap}</button></div><div class="body">${whenHTML(part.stops[i])}`;
+    h+=`<article class="st${op?"":" shut"}" data-i="${i}" data-id="${s.id}"><span class="n num">${k+1}</span><div class="top"><button class="tog" aria-expanded="${op}" aria-label="${op?U.collapse:U.expand}"><span class="chev" aria-hidden="true"></span><h3>${esc(pname(s.p))}</h3></button><span class="mod">${esc(pmod(s.p))}</span><button class="go" data-go="${i}">${U.showMap}</button></div><div class="body">${badges(s)}${whenHTML(part.stops[i])}`;
     for(const sc of s.scenes)h+=`<div class="sc"><h4>${esc(sc.t)}</h4>${sceneRef(sc.r)}<ul>${sc.b.map(b=>`<li>${esc(b)}</li>`).join("")}</ul></div>`;
     if(s.letters)h+=lettersHTML(s.letters);
+    h+=diffHTML(s);
     if(w){h+=`<details class="wb"><summary>${U.wb}</summary>`;
       for(const x of [w].flat()){const ch=WB.ch[x.ch||part.id];h+=wbHTML(x,ch);}
-      h+=`<p class="wbnote">${esc(U.wbNote(WB.src))}</p></details>`;}
+      h+=`<p class="wbnote">${esc(U.wbNote(isAr()&&WB.srcAr||WB.src))}</p></details>`;}
     h+=`</div></article>`;
   });
   $("#story").innerHTML=h+"</div>";
@@ -325,22 +380,29 @@ addEventListener("scroll",hidePop,{passive:true});
 /* ---------- settings ---------- */
 function settings(){
   document.documentElement.lang=lang;document.documentElement.dir=isAr()?"rtl":"ltr";
-  document.documentElement.dataset.theme=theme;document.documentElement.dataset.map=look;
-  reliefEl.setAttribute("href",theme==="dark"?"relief-dark.webp":"relief-light.webp");
+  document.documentElement.dataset.theme=theme;document.documentElement.classList.toggle("modnow",!!CFG.modNow);document.documentElement.dataset.map=look;
+  document.querySelectorAll("#relief image").forEach(im=>im.setAttribute("href",`${im.dataset.n}-${theme}.webp`));
   $("#brand").textContent=U.brand;$("#lang").textContent=U.langBtn;
   $("#theme").textContent=theme==="dark"?U.light:U.dark;
   $("#s-terrain").textContent=U.terrain;$("#s-clean").textContent=U.clean;
   $("#s-terrain").setAttribute("aria-pressed",look==="terrain");$("#s-clean").setAttribute("aria-pressed",look==="clean");
   zoomUI();$("#foot").innerHTML=`<p>${esc(U.foot)}</p><p>${esc(U.dateNote)}</p><p><a href="/">${U.home}</a></p>`;
-  document.title=isAr()?"رحلات بولس: خريطة متحركة لسفر الأعمال":"Paul’s Journeys: An Animated Map of Acts";
+  document.title=U.docTitle;
 }
-$("#lang").onclick=()=>{lang=isAr()?"en":"ar";U=isAr()?AR:EN;store.set("lang",lang);P=partL(part);render(false);};
+$("#lang").onclick=()=>{lang=isAr()?"en":"ar";U=isAr()?AR:EN;store.set("lang",lang);relocal();render(false);};
 $("#theme").onclick=()=>{theme=theme==="dark"?"light":"dark";store.set("theme",theme);settings();};
 $("#s-terrain").onclick=()=>{look="terrain";store.set("map",look);settings();};
 $("#s-clean").onclick=()=>{look="clean";store.set("map",look);settings();};
 
 function render(intro){
-  settings();buildRoutes();buildPins();head();parts();story();
+  settings();buildRoutes();buildPins();head();parts();gviewUI();
+  if(!part.stops){ /* this Gospel does not tell this part */
+    $("#card").innerHTML=`<div class="fade"><div class="label">${U.gName[view]}</div><h2>${esc(P.title)}</h2>${noneHTML()}</div>`;
+    $("#ctrl").innerHTML="";$("#story").innerHTML=`<p class="intro">${esc(P.intro||"")}</p><div class="none">${noneHTML()}</div>`;
+    document.querySelectorAll("#toall").forEach(b=>b.onclick=()=>setView("all"));
+    const ids=base.stops.map(s=>s.p);fly(target(ids),0);pinState();return;
+  }
+  story();
   if(intro&&!RM){
     vb=overview();place();showLegs(0,false);pinState();card();ctrl();
     setTimeout(()=>go(0,true),700);
@@ -351,7 +413,7 @@ function render(intro){
 /* ---------- free map: drag to pan, wheel or pinch to zoom, + / − / fit ---------- */
 const W0=R.x1-R.x0;
 function clampVB(){
-  const ar=vb.h/vb.w,w=Math.min(Math.max(vb.w,1.1),W0);const k=w/vb.w;
+  const ar=vb.h/vb.w,w=Math.min(Math.max(vb.w,CFG.minZoom||1.1),W0);const k=w/vb.w;
   const cx=vb.x+vb.w/2,cy=vb.y+vb.h/2;vb={w,h:w*ar,x:cx-w/2,y:cy-w*ar/2};
   const mx=vb.x+vb.w/2,my2=vb.y+vb.h/2;
   vb.x+=Math.min(Math.max(mx,R.x0),R.x1)-mx;vb.y+=Math.min(Math.max(my2,R.y0),R.y1)-my2;

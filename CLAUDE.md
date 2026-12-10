@@ -41,13 +41,14 @@ books/<slug>/          one folder per study
   NOTES.md             decisions specific to this book
 hub/                   the home page (index.html) and upcoming.json (studies being planned)
 shared/bible/          the whole Smith & Van Dyke Arabic Bible (public domain)
+shared/map/            the animated-map engine (app.js, style.css) used by Paul and Jesus; each book's src/config.js sets it up
 tools/                 build.mjs, avd.mjs (verse lookup), verses.mjs (tooltip verses for a book), check-quotes.mjs, basemap.mjs + relief.py (map data for map studies)
 tests/smoke.py         browser test: every page in EN/AR, dark/light, desktop/mobile, no errors
 commentary/            your copies of commentary books (gitignored, never commit)
 dist/                  build output (gitignored; Vercel builds it)
 ```
 
-Each book can have its own kind of page (C2): Daniel is a timeline, and Paul's journeys is an animated map (its images go in `books/paul/assets/` and are listed under `page.assets` in `book.json`, which the build copies next to the page). When a second book needs something Daniel already has (verse tooltips, the Arabic switch, the theme toggle, story mode), move that piece into `shared/` and have both books use it. Don't copy it. Pull it out when the second book actually needs it, not in advance.
+Each book can have its own kind of page (C2): Daniel is a timeline, and Paul's and Jesus' journeys are animated maps on the shared engine in `shared/map/` (its images go in `books/paul/assets/` and are listed under `page.assets` in `book.json`, which the build copies next to the page). When a second book needs something Daniel already has (verse tooltips, the Arabic switch, the theme toggle, story mode), move that piece into `shared/` and have both books use it. Don't copy it. Pull it out when the second book actually needs it, not in advance.
 
 ## Build, test, deploy
 

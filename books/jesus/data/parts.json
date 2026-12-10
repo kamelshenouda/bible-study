@@ -1,0 +1,2750 @@
+[
+ {
+  "id": "birth",
+  "title": "Birth and childhood",
+  "refs": [
+   "MAT 1:18-2:23",
+   "LUK 1:26-2:52"
+  ],
+  "date": "c. 6 BC – AD 8",
+  "with": "Mary and Joseph, with the child Jesus",
+  "intro": "Only Matthew and Luke tell how Jesus came into the world, and each tells it from a different side: Luke from Mary, Matthew from Joseph. From Nazareth to Bethlehem, to the temple, to Egypt and back, and to the temple again at twelve.",
+  "none": {
+   "MRK": {
+    "t": "Mark begins with John the Baptist in the wilderness and Jesus as a grown man. He does not tell the birth.",
+    "tAr": "مرقس بيبدأ بيوحنا المعمدان في البرية ويسوع وهو راجل كبير. مش بيحكي الميلاد.",
+    "r": "MRK 1:1-9"
+   },
+   "JHN": {
+    "t": "John begins before the birth, before time itself: the Word was with God and was God, and the Word became flesh and lived among us.",
+    "tAr": "يوحنا بيبدأ قبل الميلاد، قبل الزمن نفسه: الكلمة كان عند الله وكان الكلمة الله، والكلمة صار جسد وحلّ بينّا.",
+    "r": "JHN 1:1-14"
+   }
+  },
+  "stops": [
+   {
+    "id": "naz1",
+    "p": "naz",
+    "scenes": [
+     {
+      "t": "The angel Gabriel",
+      "r": "LUK 1:26-38",
+      "b": [
+       "In the sixth month of Elizabeth’s pregnancy, God sends the angel Gabriel to Nazareth, a town in Galilee, to a virgin named Mary, engaged to Joseph, a descendant of David.",
+       "Greetings, favoured woman! The Lord is with you. Mary is confused and disturbed, wondering what this greeting means.",
+       "Don’t be afraid, Mary. You will conceive and give birth to a son, and you will name him Jesus. He will be called the Son of the Most High, and his Kingdom will never end.",
+       "Mary asks: how can this happen, since I am a virgin? The Holy Spirit will come upon you, the angel says, so the baby will be holy, the Son of God.",
+       "Your relative Elizabeth, who was called barren, is now in her sixth month. Nothing is impossible with God.",
+       "Mary answers: I am the Lord’s servant. May everything you have said about me come true. And the angel leaves her."
+      ]
+     }
+    ],
+    "when": {
+     "y": "7–5 BC",
+     "t": "in the sixth month of Elizabeth’s pregnancy",
+     "tAr": "في الشهر السادس من حَبَل أليصابات",
+     "r": "LUK 1:26"
+    }
+   },
+   {
+    "id": "jud1",
+    "p": "jud",
+    "by": "land",
+    "scenes": [
+     {
+      "t": "Mary visits Elizabeth",
+      "r": "LUK 1:39-45",
+      "b": [
+       "Mary hurries to a town in the hill country of Judea, to Zechariah’s house, and greets Elizabeth.",
+       "At the sound of her greeting, Elizabeth’s child leaps within her, and Elizabeth is filled with the Holy Spirit.",
+       "She cries out: God has blessed you above all women, and your child is blessed. Why am I so honoured, that the mother of my Lord should visit me?"
+      ]
+     },
+     {
+      "t": "Mary’s song",
+      "r": "LUK 1:46-56",
+      "b": [
+       "Mary says: my soul praises the Lord, and my spirit rejoices in God my Saviour, for he took notice of his lowly servant.",
+       "He has brought down princes from their thrones and exalted the humble; he has filled the hungry and sent the rich away with empty hands, as he promised Abraham.",
+       "Mary stays with Elizabeth about three months, then goes back to her own home."
+      ]
+     },
+     {
+      "t": "John is born",
+      "r": "LUK 1:57-80",
+      "b": [
+       "Elizabeth gives birth to a son. On the eighth day the relatives want to name him Zechariah, after his father.",
+       "Elizabeth says no, his name is John. Zechariah, still unable to speak, writes on a tablet: his name is John. At once he can speak again, and he praises God.",
+       "Filled with the Holy Spirit, Zechariah prophesies: God has visited his people and raised up a mighty Saviour from the house of David; and you, my child, will be called the prophet of the Most High.",
+       "The child grows and becomes strong in spirit, and lives in the wilderness until he appears publicly to Israel."
+      ]
+     }
+    ],
+    "when": {
+     "y": "7–5 BC",
+     "t": "Mary stays about three months",
+     "tAr": "مريم قعدت حوالي تلات شهور",
+     "r": "LUK 1:56"
+    }
+   },
+   {
+    "id": "naz2",
+    "p": "naz",
+    "by": "land",
+    "scenes": [
+     {
+      "t": "Joseph’s dream",
+      "r": "MAT 1:18-24",
+      "b": [
+       "Mary is engaged to Joseph, but before the marriage takes place she is found to be pregnant through the Holy Spirit.",
+       "Joseph, a righteous man, does not want to disgrace her publicly, so he decides to break the engagement quietly.",
+       "An angel of the Lord appears to him in a dream: Joseph, son of David, do not be afraid to take Mary as your wife. The child within her was conceived by the Holy Spirit.",
+       "She will have a son, and you are to name him Jesus, for he will save his people from their sins.",
+       "All this fulfils the prophet’s words: the virgin will conceive a child, and they will call him Immanuel, which means God is with us.",
+       "When Joseph wakes up, he does as the angel commanded and takes Mary as his wife.",
+       "Matthew does not name the town here; Luke says Joseph and Mary lived in Nazareth (Luke 1:26–27; 2:4)."
+      ]
+     }
+    ],
+    "when": {
+     "y": "6–5 BC"
+    }
+   },
+   {
+    "id": "bet1",
+    "p": "bet",
+    "by": "land",
+    "scenes": [
+     {
+      "t": "The census",
+      "r": "LUK 2:1-5",
+      "b": [
+       "Caesar Augustus decrees that a census be taken throughout the Roman Empire, the first while Quirinius is governor of Syria.",
+       "Because Joseph is a descendant of David, he goes up from Nazareth in Galilee to Bethlehem in Judea, David’s town, to register with Mary, who is now expecting her child."
+      ]
+     },
+     {
+      "t": "No room",
+      "r": "LUK 2:6-7",
+      "b": [
+       "While they are there, the time comes for her baby to be born. She gives birth to her firstborn son.",
+       "She wraps him snugly in strips of cloth and lays him in a manger, because there is no room for them in the inn."
+      ]
+     },
+     {
+      "t": "He named him Jesus",
+      "r": "MAT 1:25",
+      "b": [
+       "Joseph does not have sexual relations with Mary until her son is born, and he names him Jesus."
+      ]
+     },
+     {
+      "t": "The shepherds",
+      "r": "LUK 2:8-20",
+      "b": [
+       "Shepherds are staying in the fields nearby, guarding their flocks at night. An angel of the Lord appears, and the glory of the Lord shines around them.",
+       "Don’t be afraid! I bring you good news that will bring great joy to all people. The Saviour, Christ the Lord, has been born today in the city of David.",
+       "You will recognise him by this sign: a baby wrapped in strips of cloth, lying in a manger.",
+       "A vast host of heaven joins the angel, praising God: Glory to God in highest heaven, and peace on earth to those with whom God is pleased.",
+       "The shepherds hurry to Bethlehem and find Mary, Joseph and the baby in the manger, then tell everyone what they were told about this child.",
+       "Mary keeps all these things in her heart and thinks about them often."
+      ]
+     },
+     {
+      "t": "Named on the eighth day",
+      "r": "LUK 2:21",
+      "b": [
+       "Eight days later, when the baby is circumcised, he is named Jesus, the name the angel gave him before he was conceived."
+      ]
+     }
+    ],
+    "when": {
+     "y": "6–4 BC",
+     "t": "while Quirinius was governor of Syria; named on the eighth day",
+     "tAr": "وكيرينيوس والي سوريا؛ واتسمّى في اليوم التامن",
+     "r": "LUK 2:2"
+    }
+   },
+   {
+    "id": "tem1",
+    "p": "tem",
+    "by": "land",
+    "scenes": [
+     {
+      "t": "Presented to the Lord",
+      "r": "LUK 2:22-24",
+      "b": [
+       "When the time of purification required by the law of Moses is over, his parents take him to Jerusalem to present him to the Lord.",
+       "The law says every firstborn son must be dedicated to the Lord, and they offer the sacrifice the law allows: a pair of turtledoves or two young pigeons."
+      ]
+     },
+     {
+      "t": "Simeon",
+      "r": "LUK 2:25-35",
+      "b": [
+       "A righteous and devout man named Simeon is waiting for the Messiah to come and rescue Israel. The Holy Spirit has told him he will not die before he sees the Lord’s Messiah.",
+       "Led by the Spirit, he goes into the temple, takes the child in his arms and praises God: Sovereign Lord, now let your servant die in peace, for I have seen your salvation.",
+       "He is a light to reveal God to the nations, and the glory of your people Israel.",
+       "Simeon tells Mary: this child is destined to cause many in Israel to fall and many to rise, and a sword will pierce your very soul."
+      ]
+     },
+     {
+      "t": "Anna",
+      "r": "LUK 2:36-38",
+      "b": [
+       "Anna, a very old prophet who never leaves the temple, worshipping night and day with fasting and prayer, comes up at that moment.",
+       "She begins praising God and talks about the child to everyone who has been waiting for God to rescue Jerusalem."
+      ]
+     }
+    ],
+    "when": {
+     "y": "6–4 BC",
+     "t": "when the time of purification was over",
+     "tAr": "لما أيام التطهير خلصت",
+     "r": "LUK 2:22"
+    }
+   },
+   {
+    "id": "bet2",
+    "p": "bet",
+    "by": "unk",
+    "scenes": [
+     {
+      "t": "Wise men from the east",
+      "r": "MAT 2:1-8",
+      "b": [
+       "Jesus is born in Bethlehem in Judea during the reign of King Herod. Wise men from eastern lands arrive in Jerusalem asking: where is the newborn king of the Jews? We saw his star as it rose, and we have come to worship him.",
+       "King Herod is deeply disturbed, as is everyone in Jerusalem. He calls the leading priests and teachers of the law and asks where the Messiah is to be born.",
+       "In Bethlehem in Judea, they say, for the prophet wrote: you, O Bethlehem, are not least among the ruling cities of Judah, for a ruler will come from you who will be the shepherd for my people Israel.",
+       "Herod secretly learns from the wise men when the star first appeared, then sends them to Bethlehem: search carefully for the child, and when you find him, come back so that I can go and worship him too."
+      ]
+     },
+     {
+      "t": "The star stops over the house",
+      "r": "MAT 2:9-12",
+      "b": [
+       "The star they saw in the east guides them to Bethlehem and stops over the place where the child is. They are filled with joy.",
+       "They enter the house, see the child with his mother Mary, bow down and worship him.",
+       "They open their treasure chests and give him gifts of gold, frankincense and myrrh.",
+       "Warned in a dream not to go back to Herod, they return to their own country by another route."
+      ]
+     }
+    ],
+    "when": {
+     "y": "5–4 BC",
+     "t": "in the days of King Herod; they found the child in a house",
+     "tAr": "في أيام هيرودس الملك؛ لقوا الطفل في بيت",
+     "r": "MAT 2:11"
+    },
+    "diff": [
+     {
+      "t": "Luke says that after the temple visit the family went back to Nazareth in Galilee. Matthew tells of the wise men in Bethlehem and the escape to Egypt, and only then Nazareth. Luke does not mention the wise men or Egypt, and Matthew does not mention the temple visit. Many harmonies place the wise men and Egypt between the temple visit and the return to Nazareth, as here; others think the family went home to Nazareth first and later came back to Bethlehem. Herod’s order for boys two years old and under suggests the wise men came some months after the birth.",
+      "tAr": "لوقا بيقول إن بعد زيارة الهيكل العيلة رجعت الناصرة في الجليل. متى بيحكي عن المجوس في بيت لحم والهروب لمصر، وبعدين بس الناصرة. لوقا مش بيذكر المجوس ولا مصر، ومتى مش بيذكر زيارة الهيكل. ترتيبات كتير بتحط المجوس ومصر بين زيارة الهيكل والرجوع للناصرة، زي هنا؛ وناس تانية شايفة إن العيلة رجعت الناصرة الأول وبعدين رجعت بيت لحم. وأمر هيرودس بقتل الولاد من سنتين ونازل بيلمّح إن المجوس جم بعد الميلاد بكام شهر.",
+      "refs": [
+       "LUK 2:39",
+       "MAT 2:11",
+       "MAT 2:16"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "egy",
+    "p": "egy",
+    "by": "land",
+    "scenes": [
+     {
+      "t": "Escape to Egypt",
+      "r": "MAT 2:13-15",
+      "b": [
+       "After the wise men leave, an angel of the Lord appears to Joseph in a dream: get up, flee to Egypt with the child and his mother, and stay there until I tell you to return, because Herod is going to search for the child to kill him.",
+       "That night Joseph leaves for Egypt with the child and Mary, and they stay there until Herod’s death.",
+       "This fulfils what the Lord had spoken through the prophet: I called my Son out of Egypt."
+      ]
+     },
+     {
+      "t": "Weeping in Ramah",
+      "r": "MAT 2:16-18",
+      "b": [
+       "Herod is furious when he realises the wise men have outwitted him. He sends soldiers to kill all the boys in and around Bethlehem who are two years old and under, based on what the wise men told him.",
+       "This fulfils Jeremiah’s words: a cry is heard in Ramah, weeping and great mourning. Rachel weeps for her children and refuses to be comforted, for they are dead."
+      ]
+     }
+    ],
+    "when": {
+     "y": "5–4 BC",
+     "t": "they stayed until Herod’s death",
+     "tAr": "قعدوا لحد موت هيرودس",
+     "r": "MAT 2:15"
+    },
+    "out": {
+     "t": "Matthew does not say where in Egypt they stayed. The Coptic Church keeps a tradition of the Holy Family’s journey through many places in Egypt, from Sinai and the Delta to Upper Egypt; it is tradition, not the Scripture text.",
+     "tAr": "متى مش بيقول فين في مصر قعدوا. الكنيسة القبطية عندها تقليد عن رحلة العيلة المقدسة في أماكن كتير في مصر، من سينا والدلتا لحد الصعيد؛ ده تقليد، مش نص الكتاب."
+    }
+   },
+   {
+    "id": "naz3",
+    "p": "naz",
+    "by": "land",
+    "scenes": [
+     {
+      "t": "Out of Egypt",
+      "r": "MAT 2:19-23",
+      "b": [
+       "When Herod dies, an angel of the Lord appears in a dream to Joseph in Egypt: get up and take the child and his mother back to the land of Israel, because those who were trying to kill the child are dead.",
+       "Joseph returns, but when he learns that Herod’s son Archelaus is ruling Judea, he is afraid to go there. Warned in a dream, he leaves for the region of Galilee.",
+       "The family lives in a town called Nazareth, fulfilling what the prophets said: he will be called a Nazarene."
+      ]
+     },
+     {
+      "t": "The child grows",
+      "r": "LUK 2:39-40",
+      "b": [
+       "When Jesus’ parents have fulfilled all the requirements of the law of the Lord, they return home to Nazareth in Galilee.",
+       "There the child grows up healthy and strong. He is filled with wisdom, and God’s favour is on him."
+      ]
+     }
+    ],
+    "when": {
+     "y": "4 BC",
+     "t": "when Herod died",
+     "tAr": "لما هيرودس مات",
+     "r": "MAT 2:19"
+    }
+   },
+   {
+    "id": "tem2",
+    "p": "tem",
+    "by": "land",
+    "scenes": [
+     {
+      "t": "Twelve years old at the Passover",
+      "r": "LUK 2:41-45",
+      "b": [
+       "Every year Jesus’ parents go to Jerusalem for the Passover festival. When he is twelve, they attend as usual.",
+       "After the festival, they start home to Nazareth, but Jesus stays behind in Jerusalem. His parents do not miss him at first, thinking he is among the other travellers.",
+       "After a day’s journey they begin looking for him among relatives and friends, and when they cannot find him, they go back to Jerusalem."
+      ]
+     },
+     {
+      "t": "In my Father’s house",
+      "r": "LUK 2:46-50",
+      "b": [
+       "Three days later they find him in the temple, sitting among the religious teachers, listening to them and asking questions. All who hear him are amazed at his understanding and his answers.",
+       "His mother says: Son, why have you done this to us? Your father and I have been frantic, searching for you everywhere.",
+       "Why did you need to search? he asks. Didn’t you know that I must be in my Father’s house?",
+       "But they do not understand what he means."
+      ]
+     }
+    ],
+    "when": {
+     "y": "7–8",
+     "t": "when he was twelve, at Passover; found after three days",
+     "tAr": "لما كان عنده اتناشر سنة، في عيد الفصح؛ لقوه بعد تلات أيام",
+     "r": "LUK 2:42"
+    }
+   },
+   {
+    "id": "naz4",
+    "p": "naz",
+    "by": "land",
+    "scenes": [
+     {
+      "t": "Growing in wisdom",
+      "r": "LUK 2:51-52",
+      "b": [
+       "He returns to Nazareth with them and is obedient to them. His mother stores all these things in her heart.",
+       "Jesus grows in wisdom and in stature, and in favour with God and all the people."
+      ]
+     }
+    ],
+    "when": {
+     "y": "8–27",
+     "t": "until he was about thirty",
+     "tAr": "لحد ما كان عنده حوالي تلاتين سنة",
+     "r": "LUK 3:23"
+    }
+   }
+  ]
+ },
+ {
+  "id": "early",
+  "title": "Baptism and the first year",
+  "refs": [
+   "MAT 3:1-4:17",
+   "MRK 1:1-15",
+   "LUK 3:1-4:31",
+   "JHN 1:19-4:54"
+  ],
+  "date": "c. AD 28–29",
+  "with": "Jesus, then his first disciples",
+  "intro": "John the Baptist prepares the way, and Jesus comes from Nazareth to be baptised. After forty days in the wilderness he gathers his first disciples, turns water into wine at Cana, clears the temple at Passover, talks with a Samaritan woman at Jacob’s well, and is rejected in his home town before making Capernaum his base. Much of this year is told only by John.",
+  "stops": [
+   {
+    "id": "naz5",
+    "p": "naz",
+    "scenes": [
+     {
+      "t": "From Nazareth",
+      "r": "MRK 1:9",
+      "b": [
+       "In those days Jesus comes from Nazareth in Galilee to the Jordan.",
+       "Luke says he is about thirty years old when he begins his ministry."
+      ],
+      "also": [
+       "MAT 3:13",
+       "LUK 3:23"
+      ]
+     }
+    ],
+    "when": {
+     "y": "28",
+     "t": "about thirty years old",
+     "tAr": "حوالي تلاتين سنة",
+     "r": "LUK 3:23"
+    }
+   },
+   {
+    "id": "bap1",
+    "p": "bap",
+    "scenes": [
+     {
+      "t": "A voice in the wilderness",
+      "r": "LUK 3:1-18",
+      "b": [
+       "In the fifteenth year of Tiberius Caesar, the word of God comes to John son of Zechariah in the wilderness.",
+       "He goes through the Jordan valley preaching a baptism of repentance for the forgiveness of sins, as Isaiah wrote: prepare the way for the Lord.",
+       "To the crowds he says: produce fruit that shows you have repented. To tax collectors: collect no more than you are required. To soldiers: don’t extort money.",
+       "One more powerful than I is coming, he says. I baptise you with water; he will baptise you with the Holy Spirit and fire."
+      ],
+      "also": [
+       "MAT 3:1-12",
+       "MRK 1:2-8"
+      ]
+     },
+     {
+      "t": "The baptism of Jesus",
+      "r": "MAT 3:13-17",
+      "b": [
+       "Jesus comes to John to be baptised. John tries to stop him: I am the one who needs to be baptised by you.",
+       "Jesus answers: it should be done, for we must carry out all that God requires. And John agrees.",
+       "As Jesus comes up out of the water, the heavens open and he sees the Spirit of God descending like a dove.",
+       "A voice from heaven says: This is my dearly loved Son, who brings me great joy."
+      ],
+      "also": [
+       "MRK 1:9-11",
+       "LUK 3:21-22"
+      ]
+     }
+    ],
+    "by": "land",
+    "when": {
+     "y": "28–29",
+     "t": "the fifteenth year of Tiberius Caesar",
+     "tAr": "السنة الخمستاشر من طيباريوس قيصر",
+     "r": "LUK 3:1"
+    }
+   },
+   {
+    "id": "wil1",
+    "p": "wil",
+    "scenes": [
+     {
+      "t": "Tempted in the wilderness",
+      "r": "MAT 4:1-11",
+      "b": [
+       "The Spirit leads Jesus into the wilderness to be tempted by the devil. He fasts forty days and forty nights and becomes very hungry.",
+       "The devil says: if you are the Son of God, tell these stones to become bread. Jesus answers: people do not live by bread alone, but by every word that comes from the mouth of God.",
+       "On the highest point of the temple: jump, for the angels will catch you. Jesus says: you must not test the Lord your God.",
+       "On a very high mountain the devil shows him all the kingdoms of the world: all this I will give you if you kneel and worship me.",
+       "Get out of here, Satan! For the Scriptures say: you must worship the Lord your God and serve only him. The devil leaves, and angels come and take care of Jesus."
+      ],
+      "also": [
+       "MRK 1:12-13",
+       "LUK 4:1-13"
+      ]
+     }
+    ],
+    "by": "land",
+    "when": {
+     "y": "28–29",
+     "t": "forty days and forty nights",
+     "tAr": "أربعين يوم وأربعين ليلة",
+     "r": "MAT 4:2"
+    },
+    "diff": [
+     {
+      "t": "Matthew and Luke give the last two temptations in a different order: Matthew has the temple and then the mountain, Luke has the kingdoms and then the temple. Mark tells it in two verses.",
+      "tAr": "متى ولوقا بيحكوا آخر تجربتين بترتيب مختلف: متى الهيكل وبعدين الجبل، ولوقا الممالك وبعدين الهيكل. ومرقس بيحكيها في آيتين.",
+      "refs": [
+       "MAT 4:5-10",
+       "LUK 4:5-12",
+       "MRK 1:12-13"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "bap2",
+    "p": "bap",
+    "scenes": [
+     {
+      "t": "The Lamb of God",
+      "r": "JHN 1:19-34",
+      "b": [
+       "Priests and Levites from Jerusalem ask John who he is. I am not the Messiah, he says. I am a voice shouting in the wilderness: clear the way for the Lord’s coming.",
+       "The next day John sees Jesus coming and says: Look! The Lamb of God who takes away the sin of the world!",
+       "I saw the Holy Spirit descending like a dove from heaven and staying on him. I testify that he is the Chosen One of God."
+      ]
+     },
+     {
+      "t": "Come and see",
+      "r": "JHN 1:35-51",
+      "b": [
+       "Two of John’s disciples follow Jesus. What do you want? he asks. Where are you staying? Come and see. One of them is Andrew.",
+       "Andrew finds his brother Simon: we have found the Messiah. Jesus looks at him: you will be called Cephas, which means Peter.",
+       "The next day Jesus decides to go to Galilee. He finds Philip: come, follow me. Philip finds Nathanael: come and see.",
+       "Nathanael says: Rabbi, you are the Son of God, the King of Israel. Jesus answers: you will see heaven open and the angels of God going up and down on the Son of Man."
+      ]
+     }
+    ],
+    "by": "land",
+    "when": {
+     "y": "28–29",
+     "t": "the next day … the next day",
+     "tAr": "تاني يوم … تاني يوم",
+     "r": "JHN 1:29"
+    }
+   },
+   {
+    "id": "can1",
+    "p": "can",
+    "scenes": [
+     {
+      "t": "Water into wine",
+      "r": "JHN 2:1-11",
+      "b": [
+       "On the third day there is a wedding in Cana of Galilee. Jesus’ mother is there, and Jesus and his disciples are invited.",
+       "The wine runs out. His mother tells him: they have no more wine. Dear woman, he says, my time has not yet come. She tells the servants: do whatever he tells you.",
+       "He has them fill six stone water jars to the brim, then draw some out and take it to the master of ceremonies.",
+       "The master says to the bridegroom: you have kept the best until now! This is the first of Jesus’ miraculous signs; it reveals his glory, and his disciples believe in him."
+      ]
+     }
+    ],
+    "by": "land",
+    "when": {
+     "y": "28–29",
+     "t": "on the third day",
+     "tAr": "في اليوم التالت",
+     "r": "JHN 2:1"
+    }
+   },
+   {
+    "id": "cap1",
+    "p": "cap",
+    "scenes": [
+     {
+      "t": "A few days in Capernaum",
+      "r": "JHN 2:12",
+      "b": [
+       "After the wedding he goes down to Capernaum with his mother, his brothers and his disciples, and they stay there a few days."
+      ]
+     }
+    ],
+    "by": "land",
+    "when": {
+     "y": "29",
+     "t": "a few days",
+     "tAr": "كام يوم",
+     "r": "JHN 2:12"
+    }
+   },
+   {
+    "id": "tem3",
+    "p": "tem",
+    "scenes": [
+     {
+      "t": "Clearing the temple",
+      "r": "JHN 2:13-22",
+      "b": [
+       "It is nearly time for the Passover, so Jesus goes up to Jerusalem. In the temple he sees merchants selling cattle, sheep and doves, and money changers at their tables.",
+       "He makes a whip from ropes, drives them all out, scatters the coins and turns over the tables: stop turning my Father’s house into a marketplace!",
+       "The leaders demand a sign. Destroy this temple, he answers, and in three days I will raise it up. He means his own body, and after he is raised from the dead the disciples remember it."
+      ]
+     },
+     {
+      "t": "Nicodemus at night",
+      "r": "JHN 3:1-21",
+      "b": [
+       "Nicodemus, a Pharisee and leader, comes to Jesus at night: Rabbi, we know God has sent you to teach us.",
+       "Jesus replies: unless you are born again, you cannot see the Kingdom of God. Unless one is born of water and the Spirit, he cannot enter it.",
+       "As Moses lifted up the bronze snake in the wilderness, so the Son of Man must be lifted up, so that everyone who believes in him will have eternal life.",
+       "For God loved the world so much that he gave his one and only Son, so that everyone who believes in him will not perish but have eternal life."
+      ]
+     }
+    ],
+    "by": "land",
+    "when": {
+     "y": "29",
+     "t": "nearly time for the Passover",
+     "tAr": "قرّب عيد الفصح",
+     "r": "JHN 2:13"
+    },
+    "diff": [
+     {
+      "t": "John tells this clearing of the temple at the first Passover of Jesus’ ministry. Matthew, Mark and Luke tell a clearing in the last week, after the entry into Jerusalem. Many think Jesus cleared the temple twice; others think it is one event that John placed early.",
+      "tAr": "يوحنا بيحكي تنضيف الهيكل ده في أول فصح في خدمة يسوع. ومتى ومرقس ولوقا بيحكوا تنضيف في آخر أسبوع، بعد الدخول لأورشليم. ناس كتير شايفين إن يسوع نضّف الهيكل مرتين؛ وناس تانية شايفين إنها مرة واحدة يوحنا حطها بدري.",
+      "refs": [
+       "JHN 2:13-17",
+       "MRK 11:15-17"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "jco1",
+    "p": "jco",
+    "scenes": [
+     {
+      "t": "He must increase",
+      "r": "JHN 3:22-36",
+      "b": [
+       "Jesus and his disciples go out into the Judean countryside. He spends time with them there, baptising people.",
+       "John is baptising at Aenon, near Salim, because there is plenty of water there. His disciples tell him that everyone is going to Jesus.",
+       "John answers: I am not the Messiah. The bride belongs to the bridegroom; I am the friend who rejoices at his voice. He must become greater and greater, and I must become less and less."
+      ]
+     },
+     {
+      "t": "Leaving Judea",
+      "r": "JHN 4:1-3",
+      "b": [
+       "Jesus learns that the Pharisees have heard he is baptising more disciples than John (though his disciples, not he, do the baptising), so he leaves Judea and returns to Galilee."
+      ]
+     }
+    ],
+    "by": "land",
+    "when": {
+     "y": "29"
+    }
+   },
+   {
+    "id": "syc1",
+    "p": "syc",
+    "scenes": [
+     {
+      "t": "The woman at the well",
+      "r": "JHN 4:4-42",
+      "b": [
+       "He has to go through Samaria. Tired from the long walk, he sits beside Jacob’s well near Sychar about noontime.",
+       "A Samaritan woman comes to draw water. Please give me a drink, he says. She is surprised: you are a Jew, and I am a Samaritan woman.",
+       "Those who drink this water will soon become thirsty again. But those who drink the water I give will never be thirsty again; it becomes a fresh, bubbling spring within them, giving eternal life.",
+       "He tells her she has had five husbands. True worshippers will worship the Father in spirit and in truth, he says. I know the Messiah is coming, she says. I am the Messiah, he answers.",
+       "She leaves her jar and tells the town: come and see a man who told me everything I ever did! Many Samaritans believe, and Jesus stays two days.",
+       "Now we believe, they tell her, because we have heard him ourselves. He is indeed the Saviour of the world."
+      ]
+     }
+    ],
+    "by": "land",
+    "when": {
+     "y": "29",
+     "t": "about noon; he stayed two days",
+     "tAr": "حوالي الضهر؛ وقعد يومين",
+     "r": "JHN 4:6"
+    }
+   },
+   {
+    "id": "can2",
+    "p": "can",
+    "scenes": [
+     {
+      "t": "Back in Galilee",
+      "r": "LUK 4:14-15",
+      "b": [
+       "Jesus returns to Galilee filled with the Holy Spirit’s power. Reports about him spread through the whole region, and he teaches in their synagogues.",
+       "The time promised by God has come, he says. The Kingdom of God is near! Repent of your sins and believe the Good News!"
+      ],
+      "also": [
+       "MRK 1:14-15",
+       "MAT 4:12"
+      ]
+     },
+     {
+      "t": "The official’s son",
+      "r": "JHN 4:46-54",
+      "b": [
+       "In Cana a government official from Capernaum begs Jesus to come and heal his son, who is about to die.",
+       "Go back home, Jesus says. Your son will live. The man believes and starts home.",
+       "His servants meet him: your son is alive and well. The fever broke yesterday at one in the afternoon, the very time Jesus spoke. He and his household believe. This is the second sign in Galilee."
+      ]
+     }
+    ],
+    "by": "land",
+    "when": {
+     "y": "29",
+     "t": "the fever broke at one in the afternoon",
+     "tAr": "الحمى سابته الساعة سابعة",
+     "r": "JHN 4:52"
+    }
+   },
+   {
+    "id": "naz6",
+    "p": "naz",
+    "scenes": [
+     {
+      "t": "Rejected at Nazareth",
+      "r": "LUK 4:16-30",
+      "b": [
+       "He goes to Nazareth, where he was brought up, and on the Sabbath stands up in the synagogue to read. He is handed the scroll of Isaiah.",
+       "The Spirit of the Lord is upon me, for he has anointed me to bring Good News to the poor … to proclaim that the time of the Lord’s favour has come.",
+       "He rolls up the scroll and sits down: the Scripture you have just heard has been fulfilled this very day.",
+       "They wonder: isn’t this Joseph’s son? He says no prophet is accepted in his own home town, and reminds them of Elijah and the widow of Zarephath, and Elisha and Naaman the Syrian.",
+       "The people are furious. They drive him out of town to the edge of the hill to throw him off the cliff, but he passes right through the crowd and goes on his way."
+      ]
+     }
+    ],
+    "by": "land",
+    "when": {
+     "y": "29",
+     "t": "on the Sabbath",
+     "tAr": "يوم السبت",
+     "r": "LUK 4:16"
+    },
+    "diff": [
+     {
+      "t": "Matthew and Mark tell of Jesus being rejected at Nazareth later in the Galilee ministry. It may be a second visit, or Luke may have placed this visit first to open Jesus’ ministry.",
+      "tAr": "متى ومرقس بيحكوا إن يسوع اترفض في الناصرة بعد كده في خدمة الجليل. ممكن تكون زيارة تانية، أو لوقا حط الزيارة دي في الأول عشان يفتتح بيها خدمة يسوع.",
+      "refs": [
+       "LUK 4:16-30",
+       "MAT 13:53-58",
+       "MRK 6:1-6"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "cap2",
+    "p": "cap",
+    "scenes": [
+     {
+      "t": "A great light",
+      "r": "MAT 4:13-17",
+      "b": [
+       "He leaves Nazareth and moves to Capernaum, beside the Sea of Galilee, in the region of Zebulun and Naphtali.",
+       "This fulfils Isaiah: the people who sat in darkness have seen a great light.",
+       "From then on Jesus begins to preach: repent of your sins and turn to God, for the Kingdom of Heaven is near."
+      ],
+      "also": [
+       "LUK 4:31"
+      ]
+     }
+    ],
+    "by": "land",
+    "when": {
+     "y": "29"
+    }
+   }
+  ]
+ },
+ {
+  "id": "galilee",
+  "title": "Ministry in Galilee",
+  "refs": [
+   "MAT 4:18-14:36",
+   "MRK 1:16-6:56",
+   "LUK 4:31-9:17",
+   "JHN 5:1-6:71"
+  ],
+  "date": "c. AD 29–30",
+  "with": "Jesus and the Twelve",
+  "intro": "From Capernaum Jesus calls fishermen to follow him, heals the sick, forgives sins, teaches on the mountain, calms the storm, and feeds five thousand. Crowds come from everywhere, and opposition grows. A feast takes him to Jerusalem once in this time.",
+  "stops": [
+   {
+    "id": "cap3",
+    "p": "cap",
+    "scenes": [
+     {
+      "t": "Fishers of people",
+      "r": "MRK 1:16-20",
+      "b": [
+       "Walking along the shore of the Sea of Galilee, Jesus sees Simon and his brother Andrew throwing a net into the water, for they are fishermen.",
+       "Come, follow me, and I will show you how to fish for people! At once they leave their nets and follow him.",
+       "A little further on he sees James and John, sons of Zebedee, in a boat repairing nets. He calls them, and they leave their father with the hired men and follow him."
+      ],
+      "also": [
+       "MAT 4:18-22"
+      ]
+     },
+     {
+      "t": "Authority in the synagogue",
+      "r": "MRK 1:21-28",
+      "b": [
+       "On the Sabbath he teaches in the synagogue in Capernaum, and the people are amazed: he teaches with real authority, unlike the teachers of religious law.",
+       "A man with an evil spirit cries out: I know who you are, the Holy One sent from God! Be quiet! Come out of the man! The spirit shrieks and comes out."
+      ],
+      "also": [
+       "LUK 4:31-37"
+      ]
+     },
+     {
+      "t": "Peter’s mother-in-law",
+      "r": "MRK 1:29-34",
+      "b": [
+       "At Simon and Andrew’s home, Simon’s mother-in-law is sick in bed with a high fever. Jesus takes her by the hand and helps her sit up; the fever leaves, and she prepares a meal for them.",
+       "That evening after sunset the whole town gathers at the door, and he heals many sick people and casts out many demons."
+      ],
+      "also": [
+       "MAT 8:14-17",
+       "LUK 4:38-41"
+      ]
+     }
+    ],
+    "by": "land",
+    "when": {
+     "y": "29",
+     "t": "on the Sabbath; that evening after sunset",
+     "tAr": "يوم السبت؛ وبالليل بعد المغرب",
+     "r": "MRK 1:21"
+    },
+    "diff": [
+     {
+      "t": "Luke tells the call of Peter, James and John after a night of catching nothing, when Jesus fills their nets and Peter falls at his knees. It may be the same call told more fully, or a later one.",
+      "tAr": "لوقا بيحكي دعوة بطرس ويعقوب ويوحنا بعد ليلة ما صادوش فيها حاجة، لما يسوع ملا شباكهم وبطرس وقع عند ركبه. ممكن تكون نفس الدعوة محكية بتفصيل أكتر، أو دعوة بعدها.",
+      "refs": [
+       "MRK 1:16-20",
+       "LUK 5:1-11"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "gal1",
+    "p": "gal",
+    "scenes": [
+     {
+      "t": "Through all Galilee",
+      "r": "MRK 1:35-39",
+      "b": [
+       "Before daybreak Jesus goes out to an isolated place to pray. Simon and the others find him: everyone is looking for you.",
+       "We must go on to other towns as well, he says, and I will preach to them too, because that is why I came. He travels throughout Galilee, preaching in the synagogues and casting out demons."
+      ],
+      "also": [
+       "LUK 4:42-44",
+       "MAT 4:23-25"
+      ]
+     },
+     {
+      "t": "A man with leprosy",
+      "r": "MRK 1:40-45",
+      "b": [
+       "A man with leprosy kneels and begs: if you are willing, you can heal me and make me clean.",
+       "Moved with compassion, Jesus reaches out and touches him: I am willing. Be healed! Instantly the leprosy disappears.",
+       "Jesus tells him to tell no one but show himself to the priest. Instead he spreads the news everywhere, so Jesus stays out in secluded places, and people come from everywhere."
+      ],
+      "also": [
+       "MAT 8:2-4",
+       "LUK 5:12-16"
+      ]
+     }
+    ],
+    "by": "land",
+    "when": {
+     "y": "29",
+     "t": "before daybreak",
+     "tAr": "قبل الفجر",
+     "r": "MRK 1:35"
+    }
+   },
+   {
+    "id": "cap4",
+    "p": "cap",
+    "scenes": [
+     {
+      "t": "Through the roof",
+      "r": "MRK 2:1-12",
+      "b": [
+       "When he returns to Capernaum, the house is so packed there is no room even outside the door.",
+       "Four men carry a paralysed man, dig through the roof and lower him down. Seeing their faith, Jesus says: my child, your sins are forgiven.",
+       "Some teachers of the law think: only God can forgive sins! So that you may know the Son of Man has authority on earth to forgive sins: stand up, pick up your mat and go home. The man jumps up and walks out."
+      ],
+      "also": [
+       "MAT 9:1-8",
+       "LUK 5:17-26"
+      ]
+     },
+     {
+      "t": "Levi the tax collector",
+      "r": "MRK 2:13-17",
+      "b": [
+       "He sees Levi son of Alphaeus sitting at his tax collector’s booth: follow me. Levi gets up and follows him.",
+       "At dinner in Levi’s home many tax collectors and sinners eat with Jesus. Why does he eat with such scum? the Pharisees ask.",
+       "Healthy people don’t need a doctor, sick people do. I have come to call not those who think they are righteous, but those who know they are sinners."
+      ],
+      "also": [
+       "MAT 9:9-13",
+       "LUK 5:27-32"
+      ]
+     }
+    ],
+    "by": "land",
+    "when": {
+     "y": "29",
+     "t": "some days later",
+     "tAr": "بعد كام يوم",
+     "r": "MRK 2:1"
+    }
+   },
+   {
+    "id": "bsd1",
+    "p": "bsd",
+    "scenes": [
+     {
+      "t": "Pick up your mat",
+      "r": "JHN 5:1-47",
+      "b": [
+       "Jesus goes up to Jerusalem for a Jewish festival. At the pool of Bethesda, with five covered porches, lie crowds of sick people.",
+       "One man has been sick for thirty-eight years. Would you like to get well? Stand up, pick up your mat, and walk! Instantly he is healed. It is the Sabbath.",
+       "The leaders begin harassing Jesus for working on the Sabbath. My Father is always working, and so am I. Now they try all the harder to kill him, because he calls God his Father, making himself equal with God.",
+       "Those who listen to my message and believe in God who sent me have eternal life. You search the Scriptures … but the Scriptures point to me!"
+      ]
+     }
+    ],
+    "by": "land",
+    "when": {
+     "y": "29",
+     "t": "a Jewish festival; the Sabbath",
+     "tAr": "عيد لليهود؛ يوم سبت",
+     "r": "JHN 5:1"
+    },
+    "diff": [
+     {
+      "t": "John does not name the festival, and only John tells this visit. Some place it here in the Galilee ministry, as many harmonies do; others put it elsewhere.",
+      "tAr": "يوحنا مش بيسمّي العيد، ويوحنا بس اللي بيحكي الزيارة دي. ناس بتحطها هنا في خدمة الجليل، زي ترتيبات كتير؛ وناس بتحطها في مكان تاني.",
+      "refs": [
+       "JHN 5:1"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "gal2",
+    "p": "gal",
+    "scenes": [
+     {
+      "t": "Lord of the Sabbath",
+      "r": "MRK 2:23-3:6",
+      "b": [
+       "On a Sabbath his disciples pick heads of grain as they walk through the fields. The Pharisees object. The Sabbath was made to meet the needs of people, Jesus says, and the Son of Man is Lord, even over the Sabbath.",
+       "In a synagogue a man has a deformed hand. Does the law permit good deeds on the Sabbath? Angry and sad at their hard hearts, he says: hold out your hand. It is restored.",
+       "The Pharisees go out and meet with the supporters of Herod to plot how to kill Jesus."
+      ],
+      "also": [
+       "MAT 12:1-14",
+       "LUK 6:1-11"
+      ]
+     }
+    ],
+    "by": "land",
+    "when": {
+     "y": "29",
+     "t": "on a Sabbath",
+     "tAr": "يوم سبت",
+     "r": "MRK 2:23"
+    }
+   },
+   {
+    "id": "mnt1",
+    "p": "mnt",
+    "scenes": [
+     {
+      "t": "The Twelve",
+      "r": "LUK 6:12-16",
+      "b": [
+       "Jesus goes up on a mountain to pray and prays to God all night. At daybreak he calls his disciples and chooses twelve, whom he calls apostles.",
+       "Simon Peter, Andrew, James, John, Philip, Bartholomew, Matthew, Thomas, James son of Alphaeus, Simon the zealot, Judas son of James, and Judas Iscariot, who later betrayed him."
+      ],
+      "also": [
+       "MRK 3:13-19"
+      ]
+     },
+     {
+      "t": "The Sermon on the Mount",
+      "r": "MAT 5:1-7:29",
+      "b": [
+       "Seeing the crowds, he goes up the mountainside, sits down, and teaches them. God blesses those who are poor in spirit, those who mourn, the humble, those who hunger for justice, the merciful, the pure in heart, the peacemakers, the persecuted.",
+       "You are the salt of the earth and the light of the world. I did not come to abolish the law or the prophets, but to accomplish their purpose.",
+       "Love your enemies and pray for those who persecute you. Pray like this: Our Father in heaven, may your name be kept holy.",
+       "Don’t store up treasures on earth. Seek the Kingdom of God above all else. Do to others whatever you would like them to do to you.",
+       "Anyone who listens to my teaching and follows it is wise, like a person who builds a house on solid rock. The crowds are amazed, for he teaches with real authority."
+      ],
+      "also": [
+       "LUK 6:17-49"
+      ]
+     }
+    ],
+    "by": "land",
+    "when": {
+     "y": "29",
+     "t": "all night in prayer, then at daybreak",
+     "tAr": "الليل كله في الصلاة، وبعدين لما النهار طلع",
+     "r": "LUK 6:12"
+    },
+    "diff": [
+     {
+      "t": "Matthew sets the sermon on a mountainside; Luke sets a shorter sermon with much of the same teaching on a level place after Jesus comes down from the mountain. Some see one sermon, others two.",
+      "tAr": "متى بيحط العظة على الجبل؛ ولوقا بيحط عظة أقصر فيها كتير من نفس التعليم في موضع سهل بعد ما يسوع نزل من الجبل. ناس شايفاها عظة واحدة، وناس شايفاها اتنين.",
+      "refs": [
+       "MAT 5:1-2",
+       "LUK 6:17-20"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "cap5",
+    "p": "cap",
+    "scenes": [
+     {
+      "t": "The centurion’s faith",
+      "r": "MAT 8:5-13",
+      "b": [
+       "In Capernaum a Roman officer pleads for his young servant, paralysed and in terrible pain. I will come and heal him, Jesus says.",
+       "Lord, I am not worthy to have you come into my home. Just say the word from where you are, and my servant will be healed.",
+       "Jesus is amazed: I haven’t seen faith like this in all Israel! Go back home; because you believed, it has happened. The servant is healed that same hour."
+      ],
+      "also": [
+       "LUK 7:1-10"
+      ]
+     }
+    ],
+    "by": "land",
+    "when": {
+     "y": "29",
+     "t": "that same hour",
+     "tAr": "في الساعة دي",
+     "r": "MAT 8:13"
+    }
+   },
+   {
+    "id": "nai1",
+    "p": "nai",
+    "scenes": [
+     {
+      "t": "The widow’s son",
+      "r": "LUK 7:11-17",
+      "b": [
+       "Soon afterward Jesus goes to the village of Nain. A funeral procession is coming out: the only son of a widow.",
+       "When the Lord sees her, his heart overflows with compassion. Don’t cry! He touches the coffin: young man, I tell you, get up. The dead boy sits up and begins to talk.",
+       "Great fear sweeps the crowd, and they praise God: a mighty prophet has risen among us. God has visited his people today."
+      ]
+     },
+     {
+      "t": "Are you the one?",
+      "r": "LUK 7:18-35",
+      "b": [
+       "John the Baptist, in prison, sends two disciples: are you the Messiah we’ve been expecting, or should we keep looking for someone else?",
+       "Go back to John and tell him what you have seen: the blind see, the lame walk, the lepers are cured, the deaf hear, the dead are raised, and the Good News is preached to the poor.",
+       "Of all who have ever lived, none is greater than John. Yet even the least person in the Kingdom of God is greater than he is."
+      ],
+      "also": [
+       "MAT 11:2-19"
+      ]
+     },
+     {
+      "t": "A sinful woman’s love",
+      "r": "LUK 7:36-50",
+      "b": [
+       "A Pharisee named Simon invites Jesus to eat. A woman known as a sinner brings an alabaster jar of perfume, weeps at his feet, wipes them with her hair, kisses them and pours perfume on them. Luke does not name the town.",
+       "Jesus tells of two debtors forgiven, one much and one little: which will love more? Her sins, and they are many, have been forgiven, so she has shown me much love.",
+       "Your faith has saved you; go in peace."
+      ]
+     }
+    ],
+    "by": "land",
+    "when": {
+     "y": "29",
+     "t": "soon afterward",
+     "tAr": "بعد كده بشوية",
+     "r": "LUK 7:11"
+    }
+   },
+   {
+    "id": "cap6",
+    "p": "cap",
+    "scenes": [
+     {
+      "t": "His true family",
+      "r": "MRK 3:20-35",
+      "b": [
+       "When Jesus returns to the house, the crowds gather again so that he cannot even eat. His family say he is out of his mind and try to take him home.",
+       "Teachers from Jerusalem say he casts out demons by Satan’s power. A kingdom divided by civil war will collapse, he answers. Anyone who blasphemes the Holy Spirit will never be forgiven.",
+       "His mother and brothers stand outside. Looking at those around him, he says: these are my mother and brothers. Anyone who does God’s will is my brother and sister and mother."
+      ],
+      "also": [
+       "MAT 12:22-50",
+       "LUK 8:19-21"
+      ]
+     },
+     {
+      "t": "Parables from a boat",
+      "r": "MRK 4:1-34",
+      "b": [
+       "Such a crowd gathers by the lake that he gets into a boat and teaches them from the water, in many stories.",
+       "A farmer scatters seed: some on the footpath, some on rocky soil, some among thorns, and some on fertile soil that produces a crop thirty, sixty, even a hundred times as much. Anyone with ears to hear should listen.",
+       "The Kingdom of God is like a mustard seed, the smallest of seeds, which grows into the largest of garden plants."
+      ],
+      "also": [
+       "MAT 13:1-52",
+       "LUK 8:4-18"
+      ]
+     }
+    ],
+    "by": "land",
+    "when": {
+     "y": "29",
+     "t": "the same day, as evening came",
+     "tAr": "نفس اليوم، لما المسا جه",
+     "r": "MRK 4:35"
+    }
+   },
+   {
+    "id": "ger1",
+    "p": "ger",
+    "scenes": [
+     {
+      "t": "Even the wind and waves",
+      "r": "MRK 4:35-41",
+      "b": [
+       "As evening comes, Jesus says: let’s cross to the other side of the lake. A fierce storm comes up; the waves break into the boat. Jesus is sleeping at the back with his head on a cushion.",
+       "Teacher, don’t you care that we’re going to drown? He rebukes the wind: silence! Be still! The wind stops and there is a great calm.",
+       "Why are you afraid? Do you still have no faith? They are terrified: who is this man, that even the wind and waves obey him?"
+      ],
+      "also": [
+       "MAT 8:23-27",
+       "LUK 8:22-25"
+      ]
+     },
+     {
+      "t": "Legion",
+      "r": "MRK 5:1-20",
+      "b": [
+       "On the other side a man possessed by an evil spirit comes out from the tombs. No one can bind him, even with chains. Day and night he wanders among the tombs, howling and cutting himself with stones.",
+       "What is your name? My name is Legion, because there are many of us. The spirits beg to go into a large herd of pigs; the herd plunges down the steep hillside into the lake.",
+       "People find the man sitting there, clothed and in his right mind, and they are afraid. They beg Jesus to leave. Go home to your family, Jesus tells the man, and tell them everything the Lord has done for you."
+      ],
+      "also": [
+       "MAT 8:28-34",
+       "LUK 8:26-39"
+      ]
+     }
+    ],
+    "by": "sea",
+    "when": {
+     "y": "29",
+     "t": "as evening came",
+     "tAr": "لما المسا جه",
+     "r": "MRK 4:35"
+    },
+    "diff": [
+     {
+      "t": "Mark and Luke tell of one man in the region of the Gerasenes; Matthew tells of two men in the region of the Gadarenes. Mark and Luke may focus on the one who spoke, and the region had more than one town name.",
+      "tAr": "مرقس ولوقا بيحكوا عن راجل واحد في كورة الجدريين؛ ومتى بيحكي عن اتنين في كورة الجرجسيين. ممكن مرقس ولوقا ركّزوا على اللي اتكلم، والمنطقة كان ليها أكتر من اسم مدينة.",
+      "refs": [
+       "MRK 5:1-2",
+       "MAT 8:28"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "cap7",
+    "p": "cap",
+    "scenes": [
+     {
+      "t": "Jairus’s daughter",
+      "r": "MRK 5:21-43",
+      "b": [
+       "Jesus crosses back by boat. Jairus, a leader of the synagogue, falls at his feet: my little daughter is dying. Please come and lay your hands on her.",
+       "On the way a woman who has suffered bleeding for twelve years touches his robe and is healed. Who touched my robe? Daughter, your faith has made you well. Go in peace.",
+       "Messengers arrive: your daughter is dead. Jesus says: don’t be afraid. Just have faith.",
+       "He takes her by the hand: Talitha koum, little girl, get up! At once she stands up and walks around; she is twelve years old."
+      ],
+      "also": [
+       "MAT 9:18-26",
+       "LUK 8:40-56"
+      ]
+     }
+    ],
+    "by": "sea",
+    "when": {
+     "y": "29",
+     "t": "bleeding for twelve years; the girl was twelve",
+     "tAr": "نزيف اتناشر سنة؛ والبنت عندها اتناشر سنة",
+     "r": "MRK 5:25"
+    }
+   },
+   {
+    "id": "naz7",
+    "p": "naz",
+    "scenes": [
+     {
+      "t": "A prophet without honour",
+      "r": "MRK 6:1-6",
+      "b": [
+       "Jesus returns to his home town. On the Sabbath he teaches in the synagogue, and many are amazed: isn’t this the carpenter, the son of Mary?",
+       "A prophet is honoured everywhere except in his own home town. Because of their unbelief, he can do no miracles there except heal a few sick people, and he is amazed at their unbelief."
+      ],
+      "also": [
+       "MAT 13:53-58"
+      ]
+     },
+     {
+      "t": "The Twelve sent out",
+      "r": "MRK 6:7-13",
+      "b": [
+       "He calls the twelve and sends them out two by two, giving them authority over evil spirits. Take nothing but a walking stick.",
+       "They go out telling everyone to repent of their sins. They cast out many demons and heal many sick people, anointing them with olive oil."
+      ],
+      "also": [
+       "MAT 10:1-42",
+       "LUK 9:1-6"
+      ]
+     },
+     {
+      "t": "John is killed",
+      "r": "MRK 6:14-29",
+      "b": [
+       "Herod Antipas hears about Jesus and says: John, the man I beheaded, has come back from the dead.",
+       "Mark tells how it happened: John had told Herod it was against God’s law to marry his brother’s wife Herodias. At Herod’s birthday party her daughter dances, Herod promises her anything, and she asks for John’s head on a tray.",
+       "John’s disciples come for his body and bury it in a tomb."
+      ],
+      "also": [
+       "MAT 14:1-12",
+       "LUK 9:7-9"
+      ]
+     }
+    ],
+    "by": "land",
+    "when": {
+     "y": "29–30",
+     "t": "on the Sabbath",
+     "tAr": "يوم السبت",
+     "r": "MRK 6:2"
+    },
+    "diff": [
+     {
+      "t": "Luke tells a rejection at Nazareth at the start of Jesus’ ministry (part 2). Matthew and Mark tell it here. It may be two visits or one.",
+      "tAr": "لوقا بيحكي رفض في الناصرة في أول خدمة يسوع (الجزء التاني). ومتى ومرقس بيحكوه هنا. ممكن تكون زيارتين أو زيارة واحدة.",
+      "refs": [
+       "LUK 4:16-30",
+       "MRK 6:1-6"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "bsa1",
+    "p": "bsa",
+    "scenes": [
+     {
+      "t": "Five loaves and two fish",
+      "r": "JHN 6:1-15",
+      "b": [
+       "The apostles return and tell all they have done. Come with me to a quiet place and rest a while, Jesus says. They go by boat, but the crowds run ahead on foot. Luke names the town nearby: Bethsaida.",
+       "Jesus has compassion, because they are like sheep without a shepherd. Where can we buy bread? he asks Philip, testing him. Andrew says: here is a young boy with five barley loaves and two fish.",
+       "He has them sit on the grass, gives thanks, and distributes the bread and fish. About five thousand men eat as much as they want, and twelve baskets of leftovers are gathered.",
+       "The people say: surely he is the Prophet we have been expecting! Jesus sees they want to make him king by force, so he slips away into the hills by himself."
+      ],
+      "also": [
+       "MRK 6:30-44",
+       "MAT 14:13-21",
+       "LUK 9:10-17"
+      ]
+     }
+    ],
+    "by": "sea",
+    "when": {
+     "y": "30",
+     "t": "the Passover was near",
+     "tAr": "الفصح كان قريب",
+     "r": "JHN 6:4"
+    }
+   },
+   {
+    "id": "gen1",
+    "p": "gen",
+    "scenes": [
+     {
+      "t": "Walking on water",
+      "r": "MRK 6:45-56",
+      "b": [
+       "Jesus makes the disciples get into the boat and go on ahead while he goes up into the hills to pray.",
+       "Late at night, while they struggle against the wind, he comes to them walking on the water. They scream in terror, thinking he is a ghost. Don’t be afraid. Take courage. I am here!",
+       "Matthew tells that Peter walks on the water toward him, then sinks: Lord, save me! Jesus grabs him: you have so little faith. Why did you doubt? Those in the boat worship him: you really are the Son of God!",
+       "They land at Gennesaret. Wherever he goes, people lay the sick in the market places and beg to touch the fringe of his robe, and all who touch him are healed."
+      ],
+      "also": [
+       "MAT 14:22-36",
+       "JHN 6:16-21"
+      ]
+     }
+    ],
+    "by": "sea",
+    "when": {
+     "y": "30",
+     "t": "late at night (the fourth watch)",
+     "tAr": "آخر الليل (الهزيع الرابع)",
+     "r": "MRK 6:48"
+    }
+   },
+   {
+    "id": "cap8",
+    "p": "cap",
+    "scenes": [
+     {
+      "t": "The bread of life",
+      "r": "JHN 6:22-71",
+      "b": [
+       "The crowd finds Jesus in Capernaum. You want to be with me because I fed you, he says. Don’t be so concerned about perishable things like food.",
+       "I am the bread of life. Whoever comes to me will never be hungry again. Whoever believes in me will never be thirsty.",
+       "Many disciples say: this is very hard to understand. At this point many turn away and desert him.",
+       "Are you also going to leave? he asks the Twelve. Simon Peter replies: Lord, to whom would we go? You have the words that give eternal life. We believe, and we know you are the Holy One of God."
+      ]
+     }
+    ],
+    "by": "land",
+    "when": {
+     "y": "30",
+     "t": "the next day",
+     "tAr": "تاني يوم",
+     "r": "JHN 6:22"
+    }
+   }
+  ]
+ },
+ {
+  "id": "north",
+  "title": "Beyond Galilee",
+  "refs": [
+   "MAT 15:1-18:35",
+   "MRK 7:1-9:50",
+   "LUK 9:18-50"
+  ],
+  "date": "c. AD 30",
+  "with": "Jesus and the Twelve",
+  "intro": "Jesus takes the Twelve away from the crowds: north to Tyre and Sidon, around to the Ten Towns, and up to Caesarea Philippi, where Peter says, You are the Messiah. From there Jesus begins to tell them plainly that he must suffer, die and rise again, and three of them see his glory on the mountain.",
+  "stops": [
+   {
+    "id": "gen2",
+    "p": "gen",
+    "scenes": [
+     {
+      "t": "What makes a person unclean",
+      "r": "MRK 7:1-23",
+      "b": [
+       "Pharisees and teachers from Jerusalem see some disciples eating without the ceremonial washing. Why don’t your disciples follow our age-old tradition?",
+       "You ignore God’s law and substitute your own tradition, he answers, and quotes Isaiah: these people honour me with their lips, but their hearts are far from me.",
+       "It is not what goes into your body that defiles you; you are defiled by what comes from your heart: evil thoughts, theft, murder, adultery, greed, deceit, envy, pride."
+      ],
+      "also": [
+       "MAT 15:1-20"
+      ]
+     }
+    ],
+    "when": {
+     "y": "30"
+    }
+   },
+   {
+    "id": "tyr1",
+    "p": "tyr",
+    "scenes": [
+     {
+      "t": "Even the dogs",
+      "r": "MRK 7:24-30",
+      "b": [
+       "Jesus leaves Galilee and goes north to the region of Tyre. He doesn’t want anyone to know which house he is staying in, but he cannot keep it a secret.",
+       "A Gentile woman, born in Syrian Phoenicia, begs him to cast a demon out of her little girl. First I should feed the children, my own family, he says; it isn’t right to take food from the children and throw it to the dogs.",
+       "That’s true, Lord, she replies, but even the dogs under the table are allowed to eat the scraps from the children’s plates. Good answer! Now go home, the demon has left your daughter. And it has."
+      ],
+      "also": [
+       "MAT 15:21-28"
+      ]
+     }
+    ],
+    "by": "land",
+    "when": {
+     "y": "30"
+    }
+   },
+   {
+    "id": "sid1",
+    "p": "sid",
+    "scenes": [
+     {
+      "t": "Through Sidon",
+      "r": "MRK 7:31",
+      "b": [
+       "Jesus leaves Tyre and goes up to Sidon before going back to the Sea of Galilee and the region of the Ten Towns."
+      ]
+     }
+    ],
+    "by": "land",
+    "when": {
+     "y": "30"
+    },
+    "via": true
+   },
+   {
+    "id": "dec1",
+    "p": "dec",
+    "scenes": [
+     {
+      "t": "He makes the deaf hear",
+      "r": "MRK 7:31-37",
+      "b": [
+       "Some people bring a man who is deaf and can hardly talk. Jesus leads him away from the crowd, puts his fingers in the man’s ears, spits and touches the man’s tongue.",
+       "Looking up to heaven, he sighs: Ephphatha, be opened! Instantly the man can hear perfectly and speak plainly. Everything he does is wonderful, people say."
+      ]
+     },
+     {
+      "t": "Four thousand fed",
+      "r": "MRK 8:1-10",
+      "b": [
+       "Another large crowd has been with him three days with nothing left to eat. I feel sorry for these people, he says.",
+       "With seven loaves and a few small fish he feeds about four thousand, and seven large baskets of leftovers are picked up."
+      ],
+      "also": [
+       "MAT 15:29-39"
+      ]
+     }
+    ],
+    "by": "land",
+    "when": {
+     "y": "30",
+     "t": "three days with him",
+     "tAr": "تلات أيام معاه",
+     "r": "MRK 8:2"
+    }
+   },
+   {
+    "id": "mag1",
+    "p": "mag",
+    "scenes": [
+     {
+      "t": "No sign",
+      "r": "MRK 8:10-21",
+      "b": [
+       "He gets into a boat with his disciples and crosses to the region of Dalmanutha. Pharisees come to argue and demand a sign from heaven. He sighs deeply: I will not give this generation any such sign.",
+       "In the boat he warns them: beware of the yeast of the Pharisees and of Herod. They think it is because they forgot bread. Don’t you understand even yet? he asks, reminding them of the five thousand and the four thousand."
+      ],
+      "also": [
+       "MAT 15:39-16:12"
+      ]
+     }
+    ],
+    "by": "sea",
+    "when": {
+     "y": "30"
+    }
+   },
+   {
+    "id": "bsa2",
+    "p": "bsa",
+    "scenes": [
+     {
+      "t": "Seeing people like trees",
+      "r": "MRK 8:22-26",
+      "b": [
+       "At Bethsaida some people bring a blind man. Jesus leads him out of the village, spits on his eyes and lays his hands on him: can you see anything?",
+       "I see people, but I can’t see them very clearly; they look like trees walking around. Jesus places his hands on his eyes again, and he sees everything clearly."
+      ]
+     }
+    ],
+    "by": "sea",
+    "when": {
+     "y": "30"
+    }
+   },
+   {
+    "id": "cph1",
+    "p": "cph",
+    "scenes": [
+     {
+      "t": "You are the Messiah",
+      "r": "MAT 16:13-20",
+      "b": [
+       "In the region of Caesarea Philippi Jesus asks: who do people say that the Son of Man is? Some say John the Baptist, some Elijah, others Jeremiah or one of the prophets.",
+       "But who do you say I am? Simon Peter answers: you are the Messiah, the Son of the living God.",
+       "You are blessed, Simon son of John, because my Father in heaven has revealed this to you. You are Peter, and upon this rock I will build my church, and all the powers of hell will not conquer it."
+      ],
+      "also": [
+       "MRK 8:27-30",
+       "LUK 9:18-21"
+      ]
+     },
+     {
+      "t": "Take up your cross",
+      "r": "MRK 8:31-9:1",
+      "b": [
+       "Then Jesus begins to tell them that the Son of Man must suffer many terrible things, be rejected, be killed, and three days later rise from the dead. He speaks openly.",
+       "Peter takes him aside and reprimands him. Jesus rebukes Peter: get away from me, Satan! You are seeing things merely from a human point of view, not from God’s.",
+       "If any of you wants to be my follower, you must turn from your selfish ways, take up your cross, and follow me. What do you benefit if you gain the whole world but lose your own soul?"
+      ],
+      "also": [
+       "MAT 16:21-28",
+       "LUK 9:22-27"
+      ]
+     }
+    ],
+    "by": "land",
+    "when": {
+     "y": "30"
+    }
+   },
+   {
+    "id": "hmt1",
+    "p": "hmt",
+    "scenes": [
+     {
+      "t": "Transfigured",
+      "r": "MRK 9:2-13",
+      "b": [
+       "Six days later Jesus takes Peter, James and John up a high mountain to be alone. As the men watch, his appearance is transformed, and his clothes become dazzling white.",
+       "Elijah and Moses appear and talk with Jesus. Peter, terrified, says: let’s make three shelters, one for you, one for Moses and one for Elijah.",
+       "A cloud overshadows them, and a voice from the cloud says: This is my dearly loved Son. Listen to him. Suddenly they see only Jesus with them.",
+       "Coming down, he tells them not to tell anyone until the Son of Man has risen from the dead."
+      ],
+      "also": [
+       "MAT 17:1-13",
+       "LUK 9:28-36"
+      ]
+     },
+     {
+      "t": "Help my unbelief",
+      "r": "MRK 9:14-29",
+      "b": [
+       "At the foot of the mountain a father has brought his son, possessed by a spirit that throws him into fire and water. The disciples could not cast it out.",
+       "Have mercy on us and help us, if you can. What do you mean, if I can? Anything is possible if a person believes. The father cries out: I do believe, but help me overcome my unbelief!",
+       "Jesus rebukes the spirit and it leaves. Later the disciples ask why they could not. This kind can be cast out only by prayer."
+      ],
+      "also": [
+       "MAT 17:14-21",
+       "LUK 9:37-43"
+      ]
+     }
+    ],
+    "by": "land",
+    "when": {
+     "y": "30",
+     "t": "six days later",
+     "tAr": "بعد ست أيام",
+     "r": "MRK 9:2"
+    },
+    "diff": [
+     {
+      "t": "Mark and Matthew say six days later; Luke says about eight days later. Luke may be counting the first and last days, or giving a round number.",
+      "tAr": "مرقس ومتى بيقولوا بعد ست أيام؛ ولوقا بيقول حوالي تمن أيام. يمكن لوقا بيعد أول يوم وآخر يوم، أو بيقول رقم تقريبي.",
+      "refs": [
+       "MRK 9:2",
+       "LUK 9:28"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "cap9",
+    "p": "cap",
+    "scenes": [
+     {
+      "t": "Back through Galilee",
+      "r": "MRK 9:30-32",
+      "b": [
+       "They pass through Galilee, and Jesus does not want anyone to know he is there, because he is teaching his disciples: the Son of Man is going to be betrayed and killed, but three days later he will rise.",
+       "They do not understand what he is saying, and they are afraid to ask him."
+      ],
+      "also": [
+       "MAT 17:22-23",
+       "LUK 9:43-45"
+      ]
+     },
+     {
+      "t": "The temple tax",
+      "r": "MAT 17:24-27",
+      "b": [
+       "In Capernaum the collectors of the temple tax ask Peter: doesn’t your teacher pay? Yes, he does.",
+       "Jesus sends Peter to the lake: the first fish you catch will have a large silver coin in its mouth. Take it and pay the tax for both of us."
+      ]
+     },
+     {
+      "t": "Who is the greatest?",
+      "r": "MRK 9:33-50",
+      "b": [
+       "In the house he asks what they were discussing on the road. They had been arguing about which of them was the greatest.",
+       "Whoever wants to be first must take last place and be the servant of everyone else. He puts a little child among them: anyone who welcomes a little child like this on my behalf welcomes me.",
+       "Matthew adds his teaching on the lost sheep, on going to a brother who sins against you, and on forgiving seventy times seven."
+      ],
+      "also": [
+       "MAT 18:1-35",
+       "LUK 9:46-50"
+      ]
+     }
+    ],
+    "by": "land",
+    "when": {
+     "y": "30"
+    }
+   }
+  ]
+ },
+ {
+  "id": "road",
+  "title": "The road to Jerusalem",
+  "refs": [
+   "LUK 9:51-19:27",
+   "JHN 7:1-11:57",
+   "MAT 19:1-20:34",
+   "MRK 10:1-52"
+  ],
+  "date": "c. AD 30",
+  "with": "Jesus and the Twelve, and the women who followed him",
+  "intro": "Jesus resolutely sets out for Jerusalem. John tells of his visits to the city at the Festival of Shelters and the Festival of Dedication, and of Lazarus raised at Bethany; Luke gathers much of his teaching on the way. The road ends at Jericho, a day’s climb from Jerusalem.",
+  "stops": [
+   {
+    "id": "cap10",
+    "p": "cap",
+    "scenes": [
+     {
+      "t": "His brothers’ challenge",
+      "r": "JHN 7:1-9",
+      "b": [
+       "Jesus stays in Galilee, because the Jewish leaders in Judea are plotting his death. The Festival of Shelters is near.",
+       "His brothers say: go to Judea where your followers can see your miracles. Even his brothers do not believe in him. My time has not yet come, he answers."
+      ]
+     }
+    ],
+    "when": {
+     "y": "30",
+     "t": "the Festival of Shelters was near",
+     "tAr": "عيد المظال كان قريب",
+     "r": "JHN 7:2"
+    }
+   },
+   {
+    "id": "sam1",
+    "p": "sam",
+    "scenes": [
+     {
+      "t": "Set out for Jerusalem",
+      "r": "LUK 9:51-62",
+      "b": [
+       "As the time draws near for him to ascend to heaven, Jesus resolutely sets out for Jerusalem. He sends messengers ahead to a Samaritan village, but the people turn him away.",
+       "James and John ask: Lord, should we call down fire from heaven to burn them up? Jesus turns and rebukes them, and they go on to another village.",
+       "Foxes have dens and birds have nests, but the Son of Man has no place even to lay his head. Anyone who puts a hand to the plough and then looks back is not fit for the Kingdom of God."
+      ]
+     }
+    ],
+    "by": "land",
+    "when": {
+     "y": "30"
+    }
+   },
+   {
+    "id": "tem10",
+    "p": "tem",
+    "scenes": [
+     {
+      "t": "Living water at the festival",
+      "r": "JHN 7:10-8:59",
+      "b": [
+       "After his brothers have left, Jesus also goes up, secretly. Midway through the festival he goes up to the temple and begins to teach, and the people are surprised: how does he know so much without being trained?",
+       "On the last and greatest day of the festival he stands and shouts: anyone who is thirsty may come to me! Rivers of living water will flow from his heart. He is speaking of the Spirit.",
+       "I am the light of the world. If you follow me, you won’t have to walk in darkness. You will know the truth, and the truth will set you free.",
+       "I tell you the truth, before Abraham was even born, I am! They pick up stones to throw at him, but Jesus is hidden from them and leaves the temple."
+      ]
+     }
+    ],
+    "by": "land",
+    "when": {
+     "y": "30",
+     "t": "midway through the festival; on the last day",
+     "tAr": "في نص العيد؛ في آخر يوم",
+     "r": "JHN 7:14"
+    }
+   },
+   {
+    "id": "sil1",
+    "p": "sil",
+    "scenes": [
+     {
+      "t": "Wash in Siloam",
+      "r": "JHN 9:1-41",
+      "b": [
+       "As Jesus walks along, he sees a man blind from birth. Who sinned, this man or his parents? Neither, Jesus answers. This happened so the power of God could be seen in him.",
+       "He spits on the ground, makes mud, spreads it over the man’s eyes: go wash yourself in the pool of Siloam. The man goes and washes, and comes back seeing!",
+       "The Pharisees question him and his parents, and throw him out of the synagogue. I know this: I was blind, and now I can see!",
+       "Jesus finds him: do you believe in the Son of Man? Yes, Lord, I believe! And he worships Jesus."
+      ]
+     },
+     {
+      "t": "The good shepherd",
+      "r": "JHN 10:1-21",
+      "b": [
+       "I am the gate for the sheep. I am the good shepherd. The good shepherd sacrifices his life for the sheep.",
+       "No one can take my life from me. I sacrifice it voluntarily. I have the authority to lay it down and to take it up again."
+      ]
+     }
+    ],
+    "by": "land",
+    "when": {
+     "y": "30",
+     "t": "on the Sabbath",
+     "tAr": "يوم السبت",
+     "r": "JHN 9:14"
+    }
+   },
+   {
+    "id": "bny1",
+    "p": "bny",
+    "scenes": [
+     {
+      "t": "Who is my neighbour?",
+      "r": "LUK 10:25-37",
+      "b": [
+       "An expert in religious law asks: what should I do to inherit eternal life? Love the Lord your God with all your heart, soul, strength and mind, and love your neighbour as yourself. And who is my neighbour?",
+       "Jesus tells of a man beaten by robbers on the road from Jerusalem to Jericho. A priest and a Levite pass by on the other side; a despised Samaritan cares for him. Now go and do the same."
+      ]
+     },
+     {
+      "t": "Martha and Mary",
+      "r": "LUK 10:38-42",
+      "b": [
+       "Jesus comes to a village where a woman named Martha welcomes him into her home. Her sister Mary sits at the Lord’s feet, listening to what he teaches.",
+       "Martha is distracted by the big dinner: Lord, doesn’t it seem unfair that my sister sits here while I do all the work?",
+       "My dear Martha, you are worried and upset over all these details! There is only one thing worth being concerned about. Mary has discovered it, and it will not be taken away from her."
+      ]
+     },
+     {
+      "t": "Teach us to pray",
+      "r": "LUK 11:1-13",
+      "b": [
+       "Once Jesus is praying in a certain place. One of his disciples asks: Lord, teach us to pray. Father, may your name be kept holy. May your Kingdom come soon.",
+       "Keep on asking, and you will receive what you ask for. Keep on seeking, and you will find. Keep on knocking, and the door will be opened to you."
+      ]
+     }
+    ],
+    "by": "land",
+    "when": {
+     "y": "30"
+    },
+    "diff": [
+     {
+      "t": "Luke does not name Martha’s village; John says Mary and Martha lived in Bethany. Luke places the good Samaritan and the prayer teaching on the journey without naming where.",
+      "tAr": "لوقا مش بيسمّي قرية مرثا؛ ويوحنا بيقول إن مريم ومرثا كانوا ساكنين في بيت عنيا. ولوقا بيحط السامري الصالح وتعليم الصلاة في الرحلة من غير ما يسمّي المكان.",
+      "refs": [
+       "LUK 10:38",
+       "JHN 11:1"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "tem11",
+    "p": "tem",
+    "scenes": [
+     {
+      "t": "The festival of Dedication",
+      "r": "JHN 10:22-39",
+      "b": [
+       "It is now winter, and Jesus is in Jerusalem at the time of the Festival of Dedication. He is in the temple, walking through Solomon’s Colonnade.",
+       "The people surround him: if you are the Messiah, tell us plainly. My sheep listen to my voice; I know them, and they follow me. I give them eternal life, and they will never perish. The Father and I are one.",
+       "Once again they pick up stones, and try to arrest him, but he gets away."
+      ]
+     }
+    ],
+    "by": "land",
+    "when": {
+     "y": "30",
+     "t": "it was winter, the Festival of Dedication",
+     "tAr": "كان شتا، عيد التجديد",
+     "r": "JHN 10:22"
+    }
+   },
+   {
+    "id": "per1",
+    "p": "per",
+    "scenes": [
+     {
+      "t": "Across the Jordan",
+      "r": "JHN 10:40-42",
+      "b": [
+       "He goes beyond the Jordan to the place where John was first baptising, and stays there. Many follow him: John never performed a miraculous sign, but everything he said about this man has come true. Many believe in Jesus there."
+      ]
+     },
+     {
+      "t": "Lost and found",
+      "r": "LUK 15:1-32",
+      "b": [
+       "Tax collectors and notorious sinners come to listen to Jesus, and the Pharisees complain: this man welcomes sinners and even eats with them!",
+       "He tells of a shepherd who leaves ninety-nine sheep to find the one that is lost, and a woman who searches for a lost coin. There is joy in the presence of God’s angels when even one sinner repents.",
+       "A younger son wastes his inheritance and comes home: Father, I have sinned. His father runs to him, embraces him, and throws a feast: this son of mine was dead and has now returned to life. He was lost, but now he is found."
+      ]
+     },
+     {
+      "t": "Children and a rich man",
+      "r": "MRK 10:13-31",
+      "b": [
+       "People bring children for him to bless, and the disciples scold them. Let the children come to me. Don’t stop them! For the Kingdom of God belongs to those who are like these children.",
+       "A man runs up: Good Teacher, what must I do to inherit eternal life? Looking at him, Jesus feels genuine love for him: go and sell all your possessions, give the money to the poor, then come, follow me.",
+       "The man’s face falls, and he goes away sad, for he has many possessions. It is easier for a camel to go through the eye of a needle than for a rich person to enter the Kingdom of God. With God everything is possible."
+      ],
+      "also": [
+       "MAT 19:13-30",
+       "LUK 18:15-30"
+      ]
+     }
+    ],
+    "by": "land",
+    "when": {
+     "y": "30"
+    }
+   },
+   {
+    "id": "bny2",
+    "p": "bny",
+    "scenes": [
+     {
+      "t": "Lazarus is sick",
+      "r": "JHN 11:1-16",
+      "b": [
+       "A man named Lazarus is sick. He lives in Bethany with his sisters, Mary and Martha. The sisters send a message: Lord, your dear friend is very sick.",
+       "Jesus loves Martha, Mary and Lazarus, yet he stays where he is two more days. Then he says: let’s go back to Judea. Lazarus has died, and for your sakes I’m glad I wasn’t there, for now you will really believe."
+      ]
+     },
+     {
+      "t": "The resurrection and the life",
+      "r": "JHN 11:17-44",
+      "b": [
+       "Jesus arrives to find Lazarus has been in his grave four days. Martha says: Lord, if only you had been here, my brother would not have died.",
+       "I am the resurrection and the life. Anyone who believes in me will live, even after dying. Do you believe this? Yes, Lord. I have always believed you are the Messiah, the Son of God.",
+       "When he sees Mary weeping, he is deeply troubled. Jesus weeps. The people say: see how much he loved him!",
+       "At the tomb, a cave with a stone rolled across the entrance, he says: roll the stone aside. He prays, then shouts: Lazarus, come out! The dead man comes out, bound in graveclothes. Unwrap him and let him go!"
+      ]
+     },
+     {
+      "t": "One man should die",
+      "r": "JHN 11:45-53",
+      "b": [
+       "Many who see this believe in Jesus, but some tell the Pharisees. The council meets: if we let him go on like this, soon everyone will believe in him.",
+       "Caiaphas, the high priest that year, says: it’s better for one man to die for the people than for the whole nation to be destroyed. From that time on, they begin to plot Jesus’ death."
+      ]
+     }
+    ],
+    "by": "land",
+    "when": {
+     "y": "30",
+     "t": "in the grave four days",
+     "tAr": "بقى له أربع أيام في القبر",
+     "r": "JHN 11:17"
+    }
+   },
+   {
+    "id": "eph1",
+    "p": "eph",
+    "scenes": [
+     {
+      "t": "Ephraim, near the wilderness",
+      "r": "JHN 11:54-57",
+      "b": [
+       "Jesus stops his public ministry among the people and leaves Jerusalem. He goes to a town called Ephraim, near the wilderness, and stays there with his disciples.",
+       "It is now almost time for the Passover. The leading priests and Pharisees have publicly ordered that anyone seeing Jesus must report it, so they can arrest him."
+      ]
+     }
+    ],
+    "by": "land",
+    "when": {
+     "y": "30",
+     "t": "almost time for the Passover",
+     "tAr": "الفصح كان قرّب",
+     "r": "JHN 11:55"
+    }
+   },
+   {
+    "id": "jri1",
+    "p": "jri",
+    "scenes": [
+     {
+      "t": "Going up to Jerusalem",
+      "r": "MRK 10:32-45",
+      "b": [
+       "They are now on the way up to Jerusalem, and Jesus is walking ahead of them. The disciples are filled with awe, and those following are overwhelmed with fear.",
+       "A third time he tells them: the Son of Man will be betrayed, condemned, mocked, flogged and killed, but after three days he will rise again.",
+       "James and John ask to sit at his right and left in his glory. Whoever wants to be a leader among you must be your servant. For even the Son of Man came not to be served but to serve others and to give his life as a ransom for many."
+      ],
+      "also": [
+       "MAT 20:17-28",
+       "LUK 18:31-34"
+      ]
+     },
+     {
+      "t": "Bartimaeus",
+      "r": "MRK 10:46-52",
+      "b": [
+       "As they leave Jericho, a blind beggar, Bartimaeus son of Timaeus, is sitting beside the road. He shouts: Jesus, Son of David, have mercy on me! Many tell him to be quiet, but he shouts louder.",
+       "Jesus stops: tell him to come here. Throwing aside his coat, he jumps up. What do you want me to do for you? My rabbi, I want to see!",
+       "Go, for your faith has healed you. Instantly the man can see, and he follows Jesus down the road."
+      ],
+      "also": [
+       "MAT 20:29-34",
+       "LUK 18:35-43"
+      ]
+     },
+     {
+      "t": "Zacchaeus",
+      "r": "LUK 19:1-10",
+      "b": [
+       "In Jericho lives Zacchaeus, a chief tax collector, very rich. He is too short to see over the crowd, so he runs ahead and climbs a sycamore-fig tree.",
+       "Jesus looks up: Zacchaeus! Quick, come down! I must be a guest in your home today. He climbs down and takes Jesus to his house in great excitement, while the people grumble.",
+       "I will give half my wealth to the poor, Lord, and if I have cheated people, I will give them back four times as much! Salvation has come to this home today. The Son of Man came to seek and save those who are lost."
+      ]
+     }
+    ],
+    "by": "land",
+    "when": {
+     "y": "30"
+    },
+    "diff": [
+     {
+      "t": "Mark names one blind man, Bartimaeus, as Jesus leaves Jericho; Matthew tells of two blind men as they leave; Luke tells of one as they approach the town. Some think of two Jerichos (the old town and Herod’s new one), or that Mark and Luke tell only of the one who spoke.",
+      "tAr": "مرقس بيسمّي أعمى واحد، بارتيماوس، ويسوع خارج من أريحا؛ ومتى بيحكي عن اتنين عميان وهما خارجين؛ ولوقا عن واحد وهما قرّبين من المدينة. ناس بتقول كان فيه أريحتين (المدينة القديمة والجديدة بتاعة هيرودس)، أو إن مرقس ولوقا حكوا عن اللي اتكلم بس.",
+      "refs": [
+       "MRK 10:46",
+       "MAT 20:29-30",
+       "LUK 18:35"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "passion",
+  "title": "Passion week in Jerusalem",
+  "refs": [
+   "MAT 21:1-27:66",
+   "MRK 11:1-15:47",
+   "LUK 19:28-23:56",
+   "JHN 12:1-19:42"
+  ],
+  "date": "c. AD 30",
+  "with": "Jesus and the Twelve",
+  "intro": "The last week, on a close-up map of Jerusalem. From Bethany over the Mount of Olives, Jesus rides into the city as king, clears the temple, and teaches there each day. He eats the Passover with his disciples, prays in Gethsemane, is arrested, tried before the high priest and Pilate, and crucified at Golgotha. All four Gospels slow down here: about a third of them tells this one week.",
+  "minW": [
+   0.05,
+   0.035
+  ],
+  "stops": [
+   {
+    "id": "bny3",
+    "p": "bny",
+    "scenes": [
+     {
+      "t": "Mary anoints his feet",
+      "r": "JHN 12:1-11",
+      "b": [
+       "Six days before the Passover, Jesus arrives in Bethany, the home of Lazarus. A dinner is prepared in his honour; Martha serves, and Lazarus is at the table.",
+       "Mary takes a twelve-ounce jar of expensive perfume made from essence of nard, anoints Jesus’ feet and wipes them with her hair. The house is filled with the fragrance.",
+       "Judas Iscariot objects: that perfume was worth a year’s wages; it should have been sold and given to the poor. Leave her alone, Jesus says. She did this in preparation for my burial."
+      ]
+     }
+    ],
+    "when": {
+     "y": "30",
+     "t": "six days before the Passover",
+     "tAr": "قبل الفصح بست أيام",
+     "r": "JHN 12:1"
+    },
+    "diff": [
+     {
+      "t": "John tells this anointing six days before the Passover, by Mary at Lazarus’s home, on his feet. Matthew and Mark tell an anointing two days before the Passover, at the home of Simon the leper in Bethany, by an unnamed woman, on his head. Many think it is the same evening told differently; others see two anointings.",
+      "tAr": "يوحنا بيحكي الدهن ده قبل الفصح بست أيام، من مريم في بيت لعازر، على رجليه. ومتى ومرقس بيحكوا دهن قبل الفصح بيومين، في بيت سمعان الأبرص في بيت عنيا، من ست ما اتسمّتش، على راسه. ناس كتير شايفين إنها نفس الليلة متحكية بطريقة مختلفة؛ وناس شايفين مرتين.",
+      "refs": [
+       "JHN 12:1-3",
+       "MRK 14:1-3"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "bnp1",
+    "p": "bnp",
+    "scenes": [
+     {
+      "t": "The colt",
+      "r": "MRK 11:1-7",
+      "b": [
+       "As they near Jerusalem, at Bethphage and Bethany on the Mount of Olives, Jesus sends two disciples: go into the village; you will see a young donkey tied there that no one has ever ridden. Untie it and bring it here.",
+       "If anyone asks, say: the Lord needs it and will return it soon. They find it, and the people let them take it.",
+       "Matthew says this fulfils Zechariah: Look, your King is coming to you. He is humble, riding on a donkey."
+      ],
+      "also": [
+       "MAT 21:1-7",
+       "LUK 19:28-35"
+      ]
+     }
+    ],
+    "by": "land",
+    "when": {
+     "y": "30",
+     "t": "the next day",
+     "tAr": "تاني يوم",
+     "r": "JHN 12:12"
+    }
+   },
+   {
+    "id": "tem12",
+    "p": "tem",
+    "scenes": [
+     {
+      "t": "Hosanna!",
+      "r": "MRK 11:7-11",
+      "b": [
+       "They throw their garments over the colt, and he sits on it. Many spread their garments on the road, and others spread leafy branches.",
+       "People in front and behind shout: Praise God! Blessings on the one who comes in the name of the Lord! Blessings on the coming Kingdom of our ancestor David!",
+       "Luke tells that as the city comes into view, Jesus weeps over it: if only you had known on this day what would bring you peace.",
+       "He enters Jerusalem and goes into the temple. After looking around carefully at everything, because it is late in the afternoon, he returns to Bethany with the twelve."
+      ],
+      "also": [
+       "MAT 21:8-11",
+       "LUK 19:36-44",
+       "JHN 12:12-19"
+      ]
+     }
+    ],
+    "by": "land",
+    "when": {
+     "y": "30",
+     "t": "late in the afternoon",
+     "tAr": "الوقت متأخر",
+     "r": "MRK 11:11"
+    }
+   },
+   {
+    "id": "bny4",
+    "p": "bny",
+    "scenes": [
+     {
+      "t": "Back to Bethany",
+      "r": "MRK 11:11",
+      "b": [
+       "Each evening Jesus and the twelve leave the city. Luke says that every evening he goes out to spend the night on the Mount of Olives."
+      ],
+      "also": [
+       "LUK 21:37"
+      ]
+     }
+    ],
+    "by": "land",
+    "when": {
+     "y": "30",
+     "t": "in the evening",
+     "tAr": "بالليل",
+     "r": "MRK 11:19"
+    }
+   },
+   {
+    "id": "tem13",
+    "p": "tem",
+    "scenes": [
+     {
+      "t": "The fig tree",
+      "r": "MRK 11:12-14",
+      "b": [
+       "The next morning, as they leave Bethany, Jesus is hungry. He sees a fig tree in full leaf, but it has only leaves. May no one ever eat your fruit again! The disciples hear him say it."
+      ],
+      "also": [
+       "MAT 21:18-19"
+      ]
+     },
+     {
+      "t": "A house of prayer",
+      "r": "MRK 11:15-19",
+      "b": [
+       "He enters the temple and begins to drive out the people buying and selling animals for sacrifices. He knocks over the tables of the money changers and the chairs of those selling doves.",
+       "The Scriptures declare: my Temple will be called a house of prayer for all nations, but you have turned it into a den of thieves.",
+       "The leading priests and teachers of religious law begin planning how to kill him, but they are afraid, because the people are amazed at his teaching."
+      ],
+      "also": [
+       "MAT 21:12-17",
+       "LUK 19:45-48"
+      ]
+     }
+    ],
+    "by": "land",
+    "when": {
+     "y": "30",
+     "t": "the next morning",
+     "tAr": "تاني يوم الصبح",
+     "r": "MRK 11:12"
+    },
+    "diff": [
+     {
+      "t": "Mark puts the clearing of the temple on the day after the entry; Matthew and Luke tell it straight after the entry, without marking a new day. John tells a clearing at the start of the ministry (part 2).",
+      "tAr": "مرقس بيحط تنضيف الهيكل تاني يوم بعد الدخول؛ ومتى ولوقا بيحكوه بعد الدخول على طول، من غير ما يحدّدوا يوم جديد. ويوحنا بيحكي تنضيف في أول الخدمة (الجزء التاني).",
+      "refs": [
+       "MRK 11:11-15",
+       "MAT 21:10-12",
+       "JHN 2:13-17"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "tem14",
+    "p": "tem",
+    "scenes": [
+     {
+      "t": "Have faith in God",
+      "r": "MRK 11:20-26",
+      "b": [
+       "The next morning they pass the fig tree and see it has withered from the roots up. Peter remembers: Rabbi, look!",
+       "Have faith in God. You can pray for anything, and if you believe that you have received it, it will be yours. When you are praying, first forgive anyone you are holding a grudge against."
+      ],
+      "also": [
+       "MAT 21:20-22"
+      ]
+     },
+     {
+      "t": "Questions in the temple",
+      "r": "MRK 11:27-12:44",
+      "b": [
+       "The leaders ask: by what authority are you doing all these things? He asks them about John’s baptism, from heaven or human? They cannot answer, so neither does he.",
+       "He tells of tenants who kill the owner’s beloved son, and quotes: the stone that the builders rejected has now become the cornerstone.",
+       "Is it right to pay taxes to Caesar? Whose picture is on this coin? Give to Caesar what belongs to Caesar, and give to God what belongs to God.",
+       "Which commandment is the most important? Love the Lord your God with all your heart, soul, mind and strength. The second: love your neighbour as yourself.",
+       "He watches a poor widow drop in two small coins. She has given more than all the others: everything she had to live on."
+      ],
+      "also": [
+       "MAT 21:23-23:39",
+       "LUK 20:1-21:4"
+      ]
+     }
+    ],
+    "by": "land",
+    "when": {
+     "y": "30",
+     "t": "the next morning",
+     "tAr": "تاني يوم الصبح",
+     "r": "MRK 11:20"
+    }
+   },
+   {
+    "id": "mol1",
+    "p": "mol",
+    "scenes": [
+     {
+      "t": "On the Mount of Olives",
+      "r": "MRK 13:1-37",
+      "b": [
+       "As he leaves the temple, a disciple says: Teacher, look at these magnificent buildings! Not one stone will be left on top of another; everything will be torn down.",
+       "Sitting on the Mount of Olives across from the temple, Peter, James, John and Andrew ask him privately: when will all this happen?",
+       "Don’t let anyone mislead you. You will hear of wars; nation will go to war against nation. You will be hated because you are my followers, but the one who endures to the end will be saved.",
+       "Everyone will see the Son of Man coming on the clouds with great power and glory. Heaven and earth will disappear, but my words will never disappear. No one knows the day or hour. Stay alert!",
+       "Matthew adds the parables of the ten bridesmaids, the three servants, and the sheep and the goats: when you did it to one of the least of these my brothers and sisters, you were doing it to me."
+      ],
+      "also": [
+       "MAT 24:1-25:46",
+       "LUK 21:5-36"
+      ]
+     }
+    ],
+    "by": "land",
+    "when": {
+     "y": "30"
+    }
+   },
+   {
+    "id": "bny5",
+    "p": "bny",
+    "scenes": [
+     {
+      "t": "Anointed at Simon’s house",
+      "r": "MRK 14:3-9",
+      "b": [
+       "In Bethany, at the home of Simon, a man who had leprosy, a woman comes with a beautiful alabaster jar of expensive perfume. She breaks the jar and pours the perfume over his head.",
+       "Some are indignant at the waste. Leave her alone, Jesus says. She has done what she could and has anointed my body for burial ahead of time. Wherever the Good News is preached, this woman’s deed will be remembered."
+      ],
+      "also": [
+       "MAT 26:6-13"
+      ]
+     },
+     {
+      "t": "Judas agrees to betray him",
+      "r": "MRK 14:10-11",
+      "b": [
+       "It is two days before the Passover and the Festival of Unleavened Bread. The leading priests are looking for a way to capture Jesus secretly and kill him, but not during the festival.",
+       "Judas Iscariot, one of the twelve, goes to the leading priests to arrange to betray Jesus. They are delighted and promise to give him money. Matthew says thirty pieces of silver."
+      ],
+      "also": [
+       "MRK 14:1-2",
+       "MAT 26:14-16",
+       "LUK 22:1-6"
+      ]
+     }
+    ],
+    "by": "land",
+    "when": {
+     "y": "30",
+     "t": "two days before the Passover",
+     "tAr": "فاضل يومين على الفصح",
+     "r": "MRK 14:1"
+    },
+    "diff": [
+     {
+      "t": "See the first Bethany stop: John tells an anointing six days before the Passover, by Mary, on Jesus’ feet.",
+      "tAr": "شوف أول محطة في بيت عنيا: يوحنا بيحكي دهن قبل الفصح بست أيام، من مريم، على رجلين يسوع.",
+      "refs": [
+       "MRK 14:3",
+       "JHN 12:3"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "upr1",
+    "p": "upr",
+    "scenes": [
+     {
+      "t": "The Passover is prepared",
+      "r": "MRK 14:12-16",
+      "b": [
+       "On the first day of the Festival of Unleavened Bread, when the Passover lamb is sacrificed, Jesus sends two disciples into the city: a man carrying a pitcher of water will meet you. Follow him.",
+       "He will take you upstairs to a large room that is already set up. That is where you should prepare our meal."
+      ],
+      "also": [
+       "MAT 26:17-19",
+       "LUK 22:7-13"
+      ]
+     },
+     {
+      "t": "He washes their feet",
+      "r": "JHN 13:1-17",
+      "b": [
+       "Before the Passover, Jesus knows his hour has come. Having loved his own, he now shows them the full extent of his love.",
+       "He gets up from the table, wraps a towel around his waist, pours water into a basin and begins to wash the disciples’ feet. Peter protests: you will never wash my feet! Unless I wash you, you won’t belong to me.",
+       "I have given you an example to follow. Do as I have done to you."
+      ]
+     },
+     {
+      "t": "One of you will betray me",
+      "r": "JHN 13:18-30",
+      "b": [
+       "Deeply troubled, he says: one of you will betray me! The disciples look at each other. It is the one to whom I give the bread I dip in the bowl. He gives it to Judas.",
+       "Hurry and do what you are going to do. Judas leaves at once, going out into the night."
+      ],
+      "also": [
+       "MAT 26:20-25",
+       "MRK 14:17-21"
+      ]
+     },
+     {
+      "t": "This is my body",
+      "r": "LUK 22:14-20",
+      "b": [
+       "I have been very eager to eat this Passover meal with you before my suffering begins.",
+       "He takes some bread, gives thanks, breaks it and gives it to them: this is my body, which is given for you. Do this in remembrance of me.",
+       "After supper he takes another cup of wine: this cup is the new covenant between God and his people, an agreement confirmed with my blood, which is poured out as a sacrifice for you."
+      ],
+      "also": [
+       "MAT 26:26-29",
+       "MRK 14:22-25"
+      ]
+     },
+     {
+      "t": "Words in the upper room",
+      "r": "JHN 13:31-17:26",
+      "b": [
+       "A new commandment I give you: love each other. Just as I have loved you, you should love each other.",
+       "Peter says he will lay down his life. Jesus answers: before the rooster crows tomorrow morning, you will deny three times that you even know me.",
+       "Don’t let your hearts be troubled. I am the way, the truth, and the life. No one can come to the Father except through me. The Father will send the Advocate, the Holy Spirit.",
+       "I am the vine; you are the branches. In this world you will have trouble, but take heart, because I have overcome the world.",
+       "He looks up to heaven and prays for himself, for his disciples, and for all who will ever believe: that they will all be one, as you and I are one."
+      ]
+     }
+    ],
+    "by": "land",
+    "when": {
+     "y": "30",
+     "t": "the first day of Unleavened Bread; that night",
+     "tAr": "أول يوم من الفطير؛ الليلة دي",
+     "r": "MRK 14:12"
+    }
+   },
+   {
+    "id": "gth1",
+    "p": "gth",
+    "scenes": [
+     {
+      "t": "Not my will",
+      "r": "MRK 14:26-42",
+      "b": [
+       "They sing a hymn and go out to the Mount of Olives, to an olive grove called Gethsemane. John says it is across the Kidron Valley.",
+       "He takes Peter, James and John: my soul is crushed with grief to the point of death. Stay here and keep watch with me.",
+       "He falls to the ground: Abba, Father, everything is possible for you. Please take this cup of suffering away from me. Yet I want your will to be done, not mine.",
+       "Three times he returns and finds them sleeping. Luke says his sweat falls to the ground like great drops of blood, and an angel strengthens him. Up, let’s be going. Look, my betrayer is here!"
+      ],
+      "also": [
+       "MAT 26:30-46",
+       "LUK 22:39-46",
+       "JHN 18:1"
+      ]
+     },
+     {
+      "t": "Arrested",
+      "r": "MRK 14:43-52",
+      "b": [
+       "Judas arrives with a crowd armed with swords and clubs. He greets Jesus with a kiss, and they arrest him.",
+       "John says that when Jesus says: I am he, they all draw back and fall to the ground. Peter draws a sword and cuts off the right ear of Malchus, the high priest’s slave. Luke says Jesus touches the ear and heals him.",
+       "Put your sword back. Shall I not drink from the cup of suffering the Father has given me? All the disciples desert him and run away."
+      ],
+      "also": [
+       "MAT 26:47-56",
+       "LUK 22:47-53",
+       "JHN 18:2-12"
+      ]
+     }
+    ],
+    "by": "land",
+    "when": {
+     "y": "30",
+     "t": "that night",
+     "tAr": "الليلة دي",
+     "r": "MRK 14:30"
+    }
+   },
+   {
+    "id": "cai1",
+    "p": "cai",
+    "scenes": [
+     {
+      "t": "Before Annas and Caiaphas",
+      "r": "MRK 14:53-65",
+      "b": [
+       "They take him first to Annas, father-in-law of Caiaphas the high priest, John says, and then to Caiaphas, where the council has gathered.",
+       "Many false witnesses speak, but their stories do not agree. Jesus is silent.",
+       "The high priest asks: are you the Messiah, the Son of the Blessed One? Jesus says: I am. And you will see the Son of Man seated in the place of power at God’s right hand and coming on the clouds of heaven.",
+       "The high priest tears his clothing: blasphemy! They all condemn him to death. Some spit at him, blindfold him and beat him."
+      ],
+      "also": [
+       "MAT 26:57-68",
+       "LUK 22:54-71",
+       "JHN 18:12-24"
+      ]
+     },
+     {
+      "t": "Peter denies him",
+      "r": "MRK 14:66-72",
+      "b": [
+       "Peter is below in the courtyard. A servant girl says: you were one of those with Jesus. I don’t know what you’re talking about. Twice more he denies it, the third time with an oath.",
+       "Immediately the rooster crows the second time. Peter remembers Jesus’ words, and he breaks down and weeps. Luke says the Lord turns and looks at Peter."
+      ],
+      "also": [
+       "MAT 26:69-75",
+       "LUK 22:55-62",
+       "JHN 18:15-27"
+      ]
+     },
+     {
+      "t": "Judas",
+      "r": "MAT 27:3-10",
+      "b": [
+       "When Judas realises Jesus has been condemned to die, he is filled with remorse and brings back the thirty pieces of silver: I have sinned, for I have betrayed an innocent man.",
+       "He throws the money down in the temple, goes out and hangs himself. The priests buy the potter’s field with it."
+      ]
+     }
+    ],
+    "by": "land",
+    "when": {
+     "y": "30",
+     "t": "the rooster crowed the second time; very early in the morning",
+     "tAr": "الديك صاح تاني مرة؛ الصبح بدري",
+     "r": "MRK 14:72"
+    }
+   },
+   {
+    "id": "pra1",
+    "p": "pra",
+    "scenes": [
+     {
+      "t": "Before Pilate",
+      "r": "JHN 18:28-38",
+      "b": [
+       "Very early in the morning they take Jesus to the headquarters of the Roman governor, Pilate. They do not go in themselves, so as not to be defiled before the Passover.",
+       "Are you the king of the Jews? My Kingdom is not an earthly kingdom. I came into the world to testify to the truth. What is truth? Pilate asks. He goes out: he is not guilty of any crime."
+      ],
+      "also": [
+       "MRK 15:1-5",
+       "MAT 27:11-14",
+       "LUK 23:1-5"
+      ]
+     },
+     {
+      "t": "Sent to Herod",
+      "r": "LUK 23:6-12",
+      "b": [
+       "Hearing he is a Galilean, Pilate sends him to Herod Antipas, who is in Jerusalem at the time. Herod hopes to see a miracle and asks question after question, but Jesus does not answer.",
+       "Herod and his soldiers mock him, put a royal robe on him and send him back to Pilate. Herod and Pilate, enemies before, become friends that day. Luke does not say where Herod was staying."
+      ]
+     },
+     {
+      "t": "Barabbas",
+      "r": "MRK 15:6-15",
+      "b": [
+       "It is Pilate’s custom to release one prisoner at the Passover. Do you want me to release the King of the Jews? The leading priests stir up the crowd to ask for Barabbas instead.",
+       "Then what should I do with this man? Crucify him! Why? What crime has he committed? But they shout all the louder.",
+       "Matthew says Pilate washes his hands before the crowd: I am innocent of this man’s blood. Pilate releases Barabbas, has Jesus flogged, and hands him over to be crucified."
+      ],
+      "also": [
+       "MAT 27:15-26",
+       "LUK 23:13-25",
+       "JHN 18:39-40"
+      ]
+     },
+     {
+      "t": "Crowned with thorns",
+      "r": "JHN 19:1-16",
+      "b": [
+       "The soldiers weave a crown of thorns, put it on his head, and dress him in a purple robe: Hail! King of the Jews! And they slap him.",
+       "Pilate brings him out: Look, here is the man! Crucify him! We have no king but Caesar. Then Pilate turns Jesus over to them to be crucified. It is about noon on the day of preparation for the Passover."
+      ],
+      "also": [
+       "MRK 15:16-20",
+       "MAT 27:27-31"
+      ]
+     }
+    ],
+    "by": "land",
+    "when": {
+     "y": "30",
+     "t": "very early in the morning",
+     "tAr": "الصبح بدري",
+     "r": "JHN 18:28"
+    },
+    "diff": [
+     {
+      "t": "John says Pilate sentenced Jesus about noon (the sixth hour); Mark says Jesus was crucified at nine in the morning (the third hour). Some think John counted hours the Roman way from midnight; others think both are giving rough times of day.",
+      "tAr": "يوحنا بيقول إن بيلاطس حكم على يسوع حوالي الساعة ستة؛ ومرقس بيقول إن يسوع اتصلب الساعة تلاتة. ناس شايفين إن يوحنا بيعد الساعات بالطريقة الرومانية من نص الليل؛ وناس شايفين إن الاتنين بيقولوا أوقات تقريبية.",
+      "refs": [
+       "JHN 19:14",
+       "MRK 15:25"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "gol1",
+    "p": "gol",
+    "scenes": [
+     {
+      "t": "The way to the cross",
+      "r": "LUK 23:26-31",
+      "b": [
+       "They seize Simon, a man from Cyrene, coming in from the countryside, and make him carry the cross behind Jesus.",
+       "A large crowd follows, including many grief-stricken women. Daughters of Jerusalem, don’t weep for me, but weep for yourselves and for your children."
+      ],
+      "also": [
+       "MRK 15:21",
+       "MAT 27:32",
+       "JHN 19:17"
+      ]
+     },
+     {
+      "t": "Crucified",
+      "r": "LUK 23:32-43",
+      "b": [
+       "At the place called The Skull, Golgotha, they nail him to the cross, with two criminals, one on his right and one on his left.",
+       "Jesus says: Father, forgive them, for they don’t know what they are doing. The soldiers gamble for his clothes.",
+       "A sign above him reads: This is the King of the Jews. John says it is written in Hebrew, Latin and Greek. Leaders and soldiers scoff: he saved others; let him save himself.",
+       "One criminal says: Jesus, remember me when you come into your Kingdom. I assure you, today you will be with me in paradise."
+      ],
+      "also": [
+       "MRK 15:22-32",
+       "MAT 27:33-44",
+       "JHN 19:17-24"
+      ]
+     },
+     {
+      "t": "Woman, here is your son",
+      "r": "JHN 19:25-27",
+      "b": [
+       "Standing near the cross are Jesus’ mother, her sister, Mary the wife of Clopas, and Mary Magdalene.",
+       "Seeing his mother and the disciple he loved, he says: Dear woman, here is your son. And to the disciple: here is your mother. From then on this disciple takes her into his home."
+      ]
+     },
+     {
+      "t": "It is finished",
+      "r": "MRK 15:33-41",
+      "b": [
+       "At noon darkness falls across the whole land until three o’clock. Then Jesus calls out: Eloi, Eloi, lema sabachthani? which means: My God, my God, why have you abandoned me?",
+       "John says Jesus says: I am thirsty, and after the sour wine: It is finished! Luke says he shouts: Father, I entrust my spirit into your hands! And he breathes his last.",
+       "The curtain in the sanctuary of the Temple is torn in two, from top to bottom. The Roman officer who watches says: this man truly was the Son of God!",
+       "Many women watch from a distance, who followed him and cared for him in Galilee."
+      ],
+      "also": [
+       "MAT 27:45-56",
+       "LUK 23:44-49",
+       "JHN 19:28-30"
+      ]
+     },
+     {
+      "t": "Laid in the tomb",
+      "r": "JHN 19:31-42",
+      "b": [
+       "It is the day of preparation, and the leaders do not want the bodies on the crosses on the Sabbath. A soldier pierces Jesus’ side with a spear, and blood and water flow out.",
+       "Joseph of Arimathea, a secret disciple, asks Pilate for the body. Nicodemus brings about seventy-five pounds of myrrh and aloes. They wrap the body with the spices in long sheets of linen cloth.",
+       "The place of crucifixion is near a garden, with a new tomb never used before. Because it is the day of preparation and the tomb is close at hand, they lay Jesus there. Mark says a stone is rolled in front of the entrance, and Mary Magdalene and Mary the mother of Joseph see where he is laid."
+      ],
+      "also": [
+       "MRK 15:42-47",
+       "MAT 27:57-61",
+       "LUK 23:50-56"
+      ]
+     },
+     {
+      "t": "The guard",
+      "r": "MAT 27:62-66",
+      "b": [
+       "The next day, the leading priests and Pharisees ask Pilate to seal the tomb: that deceiver once said, after three days I will rise from the dead.",
+       "Take guards and secure it the best you can. They seal the stone and post guards."
+      ]
+     }
+    ],
+    "by": "land",
+    "when": {
+     "y": "30",
+     "t": "from the third hour to the ninth: nine in the morning to three in the afternoon",
+     "tAr": "من الساعة تلاتة للساعة تسعة: من تسعة الصبح لتلاتة العصر",
+     "r": "MRK 15:25"
+    }
+   }
+  ]
+ },
+ {
+  "id": "risen",
+  "title": "Risen, and the ascension",
+  "refs": [
+   "MAT 28:1-20",
+   "MRK 16:1-8",
+   "LUK 24:1-53",
+   "JHN 20:1-21:25",
+   "ACT 1:1-12"
+  ],
+  "date": "c. AD 30",
+  "with": "The risen Jesus, the women, and the disciples",
+  "intro": "Early on the first day of the week the tomb is empty. The risen Jesus appears to Mary Magdalene, to two disciples on the road to Emmaus, to the eleven in Jerusalem, to seven of them by the lake in Galilee, and on a mountain in Galilee, where he sends them to all nations. After forty days he is taken up into heaven from the Mount of Olives.",
+  "stops": [
+   {
+    "id": "gol2",
+    "p": "gol",
+    "scenes": [
+     {
+      "t": "He is not here",
+      "r": "MRK 16:1-8",
+      "b": [
+       "When the Sabbath ends, Mary Magdalene, Mary the mother of James, and Salome buy burial spices. Very early on Sunday morning, just at sunrise, they go to the tomb.",
+       "Who will roll away the stone? they ask. Then they look up and see that the stone, a very large one, has already been rolled aside.",
+       "Inside, a young man clothed in a white robe says: don’t be alarmed. You are looking for Jesus of Nazareth, who was crucified. He isn’t here! He is risen from the dead! Tell his disciples, including Peter, that he is going ahead of you to Galilee.",
+       "The women flee from the tomb, trembling and bewildered."
+      ],
+      "also": [
+       "MAT 28:1-8",
+       "LUK 24:1-8"
+      ]
+     },
+     {
+      "t": "Peter and John run",
+      "r": "JHN 20:1-10",
+      "b": [
+       "Mary Magdalene runs to Simon Peter and the other disciple: they have taken the Lord’s body out of the tomb!",
+       "The two run; the other disciple outruns Peter. Peter goes in and sees the linen wrappings lying there, and the cloth that covered Jesus’ head folded up and lying apart.",
+       "The other disciple goes in, and he sees and believes, for until then they still had not understood the Scriptures that said Jesus must rise from the dead."
+      ],
+      "also": [
+       "LUK 24:12"
+      ]
+     },
+     {
+      "t": "Mary!",
+      "r": "JHN 20:11-18",
+      "b": [
+       "Mary stands outside the tomb crying. She turns and sees someone standing there; she thinks he is the gardener.",
+       "Mary! Jesus says. She turns to him: Rabboni! (which is Hebrew for Teacher).",
+       "Go find my brothers and tell them: I am ascending to my Father and your Father, to my God and your God. Mary Magdalene finds the disciples: I have seen the Lord!"
+      ]
+     },
+     {
+      "t": "The guards’ story",
+      "r": "MAT 28:11-15",
+      "b": [
+       "Some of the guards tell the leading priests what happened. They give the soldiers a large bribe: say his disciples came during the night and stole his body while you were sleeping."
+      ]
+     }
+    ],
+    "when": {
+     "y": "30",
+     "t": "very early on the first day of the week, at sunrise",
+     "tAr": "بدري جدًا في أول الأسبوع، مع طلوع الشمس",
+     "r": "MRK 16:2"
+    },
+    "diff": [
+     {
+      "t": "The Gospels name different women and tell of one young man or angel (Matthew and Mark) or two (Luke and John). Each tells part of the morning; they agree that the tomb was empty early on the first day and that women were the first witnesses. The oldest manuscripts of Mark end at 16:8.",
+      "tAr": "الأناجيل بتذكر ستات مختلفين، وبتحكي عن شاب أو ملاك واحد (متى ومرقس) أو اتنين (لوقا ويوحنا). كل واحد بيحكي جزء من الصبح ده؛ وكلهم متفقين إن القبر كان فاضي بدري في أول الأسبوع وإن الستات كانوا أول الشهود. وأقدم المخطوطات لمرقس بتخلص عند 16: 8.",
+      "refs": [
+       "MAT 28:1-5",
+       "MRK 16:5-8",
+       "LUK 24:1-4",
+       "JHN 20:11-12"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "emm1",
+    "p": "emm",
+    "scenes": [
+     {
+      "t": "The road to Emmaus",
+      "r": "LUK 24:13-35",
+      "b": [
+       "That same day two followers are walking to Emmaus, about seven miles from Jerusalem, talking about everything that has happened. Jesus himself comes and walks with them, but they are kept from recognising him.",
+       "We had hoped he was the Messiah who had come to rescue Israel. You foolish people! Wasn’t it clearly predicted that the Messiah would have to suffer all these things before entering his glory? Beginning with Moses and all the prophets, he explains what the Scriptures say about himself.",
+       "At the table he takes the bread, blesses it, breaks it and gives it to them. Suddenly their eyes are opened and they recognise him, and at that moment he disappears.",
+       "Didn’t our hearts burn within us as he talked with us on the road? Within the hour they return to Jerusalem: the Lord has really risen! He appeared to Peter."
+      ]
+     }
+    ],
+    "by": "land",
+    "when": {
+     "y": "30",
+     "t": "that same day, toward evening",
+     "tAr": "نفس اليوم، قرب المسا",
+     "r": "LUK 24:29"
+    }
+   },
+   {
+    "id": "upr2",
+    "p": "upr",
+    "scenes": [
+     {
+      "t": "Peace be with you",
+      "r": "JHN 20:19-23",
+      "b": [
+       "That Sunday evening the disciples are meeting behind locked doors because they are afraid. Suddenly Jesus is standing among them: peace be with you. He shows them the wounds in his hands and his side, and they are filled with joy.",
+       "Luke says they think they are seeing a ghost. Touch me and make sure that I am not a ghost, because ghosts don’t have bodies. He eats a piece of broiled fish as they watch.",
+       "As the Father has sent me, so I am sending you. He breathes on them: receive the Holy Spirit."
+      ],
+      "also": [
+       "LUK 24:36-49"
+      ]
+     },
+     {
+      "t": "My Lord and my God",
+      "r": "JHN 20:24-31",
+      "b": [
+       "Thomas was not with them. I won’t believe it unless I see the nail wounds in his hands and put my hand into the wound in his side.",
+       "Eight days later Jesus stands among them again: put your finger here, and look at my hands. Don’t be faithless any longer. Believe! Thomas exclaims: My Lord and my God!",
+       "You believe because you have seen me. Blessed are those who believe without seeing me. These are written so that you may continue to believe that Jesus is the Messiah, the Son of God, and that by believing in him you will have life."
+      ]
+     }
+    ],
+    "by": "land",
+    "when": {
+     "y": "30",
+     "t": "that Sunday evening; eight days later",
+     "tAr": "مسا يوم الأحد ده؛ بعد تمن أيام",
+     "r": "JHN 20:19"
+    }
+   },
+   {
+    "id": "tib1",
+    "p": "tib",
+    "scenes": [
+     {
+      "t": "Do you love me?",
+      "r": "JHN 21:1-23",
+      "b": [
+       "Later Jesus appears again to the disciples beside the Sea of Galilee. Simon Peter says: I’m going fishing. Six others go with him, but they catch nothing all night.",
+       "At dawn Jesus is standing on the beach: throw out your net on the right-hand side of the boat. They cannot haul it in because of the number of fish. It’s the Lord! Peter jumps into the water.",
+       "On the shore a charcoal fire is burning with fish on it, and bread. Come and have some breakfast! They count 153 large fish, and the net has not torn.",
+       "Three times Jesus asks: Simon son of John, do you love me? Lord, you know everything. You know I love you. Then feed my sheep. Follow me."
+      ]
+     }
+    ],
+    "by": "land",
+    "when": {
+     "y": "30",
+     "t": "at dawn; the third time he appeared to the disciples",
+     "tAr": "مع الفجر؛ تالت مرة يظهر للتلاميذ",
+     "r": "JHN 21:14"
+    }
+   },
+   {
+    "id": "mgl1",
+    "p": "mgl",
+    "scenes": [
+     {
+      "t": "Go and make disciples",
+      "r": "MAT 28:16-20",
+      "b": [
+       "The eleven disciples leave for Galilee, going to the mountain where Jesus had told them to go. When they see him, they worship him, but some of them doubt.",
+       "Jesus comes and tells them: I have been given all authority in heaven and on earth.",
+       "Therefore, go and make disciples of all the nations, baptising them in the name of the Father and the Son and the Holy Spirit, and teach them to obey all the commands I have given you.",
+       "And be sure of this: I am with you always, even to the end of the age."
+      ]
+     }
+    ],
+    "by": "land",
+    "when": {
+     "y": "30"
+    }
+   },
+   {
+    "id": "mol2",
+    "p": "mol",
+    "scenes": [
+     {
+      "t": "Wait for the Spirit",
+      "r": "ACT 1:3-8",
+      "b": [
+       "During the forty days after his suffering, he appears to the apostles from time to time and proves to them in many ways that he is alive, and he talks to them about the Kingdom of God.",
+       "Do not leave Jerusalem until the Father sends you the gift he promised. John baptised with water, but in just a few days you will be baptised with the Holy Spirit.",
+       "You will receive power when the Holy Spirit comes upon you. And you will be my witnesses, telling people about me everywhere: in Jerusalem, throughout Judea, in Samaria, and to the ends of the earth."
+      ],
+      "also": [
+       "LUK 24:44-49"
+      ]
+     },
+     {
+      "t": "Taken up into heaven",
+      "r": "LUK 24:50-53",
+      "b": [
+       "He leads them out to the vicinity of Bethany, lifts his hands to heaven and blesses them. While he is blessing them, he leaves them and is taken up to heaven.",
+       "Acts says a cloud hides him from their sight. Two white-robed men stand among them: why are you standing here staring into heaven? Jesus has been taken from you into heaven, but someday he will return in the same way you saw him go!",
+       "They worship him and return to Jerusalem from the Mount of Olives, filled with great joy, and spend all their time in the Temple, praising God."
+      ],
+      "also": [
+       "ACT 1:9-12"
+      ]
+     }
+    ],
+    "by": "land",
+    "when": {
+     "y": "30",
+     "t": "forty days after his suffering",
+     "tAr": "أربعين يوم بعد آلامه",
+     "r": "ACT 1:3"
+    }
+   }
+  ]
+ }
+]

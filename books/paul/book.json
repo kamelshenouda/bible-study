@@ -11,7 +11,9 @@
  "kindAr": "خريطة متحركة",
  "page": {
   "shell": "src/page.html",
-  "css": ["src/style.css"],
+  "css": [
+   "../../shared/map/style.css"
+  ],
   "globals": {
    "PLACES": "data/places.json",
    "COUNTRIES": "data/countries.json",
@@ -21,13 +23,27 @@
    "VD": "data/avd-verses.json",
    "WB": "data/wiersbe.json"
   },
-  "scripts": ["src/strings.ar.js"],
-  "assign": {"AR.parts": "data/ar-parts.json"},
-  "app": "src/app.js",
-  "inline": {"/*@strings*/": "src/strings.en.js"},
-  "assets": {"relief-dark.webp": "assets/relief-dark.webp", "relief-light.webp": "assets/relief-light.webp"}
+  "scripts": [
+   "src/config.js",
+   "src/strings.ar.js"
+  ],
+  "assign": {
+   "AR.parts": "data/ar-parts.json"
+  },
+  "app": "../../shared/map/app.js",
+  "inline": {
+   "/*@strings*/": "src/strings.en.js"
+  },
+  "assets": {
+   "relief-dark.webp": "assets/relief-dark.webp",
+   "relief-light.webp": "assets/relief-light.webp"
+  }
  },
  "commentary": [
-  {"name": "Warren W. Wiersbe, Be Dynamic (Acts 1–12) and Be Daring (Acts 13–28)", "data": "data/wiersbe.json", "source": "commentary/ww/Warren Wiersbe NT 05 - Acts.md"}
+  {
+   "name": "Warren W. Wiersbe, Be Dynamic (Acts 1–12) and Be Daring (Acts 13–28)",
+   "data": "data/wiersbe.json",
+   "source": "commentary/ww/Warren Wiersbe NT 05 - Acts.md"
+  }
  ]
 }
