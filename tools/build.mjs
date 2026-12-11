@@ -19,7 +19,10 @@ function buildBook(dir) {
   for (const [marker, file] of Object.entries(p.inline || {})) app = app.replace(marker, read(f(file)).replace(/\n$/, ""));
   script += app;
   const css = (p.css || []).map(c => read(f(c))).join("\n");
-  const html = read(f(p.shell)).replace("\n/*@css*/\n", () => css).replace("\n/*@script*/\n", () => script);
+  const html = read(f(p.shell)).replace("\n/*@css*/\n", () => css).replace("\n/*@script*/\n", () => script)
+    // "%ENV:PUBLIC_X%" in a page becomes the build's PUBLIC_X value as a JSON string ("" if unset).
+    // Only PUBLIC_* names: never put a secret in a page.
+    .replace(/"%ENV:(PUBLIC_[A-Z0-9_]+)%"/g, (_, k) => JSON.stringify(process.env[k] || ""));
   const out = path.join(DIST, cfg.slug);
   fs.mkdirSync(out, { recursive: true });
   fs.writeFileSync(path.join(out, "index.html"), html);
