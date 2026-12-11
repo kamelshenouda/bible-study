@@ -39,7 +39,7 @@ books/<slug>/          one folder per study
   src/                 the page itself: page.html (shell), style.css, app.js, strings.en.js, strings.ar.js
   data/                the content, as JSON (milestones, Arabic text, verses, commentary)
   NOTES.md             decisions specific to this book
-api/                   Vercel functions: reading-plan.js (Google sign-in + Upstash Redis sync for /reading-plan/)
+api/                   Vercel functions: reading-plan.js, five-day-plan.js (Google sign-in + Upstash Redis sync); shared code in _sync.js
 hub/                   the home page (index.html) and upcoming.json (studies being planned)
 shared/bible/          the whole Smith & Van Dyke Arabic Bible (public domain)
 shared/map/            the animated-map engine (app.js, style.css) used by Paul and Jesus; each book's src/config.js sets it up
@@ -58,12 +58,13 @@ node tools/build.mjs            # builds every book + the hub into dist/
 node tools/build.mjs daniel     # one book
 node tools/check-quotes.mjs     # commentary headings and quotes match the books
 python3 tests/smoke.py          # needs: pip install playwright && playwright install chromium
-node --test tests/reading-plan.test.mjs     # reading plan logic + sync API (fakes for Google/Redis)
+node --test tests/*.test.mjs                # both reading plans' logic + sync APIs (fakes for Google/Redis)
 PUBLIC_GOOGLE_CLIENT_ID=ours.apps.googleusercontent.com node tools/build.mjs reading-plan && NODE_PATH=$(npm root -g) node tests/reading-plan.e2e.mjs
+PUBLIC_GOOGLE_CLIENT_ID=ours.apps.googleusercontent.com node tools/build.mjs five-day-plan && NODE_PATH=$(npm root -g) node tests/five-day-plan.e2e.mjs
 ```
 
 - Pages can read public build-time settings: `"%ENV:PUBLIC_NAME%"` in a page becomes that env var as a JSON string. Only `PUBLIC_*` names, never secrets.
-- The reading plan's sync needs Vercel env vars `PUBLIC_GOOGLE_CLIENT_ID` and Upstash Redis (`KV_REST_API_URL`, `KV_REST_API_TOKEN`); without them the page works on each device only. See `books/reading-plan/NOTES.md`.
+- Both reading plans' sync (/reading-plan/, /five-day-plan/) needs Vercel env vars `PUBLIC_GOOGLE_CLIENT_ID` and Upstash Redis (`KV_REST_API_URL`, `KV_REST_API_TOKEN`); without them the page works on each device only. See `books/reading-plan/NOTES.md`.
 
 - Open `dist/index.html` or `dist/<slug>/index.html` in a browser to look.
 - **Deploy = push to `main`.** Vercel (project "daniel", id prj_BiEIvP3TI6BA8y6Om46x2KWuChDu, team team_T63cKq45JhwnLLhimPJiA4Nf) runs `node tools/build.mjs` and serves `dist/`. Settings are in `vercel.json`. The old daniel.kamelnabil.com address is sent to /daniel/ by a redirect in `vercel.json` and, as a fallback, a one-line script at the top of `hub/index.html`.

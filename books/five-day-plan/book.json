@@ -1,0 +1,18 @@
+{
+ "slug": "five-day-plan",
+ "status": "live",
+ "order": 5,
+ "title": "Five-Day Bible Plan",
+ "titleAr": "خطة الخمس أيام",
+ "summary": "A year of reading, Sunday to Thursday: the Old Testament once and the New Testament once, twice or four times, with a place for your reflections.",
+ "summaryAr": "سنة قراءة من الحد للخميس: العهد القديم مرة، والعهد الجديد مرة أو مرتين أو 4 مرات، ومكان تكتب فيه تأملاتك.",
+ "span": "52 weeks · 260 days",
+ "kind": "Reading plan",
+ "kindAr": "خطة قراءة",
+ "page": {
+  "shell": "src/page.html",
+  "css": ["src/style.css"],
+  "scripts": ["src/fiveday.cjs"],
+  "app": "src/app.js"
+ }
+}

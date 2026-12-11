@@ -1,0 +1,89 @@
+// node --test tests/five-day-plan.test.mjs — Five-Day plan logic, merge rules and its sync API (fakes for Google/Redis).
+import test from "node:test";
+import assert from "node:assert/strict";
+import F from "../books/five-day-plan/src/fiveday.cjs";
+import { makeHandler } from "../api/five-day-plan.js";
+
+test("plan: OT read once in order; NT read exactly k times; every reading day has both", () => {
+  assert.equal(F.OT_CH.length, 929); assert.equal(F.NT_CH.length, 260);
+  const ot = []; for (let i = 0; i < F.DAYS; i++) { const d = F.otDay(i); assert.ok(d.length >= 3 && d.length <= 4, "3–4 OT chapters on day " + i); ot.push(...d); }
+  assert.deepEqual(ot, F.OT_CH);
+  for (const k of F.NT_OPTS) {
+    const nt = []; for (let i = 0; i < F.DAYS; i++) { const d = F.ntDay(i, k); assert.equal(d.length, k); nt.push(...d); }
+    for (let r = 0; r < k; r++) assert.deepEqual(nt.slice(r * 260, r * 260 + 260), F.NT_CH, `NT round ${r + 1} of ${k}`);
+  }
+});
+
+test("dates: Sunday–Thursday reading, Fri/Sat rest pointing at the next reading", () => {
+  const start = "2026-12-13"; // a Sunday
+  assert.equal(F.fromIso(start).getDay(), 0);
+  assert.equal(F.iso(F.dateOf(start, 4)), "2026-12-17"); // Thu
+  assert.equal(F.iso(F.dateOf(start, 5)), "2026-12-20"); // next Sun
+  assert.deepEqual(F.position(start, new Date(2026, 11, 12)), { kind: "before", idx: 0, w: -1 });
+  assert.deepEqual(F.position(start, new Date(2026, 11, 15)), { kind: "read", idx: 2, w: 0 });
+  assert.deepEqual(F.position(start, new Date(2026, 11, 19)), { kind: "rest", idx: 5, w: 0 });
+  assert.equal(F.position(start, new Date(2027, 11, 12)).kind, "complete");
+  assert.equal(F.iso(F.nextSunday(new Date(2026, 11, 16))), "2026-12-20");
+});
+
+test("passage: Arabic ranges are isolated so they don't display reversed", () => {
+  assert.equal(F.passage(F.otDay(0), F.OT, "en"), "Genesis 1–3");
+  assert.equal(F.passage([[0, 50], [1, 1]], F.OT, "ar"), "التكوين ⁦50⁩؛ الخروج ⁦1⁩");
+  assert.equal(F.passage(F.ntDay(0, 4), F.NT, "ar"), "متى ⁦1–4⁩");
+});
+
+test("cleanState: drops bad input, keeps only valid days", () => {
+  assert.equal(F.cleanState({ start: "2026-12-14", nt: 4, days: {} }), null, "Monday start");
+  assert.equal(F.cleanState({ start: "2026-12-13", nt: 3, days: {} }), null);
+  assert.equal(F.cleanState({ start: "2026-02-30", nt: 1 }), null);
+  const s = F.cleanState({ start: "2026-12-13", nt: 2, st: 5, days: { 0: { done: true, note: "x", t: 1 }, 260: { done: true }, "-1": { done: true }, "01": { done: true }, 3: { done: "yes", note: 7 }, 4: { note: "y".repeat(5000), t: 2 } } });
+  assert.deepEqual(Object.keys(s.days), ["0", "4"]);
+  assert.equal(s.days[4].note.length, F.NOTE_MAX);
+});
+
+test("mergeState: newer settings win; each day keeps its latest change, including unticks", () => {
+  const a = { start: "2026-12-13", nt: 4, st: 10, days: { 0: { done: true, note: "", t: 5 }, 1: { done: true, note: "a", t: 1 } } };
+  const b = { start: "2026-12-20", nt: 2, st: 20, days: { 0: { done: false, note: "", t: 9 }, 1: { done: true, note: "old", t: 0 }, 2: { done: true, note: "", t: 3 } } };
+  const m = F.mergeState(a, b);
+  assert.equal(m.start, "2026-12-20"); assert.equal(m.nt, 2);
+  assert.deepEqual(m.days[0], { done: false, note: "", t: 9 }, "untick on the other device wins");
+  assert.equal(m.days[1].note, "a"); assert.ok(m.days[2].done);
+  assert.deepEqual(F.mergeState(b, a), m, "order doesn't matter when times differ");
+  assert.deepEqual(F.mergeState(null, a), F.cleanState(a));
+});
+
+// ---- API with fakes ----
+process.env.PUBLIC_GOOGLE_CLIENT_ID = "ours.apps.googleusercontent.com";
+process.env.KV_REST_API_URL = "https://redis.test"; process.env.KV_REST_API_TOKEN = "t";
+const later = String(Math.floor(Date.now() / 1000) + 3600);
+const TOKENS = { alice: { aud: "ours.apps.googleusercontent.com", iss: "accounts.google.com", sub: "111", exp: later },
+  otherApp: { aud: "else.apps.googleusercontent.com", iss: "accounts.google.com", sub: "111", exp: later } };
+function fakes() {
+  const db = new Map(), calls = [];
+  const handler = makeHandler(async (url, opts = {}) => {
+    calls.push(url);
+    if (url.startsWith("https://oauth2.googleapis.com/tokeninfo")) { const info = TOKENS[decodeURIComponent(url.split("id_token=")[1])]; return { ok: !!info, json: async () => info }; }
+    const [cmd, key, val] = JSON.parse(opts.body);
+    const result = cmd === "GET" ? (db.get(key) ?? null) : cmd === "SET" ? (db.set(key, val), "OK") : (db.delete(key), 1);
+    return { ok: true, json: async () => ({ result }) };
+  });
+  return { db, calls, handler };
+}
+async function call(handler, method, who, body) {
+  const res = { headers: {}, statusCode: 200, setHeader(k, v) { this.headers[k] = v; }, end(s) { this.body = s ? JSON.parse(s) : undefined; } };
+  await handler({ method, headers: who ? { authorization: "Bearer " + who } : {}, body }, res);
+  return res;
+}
+
+test("API: own key, cleaned, refuses other apps, deletes", async () => {
+  const { handler, db, calls } = fakes();
+  assert.equal((await call(handler, "GET", "otherApp")).statusCode, 401);
+  assert.ok(calls.every(u => !u.startsWith("https://redis")));
+  const put = await call(handler, "PUT", "alice", { start: "2026-12-13", nt: 4, days: { 1: { done: true, note: "hi", t: 3 }, 999: { done: true } } });
+  assert.equal(put.statusCode, 200);
+  assert.deepEqual([...db.keys()], ["five-day-plan:111"]);
+  assert.deepEqual((await call(handler, "GET", "alice")).body.state.days, { 1: { done: true, note: "hi", t: 3 } });
+  assert.equal((await call(handler, "PUT", "alice", { start: "2026-12-14", nt: 4 })).statusCode, 400);
+  assert.equal((await call(handler, "DELETE", "alice")).statusCode, 204);
+  assert.equal(db.size, 0);
+});
