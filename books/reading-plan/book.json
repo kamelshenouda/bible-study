@@ -1,0 +1,18 @@
+{
+ "slug": "reading-plan",
+ "status": "live",
+ "order": 4,
+ "title": "Bible Reading Plan",
+ "titleAr": "خطة قراءة الكتاب المقدس",
+ "summary": "Read the whole Bible in 90, 180 or 365 days: today’s chapters, your pace, and a schedule to tick off.",
+ "summaryAr": "اقرا الكتاب المقدس كله في 90 أو 180 أو 365 يوم: أصحاحات النهارده، ماشي إزاي، وجدول تعلّم عليه.",
+ "span": "1,189 chapters",
+ "kind": "Reading plan",
+ "kindAr": "خطة قراءة",
+ "page": {
+  "shell": "src/page.html",
+  "css": ["src/style.css"],
+  "scripts": ["src/plan.cjs"],
+  "app": "src/app.js"
+ }
+}
