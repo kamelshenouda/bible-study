@@ -151,6 +151,7 @@
   }
   function onCredential(resp) {
     token = resp.credential;
+    if (!pending) { view = "today"; history.replaceState(null, "", location.pathname); } // signing in lands on Today
     try { who = JSON.parse(atob(token.split(".")[1].replace(/-/g, "+").replace(/_/g, "/"))).email || ""; } catch (e) { who = ""; }
     pull();
   }

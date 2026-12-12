@@ -105,6 +105,14 @@ try {
   const phone = await device({ viewport: { width: 390, height: 844 }, reducedMotion: "reduce", isMobile: true }, true);
   await waitText(phone, "sync", "Synced");
   await phone.waitForFunction(() => !document.getElementById("tabbar").hidden);
+  {
+    const pl = await device({ viewport: { width: 1200, height: 900 }, reducedMotion: "reduce" });
+    await pl.goto(base + "#plan"); await pl.waitForTimeout(200);
+    expect(await pl.isVisible("#v-plan"), "opened on Plan");
+    await pl.click("#signin #gsi"); await waitText(pl, "sync", "Synced");
+    expect(await pl.isVisible("#v-today") && new URL(pl.url()).hash === "", "signing in lands on Today");
+    step("opened on Plan, signed in from the Sync box → lands on Today");
+  }
   expect(await phone.locator('#ntCtl [aria-pressed="true"]').getAttribute("data-n") === "2", "phone got nt");
   await phone.click('#tabbar [data-v="plan"]');
   expect(await phone.locator("#d-0").isChecked() && (await phone.locator("#journal").textContent()).includes("Light in the beginning"), "phone got tick + note");
