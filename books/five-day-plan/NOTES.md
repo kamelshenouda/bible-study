@@ -16,3 +16,8 @@
   - Join today: `mode: "today"`, missed readings wait in Plan → Read later.
   - Spread it out: `mode: "spread"`, one extra reading a day (two on rest days).
 - Changing the start date resets `lag`, `mode` and `ack`. All of these are settings and sync via `st`.
+
+## Motion
+- Ring and stats count up; a tick bursts and shows a short cheer; five in a week (or the whole plan) gets a bigger burst.
+- Tab pill slides; a view's cards rise in when you switch tabs; today's week dot breathes; only the just-ticked box pops.
+- `prefers-reduced-motion` turns all of it off (the cheer message still shows).

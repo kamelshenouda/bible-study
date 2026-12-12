@@ -44,6 +44,8 @@
       welToday: "Join today", welTodayP: "Read with today's plan. Missed readings wait in a list for later.",
       welSpread: "Spread it out", welSpreadP: "Keep the dates, and add a little catching up to rest days.",
       fresh: "A fresh start. Today's reading is below.",
+      cheer: ["Well done.", "Beautiful.", "Another day in the Word.", "Keep going, you're doing great.", "Faithful in little things."],
+      cheerDay: n => `Day ${n} read.`, cheerWeek: "A full week. Five for five!", cheerAll: "You finished the whole plan!",
       gateH: "Sign in to save", gateP: "Sign in with Google so your ticks and reflections are saved and follow you to all your devices.", gateClose: "Not now", lang: "عربي", light: "Light", dark: "Dark", locale: "en-GB" },
     ar: { back: "كل الدراسات →", eyebrow: "دراسات في الكتاب المقدس · من الحد للخميس",
       h1: k => k === 1 ? 'الكتاب المقدس كله <span class="grad">في سنة</span>.' : k === 2 ? 'العهد القديم مرة، والعهد الجديد <span class="grad">مرتين</span>.' : 'العهد القديم مرة، والعهد الجديد <span class="grad">4 مرات</span>.',
@@ -82,6 +84,8 @@
       welToday: "انضم للنهارده", welTodayP: "اقرا مع خطة النهارده، واللي فاتك يستناك في لستة لبعدين.",
       welSpread: "وزّعها", welSpreadP: "خلي التواريخ زي ما هي، وزوّد شوية تعويض في أيام الراحة.",
       fresh: "بداية جديدة. قراءة النهارده تحت.",
+      cheer: ["برافو عليك.", "جميل جدًا.", "يوم كمان مع الكلمة.", "كمّل، إنت ماشي حلو.", "أمين في القليل."],
+      cheerDay: n => `قريت يوم ${n}.`, cheerWeek: "أسبوع كامل. خمسة من خمسة!", cheerAll: "خلّصت الخطة كلها!",
       gateH: "ادخل علشان تحفظ", gateP: "ادخل بجوجل علشان علاماتك وتأملاتك تتحفظ وتبقى معاك على كل أجهزتك.", gateClose: "مش دلوقتي", lang: "English", light: "فاتح", dark: "غامق", locale: "ar-EG-u-nu-latn" },
   };
   const GC = ["var(--g1)", "var(--g2)", "var(--g3)", "var(--g4)", "var(--g5)"];
@@ -237,7 +241,7 @@
   // Explore until the plan begins; then Today · Plan · Journal. Setup and the year chart move between them.
   function renderViews() {
     const on = state.on, v = on ? view : "explore";
-    $("hero").hidden = on; $("tabbar").hidden = !on;
+    $("hero").hidden = on; $("tabbar").hidden = !on; $("tabbar").style.setProperty("--i", ["today", "plan", "journal"].indexOf(v));
     ["explore", "today", "plan", "journal"].forEach(n => { $("v-" + n).hidden = n !== v; });
     document.querySelectorAll("#tabbar button").forEach(b => b.setAttribute("aria-current", b.dataset.v === v ? "page" : "false"));
     const put = (part, slot) => { if ($(part).parentNode !== $(slot)) $(slot).appendChild($(part)); };
@@ -245,11 +249,11 @@
   }
   const editor = (i, id) => `<textarea id="${id}" data-i="${i}" dir="auto" rows="3" placeholder="${esc(t().placeholder)}">${esc(noteOf(i))}</textarea>`;
   function renderToday() {
-    const tx = t(), p = pos(), el = $("today"), count = doneCount(), C = 2 * Math.PI * 52;
+    const tx = t(), p = pos(), el = $("today"), count = doneCount(), C = 2 * Math.PI * 52, shown = calm ? count : lastShown;
     const ring = `<div class="ring"><svg width="120" height="120" viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7AF5E6"/><stop offset=".5" stop-color="#2EA8F5"/><stop offset="1" stop-color="#3D6CF2"/></linearGradient></defs>
       <circle cx="60" cy="60" r="52" fill="none" stroke="var(--line)" stroke-width="9"/>
-      <circle cx="60" cy="60" r="52" fill="none" stroke="url(#rg)" stroke-width="9" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C * (1 - count / DAYS)}"/></svg>
-      <div class="c"><span class="num">${count}</span><span class="small">${tx.readOf('<span class="num">260</span>')}</span></div></div>`;
+      <circle cx="60" cy="60" r="52" fill="none" stroke="url(#rg)" stroke-width="9" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C * (1 - shown / DAYS)}" id="ringArc"/></svg>
+      <div class="c"><span class="num" id="ringNum">${shown}</span><span class="small">${tx.readOf('<span class="num">260</span>')}</span></div></div>`;
     if (p.kind === "complete") { el.innerHTML = ring + `<div class="tbody"><h2>${tx.complete(state.nt)}</h2></div>`; return; }
     const i = Math.min(p.idx, DAYS - 1), w = Math.floor(i / 5), round = Math.floor(i / (DAYS / state.nt)) + 1, dn = isDone(i);
     const head = p.kind === "read" ? `<h2>${fmtLong(new Date())}</h2>`
@@ -257,7 +261,7 @@
       : `<h2>${tx.before(fmtLong(dateOf(0)))}</h2>`;
     el.innerHTML = ring + `<div class="tbody">${head}
       ${flash ? `<p class="note ok" role="status">${tx[flash]}</p>` : ""}
-      <div class="dots" aria-label="${esc(tx.sWeek)}">${[0, 1, 2, 3, 4].map(d => { const j = (p.kind === "rest" ? Math.max(0, p.w) : w) * 5 + d; return `<span class="dd${isDone(j) ? " on" : ""}${j === i ? " me" : ""}" title="${esc(dayName(j))}"></span>`; }).join("")}</div>
+      <div class="dots" aria-label="${esc(tx.sWeek)}">${[0, 1, 2, 3, 4].map(d => { const j = (p.kind === "rest" ? Math.max(0, p.w) : w) * 5 + d; return `<span data-j="${j}" class="dd${isDone(j) ? " on" : ""}${j === i ? " me" : ""}" title="${esc(dayName(j))}"></span>`; }).join("")}</div>
       <div class="pills"><span class="pill">${tx.dayOf(i + 1)}</span><span class="pill">${tx.weekN(w + 1)}</span>${state.nt > 1 ? `<span class="pill">${tx.ntRound(round, state.nt)}</span>` : ""}</div>
       <div class="passages"><div class="pass"><span class="label ot-l">${tx.ot}</span><span class="t">${esc(otP(i))}</span></div>
       <div class="pass"><span class="label nt-l">${tx.nt}</span><span class="t">${esc(ntP(i))}</span></div></div>
@@ -342,10 +346,57 @@
       <span class="small">${esc(otP(i))} · ${esc(ntP(i))}</span><p class="jt" dir="auto">${esc(noteOf(i))}</p>
       <button type="button" class="link" data-go="${i}">${tx.open}</button></article>`).join("");
   }
-  function render() { renderStatic(); renderViews(); renderWelcome(); renderToday(); renderCatch(); renderStats(); renderChart(); renderTabs(); renderWeeks(); renderLater(); renderJournal(); renderSync(); }
+  // ---------- motion (off when the device asks for reduced motion) ----------
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let lastShown = 0, entering = true;
+  function countUp(el, from, to, ms) {
+    if (!el || calm || from === to) { if (el) el.textContent = to; return; }
+    const t0 = performance.now(), ease = x => 1 - Math.pow(1 - x, 3);
+    const step = now => { const k = Math.min(1, (now - t0) / ms); el.textContent = Math.round(from + (to - from) * ease(k)); if (k < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  }
+  function animateRing() {
+    const count = doneCount(), arc = $("ringArc"), C = 2 * Math.PI * 52;
+    if (arc && !calm) requestAnimationFrame(() => requestAnimationFrame(() => { arc.style.strokeDashoffset = C * (1 - count / DAYS); }));
+    countUp($("ringNum"), lastShown, count, 900);
+    document.querySelectorAll("#stats .v.num").forEach(el => { const to = +el.textContent; if (entering) countUp(el, 0, to, 900); });
+    lastShown = count;
+  }
+  const BURST = ["#7AF5E6", "#2EA8F5", "#3D6CF2", "#C4F951", "#A47FFF", "#FFB27A"];
+  function burst(r, big) {
+    if (calm || !r || !r.width) return;
+    const x = r.left + r.width / 2, y = r.top + r.height / 2, n = big ? 46 : 18;
+    for (let i = 0; i < n; i++) {
+      const d = document.createElement("span"), a = Math.PI * 2 * i / n + Math.random() * .5, dist = (big ? 120 : 60) + Math.random() * (big ? 120 : 50);
+      d.className = "spark"; d.style.cssText = `left:${x}px;top:${y}px;background:${BURST[i % BURST.length]}`;
+      document.body.appendChild(d);
+      d.animate([{ transform: "translate(-50%,-50%) scale(1)", opacity: 1 },
+        { transform: `translate(calc(-50% + ${Math.cos(a) * dist}px), calc(-50% + ${Math.sin(a) * dist + 30}px)) scale(.3)`, opacity: 0 }],
+        { duration: 700 + Math.random() * 500, easing: "cubic-bezier(.2,.7,.3,1)" }).onfinish = () => d.remove();
+    }
+  }
+  let toastTimer = null;
+  function toast(msg) {
+    const el = $("toast"); el.textContent = msg; el.classList.add("show");
+    clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+  }
+  function celebrate(i, from) {
+    const tx = t(), w = Math.floor(i / 5); let wk = 0; for (let d = 0; d < 5; d++) if (isDone(w * 5 + d)) wk++;
+    const all = doneCount() === DAYS, full = wk === 5;
+    toast(all ? tx.cheerAll : full ? tx.cheerWeek : tx.cheerDay(i + 1) + " " + tx.cheer[doneCount() % tx.cheer.length]);
+    burst(from, full || all);
+    const ring = document.querySelector("#v-today:not([hidden]) .ring");
+    if ((full || all) && ring) setTimeout(() => burst(ring.getBoundingClientRect(), true), 220);
+  }
+  function render() { renderStatic(); renderViews(); renderWelcome(); renderToday(); renderCatch(); renderStats(); renderChart(); renderTabs(); renderWeeks(); renderLater(); renderJournal(); renderSync(); animateRing(); if (entering) { const v = document.querySelector(".view:not([hidden])"); if (v && !calm) { v.classList.remove("enter"); void v.offsetWidth; v.classList.add("enter"); } entering = false; } }
 
   // ---------- events ----------
-  const toggle = i => { if (needSignIn(() => toggle(i))) { render(); return; } setDay(i, !isDone(i), noteOf(i)); render(); };
+  const toggle = (i, from) => {
+    if (needSignIn(() => toggle(i, from))) { render(); return; }
+    const rect = from && from.getBoundingClientRect ? from.getBoundingClientRect() : null;
+    const now = !isDone(i); setDay(i, now, noteOf(i)); render();
+    if (now) { document.querySelectorAll(`.chk[data-i="${i}"], .dd[data-j="${i}"]`).forEach(e => e.classList.add("new")); celebrate(i, rect); }
+  };
   function noteCommit(i) { if (!(i in drafts)) return; const v = drafts[i]; delete drafts[i]; setDay(i, isDone(i), v); }
   $("start").addEventListener("change", e => {
     const d = F.fromIso(e.target.value), snap = $("snap");
@@ -356,14 +407,14 @@
   });
   $("ntCtl").addEventListener("click", e => { const b = e.target.closest("button[data-n]"); if (!b || +b.dataset.n === state.nt) return; setSettings({ nt: +b.dataset.n }); render(); });
   $("tabs").addEventListener("click", e => { const b = e.target.closest(".tab"); if (!b) return; tab = +b.dataset.q; renderTabs(); renderWeeks(); });
-  $("weeks").addEventListener("change", e => { if (e.target.matches(".chk")) toggle(+e.target.dataset.i); });
+  $("weeks").addEventListener("change", e => { if (e.target.matches(".chk")) toggle(+e.target.dataset.i, e.target); });
   $("weeks").addEventListener("click", e => {
     const b = e.target.closest(".nbtn"); if (!b) return;
     const i = +b.dataset.n;
     if (openNotes.has(i)) { openNotes.delete(i); noteCommit(i); render(); return; }
     openNotes.add(i); renderWeeks(); const ta = $("n-" + i); if (ta) ta.focus();
   });
-  const go = v => { view = v; history.replaceState(null, "", v === "today" ? location.pathname : "#" + v); flash = ""; render(); window.scrollTo(0, 0); };
+  const go = v => { entering = true; view = v; history.replaceState(null, "", v === "today" ? location.pathname : "#" + v); flash = ""; render(); window.scrollTo(0, 0); };
   $("tabbar").addEventListener("click", e => { const b = e.target.closest("button[data-v]"); if (b) go(b.dataset.v); });
   document.addEventListener("click", e => { const b = e.target.closest("[data-view]"); if (b) go(b.dataset.view); });
   $("begin").onclick = () => { setSettings({ on: true }); go("today"); };
@@ -375,7 +426,7 @@
     flash = "fresh"; render();
   });
   ["catch", "later"].forEach(id => $(id).addEventListener("change", e => { if (e.target.matches(".chk")) toggle(+e.target.dataset.i); }));
-  $("today").addEventListener("click", e => { const b = e.target.closest("#markToday"); if (b) toggle(+b.dataset.i); });
+  $("today").addEventListener("click", e => { const b = e.target.closest("#markToday"); if (b) toggle(+b.dataset.i, b); });
   $("journal").addEventListener("click", e => {
     const b = e.target.closest("[data-go]"); if (!b) return;
     const i = +b.dataset.go; tab = Math.floor(i / 65); openNotes.add(i); view = "plan"; history.replaceState(null, "", "#plan"); render();

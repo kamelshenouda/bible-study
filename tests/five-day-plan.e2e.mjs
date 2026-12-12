@@ -171,6 +171,37 @@ try {
   expect(saved() === null && (await laptop.locator("#journalH").textContent()) === "No reflections yet" && await laptop.isVisible("#v-explore"), "start over deletes cloud copy");
   step("start over (two taps) clears this device, deletes the synced copy and returns to Explore");
 
+  { // Motion: ticking celebrates (burst + message), a full week gets a bigger one; the ring counts up.
+    const m = await device({ viewport: { width: 1200, height: 900 } }, true);
+    await m.evaluate(st => localStorage.setItem("five-day-plan-v1", JSON.stringify(st)), { start: sun, nt: 4, on: true, st: 1, days: {} });
+    await m.reload(); await waitText(m, "sync", "Synced");
+    await m.click('#tabbar [data-v="plan"]');
+    expect(await m.evaluate(() => getComputedStyle(document.getElementById("tabbar")).getPropertyValue("--i").trim()) === "1", "tab indicator on Plan");
+    for (let d = 0; d < 4; d++) await m.click("#d-" + d);
+    const sparks = await m.locator(".spark").count();
+    await waitText(m, "toast", "Day 4 read.");
+    expect(sparks > 0 && await m.locator(".chk.new").count() === 1, "burst " + sparks);
+    await m.click("#d-4"); await waitText(m, "toast", "A full week. Five for five!");
+    expect(await m.locator(".spark").count() >= 40, "bigger burst for a full week");
+    await m.click('#tabbar [data-v="today"]');
+    await m.waitForFunction(() => document.getElementById("ringNum").textContent === "5", null, { timeout: 3000 });
+    await m.waitForTimeout(1200);
+    expect((await m.locator("#stats .v").first().innerText()) === "5", "stats settle at 5");
+    await m.screenshot({ path: shots + "/fd-motion.png" });
+    await m.click("#lang"); await m.click('#tabbar [data-v="journal"]'); await m.waitForTimeout(700);
+    const pill = await m.evaluate(() => { const bar = document.getElementById("tabbar"), b = bar.querySelector('[data-v="journal"]').getBoundingClientRect(), r = bar.getBoundingClientRect();
+      return { btnLeft: b.left - r.left, w: r.width }; });
+    expect(pill.btnLeft < pill.w / 3, "Arabic: Journal tab sits on the left");
+    await m.screenshot({ path: shots + "/fd-motion-ar.png", clip: { x: 0, y: 60, width: 1200, height: 90 } });
+    step("motion: a tick bursts and cheers (\"Day 4 read.\"), five in a week gets \"Five for five!\", the tab pill slides, the ring counts to 5");
+    const still = await device({ viewport: { width: 1200, height: 900 }, reducedMotion: "reduce" }, true);
+    await still.evaluate(st => localStorage.setItem("five-day-plan-v1", JSON.stringify(st)), { start: sun, nt: 4, on: true, st: 1, days: {} });
+    await still.reload(); await waitText(still, "sync", "Synced"); await still.click('#tabbar [data-v="plan"]'); await still.click("#d-6");
+    await waitText(still, "toast", "Day 7 read.");
+    expect(await still.locator(".spark").count() === 0, "no burst with reduced motion");
+    step("reduced motion: the message still shows, but nothing flies");
+  }
+
   expect(!errors.length, "page errors: " + errors.join(" | "));
   step("no page errors"); console.log("FIVE-DAY-PLAN E2E PASS");
 } catch (e) { console.error(e.message); process.exitCode = 1; }
