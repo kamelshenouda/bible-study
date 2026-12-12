@@ -73,6 +73,7 @@ try {
   await laptop.click('#tabbar [data-v="plan"]');
   expect(await laptop.isVisible("#v-plan") && await laptop.isVisible("#hero") && await laptop.isVisible("#kf") && await laptop.isVisible("#week") && await laptop.isVisible("#setup") && !(await laptop.isVisible("#begin")) && await laptop.isVisible("#chart") && await laptop.isVisible("#reset"), "Plan view keeps intro, setup and year");
   expect(new URL(laptop.url()).hash === "#plan", "plan in URL");
+  expect(await laptop.evaluate(() => document.querySelector("#v-plan > *").id) === "setup", "settings sit at the top of Plan");
   step("tabs read Plan · Today · Journal; Plan keeps the intro, key numbers, weekly rhythm, settings and year chart; #plan in the URL");
   await laptop.click("#d-0");
   expect(await laptop.isVisible("#gate") && !(await laptop.isChecked("#d-0")) && saved() === null, "tick opens sign-in box, nothing ticked");

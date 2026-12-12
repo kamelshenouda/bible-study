@@ -156,7 +156,7 @@ dialog#gate .sub{margin:8px 0 18px}
 .tabbar button[aria-current="page"]{background:var(--now);color:var(--accent)}
 .tabbar button:focus-visible,.choice:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 @media (max-width:640px){.tabbar{position:fixed;top:auto;bottom:12px;left:16px;right:16px;margin:0}.wrap{padding-bottom:96px}}
-.panel.settings.setup{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:end;justify-items:start;margin-top:8px}
+.panel.settings.setup{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:end;justify-items:start;margin:8px 0 28px}
 .setup .setup-h,.setup .note,.setup #begin{grid-column:1/-1}.setup #begin{justify-self:start}
 @media (max-width:640px){.panel.settings.setup{grid-template-columns:1fr}}
 .dots{display:flex;gap:8px}.dd{width:12px;height:12px;border-radius:50%;border:1.5px solid var(--line)}
