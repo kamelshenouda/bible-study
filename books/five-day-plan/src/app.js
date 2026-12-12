@@ -547,6 +547,7 @@
   }
   $("start").addEventListener("click", () => { const on = $("cal").hidden; menu("ot", false); menu("nt", false); openCal(on); });
   $("cal").addEventListener("click", e => {
+    e.stopPropagation(); // re-rendering detaches e.target, so the outside-click check would close the calendar
     const n = e.target.closest(".cnav"); if (n) { calMonth = new Date(calMonth.getFullYear(), calMonth.getMonth() + +n.dataset.m, 1); renderCal(); return; }
     const b = e.target.closest("[data-d]"); if (!b) return;
     openCal(false); $("start").focus();
