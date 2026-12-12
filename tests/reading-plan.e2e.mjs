@@ -57,14 +57,14 @@ try {
   // Laptop: start a plan before signing in, tick day 1.
   const laptop = await device({ viewport: { width: 1100, height: 900 }, reducedMotion: "reduce" });
   await laptop.selectOption("#len", "180"); await laptop.fill("#startDate", start); await laptop.click("#begin");
-  await laptop.click('.check[data-i="0"]');
-  expect(await txt(laptop, "sync") === "Sign in with Google to keep your progress on all your devices.", "signed-out note: " + await txt(laptop, "sync"));
+  expect(await laptop.isVisible("#gate") && !(await laptop.isVisible("#app")), "starting a plan opens the sign-in box first");
   expect(saved() === null, "nothing stored before sign-in");
-  step("signed out: plan works on this device, nothing sent");
-
-  await laptop.click("#gsi"); await waitText(laptop, "sync", "Synced with kamel@example.com");
-  expect(JSON.stringify(saved()) === JSON.stringify({ days: 180, start, done: [0] }), "uploaded: " + JSON.stringify(saved()));
-  step("sign in → this device's progress uploaded, 'Synced with kamel@example.com'");
+  step("signed out: starting a plan asks to sign in first, nothing saved yet");
+  await laptop.click("#gateBtn #gsi"); await waitText(laptop, "sync", "Synced with kamel@example.com");
+  await laptop.waitForSelector("#app:not([hidden])"); expect(!(await laptop.isVisible("#gate")), "box closes after sign-in");
+  await laptop.click('.check[data-i="0"]'); await laptop.waitForTimeout(300);
+  expect(JSON.stringify(saved()) === JSON.stringify({ days: 180, start, done: [0] }), "saved: " + JSON.stringify(saved()));
+  step("sign in from the box → the plan starts as chosen, and ticks save to the account");
   await laptop.screenshot({ path: shots + "/rp-en-dark.png", fullPage: true });
 
   // Phone: signs in quietly, gets the plan, ticks day 2.
@@ -88,7 +88,7 @@ try {
   // Offline-style divergence: same plan ticked on both → union, not overwrite.
   await laptop.evaluate(() => { const s = JSON.parse(localStorage.getItem("reading-plan-v1")); s.done.push(5); localStorage.setItem("reading-plan-v1", JSON.stringify(s)); });
   db.set("reading-plan:111", JSON.stringify({ days: 180, start, done: [0, 1, 7] }));
-  await laptop.reload(); await laptop.click("#gsi"); await waitText(laptop, "sync", "Synced");
+  await laptop.reload(); await laptop.click("#signin #gsi"); await waitText(laptop, "sync", "Synced");
   await laptop.waitForTimeout(300);
   expect(JSON.stringify(saved().done) === "[0,1,5,7]" && await txt(laptop, "sDone") === "4", "union: " + JSON.stringify(saved()));
   step("days ticked separately on two devices are combined, not lost (0,1,5,7)");
@@ -96,11 +96,12 @@ try {
   // Sign out → no more writes.
   await laptop.click("#signout");
   await laptop.click('.check[data-i="2"]'); await laptop.waitForTimeout(200);
-  expect(JSON.stringify(saved().done) === "[0,1,5,7]", "write after sign-out");
-  step("after sign out, ticks stay on this device only");
+  expect(await laptop.isVisible("#gate") && JSON.stringify(saved().done) === "[0,1,5,7]" && await laptop.getAttribute('.check[data-i="2"]', "aria-pressed") === "false", "tick after sign-out");
+  await laptop.click("#gateClose");
+  step("after sign out, a tick asks to sign in again and isn't made");
 
   // Start over while signed in deletes the cloud copy.
-  await laptop.click("#gsi"); await waitText(laptop, "sync", "Synced");
+  await laptop.click("#signin #gsi"); await waitText(laptop, "sync", "Synced");
   await laptop.click("#reset"); await laptop.click("#reset"); await laptop.waitForTimeout(300);
   expect(saved() === null && await laptop.isVisible("#setup"), "start over deletes cloud copy");
   step("start over (two taps) deletes the synced copy too");
