@@ -499,3 +499,35 @@ button.dd:not([disabled]):hover{transform:scale(1.25)}
 .wkall{font-size:13px;margin:6px 0 2px}
 .mt-row{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
 .logmany{font-size:14px;text-align:start}
+
+/* Rich reflections: toolbar + writing box; the same look when reading them back */
+.rt{display:flex;gap:4px;margin-top:8px;padding:4px;background:var(--field);border-radius:8px 8px 0 0;border-bottom:1px solid var(--line);width:max-content;max-width:100%}
+.rtb{display:grid;place-items:center;min-width:34px;height:32px;padding:0 8px;border:0;border-radius:6px;background:transparent;color:var(--muted);font:600 15px Sora,sans-serif;cursor:pointer}
+.rtb:hover{color:var(--ink);background:var(--now)}.rtb.on{color:var(--accent);background:var(--now)}
+.rtb:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.rich{min-height:110px;max-height:60vh;overflow-y:auto;font:inherit;color:var(--ink);background:var(--field);border-radius:0 8px 8px 8px;padding:12px 14px;outline:0;overflow-wrap:anywhere;cursor:text}
+.rich:focus-visible{box-shadow:0 0 0 2px var(--accent)}
+.rich:empty::before{content:attr(data-ph);color:var(--muted);pointer-events:none}
+.rich ul,.rich ol,.md ul,.md ol{margin:4px 0;padding-inline-start:22px}
+.rich blockquote,.md blockquote{margin:6px 0;padding:2px 0;padding-inline-start:12px;border-inline-start:3px solid var(--accent);color:var(--muted);font-style:italic}
+.rich b,.md b{font-weight:600}
+.md{white-space:normal}.md>div:empty{display:none}
+/* Today card: tap a day to open it; tick each Testament's reading */
+.day-chip.sel{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}
+.day-chip.half{background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 30%,transparent) 50%,transparent 50%)}
+.day-chip.half .dc{color:var(--accent)}
+.pchk{position:relative;display:block;width:100%;text-align:start;font:inherit;color:var(--ink);cursor:pointer;padding:14px 16px 12px 52px;transition:border-color .25s,background .25s}
+[dir="rtl"] .pchk{padding:14px 52px 12px 16px}
+.pchk:hover{border-color:var(--accent)}
+.pchk:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.pbox{position:absolute;inset-inline-start:16px;top:16px;width:24px;height:24px;border:1.5px solid var(--muted);border-radius:7px;display:grid;place-items:center;transition:background .2s,border-color .2s}
+.pchk.on{border-color:color-mix(in srgb,var(--accent) 60%,transparent);background:color-mix(in srgb,var(--accent) 8%,var(--field))}
+.pchk.on .pbox{background:linear-gradient(135deg,#7AF5E6,#3D6CF2);border-color:transparent}
+.pchk.on .pbox::after{content:"";width:11px;height:6px;border:2.5px solid #0b0b0d;border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-1px)}
+.pchk.on .t{color:var(--muted)}
+.pst{display:block;margin-top:6px;color:var(--muted)}.pchk.on .pst{color:var(--accent)}
+.pchk.new .pbox{animation:pop .45s cubic-bezier(.3,1.6,.5,1)}
+.how2{margin:8px 0 0}
+/* Phones: the account chip keeps its own room and shows just its icon, so it never covers the language button */
+.acct{flex:none}
+@media (max-width:520px){#acct .an{display:none}#acct{padding-inline:12px}}

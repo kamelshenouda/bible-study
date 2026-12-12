@@ -61,9 +61,10 @@
     if (s.days && typeof s.days === "object") for (const k of Object.keys(s.days)) {
       const i = Number(k), v = s.days[k];
       if (!Number.isInteger(i) || i < 0 || i >= DAYS || String(i) !== k || !v || typeof v !== "object") continue;
-      const note = typeof v.note === "string" ? v.note.slice(0, NOTE_MAX) : "", done = v.done === true;
-      const t = Number.isFinite(v.t) && v.t >= 0 ? v.t : 0;
-      if (done || note || t) days[i] = { done, note, t };
+      // o / n: only the Old or only the New Testament reading ticked so far; both together make the day done.
+      const note = typeof v.note === "string" ? v.note.slice(0, NOTE_MAX) : "", done = v.done === true || (v.o === true && v.n === true);
+      const t = Number.isFinite(v.t) && v.t >= 0 ? v.t : 0, o = !done && v.o === true, n = !done && v.n === true;
+      if (done || note || t || o || n) days[i] = { done, note, t, ...(o ? { o } : {}), ...(n ? { n } : {}) };
     }
     const on = s.on === true || (s.on === undefined && Object.keys(days).length > 0);
     return { start: s.start, nt: s.nt, ot: OT_OPTS.includes(s.ot) ? s.ot : 1, on, lag: int(s.lag, 5000), mode: MODES.includes(s.mode) ? s.mode : "", ack: int(s.ack, DAYS),
@@ -104,5 +105,24 @@
       books: fin.o.filter(x => x >= 0).length + fin.n.filter(x => x >= 0).length };
   }
 
-  return { journey, streak, OT, NT, DAYS, WEEKS, NT_OPTS, OT_OPTS, NOTE_MAX, OT_CH, NT_CH, otDay, ntDay, passage, iso, fromIso, addDays, nextSunday, dateOf, position, cleanState, mergeState };
+  // Reflections keep a small Markdown subset: **bold**, *italic*, "- " bullets, "1. " numbers, "> " quotes.
+  const escH = x => String(x).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const inline = x => escH(x).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\*(.+?)\*/g, "<i>$1</i>");
+  function mdToHtml(src) {
+    const out = []; let list = null;
+    const close = () => { if (list) { out.push(`</${list}>`); list = null; } };
+    for (const line of String(src || "").split("\n")) {
+      let m;
+      if ((m = /^\s*[-•]\s+(.*)$/.exec(line))) { if (list !== "ul") { close(); out.push("<ul>"); list = "ul"; } out.push(`<li>${inline(m[1])}</li>`); continue; }
+      if ((m = /^\s*\d+[.)]\s+(.*)$/.exec(line))) { if (list !== "ol") { close(); out.push("<ol>"); list = "ol"; } out.push(`<li>${inline(m[1])}</li>`); continue; }
+      close();
+      if ((m = /^>\s?(.*)$/.exec(line))) out.push(`<blockquote>${inline(m[1]) || "<br>"}</blockquote>`);
+      else out.push(`<div>${inline(line) || "<br>"}</div>`);
+    }
+    close();
+    return out.join("");
+  }
+  const mdPlain = src => String(src || "").split("\n").map(l => l.replace(/^\s*([-•]|\d+[.)]|>)\s?/, "")).join("\n").replace(/\*\*(.+?)\*\*/g, "$1").replace(/\*(.+?)\*/g, "$1");
+
+  return { mdToHtml, mdPlain, journey, streak, OT, NT, DAYS, WEEKS, NT_OPTS, OT_OPTS, NOTE_MAX, OT_CH, NT_CH, otDay, ntDay, passage, iso, fromIso, addDays, nextSunday, dateOf, position, cleanState, mergeState };
 });
