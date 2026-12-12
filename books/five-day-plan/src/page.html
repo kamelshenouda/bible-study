@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Five-Day Bible Plan · Kamel Nabil</title>
 <meta name="description" content="A year of Bible reading, Sunday to Thursday: the Old Testament once and the New Testament up to four times. In English and simple Egyptian Arabic.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&family=Montserrat:wght@400;600&family=Outfit:wght@300&family=Sora:wght@600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=Montserrat:wght@400;600&family=Outfit:wght@300&family=Sora:wght@600;800&display=swap">
 <style>
 /*@css*/
 </style>
@@ -24,13 +24,15 @@
   <nav class="tabbar" id="tabbar" aria-label="Plan" hidden>
     <button type="button" data-v="plan" data-t="vPlan"></button>
     <button type="button" data-v="today" data-t="vToday"></button>
-    <button type="button" data-v="journal" data-t="vJournal"></button>
   </nav>
 
   <!-- Today -->
   <div class="view" id="v-today" hidden>
     <div id="welcome"></div>
     <section class="block"><div class="panel today" id="today"></div><div id="catch"></div><div class="stats" id="stats"></div></section>
+    <section class="block jgrid"><div class="panel" id="shelves"></div><div class="panel" id="yearRing"></div></section>
+    <section class="block" id="momentsB"><h2 class="sect" data-t="momentsH"></h2><div class="moments" id="moments"></div></section>
+    <section class="block" id="refl"><h2 class="sect" id="journalH"></h2><div class="journal" id="journal"></div><button type="button" class="link" id="showAll" hidden></button></section>
   </div>
 
   <!-- Plan: what the plan is, set it up or change it any time, every day -->
@@ -59,10 +61,6 @@
     <button class="ghost" id="reset" type="button" data-t="reset"></button>
   </div>
 
-  <!-- Journal -->
-  <div class="view" id="v-journal" hidden>
-    <section class="block"><span class="label" data-t="journalL"></span><h2 id="journalH"></h2><div class="journal" id="journal"></div></section>
-  </div>
 
   <section class="panel sync">
     <div><span class="label" data-t="syncH"></span><p class="sub" id="sync" role="status"></p></div>
