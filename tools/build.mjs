@@ -45,3 +45,10 @@ const upcoming = json(path.join(ROOT, "hub", "upcoming.json"));
 const hub = read(path.join(ROOT, "hub", "index.html")).replace("/*@books*/null", () => JSON.stringify({ books: list, upcoming }));
 fs.writeFileSync(path.join(DIST, "index.html"), hub);
 console.log("built hub → dist/index.html");
+// plain pages: hub/pages/<name>.html → dist/<name>/index.html (privacy, terms)
+for (const f of fs.readdirSync(path.join(ROOT, "hub", "pages")).filter(f => f.endsWith(".html"))) {
+  const out = path.join(DIST, f.replace(/\.html$/, ""));
+  fs.mkdirSync(out, { recursive: true });
+  fs.copyFileSync(path.join(ROOT, "hub", "pages", f), path.join(out, "index.html"));
+  console.log(`built page → dist/${path.basename(out)}/index.html`);
+}
