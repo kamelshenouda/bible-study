@@ -123,3 +123,19 @@ test("OT twice: every chapter twice, in order, half a year each; old saves read 
   assert.equal(F.cleanState({ start: "2026-01-04", nt: 1, ot: 3, days: {} }).ot, 1);
   assert.equal(F.mergeState({ start: "2026-01-04", nt: 1, ot: 2, st: 9, days: {} }, { start: "2026-01-04", nt: 1, st: 1, days: {} }).ot, 2);
 });
+
+test("journey: chapters, books read through, and the day each book was finished", () => {
+  const all = {}; for (let i = 0; i < F.DAYS; i++) all[i] = { done: true };
+  const j = F.journey(all, 1, 2);
+  assert.equal(j.ch, 929 + 520); assert.equal(j.total, 929 + 520); assert.equal(j.books, 66);
+  assert.ok(j.fin.o.every(x => x >= 0) && j.fin.n.every(x => x >= 0));
+  // Genesis is read through on the day that holds Genesis 50, and not before.
+  const g50 = [...Array(F.DAYS).keys()].find(i => F.otDay(i, 1).some(([b, c]) => b === 0 && c === 50));
+  const upTo = {}; for (let i = 0; i <= g50; i++) upTo[i] = { done: true };
+  assert.equal(F.journey(upTo, 1, 1).fin.o[0], g50);
+  delete upTo[3];
+  const gap = F.journey(upTo, 1, 1);
+  assert.equal(gap.fin.o[0], -1, "a skipped day leaves Genesis unfinished");
+  assert.equal(gap.read.o[0], 50 - F.otDay(3, 1).length);
+  assert.deepEqual(F.journey({}, 1, 4), { ch: 0, total: 929 + 1040, read: { o: F.OT.map(() => 0), n: F.NT.map(() => 0) }, fin: { o: F.OT.map(() => -1), n: F.NT.map(() => -1) }, books: 0 });
+});

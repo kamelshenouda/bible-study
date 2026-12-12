@@ -89,5 +89,20 @@
     return { cur, best };
   }
 
-  return { streak, OT, NT, DAYS, WEEKS, NT_OPTS, OT_OPTS, NOTE_MAX, OT_CH, NT_CH, otDay, ntDay, passage, iso, fromIso, addDays, nextSunday, dateOf, position, cleanState, mergeState };
+  // What the ticked days add up to: chapters read, distinct chapters seen in each book, and the
+  // reading day on which each book was first read through (-1 = not yet). Ticks are taken in plan order.
+  function journey(days, o, k) {
+    const seen = { o: OT.map(() => new Set()), n: NT.map(() => new Set()) }, fin = { o: OT.map(() => -1), n: NT.map(() => -1) };
+    let ch = 0;
+    const ids = Object.keys(days).map(Number).filter(i => i >= 0 && i < DAYS && days[i] && days[i].done).sort((a, b) => a - b);
+    for (const i of ids) {
+      const add = (l, chs, books) => chs.forEach(([b, c]) => { seen[l][b].add(c); if (fin[l][b] < 0 && seen[l][b].size === books[b][2]) fin[l][b] = i; });
+      const oc = otDay(i, o), nc = ntDay(i, k); ch += oc.length + nc.length;
+      add("o", oc, OT); add("n", nc, NT);
+    }
+    return { ch, total: OT_CH.length * (o || 1) + NT_CH.length * k, read: { o: seen.o.map(s => s.size), n: seen.n.map(s => s.size) }, fin,
+      books: fin.o.filter(x => x >= 0).length + fin.n.filter(x => x >= 0).length };
+  }
+
+  return { journey, streak, OT, NT, DAYS, WEEKS, NT_OPTS, OT_OPTS, NOTE_MAX, OT_CH, NT_CH, otDay, ntDay, passage, iso, fromIso, addDays, nextSunday, dateOf, position, cleanState, mergeState };
 });

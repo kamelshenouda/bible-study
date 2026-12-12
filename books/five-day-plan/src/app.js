@@ -16,7 +16,7 @@
       lede: (o, k) => `One year, five days a week. Each reading day has ${otRange(o)} Old Testament chapters and ${k} New Testament chapter${k > 1 ? "s" : ""}. Friday and Saturday stay free for rest or catching up.`,
       startL: "Day 1 (always a Sunday)", ntL: "New Testament per year", ntOpt: { 1: "Once", 2: "Twice", 4: "4 times" }, otL: "Old Testament per year", otOpt: { 1: "Once", 2: "Twice" },
       kf: (o, k) => [["Reading days", "260", "52 weeks × 5 days"], ["Chapters a day", chRange(o, k), `${otRange(o)} OT + ${k} NT`], ["New Testament", `${52 / k} weeks`, k === 1 ? "for one full reading" : `per full reading, ${k} a year`], ["Time a day", `~${mins(o, k)} min`, "at about 4 min a chapter"]],
-      todayL: "Today", weekL: "Your week", yearL: "The year at a glance", planL: "Day-by-day plan", planH: "52 weeks, 260 readings",
+      todayL: "Today", weekL: "Your week", yearL: "The year at a glance", planL: "Day-by-day plan", planH: "52 weeks, 260 readings", dbdShow: "Show day by day", dbdHide: "Hide day by day", wPrev: "Earlier weeks", wNext: "Later weeks", bkHint: "Tap a book to see when you'll read it.", bkInfo: (b, a, z, n, c, w) => `<b>${b}</b> ${a} – ${z} · ${n === 1 ? "1 reading day" : n + " reading days"} · ${c} chapters${w ? ` · alongside ${w}` : ""}`,
       lgOT: o => `Old Testament: ${otRange(o)} chapters`, lgNT: k => `New Testament: ${k} chapter${k > 1 ? "s" : ""}`,
       days: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"], read: "Read", rest: "Rest or catch up",
       dayOf: n => `Day ${n} of 260`, weekN: w => `Week ${w}`, readOf: n => `of ${n} read`, ot: "Old Testament", nt: "New Testament", ntRound: (r, k) => `NT reading ${r} of ${k}`, otRound: (r, k) => `OT reading ${r} of ${k}`,
@@ -36,7 +36,15 @@
       reset: "Start over", confirm: "Tap again to delete ticks and reflections",
       syncH: "Sync", syncOff: "Saved on this device.", syncIn: e => `Synced with ${e}. Your ticks, reflections and settings follow you to any device.`, syncOut: "Sign in with Google to keep your ticks and reflections on all your devices. Only you can see them.",
       syncBusy: "Syncing…", syncErr: "Couldn’t sync just now. Saved on this device.", syncAgain: "Please sign in again to keep syncing.", signout: "Sign out",
-      vToday: "Today", vPlan: "Plan", vJournal: "Journal", begin: "Begin my plan",
+      vToday: "My journey", vPlan: "Plan", vJournal: "Journal",
+      jCh: n => `chapters read of ${n}`, jBk: "books finished of 66", shelfL: "Your bookshelf", shelfN: (a, b) => `${a} of ${b} books`,
+      nowReading: (b, r, c) => `Now reading <b>${b}</b>: ${r} of ${c} chapters.`, yearRing: "Your year", ringMid: w => `of 52 weeks · ${w} to go`,
+      ringBefore: "your year starts Sunday", ringDone: "all the way round", hereL: "You are here", tallerL: "Taller: more days read that week",
+      momentsH: "Moments", mBook: "Book finished", mBookD: n => `All ${n} chapters.`, mStreak: "In a row", mStreakT: n => `${n} days`, mStreakD: b => `Your best is ${b}.`,
+      mWeeks: "Full weeks", mWeeksT: n => n === 1 ? "1 week" : `${n} weeks`, mWeeksD: "Five readings out of five.", mHalf: "Halfway", mHalfD: "130 readings behind you.",
+      mTest: "Testament finished", mAll: "Journey complete", mAllT: "The whole Bible", mAllD: "66 books in 52 weeks.", mNext: "Coming up",
+      mNextBook: n => n === 1 ? "1 chapter to go." : `${n} chapters to go.`, mHalfNext: n => `${n} readings away.`, mFirstT: "Day 1", mFirstD: "Your first moment comes with your first reading.",
+      showAll: n => `Show all ${n}`, showLess: "Show fewer", more: "Read more", less: "Show less", begin: "Begin my plan",
       setupNew: "Set up your plan", setupNewP: "Pick when to start and how often to read each Testament. You can change all of it any time.",
       setupOn: "Your plan", setupOnP: "Change it any time. Your ticks and reflections stay with their days.",
       sDone: "Days read", sCh: "Chapters read", sWeek: "This week", sFinish: "Finish line", of5: n => `${n} of 5`,
@@ -58,7 +66,7 @@
       lede: (o, k) => `سنة كاملة، خمس أيام في الأسبوع. كل يوم قراءة فيه ${otRange(o)} أصحاحات من العهد القديم و${arCh(k)} من العهد الجديد. الجمعة والسبت للراحة أو تعوّض اللي فاتك.`,
       startL: "أول يوم (لازم يكون حد)", ntL: "العهد الجديد في السنة", ntOpt: { 1: "مرة", 2: "مرتين", 4: "4 مرات" }, otL: "العهد القديم في السنة", otOpt: { 1: "مرة", 2: "مرتين" },
       kf: (o, k) => [["أيام القراءة", "260", "52 أسبوع × 5 أيام"], ["أصحاحات في اليوم", chRange(o, k), `${otRange(o)} قديم + ${k} جديد`], ["العهد الجديد", `${52 / k} أسبوع`, k === 1 ? "علشان تقراه مرة كاملة" : `للمرة الواحدة، ${k === 2 ? "مرتين" : "4 مرات"} في السنة`], ["الوقت في اليوم", `~${mins(o, k)} دقيقة`, "حوالي 4 دقايق للأصحاح"]],
-      todayL: "النهارده", weekL: "أسبوعك", yearL: "السنة كلها في نظرة", planL: "الخطة يوم بيوم", planH: "52 أسبوع، 260 قراءة",
+      todayL: "النهارده", weekL: "أسبوعك", yearL: "السنة كلها في نظرة", planL: "الخطة يوم بيوم", planH: "52 أسبوع، 260 قراءة", dbdShow: "اعرض الخطة يوم بيوم", dbdHide: "اخفي الخطة يوم بيوم", wPrev: "الأسابيع اللي فاتت", wNext: "الأسابيع الجاية", bkHint: "دوس على أي سفر علشان تعرف هتقراه إمتى.", bkInfo: (b, a, z, n, c, w) => `<b>${b}</b> ${a} – ${z} · ${n === 1 ? "يوم قراءة واحد" : n + " أيام قراءة"} · ${c} أصحاح${w ? ` · ومعاه ${w}` : ""}`,
       lgOT: o => `العهد القديم: ${otRange(o)} أصحاحات`, lgNT: k => `العهد الجديد: ${arCh(k)}`,
       days: ["الحد", "الاتنين", "التلات", "الأربع", "الخميس", "الجمعة", "السبت"], read: "قراءة", rest: "راحة أو تعويض",
       dayOf: n => `يوم ${n} من 260`, weekN: w => `أسبوع ${w}`, readOf: n => `من ${n}`, ot: "العهد القديم", nt: "العهد الجديد", ntRound: (r, k) => `قراءة العهد الجديد ${r} من ${k}`, otRound: (r, k) => `قراءة العهد القديم ${r} من ${k}`,
@@ -78,7 +86,15 @@
       reset: "ابدأ من الأول", confirm: "دوس تاني علشان تمسح العلامات والتأملات",
       syncH: "المزامنة", syncOff: "محفوظ على الجهاز ده.", syncIn: e => `متزامن مع ${e}. علاماتك وتأملاتك وإعداداتك معاك على أي جهاز.`, syncOut: "ادخل بجوجل علشان علاماتك وتأملاتك تبقى على كل أجهزتك. محدش غيرك يقدر يشوفها.",
       syncBusy: "بيتزامن…", syncErr: "مقدرناش نزامن دلوقتي. محفوظ على الجهاز ده.", syncAgain: "ادخل تاني علشان المزامنة تكمّل.", signout: "اخرج",
-      vToday: "النهارده", vPlan: "الخطة", vJournal: "التأملات", begin: "ابدأ خطتي",
+      vToday: "رحلتي", vPlan: "الخطة", vJournal: "التأملات",
+      jCh: n => `أصحاح قريته من ${n}`, jBk: "سفر خلّصته من 66", shelfL: "مكتبتك", shelfN: (a, b) => `${a} من ${b} سفر`,
+      nowReading: (b, r, c) => `بتقرا <b>${b}</b> دلوقتي: ${r} من ${c} أصحاح.`, yearRing: "سنتك", ringMid: w => `من 52 أسبوع · فاضل ${w}`,
+      ringBefore: "سنتك تبدأ يوم الحد", ringDone: "اللفة كلها", hereL: "إنت هنا", tallerL: "كل ما أطول: قريت أيام أكتر في الأسبوع ده",
+      momentsH: "لحظات", mBook: "خلّصت سفر", mBookD: n => `كل الـ ${n} أصحاح.`, mStreak: "ورا بعض", mStreakT: n => `${n} ${n <= 10 ? "أيام" : "يوم"}`, mStreakD: b => `أحسن رقم ليك ${b}.`,
+      mWeeks: "أسابيع كاملة", mWeeksT: n => n === 1 ? "أسبوع" : n === 2 ? "أسبوعين" : `${n} ${n <= 10 ? "أسابيع" : "أسبوع"}`, mWeeksD: "خمس قراءات من خمسة.", mHalf: "نص الطريق", mHalfD: "130 قراءة وراك.",
+      mTest: "خلّصت عهد", mAll: "الرحلة كملت", mAllT: "الكتاب المقدس كله", mAllD: "66 سفر في 52 أسبوع.", mNext: "جاي",
+      mNextBook: n => n === 1 ? "فاضل أصحاح واحد." : `فاضل ${n} أصحاح.`, mHalfNext: n => `فاضل ${n} قراءة.`, mFirstT: "أول يوم", mFirstD: "أول لحظة هتيجي مع أول قراءة.",
+      showAll: n => `اعرض الكل (${n})`, showLess: "اعرض أقل", more: "اقرا أكتر", less: "اقفل", begin: "ابدأ خطتي",
       setupNew: "جهّز خطتك", setupNewP: "اختار هتبدأ إمتى وهتقرا كل عهد كام مرة. تقدر تغيّر كل ده في أي وقت.",
       setupOn: "خطتك", setupOnP: "غيّرها في أي وقت. علاماتك وتأملاتك بتفضل مع أيامها.",
       sDone: "أيام قريتها", sCh: "أصحاحات قريتها", sWeek: "الأسبوع ده", sFinish: "خط النهاية", of5: n => `${n} من 5`,
@@ -112,7 +128,7 @@
   let state = F.cleanState(store.get(KEY)) || fresh();
   let lang = store.get("five-day-plan-lang") === "ar" ? "ar" : "en";
   let theme = store.get("five-day-plan-theme") === "light" ? "light" : "dark";
-  let tab = null, view = /^#(plan|journal)$/.test(location.hash) ? location.hash.slice(1) : "today", flash = "";
+  let view = location.hash === "#plan" ? "plan" : "today", flash = "", allNotes = false; // old #journal links land on My journey
   const drafts = {}, openNotes = new Set();
   const t = () => T[lang];
   const fmt = (d, o) => new Intl.DateTimeFormat(t().locale, o).format(d);
@@ -155,7 +171,7 @@
       const { state: cloud } = await api("GET");
       const merged = F.mergeState(cloud, state);
       const changed = JSON.stringify(merged) !== JSON.stringify(state);
-      if (changed && JSON.stringify(merged.start + merged.nt + merged.ot) !== JSON.stringify(state.start + state.nt + state.ot)) tab = null;
+      if (changed && JSON.stringify(merged.start + merged.nt + merged.ot) !== JSON.stringify(state.start + state.nt + state.ot)) bkSel = null;
       state = merged; store.set(KEY, state);
       if (JSON.stringify(merged) !== JSON.stringify(F.cleanState(cloud))) push();
       syncMsg = "syncIn";
@@ -258,8 +274,8 @@
   // Plan holds the intro, setup and every day: it is all there is before you begin, then one of Plan · Today · Journal.
   function renderViews() {
     const on = state.on, v = on ? view : "plan";
-    $("tabbar").hidden = !on; $("tabbar").style.setProperty("--i", ["plan", "today", "journal"].indexOf(v));
-    ["today", "plan", "journal"].forEach(n => { $("v-" + n).hidden = n !== v; });
+    $("tabbar").hidden = !on; $("tabbar").style.setProperty("--i", ["plan", "today"].indexOf(v));
+    ["today", "plan"].forEach(n => { $("v-" + n).hidden = n !== v; });
     $("reset").hidden = !on;
     document.querySelectorAll("#tabbar button").forEach(b => b.setAttribute("aria-current", b.dataset.v === v ? "page" : "false"));
   }
@@ -285,17 +301,74 @@
       ${p.kind === "before" ? "" : `<div><button type="button" class="solid${dn ? " done" : ""}" id="markToday" data-i="${i}" aria-pressed="${dn}">${dn ? tx.unmark : tx.mark}</button></div>`}
       <div><label class="label" for="todayNote">${tx.reflection(i + 1)}</label>${editor(i, "todayNote")}</div></div>`;
   }
-  // Only what you've done and where you'll land: no red numbers, no "behind".
+  // ---------- My journey: chapters and books, the bookshelf, the year ring, moments ----------
+  // Only what you've done and what's next: no red numbers, no "behind".
+  const SEC = { o: ["law", "his", "poe", "pro", "pro"], n: ["gos", "act", "let", "let", "rev"] };
+  const bcol = (l, b) => `var(--s-${SEC[l][(l === "o" ? F.OT : F.NT)[b][3]]})`;
+  const bname = (l, b) => (l === "o" ? F.OT : F.NT)[b][lang === "ar" ? 1 : 0];
+  const jny = () => F.journey(state.days, state.ot, state.nt);
   function renderStats() {
-    const tx = t(), p = pos(), count = doneCount(), num = n => `<span class="num">${n}</span>`;
-    let ch = 0; Object.keys(state.days).forEach(i => { if (state.days[i].done) ch += F.otDay(+i, state.ot).length + state.nt; });
-    const w = p.kind === "complete" ? 51 : Math.max(0, p.w);
-    let wk = 0; for (let d = 0; d < 5; d++) if (isDone(w * 5 + d)) wk++;
-    const finish = fmtShort(dateOf(DAYS - 1 + missed().length));
-    $("stats").innerHTML = `<div class="panel"><span class="label">${tx.sDone}</span><span class="v num">${count}</span></div>
-      <div class="panel"><span class="label">${tx.sCh}</span><span class="v num">${ch}</span></div>
-      <div class="panel"><span class="label">${tx.sWeek}</span><span class="v">${tx.of5(num(wk))}</span></div>
-      <div class="panel"><span class="label">${tx.sFinish}</span><span class="v up" id="finish">${finish}</span></div>`;
+    const tx = t(), j = jny(), num = n => `<span class="v num">${n}</span>`;
+    $("stats").innerHTML = `<div class="panel">${num(j.ch)}<span class="small">${tx.jCh(`<span class="num">${j.total}</span>`)}</span><span class="bar"><i style="width:${(100 * j.ch / j.total).toFixed(2)}%"></i></span></div>
+      <div class="panel">${num(j.books)}<span class="small">${tx.jBk}</span><span class="bar"><i style="width:${(100 * j.books / 66).toFixed(2)}%"></i></span></div>`;
+  }
+  // The book each lane is in today (or next, on a rest day).
+  const curBook = l => { const p = pos(); if (p.kind === "complete" || p.kind === "before") return -1; const i = Math.min(p.idx, DAYS - 1); return (l === "o" ? F.otDay(i, state.ot) : F.ntDay(i, state.nt))[0][0]; };
+  function renderShelves() {
+    const tx = t(), j = jny();
+    $("shelves").innerHTML = `<span class="label">${tx.shelfL}</span>` + ["o", "n"].map(l => {
+      const books = l === "o" ? F.OT : F.NT, cb = curBook(l), n = j.fin[l].filter(x => x >= 0).length;
+      const sp = books.map((b, k) => `<span class="sp${j.fin[l][k] >= 0 ? " full" : ""}${k === cb ? " cur" : ""}" title="${esc(bname(l, k))} · ${j.read[l][k]}/${b[2]}" style="--c:${bcol(l, k)};--h:${Math.round(16 + Math.sqrt(b[2]) * 5.4)}px;--f:${(100 * j.read[l][k] / b[2]).toFixed(1)}%"></span>`).join("");
+      return `<div class="shelf-l"><div class="shh"><b>${l === "o" ? tx.ot : tx.nt}</b><span class="small">${tx.shelfN(`<span class="num">${n}</span>`, `<span class="num">${books.length}</span>`)}</span></div>
+        <div class="shelf" aria-hidden="true">${sp}</div><div class="shk small"><span>${esc(bname(l, 0))}</span><span>${esc(bname(l, books.length - 1))}</span></div>
+        ${cb >= 0 ? `<p class="small reading">${tx.nowReading(esc(bname(l, cb)), `<span class="num">${j.read[l][cb]}</span>`, `<span class="num">${books[cb][2]}</span>`)}</p>` : ""}</div>`;
+    }).join("");
+  }
+  // 52 weeks round the year: lit in the colour of the week's Old Testament book, taller the more days read.
+  function renderYearRing() {
+    const tx = t(), p = pos(), cx = 160, cy = 160, R = 104, N = 52, rtl = lang === "ar";
+    const ang = f => (rtl ? -1 : 1) * f * 2 * Math.PI - Math.PI / 2, pt = (r, a) => `${(cx + r * Math.cos(a)).toFixed(1)},${(cy + r * Math.sin(a)).toFixed(1)}`;
+    let s = "";
+    for (let w = 0; w < N; w++) {
+      let n = 0; for (let d = 0; d < 5; d++) if (isDone(w * 5 + d)) n++;
+      const a0 = ang(w / N + .0025), a1 = ang((w + 1) / N - .0025), ro = R + 10 + n * 4, sw = rtl ? 0 : 1;
+      const l = F.otDay(w * 5, state.ot)[0][0];
+      s += `<path d="M${pt(R, a0)} L${pt(ro, a0)} A${ro},${ro} 0 0 ${sw} ${pt(ro, a1)} L${pt(R, a1)} A${R},${R} 0 0 ${1 - sw} ${pt(R, a0)}Z" fill="${n ? bcol("o", l) : "var(--field)"}" opacity="${n ? (.4 + n * .12).toFixed(2) : 1}"/>`;
+    }
+    let lastM = -1, lastW = -9;
+    for (let w = 0; w < N; w++) { const d = dateOf(w * 5); if (d.getMonth() === lastM) continue; lastM = d.getMonth(); if (w - lastW < 3) continue; lastW = w;
+      s += `<text x="${(cx + 150 * Math.cos(ang((w + .5) / N))).toFixed(1)}" y="${(cy + 150 * Math.sin(ang((w + .5) / N)) + 3).toFixed(1)}" text-anchor="middle">${esc(fmt(d, { month: "short" }))}</text>`; }
+    const wk = p.kind === "complete" ? N : p.kind === "before" ? 0 : Math.min(N - 1, Math.floor(Math.min(p.idx, DAYS - 1) / 5));
+    if (p.kind === "read" || p.kind === "rest") { const a = ang((wk + .5) / N), r = R - 11; s += `<circle cx="${(cx + r * Math.cos(a)).toFixed(1)}" cy="${(cy + r * Math.sin(a)).toFixed(1)}" r="5" fill="var(--accent)"/><circle cx="${(cx + r * Math.cos(a)).toFixed(1)}" cy="${(cy + r * Math.sin(a)).toFixed(1)}" r="10" fill="none" stroke="var(--accent)" opacity=".45"/>`; }
+    const big = p.kind === "complete" ? N : p.kind === "before" ? 0 : wk + 1, sm = p.kind === "complete" ? tx.ringDone : p.kind === "before" ? tx.ringBefore : tx.ringMid(N - wk - 1);
+    s += `<text class="rc1" x="${cx}" y="${cy + 8}" text-anchor="middle">${big}</text><text class="rc2" x="${cx}" y="${cy + 30}" text-anchor="middle">${esc(sm)}</text>`;
+    $("yearRing").innerHTML = `<span class="label">${tx.yearRing}</span><svg class="yring" viewBox="0 0 320 320" role="img" aria-label="${esc(tx.yearRing + ": " + big + " " + sm)}">${s}</svg>
+      <div class="ringk small"><span><i class="kd"></i>${tx.hereL}</span><span><i class="kb"></i>${tx.tallerL}</span></div>`;
+  }
+  // Big, festive cards for what you've done; quiet outlines for what's next.
+  let cfSeed = 1;
+  const rnd = () => (cfSeed = cfSeed * 16807 % 2147483647) / 2147483647;
+  const CF = ["#C4F951", "#7AF5E6", "#FFB27A", "#FF9EC7", "#A47FFF", "#FFD37A", "#7AD6FF"];
+  const confetti = () => { let h = ""; for (let k = 0; k < 24; k++) h += `<i style="--x:${(rnd() * 100).toFixed(1)}%;--y:${(rnd() < .5 ? rnd() * 18 : 74 + rnd() * 22).toFixed(1)}%;--w:${4 + (rnd() * 5 | 0)}px;--hh:${7 + (rnd() * 8 | 0)}px;--r:${rnd() * 360 | 0}deg;--cc:${CF[k % CF.length]};--dl:${(rnd() * .6).toFixed(2)}s"></i>`; return `<span class="cf" aria-hidden="true">${h}</span>`; };
+  function renderMoments() {
+    const tx = t(), p = pos(), j = jny(), n = doneCount(), sk = F.streak(state.days, p), M = [], next = [];
+    let weeks = 0; for (let w = 0; w < 52; w++) { let k = 0; for (let d = 0; d < 5; d++) if (isDone(w * 5 + d)) k++; if (k === 5) weeks++; }
+    const fins = []; ["o", "n"].forEach(l => j.fin[l].forEach((d, b) => { if (d >= 0) fins.push([d, l, b]); }));
+    fins.sort((a, b) => b[0] - a[0] || (a[1] === "n" ? -1 : 1));
+    if (n === DAYS) M.push([tx.mAll, tx.mAllT, tx.mAllD, "var(--s-law)", "var(--s-let)", 66]);
+    [["o", F.OT], ["n", F.NT]].forEach(([l, bs]) => { if (j.fin[l].every(x => x >= 0) && n < DAYS) M.push([tx.mTest, l === "o" ? tx.ot : tx.nt, tx.mBookD(bs.reduce((a, b) => a + b[2], 0)), bcol(l, bs.length - 1), "var(--s-pro)", bs.length]); });
+    if (sk.cur >= 3) M.push([tx.mStreak, tx.mStreakT(sk.cur), tx.mStreakD(Math.max(sk.best, sk.cur)), "var(--s-his)", "var(--s-rev)", sk.cur]);
+    fins.slice(0, 3).forEach(([, l, b]) => M.push([tx.mBook, bname(l, b), tx.mBookD((l === "o" ? F.OT : F.NT)[b][2]), bcol(l, b), l === "o" ? "var(--s-pro)" : "var(--s-let)", (l === "o" ? F.OT : F.NT)[b][2]]));
+    if (n >= DAYS / 2 && n < DAYS) M.push([tx.mHalf, tx.mHalf, tx.mHalfD, "var(--s-gos)", "var(--s-pro)", DAYS / 2]);
+    if (weeks) M.push([tx.mWeeks, tx.mWeeksT(weeks), tx.mWeeksD, "var(--s-gos)", "var(--s-law)", weeks]);
+    if (p.kind === "before" || !n) next.push([tx.mNext, tx.mFirstT, tx.mFirstD]);
+    else if (n < DAYS) {
+      const cb = curBook("o"); if (cb >= 0 && j.fin.o[cb] < 0) next.push([tx.mNext, bname("o", cb), tx.mNextBook(F.OT[cb][2] - j.read.o[cb])]);
+      if (n < DAYS / 2) next.push([tx.mNext, tx.mHalf, tx.mHalfNext(DAYS / 2 - n)]);
+    }
+    cfSeed = 7;
+    $("moments").innerHTML = M.map(([k, title, d, c, c2, big]) => `<article class="mm" style="--c:${c};--c2:${c2}">${confetti()}<span class="mn num" aria-hidden="true">${big}</span><span class="mk">${esc(k)}</span><span class="mt">${esc(title)}</span><span class="md">${esc(d)}</span></article>`).join("")
+      + next.map(([k, title, d]) => `<article class="mm lock"><span class="mk">${esc(k)}</span><span class="mt">${esc(title)}</span><span class="md">${esc(d)}</span></article>`).join("");
   }
   const tickRow = i => `<label class="crow"><input type="checkbox" class="chk" data-i="${i}"><span><b>${esc(dayName(i))} ${fmtShort(dateOf(i))}</b> · ${esc(otP(i))} · ${esc(ntP(i))}</span></label>`;
   // After a long break: three kind ways back (shown again only if another 10 pile up).
@@ -317,33 +390,58 @@
     const tx = t(), m = missed();
     $("later").innerHTML = !m.length ? "" : `<section class="block"><span class="label">${tx.laterH}</span><div class="panel catch"><h3>${tx.laterN(m.length)}</h3><p class="sub">${tx.laterP}</p>${m.map(tickRow).join("")}</div></section>`;
   }
+  // The year at a glance: the sections on a thin strip, every book as a band as long as the time spent in it.
+  // Across on wide screens, down the page on phones (container query in the CSS).
+  const spans = l => { const out = [];
+    for (let i = 0; i < DAYS; i++) (l === "o" ? F.otDay(i, state.ot) : F.ntDay(i, state.nt)).forEach(([b]) => {
+      const x = out[out.length - 1]; if (x && x.b === b && x.e >= i - 1) x.e = i; else if (!(x && x.b === b && x.e === i)) out.push({ b, s: i, e: i }); });
+    return out; };
+  const scol = (l, g) => `var(--s-${SEC[l][g]})`;
+  let bkSel = null;
   function renderChart() {
-    const tx = t(), p = pos(), k = state.nt, og = [0, 0, 0, 0, 0], ng = [0, 0, 0, 0, 0];
-    F.OT.forEach(b => og[b[3]] += b[2]); F.NT.forEach(b => ng[b[3]] += b[2]);
-    const seg = (arr, tot, names) => arr.map((n, g) => `<div class="seg-b${g === 2 ? " g3b" : ""}" style="flex:${n / tot} 1 0;background:${GC[g]}" title="${esc(names[g])}">${esc(names[g])}</div>`).join("");
-    const ntNames = k === 4 ? tx.ngShort : tx.ngMid;
-    const ntTrack = Array.from({ length: k }, () => `<div style="flex:1 1 0;display:flex;gap:2px;min-width:0">${seg(ng, 260, ntNames)}</div>`).join("");
-    const here = p.kind === "before" ? "" : `<div class="here" style="inset-inline-start:${Math.min(p.idx, DAYS) / DAYS * 100}%"></div>`;
-    const axis = [0, 1, 2, 3].map(q => `<span class="q" style="inset-inline-start:${q * 25 + 12.5}%">${tx.q(q + 1)} · ${tx.qSub(q * 13 + 1, q * 13 + 13)}</span>`).join("");
-    $("chart").innerHTML =
-      `<div class="rl">${tx.otRow}<span>${tx.otRowS(state.ot)}</span></div><div class="plot">${here}<div class="track">${Array.from({ length: state.ot }, () => `<div style="flex:1 1 0;display:flex;gap:2px;min-width:0">${seg(og, 929, state.ot > 1 ? tx.ogShort : tx.og)}</div>`).join("")}</div></div>` +
-      `<div class="rl">${tx.ntRow}<span>${tx.ntRowS(k)}</span></div><div class="plot">${here}<div class="track">${ntTrack}</div></div>` +
-      `<div></div><div class="axis">${axis}</div>`;
-    const lg = (names, counts) => names.map((n, g) => `<span class="lg"><span class="sw" style="background:${GC[g]}"></span>${esc(n)} <span class="num">${counts[g]}</span></span>`).join("");
-    $("legends").innerHTML = `<div><span class="small">${tx.otLg}</span><div class="items">${lg(tx.og, og)}</div></div><div><span class="small">${tx.ntLg(k)}</span><div class="items">${lg(tx.ng, ng)}</div></div>`;
+    const tx = t(), p = pos(), pct = d => (100 * d / DAYS).toFixed(3) + "%";
+    const lane = l => {
+      const sp = spans(l), books = l === "o" ? F.OT : F.NT, names = l === "o" ? (state.ot > 1 ? tx.ogShort : tx.og) : (state.nt === 4 ? tx.ngShort : tx.ngMid), secs = [];
+      sp.forEach(x => { const g = books[x.b][3], z = secs[secs.length - 1]; if (z && z.g === g && z.e >= x.s - 1) z.e = Math.max(z.e, x.e); else secs.push({ g, s: x.s, e: x.e }); });
+      const strip = secs.map(x => `<span style="--a:${pct(x.s)};--s:${pct(x.e - x.s + 1)};--c:${scol(l, x.g)}" title="${esc(names[x.g])}">${x.e - x.s >= 12 ? esc(names[x.g]) : ""}</span>`).join("");
+      const bands = sp.map((x, k) => { const n = x.e - x.s + 1, sz = (n >= bname(l, x.b).length * 2.4 ? "fit " : "") + (n >= 4 ? "" : "sm"), sel = bkSel && bkSel.l === l && bkSel.s === x.s;
+        return `<button type="button" class="bk ${sz}${sel ? " sel" : ""}" data-l="${l}" data-b="${x.b}" data-s="${x.s}" data-e="${x.e}" style="--a:${pct(x.s)};--s:${pct(n)};--c:${scol(l, books[x.b][3])};--o:${k % 2 ? 24 : 36}%" aria-label="${esc(bname(l, x.b))}"><b>${esc(bname(l, x.b))}</b></button>`; }).join("");
+      let lastTag = -9; const tags = sp.filter(x => { const n = x.e - x.s + 1, m = x.s + n / 2; if (n < 3 || n >= bname(l, x.b).length * 2.4 || m - lastTag < 4.5) return false; lastTag = m; return true; }).map(x => `<span style="--m:${pct(x.s + (x.e - x.s + 1) / 2)}">${esc(bname(l, x.b))}</span>`).join("");
+      return `<div class="ln"><div class="lh">${l === "o" ? tx.otRow : tx.ntRow}<span>${l === "o" ? tx.otRowS(state.ot) : tx.ntRowS(state.nt)}</span></div><div class="lb"><div class="strip">${strip}</div><div class="books">${bands}${here}</div></div><div class="tags" aria-hidden="true">${tags}</div></div>`;
+    };
+    const here = p.kind === "before" || p.kind === "complete" ? "" : `<i class="hereY" style="--a:${pct(Math.min(p.idx, DAYS - 1) + .5)}"></i>`;
+    let lastM = -1; const ms = [];
+    for (let i = 0; i < DAYS; i++) { const d = dateOf(i); if (d.getMonth() !== lastM) { lastM = d.getMonth(); ms.push(`<span style="--a:${pct(i)}">${esc(fmt(d, { month: "short" }))}</span>`); } }
+    $("chart").innerHTML = `<div class="axisY" aria-hidden="true">${ms.join("")}</div>${lane("o")}${lane("n")}`;
+    showBk();
+    const lg = (l, names) => names.map((n, g) => `<span class="lg"><span class="sw" style="background:${scol(l, g)}"></span>${esc(n)} <span class="num">${(l === "o" ? F.OT : F.NT).filter(b => b[3] === g).reduce((a, b) => a + b[2], 0)}</span></span>`).join("");
+    $("legends").innerHTML = `<div><span class="small">${tx.otLg}</span><div class="items">${lg("o", tx.og)}</div></div><div><span class="small">${tx.ntLg(state.nt)}</span><div class="items">${lg("n", tx.ng)}</div></div>`;
   }
+  function showBk() {
+    const tx = t();
+    if (!bkSel) { $("bkInfo").innerHTML = `<span class="small">${esc(tx.bkHint)}</span>`; return; }
+    const { l, b, s, e } = bkSel, other = [];
+    for (let i = s; i <= e; i++) (l === "o" ? F.ntDay(i, state.nt) : F.otDay(i, state.ot)).forEach(([x]) => { if (!other.includes(x)) other.push(x); });
+    const ol = l === "o" ? "n" : "o", on = other.map(x => bname(ol, x)), w = on.length > 3 ? `${on[0]} … ${on[on.length - 1]}` : on.join(lang === "ar" ? "، " : ", ");
+    $("bkInfo").innerHTML = tx.bkInfo(esc(bname(l, b)), fmtShort(dateOf(s)), fmtShort(dateOf(e)), e - s + 1, (l === "o" ? F.OT : F.NT)[b][2], esc(w));
+  }
+  // Day by day: one river of 52 weeks that scrolls sideways; hidden until asked for (remembered on this device).
+  let dbd = store.get("five-day-plan-dbd") === true, scrollTo = null;
   function renderTabs() {
-    const tx = t(), p = pos();
-    if (tab === null) tab = p.kind === "before" || p.kind === "complete" ? 0 : Math.min(3, Math.floor(Math.min(p.idx, DAYS - 1) / 65));
-    $("tabs").innerHTML = [0, 1, 2, 3].map(q => `<button type="button" class="tab" role="tab" aria-selected="${q === tab}" data-q="${q}">${tx.q(q + 1)}<span class="sub2">${tx.qSub(q * 13 + 1, q * 13 + 13)}</span></button>`).join("");
+    const tx = t();
+    $("dbd").textContent = dbd ? tx.dbdHide : tx.dbdShow; $("dbd").setAttribute("aria-expanded", dbd);
+    $("weeks").hidden = !dbd; $("wPrev").hidden = $("wNext").hidden = !dbd;
+    $("wPrev").textContent = lang === "ar" ? "→" : "←"; $("wNext").textContent = lang === "ar" ? "←" : "→";
+    $("wPrev").setAttribute("aria-label", tx.wPrev); $("wNext").setAttribute("aria-label", tx.wNext);
   }
   function renderWeeks() {
-    const tx = t(), p = pos(), todayIdx = p.kind === "read" ? p.idx : -1;
+    if (!dbd) { $("weeks").innerHTML = ""; return; }
+    const tx = t(), p = pos(), todayIdx = p.kind === "read" ? p.idx : -1, keep = $("weeks").scrollLeft, fresh = !$("weeks").firstChild;
     let h = "";
-    for (let w = tab * 13; w < tab * 13 + 13; w++) {
+    for (let w = 0; w < 52; w++) {
       let n = 0; for (let d = 0; d < 5; d++) if (isDone(w * 5 + d)) n++;
-      const g = F.OT[F.otDay(w * 5, state.ot)[0][0]][3];
-      h += `<div class="panel wk${w === p.w ? " cur" : ""}"><div class="wk-h"><h3><span class="dot" style="background:${GC[g]}"></span> ${tx.weekN(w + 1)}</h3><span class="small">${fmtShort(dateOf(w * 5))} – ${fmtShort(dateOf(w * 5 + 4))} · <span class="num">${n}/5</span></span></div>`;
+      const b = F.otDay(w * 5, state.ot)[0][0];
+      h += `<div class="panel wk${w === p.w ? " cur" : ""}" id="wk-${w}"><div class="wk-h"><h3><span class="dot" style="background:${bcol("o", b)}"></span> ${tx.weekN(w + 1)}</h3><span class="small">${fmtShort(dateOf(w * 5))} – ${fmtShort(dateOf(w * 5 + 4))} · <span class="num">${n}/5</span></span></div>`;
       for (let d = 0; d < 5; d++) {
         const i = w * 5 + d, dn = isDone(i), note = noteOf(i), open = openNotes.has(i), lbl = dayName(i) + " " + fmtShort(dateOf(i));
         h += `<div class="day${dn ? " done" : ""}${i === todayIdx ? " now" : ""}" id="row-${i}"><input type="checkbox" class="chk" id="d-${i}" data-i="${i}"${dn ? " checked" : ""} aria-label="${esc(lbl)}">
@@ -355,13 +453,21 @@
       h += `</div>`;
     }
     $("weeks").innerHTML = h;
+    const target = scrollTo !== null ? scrollTo : fresh ? (p.kind === "before" || p.kind === "complete" ? 0 : Math.max(0, p.w)) : null;
+    scrollTo = null;
+    if (target === null) $("weeks").scrollLeft = keep;
+    else { const el = $("wk-" + target), box = $("weeks"); if (el) box.scrollLeft += el.getBoundingClientRect().left - box.getBoundingClientRect().left; }
   }
+  // Reflections as cards: newest first, a strip in the day's book colours, tap to read all of one.
+  const openRefl = new Set();
   function renderJournal() {
-    const tx = t(), ids = Object.keys(state.days).map(Number).filter(i => noteOf(i).trim()).sort((a, b) => b - a);
+    const tx = t(), ids = Object.keys(state.days).map(Number).filter(i => noteOf(i).trim()).sort((a, b) => b - a), shown = allNotes ? ids : ids.slice(0, 4);
     $("journalH").textContent = tx.journalH(ids.length);
-    $("journal").innerHTML = !ids.length ? `<div class="panel empty">${esc(tx.journalEmpty)}</div>` : ids.map(i => `<article class="panel jr"><div class="jh"><span class="label">${tx.dayOf(i + 1)}</span><span class="small">${fmtShort(dateOf(i))}</span></div>
-      <span class="small">${esc(otP(i))} · ${esc(ntP(i))}</span><p class="jt" dir="auto">${esc(noteOf(i))}</p>
-      <button type="button" class="link" data-go="${i}">${tx.open}</button></article>`).join("");
+    $("showAll").hidden = ids.length <= 4; $("showAll").textContent = allNotes ? tx.showLess : tx.showAll(ids.length);
+    $("journal").innerHTML = !ids.length ? `<div class="panel empty">${esc(tx.journalEmpty)}</div>` : shown.map(i => { const op = openRefl.has(i), long = noteOf(i).length > 180 || noteOf(i).split("\n").length > 3;
+      return `<article class="panel jr${op ? " open" : ""}" style="--c:${bcol("o", F.otDay(i, state.ot)[0][0])};--c2:${bcol("n", F.ntDay(i, state.nt)[0][0])}"><div class="jh"><span class="label">${tx.dayOf(i + 1)}</span><span class="small">${fmtShort(dateOf(i))}</span></div>
+      <span class="jp">${esc(otP(i))} · ${esc(ntP(i))}</span><p class="jt" dir="auto">${esc(noteOf(i))}</p>
+      <div class="jf">${long ? `<button type="button" class="link" data-more="${i}" aria-expanded="${op}">${op ? tx.less : tx.more}</button>` : "<span></span>"}<button type="button" class="link" data-go="${i}">${tx.open}</button></div></article>`; }).join("");
   }
   // ---------- motion (off when the device asks for reduced motion) ----------
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -407,7 +513,7 @@
     const ring = document.querySelector("#v-today:not([hidden]) .ring");
     if ((full || all) && ring) setTimeout(() => burst(ring.getBoundingClientRect(), true), 220);
   }
-  function render() { renderStatic(); renderViews(); renderWelcome(); renderToday(); renderCatch(); renderStats(); renderChart(); renderTabs(); renderWeeks(); renderLater(); renderJournal(); renderSync(); animateRing(); if (entering) { const v = document.querySelector(".view:not([hidden])"); if (v && !calm) { v.classList.remove("enter"); void v.offsetWidth; v.classList.add("enter"); } entering = false; } }
+  function render() { renderStatic(); renderViews(); renderWelcome(); renderToday(); renderCatch(); renderStats(); renderShelves(); renderYearRing(); renderMoments(); renderChart(); renderTabs(); renderWeeks(); renderLater(); renderJournal(); renderSync(); animateRing(); $("momentsB").classList.toggle("fresh", entering); if (entering) { const v = document.querySelector(".view:not([hidden])"); if (v && !calm) { v.classList.remove("enter"); void v.offsetWidth; v.classList.add("enter"); } entering = false; } }
 
   // ---------- events ----------
   const toggle = (i, from) => {
@@ -441,13 +547,18 @@
     const n = e.target.closest(".cnav"); if (n) { calMonth = new Date(calMonth.getFullYear(), calMonth.getMonth() + +n.dataset.m, 1); renderCal(); return; }
     const b = e.target.closest("[data-d]"); if (!b) return;
     openCal(false); $("start").focus();
-    if (b.dataset.d !== state.start) { tab = null; setSettings({ start: b.dataset.d, lag: 0, mode: "", ack: 0 }); render(); }
+    if (b.dataset.d !== state.start) { bkSel = null; setSettings({ start: b.dataset.d, lag: 0, mode: "", ack: 0 }); render(); }
   });
   document.addEventListener("click", e => { if (!$("cal").hidden && !e.target.closest(".datepick")) openCal(false); });
   document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("cal").hidden) { openCal(false); $("start").focus(); } });
-  $("otCtl").addEventListener("click", e => { const b = e.target.closest("button[data-o]"); if (!b || +b.dataset.o === state.ot) return; setSettings({ ot: +b.dataset.o }); render(); });
-  $("ntCtl").addEventListener("click", e => { const b = e.target.closest("button[data-n]"); if (!b || +b.dataset.n === state.nt) return; setSettings({ nt: +b.dataset.n }); render(); });
-  $("tabs").addEventListener("click", e => { const b = e.target.closest(".tab"); if (!b) return; tab = +b.dataset.q; renderTabs(); renderWeeks(); });
+  $("otCtl").addEventListener("click", e => { const b = e.target.closest("button[data-o]"); if (!b || +b.dataset.o === state.ot) return; bkSel = null; setSettings({ ot: +b.dataset.o }); render(); });
+  $("ntCtl").addEventListener("click", e => { const b = e.target.closest("button[data-n]"); if (!b || +b.dataset.n === state.nt) return; bkSel = null; setSettings({ nt: +b.dataset.n }); render(); });
+  $("dbd").onclick = () => { dbd = !dbd; store.set("five-day-plan-dbd", dbd); renderTabs(); renderWeeks(); };
+  const wstep = dir => { const box = $("weeks"), card = box.querySelector(".wk"); if (card) box.scrollBy({ left: dir * (lang === "ar" ? -1 : 1) * (card.offsetWidth + 12), behavior: calm ? "auto" : "smooth" }); };
+  $("wPrev").onclick = () => wstep(-1); $("wNext").onclick = () => wstep(1);
+  $("chart").addEventListener("click", e => { const b = e.target.closest(".bk"); if (!b) return;
+    bkSel = { l: b.dataset.l, b: +b.dataset.b, s: +b.dataset.s, e: +b.dataset.e };
+    $("chart").querySelectorAll(".bk.sel").forEach(x => x.classList.remove("sel")); b.classList.add("sel"); showBk(); });
   $("weeks").addEventListener("change", e => { if (e.target.matches(".chk")) toggle(+e.target.dataset.i, e.target); });
   $("weeks").addEventListener("click", e => {
     const b = e.target.closest(".nbtn"); if (!b) return;
@@ -468,9 +579,11 @@
   });
   ["catch", "later"].forEach(id => $(id).addEventListener("change", e => { if (e.target.matches(".chk")) toggle(+e.target.dataset.i); }));
   $("today").addEventListener("click", e => { const b = e.target.closest("#markToday"); if (b) toggle(+b.dataset.i, b); });
+  $("showAll").onclick = () => { allNotes = !allNotes; renderJournal(); };
   $("journal").addEventListener("click", e => {
+    const m = e.target.closest("[data-more]"); if (m) { const i = +m.dataset.more; openRefl.has(i) ? openRefl.delete(i) : openRefl.add(i); renderJournal(); return; }
     const b = e.target.closest("[data-go]"); if (!b) return;
-    const i = +b.dataset.go; tab = Math.floor(i / 65); openNotes.add(i); view = "plan"; history.replaceState(null, "", "#plan"); render();
+    const i = +b.dataset.go; dbd = true; scrollTo = Math.floor(i / 5); openNotes.add(i); view = "plan"; history.replaceState(null, "", "#plan"); render();
     const row = $("row-" + i); if (row) { row.scrollIntoView({ block: "center" }); const ta = $("n-" + i); if (ta) ta.focus({ preventScroll: true }); }
   });
   // Writing a reflection waits for sign-in too; afterwards the same box is focused again.
@@ -498,7 +611,7 @@
       return;
     }
     clearTimeout(armed); armed = null; b.classList.remove("armed");
-    state = fresh(); tab = null; view = "today"; history.replaceState(null, "", location.pathname); openNotes.clear(); Object.keys(drafts).forEach(k => delete drafts[k]);
+    state = fresh(); bkSel = null; view = "today"; history.replaceState(null, "", location.pathname); openNotes.clear(); Object.keys(drafts).forEach(k => delete drafts[k]);
     store.set(KEY, state); push(true); render(); // also deletes the synced copy
   };
   $("signout").onclick = () => {

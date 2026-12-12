@@ -29,3 +29,15 @@
 ## Settings
 - Old Testament per year: once or twice (`ot`, old saves read as once). Twice = each half-year reads the whole OT (7–8 chapters a day).
 - Day 1 picker is built in: weeks start on Sunday, only Sundays can be picked, shown as "Sun, 3 Jan, 2027".
+
+## My journey (two tabs)
+- Tabs are Plan · My journey. My journey holds today's reading, then progress, then reflections, in one scroll. Old `#journal` links land here.
+- Progress shows chapters read (of the year's total) and books finished, never days "behind". `F.journey(days, ot, nt)` works it out: a book counts as finished once every chapter of it was ticked.
+- Bookshelf: Old and New Testament shelves, one spine per book sized by chapters, filled by what's read, outlined on the current book.
+- Your year: a ring of 52 weeks, lit in the colour of each week's Old Testament book and taller the more days read; a dot marks this week. Mirrors in Arabic.
+- Moments: big cards with confetti for books finished, streaks of 3+, full weeks, halfway, a Testament and the whole plan; outlined cards for what's next. Confetti falls only when the tab opens, never with reduced motion.
+- Reflections: cards with a strip in the day's book colours, newest four first, "Read more" for long ones, "Show all".
+
+## Plan tab: year at a glance and day by day
+- The year at a glance is a river of books: a thin strip of sections (Law, History…) over one band per book, as long as the days spent in it. Across on wide screens (names inside when they fit, otherwise angled underneath), down the page on phones (container query). Tapping a book says when it's read and what's read alongside.
+- Day by day is hidden until "Show day by day" (remembered on the device), then all 52 weeks sit in one sideways river that opens on this week, with arrows on wide screens. "Open in plan" from a reflection opens it at that week.

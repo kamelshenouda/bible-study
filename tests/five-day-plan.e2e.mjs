@@ -39,6 +39,7 @@ const GSI = `window.google={accounts:{id:{initialize(o){this.cb=o.callback},prom
 const step = n => console.log("✓", n), expect = (c, m) => { if (!c) throw new Error("FAILED: " + m); };
 const saved = () => JSON.parse(db.get("five-day-plan:111") || "null");
 const browser = await chromium.launch(), errors = [];
+let dbdOn = false; // after the laptop checks the switch, other devices open with day by day shown
 async function device(opts, auto) {
   const ctx = await browser.newContext(opts);
   await ctx.route("https://accounts.google.com/gsi/client", r => r.fulfill({ contentType: "text/javascript", body: GSI }));
@@ -46,6 +47,7 @@ async function device(opts, auto) {
   const p = await ctx.newPage();
   p.on("pageerror", e => errors.push(e.message));
   if (auto) await p.addInitScript(() => { window.__auto = true; });
+  if (dbdOn) await p.addInitScript(() => { if (localStorage.getItem("five-day-plan-dbd") === null) localStorage.setItem("five-day-plan-dbd", "true"); });
   await p.goto(base);
   return p;
 }
@@ -86,7 +88,7 @@ try {
   expect((await txt(laptop, "h1")).includes("twice"), "NT twice title");
   await laptop.click("#begin");
   expect(await laptop.isVisible("#v-today") && await laptop.isVisible("#tabbar") && !(await laptop.isVisible("#gate")), "Begin opens Today without sign-in");
-  expect((await laptop.locator("#tabbar button").allInnerTexts()).join(",") === "Plan,Today,Journal", "tab order");
+  expect((await laptop.locator("#tabbar button").allInnerTexts()).join(",") === "Plan,My journey", "tab order");
   expect((await laptop.locator("#today .pass .t").nth(1).innerText()) === F.passage(F.ntDay(cur, 2), F.NT, "en"), "today's NT for k=2");
   expect((await laptop.locator("#today .pass .t").nth(0).innerText()) === F.passage(F.otDay(cur), F.OT, "en"), "today's OT");
   expect(saved() === null, "nothing sent before sign-in");
@@ -95,7 +97,21 @@ try {
   expect(await laptop.isVisible("#v-plan") && await laptop.isVisible("#hero") && await laptop.isVisible("#kf") && await laptop.isVisible("#week") && await laptop.isVisible("#setup") && !(await laptop.isVisible("#begin")) && await laptop.isVisible("#chart") && await laptop.isVisible("#reset"), "Plan view keeps intro, setup and year");
   expect(new URL(laptop.url()).hash === "#plan", "plan in URL");
   expect(await laptop.evaluate(() => document.querySelector("#v-plan > *").id) === "setup", "settings sit at the top of Plan");
-  step("tabs read Plan · Today · Journal; Plan keeps the intro, key numbers, weekly rhythm, settings and year chart; #plan in the URL");
+  { // year at a glance: every book is a band; tapping one says when. Day by day is hidden until asked for, then one sideways river.
+    const bands = await laptop.locator("#chart .bk").count(), ot = await laptop.locator('#chart .bk[data-l="o"]').count();
+    await laptop.click('#chart .bk[data-l="o"][data-b="0"]');
+    const info = await txt(laptop, "bkInfo"), gEnd = [...Array(260).keys()].filter(i => F.otDay(i).some(([b]) => b === 0)).pop();
+    expect(ot === 39 && bands >= 39 + 27 && info.startsWith("Genesis") && info.includes((gEnd + 1) + " reading days") && info.includes("50 chapters") && info.includes("alongside Matthew"), "book river " + JSON.stringify({ bands, ot, info }));
+    expect(!(await laptop.isVisible("#weeks")) && (await laptop.getAttribute("#dbd", "aria-expanded")) === "false" && (await laptop.textContent("#dbd")) === "Show day by day", "day by day hidden at first");
+    await laptop.click("#dbd");
+    const r = await laptop.evaluate(() => { const w = document.getElementById("weeks"); return { cards: w.querySelectorAll(".wk").length, wide: w.scrollWidth > w.clientWidth * 5, rowsY: new Set([...w.querySelectorAll(".wk")].map(x => Math.round(x.getBoundingClientRect().top))).size }; });
+    expect(r.cards === 52 && r.wide && r.rowsY === 1, "weeks river " + JSON.stringify(r));
+    const x0 = await laptop.evaluate(() => document.getElementById("weeks").scrollLeft); await laptop.click("#wNext"); await laptop.waitForTimeout(300);
+    expect(await laptop.evaluate(() => document.getElementById("weeks").scrollLeft) > x0, "next arrow scrolls to later weeks");
+    dbdOn = true;
+    step(`year at a glance: ${bands} book bands; tapping Genesis says "${info.slice(0, 60)}…"; day by day opens on request as one row of 52 weeks that scrolls sideways`);
+  }
+  step("tabs read Plan · My journey; Plan keeps the intro, key numbers, weekly rhythm, settings and year chart; #plan in the URL");
   await laptop.click("#d-0");
   expect(await laptop.isVisible("#gate") && !(await laptop.isChecked("#d-0")) && saved() === null, "tick opens sign-in box, nothing ticked");
   await laptop.click("#gateClose"); await laptop.click('#tabbar [data-v="today"]'); await laptop.click("#todayNote");
@@ -109,18 +125,17 @@ try {
   await laptop.locator("#n-0").blur(); await laptop.waitForTimeout(400);
   let s = saved();
   expect(s.start === sun && s.nt === 2 && s.on === true && s.days[0].done && s.days[0].note === "Light in the beginning", "uploaded: " + JSON.stringify(s));
-  await laptop.click('#tabbar [data-v="journal"]');
-  expect((await txt(laptop, "journalH")) === "1 reflection" && await laptop.isVisible("#v-journal"), "journal shows note");
-  step("tick and reflection saved to the account (plan begun) and shown in the Journal tab");
   await laptop.click('#tabbar [data-v="today"]');
-  { // only encouraging numbers: days, chapters, this week, finish line. Never "behind".
-    const due = Math.min(p.idx, 260), miss = due > 0 ? due - 1 : 0;
-    const fin = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short" }).format(F.dateOf(sun, 259 + miss));
-    const wk = Math.max(0, p.w) === 0 ? 1 : 0;
-    const st = await laptop.locator("#stats .v").allInnerTexts();
-    expect(st[0] === "1" && st[1] === String(F.otDay(0).length + 2) && st[2] === wk + " of 5" && st[3] === fin, "stats " + JSON.stringify(st) + " want finish " + fin);
+  expect((await txt(laptop, "journalH")) === "1 reflection" && await laptop.isVisible("#journal .jr") && (await txt(laptop, "journal")).includes("Light in the beginning"), "My journey shows the note as a card");
+  step("tick and reflection saved to the account (plan begun) and shown under Reflections in My journey");
+  { // only encouraging numbers: chapters read and books finished. Never "behind".
+    const st = await laptop.locator("#stats .v").allInnerTexts(), want = String(F.otDay(0).length + 2);
+    expect(st[0] === want && st[1] === "0" && (await txt(laptop, "stats")).includes("of " + (929 + 520)), "stats " + JSON.stringify(st));
     expect(!/behind/i.test(await laptop.locator("body").innerText()), "no 'behind' anywhere");
-    step(`stats: 1 day · ${st[1]} chapters · ${st[2]} this week · finish line ${fin}; no "behind"`);
+    const g = await laptop.evaluate(() => { const s = document.querySelector('#shelves .sp'); return { f: s.style.getPropertyValue("--f"), shelves: document.querySelectorAll("#shelves .shelf").length, spines: document.querySelectorAll("#shelves .sp").length,
+      lit: [...document.querySelectorAll("#yearRing path")].filter(x => x.getAttribute("fill") !== "var(--field)").length, weeks: document.querySelectorAll("#yearRing path").length }; });
+    expect(g.shelves === 2 && g.spines === 66 && g.f === (100 * F.otDay(0).length / 50).toFixed(1) + "%" && g.weeks === 52 && g.lit === 1, "bookshelf and year ring " + JSON.stringify(g));
+    step(`My journey: ${st[0]} chapters · 0 books; two shelves (66 spines, Genesis ${g.f} read); year ring 52 weeks, 1 lit; no "behind"`);
   }
   await laptop.screenshot({ path: shots + "/fd-en-dark.png", fullPage: true });
 
@@ -233,12 +248,13 @@ try {
       step("Today shows the streak: " + (await txt(m, "streak")));
     }
     await m.waitForTimeout(1200);
-    expect((await m.locator("#stats .v").first().innerText()) === "5", "stats settle at 5");
+    expect((await m.locator("#stats .v").first().innerText()) === String([0, 1, 2, 3, 4].reduce((a, i) => a + F.otDay(i).length + F.ntDay(i, 4).length, 0)), "chapters count up and settle");
+    expect((await txt(m, "moments")).includes("1 week") && await m.locator("#moments .mm:not(.lock) .cf i").count() > 0, "a full week becomes a festive moment");
     await m.screenshot({ path: shots + "/fd-motion.png" });
-    await m.click("#lang"); await m.click('#tabbar [data-v="journal"]'); await m.waitForTimeout(700);
-    const pill = await m.evaluate(() => { const bar = document.getElementById("tabbar"), b = bar.querySelector('[data-v="journal"]').getBoundingClientRect(), r = bar.getBoundingClientRect();
+    await m.click("#lang"); await m.waitForTimeout(700);
+    const pill = await m.evaluate(() => { const bar = document.getElementById("tabbar"), b = bar.querySelector('[data-v="today"]').getBoundingClientRect(), r = bar.getBoundingClientRect();
       return { btnLeft: b.left - r.left, w: r.width }; });
-    expect(pill.btnLeft < pill.w / 3, "Arabic: Journal tab sits on the left");
+    expect(pill.btnLeft < pill.w / 3, "Arabic: My journey tab sits on the left");
     await m.screenshot({ path: shots + "/fd-motion-ar.png", clip: { x: 0, y: 60, width: 1200, height: 90 } });
     step("motion: a tick bursts and cheers (\"Day 4 read.\"), five in a week gets \"Five for five!\", the tab pill slides, the ring counts to 5");
     const still = await device({ viewport: { width: 1200, height: 900 }, reducedMotion: "reduce" }, true);
