@@ -16,7 +16,7 @@
       lede: (o, k) => `One year, five days a week. Each reading day has ${otRange(o)} Old Testament chapters and ${k} New Testament chapter${k > 1 ? "s" : ""}. Friday and Saturday stay free for rest or catching up.`,
       startL: "Day 1 (always a Sunday)", ntL: "New Testament per year", ntOpt: { 1: "Once", 2: "Twice", 4: "4 times" }, otL: "Old Testament per year", otOpt: { 1: "Once", 2: "Twice" },
       kf: (o, k) => [["Reading days", "260", "52 weeks × 5 days"], ["Chapters a day", chRange(o, k), `${otRange(o)} OT + ${k} NT`], ["New Testament", `${52 / k} weeks`, k === 1 ? "for one full reading" : `per full reading, ${k} a year`], ["Time a day", `~${mins(o, k)} min`, "at about 4 min a chapter"]],
-      todayL: "Today", weekL: "Your week", yearL: "The year at a glance", planL: "Day-by-day plan", planH: "52 weeks, 260 readings", dbdShow: "Show day by day", dbdHide: "Hide day by day", wPrev: "Earlier weeks", wNext: "Later weeks", bkHint: "Tap a book to see when you'll read it.", bkInfo: (b, a, z, n, c, w) => `<b>${b}</b> ${a} – ${z} · ${n === 1 ? "1 reading day" : n + " reading days"} · ${c} chapters${w ? ` · alongside ${w}` : ""}`,
+      todayL: "Today", weekL: "Your week", yearL: "The year at a glance", planL: "Day-by-day plan", planH: "Every day, ready to tick", dbdShow: "Show every day", dbdHide: "Hide every day", logMany: "Read ahead or catching up? Tick many days at once", catchGo: "Tick them all", wkAll: "Tick all 5", bulkDone: n => n === 1 ? "1 day ticked." : `${n} days ticked.`, rowHint: "Tap any day to tick it. Tap again to untick.", wPrev: "Earlier weeks", wNext: "Later weeks", bkHint: "Tap a book to see when you'll read it.", bkInfo: (b, a, z, n, c, w) => `<b>${b}</b> ${a} – ${z} · ${n === 1 ? "1 reading day" : n + " reading days"} · ${c} chapters${w ? ` · alongside ${w}` : ""}`,
       lgOT: o => `Old Testament: ${otRange(o)} chapters`, lgNT: k => `New Testament: ${k} chapter${k > 1 ? "s" : ""}`,
       days: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"], read: "Read", rest: "Rest or catch up",
       dayOf: n => `Day ${n} of 260`, weekN: w => `Week ${w}`, readOf: n => `of ${n} read`, ot: "Old Testament", nt: "New Testament", ntRound: (r, k) => `New Testament: time ${r} of ${k} through`, otRound: (r, k) => `Old Testament: time ${r} of ${k} through`, weekOf: w => `Week ${w} of 52`, soonTick: d => `You can tick your first reading on ${d}. Until then, read ahead and get ready.`, wkKey: "Tap any day to mark it read, tap again to undo. Use the arrows for other weeks.", backNow: "This week",
@@ -68,7 +68,7 @@
       lede: (o, k) => `سنة كاملة، خمس أيام في الأسبوع. كل يوم قراءة فيه ${otRange(o)} أصحاحات من العهد القديم و${arCh(k)} من العهد الجديد. الجمعة والسبت للراحة أو تعوّض اللي فاتك.`,
       startL: "أول يوم (لازم يكون حد)", ntL: "العهد الجديد في السنة", ntOpt: { 1: "مرة", 2: "مرتين", 4: "4 مرات" }, otL: "العهد القديم في السنة", otOpt: { 1: "مرة", 2: "مرتين" },
       kf: (o, k) => [["أيام القراءة", "260", "52 أسبوع × 5 أيام"], ["أصحاحات في اليوم", chRange(o, k), `${otRange(o)} قديم + ${k} جديد`], ["العهد الجديد", `${52 / k} أسبوع`, k === 1 ? "علشان تقراه مرة كاملة" : `للمرة الواحدة، ${k === 2 ? "مرتين" : "4 مرات"} في السنة`], ["الوقت في اليوم", `~${mins(o, k)} دقيقة`, "حوالي 4 دقايق للأصحاح"]],
-      todayL: "النهارده", weekL: "أسبوعك", yearL: "السنة كلها في نظرة", planL: "الخطة يوم بيوم", planH: "52 أسبوع، 260 قراءة", dbdShow: "اعرض الخطة يوم بيوم", dbdHide: "اخفي الخطة يوم بيوم", wPrev: "الأسابيع اللي فاتت", wNext: "الأسابيع الجاية", bkHint: "دوس على أي سفر علشان تعرف هتقراه إمتى.", bkInfo: (b, a, z, n, c, w) => `<b>${b}</b> ${a} – ${z} · ${n === 1 ? "يوم قراءة واحد" : n + " أيام قراءة"} · ${c} أصحاح${w ? ` · ومعاه ${w}` : ""}`,
+      todayL: "النهارده", weekL: "أسبوعك", yearL: "السنة كلها في نظرة", planL: "الخطة يوم بيوم", planH: "كل يوم، جاهز تعلّم عليه", dbdShow: "اعرض كل الأيام", dbdHide: "اخفي كل الأيام", logMany: "قريت قدام أو بتلحق؟ علّم على أيام كتير مرة واحدة", catchGo: "علّم عليهم كلهم", wkAll: "علّم على الخمسة", bulkDone: n => n === 1 ? "اتعلّم على يوم واحد." : `اتعلّم على ${n} أيام.`, rowHint: "دوس على أي يوم علشان تعلّم عليه، ودوس تاني علشان تشيل العلامة.", wPrev: "الأسابيع اللي فاتت", wNext: "الأسابيع الجاية", bkHint: "دوس على أي سفر علشان تعرف هتقراه إمتى.", bkInfo: (b, a, z, n, c, w) => `<b>${b}</b> ${a} – ${z} · ${n === 1 ? "يوم قراءة واحد" : n + " أيام قراءة"} · ${c} أصحاح${w ? ` · ومعاه ${w}` : ""}`,
       lgOT: o => `العهد القديم: ${otRange(o)} أصحاحات`, lgNT: k => `العهد الجديد: ${arCh(k)}`,
       days: ["الحد", "الاتنين", "التلات", "الأربع", "الخميس", "الجمعة", "السبت"], read: "قراءة", rest: "راحة أو تعويض",
       dayOf: n => `يوم ${n} من 260`, weekN: w => `أسبوع ${w}`, readOf: n => `من ${n}`, ot: "العهد القديم", nt: "العهد الجديد", ntRound: (r, k) => `العهد الجديد: المرة ${r} من ${k}`, otRound: (r, k) => `العهد القديم: المرة ${r} من ${k}`, weekOf: w => `أسبوع ${w} من 52`, soonTick: d => `تقدر تعلّم أول قراءة يوم ${d}. لحد ساعتها اقرا واستعد.`, wkKey: "دوس على أي يوم علشان تعلّمه إنه اتقرا، ودوس تاني علشان تلغي. استخدم الأسهم للأسابيع التانية.", backNow: "الأسبوع ده",
@@ -338,7 +338,7 @@
       <p class="pills where"><span class="pill">${tx.dayOf(i + 1)}</span><span class="pill">${tx.weekOf(w + 1)}</span>${state.ot > 1 ? `<span class="pill">${tx.otRound(oround, state.ot)}</span>` : ""}${state.nt > 1 ? `<span class="pill">${tx.ntRound(round, state.nt)}</span>` : ""}</p>
       <div class="passages"><div class="pass"><span class="label ot-l">${tx.ot}</span><span class="t">${esc(otP(i))}</span></div>
       <div class="pass"><span class="label nt-l">${tx.nt}</span><span class="t">${esc(ntP(i))}</span></div></div>
-      ${`<div><button type="button" class="solid${dn ? " done" : ""}" id="markToday" data-i="${i}" aria-pressed="${dn}">${dn ? tx.unmark : tx.mark}</button></div>`}
+      ${`<div class="mt-row"><button type="button" class="solid${dn ? " done" : ""}" id="markToday" data-i="${i}" aria-pressed="${dn}">${dn ? tx.unmark : tx.mark}</button><button type="button" class="link logmany" id="logMany">${esc(tx.logMany)} →</button></div>`}
       <div><label class="label" for="todayNote">${tx.reflection(i + 1)}</label>${editor(i, "todayNote")}</div></div>`;
   }
   // ---------- My journey: chapters and books, the bookshelf, the year ring, moments ----------
@@ -473,22 +473,24 @@
     $("bkInfo").innerHTML = tx.bkInfo(esc(bname(l, b)), fmtShort(dateOf(s)), fmtShort(dateOf(e)), e - s + 1, (l === "o" ? F.OT : F.NT)[b][2], esc(w));
   }
   // Day by day: one river of 52 weeks that scrolls sideways; hidden until asked for (remembered on this device).
-  let dbd = store.get("five-day-plan-dbd") === true, scrollTo = null;
+  let dbd = store.get("five-day-plan-dbd") !== false, scrollTo = null;
   function renderTabs() {
     const tx = t();
     $("dbd").textContent = dbd ? tx.dbdHide : tx.dbdShow; $("dbd").setAttribute("aria-expanded", dbd);
-    $("weeks").hidden = !dbd; $("wPrev").hidden = $("wNext").hidden = !dbd;
+    $("weeks").hidden = $("logBar").hidden = !dbd; $("wPrev").hidden = $("wNext").hidden = !dbd;
     $("wPrev").textContent = lang === "ar" ? "→" : "←"; $("wNext").textContent = lang === "ar" ? "←" : "→";
     $("wPrev").setAttribute("aria-label", tx.wPrev); $("wNext").setAttribute("aria-label", tx.wNext);
   }
   function renderWeeks() {
     if (!dbd) { $("weeks").innerHTML = ""; return; }
     const tx = t(), p = pos(), todayIdx = p.kind === "read" ? p.idx : -1, keep = $("weeks").scrollLeft, fresh = !$("weeks").firstChild;
+    const behind = [], due = p.kind === "before" ? 0 : Math.min(p.idx + (p.kind === "read" ? 1 : 0), DAYS); for (let j = 0; j < due; j++) if (!isDone(j)) behind.push(j);
+    $("logBar").innerHTML = `<span class="small">${esc(tx.rowHint)}</span>${behind.length ? `<span class="lb-catch"><span>${esc(tx.catchN(behind.length))}</span><button type="button" class="solid" id="catchAll" data-js="${behind.join(",")}">${esc(tx.catchGo)} ✓</button></span>` : ""}`;
     let h = "";
     for (let w = 0; w < 52; w++) {
       let n = 0; for (let d = 0; d < 5; d++) if (isDone(w * 5 + d)) n++;
       const b = F.otDay(w * 5, state.ot)[0][0];
-      h += `<div class="panel wk${w === p.w ? " cur" : ""}" id="wk-${w}"><div class="wk-h"><h3><span class="dot" style="background:${bcol("o", b)}"></span> ${tx.weekN(w + 1)}</h3><span class="small">${fmtShort(dateOf(w * 5))} – ${fmtShort(dateOf(w * 5 + 4))} · <span class="num">${n}/5</span></span></div>`;
+      h += `<div class="panel wk${w === p.w ? " cur" : ""}" id="wk-${w}"><div class="wk-h"><h3><span class="dot" style="background:${bcol("o", b)}"></span> ${tx.weekN(w + 1)}</h3><span class="small">${fmtShort(dateOf(w * 5))} – ${fmtShort(dateOf(w * 5 + 4))} · <span class="num">${n}/5</span></span></div>${n < 5 ? `<button type="button" class="link wkall" data-js="${[0,1,2,3,4].map(d => w * 5 + d).join(",")}">${esc(tx.wkAll)}</button>` : ""}`;
       for (let d = 0; d < 5; d++) {
         const i = w * 5 + d, dn = isDone(i), note = noteOf(i), open = openNotes.has(i), lbl = dayName(i) + " " + fmtShort(dateOf(i));
         h += `<div class="day${dn ? " done" : ""}${i === todayIdx ? " now" : ""}" id="row-${i}"><input type="checkbox" class="chk" id="d-${i}" data-i="${i}"${dn ? " checked" : ""} aria-label="${esc(lbl)}">
@@ -630,6 +632,20 @@
   $("chart").addEventListener("click", e => { const b = e.target.closest(".bk"); if (!b) return;
     bkSel = { l: b.dataset.l, b: +b.dataset.b, s: +b.dataset.s, e: +b.dataset.e };
     $("chart").querySelectorAll(".bk.sel").forEach(x => x.classList.remove("sel")); b.classList.add("sel"); showBk(); });
+  const tickMany = (js, from) => {
+    if (needSignIn(() => tickMany(js, from))) { render(); return; }
+    const todo = js.filter(j => !isDone(j)); if (!todo.length) return;
+    const rect = from && from.getBoundingClientRect ? from.getBoundingClientRect() : null;
+    todo.forEach(j => setDay(j, true, noteOf(j))); render();
+    todo.forEach(j => document.querySelectorAll(`.chk[data-i="${j}"], .dd[data-j="${j}"]`).forEach(e => e.classList.add("new")));
+    celebrate(todo[todo.length - 1], rect); toast(t().bulkDone(todo.length));
+  };
+  $("logBar").addEventListener("click", e => { const b = e.target.closest("#catchAll"); if (b) tickMany(b.dataset.js.split(",").map(Number), b); });
+  $("weeks").addEventListener("click", e => {
+    const b = e.target.closest(".wkall"); if (b) { tickMany(b.dataset.js.split(",").map(Number), b); return; }
+    if (e.target.closest(".chk, label, a, button, textarea")) return;
+    const r = e.target.closest(".day"); if (r) { const c = r.querySelector(".chk"); toggle(+c.dataset.i, c); }
+  });
   $("weeks").addEventListener("change", e => { if (e.target.matches(".chk")) toggle(+e.target.dataset.i, e.target); });
   const go = v => { entering = true; view = v; history.replaceState(null, "", v === "today" ? location.pathname : "#" + v); flash = ""; render(); window.scrollTo(0, 0); };
   $("tabbar").addEventListener("click", e => { const b = e.target.closest("button[data-v]"); if (b) go(b.dataset.v); });
@@ -643,7 +659,7 @@
     flash = "fresh"; render();
   });
   ["catch", "later"].forEach(id => $(id).addEventListener("change", e => { if (e.target.matches(".chk")) toggle(+e.target.dataset.i); }));
-  $("today").addEventListener("click", e => { const b = e.target.closest("#markToday"); if (b) { toggle(+b.dataset.i, b); return; } const d = e.target.closest(".dd[data-j]"); if (d) { toggle(+d.dataset.j, d); return; } const k = e.target.closest(".wkb[data-wk]"); if (k) { wkOff = +k.dataset.wk === 0 ? 0 : wkOff + +k.dataset.wk; renderToday(); } });
+  $("today").addEventListener("click", e => { const b = e.target.closest("#markToday"); if (b) { toggle(+b.dataset.i, b); return; } const d = e.target.closest(".dd[data-j]"); if (d) { toggle(+d.dataset.j, d); return; } if (e.target.closest("#logMany")) { dbd = true; store.set("five-day-plan-dbd", true); scrollTo = Math.max(0, Math.min(51, pos().w || 0)); view = "plan"; history.replaceState(null, "", "#plan"); render(); $("logBar").scrollIntoView({ block: "start", behavior: calm ? "auto" : "smooth" }); return; } const k = e.target.closest(".wkb[data-wk]"); if (k) { wkOff = +k.dataset.wk === 0 ? 0 : wkOff + +k.dataset.wk; renderToday(); } });
   $("showAll").onclick = () => { allNotes = !allNotes; renderJournal(); };
   $("journal").addEventListener("click", e => {
     const m = e.target.closest("[data-more]"); if (m) { const i = +m.dataset.more; openRefl.has(i) ? openRefl.delete(i) : openRefl.add(i); renderJournal(); return; }

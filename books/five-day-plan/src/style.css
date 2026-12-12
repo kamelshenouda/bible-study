@@ -491,3 +491,11 @@ button.dd:not([disabled]):hover{transform:scale(1.25)}
 .wkb:hover:not([disabled]){border-color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent)}
 .wkb[disabled]{opacity:.35;cursor:default}
 .day-chip.on .dc{font-size:14px}
+
+/* Tick many days at once */
+.day{cursor:pointer}.day:hover{background:var(--now);border-radius:4px}
+.logbar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;margin:0 0 12px}
+.lb-catch{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;font-size:14px}
+.wkall{font-size:13px;margin:6px 0 2px}
+.mt-row{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+.logmany{font-size:14px;text-align:start}
