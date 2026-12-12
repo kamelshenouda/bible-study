@@ -36,18 +36,22 @@
   const fromIso = s => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || ""); if (!m) return null; const d = new Date(+m[1], +m[2] - 1, +m[3]); return iso(d) === s ? d : null; };
   const addDays = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
   const nextSunday = d => addDays(d, (7 - d.getDay()) % 7);
-  const dateOf = (start, i) => addDays(fromIso(start), Math.floor(i / 5) * 7 + (i % 5));
+  // lag = reading days the plan was shifted later ("keep going" after a break).
+  const dateOf = (start, i, lag) => { const j = i + (lag || 0); return addDays(fromIso(start), Math.floor(j / 5) * 7 + (j % 5)); };
   // Where today falls: before the plan, a reading day, a rest day (Fri/Sat, pointing at the next reading), or done.
-  function position(start, today) {
+  function position(start, today, lag) {
     const diff = Math.round((new Date(today.getFullYear(), today.getMonth(), today.getDate()) - fromIso(start)) / 86400000);
     if (diff < 0) return { kind: "before", idx: 0, w: -1 };
-    const w = Math.floor(diff / 7), dow = diff % 7;
-    if (w >= WEEKS) return { kind: "complete", idx: DAYS, w: -1 };
-    if (dow <= 4) return { kind: "read", idx: w * 5 + dow, w };
-    return { kind: "rest", idx: (w + 1) * 5, w };
+    const dow = diff % 7, cal = Math.floor(diff / 7) * 5 + Math.min(dow, 5);
+    const idx = Math.max(0, cal - (lag || 0)), kind = dow <= 4 && cal >= (lag || 0) ? "read" : "rest";
+    if (idx >= DAYS) return { kind: "complete", idx: DAYS, w: -1 };
+    return { kind, idx, w: Math.floor(Math.max(0, kind === "rest" ? idx - 1 : idx) / 5) };
   }
 
-  // state = { start: Sunday ISO, nt: 1|2|4, st: settings time, days: { "i": { done, note, t } } }
+  // state = { start: Sunday ISO, nt: 1|2|4, on: plan begun, lag: reading days shifted, mode: ""|"today"|"spread",
+  //           ack: missed readings already answered, st: settings time, days: { "i": { done, note, t } } }
+  const MODES = ["", "today", "spread"];
+  const int = (v, max) => Number.isInteger(v) && v >= 0 ? Math.min(v, max) : 0;
   function cleanState(s) {
     if (!s || typeof s !== "object") return null;
     const d = fromIso(s.start);
@@ -60,7 +64,9 @@
       const t = Number.isFinite(v.t) && v.t >= 0 ? v.t : 0;
       if (done || note || t) days[i] = { done, note, t };
     }
-    return { start: s.start, nt: s.nt, st: Number.isFinite(s.st) && s.st >= 0 ? s.st : 0, days };
+    const on = s.on === true || (s.on === undefined && Object.keys(days).length > 0);
+    return { start: s.start, nt: s.nt, on, lag: int(s.lag, 5000), mode: MODES.includes(s.mode) ? s.mode : "", ack: int(s.ack, DAYS),
+      st: Number.isFinite(s.st) && s.st >= 0 ? s.st : 0, days };
   }
   // Two copies of one person's plan: newer settings win; each day keeps whichever side changed it last.
   // An untick or a deleted note keeps its time stamp (empty entry), so it isn't undone by the other device.
@@ -69,7 +75,7 @@
     if (!a || !b) return a || b;
     const s = b.st > a.st ? b : a, days = { ...a.days };
     for (const k of Object.keys(b.days)) if (!days[k] || b.days[k].t > days[k].t) days[k] = b.days[k];
-    return cleanState({ start: s.start, nt: s.nt, st: s.st, days });
+    return cleanState({ start: s.start, nt: s.nt, on: s.on, lag: s.lag, mode: s.mode, ack: s.ack, st: s.st, days });
   }
 
   return { OT, NT, DAYS, WEEKS, NT_OPTS, NOTE_MAX, OT_CH, NT_CH, otDay, ntDay, passage, iso, fromIso, addDays, nextSunday, dateOf, position, cleanState, mergeState };

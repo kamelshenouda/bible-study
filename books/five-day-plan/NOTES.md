@@ -4,3 +4,15 @@
 - Saved on the device (localStorage `five-day-plan-v1`): `{start, nt, st, days: {i: {done, note, t}}}`.
 - Sync: Google sign-in, API `api/five-day-plan.js`, Redis key `five-day-plan:<sub>`. Merge: newer settings win (`st`); each day keeps its latest change (`t`), so unticks and deleted notes aren't undone by another device.
 - Ported from the claude.ai artifact "Five-Day Bible Plan". Progress saved inside that artifact can't move here automatically (different storage).
+
+## Views and getting back on track
+- First visit shows **Explore** (what the plan is, the year chart, setup with "Begin my plan"). Settings never need sign-in.
+- Once begun (`on: true`) the page is **Today · Plan · Journal** (tab bar: top on desktop, bottom on phones; `#plan` / `#journal` in the URL).
+  Plan holds "Your plan" (change start or NT pace any time), Read later, the year chart and every day.
+- Tracking only shows what's done (days, chapters, this week, finish line). No "behind".
+- Missed readings show as a gentle catch-up card; on rest days the oldest two can be ticked there.
+- After 10+ missed, "Welcome back" offers three choices (shown again only if 10 more pile up; `ack`):
+  - Keep going: `lag` shifts the plan later so the first unread reading is today.
+  - Join today: `mode: "today"`, missed readings wait in Plan → Read later.
+  - Spread it out: `mode: "spread"`, one extra reading a day (two on rest days).
+- Changing the start date resets `lag`, `mode` and `ack`. All of these are settings and sync via `st`.

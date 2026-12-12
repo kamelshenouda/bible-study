@@ -87,3 +87,19 @@ test("API: own key, cleaned, refuses other apps, deletes", async () => {
   assert.equal((await call(handler, "DELETE", "alice")).statusCode, 204);
   assert.equal(db.size, 0);
 });
+
+test("lag shifts the plan; new settings fields are cleaned and merged", () => {
+  const start = "2026-01-04"; // a Sunday
+  const wed3 = new Date(2026, 0, 21); // week 3, Wednesday → calendar day 13
+  assert.deepEqual(F.position(start, wed3), { kind: "read", idx: 13, w: 2 });
+  assert.deepEqual(F.position(start, wed3, 13), { kind: "read", idx: 0, w: 0 });
+  assert.equal(F.iso(F.dateOf(start, 0, 13)), "2026-01-21");
+  assert.equal(F.position(start, new Date(2026, 0, 24), 0).kind, "rest");
+  assert.equal(F.position(start, new Date(2027, 0, 10), 6).idx, 259); // week 53: day 260, thanks to the lag
+  assert.equal(F.position(start, new Date(2027, 0, 10), 0).kind, "complete");
+  const c = F.cleanState({ start, nt: 1, lag: -3, mode: "x", ack: 9999, days: {} });
+  assert.deepEqual([c.on, c.lag, c.mode, c.ack], [false, 0, "", 260]);
+  assert.equal(F.cleanState({ start, nt: 1, days: { 0: { done: true, t: 1 } } }).on, true); // older saves count as begun
+  const m = F.mergeState({ start, nt: 1, on: true, lag: 4, mode: "spread", ack: 12, st: 5, days: {} }, { start, nt: 1, on: true, st: 2, days: {} });
+  assert.deepEqual([m.lag, m.mode, m.ack], [4, "spread", 12]);
+});

@@ -56,55 +56,71 @@ try {
   // Day 1 = the Sunday of this week, so today is a reading day (Sun–Thu) or a rest day (Fri/Sat).
   const now = new Date(), sun = F.iso(F.addDays(now, -now.getDay())), p = F.position(sun, now), cur = Math.min(p.idx, 259);
   const laptop = await device({ viewport: { width: 1200, height: 900 }, reducedMotion: "reduce" });
+  expect(await laptop.isVisible("#v-explore") && !(await laptop.isVisible("#tabbar")) && await laptop.isVisible("#setup #begin"), "first visit shows Explore with setup");
   await laptop.fill("#start", F.iso(F.addDays(now, -now.getDay() + 1))); // a Monday
   expect(!(await laptop.isVisible("#gate")) && await laptop.inputValue("#start") === F.iso(F.addDays(now, -now.getDay() + 7)) && await laptop.isVisible("#snap"), "Monday start snaps to next Sunday, no sign-in");
-  step("signed out: settings can be explored freely; a Monday start moves to the next Sunday, with a note");
+  step("first visit: Explore with setup; a Monday start moves to the next Sunday, no sign-in");
   await laptop.fill("#start", sun);
   await laptop.click('#ntCtl button[data-n="2"]');
   expect((await txt(laptop, "h1")).includes("twice"), "NT twice title");
+  await laptop.click("#begin");
+  expect(await laptop.isVisible("#v-today") && await laptop.isVisible("#tabbar") && !(await laptop.isVisible("#hero")) && !(await laptop.isVisible("#gate")), "Begin opens Today without sign-in");
   expect((await laptop.locator("#today .pass .t").nth(1).innerText()) === F.passage(F.ntDay(cur, 2), F.NT, "en"), "today's NT for k=2");
   expect((await laptop.locator("#today .pass .t").nth(0).innerText()) === F.passage(F.otDay(cur), F.OT, "en"), "today's OT");
-  step("today shows the right OT and NT chapters for day " + (cur + 1) + " (" + p.kind + ")");
-  expect(saved() === null && !(await laptop.isVisible("#gate")), "settings changed without sign-in, nothing sent");
+  expect(saved() === null, "nothing sent before sign-in");
+  step("Begin my plan → Today view with day " + (cur + 1) + " (" + p.kind + "): right OT and NT chapters");
+  await laptop.click('#tabbar [data-v="plan"]');
+  expect(await laptop.isVisible("#v-plan") && await laptop.isVisible("#planSetup #setup") && !(await laptop.isVisible("#begin")) && await laptop.isVisible("#planYear #chart"), "Plan view has setup and year");
+  expect(new URL(laptop.url()).hash === "#plan", "plan in URL");
+  step("Plan tab: change-plan settings and year chart live here; #plan in the URL");
   await laptop.click("#d-0");
   expect(await laptop.isVisible("#gate") && !(await laptop.isChecked("#d-0")) && saved() === null, "tick opens sign-in box, nothing ticked");
-  await laptop.click("#gateClose"); await laptop.click("#todayNote");
+  await laptop.click("#gateClose"); await laptop.click('#tabbar [data-v="today"]'); await laptop.click("#todayNote");
   expect(await laptop.isVisible("#gate"), "writing a reflection opens the sign-in box");
   step("signed out: ticking or writing a reflection asks to sign in first; nothing saved");
   await laptop.click("#gateBtn #gsi"); await waitText(laptop, "sync", "Synced with kamel@example.com");
   await laptop.waitForFunction(() => document.activeElement && document.activeElement.id === "todayNote", null, { timeout: 5000 });
   step("after signing in from the box, the reflection box is ready to type in");
+  await laptop.click('#tabbar [data-v="plan"]');
   await laptop.click("#d-0"); await laptop.click('.nbtn[data-n="0"]'); await laptop.fill("#n-0", "Light in the beginning");
   await laptop.locator("#n-0").blur(); await laptop.waitForTimeout(400);
   let s = saved();
-  expect(s.start === sun && s.nt === 2 && s.days[0].done && s.days[0].note === "Light in the beginning", "uploaded: " + JSON.stringify(s));
-  expect((await txt(laptop, "journalH")) === "1 reflection", "journal shows note");
-  step("tick and reflection saved to the account and shown in the journal");
-  { // pace: reading days before today are due (today counts once it's a reading day that's over); 1 day read
-    const due = p.kind === "read" ? p.idx : Math.min(p.idx, 260), want = 1 < due ? "▼ " + (due - 1) + " behind" : "On track";
+  expect(s.start === sun && s.nt === 2 && s.on === true && s.days[0].done && s.days[0].note === "Light in the beginning", "uploaded: " + JSON.stringify(s));
+  await laptop.click('#tabbar [data-v="journal"]');
+  expect((await txt(laptop, "journalH")) === "1 reflection" && await laptop.isVisible("#v-journal"), "journal shows note");
+  step("tick and reflection saved to the account (plan begun) and shown in the Journal tab");
+  await laptop.click('#tabbar [data-v="today"]');
+  { // only encouraging numbers: days, chapters, this week, finish line. Never "behind".
+    const due = Math.min(p.idx, 260), miss = due > 0 ? due - 1 : 0;
+    const fin = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short" }).format(F.dateOf(sun, 259 + miss));
+    const wk = Math.max(0, p.w) === 0 ? 1 : 0;
     const st = await laptop.locator("#stats .v").allInnerTexts();
-    expect(st[0] === "1" && st[1] === "259" && st[2] === want, "stats " + JSON.stringify(st) + " want " + want);
-    step("Days read 1 · Days left 259 · Pace " + want);
+    expect(st[0] === "1" && st[1] === String(F.otDay(0).length + 2) && st[2] === wk + " of 5" && st[3] === fin, "stats " + JSON.stringify(st) + " want finish " + fin);
+    expect(!/behind/i.test(await laptop.locator("body").innerText()), "no 'behind' anywhere");
+    step(`stats: 1 day · ${st[1]} chapters · ${st[2]} this week · finish line ${fin}; no "behind"`);
   }
   await laptop.screenshot({ path: shots + "/fd-en-dark.png", fullPage: true });
 
   const phone = await device({ viewport: { width: 390, height: 844 }, reducedMotion: "reduce", isMobile: true }, true);
   await waitText(phone, "sync", "Synced");
-  await phone.waitForFunction(() => document.getElementById("h1").textContent.includes("twice"));
-  expect(await phone.locator("#d-0").isChecked() && (await txt(phone, "journal")).includes("Light in the beginning"), "phone got tick + note");
-  step("phone: quiet sign-in loads the same settings, tick and reflection");
+  await phone.waitForFunction(() => !document.getElementById("tabbar").hidden);
+  expect(await phone.locator('#ntCtl [aria-pressed="true"]').getAttribute("data-n") === "2", "phone got nt");
+  await phone.click('#tabbar [data-v="plan"]');
+  expect(await phone.locator("#d-0").isChecked() && (await phone.locator("#journal").textContent()).includes("Light in the beginning"), "phone got tick + note");
+  step("phone: quiet sign-in opens the begun plan with the same settings, tick and reflection");
   await phone.click("#d-1"); await phone.click("#d-0"); await phone.waitForTimeout(400); // tick day 2, untick day 1
   s = saved();
   expect(s.days[1].done && !s.days[0].done && s.days[0].note === "Light in the beginning", "phone changes saved: " + JSON.stringify(s.days));
   const overflow = await phone.evaluate(() => document.documentElement.scrollWidth - innerWidth);
-  expect(overflow <= 0, "phone horizontal overflow " + overflow);
-  step("phone tick and untick saved (note kept); no sideways scroll at 390px");
+  const bar = await phone.locator("#tabbar").boundingBox();
+  expect(overflow <= 0 && bar.y + bar.height > 844 - 40, "phone overflow " + overflow + " / tab bar at " + JSON.stringify(bar));
+  step("phone tick and untick saved (note kept); tab bar sits at the bottom; no sideways scroll");
 
   await laptop.evaluate(() => document.dispatchEvent(new Event("visibilitychange")));
   await laptop.waitForFunction(() => !document.getElementById("d-0").checked && document.getElementById("d-1").checked, null, { timeout: 5000 });
   step("laptop picks up the phone's untick and tick (the untick isn't undone by the laptop's older copy)");
 
-  await phone.click("#lang"); await phone.click("#theme");
+  await phone.click('#tabbar [data-v="today"]'); await phone.click("#lang"); await phone.click("#theme");
   const order = await phone.evaluate(() => { // Arabic range must read 1 then 3 left-to-right
     const el = document.querySelector("#today .pass .t"), tn = [...el.childNodes].find(n => n.nodeType === 3), s = tn.textContent;
     const at = ch => { const i = s.indexOf(ch), r = document.createRange(); r.setStart(tn, i); r.setEnd(tn, i + 1); return r.getBoundingClientRect().x; };
@@ -115,14 +131,45 @@ try {
   step("Arabic: page is right-to-left and chapter ranges read in the right order" + (order === null ? " (today is a single chapter)" : ""));
   await phone.screenshot({ path: shots + "/fd-ar-light-phone.png", fullPage: true });
 
-  await laptop.click("#signout"); await laptop.click("#d-3"); await laptop.waitForTimeout(300);
+  await laptop.click("#signout"); await laptop.click('#tabbar [data-v="plan"]'); await laptop.click("#d-3"); await laptop.waitForTimeout(300);
   expect(!saved().days[3] && await laptop.isVisible("#gate") && !(await laptop.isChecked("#d-3")), "tick after sign-out");
   await laptop.click("#gateClose");
   step("after sign out, a tick asks to sign in again and isn't made");
+
+  // Back after a break: plan began 4 weeks ago, nothing read. Three kind ways back.
+  const old = F.iso(F.addDays(now, -now.getDay() - 28)), po = F.position(old, now), due = Math.min(po.idx, 260);
+  async function breakDevice(opts) {
+    const d = await device(opts || { viewport: { width: 1200, height: 900 }, reducedMotion: "reduce" });
+    await d.evaluate(st => { localStorage.setItem("five-day-plan-v1", JSON.stringify(st)); }, { start: old, nt: 4, on: true, st: 1, days: {} });
+    await d.reload(); return d;
+  }
+  const k = await breakDevice();
+  expect(await k.isVisible("#wel") && (await txt(k, "wel")).includes(String(due)) && !/behind/i.test(await k.locator("body").innerText()), "welcome card with " + due);
+  await k.screenshot({ path: shots + "/fd-welcome.png", fullPage: true });
+  await k.click('.choice[data-c="keep"]');
+  expect(!(await k.isVisible("#wel")) && (await k.locator("#today .pass .t").first().innerText()) === F.passage(F.otDay(0), F.OT, "en"), "keep going → day 1 today");
+  expect(await k.locator("#catch").innerText() === "" && (await txt(k, "today")).includes("Day 1 of 260"), "nothing left to catch up");
+  step(`welcome back (${due} waiting): Keep going moves the plan so today is Day 1, nothing marked missed`);
+  const j = await breakDevice();
+  await j.click('.choice[data-c="today"]');
+  expect((await j.locator("#today .pill").first().innerText()) === `Day ${Math.min(po.idx, 259) + 1} of 260` && await j.isVisible("#catch .soft"), "join today");
+  await j.click("#catch [data-view]");
+  expect(await j.isVisible("#v-plan") && await j.locator("#later .crow").count() === due, "read later list");
+  step(`Join today keeps today's reading; the ${due} missed wait in Plan → Read later`);
+  const sp = await breakDevice();
+  await sp.click('.choice[data-c="spread"]');
+  const rows = await sp.locator("#catch .crow").count();
+  expect(rows === (po.kind === "rest" ? 2 : 1) && (await sp.locator("#catch .crow").first().innerText()).includes(F.passage(F.otDay(0), F.OT, "en")), "spread rows " + rows);
+  await sp.reload();
+  expect(!(await sp.isVisible("#wel")), "choice remembered");
+  step(`Spread it out shows ${rows} oldest reading(s) to add today; the welcome isn't shown again`);
+  const ph = await breakDevice({ viewport: { width: 390, height: 844 }, reducedMotion: "reduce", isMobile: true });
+  await ph.screenshot({ path: shots + "/fd-welcome-phone.png", fullPage: true });
+
   await laptop.click("#signin #gsi"); await waitText(laptop, "sync", "Synced");
   await laptop.click("#reset"); await laptop.click("#reset"); await laptop.waitForTimeout(300);
-  expect(saved() === null && (await txt(laptop, "journalH")) === "No reflections yet", "start over deletes cloud copy");
-  step("start over (two taps) clears this device and deletes the synced copy");
+  expect(saved() === null && (await laptop.locator("#journalH").textContent()) === "No reflections yet" && await laptop.isVisible("#v-explore"), "start over deletes cloud copy");
+  step("start over (two taps) clears this device, deletes the synced copy and returns to Explore");
 
   expect(!errors.length, "page errors: " + errors.join(" | "));
   step("no page errors"); console.log("FIVE-DAY-PLAN E2E PASS");
