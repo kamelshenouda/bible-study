@@ -469,3 +469,17 @@ button.dd:not([disabled]):hover{transform:scale(1.25)}
 .bktip b{font-weight:700}[lang="ar"] .bktip{font-family:Cairo,sans-serif}
 .bktip[hidden]{display:none}
 @keyframes tipIn{from{opacity:0;transform:translate(-50%,calc(-100% - 2px))}}
+
+/* Week days: big, clear, easy to tap */
+.wkrow{flex-direction:column;align-items:stretch;gap:8px}
+.wkrow .dots{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.day-chip.dd{width:auto;height:auto;min-height:72px;border-radius:14px;border:1.5px solid var(--line);background:color-mix(in srgb,var(--ink) 4%,transparent);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:8px 4px;color:var(--ink);transition:transform .2s,background .25s,border-color .25s}
+.day-chip .dk{font:600 11px Montserrat,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--sub)}[lang="ar"] .day-chip .dk{font:700 12px Cairo,sans-serif;text-transform:none}
+.day-chip .dnum{font:700 20px/1.1 Sora,sans-serif}
+.day-chip .dc{font:700 11px Montserrat,sans-serif;min-height:14px;color:var(--accent)}[lang="ar"] .day-chip .dc{font-family:Cairo,sans-serif}
+.day-chip.me{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 22%,transparent)}
+.day-chip.on{background:linear-gradient(140deg,#7AF5E6,#2EA8F5);border-color:transparent;color:#0b0b0b}
+.day-chip.on .dk,.day-chip.on .dc{color:#0b0b0b}
+.day-chip:not([disabled]):hover{transform:translateY(-2px);border-color:var(--accent)}
+.day-chip[disabled]{opacity:.45}
+.day-chip.dd.me{animation:none}
