@@ -103,3 +103,23 @@ test("lag shifts the plan; new settings fields are cleaned and merged", () => {
   const m = F.mergeState({ start, nt: 1, on: true, lag: 4, mode: "spread", ack: 12, st: 5, days: {} }, { start, nt: 1, on: true, st: 2, days: {} });
   assert.deepEqual([m.lag, m.mode, m.ack], [4, "spread", 12]);
 });
+
+test("streak: reading days in a row; rest days and today's open reading don't break it", () => {
+  const d = (...ids) => Object.fromEntries(ids.map(i => [i, { done: true, note: "", t: 1 }]));
+  assert.deepEqual(F.streak(d(0, 1, 2), { kind: "read", idx: 3 }), { cur: 3, best: 3 });   // today (3) not read yet
+  assert.deepEqual(F.streak(d(0, 1, 2, 3), { kind: "read", idx: 3 }), { cur: 4, best: 4 }); // today read
+  assert.deepEqual(F.streak(d(3, 4), { kind: "rest", idx: 5 }), { cur: 2, best: 2 });       // Fri/Sat after Thu
+  assert.deepEqual(F.streak(d(0, 1, 2, 4), { kind: "read", idx: 6 }), { cur: 0, best: 3 }); // day 5 missed
+  assert.deepEqual(F.streak(d(0, 1), { kind: "before", idx: 0 }).cur, 0);
+});
+
+test("OT twice: every chapter twice, in order, half a year each; old saves read as once", () => {
+  const all = []; for (let i = 0; i < F.DAYS; i++) all.push(...F.otDay(i, 2));
+  assert.equal(all.length, 929 * 2);
+  assert.deepEqual(all.slice(0, 929), F.OT_CH); assert.deepEqual(all.slice(929), F.OT_CH);
+  assert.deepEqual(F.otDay(130, 2), F.otDay(0, 2));
+  for (let i = 0; i < F.DAYS; i++) assert.ok(F.otDay(i, 2).length >= 7 && F.otDay(i, 2).length <= 8);
+  assert.equal(F.cleanState({ start: "2026-01-04", nt: 1, days: {} }).ot, 1);
+  assert.equal(F.cleanState({ start: "2026-01-04", nt: 1, ot: 3, days: {} }).ot, 1);
+  assert.equal(F.mergeState({ start: "2026-01-04", nt: 1, ot: 2, st: 9, days: {} }, { start: "2026-01-04", nt: 1, st: 1, days: {} }).ot, 2);
+});

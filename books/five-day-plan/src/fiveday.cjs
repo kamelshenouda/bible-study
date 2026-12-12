@@ -15,10 +15,11 @@
     ["Romans","رومية",16,2],["1 Corinthians","كورنثوس الأولى",16,2],["2 Corinthians","كورنثوس الثانية",13,2],["Galatians","غلاطية",6,2],["Ephesians","أفسس",6,2],["Philippians","فيلبي",4,2],["Colossians","كولوسي",4,2],["1 Thessalonians","تسالونيكي الأولى",5,2],["2 Thessalonians","تسالونيكي الثانية",3,2],["1 Timothy","تيموثاوس الأولى",6,2],["2 Timothy","تيموثاوس الثانية",4,2],["Titus","تيطس",3,2],["Philemon","فليمون",1,2],
     ["Hebrews","العبرانيين",13,3],["James","يعقوب",5,3],["1 Peter","بطرس الأولى",5,3],["2 Peter","بطرس الثانية",3,3],["1 John","يوحنا الأولى",5,3],["2 John","يوحنا الثانية",1,3],["3 John","يوحنا الثالثة",1,3],["Jude","يهوذا",1,3],
     ["Revelation","الرؤيا",22,4]];
-  const DAYS = 260, WEEKS = 52, NT_OPTS = [1, 2, 4], NOTE_MAX = 4000;
+  const DAYS = 260, WEEKS = 52, NT_OPTS = [1, 2, 4], OT_OPTS = [1, 2], NOTE_MAX = 4000;
   const expand = books => { const a = []; books.forEach((b, i) => { for (let c = 1; c <= b[2]; c++) a.push([i, c]); }); return a; };
   const OT_CH = expand(OT), NT_CH = expand(NT);
-  const otDay = i => OT_CH.slice(Math.floor(OT_CH.length * i / DAYS), Math.floor(OT_CH.length * (i + 1) / DAYS));
+  // OT once (o = 1) or twice (o = 2) a year, spread evenly over each pass.
+  const otDay = (i, o) => { const per = DAYS / (o || 1), j = i % per; return OT_CH.slice(Math.floor(OT_CH.length * j / per), Math.floor(OT_CH.length * (j + 1) / per)); };
   const ntDay = (i, k) => { const per = DAYS / k, s = (i % per) * k; return NT_CH.slice(s, s + k); };
 
   // "Genesis 1–4" / "التكوين \u20661–4\u2069". Arabic numbers sit in LRI…PDI isolates so a range never displays reversed.
@@ -65,7 +66,7 @@
       if (done || note || t) days[i] = { done, note, t };
     }
     const on = s.on === true || (s.on === undefined && Object.keys(days).length > 0);
-    return { start: s.start, nt: s.nt, on, lag: int(s.lag, 5000), mode: MODES.includes(s.mode) ? s.mode : "", ack: int(s.ack, DAYS),
+    return { start: s.start, nt: s.nt, ot: OT_OPTS.includes(s.ot) ? s.ot : 1, on, lag: int(s.lag, 5000), mode: MODES.includes(s.mode) ? s.mode : "", ack: int(s.ack, DAYS),
       st: Number.isFinite(s.st) && s.st >= 0 ? s.st : 0, days };
   }
   // Two copies of one person's plan: newer settings win; each day keeps whichever side changed it last.
@@ -75,8 +76,18 @@
     if (!a || !b) return a || b;
     const s = b.st > a.st ? b : a, days = { ...a.days };
     for (const k of Object.keys(b.days)) if (!days[k] || b.days[k].t > days[k].t) days[k] = b.days[k];
-    return cleanState({ start: s.start, nt: s.nt, on: s.on, lag: s.lag, mode: s.mode, ack: s.ack, st: s.st, days });
+    return cleanState({ start: s.start, nt: s.nt, ot: s.ot, on: s.on, lag: s.lag, mode: s.mode, ack: s.ack, st: s.st, days });
   }
 
-  return { OT, NT, DAYS, WEEKS, NT_OPTS, NOTE_MAX, OT_CH, NT_CH, otDay, ntDay, passage, iso, fromIso, addDays, nextSunday, dateOf, position, cleanState, mergeState };
+  // Reading days in a row that are ticked. Rest days never break it; today's reading doesn't until the day is over.
+  function streak(days, p) {
+    const done = i => !!(days[i] && days[i].done), end = p.kind === "before" ? -1 : Math.min(p.idx, DAYS) - 1;
+    let cur = 0, i = p.kind === "read" && done(p.idx) ? p.idx : end;
+    while (i >= 0 && done(i)) { cur++; i--; }
+    let best = 0, run = 0;
+    for (let j = 0; j < DAYS; j++) { run = done(j) ? run + 1 : 0; if (run > best) best = run; }
+    return { cur, best };
+  }
+
+  return { streak, OT, NT, DAYS, WEEKS, NT_OPTS, OT_OPTS, NOTE_MAX, OT_CH, NT_CH, otDay, ntDay, passage, iso, fromIso, addDays, nextSunday, dateOf, position, cleanState, mergeState };
 });

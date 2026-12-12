@@ -35,17 +35,20 @@
 
   <!-- Plan: what the plan is, set it up or change it any time, every day -->
   <div class="view" id="v-plan" hidden>
-    <header class="rise" id="hero"><span class="label" data-t="eyebrow"></span><h1 id="h1"></h1><p class="lede" id="lede"></p></header>
-    <div class="kf" id="kf"></div>
-    <section class="block"><span class="label" data-t="weekL"></span><div class="week" id="week"></div>
-      <div class="legend"><span class="lg"><span class="sw" style="background:var(--g2)"></span><span id="lgOT"></span></span><span class="lg"><span class="sw" style="background:var(--g3)"></span><span id="lgNT"></span></span></div></section>
     <section class="panel settings setup" id="setup">
       <div class="setup-h"><span class="label" id="setupL"></span><p class="sub" id="setupP"></p></div>
-      <div class="field"><label class="label" for="start" data-t="startL"></label><input type="date" id="start"></div>
+      <div class="field"><span class="label" id="startL" data-t="startL"></span>
+        <div class="datepick"><button type="button" class="datebtn" id="start" aria-haspopup="dialog" aria-expanded="false" aria-labelledby="startL start"></button>
+        <div class="cal" id="cal" role="dialog" aria-labelledby="startL" hidden></div></div></div>
+      <div class="field"><span class="label" id="otL" data-t="otL"></span><div class="seg" role="group" aria-labelledby="otL" id="otCtl"></div></div>
       <div class="field"><span class="label" id="ntL" data-t="ntL"></span><div class="seg" role="group" aria-labelledby="ntL" id="ntCtl"></div></div>
       <p class="note" id="snap" role="status" hidden></p>
       <button type="button" class="solid" id="begin" data-t="begin"></button>
     </section>
+    <header class="rise" id="hero"><span class="label" data-t="eyebrow"></span><h1 id="h1"></h1><p class="lede" id="lede"></p></header>
+    <div class="kf" id="kf"></div>
+    <section class="block"><span class="label" data-t="weekL"></span><div class="week" id="week"></div>
+      <div class="legend"><span class="lg"><span class="sw" style="background:var(--g2)"></span><span id="lgOT"></span></span><span class="lg"><span class="sw" style="background:var(--g3)"></span><span id="lgNT"></span></span></div></section>
     <div id="later"></div>
     <section class="block" id="year"><span class="label" data-t="yearL"></span>
       <div class="panel"><div class="chart-scroll"><div class="chart" id="chart"></div></div></div>

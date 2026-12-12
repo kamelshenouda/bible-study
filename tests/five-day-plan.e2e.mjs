@@ -49,6 +49,13 @@ async function device(opts, auto) {
   await p.goto(base);
   return p;
 }
+// Day-1 picker: open it, move month by month to the Sunday, pick it.
+async function pick(p, v) {
+  await p.click("#start");
+  const cur = await p.getAttribute("#start", "data-value");
+  for (let n = 0; n < 30 && !(await p.locator(`#cal [data-d="${v}"]`).count()); n++) await p.click(`#cal .cnav[data-m="${v < cur ? -1 : 1}"]`);
+  await p.click(`#cal [data-d="${v}"]`);
+}
 const txt = (p, id) => p.locator("#" + id).innerText();
 const waitText = (p, id, s) => p.waitForFunction(([id, s]) => document.getElementById(id).textContent.includes(s), [id, s], { timeout: 5000 });
 
@@ -57,10 +64,24 @@ try {
   const now = new Date(), sun = F.iso(F.addDays(now, -now.getDay())), p = F.position(sun, now), cur = Math.min(p.idx, 259);
   const laptop = await device({ viewport: { width: 1200, height: 900 }, reducedMotion: "reduce" });
   expect(await laptop.isVisible("#v-plan") && await laptop.isVisible("#hero") && !(await laptop.isVisible("#tabbar")) && await laptop.isVisible("#setup #begin") && !(await laptop.isVisible("#reset")), "first visit shows Plan with intro and setup");
-  await laptop.fill("#start", F.iso(F.addDays(now, -now.getDay() + 1))); // a Monday
-  expect(!(await laptop.isVisible("#gate")) && await laptop.inputValue("#start") === F.iso(F.addDays(now, -now.getDay() + 7)) && await laptop.isVisible("#snap"), "Monday start snaps to next Sunday, no sign-in");
-  step("first visit: Plan with the intro and setup, no tabs yet; a Monday start moves to the next Sunday, no sign-in");
-  await laptop.fill("#start", sun);
+  { // Day-1 picker: "Sun, 13 Dec, 2026" style; weeks start on Sunday; only Sundays can be picked
+    const nextSun = F.nextSunday(now), want = new Intl.DateTimeFormat("en-GB", { weekday: "short" }).format(nextSun) + ", " + new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short" }).format(nextSun) + ", " + nextSun.getFullYear();
+    expect((await txt(laptop, "start")) === want, "date shown as " + await txt(laptop, "start") + " want " + want);
+    await laptop.click("#start");
+    const heads = await laptop.locator("#cal .cw").allInnerTexts(), mon = F.iso(F.addDays(nextSun, 1));
+    expect(heads[0] === "S" && heads[1] === "M" && await laptop.locator(`#cal [data-d="${mon}"]`).count() === 0 && await laptop.locator("#cal .cd.sel").count() === 1, "Sunday-first, Mondays not pickable " + heads);
+    await laptop.screenshot({ path: shots + "/fd-picker.png", clip: { x: 0, y: 0, width: 1200, height: 560 } });
+
+    await laptop.keyboard.press("Escape");
+    expect(!(await laptop.isVisible("#cal")) && !(await laptop.isVisible("#gate")), "Escape closes, no sign-in");
+  }
+  step("first visit: Plan with the intro and setup on top, no tabs; Day 1 reads like \"Sun, 13 Dec, 2026\" and the calendar starts on Sunday with only Sundays pickable");
+  await pick(laptop, sun);
+  expect(await laptop.getAttribute("#start", "data-value") === sun, "picked " + sun);
+  await laptop.click('#otCtl button[data-o="2"]');
+  expect((await txt(laptop, "h1")).startsWith("The Old Testament twice") && (await laptop.locator("#kf .v").nth(1).innerText()) === "11–12", "OT twice heading and 11–12 chapters a day (NT 4 times)");
+  await laptop.click('#otCtl button[data-o="1"]');
+  step("Old Testament per year: Twice changes the title and chapters a day (11–12 with NT 4 times); back to Once");
   await laptop.click('#ntCtl button[data-n="2"]');
   expect((await txt(laptop, "h1")).includes("twice"), "NT twice title");
   await laptop.click("#begin");
@@ -73,6 +94,7 @@ try {
   await laptop.click('#tabbar [data-v="plan"]');
   expect(await laptop.isVisible("#v-plan") && await laptop.isVisible("#hero") && await laptop.isVisible("#kf") && await laptop.isVisible("#week") && await laptop.isVisible("#setup") && !(await laptop.isVisible("#begin")) && await laptop.isVisible("#chart") && await laptop.isVisible("#reset"), "Plan view keeps intro, setup and year");
   expect(new URL(laptop.url()).hash === "#plan", "plan in URL");
+  expect(await laptop.evaluate(() => document.querySelector("#v-plan > *").id) === "setup", "settings sit at the top of Plan");
   step("tabs read Plan · Today · Journal; Plan keeps the intro, key numbers, weekly rhythm, settings and year chart; #plan in the URL");
   await laptop.click("#d-0");
   expect(await laptop.isVisible("#gate") && !(await laptop.isChecked("#d-0")) && saved() === null, "tick opens sign-in box, nothing ticked");
@@ -182,18 +204,34 @@ try {
 
   { // Motion: ticking celebrates (burst + message), a full week gets a bigger one; the ring counts up.
     const m = await device({ viewport: { width: 1200, height: 900 } }, true);
-    await m.evaluate(st => localStorage.setItem("five-day-plan-v1", JSON.stringify(st)), { start: sun, nt: 4, on: true, st: 1, days: {} });
+    await waitText(m, "sync", "Synced");
+    await m.evaluate(st => localStorage.setItem("five-day-plan-v1", JSON.stringify(st)), { start: sun, nt: 4, on: true, st: Date.now() + 1e9, days: {} });
     await m.reload(); await waitText(m, "sync", "Synced");
     await m.click('#tabbar [data-v="plan"]');
     expect(await m.evaluate(() => getComputedStyle(document.getElementById("tabbar")).getPropertyValue("--i").trim()) === "0", "tab indicator on Plan");
+    { // with motion on, the open calendar must cover the intro (its rise-in animation makes its own layer)
+      await m.click("#start");
+      const covered = await m.evaluate(() => { const c = document.getElementById("cal").getBoundingClientRect(); let ok = 0, n = 0;
+        for (let x = c.left + 8; x < c.right - 8; x += 24) for (let y = c.top + 8; y < c.bottom - 8; y += 24) { n++; const el = document.elementFromPoint(x, y); if (el && el.closest("#cal")) ok++; }
+        return ok + "/" + n; });
+      expect(covered.split("/")[0] === covered.split("/")[1], "calendar covered by other parts at some points: " + covered);
+      await m.keyboard.press("Escape");
+      step("with motion on, the open calendar sits above the intro (" + covered + " points)");
+    }
     for (let d = 0; d < 4; d++) await m.click("#d-" + d);
     const sparks = await m.locator(".spark").count();
+
     await waitText(m, "toast", "Day 4 read.");
     expect(sparks > 0 && await m.locator(".chk.new").count() === 1, "burst " + sparks);
     await m.click("#d-4"); await waitText(m, "toast", "A full week. Five for five!");
     expect(await m.locator(".spark").count() >= 40, "bigger burst for a full week");
     await m.click('#tabbar [data-v="today"]');
     await m.waitForFunction(() => document.getElementById("ringNum").textContent === "5", null, { timeout: 3000 });
+    { // all of week 1 read: streak counts the days in a row up to the last due day
+      const sk = F.streak(Object.fromEntries([0, 1, 2, 3, 4].map(i => [i, { done: true }])), F.position(sun, now));
+      expect((await txt(m, "streak")).startsWith(sk.cur ? sk.cur + "-day streak" : "Start a streak today"), "streak " + await txt(m, "streak") + " want " + sk.cur);
+      step("Today shows the streak: " + (await txt(m, "streak")));
+    }
     await m.waitForTimeout(1200);
     expect((await m.locator("#stats .v").first().innerText()) === "5", "stats settle at 5");
     await m.screenshot({ path: shots + "/fd-motion.png" });
@@ -204,11 +242,30 @@ try {
     await m.screenshot({ path: shots + "/fd-motion-ar.png", clip: { x: 0, y: 60, width: 1200, height: 90 } });
     step("motion: a tick bursts and cheers (\"Day 4 read.\"), five in a week gets \"Five for five!\", the tab pill slides, the ring counts to 5");
     const still = await device({ viewport: { width: 1200, height: 900 }, reducedMotion: "reduce" }, true);
-    await still.evaluate(st => localStorage.setItem("five-day-plan-v1", JSON.stringify(st)), { start: sun, nt: 4, on: true, st: 1, days: {} });
+    await waitText(still, "sync", "Synced");
+    await still.evaluate(st => localStorage.setItem("five-day-plan-v1", JSON.stringify(st)), { start: sun, nt: 4, on: true, st: Date.now() + 1e9, days: {} });
     await still.reload(); await waitText(still, "sync", "Synced"); await still.click('#tabbar [data-v="plan"]'); await still.click("#d-6");
     await waitText(still, "toast", "Day 7 read.");
     expect(await still.locator(".spark").count() === 0, "no burst with reduced motion");
     step("reduced motion: the message still shows, but nothing flies");
+  }
+
+  { // milestone: a 3-day streak gets its own cheer; a gap breaks it but the best stays
+    const old = F.iso(F.addDays(now, -now.getDay() - 7)), po = F.position(old, now); // last week's Sunday
+    const prev = po.kind === "read" ? po.idx : Math.min(po.idx, 260);
+    const days = {}; [prev - 8, prev - 7, prev - 6, prev - 3, prev - 2].forEach(i => days[i] = { done: true, note: "", t: 1 });
+    db.clear(); // start this account fresh so only this plan is in play
+    const g = await device({ viewport: { width: 1200, height: 900 }, reducedMotion: "reduce" }, true);
+    await waitText(g, "sync", "Synced"); // let the first sync finish so it cannot overwrite the seed
+    await g.evaluate(st => localStorage.setItem("five-day-plan-v1", JSON.stringify(st)), { start: old, nt: 4, on: true, st: Date.now() + 1e9, days });
+    await g.reload(); await waitText(g, "sync", "Synced");
+    await g.click('#tabbar [data-v="plan"]'); await g.click("#d-" + (prev - 1)); await waitText(g, "toast", "3 in a row!");
+    await g.click("#d-" + (prev - 2)); await g.click('#tabbar [data-v="today"]');
+    const tx = (await txt(g, "streak")).replace(/\s+/g, " ");
+    expect(tx === "1-day streak Best 3" || tx === "1-day streakBest 3", "after a gap: " + tx);
+    await g.click("#lang"); expect((await txt(g, "streak")).includes("كمّل"), "Arabic streak text");
+    step("a 3rd day in a row cheers \"3 in a row!\"; a gap restarts it and shows Best 3; Arabic reads naturally");
+    await g.screenshot({ path: shots + "/fd-streak-ar.png", clip: { x: 0, y: 140, width: 1200, height: 520 } });
   }
 
   expect(!errors.length, "page errors: " + errors.join(" | "));
