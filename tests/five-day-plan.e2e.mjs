@@ -64,6 +64,13 @@ const waitText = (p, id, s) => p.waitForFunction(([id, s]) => document.getElemen
 try {
   // Day 1 = the Sunday of this week, so today is a reading day (Sun–Thu) or a rest day (Fri/Sat).
   const now = new Date(), sun = F.iso(F.addDays(now, -now.getDay())), p = F.position(sun, now), cur = Math.min(p.idx, 259);
+  { // with motion on, every page-load animation must end fully visible (guards against @keyframes name clashes)
+    const mv = await device({ viewport: { width: 1200, height: 900 }, reducedMotion: "no-preference" });
+    await mv.waitForTimeout(1800);
+    const hid = await mv.evaluate(() => [...document.querySelectorAll(".view:not([hidden]) .rise, #hero, nav")].filter(e => getComputedStyle(e).opacity !== "1").map(e => e.id || e.className));
+    expect(hid.length === 0, "with motion on, the hero and top bar end fully visible: " + JSON.stringify(hid));
+    await mv.close();
+  }
   const laptop = await device({ viewport: { width: 1200, height: 900 }, reducedMotion: "reduce" });
   expect(await laptop.isVisible("#v-plan") && await laptop.isVisible("#hero") && !(await laptop.isVisible("#tabbar")) && await laptop.isVisible("#hero #begin") && (await laptop.textContent("#setupL")) === "Set up your plan" && !(await laptop.isVisible("#reset")), "first visit shows Plan with intro and setup");
   { // Day-1 picker: "Sun, 13 Dec, 2026" style; weeks start on Sunday; only Sundays can be picked

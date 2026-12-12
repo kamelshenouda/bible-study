@@ -444,8 +444,8 @@ h2.sect{font:600 22px/1.2 Sora,sans-serif;margin:0 0 12px}[lang="ar"] h2.sect{fo
 @media (prefers-reduced-motion:no-preference){
   .ill-l{stroke-dasharray:14;animation:write 3.2s ease-in-out infinite}
   .ill-s{animation:float 3.6s ease-in-out infinite;animation-delay:calc(var(--k) * .18s)}
-  .ill-sun{animation:rise 4s ease-in-out infinite alternate}
-  @keyframes rise{from{transform:translateY(4px)}to{transform:translateY(-2px)}}
+  .ill-sun{animation:sunUp 4s ease-in-out infinite alternate}
+  @keyframes sunUp{from{transform:translateY(4px)}to{transform:translateY(-2px)}}
   .ill-ray{animation:ray 2.4s ease-in-out infinite}
   @keyframes ray{0%,100%{opacity:.35}50%{opacity:1}}
   .ill-star{transform-origin:32px 26px;transform-box:view-box;animation:twinkle 3s ease-in-out infinite}
