@@ -169,7 +169,7 @@ dialog#gate .sub{margin:8px 0 18px}
 .welcome{margin-top:8px}.welcome h2{margin:0 0 6px}
 .choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
 .choice{display:flex;flex-direction:column;gap:6px;text-align:start;padding:16px;border-radius:14px;border:1px solid var(--line);background:transparent;color:var(--sub);cursor:pointer;font:inherit;transition:border-color .2s,transform .2s}
-.choice b{color:var(--ink);font-size:16px}.choice:hover{border-color:var(--accent);transform:translateY(-2px)}
+.choice b{color:var(--ink);font-size:16px}.choice:hover{border-color:var(--accent)}
 @media (max-width:640px){.choices{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* motion: celebrates progress, calm otherwise */
 .ring circle[stroke^="url"]{transition:stroke-dashoffset 1s cubic-bezier(.22,1,.36,1)}
@@ -480,7 +480,7 @@ button.dd:not([disabled]):hover{transform:scale(1.25)}
 .day-chip.me{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 22%,transparent)}
 .day-chip.on{background:linear-gradient(140deg,#7AF5E6,#2EA8F5);border-color:transparent;color:#0b0b0b}
 .day-chip.on .dk,.day-chip.on .dc{color:#0b0b0b}
-.day-chip:not([disabled]):hover{transform:translateY(-2px);border-color:var(--accent)}
+.day-chip:not([disabled]):hover{border-color:var(--accent)}
 .day-chip[disabled]{opacity:.45}
 .day-chip.dd.me{animation:none}
 
