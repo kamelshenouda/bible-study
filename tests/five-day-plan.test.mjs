@@ -139,3 +139,18 @@ test("journey: chapters, books read through, and the day each book was finished"
   assert.equal(gap.read.o[0], 50 - F.otDay(3, 1).length);
   assert.deepEqual(F.journey({}, 1, 4), { ch: 0, total: 929 + 1040, read: { o: F.OT.map(() => 0), n: F.NT.map(() => 0) }, fin: { o: F.OT.map(() => -1), n: F.NT.map(() => -1) }, books: 0 });
 });
+
+test("reflections: Markdown subset renders safely and reads back as plain text", () => {
+  const md = "Hi **bold** *it* <img src=x onerror=alert(1)>\n- a\n- b\n1. c\n> q";
+  const h = F.mdToHtml(md);
+  assert.ok(!h.includes("<img"), "HTML is escaped");
+  assert.ok(h.includes("<b>bold</b>") && h.includes("<i>it</i>") && h.includes("<ul><li>a</li><li>b</li></ul>") && h.includes("<ol><li>c</li></ol>") && h.includes("<blockquote>q</blockquote>"));
+  assert.equal(F.mdPlain("**x** and *y*\n- one\n> two"), "x and y\none\ntwo");
+});
+
+test("half-ticked days: one Testament is kept; both make the day read", () => {
+  const base = { start: "2026-11-22", nt: 4, days: {} };
+  assert.deepEqual(F.cleanState({ ...base, days: { 3: { o: true, t: 5 } } }).days[3], { done: false, note: "", t: 5, o: true });
+  assert.equal(F.cleanState({ ...base, days: { 3: { o: true, n: true, t: 5 } } }).days[3].done, true);
+  assert.deepEqual(F.cleanState({ ...base, days: { 3: { done: true, o: true, t: 5 } } }).days[3], { done: true, note: "", t: 5 });
+});

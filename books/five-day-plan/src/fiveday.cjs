@@ -61,9 +61,10 @@
     if (s.days && typeof s.days === "object") for (const k of Object.keys(s.days)) {
       const i = Number(k), v = s.days[k];
       if (!Number.isInteger(i) || i < 0 || i >= DAYS || String(i) !== k || !v || typeof v !== "object") continue;
-      const note = typeof v.note === "string" ? v.note.slice(0, NOTE_MAX) : "", done = v.done === true;
-      const t = Number.isFinite(v.t) && v.t >= 0 ? v.t : 0;
-      if (done || note || t) days[i] = { done, note, t };
+      // o / n: only the Old or only the New Testament reading ticked so far; both together make the day done.
+      const note = typeof v.note === "string" ? v.note.slice(0, NOTE_MAX) : "", done = v.done === true || (v.o === true && v.n === true);
+      const t = Number.isFinite(v.t) && v.t >= 0 ? v.t : 0, o = !done && v.o === true, n = !done && v.n === true;
+      if (done || note || t || o || n) days[i] = { done, note, t, ...(o ? { o } : {}), ...(n ? { n } : {}) };
     }
     const on = s.on === true || (s.on === undefined && Object.keys(days).length > 0);
     return { start: s.start, nt: s.nt, ot: OT_OPTS.includes(s.ot) ? s.ot : 1, on, lag: int(s.lag, 5000), mode: MODES.includes(s.mode) ? s.mode : "", ack: int(s.ack, DAYS),
