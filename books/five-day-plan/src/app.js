@@ -45,7 +45,7 @@
       mTest: "Testament finished", mAll: "Journey complete", mAllT: "The whole Bible", mAllD: "66 books in 52 weeks.", mNext: "Coming up",
       mNextBook: n => n === 1 ? "1 chapter to go." : `${n} chapters to go.`, mHalfNext: n => `${n} readings away.`, mFirstT: "Day 1", mFirstD: "Your first moment comes with your first reading.",
       showAll: n => `Show all ${n}`, showLess: "Show fewer", more: "Read more", less: "Show less", begin: "Begin my plan",
-      setupNew: "Set up your plan", setupNewP: "Pick when to start and how often to read each Testament. You can change all of it any time.",
+      h1a: "The Old Testament", h1b: ", the New Testament", h1c: "Starting", beginGo: "Begin my plan →", setupNew: "Set up your plan", setupNewP: "Pick when to start and how often to read each Testament. You can change all of it any time.",
       setupOn: "Your plan", setupOnP: "Change it any time. Your ticks and reflections stay with their days.",
       sDone: "Days read", sCh: "Chapters read", sWeek: "This week", sFinish: "Finish line", of5: n => `${n} of 5`,
       catchN: n => n === 1 ? "1 reading to catch up" : `${n} readings to catch up`, catchP: "No rush. Friday and Saturday are made for this.",
@@ -95,7 +95,7 @@
       mTest: "خلّصت عهد", mAll: "الرحلة كملت", mAllT: "الكتاب المقدس كله", mAllD: "66 سفر في 52 أسبوع.", mNext: "جاي",
       mNextBook: n => n === 1 ? "فاضل أصحاح واحد." : `فاضل ${n} أصحاح.`, mHalfNext: n => `فاضل ${n} قراءة.`, mFirstT: "أول يوم", mFirstD: "أول لحظة هتيجي مع أول قراءة.",
       showAll: n => `اعرض الكل (${n})`, showLess: "اعرض أقل", more: "اقرا أكتر", less: "اقفل", begin: "ابدأ خطتي",
-      setupNew: "جهّز خطتك", setupNewP: "اختار هتبدأ إمتى وهتقرا كل عهد كام مرة. تقدر تغيّر كل ده في أي وقت.",
+      h1a: "العهد القديم", h1b: "، والعهد الجديد", h1c: "نبدأ", beginGo: "ابدأ خطتي ←", setupNew: "جهّز خطتك", setupNewP: "اختار هتبدأ إمتى وهتقرا كل عهد كام مرة. تقدر تغيّر كل ده في أي وقت.",
       setupOn: "خطتك", setupOnP: "غيّرها في أي وقت. علاماتك وتأملاتك بتفضل مع أيامها.",
       sDone: "أيام قريتها", sCh: "أصحاحات قريتها", sWeek: "الأسبوع ده", sFinish: "خط النهاية", of5: n => `${n} من 5`,
       catchN: n => n === 1 ? "قراءة واحدة تعوّضها" : n === 2 ? "قرايتين تعوّضهم" : `${n} قراءات تعوّضها`, catchP: "على راحتك. الجمعة والسبت معمولين لكده.",
@@ -257,19 +257,22 @@
     root.lang = lang; root.dir = lang === "ar" ? "rtl" : "ltr"; root.dataset.theme = theme;
     document.querySelectorAll("[data-t]").forEach(el => { el.textContent = tx[el.dataset.t]; });
     $("back").textContent = tx.back; $("lang").textContent = tx.lang; $("theme").textContent = theme === "dark" ? tx.light : tx.dark;
-    $("h1").innerHTML = tx.h1(o, k); $("lede").textContent = tx.lede(o, k);
-    $("otCtl").innerHTML = F.OT_OPTS.map(n => `<button type="button" data-o="${n}" aria-pressed="${n === o}">${tx.otOpt[n]}</button>`).join("");
-    $("ntCtl").innerHTML = F.NT_OPTS.map(n => `<button type="button" data-n="${n}" aria-pressed="${n === k}">${tx.ntOpt[n]}</button>`).join("");
+    const W = lang === "ar" ? arX : enX, CHEV = '<svg class="chev" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+    $("h1a").textContent = tx.h1a; $("h1b").textContent = tx.h1b; $("h1c").textContent = tx.h1c; $("lede").textContent = tx.lede(o, k);
+    $("otPick").innerHTML = `<span class="grad">${W[o]}</span>${CHEV}`; $("otPick").setAttribute("aria-label", tx.otL + ": " + tx.otOpt[o]);
+    $("ntPick").innerHTML = `<span class="grad">${W[k]}</span>${CHEV}`; $("ntPick").setAttribute("aria-label", tx.ntL + ": " + tx.ntOpt[k]);
+    $("otMenu").innerHTML = F.OT_OPTS.map(n => `<button type="button" role="menuitemradio" data-o="${n}" aria-checked="${n === o}">${tx.otOpt[n]}</button>`).join("");
+    $("ntMenu").innerHTML = F.NT_OPTS.map(n => `<button type="button" role="menuitemradio" data-n="${n}" aria-checked="${n === k}">${tx.ntOpt[n]}</button>`).join("");
     $("kf").innerHTML = tx.kf(o, k).map(([l, v, s]) => `<div class="panel"><span class="small">${l}</span><span class="num v">${v}</span><span class="small">${s}</span></div>`).join("");
     $("week").innerHTML = tx.days.map((d, i) => i < 5
       ? `<div class="wd read"><span class="d">${d}</span><span class="bar" style="width:${o * 31}%;background:var(--g2)"></span><span class="bar" style="width:${k * 17.5}%;background:var(--g3)"></span><span class="s">${tx.read}</span></div>`
       : `<div class="wd"><span class="d">${d}</span><span class="bar" style="width:40%;background:var(--line)"></span><span class="s">${tx.rest}</span></div>`).join("");
     $("lgOT").textContent = tx.lgOT(o); $("lgNT").textContent = tx.lgNT(k);
     $("foot").textContent = tx.foot(o, k);
-    $("start").innerHTML = `<span>${fmtStart(F.fromIso(state.start))}</span>${CAL_ICON}`; $("start").dataset.value = state.start;
+    $("start").innerHTML = `<span class="grad">${esc(fmtStart(F.fromIso(state.start)))}</span>${CAL_ICON}`; $("start").setAttribute("aria-label", tx.startL + ": " + fmtStart(F.fromIso(state.start))); $("start").dataset.value = state.start;
     if (!$("cal").hidden) renderCal();
     $("setupL").textContent = state.on ? tx.setupOn : tx.setupNew; $("setupP").textContent = state.on ? tx.setupOnP : tx.setupNewP;
-    $("begin").hidden = state.on;
+    $("begin").hidden = state.on; $("begin").textContent = tx.beginGo;
   }
   // Plan holds the intro, setup and every day: it is all there is before you begin, then one of Plan · Today · Journal.
   function renderViews() {
@@ -542,7 +545,7 @@
     const c = $("cal"); c.hidden = !on; $("start").setAttribute("aria-expanded", on);
     if (on) { const d = F.fromIso(state.start); calMonth = new Date(d.getFullYear(), d.getMonth(), 1); renderCal(); const b = c.querySelector(".sel") || c.querySelector(".cd:not(.off)"); if (b) b.focus(); }
   }
-  $("start").addEventListener("click", () => openCal($("cal").hidden));
+  $("start").addEventListener("click", () => { const on = $("cal").hidden; menu("ot", false); menu("nt", false); openCal(on); });
   $("cal").addEventListener("click", e => {
     const n = e.target.closest(".cnav"); if (n) { calMonth = new Date(calMonth.getFullYear(), calMonth.getMonth() + +n.dataset.m, 1); renderCal(); return; }
     const b = e.target.closest("[data-d]"); if (!b) return;
@@ -551,8 +554,13 @@
   });
   document.addEventListener("click", e => { if (!$("cal").hidden && !e.target.closest(".datepick")) openCal(false); });
   document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("cal").hidden) { openCal(false); $("start").focus(); } });
-  $("otCtl").addEventListener("click", e => { const b = e.target.closest("button[data-o]"); if (!b || +b.dataset.o === state.ot) return; bkSel = null; setSettings({ ot: +b.dataset.o }); render(); });
-  $("ntCtl").addEventListener("click", e => { const b = e.target.closest("button[data-n]"); if (!b || +b.dataset.n === state.nt) return; bkSel = null; setSettings({ nt: +b.dataset.n }); render(); });
+  // The two words in the title open small menus.
+  const menu = (id, on) => { $(id + "Menu").hidden = !on; $(id + "Pick").setAttribute("aria-expanded", on); if (on) { const c = $(id + "Menu").querySelector('[aria-checked="true"]'); if (c) c.focus(); } };
+  ["ot", "nt"].forEach(id => $(id + "Pick").addEventListener("click", () => { const on = $(id + "Menu").hidden; menu("ot", false); menu("nt", false); openCal(false); menu(id, on); }));
+  document.addEventListener("click", e => { if (!e.target.closest(".pk")) { menu("ot", false); menu("nt", false); } });
+  document.addEventListener("keydown", e => { ["ot", "nt"].forEach(id => { if (e.key === "Escape" && !$(id + "Menu").hidden) { menu(id, false); $(id + "Pick").focus(); } }); });
+  $("otMenu").addEventListener("click", e => { const b = e.target.closest("button[data-o]"); if (!b) return; menu("ot", false); $("otPick").focus(); if (+b.dataset.o === state.ot) return; bkSel = null; setSettings({ ot: +b.dataset.o }); render(); });
+  $("ntMenu").addEventListener("click", e => { const b = e.target.closest("button[data-n]"); if (!b) return; menu("nt", false); $("ntPick").focus(); if (+b.dataset.n === state.nt) return; bkSel = null; setSettings({ nt: +b.dataset.n }); render(); });
   $("dbd").onclick = () => { dbd = !dbd; store.set("five-day-plan-dbd", dbd); renderTabs(); renderWeeks(); };
   const wstep = dir => { const box = $("weeks"), card = box.querySelector(".wk"); if (card) box.scrollBy({ left: dir * (lang === "ar" ? -1 : 1) * (card.offsetWidth + 12), behavior: calm ? "auto" : "smooth" }); };
   $("wPrev").onclick = () => wstep(-1); $("wNext").onclick = () => wstep(1);
