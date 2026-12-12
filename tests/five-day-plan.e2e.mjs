@@ -124,10 +124,12 @@ try {
   await laptop.waitForFunction(() => document.activeElement && document.activeElement.id === "todayNote", null, { timeout: 5000 });
   step("after signing in from the box, the reflection box is ready to type in");
   await laptop.click('#tabbar [data-v="plan"]');
-  await laptop.click("#d-0"); await laptop.click('.nbtn[data-n="0"]'); await laptop.fill("#n-0", "Light in the beginning");
-  await laptop.locator("#n-0").blur(); await laptop.waitForTimeout(400);
+  await laptop.click("#d-0");
+  expect(!(await laptop.$("#weeks .nbtn")), "day by day is view only: no pencil");
+  await laptop.click('#tabbar [data-v="today"]'); await laptop.fill("#todayNote", "Light in the beginning");
+  await laptop.locator("#todayNote").blur(); await laptop.waitForTimeout(400);
   let s = saved();
-  expect(s.start === sun && s.nt === 2 && s.on === true && s.days[0].done && s.days[0].note === "Light in the beginning", "uploaded: " + JSON.stringify(s));
+  expect(s.start === sun && s.nt === 2 && s.on === true && s.days[0].done && s.days[5].note === "Light in the beginning", "uploaded: " + JSON.stringify(s));
   await laptop.click('#tabbar [data-v="today"]');
   expect((await txt(laptop, "journalH")) === "1 reflection" && await laptop.isVisible("#journal .jr") && (await txt(laptop, "journal")).includes("Light in the beginning"), "My journey shows the note as a card");
   step("tick and reflection saved to the account (plan begun) and shown under Reflections in My journey");
@@ -149,7 +151,7 @@ try {
     const pl = await device({ viewport: { width: 1200, height: 900 }, reducedMotion: "reduce" });
     await pl.goto(base + "#plan"); await pl.waitForTimeout(200);
     expect(await pl.isVisible("#v-plan"), "opened on Plan");
-    await pl.click("#signin #gsi"); await waitText(pl, "sync", "Synced");
+    await pl.click("#acct"); await pl.click("#signin #gsi"); await waitText(pl, "sync", "Synced");
     expect(await pl.isVisible("#v-today") && new URL(pl.url()).hash === "", "signing in lands on Today");
     step("opened on Plan, signed in from the Sync box → lands on Today");
   }
@@ -159,7 +161,7 @@ try {
   step("phone: quiet sign-in opens the begun plan with the same settings, tick and reflection");
   await phone.click("#d-1"); await phone.click("#d-0"); await phone.waitForTimeout(400); // tick day 2, untick day 1
   s = saved();
-  expect(s.days[1].done && !s.days[0].done && s.days[0].note === "Light in the beginning", "phone changes saved: " + JSON.stringify(s.days));
+  expect(s.days[1].done && !s.days[0].done && s.days[5].note === "Light in the beginning", "phone changes saved: " + JSON.stringify(s.days));
   const overflow = await phone.evaluate(() => document.documentElement.scrollWidth - innerWidth);
   const bar = await phone.locator("#tabbar").boundingBox();
   expect(overflow <= 0 && bar.y + bar.height > 844 - 40, "phone overflow " + overflow + " / tab bar at " + JSON.stringify(bar));
@@ -180,7 +182,7 @@ try {
   step("Arabic: page is right-to-left and chapter ranges read in the right order" + (order === null ? " (today is a single chapter)" : ""));
   await phone.screenshot({ path: shots + "/fd-ar-light-phone.png", fullPage: true });
 
-  await laptop.click("#signout"); await laptop.click('#tabbar [data-v="plan"]'); await laptop.click("#d-3"); await laptop.waitForTimeout(300);
+  await laptop.click("#acct"); await laptop.click("#signout"); await laptop.click('#tabbar [data-v="plan"]'); await laptop.click("#d-3"); await laptop.waitForTimeout(300);
   expect(!saved().days[3] && await laptop.isVisible("#gate") && !(await laptop.isChecked("#d-3")), "tick after sign-out");
   await laptop.click("#gateClose");
   step("after sign out, a tick asks to sign in again and isn't made");
@@ -215,7 +217,7 @@ try {
   const ph = await breakDevice({ viewport: { width: 390, height: 844 }, reducedMotion: "reduce", isMobile: true });
   await ph.screenshot({ path: shots + "/fd-welcome-phone.png", fullPage: true });
 
-  await laptop.click("#signin #gsi"); await waitText(laptop, "sync", "Synced");
+  await laptop.click("#acct"); await laptop.click("#signin #gsi"); await waitText(laptop, "sync", "Synced");
   await laptop.click("#reset"); await laptop.click("#reset"); await laptop.waitForTimeout(300);
   expect(saved() === null && (await laptop.locator("#journalH").textContent()) === "No reflections yet" && await laptop.isVisible("#begin") && !(await laptop.isVisible("#tabbar")), "start over deletes cloud copy");
   step("start over (two taps) clears this device, deletes the synced copy and returns to the first-visit Plan");

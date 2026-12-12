@@ -45,7 +45,7 @@
       mTest: "Testament finished", mAll: "Journey complete", mAllT: "The whole Bible", mAllD: "66 books in 52 weeks.", mNext: "Coming up",
       mNextBook: n => n === 1 ? "1 chapter to go." : `${n} chapters to go.`, mHalfNext: n => `${n} readings away.`, mFirstT: "Day 1", mFirstD: "Your first moment comes with your first reading.",
       showAll: n => `Show all ${n}`, showLess: "Show fewer", more: "Read more", less: "Show less", begin: "Begin my plan",
-      h1a: "The Old Testament", h1b: "the New Testament", cm: ",", h1c: "Starting", beginGo: "Begin my plan →", setupNew: "Set up your plan", setupNewP: "Pick when to start and how often to read each Testament. You can change all of it any time.",
+      h1a: "The Old Testament", h1b: "The New Testament", cm: ",", h1c: "Starting", beginGo: "Begin my plan →", setupNew: "Set up your plan", setupNewP: "Pick when to start and how often to read each Testament. You can change all of it any time.",
       setupOn: "Your plan", setupOnP: "Change it any time. Your ticks and reflections stay with their days.",
       sDone: "Days read", sCh: "Chapters read", sWeek: "This week", sFinish: "Finish line", of5: n => `${n} of 5`,
       catchN: n => n === 1 ? "1 reading to catch up" : `${n} readings to catch up`, catchP: "No rush. Friday and Saturday are made for this.",
@@ -200,7 +200,7 @@
   function renderSync() {
     const m = t()[syncMsg];
     $("sync").textContent = typeof m === "function" ? m(who || "Google") : m;
-    $("signout").hidden = !token;
+    $("signout").hidden = !token; $("adot").classList.toggle("on", !!token);
     const box = $("signin");
     box.hidden = !GOOGLE_CLIENT_ID || !!token;
     if (!box.hidden && window.google && google.accounts && box.dataset.lang !== lang + theme) {
@@ -407,10 +407,9 @@
       const sp = spans(l), books = l === "o" ? F.OT : F.NT, names = l === "o" ? (state.ot > 1 ? tx.ogShort : tx.og) : (state.nt === 4 ? tx.ngShort : tx.ngMid), secs = [];
       sp.forEach(x => { const g = books[x.b][3], z = secs[secs.length - 1]; if (z && z.g === g && z.e >= x.s - 1) z.e = Math.max(z.e, x.e); else secs.push({ g, s: x.s, e: x.e }); });
       const strip = secs.map(x => `<span style="--a:${pct(x.s)};--s:${pct(x.e - x.s + 1)};--c:${scol(l, x.g)}" title="${esc(names[x.g])}">${x.e - x.s >= 12 ? esc(names[x.g]) : ""}</span>`).join("");
-      const bands = sp.map((x, k) => { const n = x.e - x.s + 1, sz = (n >= bname(l, x.b).length * 2.4 ? "fit " : "") + (n >= 4 ? "" : "sm"), sel = bkSel && bkSel.l === l && bkSel.s === x.s;
+      const bands = sp.map((x, k) => { const n = x.e - x.s + 1, sz = (n >= 3 ? "" : "xs ") + (n >= 4 ? "" : "sm"), sel = bkSel && bkSel.l === l && bkSel.s === x.s;
         return `<button type="button" class="bk ${sz}${sel ? " sel" : ""}" data-l="${l}" data-b="${x.b}" data-s="${x.s}" data-e="${x.e}" style="--a:${pct(x.s)};--s:${pct(n)};--c:${scol(l, books[x.b][3])};--o:${k % 2 ? 24 : 36}%" aria-label="${esc(bname(l, x.b))}"><b>${esc(bname(l, x.b))}</b></button>`; }).join("");
-      let lastTag = -9; const tags = sp.filter(x => { const n = x.e - x.s + 1, m = x.s + n / 2; if (n < 3 || n >= bname(l, x.b).length * 2.4 || m - lastTag < 4.5) return false; lastTag = m; return true; }).map(x => `<span style="--m:${pct(x.s + (x.e - x.s + 1) / 2)}">${esc(bname(l, x.b))}</span>`).join("");
-      return `<div class="ln"><div class="lh">${l === "o" ? tx.otRow : tx.ntRow}<span>${l === "o" ? tx.otRowS(state.ot) : tx.ntRowS(state.nt)}</span></div><div class="lb"><div class="strip">${strip}</div><div class="books">${bands}${here}</div></div><div class="tags" aria-hidden="true">${tags}</div></div>`;
+      return `<div class="ln"><div class="lh">${l === "o" ? tx.otRow : tx.ntRow}<span>${l === "o" ? tx.otRowS(state.ot) : tx.ntRowS(state.nt)}</span></div><div class="lb"><div class="strip">${strip}</div><div class="books">${bands}${here}</div></div></div>`;
     };
     const here = p.kind === "before" || p.kind === "complete" ? "" : `<i class="hereY" style="--a:${pct(Math.min(p.idx, DAYS - 1) + .5)}"></i>`;
     let lastM = -1; const ms = [];
@@ -449,9 +448,8 @@
         const i = w * 5 + d, dn = isDone(i), note = noteOf(i), open = openNotes.has(i), lbl = dayName(i) + " " + fmtShort(dateOf(i));
         h += `<div class="day${dn ? " done" : ""}${i === todayIdx ? " now" : ""}" id="row-${i}"><input type="checkbox" class="chk" id="d-${i}" data-i="${i}"${dn ? " checked" : ""} aria-label="${esc(lbl)}">
           <label class="dt" for="d-${i}"><b>${dayName(i)}</b>${fmtShort(dateOf(i))}</label>
-          <div class="ps"><span class="pt"><span class="tag">${tx.otTag}</span>${esc(otP(i))}</span><span class="pt"><span class="tag">${tx.ntTag}</span>${esc(ntP(i))}</span>${note && !open ? `<span class="prev" dir="auto">${esc(note)}</span>` : ""}</div>
-          <button type="button" class="nbtn${note ? " has" : ""}" data-n="${i}" aria-expanded="${open}" aria-label="${esc(note ? tx.editNote : tx.addNote)}" title="${esc(note ? tx.editNote : tx.addNote)}">${PENCIL}</button>
-          ${open ? `<div class="ed">${editor(i, "n-" + i)}</div>` : ""}</div>`;
+          <div class="ps"><span class="pt"><span class="tag">${tx.otTag}</span>${esc(otP(i))}</span><span class="pt"><span class="tag">${tx.ntTag}</span>${esc(ntP(i))}</span>${note ? `<span class="prev" dir="auto">${esc(note)}</span>` : ""}</div>
+</div>`;
       }
       h += `</div>`;
     }
@@ -546,6 +544,10 @@
     if (on) { const d = F.fromIso(state.start); calMonth = new Date(d.getFullYear(), d.getMonth(), 1); renderCal(); const b = c.querySelector(".sel") || c.querySelector(".cd:not(.off)"); if (b) b.focus(); }
   }
   $("start").addEventListener("click", () => { const on = $("cal").hidden; menu("ot", false); menu("nt", false); openCal(on); });
+  const acct = on => { $("acctPop").hidden = !on; $("acct").setAttribute("aria-expanded", on); if (on) { $("signin").dataset.lang = ""; renderSync(); } };
+  $("acct").addEventListener("click", () => acct($("acctPop").hidden));
+  document.addEventListener("click", e => { if (!$("acctPop").hidden && !e.target.closest(".acct")) acct(false); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("acctPop").hidden) { acct(false); $("acct").focus(); } });
   $("cal").addEventListener("click", e => {
     e.stopPropagation(); // re-rendering detaches e.target, so the outside-click check would close the calendar
     const n = e.target.closest(".cnav"); if (n) { calMonth = new Date(calMonth.getFullYear(), calMonth.getMonth() + +n.dataset.m, 1); renderCal(); return; }
@@ -569,12 +571,6 @@
     bkSel = { l: b.dataset.l, b: +b.dataset.b, s: +b.dataset.s, e: +b.dataset.e };
     $("chart").querySelectorAll(".bk.sel").forEach(x => x.classList.remove("sel")); b.classList.add("sel"); showBk(); });
   $("weeks").addEventListener("change", e => { if (e.target.matches(".chk")) toggle(+e.target.dataset.i, e.target); });
-  $("weeks").addEventListener("click", e => {
-    const b = e.target.closest(".nbtn"); if (!b) return;
-    const i = +b.dataset.n;
-    if (openNotes.has(i)) { openNotes.delete(i); noteCommit(i); render(); return; }
-    openNotes.add(i); renderWeeks(); const ta = $("n-" + i); if (ta) ta.focus();
-  });
   const go = v => { entering = true; view = v; history.replaceState(null, "", v === "today" ? location.pathname : "#" + v); flash = ""; render(); window.scrollTo(0, 0); };
   $("tabbar").addEventListener("click", e => { const b = e.target.closest("button[data-v]"); if (b) go(b.dataset.v); });
   document.addEventListener("click", e => { const b = e.target.closest("[data-view]"); if (b) go(b.dataset.view); });

@@ -16,6 +16,12 @@
   <nav>
     <a class="ghost" href="/" id="back"></a>
     <span class="sp"></span>
+    <span class="acct"><button class="ghost" id="acct" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="acctPop"><span class="adot" id="adot"></span><span data-t="syncH"></span></button>
+      <section class="panel sync" id="acctPop" role="dialog" aria-label="Sync" hidden>
+        <div><span class="label" data-t="syncH"></span><p class="sub" id="sync" role="status"></p></div>
+        <div id="signin"></div>
+        <button class="ghost" id="signout" type="button" data-t="signout" hidden></button>
+      </section></span>
     <button class="ghost" id="lang" type="button">عربي</button>
     <button class="ghost" id="theme" type="button">Light</button>
   </nav>
@@ -59,11 +65,6 @@
   </div>
 
 
-  <section class="panel sync">
-    <div><span class="label" data-t="syncH"></span><p class="sub" id="sync" role="status"></p></div>
-    <div id="signin"></div>
-    <button class="ghost" id="signout" type="button" data-t="signout" hidden></button>
-  </section>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <footer><p id="foot"></p></footer>
   <dialog id="gate" aria-labelledby="gateH">
