@@ -184,7 +184,6 @@
   }
 
   $("begin").onclick = () => {
-    if (needSignIn(() => $("begin").onclick())) return;
     state = P.cleanState({ days: Number($("len").value), start: $("startDate").value || P.isoDate(new Date()), done: [] });
     save(); render();
   };

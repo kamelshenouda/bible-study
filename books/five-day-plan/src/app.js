@@ -15,7 +15,7 @@
       todayL: "Today", weekL: "Your week", yearL: "The year at a glance", planL: "Day-by-day plan", planH: "52 weeks, 260 readings",
       lgOT: "Old Testament: 3–4 chapters", lgNT: k => `New Testament: ${k} chapter${k > 1 ? "s" : ""}`,
       days: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"], read: "Read", rest: "Rest or catch up",
-      dayOf: n => `Day ${n} of 260`, weekN: w => `Week ${w}`, readOf: "read", ot: "Old Testament", nt: "New Testament", ntRound: (r, k) => `NT reading ${r} of ${k}`,
+      dayOf: n => `Day ${n} of 260`, weekN: w => `Week ${w}`, readOf: n => `of ${n} read`, ot: "Old Testament", nt: "New Testament", ntRound: (r, k) => `NT reading ${r} of ${k}`,
       mark: "Mark as read", unmark: "Read ✓ · Undo", restH: "Rest day", restP: "No new reading today. Use it to catch up on anything you missed this week.",
       nextUp: d => `Next reading · ${d}`, before: d => `Your plan starts ${d}. This is Day 1:`,
       complete: k => `Plan complete. You read the Old Testament once and the New Testament ${{ 1: "once", 2: "twice", 4: "four times" }[k]}.`,
@@ -41,7 +41,7 @@
       todayL: "النهارده", weekL: "أسبوعك", yearL: "السنة كلها في نظرة", planL: "الخطة يوم بيوم", planH: "52 أسبوع، 260 قراءة",
       lgOT: "العهد القديم: 3–4 أصحاحات", lgNT: k => `العهد الجديد: ${arCh(k)}`,
       days: ["الحد", "الاتنين", "التلات", "الأربع", "الخميس", "الجمعة", "السبت"], read: "قراءة", rest: "راحة أو تعويض",
-      dayOf: n => `يوم ${n} من 260`, weekN: w => `أسبوع ${w}`, readOf: "قريتهم", ot: "العهد القديم", nt: "العهد الجديد", ntRound: (r, k) => `قراءة العهد الجديد ${r} من ${k}`,
+      dayOf: n => `يوم ${n} من 260`, weekN: w => `أسبوع ${w}`, readOf: n => `من ${n}`, ot: "العهد القديم", nt: "العهد الجديد", ntRound: (r, k) => `قراءة العهد الجديد ${r} من ${k}`,
       mark: "علّم إني قريته", unmark: "قريته ✓ · رجوع", restH: "يوم راحة", restP: "مفيش قراءة جديدة النهارده. استغله تعوّض أي حاجة فاتتك الأسبوع ده.",
       nextUp: d => `القراءة الجاية · ${d}`, before: d => `خطتك هتبدأ ${d}. ده أول يوم:`,
       complete: k => `خلّصت الخطة! قريت العهد القديم مرة والعهد الجديد ${{ 1: "مرة", 2: "مرتين", 4: "4 مرات" }[k]}.`,
@@ -149,7 +149,8 @@
 
 
   // ---------- sign in before saving ----------
-  // With sign-in available, every change is saved to the account, so changes wait for sign-in.
+  // With sign-in available, ticks and reflections are saved to the account, so they wait for sign-in.
+  // Plan settings (start date, NT per year) stay free to explore without signing in.
   let pending = null;
   function needSignIn(then) {
     if (!GOOGLE_CLIENT_ID || token) return false;
@@ -211,7 +212,7 @@
     const ring = `<div class="ring"><svg width="120" height="120" viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7AF5E6"/><stop offset=".5" stop-color="#2EA8F5"/><stop offset="1" stop-color="#3D6CF2"/></linearGradient></defs>
       <circle cx="60" cy="60" r="52" fill="none" stroke="var(--line)" stroke-width="9"/>
       <circle cx="60" cy="60" r="52" fill="none" stroke="url(#rg)" stroke-width="9" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C * (1 - count / DAYS)}"/></svg>
-      <div class="c"><span class="num">${count}</span><span class="small">/ <span class="num">260</span> ${tx.readOf}</span></div></div>`;
+      <div class="c"><span class="num">${count}</span><span class="small">${tx.readOf('<span class="num">260</span>')}</span></div></div>`;
     if (p.kind === "complete") { el.innerHTML = ring + `<div class="tbody"><h2>${tx.complete(state.nt)}</h2></div>`; return; }
     const i = Math.min(p.idx, DAYS - 1), w = Math.floor(i / 5), round = Math.floor(i / (DAYS / state.nt)) + 1, dn = isDone(i);
     const head = p.kind === "read" ? `<h2>${fmtLong(new Date())}</h2>`
@@ -279,13 +280,11 @@
   $("start").addEventListener("change", e => {
     const d = F.fromIso(e.target.value), snap = $("snap");
     if (!d) { e.target.value = state.start; return; }
-    const want = e.target.value;
-    if (needSignIn(() => { $("start").value = want; $("start").dispatchEvent(new Event("change")); })) { e.target.value = state.start; return; }
     const s = F.nextSunday(d);
     snap.hidden = d.getDay() === 0; snap.textContent = t().snap(fmtLong(s));
     tab = null; setSettings({ start: F.iso(s) }); render();
   });
-  $("ntCtl").addEventListener("click", e => { const b = e.target.closest("button[data-n]"); if (!b || +b.dataset.n === state.nt) return; const n = +b.dataset.n; if (needSignIn(() => { setSettings({ nt: n }); render(); })) return; setSettings({ nt: +b.dataset.n }); render(); });
+  $("ntCtl").addEventListener("click", e => { const b = e.target.closest("button[data-n]"); if (!b || +b.dataset.n === state.nt) return; setSettings({ nt: +b.dataset.n }); render(); });
   $("tabs").addEventListener("click", e => { const b = e.target.closest(".tab"); if (!b) return; tab = +b.dataset.q; renderTabs(); renderWeeks(); });
   $("weeks").addEventListener("change", e => { if (e.target.matches(".chk")) toggle(+e.target.dataset.i); });
   $("weeks").addEventListener("click", e => {

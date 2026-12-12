@@ -49,7 +49,9 @@ h2{font:600 22px/1.25 Sora,sans-serif;margin:0 0 6px}
 .ring{position:relative;width:120px;height:120px}
 .ring svg{transform:rotate(-90deg)}
 .ring .c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
-.ring .c .num{font-size:26px;line-height:1.1}
+.ring .c>.num{font-size:26px;line-height:1.1}
+.ring .c .small{white-space:nowrap}
+.ring .c .small .num{font-size:inherit}
 .tbody{display:flex;flex-direction:column;gap:14px}
 .pills{display:flex;gap:8px;flex-wrap:wrap}
 .pill{font:600 12px/1 Montserrat,sans-serif;padding:7px 10px;border-radius:999px;border:1px solid var(--line);color:var(--sub)}
