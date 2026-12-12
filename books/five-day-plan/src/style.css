@@ -215,3 +215,4 @@ dialog#gate .sub{margin:8px 0 18px}
 button.cd:hover{background:var(--now)}.cd.off{color:var(--muted);opacity:.35;cursor:default}
 .cd.sel{background:var(--accent);color:var(--bg);font-weight:700}.cd.today{box-shadow:inset 0 0 0 1px var(--line)}
 .cal-n{margin:10px 0 0;font:400 12px Montserrat,sans-serif;color:var(--muted)}[lang="ar"] .cal-n{font-family:Cairo,sans-serif}
+.panel.settings.setup{position:relative;z-index:30}

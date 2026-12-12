@@ -71,6 +71,7 @@ try {
     const heads = await laptop.locator("#cal .cw").allInnerTexts(), mon = F.iso(F.addDays(nextSun, 1));
     expect(heads[0] === "S" && heads[1] === "M" && await laptop.locator(`#cal [data-d="${mon}"]`).count() === 0 && await laptop.locator("#cal .cd.sel").count() === 1, "Sunday-first, Mondays not pickable " + heads);
     await laptop.screenshot({ path: shots + "/fd-picker.png", clip: { x: 0, y: 0, width: 1200, height: 560 } });
+
     await laptop.keyboard.press("Escape");
     expect(!(await laptop.isVisible("#cal")) && !(await laptop.isVisible("#gate")), "Escape closes, no sign-in");
   }
@@ -208,6 +209,15 @@ try {
     await m.reload(); await waitText(m, "sync", "Synced");
     await m.click('#tabbar [data-v="plan"]');
     expect(await m.evaluate(() => getComputedStyle(document.getElementById("tabbar")).getPropertyValue("--i").trim()) === "0", "tab indicator on Plan");
+    { // with motion on, the open calendar must cover the intro (its rise-in animation makes its own layer)
+      await m.click("#start");
+      const covered = await m.evaluate(() => { const c = document.getElementById("cal").getBoundingClientRect(); let ok = 0, n = 0;
+        for (let x = c.left + 8; x < c.right - 8; x += 24) for (let y = c.top + 8; y < c.bottom - 8; y += 24) { n++; const el = document.elementFromPoint(x, y); if (el && el.closest("#cal")) ok++; }
+        return ok + "/" + n; });
+      expect(covered.split("/")[0] === covered.split("/")[1], "calendar covered by other parts at some points: " + covered);
+      await m.keyboard.press("Escape");
+      step("with motion on, the open calendar sits above the intro (" + covered + " points)");
+    }
     for (let d = 0; d < 4; d++) await m.click("#d-" + d);
     const sparks = await m.locator(".spark").count();
 
