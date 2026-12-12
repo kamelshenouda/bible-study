@@ -16,7 +16,7 @@
   <nav>
     <a class="ghost" href="/" id="back"></a>
     <span class="sp"></span>
-    <span class="acct"><button class="ghost" id="acct" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="acctPop"><span class="adot" id="adot"></span><span data-t="syncH"></span></button>
+    <span class="acct"><button class="ghost" id="acct" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="acctPop"></button>
       <section class="panel sync" id="acctPop" role="dialog" aria-label="Sync" hidden>
         <div><span class="label" data-t="syncH"></span><p class="sub" id="sync" role="status"></p></div>
         <div id="signin"></div>
@@ -36,6 +36,7 @@
   <div class="view" id="v-today" hidden>
     <div id="welcome"></div>
     <section class="block"><div class="panel today" id="today"></div><div id="catch"></div><div class="stats" id="stats"></div></section>
+    <section class="block" id="jEmpty" hidden></section>
     <section class="block jgrid"><div class="panel" id="shelves"></div><div class="panel" id="yearRing"></div></section>
     <section class="block" id="momentsB"><h2 class="sect" data-t="momentsH"></h2><div class="moments" id="moments"></div></section>
     <section class="block" id="refl"><h2 class="sect" id="journalH"></h2><div class="journal" id="journal"></div><button type="button" class="link" id="showAll" hidden></button></section>
@@ -49,6 +50,7 @@
       <p class="sub setp" id="setupP"></p><p class="note" id="snap" role="status" hidden></p>
       <p class="lede" id="lede"></p>
       <button type="button" class="solid cta-main" id="begin"></button>
+  <button class="link reset" id="reset" type="button" data-t="reset"></button>
     </header>
     <div class="kf" id="kf"></div>
     <section class="block"><span class="label" data-t="weekL"></span><div class="week" id="week"></div>
@@ -56,17 +58,15 @@
     <div id="later"></div>
     <section class="block" id="year"><span class="label" data-t="yearL"></span>
       <div class="panel yr"><p class="bkinfo" id="bkInfo" role="status"></p><div class="river" id="chart"></div></div>
-      <div class="legends" id="legends"></div></section>
+      <div class="legends" id="legends"></div><p class="small how" id="foot"></p></section>
     <section class="block">
       <div class="plan-head"><div><span class="label" data-t="planL"></span><h2 data-t="planH"></h2></div>
         <div class="dbd-ctl"><button type="button" class="ghost wnav" id="wPrev" hidden></button><button type="button" class="ghost wnav" id="wNext" hidden></button><button type="button" class="ghost" id="dbd" aria-expanded="false" aria-controls="weeks"></button></div></div>
       <div class="weeks" id="weeks" hidden></div></section>
-    <button class="ghost" id="reset" type="button" data-t="reset"></button>
   </div>
 
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <footer><p id="foot"></p></footer>
   <dialog id="gate" aria-labelledby="gateH">
     <h2 id="gateH" data-t="gateH"></h2>
     <p class="sub" data-t="gateP"></p>

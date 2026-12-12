@@ -274,7 +274,7 @@ h2.sect{font:600 22px/1.2 Sora,sans-serif;margin:0 0 12px}[lang="ar"] h2.sect{fo
 .strip,.books{position:relative}
 .strip span{position:absolute;inset-inline:0;top:var(--a);height:var(--s);background:var(--c);border-radius:2px;font-size:0;overflow:hidden}
 .bk{position:absolute;inset-inline:0;top:var(--a);height:var(--s);margin:0;border:0;border-radius:0;padding:0 8px;display:flex;align-items:center;background:color-mix(in srgb,var(--c) var(--o),transparent);box-shadow:inset 0 1px 0 var(--bg);color:var(--ink);cursor:pointer;overflow:hidden;text-align:start}
-.bk b{font:600 12px/1.1 Sora,sans-serif;white-space:nowrap}[lang="ar"] .bk b{font:700 12px Cairo,sans-serif}
+.bk b{font:400 12px/1.1 Montserrat,sans-serif;white-space:nowrap}[lang="ar"] .bk b{font:400 12px Cairo,sans-serif}
 .bk.sm b{display:none}
 .bk:hover,.bk.sel{background:color-mix(in srgb,var(--c) 62%,transparent)}
 .bk:focus-visible{outline:2px solid var(--accent);outline-offset:-2px;z-index:1}
@@ -332,3 +332,81 @@ h2.sect{font:600 22px/1.2 Sora,sans-serif;margin:0 0 12px}[lang="ar"] h2.sect{fo
 #signin[hidden],#signout[hidden]{display:none}
 @media (max-width:560px){#acctPop{position:fixed;top:72px;inset-inline:16px;width:auto}}
 #acctPop>div:first-child{flex:none}
+
+/* Today card: labelled week dots and plain "where you are" line */
+.wkrow{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.wkrow .dots{display:flex;gap:10px}
+.dcol{display:flex;flex-direction:column;align-items:center;gap:4px}
+.dcol .dn{font:600 10px Montserrat,sans-serif;color:var(--muted)}[lang="ar"] .dcol .dn{font:700 10px Cairo,sans-serif}
+.pills.where{display:flex;flex-wrap:wrap;gap:0;margin:0;color:var(--sub)}
+.pills.where .pill{border:0;background:none;padding:0;font-size:13px}
+.pills.where .pill+.pill::before{content:"·";margin:0 8px;color:var(--muted)}
+/* Empty My journey */
+.je h2{margin:6px 0 4px}
+.je-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:18px}
+.je-i{display:flex;flex-direction:column;gap:6px;padding:16px;border-radius:14px;border:1px solid var(--line);background:linear-gradient(160deg,color-mix(in srgb,var(--c) 14%,transparent),transparent 70%)}
+.je-n{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:var(--bg);background:var(--c)}
+#jEmpty[hidden],#stats[hidden],.jgrid[hidden],#momentsB[hidden]{display:none}
+/* Months run across both Testaments */
+#chart{position:relative}
+.mgrid{position:absolute;inset-inline:0;top:44px;height:1170px;pointer-events:none;z-index:2}
+.mgrid span{position:absolute;inset-inline:0;top:var(--a);border-top:1px dashed color-mix(in srgb,var(--ink) 30%,transparent)}
+.mgrid span:first-child{display:none}
+@container (min-width:640px){
+  .mgrid{top:16px;bottom:0;height:auto}
+  .mgrid span{top:0;bottom:0;inset-inline:auto;inset-inline-start:var(--a);border-top:0;border-inline-start:1px dashed color-mix(in srgb,var(--ink) 30%,transparent)}
+}
+
+#reset.reset{display:block;margin-top:14px;padding:0;background:none;border:0;color:var(--muted);font-size:13px;text-decoration:underline dotted;cursor:pointer}
+#reset.reset[hidden]{display:none}#reset.armed{color:#FF8A8A}
+.how{margin:14px 0 0;color:var(--muted)}
+
+#acct{text-transform:none;letter-spacing:0}
+#acct.signed{padding:4px 14px 4px 4px}
+.avw{position:relative;display:inline-flex}
+.av{width:28px;height:28px;border-radius:50%;object-fit:cover;display:grid;place-items:center;background:linear-gradient(135deg,#7AF5E6,#3D6CF2);color:#0b0b0b;font-weight:700;font-size:13px}
+.avw .adot{position:absolute;right:-1px;bottom:-1px;width:10px;height:10px;border:2px solid var(--bg);box-shadow:none;background:#5BD68A}
+.avw .adot.busy{background:#FFD37A}.avw .adot.err{background:#FF8A8A}
+.an{max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media (max-width:420px){.an{display:none}#acct.signed{padding:4px}}
+
+/* Calmer river: one-to-two-day books melt into one quiet block instead of many slivers */
+.bk.xs{box-shadow:none;--o:30%!important}
+.bk.xs+.bk.xs{background:color-mix(in srgb,var(--c) 30%,transparent)}
+.mgrid span{border-color:color-mix(in srgb,var(--ink) 14%,transparent)!important;border-style:dotted!important}
+
+/* ---------- Living motion (all off under reduced motion) ---------- */
+@media (prefers-reduced-motion:no-preference){
+  /* the ribbon breathes and drifts slowly */
+  .ribbon svg g path{animation:sway 14s ease-in-out infinite alternate;transform-origin:50% 0}
+  .ribbon svg g path:nth-child(2n){animation-duration:17s;animation-delay:-3s}
+  .ribbon svg g path:nth-child(3n){animation-duration:21s;animation-delay:-7s}
+  @keyframes sway{0%{transform:translateX(0) skewX(0)}50%{transform:translateX(14px) skewX(-1.5deg)}100%{transform:translateX(-10px) skewX(1deg)}}
+  .rib-wrap{animation:ribGlow 9s ease-in-out infinite alternate}
+  @keyframes ribGlow{from{opacity:.85}to{opacity:1}}
+  /* sections rise in as they scroll into view */
+  .rv{opacity:0;transform:translateY(22px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:var(--rd,0s)}
+  .rv.in{opacity:1;transform:none}
+  /* the river: bands grow along the year, the strip sweeps in */
+  .yr.in:not(.settled) .bk{animation:grow .9s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0) * 12ms)}
+  @keyframes grow{from{opacity:0;transform:scaleY(.2)}to{opacity:1;transform:none}}
+  .yr.in:not(.settled) .strip span{animation:sweep 1s cubic-bezier(.2,.8,.2,1) both}
+  @keyframes sweep{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+  .bk{transition:background .25s,transform .25s,filter .25s}
+  .bk:hover{filter:brightness(1.25);transform:translateY(-2px)}
+  /* bookshelf spines rise one after another; year ring wedges bloom */
+  .in:not(.settled) .sp{animation:grow .7s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0) * 14ms);transform-origin:50% 100%}
+  .in:not(.settled) .yring path{animation:bloom .7s cubic-bezier(.2,.8,.2,1) both;transform-origin:160px 160px}
+  @keyframes bloom{from{opacity:0;transform:scale(.85) rotate(-8deg)}to{opacity:1;transform:none}}
+  /* cards lift gently; the main button glows */
+  .panel{transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s,border-color .35s}
+  .stats .panel:hover,.je-i:hover,.jr:hover,.mm:hover{transform:translateY(-3px);box-shadow:0 14px 40px rgba(0,0,0,.28)}
+  .je-i{transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
+  .cta-main{animation:ctaGlow 3.2s ease-in-out infinite}
+  @keyframes ctaGlow{0%,100%{box-shadow:0 8px 30px color-mix(in srgb,#2EA8F5 30%,transparent)}50%{box-shadow:0 10px 44px color-mix(in srgb,#7AF5E6 55%,transparent)}}
+  .je-n{animation:pulse 2.6s ease-in-out infinite;animation-delay:calc(var(--k,0) * .4s)}
+  @keyframes pulse{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--c) 50%,transparent)}50%{box-shadow:0 0 0 8px transparent}}
+  .dd.me{animation:pulse 2.4s ease-in-out infinite;--c:var(--accent)}
+  .pkb .grad{background-size:200% 100%;animation:shimmer 6s ease-in-out infinite}
+  @keyframes shimmer{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+}
