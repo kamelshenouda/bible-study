@@ -39,6 +39,7 @@ const GSI = `window.google={accounts:{id:{initialize(o){this.cb=o.callback},prom
 const step = n => console.log("✓", n), expect = (c, m) => { if (!c) throw new Error("FAILED: " + m); };
 const saved = () => JSON.parse(db.get("five-day-plan:111") || "null");
 const browser = await chromium.launch(), errors = [];
+let dbdOn = false; // after the laptop checks the switch, other devices open with day by day shown
 async function device(opts, auto) {
   const ctx = await browser.newContext(opts);
   await ctx.route("https://accounts.google.com/gsi/client", r => r.fulfill({ contentType: "text/javascript", body: GSI }));
@@ -46,6 +47,7 @@ async function device(opts, auto) {
   const p = await ctx.newPage();
   p.on("pageerror", e => errors.push(e.message));
   if (auto) await p.addInitScript(() => { window.__auto = true; });
+  if (dbdOn) await p.addInitScript(() => { if (localStorage.getItem("five-day-plan-dbd") === null) localStorage.setItem("five-day-plan-dbd", "true"); });
   await p.goto(base);
   return p;
 }
@@ -95,6 +97,20 @@ try {
   expect(await laptop.isVisible("#v-plan") && await laptop.isVisible("#hero") && await laptop.isVisible("#kf") && await laptop.isVisible("#week") && await laptop.isVisible("#setup") && !(await laptop.isVisible("#begin")) && await laptop.isVisible("#chart") && await laptop.isVisible("#reset"), "Plan view keeps intro, setup and year");
   expect(new URL(laptop.url()).hash === "#plan", "plan in URL");
   expect(await laptop.evaluate(() => document.querySelector("#v-plan > *").id) === "setup", "settings sit at the top of Plan");
+  { // year at a glance: every book is a band; tapping one says when. Day by day is hidden until asked for, then one sideways river.
+    const bands = await laptop.locator("#chart .bk").count(), ot = await laptop.locator('#chart .bk[data-l="o"]').count();
+    await laptop.click('#chart .bk[data-l="o"][data-b="0"]');
+    const info = await txt(laptop, "bkInfo"), gEnd = [...Array(260).keys()].filter(i => F.otDay(i).some(([b]) => b === 0)).pop();
+    expect(ot === 39 && bands >= 39 + 27 && info.startsWith("Genesis") && info.includes((gEnd + 1) + " reading days") && info.includes("50 chapters") && info.includes("alongside Matthew"), "book river " + JSON.stringify({ bands, ot, info }));
+    expect(!(await laptop.isVisible("#weeks")) && (await laptop.getAttribute("#dbd", "aria-expanded")) === "false" && (await laptop.textContent("#dbd")) === "Show day by day", "day by day hidden at first");
+    await laptop.click("#dbd");
+    const r = await laptop.evaluate(() => { const w = document.getElementById("weeks"); return { cards: w.querySelectorAll(".wk").length, wide: w.scrollWidth > w.clientWidth * 5, rowsY: new Set([...w.querySelectorAll(".wk")].map(x => Math.round(x.getBoundingClientRect().top))).size }; });
+    expect(r.cards === 52 && r.wide && r.rowsY === 1, "weeks river " + JSON.stringify(r));
+    const x0 = await laptop.evaluate(() => document.getElementById("weeks").scrollLeft); await laptop.click("#wNext"); await laptop.waitForTimeout(300);
+    expect(await laptop.evaluate(() => document.getElementById("weeks").scrollLeft) > x0, "next arrow scrolls to later weeks");
+    dbdOn = true;
+    step(`year at a glance: ${bands} book bands; tapping Genesis says "${info.slice(0, 60)}…"; day by day opens on request as one row of 52 weeks that scrolls sideways`);
+  }
   step("tabs read Plan · My journey; Plan keeps the intro, key numbers, weekly rhythm, settings and year chart; #plan in the URL");
   await laptop.click("#d-0");
   expect(await laptop.isVisible("#gate") && !(await laptop.isChecked("#d-0")) && saved() === null, "tick opens sign-in box, nothing ticked");

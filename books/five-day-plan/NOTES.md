@@ -37,3 +37,7 @@
 - Your year: a ring of 52 weeks, lit in the colour of each week's Old Testament book and taller the more days read; a dot marks this week. Mirrors in Arabic.
 - Moments: big cards with confetti for books finished, streaks of 3+, full weeks, halfway, a Testament and the whole plan; outlined cards for what's next. Confetti falls only when the tab opens, never with reduced motion.
 - Reflections: cards with a strip in the day's book colours, newest four first, "Read more" for long ones, "Show all".
+
+## Plan tab: year at a glance and day by day
+- The year at a glance is a river of books: a thin strip of sections (Law, History…) over one band per book, as long as the days spent in it. Across on wide screens (names inside when they fit, otherwise angled underneath), down the page on phones (container query). Tapping a book says when it's read and what's read alongside.
+- Day by day is hidden until "Show day by day" (remembered on the device), then all 52 weeks sit in one sideways river that opens on this week, with arrows on wide screens. "Open in plan" from a reflection opens it at that week.
