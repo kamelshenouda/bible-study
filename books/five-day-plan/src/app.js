@@ -29,7 +29,7 @@
       ngMid: ["Gospels", "Acts", "Paul", "Heb–Jude", "Rev"], ngShort: ["Gospels", "Acts", "Paul", "Letters", "Rev"], otTag: "OT", ntTag: "NT",
       snap: d => `Day 1 has to be a Sunday, so the start moved to ${d}.`,
       calPrev: "Previous month", calNext: "Next month", calNote: "Day 1 is always a Sunday.",
-      reflection: n => `Reflection · Day ${n}`, placeholder: "What stood out to you today?", addNote: "Add a reflection", editNote: "Edit reflection",
+      reflection: n => `Reflection · Day ${n}`, placeholder: "What stood out to you today?", fmtBar: "Formatting", fmtB: "Bold", fmtI: "Italic", fmtUl: "Bulleted list", fmtOl: "Numbered list", fmtQ: "Quote", addNote: "Add a reflection", editNote: "Edit reflection",
       journalL: "My reflections", journalH: n => n === 0 ? "Your reflections" : n === 1 ? "1 reflection" : `${n} reflections`,
       journalEmpty: "Write one under today's reading. Each one becomes a card here.", zStatsH: "Every chapter counts", zStatsP: "Your chapters and finished books start counting with your first reading.", zShelfH: "66 books, waiting on the shelf", zShelfP: "Each book fills in as you read it, from Genesis to Revelation.", zYearH: d => `Your year begins ${d}`, zYearP: "A ring of 52 weeks. Each week you read grows taller.", zMomH: "Moments to celebrate", zMomP: "Your first week, your first finished book, halfway… each one gets its own celebration.",
       reH: "Your first reflection is waiting", reP: "A sentence is enough. Over the year these become a journal of what God showed you, day by day.", reGo: "Write today's reflection", reQ: ["What stood out to you today?", "What did this show you about God?", "Is there a verse you want to carry with you?", "What will you do differently today?", "What are you thankful for after reading?"], eH: n => n === 1 ? "Your journey begins tomorrow" : `Your journey begins in ${n} days`, eP: "Here's what fills in as you read.",
@@ -81,7 +81,7 @@
       ngMid: ["الأناجيل", "الأعمال", "بولس", "العبرانيين–يهوذا", "الرؤيا"], ngShort: ["الأناجيل", "أع", "بولس", "الرسايل", "رؤ"], otTag: "ق", ntTag: "ج",
       snap: d => `أول يوم لازم يكون حد، فالبداية اتنقلت لـ ${d}.`,
       calPrev: "الشهر اللي فات", calNext: "الشهر الجاي", calNote: "أول يوم لازم يكون حد.",
-      reflection: n => `تأمل · يوم ${n}`, placeholder: "إيه اللي لمسك النهارده؟", addNote: "اكتب تأمل", editNote: "عدّل التأمل",
+      reflection: n => `تأمل · يوم ${n}`, placeholder: "إيه اللي لمسك النهارده؟", fmtBar: "التنسيق", fmtB: "عريض", fmtI: "مائل", fmtUl: "قائمة نقط", fmtOl: "قائمة أرقام", fmtQ: "اقتباس", addNote: "اكتب تأمل", editNote: "عدّل التأمل",
       journalL: "تأملاتي", journalH: n => n === 0 ? "تأملاتك" : n === 1 ? "تأمل واحد" : n === 2 ? "تأملين" : `${n} تأملات`,
       journalEmpty: "اكتب تأمل تحت قراءة النهارده. كل تأمل هيبقى كارت هنا.", zStatsH: "كل أصحاح بيتحسب", zStatsP: "الأصحاحات والأسفار اللي خلصتها بتبدأ تتعد من أول قراءة.", zShelfH: "66 سفر مستنيين على الرف", zShelfP: "كل سفر بيتملى وإنت بتقراه، من التكوين للرؤيا.", zYearH: d => `سنتك تبدأ ${d}`, zYearP: "دايرة من 52 أسبوع. كل أسبوع تقرا فيه بيطول.", zMomH: "لحظات للاحتفال", zMomP: "أول أسبوع، أول سفر تخلصه، نص الطريق… كل واحدة ليها احتفالها.",
       reH: "أول تأمل ليك مستنيك", reP: "جملة واحدة كفاية. على مدار السنة هيبقوا دفتر باللي ربنا وراهولك يوم بيوم.", reGo: "اكتب تأمل النهارده", reQ: ["إيه اللي لفت نظرك النهارده؟", "القراءة دي وريتك إيه عن ربنا؟", "فيه آية عايز تشيلها معاك؟", "إيه اللي هتعمله بشكل مختلف النهارده؟", "إيه اللي بتشكر ربنا عليه بعد القراءة؟"], eH: n => n === 1 ? "رحلتك تبدأ بكرة" : `رحلتك تبدأ بعد ${n} أيام`, eP: "ده اللي هيتملى وإنت بتقرا.",
@@ -299,7 +299,42 @@
     $("reset").hidden = !on;
     document.querySelectorAll("#tabbar button").forEach(b => b.setAttribute("aria-current", b.dataset.v === v ? "page" : "false"));
   }
-  const editor = (i, id) => `<textarea id="${id}" data-i="${i}" dir="auto" rows="3" placeholder="${esc(t().placeholder)}">${esc(noteOf(i))}</textarea>`;
+  // Reflection editor: a small toolbar over a writing box. What you write is kept as simple Markdown.
+  const editor = (i, id) => { const tx = t(), n = noteOf(i);
+    return `<div class="rt" role="toolbar" aria-label="${esc(tx.fmtBar)}" data-for="${id}">${[["bold", "<b>B</b>", tx.fmtB], ["italic", "<i>I</i>", tx.fmtI], ["insertUnorderedList", RT_UL, tx.fmtUl], ["insertOrderedList", RT_OL, tx.fmtOl], ["quote", RT_Q, tx.fmtQ]]
+      .map(([c, ic, l]) => `<button type="button" class="rtb" data-cmd="${c}" aria-label="${esc(l)}" title="${esc(l)}">${ic}</button>`).join("")}</div>
+      <div class="rich" id="${id}" data-i="${i}" contenteditable="true" role="textbox" aria-multiline="true" aria-label="${esc(tx.placeholder)}" data-ph="${esc(tx.placeholder)}" dir="auto">${n.trim() ? F.mdToHtml(n) : ""}</div>`; };
+  const RT_UL = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/><path d="M9 6h11M9 12h11M9 18h11"/></svg>`;
+  const RT_OL = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M10 6h10M10 12h10M10 18h10"/><path d="M4 4v4M3 14h2l-2 3h2" stroke-width="1.6"/></svg>`;
+  const RT_Q = `<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 7h4v4c0 3-1.5 5-4 6l-.6-1.2C8 15 8.6 13.8 8.7 12H7zm8 0h4v4c0 3-1.5 5-4 6l-.6-1.2c1.6-.8 2.2-2 2.3-3.8H15z"/></svg>`;
+  // The editor's HTML back to Markdown (bold, italic, lists, quotes; everything else becomes plain text).
+  function htmlToMd(root) {
+    const inl = n => {
+      if (n.nodeType === 3) return n.nodeValue.replace(/\u00a0/g, " ");
+      if (n.nodeName === "BR") return "\n";
+      const k = [...n.childNodes].map(inl).join(""), tg = n.nodeName, w = n.style && (n.style.fontWeight === "bold" || +n.style.fontWeight >= 600);
+      if (!k.trim()) return k;
+      const pad = (mk, x) => { const m = /^(\s*)([\s\S]*?)(\s*)$/.exec(x); return m[1] + mk + m[2] + mk + m[3]; };
+      if (tg === "B" || tg === "STRONG" || w) return pad("**", k);
+      if (tg === "I" || tg === "EM") return pad("*", k);
+      return k;
+    };
+    const blocks = n => {
+      const out = []; let cur = null;
+      const end = () => { if (cur !== null) { out.push(...cur.replace(/\n$/, "").split("\n")); cur = null; } };
+      for (const c of n.childNodes) {
+        const tg = c.nodeName;
+        if (tg === "UL" || tg === "OL") { end(); let k = 1; for (const li of c.children) out.push((tg === "UL" ? "- " : (k++) + ". ") + inl(li).replace(/\n+/g, " ").trim()); }
+        else if (tg === "BLOCKQUOTE") { end(); blocks(c).forEach(l => out.push("> " + l)); }
+        else if (tg === "DIV" || tg === "P" || /^H\d$/.test(tg)) { end(); const b = blocks(c); out.push(...(b.length ? b : [""])); }
+        else cur = (cur || "") + inl(c);
+      }
+      end(); return out;
+    };
+    return blocks(root).join("\n").replace(/\n{3,}/g, "\n\n").replace(/\s+$/, "");
+  }
+  const isNote = el => el && (el.tagName === "TEXTAREA" || (el.classList && el.classList.contains("rich")));
+  const noteVal = el => el.tagName === "TEXTAREA" ? el.value : htmlToMd(el);
   // Before Day 1 with nothing read: one welcoming preview instead of empty charts.
   function renderEmpty() {
     // Nothing read yet: each section keeps its place and shows its own small illustration and invitation.
@@ -495,7 +530,7 @@
         const i = w * 5 + d, dn = isDone(i), note = noteOf(i), open = openNotes.has(i), lbl = dayName(i) + " " + fmtShort(dateOf(i));
         h += `<div class="day${dn ? " done" : ""}${i === todayIdx ? " now" : ""}" id="row-${i}"><input type="checkbox" class="chk" id="d-${i}" data-i="${i}"${dn ? " checked" : ""} aria-label="${esc(lbl)}">
           <label class="dt" for="d-${i}"><b>${dayName(i)}</b>${fmtShort(dateOf(i))}</label>
-          <div class="ps"><span class="pt"><span class="tag">${tx.otTag}</span>${esc(otP(i))}</span><span class="pt"><span class="tag">${tx.ntTag}</span>${esc(ntP(i))}</span>${note ? `<span class="prev" dir="auto">${esc(note)}</span>` : ""}</div>
+          <div class="ps"><span class="pt"><span class="tag">${tx.otTag}</span>${esc(otP(i))}</span><span class="pt"><span class="tag">${tx.ntTag}</span>${esc(ntP(i))}</span>${note ? `<span class="prev" dir="auto">${esc(F.mdPlain(note))}</span>` : ""}</div>
 </div>`;
       }
       h += `</div>`;
@@ -518,7 +553,7 @@
       <p class="r0-q" dir="auto"><span id="r0q">${esc(tx.reQ[Math.floor(Date.now() / 864e5) % tx.reQ.length])}</span></p>
       <button type="button" class="solid cta-main" id="r0go">${esc(tx.reGo)} ✎</button></div>` : shown.map(i => { const op = openRefl.has(i), long = noteOf(i).length > 180 || noteOf(i).split("\n").length > 3;
       return `<article class="panel jr${op ? " open" : ""}" style="--c:${bcol("o", F.otDay(i, state.ot)[0][0])};--c2:${bcol("n", F.ntDay(i, state.nt)[0][0])}"><div class="jh"><span class="label">${tx.dayOf(i + 1)}</span><span class="small">${fmtShort(dateOf(i))}</span></div>
-      <span class="jp">${esc(otP(i))} · ${esc(ntP(i))}</span><p class="jt" dir="auto">${esc(noteOf(i))}</p>
+      <span class="jp">${esc(otP(i))} · ${esc(ntP(i))}</span><div class="jt md" dir="auto">${F.mdToHtml(noteOf(i))}</div>
       <div class="jf">${long ? `<button type="button" class="link" data-more="${i}" aria-expanded="${op}">${op ? tx.less : tx.more}</button>` : "<span></span>"}<button type="button" class="link" data-go="${i}">${tx.open}</button></div></article>`; }).join("");
   }
   // ---------- motion (off when the device asks for reduced motion) ----------
@@ -669,20 +704,47 @@
   });
   // Writing a reflection waits for sign-in too; afterwards the same box is focused again.
   document.addEventListener("focusin", e => {
-    if (e.target.tagName !== "TEXTAREA" || !GOOGLE_CLIENT_ID || token) return;
+    if (!isNote(e.target) || !GOOGLE_CLIENT_ID || token) return;
     const id = e.target.id; e.target.blur();
     needSignIn(() => { const ta = $(id); if (ta) ta.focus(); });
   });
   document.addEventListener("input", e => {
-    if (e.target.tagName !== "TEXTAREA") return;
-    const i = +e.target.dataset.i; drafts[i] = e.target.value;
-    state.days[i] = { done: isDone(i), note: e.target.value, t: Date.now() }; save(true);
+    if (!isNote(e.target)) return;
+    const i = +e.target.dataset.i, v = noteVal(e.target).slice(0, F.NOTE_MAX); drafts[i] = v;
+    state.days[i] = { done: isDone(i), note: v, t: Date.now() }; save(true);
   });
   document.addEventListener("focusout", e => {
-    if (e.target.tagName !== "TEXTAREA") return;
+    if (!isNote(e.target)) return;
     noteCommit(+e.target.dataset.i);
-    setTimeout(() => { const a = document.activeElement; if (!(a && a.tagName === "TEXTAREA")) render(); }, 250);
+    setTimeout(() => { if (!isNote(document.activeElement)) render(); }, 250);
   });
+  // Toolbar: keep the selection in the box, apply the format, save.
+  try { document.execCommand("defaultParagraphSeparator", false, "div"); } catch (e) {}
+  document.addEventListener("mousedown", e => { if (e.target.closest(".rtb")) e.preventDefault(); });
+  document.addEventListener("click", e => {
+    const b = e.target.closest(".rtb"); if (!b) return;
+    const ed = $(b.closest(".rt").dataset.for); if (!ed) return;
+    if (document.activeElement !== ed) ed.focus();
+    if (GOOGLE_CLIENT_ID && !token) return; // focus asked for sign-in
+    const c = b.dataset.cmd;
+    if (c === "quote") { const sel = getSelection(), n = sel.anchorNode, inQ = n && (n.nodeType === 1 ? n : n.parentElement).closest("blockquote"); document.execCommand("formatBlock", false, inQ ? "div" : "blockquote"); }
+    else document.execCommand(c, false, null);
+    ed.dispatchEvent(new Event("input", { bubbles: true })); syncRt(ed);
+  });
+  // Pasting brings in plain text only, so nothing strange gets in.
+  document.addEventListener("paste", e => {
+    if (!e.target.closest || !e.target.closest(".rich")) return;
+    e.preventDefault(); document.execCommand("insertText", false, (e.clipboardData || window.clipboardData).getData("text/plain"));
+  });
+  // Toolbar buttons light up for the format under the cursor.
+  function syncRt(ed) {
+    const bar = document.querySelector(`.rt[data-for="${ed.id}"]`); if (!bar) return;
+    const n = getSelection().anchorNode, el = n && (n.nodeType === 1 ? n : n.parentElement), inside = el && ed.contains(el);
+    bar.querySelectorAll(".rtb").forEach(b => { const c = b.dataset.cmd; let on = false;
+      if (inside) { try { on = c === "quote" ? !!el.closest("blockquote") : c === "italic" ? !!el.closest("i,em") : c === "bold" ? !!el.closest("b,strong") : document.queryCommandState(c); } catch (x) {} }
+      b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); });
+  }
+  document.addEventListener("selectionchange", () => { const a = document.activeElement; if (a && a.classList && a.classList.contains("rich")) syncRt(a); });
   let armed = null;
   $("reset").onclick = () => { // two taps, no browser dialog
     const b = $("reset");

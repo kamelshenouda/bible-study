@@ -499,3 +499,16 @@ button.dd:not([disabled]):hover{transform:scale(1.25)}
 .wkall{font-size:13px;margin:6px 0 2px}
 .mt-row{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
 .logmany{font-size:14px;text-align:start}
+
+/* Rich reflections: toolbar + writing box; the same look when reading them back */
+.rt{display:flex;gap:4px;margin-top:8px;padding:4px;background:var(--field);border-radius:8px 8px 0 0;border-bottom:1px solid var(--line);width:max-content;max-width:100%}
+.rtb{display:grid;place-items:center;min-width:34px;height:32px;padding:0 8px;border:0;border-radius:6px;background:transparent;color:var(--muted);font:600 15px Sora,sans-serif;cursor:pointer}
+.rtb:hover{color:var(--ink);background:var(--now)}.rtb.on{color:var(--accent);background:var(--now)}
+.rtb:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.rich{min-height:110px;max-height:60vh;overflow-y:auto;font:inherit;color:var(--ink);background:var(--field);border-radius:0 8px 8px 8px;padding:12px 14px;outline:0;overflow-wrap:anywhere;cursor:text}
+.rich:focus-visible{box-shadow:0 0 0 2px var(--accent)}
+.rich:empty::before{content:attr(data-ph);color:var(--muted);pointer-events:none}
+.rich ul,.rich ol,.md ul,.md ol{margin:4px 0;padding-inline-start:22px}
+.rich blockquote,.md blockquote{margin:6px 0;padding:2px 0;padding-inline-start:12px;border-inline-start:3px solid var(--accent);color:var(--muted);font-style:italic}
+.rich b,.md b{font-weight:600}
+.md{white-space:normal}.md>div:empty{display:none}

@@ -104,5 +104,24 @@
       books: fin.o.filter(x => x >= 0).length + fin.n.filter(x => x >= 0).length };
   }
 
-  return { journey, streak, OT, NT, DAYS, WEEKS, NT_OPTS, OT_OPTS, NOTE_MAX, OT_CH, NT_CH, otDay, ntDay, passage, iso, fromIso, addDays, nextSunday, dateOf, position, cleanState, mergeState };
+  // Reflections keep a small Markdown subset: **bold**, *italic*, "- " bullets, "1. " numbers, "> " quotes.
+  const escH = x => String(x).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const inline = x => escH(x).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\*(.+?)\*/g, "<i>$1</i>");
+  function mdToHtml(src) {
+    const out = []; let list = null;
+    const close = () => { if (list) { out.push(`</${list}>`); list = null; } };
+    for (const line of String(src || "").split("\n")) {
+      let m;
+      if ((m = /^\s*[-•]\s+(.*)$/.exec(line))) { if (list !== "ul") { close(); out.push("<ul>"); list = "ul"; } out.push(`<li>${inline(m[1])}</li>`); continue; }
+      if ((m = /^\s*\d+[.)]\s+(.*)$/.exec(line))) { if (list !== "ol") { close(); out.push("<ol>"); list = "ol"; } out.push(`<li>${inline(m[1])}</li>`); continue; }
+      close();
+      if ((m = /^>\s?(.*)$/.exec(line))) out.push(`<blockquote>${inline(m[1]) || "<br>"}</blockquote>`);
+      else out.push(`<div>${inline(line) || "<br>"}</div>`);
+    }
+    close();
+    return out.join("");
+  }
+  const mdPlain = src => String(src || "").split("\n").map(l => l.replace(/^\s*([-•]|\d+[.)]|>)\s?/, "")).join("\n").replace(/\*\*(.+?)\*\*/g, "$1").replace(/\*(.+?)\*/g, "$1");
+
+  return { mdToHtml, mdPlain, journey, streak, OT, NT, DAYS, WEEKS, NT_OPTS, OT_OPTS, NOTE_MAX, OT_CH, NT_CH, otDay, ntDay, passage, iso, fromIso, addDays, nextSunday, dateOf, position, cleanState, mergeState };
 });
