@@ -143,3 +143,8 @@ dialog#gate{border:1px solid var(--line);border-radius:8px;background:var(--bg);
 dialog#gate::backdrop{background:rgba(0,0,0,.55);backdrop-filter:blur(3px)}
 dialog#gate .sub{margin:8px 0 18px}
 #gateBtn{min-height:44px;margin-bottom:16px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+.stats .panel{margin:0;display:flex;flex-direction:column;gap:4px}
+.stats .v{font:600 24px/1.25 Sora,sans-serif}[lang="ar"] .stats .v{font-family:Cairo,sans-serif;font-weight:700}
+.stats .up{color:var(--up)}.stats .behind{color:var(--down)}
+@media (max-width:520px){.stats{gap:8px}.stats .panel{padding:14px}.stats .v{font-size:19px}}

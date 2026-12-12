@@ -80,6 +80,12 @@ try {
   expect(s.start === sun && s.nt === 2 && s.days[0].done && s.days[0].note === "Light in the beginning", "uploaded: " + JSON.stringify(s));
   expect((await txt(laptop, "journalH")) === "1 reflection", "journal shows note");
   step("tick and reflection saved to the account and shown in the journal");
+  { // pace: reading days before today are due (today counts once it's a reading day that's over); 1 day read
+    const due = p.kind === "read" ? p.idx : Math.min(p.idx, 260), want = 1 < due ? "▼ " + (due - 1) + " behind" : "On track";
+    const st = await laptop.locator("#stats .v").allInnerTexts();
+    expect(st[0] === "1" && st[1] === "259" && st[2] === want, "stats " + JSON.stringify(st) + " want " + want);
+    step("Days read 1 · Days left 259 · Pace " + want);
+  }
   await laptop.screenshot({ path: shots + "/fd-en-dark.png", fullPage: true });
 
   const phone = await device({ viewport: { width: 390, height: 844 }, reducedMotion: "reduce", isMobile: true }, true);

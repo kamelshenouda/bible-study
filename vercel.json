@@ -7,9 +7,24 @@
   "redirects": [
     {
       "source": "/(.*)",
-      "has": [{ "type": "host", "value": "daniel.kamelnabil.com" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "daniel.kamelnabil.com"
+        }
+      ],
       "destination": "https://bible.kamelnabil.com/daniel/",
       "permanent": false
+    },
+    {
+      "source": "/reading-plan",
+      "destination": "/five-day-plan/",
+      "permanent": true
+    },
+    {
+      "source": "/reading-plan/(.*)",
+      "destination": "/five-day-plan/",
+      "permanent": true
     }
   ]
 }
