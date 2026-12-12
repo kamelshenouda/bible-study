@@ -19,7 +19,7 @@
       todayL: "Today", weekL: "Your week", yearL: "The year at a glance", planL: "Day-by-day plan", planH: "52 weeks, 260 readings", dbdShow: "Show day by day", dbdHide: "Hide day by day", wPrev: "Earlier weeks", wNext: "Later weeks", bkHint: "Tap a book to see when you'll read it.", bkInfo: (b, a, z, n, c, w) => `<b>${b}</b> ${a} – ${z} · ${n === 1 ? "1 reading day" : n + " reading days"} · ${c} chapters${w ? ` · alongside ${w}` : ""}`,
       lgOT: o => `Old Testament: ${otRange(o)} chapters`, lgNT: k => `New Testament: ${k} chapter${k > 1 ? "s" : ""}`,
       days: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"], read: "Read", rest: "Rest or catch up",
-      dayOf: n => `Day ${n} of 260`, weekN: w => `Week ${w}`, readOf: n => `of ${n} read`, ot: "Old Testament", nt: "New Testament", ntRound: (r, k) => `New Testament: time ${r} of ${k} through`, otRound: (r, k) => `Old Testament: time ${r} of ${k} through`, weekOf: w => `Week ${w} of 52`, soonTick: d => `You can tick your first reading on ${d}. Until then, read ahead and get ready.`, wkKey: "Tap any day to mark it read, or tap again to undo.",
+      dayOf: n => `Day ${n} of 260`, weekN: w => `Week ${w}`, readOf: n => `of ${n} read`, ot: "Old Testament", nt: "New Testament", ntRound: (r, k) => `New Testament: time ${r} of ${k} through`, otRound: (r, k) => `Old Testament: time ${r} of ${k} through`, weekOf: w => `Week ${w} of 52`, soonTick: d => `You can tick your first reading on ${d}. Until then, read ahead and get ready.`, wkKey: "Tap any day to mark it read, tap again to undo. Use the arrows for other weeks.", backNow: "This week",
       mark: "Mark as read", unmark: "Read ✓ · Undo", restH: "Rest day", restP: "No new reading today. Use it to catch up on anything you missed this week.",
       nextUp: d => `Next reading · ${d}`, before: d => `Your plan starts ${d}. This is Day 1:`,
       complete: (o, k) => `Plan complete. You read the Old Testament ${enX[o]} and the New Testament ${enX[k]}.`,
@@ -71,7 +71,7 @@
       todayL: "النهارده", weekL: "أسبوعك", yearL: "السنة كلها في نظرة", planL: "الخطة يوم بيوم", planH: "52 أسبوع، 260 قراءة", dbdShow: "اعرض الخطة يوم بيوم", dbdHide: "اخفي الخطة يوم بيوم", wPrev: "الأسابيع اللي فاتت", wNext: "الأسابيع الجاية", bkHint: "دوس على أي سفر علشان تعرف هتقراه إمتى.", bkInfo: (b, a, z, n, c, w) => `<b>${b}</b> ${a} – ${z} · ${n === 1 ? "يوم قراءة واحد" : n + " أيام قراءة"} · ${c} أصحاح${w ? ` · ومعاه ${w}` : ""}`,
       lgOT: o => `العهد القديم: ${otRange(o)} أصحاحات`, lgNT: k => `العهد الجديد: ${arCh(k)}`,
       days: ["الحد", "الاتنين", "التلات", "الأربع", "الخميس", "الجمعة", "السبت"], read: "قراءة", rest: "راحة أو تعويض",
-      dayOf: n => `يوم ${n} من 260`, weekN: w => `أسبوع ${w}`, readOf: n => `من ${n}`, ot: "العهد القديم", nt: "العهد الجديد", ntRound: (r, k) => `العهد الجديد: المرة ${r} من ${k}`, otRound: (r, k) => `العهد القديم: المرة ${r} من ${k}`, weekOf: w => `أسبوع ${w} من 52`, soonTick: d => `تقدر تعلّم أول قراءة يوم ${d}. لحد ساعتها اقرا واستعد.`, wkKey: "دوس على أي يوم علشان تعلّمه إنه اتقرا، ودوس تاني علشان تلغي.",
+      dayOf: n => `يوم ${n} من 260`, weekN: w => `أسبوع ${w}`, readOf: n => `من ${n}`, ot: "العهد القديم", nt: "العهد الجديد", ntRound: (r, k) => `العهد الجديد: المرة ${r} من ${k}`, otRound: (r, k) => `العهد القديم: المرة ${r} من ${k}`, weekOf: w => `أسبوع ${w} من 52`, soonTick: d => `تقدر تعلّم أول قراءة يوم ${d}. لحد ساعتها اقرا واستعد.`, wkKey: "دوس على أي يوم علشان تعلّمه إنه اتقرا، ودوس تاني علشان تلغي. استخدم الأسهم للأسابيع التانية.", backNow: "الأسبوع ده",
       mark: "علّم إني قريته", unmark: "قريته ✓ · رجوع", restH: "يوم راحة", restP: "مفيش قراءة جديدة النهارده. استغله تعوّض أي حاجة فاتتك الأسبوع ده.",
       nextUp: d => `القراءة الجاية · ${d}`, before: d => `خطتك هتبدأ ${d}. ده أول يوم:`,
       complete: (o, k) => `خلّصت الخطة! قريت العهد القديم ${arX[o]} والعهد الجديد ${arX[k]}.`,
@@ -317,6 +317,7 @@
     $("yearRing").innerHTML = `<span class="label">${tx.yearRing}</span>${ill("", sun, tx.zYearH(fmtLong(dateOf(0))), tx.zYearP)}`;
     $("moments").innerHTML = `<div class="panel zcard">${ill("", star, tx.zMomH, tx.zMomP)}</div>`;
   }
+  let wkOff = 0; // week shown in the Today card, relative to the current week
   function renderToday() {
     const tx = t(), p = pos(), el = $("today"), count = doneCount(), C = 2 * Math.PI * 52, shown = calm ? count : lastShown;
     const ring = `<div class="ring"><svg width="120" height="120" viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7AF5E6"/><stop offset=".5" stop-color="#2EA8F5"/><stop offset="1" stop-color="#3D6CF2"/></linearGradient></defs>
@@ -331,11 +332,13 @@
     el.innerHTML = ring + `<div class="tbody">${head}
       ${flash ? `<p class="note ok" role="status">${tx[flash]}</p>` : ""}
       ${(() => { const sk = F.streak(state.days, p); return `<div class="streak${sk.cur ? " lit" : ""}" id="streak">${FLAME}<b>${sk.cur ? tx.streakN(sk.cur) : tx.streak0}</b>${sk.best > sk.cur ? `<span class="best">${tx.streakBest(`<span class="num">${sk.best}</span>`)}</span>` : ""}</div>`; })()}
-      <div class="wkrow"><span class="label">${tx.sWeek}</span><div class="dots" aria-label="${esc(tx.sWeek)}">${[0, 1, 2, 3, 4].map(d => { const j = (p.kind === "rest" ? Math.max(0, p.w) : w) * 5 + d; const ok = p.kind !== "before" && (p.kind === "rest" || j <= i); const dj = dateOf(j); return `<button type="button" data-j="${j}" class="dd day-chip${isDone(j) ? " on" : ""}${j === i ? " me" : ""}" aria-label="${esc(dayName(j) + " " + fmtShort(dj))}" aria-pressed="${isDone(j)}"${ok ? "" : " disabled"}><span class="dk">${esc(fmt(dj, { weekday: "short" }))}</span><span class="dnum num">${dj.getDate()}</span><span class="dc" aria-hidden="true">${isDone(j) ? "✓" : j === i ? tx.todayL : ""}</span></button>`; }).join("")}</div><span class="small">${tx.wkKey}</span></div>
+      ${(() => { const base = p.kind === "rest" ? Math.max(0, p.w) : w, vw = Math.max(0, Math.min(51, base + wkOff)), prev = lang === "ar" ? "›" : "‹", next = lang === "ar" ? "‹" : "›";
+        return `<div class="wkrow"><div class="wk-top"><span class="label">${vw === base ? tx.sWeek : tx.weekOf(vw + 1)}</span><span class="wk-nav"><button type="button" class="wkb" data-wk="-1" aria-label="${esc(tx.wPrev)}"${vw === 0 ? " disabled" : ""}>${prev}</button>${vw !== base ? `<button type="button" class="wkb now" data-wk="0">${esc(tx.backNow)}</button>` : ""}<button type="button" class="wkb" data-wk="1" aria-label="${esc(tx.wNext)}"${vw === 51 ? " disabled" : ""}>${next}</button></span></div>
+        <div class="dots" aria-label="${esc(tx.sWeek)}">${[0, 1, 2, 3, 4].map(d => { const j = vw * 5 + d, dj = dateOf(j), dn = isDone(j); return `<button type="button" data-j="${j}" class="dd day-chip${dn ? " on" : ""}${j === i && p.kind === "read" ? " me" : ""}" title="${esc(otP(j) + " · " + ntP(j))}" aria-label="${esc(dayName(j) + " " + fmtShort(dj) + ": " + (dn ? tx.unmark : tx.mark))}" aria-pressed="${dn}"><span class="dk">${esc(fmt(dj, { weekday: "short" }))}</span><span class="dnum num">${dj.getDate()}</span><span class="dc" aria-hidden="true">${dn ? "✓" : j === i && p.kind === "read" ? tx.todayL : ""}</span></button>`; }).join("")}</div><span class="small">${tx.wkKey}</span></div>`; })()}
       <p class="pills where"><span class="pill">${tx.dayOf(i + 1)}</span><span class="pill">${tx.weekOf(w + 1)}</span>${state.ot > 1 ? `<span class="pill">${tx.otRound(oround, state.ot)}</span>` : ""}${state.nt > 1 ? `<span class="pill">${tx.ntRound(round, state.nt)}</span>` : ""}</p>
       <div class="passages"><div class="pass"><span class="label ot-l">${tx.ot}</span><span class="t">${esc(otP(i))}</span></div>
       <div class="pass"><span class="label nt-l">${tx.nt}</span><span class="t">${esc(ntP(i))}</span></div></div>
-      ${p.kind === "before" ? `<p class="small soonT">${esc(tx.soonTick(fmtLong(dateOf(0))))}</p>` : `<div><button type="button" class="solid${dn ? " done" : ""}" id="markToday" data-i="${i}" aria-pressed="${dn}">${dn ? tx.unmark : tx.mark}</button></div>`}
+      ${`<div><button type="button" class="solid${dn ? " done" : ""}" id="markToday" data-i="${i}" aria-pressed="${dn}">${dn ? tx.unmark : tx.mark}</button></div>`}
       <div><label class="label" for="todayNote">${tx.reflection(i + 1)}</label>${editor(i, "todayNote")}</div></div>`;
   }
   // ---------- My journey: chapters and books, the bookshelf, the year ring, moments ----------
@@ -640,7 +643,7 @@
     flash = "fresh"; render();
   });
   ["catch", "later"].forEach(id => $(id).addEventListener("change", e => { if (e.target.matches(".chk")) toggle(+e.target.dataset.i); }));
-  $("today").addEventListener("click", e => { const b = e.target.closest("#markToday"); if (b) { toggle(+b.dataset.i, b); return; } const d = e.target.closest(".dd[data-j]:not([disabled])"); if (d) toggle(+d.dataset.j, d); });
+  $("today").addEventListener("click", e => { const b = e.target.closest("#markToday"); if (b) { toggle(+b.dataset.i, b); return; } const d = e.target.closest(".dd[data-j]"); if (d) { toggle(+d.dataset.j, d); return; } const k = e.target.closest(".wkb[data-wk]"); if (k) { wkOff = +k.dataset.wk === 0 ? 0 : wkOff + +k.dataset.wk; renderToday(); } });
   $("showAll").onclick = () => { allNotes = !allNotes; renderJournal(); };
   $("journal").addEventListener("click", e => {
     const m = e.target.closest("[data-more]"); if (m) { const i = +m.dataset.more; openRefl.has(i) ? openRefl.delete(i) : openRefl.add(i); renderJournal(); return; }
