@@ -515,7 +515,7 @@
     $("journal").innerHTML = !ids.length ? `<div class="panel refl0"><div class="r0-ghosts" aria-hidden="true"><i></i><i></i><i></i></div>
       <svg class="r0-pen" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="r0g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7AF5E6"/><stop offset="1" stop-color="#3D6CF2"/></linearGradient></defs><path d="M46 6c6 4 10 10 10 10L26 50l-14 6 6-14z" fill="none" stroke="url(#r0g)" stroke-width="3" stroke-linejoin="round"/><path d="M40 12l10 10M18 42l6 6" stroke="url(#r0g)" stroke-width="3" stroke-linecap="round"/><path class="r0-line" d="M8 60c8-3 16 3 24 0s16-3 24 0" fill="none" stroke="url(#r0g)" stroke-width="2.5" stroke-linecap="round"/></svg>
       <h3>${esc(tx.reH)}</h3><p class="sub">${esc(tx.reP)}</p>
-      <p class="r0-q" dir="auto"><span id="r0q">${esc(tx.reQ[0])}</span></p>
+      <p class="r0-q" dir="auto"><span id="r0q">${esc(tx.reQ[Math.floor(Date.now() / 864e5) % tx.reQ.length])}</span></p>
       <button type="button" class="solid cta-main" id="r0go">${esc(tx.reGo)} ✎</button></div>` : shown.map(i => { const op = openRefl.has(i), long = noteOf(i).length > 180 || noteOf(i).split("\n").length > 3;
       return `<article class="panel jr${op ? " open" : ""}" style="--c:${bcol("o", F.otDay(i, state.ot)[0][0])};--c2:${bcol("n", F.ntDay(i, state.nt)[0][0])}"><div class="jh"><span class="label">${tx.dayOf(i + 1)}</span><span class="small">${fmtShort(dateOf(i))}</span></div>
       <span class="jp">${esc(otP(i))} · ${esc(ntP(i))}</span><p class="jt" dir="auto">${esc(noteOf(i))}</p>
@@ -523,7 +523,7 @@
   }
   // ---------- motion (off when the device asks for reduced motion) ----------
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let r0k = 0; setInterval(() => { const q = document.getElementById("r0q"); if (!q || document.hidden) return; r0k = (r0k + 1) % t().reQ.length; q.classList.remove("swap"); void q.offsetWidth; q.textContent = t().reQ[r0k]; q.classList.add("swap"); }, 4200);
+  // The empty-reflections question stays still (one per day) so nothing below it jumps.
   document.addEventListener("click", e => { if (!e.target.closest("#r0go")) return; const n = $("todayNote"); if (n) { n.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "center" }); setTimeout(() => n.focus({ preventScroll: true }), calm ? 0 : 450); } });
   // Scroll reveal: panels rise in as they enter the view (once each).
   const revealIO = !calm && "IntersectionObserver" in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { const el = e.target; el.classList.add("in"); revealIO.unobserve(el); setTimeout(() => el.classList.add("settled"), 2200); } }), { threshold: .12 }) : null;

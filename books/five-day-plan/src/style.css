@@ -169,7 +169,7 @@ dialog#gate .sub{margin:8px 0 18px}
 .welcome{margin-top:8px}.welcome h2{margin:0 0 6px}
 .choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
 .choice{display:flex;flex-direction:column;gap:6px;text-align:start;padding:16px;border-radius:14px;border:1px solid var(--line);background:transparent;color:var(--sub);cursor:pointer;font:inherit;transition:border-color .2s,transform .2s}
-.choice b{color:var(--ink);font-size:16px}.choice:hover{border-color:var(--accent);transform:translateY(-2px)}
+.choice b{color:var(--ink);font-size:16px}.choice:hover{border-color:var(--accent)}
 @media (max-width:640px){.choices{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* motion: celebrates progress, calm otherwise */
 .ring circle[stroke^="url"]{transition:stroke-dashoffset 1s cubic-bezier(.22,1,.36,1)}
@@ -393,14 +393,14 @@ h2.sect{font:600 22px/1.2 Sora,sans-serif;margin:0 0 12px}[lang="ar"] h2.sect{fo
   .yr.in:not(.settled) .strip span{animation:sweep 1s cubic-bezier(.2,.8,.2,1) both}
   @keyframes sweep{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
   .bk{transition:background .25s,transform .25s,filter .25s}
-  .bk:hover{filter:brightness(1.25);transform:translateY(-2px)}
+  .bk:hover{filter:brightness(1.25)}
   /* bookshelf spines rise one after another; year ring wedges bloom */
   .in:not(.settled) .sp{animation:grow .7s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0) * 14ms);transform-origin:50% 100%}
   .in:not(.settled) .yring path{animation:bloom .7s cubic-bezier(.2,.8,.2,1) both;transform-origin:160px 160px}
   @keyframes bloom{from{opacity:0;transform:scale(.85) rotate(-8deg)}to{opacity:1;transform:none}}
   /* cards lift gently; the main button glows */
   .panel{transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s,border-color .35s}
-  .stats .panel:hover,.je-i:hover,.jr:hover,.mm:hover{transform:translateY(-3px);box-shadow:0 14px 40px rgba(0,0,0,.28)}
+  .stats .panel:hover,.je-i:hover,.jr:hover,.mm:hover{box-shadow:0 14px 40px rgba(0,0,0,.28)}
   .je-i{transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
   .cta-main{animation:ctaGlow 3.2s ease-in-out 3}
   @keyframes ctaGlow{0%,100%{box-shadow:0 8px 30px color-mix(in srgb,#2EA8F5 30%,transparent)}50%{box-shadow:0 10px 44px color-mix(in srgb,#7AF5E6 55%,transparent)}}
@@ -480,7 +480,7 @@ button.dd:not([disabled]):hover{transform:scale(1.25)}
 .day-chip.me{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 22%,transparent)}
 .day-chip.on{background:linear-gradient(140deg,#7AF5E6,#2EA8F5);border-color:transparent;color:#0b0b0b}
 .day-chip.on .dk,.day-chip.on .dc{color:#0b0b0b}
-.day-chip:not([disabled]):hover{transform:translateY(-2px);border-color:var(--accent)}
+.day-chip:not([disabled]):hover{border-color:var(--accent)}
 .day-chip[disabled]{opacity:.45}
 .day-chip.dd.me{animation:none}
 
