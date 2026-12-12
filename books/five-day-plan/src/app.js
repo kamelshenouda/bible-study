@@ -19,7 +19,6 @@
       mark: "Mark as read", unmark: "Read ✓ · Undo", restH: "Rest day", restP: "No new reading today. Use it to catch up on anything you missed this week.",
       nextUp: d => `Next reading · ${d}`, before: d => `Your plan starts ${d}. This is Day 1:`,
       complete: k => `Plan complete. You read the Old Testament once and the New Testament ${{ 1: "once", 2: "twice", 4: "four times" }[k]}.`,
-      sDone: "Days read", sLeft: "Days left", sPace: "Pace", ahead: n => `▲ ${n} ahead`, behind: n => `▼ ${n} behind`, ontrack: "On track",
       otRow: "Old Testament", otRowS: "once through the year", ntRow: "New Testament", ntRowS: k => ({ 1: "once through the year", 2: "twice, every 26 weeks", 4: "4 times, once a quarter" }[k]),
       q: n => `Q${n}`, qSub: (a, b) => `Weeks ${a}–${b}`, otLg: "Old Testament sections", ntLg: k => k === 1 ? "New Testament sections" : `New Testament sections (repeat every ${52 / k} weeks)`,
       og: ["Law", "History", "Poetry & Wisdom", "Major Prophets", "Minor Prophets"], ng: ["Gospels", "Acts", "Paul's letters", "Hebrews & general letters", "Revelation"],
@@ -32,6 +31,19 @@
       reset: "Start over", confirm: "Tap again to delete ticks and reflections",
       syncH: "Sync", syncOff: "Saved on this device.", syncIn: e => `Synced with ${e}. Your ticks, reflections and settings follow you to any device.`, syncOut: "Sign in with Google to keep your ticks and reflections on all your devices. Only you can see them.",
       syncBusy: "Syncing…", syncErr: "Couldn’t sync just now. Saved on this device.", syncAgain: "Please sign in again to keep syncing.", signout: "Sign out",
+      vToday: "Today", vPlan: "Plan", vJournal: "Journal", begin: "Begin my plan",
+      setupNew: "Set up your plan", setupNewP: "Pick when to start and how often to read the New Testament. You can change both any time.",
+      setupOn: "Your plan", setupOnP: "Change it any time. Your ticks and reflections stay with their days.",
+      sDone: "Days read", sCh: "Chapters read", sWeek: "This week", sFinish: "Finish line", of5: n => `${n} of 5`,
+      catchN: n => n === 1 ? "1 reading to catch up" : `${n} readings to catch up`, catchP: "No rush. Friday and Saturday are made for this.",
+      catchRest: "Good day to catch up. Start with these:", catchSpread: "Today's extra, to catch up gently:",
+      laterN: n => n === 1 ? "1 reading saved for later" : `${n} readings saved for later`, laterGo: "See them in Plan →",
+      laterH: "Read later", laterP: "Pick them up whenever you can. There’s no deadline.",
+      welH: "Welcome back.", welP: n => `Life happens. ${n} readings are waiting, and that's fine. How would you like to carry on?`,
+      welKeep: "Keep going", welKeepP: "Pick up where you stopped. Your plan moves later to fit.",
+      welToday: "Join today", welTodayP: "Read with today's plan. Missed readings wait in a list for later.",
+      welSpread: "Spread it out", welSpreadP: "Keep the dates, and add a little catching up to rest days.",
+      fresh: "A fresh start. Today's reading is below.",
       gateH: "Sign in to save", gateP: "Sign in with Google so your ticks and reflections are saved and follow you to all your devices.", gateClose: "Not now", lang: "عربي", light: "Light", dark: "Dark", locale: "en-GB" },
     ar: { back: "كل الدراسات →", eyebrow: "دراسات في الكتاب المقدس · من الحد للخميس",
       h1: k => k === 1 ? 'الكتاب المقدس كله <span class="grad">في سنة</span>.' : k === 2 ? 'العهد القديم مرة، والعهد الجديد <span class="grad">مرتين</span>.' : 'العهد القديم مرة، والعهد الجديد <span class="grad">4 مرات</span>.',
@@ -45,7 +57,6 @@
       mark: "علّم إني قريته", unmark: "قريته ✓ · رجوع", restH: "يوم راحة", restP: "مفيش قراءة جديدة النهارده. استغله تعوّض أي حاجة فاتتك الأسبوع ده.",
       nextUp: d => `القراءة الجاية · ${d}`, before: d => `خطتك هتبدأ ${d}. ده أول يوم:`,
       complete: k => `خلّصت الخطة! قريت العهد القديم مرة والعهد الجديد ${{ 1: "مرة", 2: "مرتين", 4: "4 مرات" }[k]}.`,
-      sDone: "أيام قريتها", sLeft: "أيام فاضلة", sPace: "ماشي إزاي", ahead: n => `▲ سابق بـ ${n}`, behind: n => `▼ متأخر ${n}`, ontrack: "ماشي في معادك",
       otRow: "العهد القديم", otRowS: "مرة واحدة في السنة", ntRow: "العهد الجديد", ntRowS: k => ({ 1: "مرة واحدة في السنة", 2: "مرتين، كل 26 أسبوع", 4: "4 مرات، مرة كل ربع سنة" }[k]),
       q: n => `الربع ${n}`, qSub: (a, b) => `أسابيع ${a}–${b}`, otLg: "أقسام العهد القديم", ntLg: k => k === 1 ? "أقسام العهد الجديد" : `أقسام العهد الجديد (بتتكرر كل ${52 / k} أسبوع)`,
       og: ["أسفار موسى", "الأسفار التاريخية", "الشعر والحكمة", "الأنبياء الكبار", "الأنبياء الصغار"], ng: ["الأناجيل", "أعمال الرسل", "رسايل بولس", "العبرانيين والرسايل العامة", "الرؤيا"],
@@ -58,6 +69,19 @@
       reset: "ابدأ من الأول", confirm: "دوس تاني علشان تمسح العلامات والتأملات",
       syncH: "المزامنة", syncOff: "محفوظ على الجهاز ده.", syncIn: e => `متزامن مع ${e}. علاماتك وتأملاتك وإعداداتك معاك على أي جهاز.`, syncOut: "ادخل بجوجل علشان علاماتك وتأملاتك تبقى على كل أجهزتك. محدش غيرك يقدر يشوفها.",
       syncBusy: "بيتزامن…", syncErr: "مقدرناش نزامن دلوقتي. محفوظ على الجهاز ده.", syncAgain: "ادخل تاني علشان المزامنة تكمّل.", signout: "اخرج",
+      vToday: "النهارده", vPlan: "الخطة", vJournal: "التأملات", begin: "ابدأ خطتي",
+      setupNew: "جهّز خطتك", setupNewP: "اختار هتبدأ إمتى وهتقرا العهد الجديد كام مرة. تقدر تغيّرهم في أي وقت.",
+      setupOn: "خطتك", setupOnP: "غيّرها في أي وقت. علاماتك وتأملاتك بتفضل مع أيامها.",
+      sDone: "أيام قريتها", sCh: "أصحاحات قريتها", sWeek: "الأسبوع ده", sFinish: "خط النهاية", of5: n => `${n} من 5`,
+      catchN: n => n === 1 ? "قراءة واحدة تعوّضها" : n === 2 ? "قرايتين تعوّضهم" : `${n} قراءات تعوّضها`, catchP: "على راحتك. الجمعة والسبت معمولين لكده.",
+      catchRest: "يوم حلو تعوّض فيه. ابدأ بدول:", catchSpread: "زيادة صغيرة النهارده علشان تعوّض بهدوء:",
+      laterN: n => n === 1 ? "قراءة واحدة محفوظة لبعدين" : `${n} قراءات محفوظة لبعدين`, laterGo: "شوفهم في الخطة ←",
+      laterH: "اقراها بعدين", laterP: "اقراها وقت ما تقدر. مفيش ميعاد.",
+      welH: "نورت تاني.", welP: n => `بتحصل. فيه ${n} قراءات مستنياك، وده عادي. تحب تكمّل إزاي؟`,
+      welKeep: "كمّل من مكانك", welKeepP: "ابدأ من آخر حتة وقفت عندها، والخطة تتأخر علشان تناسبك.",
+      welToday: "انضم للنهارده", welTodayP: "اقرا مع خطة النهارده، واللي فاتك يستناك في لستة لبعدين.",
+      welSpread: "وزّعها", welSpreadP: "خلي التواريخ زي ما هي، وزوّد شوية تعويض في أيام الراحة.",
+      fresh: "بداية جديدة. قراءة النهارده تحت.",
       gateH: "ادخل علشان تحفظ", gateP: "ادخل بجوجل علشان علاماتك وتأملاتك تتحفظ وتبقى معاك على كل أجهزتك.", gateClose: "مش دلوقتي", lang: "English", light: "فاتح", dark: "غامق", locale: "ar-EG-u-nu-latn" },
   };
   const GC = ["var(--g1)", "var(--g2)", "var(--g3)", "var(--g4)", "var(--g5)"];
@@ -69,18 +93,21 @@
   };
   const $ = id => document.getElementById(id);
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-  const fresh = () => ({ start: F.iso(F.nextSunday(new Date())), nt: 4, st: 0, days: {} });
+  const fresh = () => F.cleanState({ start: F.iso(F.nextSunday(new Date())), nt: 4, on: false, st: 0, days: {} });
   let state = F.cleanState(store.get(KEY)) || fresh();
   let lang = store.get("five-day-plan-lang") === "ar" ? "ar" : "en";
   let theme = store.get("five-day-plan-theme") === "light" ? "light" : "dark";
-  let tab = null;
+  let tab = null, view = /^#(plan|journal)$/.test(location.hash) ? location.hash.slice(1) : "today", flash = "";
   const drafts = {}, openNotes = new Set();
   const t = () => T[lang];
   const fmt = (d, o) => new Intl.DateTimeFormat(t().locale, o).format(d);
   const fmtLong = d => fmt(d, { weekday: "long", day: "numeric", month: "long", year: "numeric" });
   const fmtShort = d => fmt(d, { day: "numeric", month: "short" });
-  const dateOf = i => F.dateOf(state.start, i);
-  const pos = () => F.position(state.start, new Date());
+  const dateOf = i => F.dateOf(state.start, i, state.lag);
+  const pos = () => F.position(state.start, new Date(), state.lag);
+  const dayName = i => t().days[dateOf(i).getDay()];
+  // Readings before today that aren't ticked, oldest first. Today's reading is never "missed".
+  const missed = () => { const p = pos(), due = p.kind === "before" ? 0 : Math.min(p.idx, DAYS), m = []; for (let i = 0; i < due; i++) if (!isDone(i)) m.push(i); return m; };
   const isDone = i => !!(state.days[i] && state.days[i].done);
   const noteOf = i => (i in drafts) ? drafts[i] : ((state.days[i] && state.days[i].note) || "");
   const doneCount = () => Object.keys(state.days).filter(i => state.days[i].done).length;
@@ -204,6 +231,17 @@
     $("lgOT").textContent = tx.lgOT; $("lgNT").textContent = tx.lgNT(k);
     $("foot").textContent = tx.foot(k);
     $("start").value = state.start;
+    $("setupL").textContent = state.on ? tx.setupOn : tx.setupNew; $("setupP").textContent = state.on ? tx.setupOnP : tx.setupNewP;
+    $("begin").hidden = state.on;
+  }
+  // Explore until the plan begins; then Today · Plan · Journal. Setup and the year chart move between them.
+  function renderViews() {
+    const on = state.on, v = on ? view : "explore";
+    $("hero").hidden = on; $("tabbar").hidden = !on;
+    ["explore", "today", "plan", "journal"].forEach(n => { $("v-" + n).hidden = n !== v; });
+    document.querySelectorAll("#tabbar button").forEach(b => b.setAttribute("aria-current", b.dataset.v === v ? "page" : "false"));
+    const put = (part, slot) => { if ($(part).parentNode !== $(slot)) $(slot).appendChild($(part)); };
+    put("setup", on ? "planSetup" : "exploreSetup"); put("year", on ? "planYear" : "exploreYear");
   }
   const editor = (i, id) => `<textarea id="${id}" data-i="${i}" dir="auto" rows="3" placeholder="${esc(t().placeholder)}">${esc(noteOf(i))}</textarea>`;
   function renderToday() {
@@ -218,21 +256,45 @@
       : p.kind === "rest" ? `<div><h2>${tx.restH}</h2><p class="sub">${tx.restP}</p><span class="label">${tx.nextUp(fmtLong(dateOf(i)))}</span></div>`
       : `<h2>${tx.before(fmtLong(dateOf(0)))}</h2>`;
     el.innerHTML = ring + `<div class="tbody">${head}
+      ${flash ? `<p class="note ok" role="status">${tx[flash]}</p>` : ""}
+      <div class="dots" aria-label="${esc(tx.sWeek)}">${[0, 1, 2, 3, 4].map(d => { const j = (p.kind === "rest" ? Math.max(0, p.w) : w) * 5 + d; return `<span class="dd${isDone(j) ? " on" : ""}${j === i ? " me" : ""}" title="${esc(dayName(j))}"></span>`; }).join("")}</div>
       <div class="pills"><span class="pill">${tx.dayOf(i + 1)}</span><span class="pill">${tx.weekN(w + 1)}</span>${state.nt > 1 ? `<span class="pill">${tx.ntRound(round, state.nt)}</span>` : ""}</div>
       <div class="passages"><div class="pass"><span class="label ot-l">${tx.ot}</span><span class="t">${esc(otP(i))}</span></div>
       <div class="pass"><span class="label nt-l">${tx.nt}</span><span class="t">${esc(ntP(i))}</span></div></div>
       ${p.kind === "before" ? "" : `<div><button type="button" class="solid${dn ? " done" : ""}" id="markToday" data-i="${i}" aria-pressed="${dn}">${dn ? tx.unmark : tx.mark}</button></div>`}
       <div><label class="label" for="todayNote">${tx.reflection(i + 1)}</label>${editor(i, "todayNote")}</div></div>`;
   }
-  // Days read · days left · pace. Reading days before today are due; today's isn't late until tomorrow.
+  // Only what you've done and where you'll land: no red numbers, no "behind".
   function renderStats() {
     const tx = t(), p = pos(), count = doneCount(), num = n => `<span class="num">${n}</span>`;
-    const overdue = Math.min(p.idx, DAYS), through = Math.min(p.kind === "read" ? p.idx + 1 : p.idx, DAYS);
-    const diff = count < overdue ? count - overdue : Math.max(0, count - through);
-    const pace = diff === 0 ? tx.ontrack : (diff > 0 ? tx.ahead : tx.behind)(num(Math.abs(diff)));
+    let ch = 0; Object.keys(state.days).forEach(i => { if (state.days[i].done) ch += F.otDay(+i).length + state.nt; });
+    const w = p.kind === "complete" ? 51 : Math.max(0, p.w);
+    let wk = 0; for (let d = 0; d < 5; d++) if (isDone(w * 5 + d)) wk++;
+    const finish = fmtShort(dateOf(DAYS - 1 + missed().length));
     $("stats").innerHTML = `<div class="panel"><span class="label">${tx.sDone}</span><span class="v num">${count}</span></div>
-      <div class="panel"><span class="label">${tx.sLeft}</span><span class="v num">${DAYS - count}</span></div>
-      <div class="panel"><span class="label">${tx.sPace}</span><span class="v ${diff < 0 ? "behind" : "up"}" id="pace">${pace}</span></div>`;
+      <div class="panel"><span class="label">${tx.sCh}</span><span class="v num">${ch}</span></div>
+      <div class="panel"><span class="label">${tx.sWeek}</span><span class="v">${tx.of5(num(wk))}</span></div>
+      <div class="panel"><span class="label">${tx.sFinish}</span><span class="v up" id="finish">${finish}</span></div>`;
+  }
+  const tickRow = i => `<label class="crow"><input type="checkbox" class="chk" data-i="${i}"><span><b>${esc(dayName(i))} ${fmtShort(dateOf(i))}</b> · ${esc(otP(i))} · ${esc(ntP(i))}</span></label>`;
+  // After a long break: three kind ways back (shown again only if another 10 pile up).
+  const isWelcome = () => { const n = missed().length; return state.on && n >= 10 && n >= state.ack + 10; };
+  function renderWelcome() {
+    const tx = t(), n = missed().length;
+    $("welcome").innerHTML = !isWelcome() ? "" : `<section class="panel welcome" id="wel"><h2>${tx.welH}</h2><p class="sub">${tx.welP(`<span class="num">${n}</span>`)}</p>
+      <div class="choices">${[["keep", tx.welKeep, tx.welKeepP], ["today", tx.welToday, tx.welTodayP], ["spread", tx.welSpread, tx.welSpreadP]]
+        .map(([k, h, d]) => `<button type="button" class="choice" data-c="${k}"><b>${h}</b><span>${d}</span></button>`).join("")}</div></section>`;
+  }
+  function renderCatch() {
+    const tx = t(), p = pos(), m = missed();
+    if (!m.length || isWelcome() || p.kind === "complete") { $("catch").innerHTML = ""; return; }
+    if (state.mode === "today") { $("catch").innerHTML = `<div class="panel catch soft"><span>${tx.laterN(m.length)}</span><button type="button" class="link" data-view="plan">${tx.laterGo}</button></div>`; return; }
+    const show = p.kind === "rest" ? m.slice(0, 2) : state.mode === "spread" ? m.slice(0, 1) : [];
+    $("catch").innerHTML = `<div class="panel catch"><h3>${tx.catchN(m.length)}</h3><p class="sub">${show.length ? (p.kind === "rest" ? tx.catchRest : tx.catchSpread) : tx.catchP}</p>${show.map(tickRow).join("")}</div>`;
+  }
+  function renderLater() {
+    const tx = t(), m = missed();
+    $("later").innerHTML = !m.length ? "" : `<section class="block"><span class="label">${tx.laterH}</span><div class="panel catch"><h3>${tx.laterN(m.length)}</h3><p class="sub">${tx.laterP}</p>${m.map(tickRow).join("")}</div></section>`;
   }
   function renderChart() {
     const tx = t(), p = pos(), k = state.nt, og = [0, 0, 0, 0, 0], ng = [0, 0, 0, 0, 0];
@@ -262,9 +324,9 @@
       const g = F.OT[F.otDay(w * 5)[0][0]][3];
       h += `<div class="panel wk${w === p.w ? " cur" : ""}"><div class="wk-h"><h3><span class="dot" style="background:${GC[g]}"></span> ${tx.weekN(w + 1)}</h3><span class="small">${fmtShort(dateOf(w * 5))} – ${fmtShort(dateOf(w * 5 + 4))} · <span class="num">${n}/5</span></span></div>`;
       for (let d = 0; d < 5; d++) {
-        const i = w * 5 + d, dn = isDone(i), note = noteOf(i), open = openNotes.has(i), lbl = tx.days[d] + " " + fmtShort(dateOf(i));
+        const i = w * 5 + d, dn = isDone(i), note = noteOf(i), open = openNotes.has(i), lbl = dayName(i) + " " + fmtShort(dateOf(i));
         h += `<div class="day${dn ? " done" : ""}${i === todayIdx ? " now" : ""}" id="row-${i}"><input type="checkbox" class="chk" id="d-${i}" data-i="${i}"${dn ? " checked" : ""} aria-label="${esc(lbl)}">
-          <label class="dt" for="d-${i}"><b>${tx.days[d]}</b>${fmtShort(dateOf(i))}</label>
+          <label class="dt" for="d-${i}"><b>${dayName(i)}</b>${fmtShort(dateOf(i))}</label>
           <div class="ps"><span class="pt"><span class="tag">${tx.otTag}</span>${esc(otP(i))}</span><span class="pt"><span class="tag">${tx.ntTag}</span>${esc(ntP(i))}</span>${note && !open ? `<span class="prev" dir="auto">${esc(note)}</span>` : ""}</div>
           <button type="button" class="nbtn${note ? " has" : ""}" data-n="${i}" aria-expanded="${open}" aria-label="${esc(note ? tx.editNote : tx.addNote)}" title="${esc(note ? tx.editNote : tx.addNote)}">${PENCIL}</button>
           ${open ? `<div class="ed">${editor(i, "n-" + i)}</div>` : ""}</div>`;
@@ -280,7 +342,7 @@
       <span class="small">${esc(otP(i))} · ${esc(ntP(i))}</span><p class="jt" dir="auto">${esc(noteOf(i))}</p>
       <button type="button" class="link" data-go="${i}">${tx.open}</button></article>`).join("");
   }
-  function render() { renderStatic(); renderToday(); renderStats(); renderChart(); renderTabs(); renderWeeks(); renderJournal(); renderSync(); }
+  function render() { renderStatic(); renderViews(); renderWelcome(); renderToday(); renderCatch(); renderStats(); renderChart(); renderTabs(); renderWeeks(); renderLater(); renderJournal(); renderSync(); }
 
   // ---------- events ----------
   const toggle = i => { if (needSignIn(() => toggle(i))) { render(); return; } setDay(i, !isDone(i), noteOf(i)); render(); };
@@ -290,7 +352,7 @@
     if (!d) { e.target.value = state.start; return; }
     const s = F.nextSunday(d);
     snap.hidden = d.getDay() === 0; snap.textContent = t().snap(fmtLong(s));
-    tab = null; setSettings({ start: F.iso(s) }); render();
+    tab = null; setSettings({ start: F.iso(s), lag: 0, mode: "", ack: 0 }); render();
   });
   $("ntCtl").addEventListener("click", e => { const b = e.target.closest("button[data-n]"); if (!b || +b.dataset.n === state.nt) return; setSettings({ nt: +b.dataset.n }); render(); });
   $("tabs").addEventListener("click", e => { const b = e.target.closest(".tab"); if (!b) return; tab = +b.dataset.q; renderTabs(); renderWeeks(); });
@@ -301,10 +363,22 @@
     if (openNotes.has(i)) { openNotes.delete(i); noteCommit(i); render(); return; }
     openNotes.add(i); renderWeeks(); const ta = $("n-" + i); if (ta) ta.focus();
   });
+  const go = v => { view = v; history.replaceState(null, "", v === "today" ? location.pathname : "#" + v); flash = ""; render(); window.scrollTo(0, 0); };
+  $("tabbar").addEventListener("click", e => { const b = e.target.closest("button[data-v]"); if (b) go(b.dataset.v); });
+  document.addEventListener("click", e => { const b = e.target.closest("[data-view]"); if (b) go(b.dataset.view); });
+  $("begin").onclick = () => { setSettings({ on: true }); go("today"); };
+  $("welcome").addEventListener("click", e => {
+    const b = e.target.closest(".choice"); if (!b) return;
+    const m = missed(), p = pos();
+    if (b.dataset.c === "keep") setSettings({ lag: state.lag + (Math.min(p.idx, DAYS) - m[0]), mode: "", ack: 0 });
+    else setSettings({ mode: b.dataset.c, ack: m.length });
+    flash = "fresh"; render();
+  });
+  ["catch", "later"].forEach(id => $(id).addEventListener("change", e => { if (e.target.matches(".chk")) toggle(+e.target.dataset.i); }));
   $("today").addEventListener("click", e => { const b = e.target.closest("#markToday"); if (b) toggle(+b.dataset.i); });
   $("journal").addEventListener("click", e => {
     const b = e.target.closest("[data-go]"); if (!b) return;
-    const i = +b.dataset.go; tab = Math.floor(i / 65); openNotes.add(i); render();
+    const i = +b.dataset.go; tab = Math.floor(i / 65); openNotes.add(i); view = "plan"; history.replaceState(null, "", "#plan"); render();
     const row = $("row-" + i); if (row) { row.scrollIntoView({ block: "center" }); const ta = $("n-" + i); if (ta) ta.focus({ preventScroll: true }); }
   });
   // Writing a reflection waits for sign-in too; afterwards the same box is focused again.
@@ -332,7 +406,7 @@
       return;
     }
     clearTimeout(armed); armed = null; b.classList.remove("armed");
-    state = fresh(); tab = null; openNotes.clear(); Object.keys(drafts).forEach(k => delete drafts[k]);
+    state = fresh(); tab = null; view = "today"; history.replaceState(null, "", location.pathname); openNotes.clear(); Object.keys(drafts).forEach(k => delete drafts[k]);
     store.set(KEY, state); push(true); render(); // also deletes the synced copy
   };
   $("signout").onclick = () => {
