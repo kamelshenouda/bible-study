@@ -25,3 +25,7 @@
 ## Streak
 - Reading days in a row that are ticked (`Five.streak`). Fri/Sat never break it; today's reading only counts against it once the day is over.
 - "Best" is the longest run in your current ticks. Milestones (3, 5, 10, 15, 20, 30, …) get their own cheer.
+
+## Settings
+- Old Testament per year: once or twice (`ot`, old saves read as once). Twice = each half-year reads the whole OT (7–8 chapters a day).
+- Day 1 picker is built in: weeks start on Sunday, only Sundays can be picked, shown as "Sun, 3 Jan, 2027".
