@@ -62,3 +62,7 @@ footer{padding:28px 0 48px;color:var(--muted);font:400 12px/1.5 Montserrat,sans-
 .rise{opacity:0;transform:translateY(14px);animation:rise .42s cubic-bezier(.22,1,.36,1) forwards}
 @keyframes rise{to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.rise{animation:none;opacity:1;transform:none}}
+dialog#gate{border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);padding:24px;max-width:min(420px,calc(100vw - 32px))}
+dialog#gate::backdrop{background:rgba(0,0,0,.55);backdrop-filter:blur(3px)}
+dialog#gate .sub{margin:8px 0 18px}
+#gateBtn{min-height:44px;margin-bottom:16px}

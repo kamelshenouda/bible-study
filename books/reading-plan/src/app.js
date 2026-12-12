@@ -17,7 +17,7 @@
       syncH: "Sync", syncOff: "Saved on this device.", syncIn: e => `Synced with ${e}.`, syncOut: "Sign in with Google to keep your progress on all your devices.",
       syncBusy: "Syncing…", syncErr: "Couldn’t sync just now. Saved on this device.", syncAgain: "Please sign in again to keep syncing.", signout: "Sign out",
       days: n => `${n} days`, perDay: n => `about ${n} chapters a day`,
-      foot: "Chapters follow the Protestant canon order, Genesis to Revelation.", lang: "عربي", light: "Light", dark: "Dark" },
+      foot: "Chapters follow the Protestant canon order, Genesis to Revelation.", gateH: "Sign in to save", gateP: "Sign in with Google so your ticks and reflections are saved and follow you to all your devices.", gateClose: "Not now", lang: "عربي", light: "Light", dark: "Dark" },
     ar: { back: "كل الدراسات →", eyebrow: "دراسات في الكتاب المقدس · خطة قراءة", h1: 'اقرا الكتاب المقدس كله، <span class="grad">يوم بيوم</span>.',
       setupH: "اختار خطتك", setupP: "كل الأصحاحات (1,189) بالترتيب، متقسّمة بالتساوي على عدد الأيام اللي تختاره.",
       lenL: "مدة الخطة", dateL: "تاريخ البداية", begin: "ابدأ الخطة",
@@ -29,7 +29,7 @@
       syncH: "المزامنة", syncOff: "محفوظ على الجهاز ده.", syncIn: e => `متزامن مع ${e}.`, syncOut: "ادخل بجوجل علشان تقدّمك يبقى على كل أجهزتك.",
       syncBusy: "بيتزامن…", syncErr: "مقدرناش نزامن دلوقتي. محفوظ على الجهاز ده.", syncAgain: "ادخل تاني علشان المزامنة تكمّل.", signout: "اخرج",
       days: n => `${n} يوم`, perDay: n => `حوالي ${n} أصحاحات في اليوم`,
-      foot: "الأصحاحات بترتيب أسفار الكتاب المقدس، من التكوين للرؤيا.", lang: "English", light: "فاتح", dark: "غامق" },
+      foot: "الأصحاحات بترتيب أسفار الكتاب المقدس، من التكوين للرؤيا.", gateH: "ادخل علشان تحفظ", gateP: "ادخل بجوجل علشان علاماتك وتأملاتك تتحفظ وتبقى معاك على كل أجهزتك.", gateClose: "مش دلوقتي", lang: "English", light: "فاتح", dark: "غامق" },
   };
 
   const store = {
@@ -72,6 +72,7 @@
       state = merged; store.set(KEY, state);
       if (JSON.stringify(merged) !== JSON.stringify(P.cleanState(cloud))) push();
       syncMsg = "syncIn";
+      setTimeout(afterSignIn);
       changed ? render() : renderSync();
     } catch (e) { if (syncMsg !== "syncAgain") syncMsg = "syncErr"; renderSync(); }
   }
@@ -103,6 +104,29 @@
       google.accounts.id.renderButton(box, { theme: theme === "dark" ? "filled_black" : "outline", shape: "pill", text: "signin_with", locale: lang });
     }
   }
+
+
+  // ---------- sign in before saving ----------
+  // With sign-in available, every change is saved to the account, so changes wait for sign-in.
+  let pending = null;
+  function needSignIn(then) {
+    if (!GOOGLE_CLIENT_ID || token) return false;
+    pending = then;
+    const d = $("gate"), box = $("gateBtn");
+    if (window.google && google.accounts) {
+      box.innerHTML = "";
+      google.accounts.id.renderButton(box, { theme: theme === "dark" ? "filled_black" : "outline", shape: "pill", text: "signin_with", locale: lang });
+    }
+    if (!d.open) d.showModal();
+    return true;
+  }
+  function afterSignIn() {
+    const f = pending; pending = null;
+    const d = $("gate"); if (d.open) d.close();
+    if (f) f();
+  }
+  $("gateClose").onclick = () => { pending = null; $("gate").close(); };
+  $("gate").addEventListener("close", () => { pending = null; });
 
   // ---------- page ----------
   function save() { store.set(KEY, state); push(); }
@@ -152,6 +176,7 @@
   }
 
   function toggle(i) {
+    if (needSignIn(() => toggle(i))) return;
     const s = new Set(state.done);
     s.has(i) ? s.delete(i) : s.add(i);
     state = P.cleanState({ ...state, done: [...s] });
@@ -159,6 +184,7 @@
   }
 
   $("begin").onclick = () => {
+    if (needSignIn(() => $("begin").onclick())) return;
     state = P.cleanState({ days: Number($("len").value), start: $("startDate").value || P.isoDate(new Date()), done: [] });
     save(); render();
   };

@@ -56,25 +56,35 @@ try {
   // Day 1 = the Sunday of this week, so today is a reading day (Sun–Thu) or a rest day (Fri/Sat).
   const now = new Date(), sun = F.iso(F.addDays(now, -now.getDay())), p = F.position(sun, now), cur = Math.min(p.idx, 259);
   const laptop = await device({ viewport: { width: 1200, height: 900 }, reducedMotion: "reduce" });
+  const before = await laptop.inputValue("#start");
   await laptop.fill("#start", F.iso(F.addDays(now, -now.getDay() + 1))); // a Monday
-  expect(await laptop.inputValue("#start") === F.iso(F.addDays(now, -now.getDay() + 7)) && await laptop.isVisible("#snap"), "Monday start snaps to next Sunday");
-  step("a non-Sunday start moves to the next Sunday, with a note");
+  expect(await laptop.isVisible("#gate") && await laptop.inputValue("#start") === before && saved() === null, "date change waits for sign-in");
+  step("signed out: changing the start date asks to sign in first and isn't applied yet");
+  await laptop.click("#gateBtn #gsi"); await waitText(laptop, "sync", "Synced with kamel@example.com");
+  await laptop.waitForFunction(() => !document.getElementById("snap").hidden, null, { timeout: 5000 });
+  expect(await laptop.inputValue("#start") === F.iso(F.addDays(now, -now.getDay() + 7)), "Monday start snaps to next Sunday");
+  step("after sign-in the change goes through: a Monday start moves to the next Sunday, with a note");
   await laptop.fill("#start", sun);
   await laptop.click('#ntCtl button[data-n="2"]');
   expect((await txt(laptop, "h1")).includes("twice"), "NT twice title");
   expect((await laptop.locator("#today .pass .t").nth(1).innerText()) === F.passage(F.ntDay(cur, 2), F.NT, "en"), "today's NT for k=2");
   expect((await laptop.locator("#today .pass .t").nth(0).innerText()) === F.passage(F.otDay(cur), F.OT, "en"), "today's OT");
   step("today shows the right OT and NT chapters for day " + (cur + 1) + " (" + p.kind + ")");
+  await laptop.click("#signout"); db.clear();
+  await laptop.click("#d-0");
+  expect(await laptop.isVisible("#gate") && !(await laptop.isChecked("#d-0")) && saved() === null, "tick opens sign-in box, nothing ticked");
+  await laptop.click("#gateClose"); await laptop.click("#todayNote");
+  expect(await laptop.isVisible("#gate"), "writing a reflection opens the sign-in box");
+  step("signed out: ticking or writing a reflection asks to sign in first; nothing saved");
+  await laptop.click("#gateBtn #gsi"); await waitText(laptop, "sync", "Synced with kamel@example.com");
+  await laptop.waitForFunction(() => document.activeElement && document.activeElement.id === "todayNote", null, { timeout: 5000 });
+  step("after signing in from the box, the reflection box is ready to type in");
   await laptop.click("#d-0"); await laptop.click('.nbtn[data-n="0"]'); await laptop.fill("#n-0", "Light in the beginning");
   await laptop.locator("#n-0").blur(); await laptop.waitForTimeout(400);
-  expect(saved() === null, "nothing stored before sign-in");
-  expect((await txt(laptop, "journalH")) === "1 reflection" && (await txt(laptop, "journal")).includes("Light in the beginning"), "journal shows note");
-  step("signed out: tick + reflection kept on this device, shown in the journal, nothing sent");
-
-  await laptop.click("#gsi"); await waitText(laptop, "sync", "Synced with kamel@example.com");
   let s = saved();
   expect(s.start === sun && s.nt === 2 && s.days[0].done && s.days[0].note === "Light in the beginning", "uploaded: " + JSON.stringify(s));
-  step("sign in → settings, tick and reflection uploaded");
+  expect((await txt(laptop, "journalH")) === "1 reflection", "journal shows note");
+  step("tick and reflection saved to the account and shown in the journal");
   await laptop.screenshot({ path: shots + "/fd-en-dark.png", fullPage: true });
 
   const phone = await device({ viewport: { width: 390, height: 844 }, reducedMotion: "reduce", isMobile: true }, true);
@@ -105,9 +115,10 @@ try {
   await phone.screenshot({ path: shots + "/fd-ar-light-phone.png", fullPage: true });
 
   await laptop.click("#signout"); await laptop.click("#d-3"); await laptop.waitForTimeout(300);
-  expect(!saved().days[3], "write after sign-out");
-  step("after sign out, changes stay on this device only");
-  await laptop.click("#gsi"); await waitText(laptop, "sync", "Synced");
+  expect(!saved().days[3] && await laptop.isVisible("#gate") && !(await laptop.isChecked("#d-3")), "tick after sign-out");
+  await laptop.click("#gateClose");
+  step("after sign out, a tick asks to sign in again and isn't made");
+  await laptop.click("#signin #gsi"); await waitText(laptop, "sync", "Synced");
   await laptop.click("#reset"); await laptop.click("#reset"); await laptop.waitForTimeout(300);
   expect(saved() === null && (await txt(laptop, "journalH")) === "No reflections yet", "start over deletes cloud copy");
   step("start over (two taps) clears this device and deletes the synced copy");

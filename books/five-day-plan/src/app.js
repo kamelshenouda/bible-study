@@ -32,7 +32,7 @@
       reset: "Start over", confirm: "Tap again to delete ticks and reflections",
       syncH: "Sync", syncOff: "Saved on this device.", syncIn: e => `Synced with ${e}. Your ticks, reflections and settings follow you to any device.`, syncOut: "Sign in with Google to keep your ticks and reflections on all your devices. Only you can see them.",
       syncBusy: "Syncing…", syncErr: "Couldn’t sync just now. Saved on this device.", syncAgain: "Please sign in again to keep syncing.", signout: "Sign out",
-      lang: "عربي", light: "Light", dark: "Dark", locale: "en-GB" },
+      gateH: "Sign in to save", gateP: "Sign in with Google so your ticks and reflections are saved and follow you to all your devices.", gateClose: "Not now", lang: "عربي", light: "Light", dark: "Dark", locale: "en-GB" },
     ar: { back: "كل الدراسات →", eyebrow: "دراسات في الكتاب المقدس · من الحد للخميس",
       h1: k => k === 1 ? 'الكتاب المقدس كله <span class="grad">في سنة</span>.' : k === 2 ? 'العهد القديم مرة، والعهد الجديد <span class="grad">مرتين</span>.' : 'العهد القديم مرة، والعهد الجديد <span class="grad">4 مرات</span>.',
       lede: k => `سنة كاملة، خمس أيام في الأسبوع. كل يوم قراءة فيه 3–4 أصحاحات من العهد القديم و${arCh(k)} من العهد الجديد. الجمعة والسبت للراحة أو تعوّض اللي فاتك.`,
@@ -58,7 +58,7 @@
       reset: "ابدأ من الأول", confirm: "دوس تاني علشان تمسح العلامات والتأملات",
       syncH: "المزامنة", syncOff: "محفوظ على الجهاز ده.", syncIn: e => `متزامن مع ${e}. علاماتك وتأملاتك وإعداداتك معاك على أي جهاز.`, syncOut: "ادخل بجوجل علشان علاماتك وتأملاتك تبقى على كل أجهزتك. محدش غيرك يقدر يشوفها.",
       syncBusy: "بيتزامن…", syncErr: "مقدرناش نزامن دلوقتي. محفوظ على الجهاز ده.", syncAgain: "ادخل تاني علشان المزامنة تكمّل.", signout: "اخرج",
-      lang: "English", light: "فاتح", dark: "غامق", locale: "ar-EG-u-nu-latn" },
+      gateH: "ادخل علشان تحفظ", gateP: "ادخل بجوجل علشان علاماتك وتأملاتك تتحفظ وتبقى معاك على كل أجهزتك.", gateClose: "مش دلوقتي", lang: "English", light: "فاتح", dark: "غامق", locale: "ar-EG-u-nu-latn" },
   };
   const GC = ["var(--g1)", "var(--g2)", "var(--g3)", "var(--g4)", "var(--g5)"];
   const PENCIL = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9a2.83 2.83 0 0 0-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg>';
@@ -114,6 +114,7 @@
       state = merged; store.set(KEY, state);
       if (JSON.stringify(merged) !== JSON.stringify(F.cleanState(cloud))) push();
       syncMsg = "syncIn";
+      setTimeout(afterSignIn);
       changed ? scheduleRender() : renderSync();
     } catch (e) { if (syncMsg !== "syncAgain") syncMsg = "syncErr"; renderSync(); }
   }
@@ -145,6 +146,29 @@
       google.accounts.id.renderButton(box, { theme: theme === "dark" ? "filled_black" : "outline", shape: "pill", text: "signin_with", locale: lang });
     }
   }
+
+
+  // ---------- sign in before saving ----------
+  // With sign-in available, every change is saved to the account, so changes wait for sign-in.
+  let pending = null;
+  function needSignIn(then) {
+    if (!GOOGLE_CLIENT_ID || token) return false;
+    pending = then;
+    const d = $("gate"), box = $("gateBtn");
+    if (window.google && google.accounts) {
+      box.innerHTML = "";
+      google.accounts.id.renderButton(box, { theme: theme === "dark" ? "filled_black" : "outline", shape: "pill", text: "signin_with", locale: lang });
+    }
+    if (!d.open) d.showModal();
+    return true;
+  }
+  function afterSignIn() {
+    const f = pending; pending = null;
+    const d = $("gate"); if (d.open) d.close();
+    if (f) f();
+  }
+  $("gateClose").onclick = () => { pending = null; $("gate").close(); };
+  $("gate").addEventListener("close", () => { pending = null; });
 
   // ---------- saving ----------
   function save(soon) {
@@ -250,16 +274,18 @@
   function render() { renderStatic(); renderToday(); renderChart(); renderTabs(); renderWeeks(); renderJournal(); renderSync(); }
 
   // ---------- events ----------
-  const toggle = i => { setDay(i, !isDone(i), noteOf(i)); render(); };
+  const toggle = i => { if (needSignIn(() => toggle(i))) { render(); return; } setDay(i, !isDone(i), noteOf(i)); render(); };
   function noteCommit(i) { if (!(i in drafts)) return; const v = drafts[i]; delete drafts[i]; setDay(i, isDone(i), v); }
   $("start").addEventListener("change", e => {
     const d = F.fromIso(e.target.value), snap = $("snap");
     if (!d) { e.target.value = state.start; return; }
+    const want = e.target.value;
+    if (needSignIn(() => { $("start").value = want; $("start").dispatchEvent(new Event("change")); })) { e.target.value = state.start; return; }
     const s = F.nextSunday(d);
     snap.hidden = d.getDay() === 0; snap.textContent = t().snap(fmtLong(s));
     tab = null; setSettings({ start: F.iso(s) }); render();
   });
-  $("ntCtl").addEventListener("click", e => { const b = e.target.closest("button[data-n]"); if (!b || +b.dataset.n === state.nt) return; setSettings({ nt: +b.dataset.n }); render(); });
+  $("ntCtl").addEventListener("click", e => { const b = e.target.closest("button[data-n]"); if (!b || +b.dataset.n === state.nt) return; const n = +b.dataset.n; if (needSignIn(() => { setSettings({ nt: n }); render(); })) return; setSettings({ nt: +b.dataset.n }); render(); });
   $("tabs").addEventListener("click", e => { const b = e.target.closest(".tab"); if (!b) return; tab = +b.dataset.q; renderTabs(); renderWeeks(); });
   $("weeks").addEventListener("change", e => { if (e.target.matches(".chk")) toggle(+e.target.dataset.i); });
   $("weeks").addEventListener("click", e => {
@@ -273,6 +299,12 @@
     const b = e.target.closest("[data-go]"); if (!b) return;
     const i = +b.dataset.go; tab = Math.floor(i / 65); openNotes.add(i); render();
     const row = $("row-" + i); if (row) { row.scrollIntoView({ block: "center" }); const ta = $("n-" + i); if (ta) ta.focus({ preventScroll: true }); }
+  });
+  // Writing a reflection waits for sign-in too; afterwards the same box is focused again.
+  document.addEventListener("focusin", e => {
+    if (e.target.tagName !== "TEXTAREA" || !GOOGLE_CLIENT_ID || token) return;
+    const id = e.target.id; e.target.blur();
+    needSignIn(() => { const ta = $(id); if (ta) ta.focus(); });
   });
   document.addEventListener("input", e => {
     if (e.target.tagName !== "TEXTAREA") return;
