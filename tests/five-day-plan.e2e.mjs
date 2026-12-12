@@ -65,7 +65,7 @@ try {
   // Day 1 = the Sunday of this week, so today is a reading day (Sun–Thu) or a rest day (Fri/Sat).
   const now = new Date(), sun = F.iso(F.addDays(now, -now.getDay())), p = F.position(sun, now), cur = Math.min(p.idx, 259);
   const laptop = await device({ viewport: { width: 1200, height: 900 }, reducedMotion: "reduce" });
-  expect(await laptop.isVisible("#v-plan") && await laptop.isVisible("#hero") && !(await laptop.isVisible("#tabbar")) && await laptop.isVisible("#setup #begin") && !(await laptop.isVisible("#reset")), "first visit shows Plan with intro and setup");
+  expect(await laptop.isVisible("#v-plan") && await laptop.isVisible("#hero") && !(await laptop.isVisible("#tabbar")) && await laptop.isVisible("#hero #begin") && (await laptop.textContent("#setupL")) === "Set up your plan" && !(await laptop.isVisible("#reset")), "first visit shows Plan with intro and setup");
   { // Day-1 picker: "Sun, 13 Dec, 2026" style; weeks start on Sunday; only Sundays can be picked
     const nextSun = F.nextSunday(now), want = new Intl.DateTimeFormat("en-GB", { weekday: "short" }).format(nextSun) + ", " + new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short" }).format(nextSun) + ", " + nextSun.getFullYear();
     expect((await txt(laptop, "start")) === want, "date shown as " + await txt(laptop, "start") + " want " + want);
@@ -80,12 +80,15 @@ try {
   step("first visit: Plan with the intro and setup on top, no tabs; Day 1 reads like \"Sun, 13 Dec, 2026\" and the calendar starts on Sunday with only Sundays pickable");
   await pick(laptop, sun);
   expect(await laptop.getAttribute("#start", "data-value") === sun, "picked " + sun);
-  await laptop.click('#otCtl button[data-o="2"]');
-  expect((await txt(laptop, "h1")).startsWith("The Old Testament twice") && (await laptop.locator("#kf .v").nth(1).innerText()) === "11–12", "OT twice heading and 11–12 chapters a day (NT 4 times)");
-  await laptop.click('#otCtl button[data-o="1"]');
+  await laptop.click("#otPick"); expect(await laptop.isVisible("#otMenu") && (await laptop.getAttribute("#otPick", "aria-expanded")) === "true", "tapping 'once' in the title opens its menu");
+  await laptop.click('#otMenu button[data-o="2"]'); expect(!(await laptop.isVisible("#otMenu")), "picking closes the menu");
+  const h1now = await txt(laptop, "h1"); expect(h1now.replace(/\s+/g, " ").startsWith("The Old Testament twice") && (await laptop.locator("#kf .v").nth(1).innerText()) === "11–12", "OT twice heading and 11–12 chapters a day (NT 4 times): " + JSON.stringify(h1now));
+  await laptop.click("#otPick"); await laptop.keyboard.press("Escape"); expect(!(await laptop.isVisible("#otMenu")), "Escape closes the menu");
+  await laptop.click("#otPick"); await laptop.click('#otMenu button[data-o="1"]');
   step("Old Testament per year: Twice changes the title and chapters a day (11–12 with NT 4 times); back to Once");
-  await laptop.click('#ntCtl button[data-n="2"]');
-  expect((await txt(laptop, "h1")).includes("twice"), "NT twice title");
+  await laptop.click("#ntPick"); await laptop.click('#ntMenu button[data-n="2"]');
+  expect((await laptop.textContent("#ntPick")) === "twice" && (await laptop.textContent("#otPick")) === "once" && (await laptop.textContent("#start")).startsWith("Sun"), "the title reads the settings: " + await laptop.textContent("#h1a") + " " + await laptop.textContent("#otPick") + await laptop.textContent("#h1b") + " " + await laptop.textContent("#ntPick"));
+  step("the title is the settings: 'once' and 'twice' open menus that change the plan (Escape closes), the date opens the Sunday calendar; Begin my plan sits under the intro");
   await laptop.click("#begin");
   expect(await laptop.isVisible("#v-today") && await laptop.isVisible("#tabbar") && !(await laptop.isVisible("#gate")), "Begin opens Today without sign-in");
   expect((await laptop.locator("#tabbar button").allInnerTexts()).join(",") === "Plan,My journey", "tab order");
@@ -94,9 +97,9 @@ try {
   expect(saved() === null, "nothing sent before sign-in");
   step("Begin my plan → Today view with day " + (cur + 1) + " (" + p.kind + "): right OT and NT chapters");
   await laptop.click('#tabbar [data-v="plan"]');
-  expect(await laptop.isVisible("#v-plan") && await laptop.isVisible("#hero") && await laptop.isVisible("#kf") && await laptop.isVisible("#week") && await laptop.isVisible("#setup") && !(await laptop.isVisible("#begin")) && await laptop.isVisible("#chart") && await laptop.isVisible("#reset"), "Plan view keeps intro, setup and year");
+  expect(await laptop.isVisible("#v-plan") && await laptop.isVisible("#hero") && await laptop.isVisible("#kf") && await laptop.isVisible("#week") && (await laptop.textContent("#setupL")) === "Your plan" && !(await laptop.isVisible("#begin")) && await laptop.isVisible("#chart") && (await laptop.getAttribute("#reset", "hidden")) === null, "Plan view keeps intro, setup and year");
   expect(new URL(laptop.url()).hash === "#plan", "plan in URL");
-  expect(await laptop.evaluate(() => document.querySelector("#v-plan > *").id) === "setup", "settings sit at the top of Plan");
+  expect(await laptop.evaluate(() => document.querySelector("#v-plan > *").id) === "hero", "the title with its settings sits at the top of Plan");
   { // year at a glance: every book is a band; tapping one says when. Day by day is hidden until asked for, then one sideways river.
     const bands = await laptop.locator("#chart .bk").count(), ot = await laptop.locator('#chart .bk[data-l="o"]').count();
     await laptop.click('#chart .bk[data-l="o"][data-b="0"]');
@@ -121,10 +124,12 @@ try {
   await laptop.waitForFunction(() => document.activeElement && document.activeElement.id === "todayNote", null, { timeout: 5000 });
   step("after signing in from the box, the reflection box is ready to type in");
   await laptop.click('#tabbar [data-v="plan"]');
-  await laptop.click("#d-0"); await laptop.click('.nbtn[data-n="0"]'); await laptop.fill("#n-0", "Light in the beginning");
-  await laptop.locator("#n-0").blur(); await laptop.waitForTimeout(400);
+  await laptop.click("#d-0");
+  expect(!(await laptop.$("#weeks .nbtn")), "day by day is view only: no pencil");
+  await laptop.click('#tabbar [data-v="today"]'); await laptop.fill("#todayNote", "Light in the beginning");
+  await laptop.locator("#todayNote").blur(); await laptop.waitForTimeout(400);
   let s = saved();
-  expect(s.start === sun && s.nt === 2 && s.on === true && s.days[0].done && s.days[0].note === "Light in the beginning", "uploaded: " + JSON.stringify(s));
+  expect(s.start === sun && s.nt === 2 && s.on === true && s.days[0].done && s.days[5].note === "Light in the beginning", "uploaded: " + JSON.stringify(s));
   await laptop.click('#tabbar [data-v="today"]');
   expect((await txt(laptop, "journalH")) === "1 reflection" && await laptop.isVisible("#journal .jr") && (await txt(laptop, "journal")).includes("Light in the beginning"), "My journey shows the note as a card");
   step("tick and reflection saved to the account (plan begun) and shown under Reflections in My journey");
@@ -146,17 +151,17 @@ try {
     const pl = await device({ viewport: { width: 1200, height: 900 }, reducedMotion: "reduce" });
     await pl.goto(base + "#plan"); await pl.waitForTimeout(200);
     expect(await pl.isVisible("#v-plan"), "opened on Plan");
-    await pl.click("#signin #gsi"); await waitText(pl, "sync", "Synced");
+    await pl.click("#acct"); await pl.click("#signin #gsi"); await waitText(pl, "sync", "Synced");
     expect(await pl.isVisible("#v-today") && new URL(pl.url()).hash === "", "signing in lands on Today");
     step("opened on Plan, signed in from the Sync box → lands on Today");
   }
-  expect(await phone.locator('#ntCtl [aria-pressed="true"]').getAttribute("data-n") === "2", "phone got nt");
+  expect(await phone.locator('#ntMenu [aria-checked="true"]').getAttribute("data-n") === "2", "phone got nt");
   await phone.click('#tabbar [data-v="plan"]');
   expect(await phone.locator("#d-0").isChecked() && (await phone.locator("#journal").textContent()).includes("Light in the beginning"), "phone got tick + note");
   step("phone: quiet sign-in opens the begun plan with the same settings, tick and reflection");
   await phone.click("#d-1"); await phone.click("#d-0"); await phone.waitForTimeout(400); // tick day 2, untick day 1
   s = saved();
-  expect(s.days[1].done && !s.days[0].done && s.days[0].note === "Light in the beginning", "phone changes saved: " + JSON.stringify(s.days));
+  expect(s.days[1].done && !s.days[0].done && s.days[5].note === "Light in the beginning", "phone changes saved: " + JSON.stringify(s.days));
   const overflow = await phone.evaluate(() => document.documentElement.scrollWidth - innerWidth);
   const bar = await phone.locator("#tabbar").boundingBox();
   expect(overflow <= 0 && bar.y + bar.height > 844 - 40, "phone overflow " + overflow + " / tab bar at " + JSON.stringify(bar));
@@ -177,7 +182,7 @@ try {
   step("Arabic: page is right-to-left and chapter ranges read in the right order" + (order === null ? " (today is a single chapter)" : ""));
   await phone.screenshot({ path: shots + "/fd-ar-light-phone.png", fullPage: true });
 
-  await laptop.click("#signout"); await laptop.click('#tabbar [data-v="plan"]'); await laptop.click("#d-3"); await laptop.waitForTimeout(300);
+  await laptop.click("#acct"); await laptop.click("#signout"); await laptop.click('#tabbar [data-v="plan"]'); await laptop.click("#d-3"); await laptop.waitForTimeout(300);
   expect(!saved().days[3] && await laptop.isVisible("#gate") && !(await laptop.isChecked("#d-3")), "tick after sign-out");
   await laptop.click("#gateClose");
   step("after sign out, a tick asks to sign in again and isn't made");
@@ -212,9 +217,9 @@ try {
   const ph = await breakDevice({ viewport: { width: 390, height: 844 }, reducedMotion: "reduce", isMobile: true });
   await ph.screenshot({ path: shots + "/fd-welcome-phone.png", fullPage: true });
 
-  await laptop.click("#signin #gsi"); await waitText(laptop, "sync", "Synced");
-  await laptop.click("#reset"); await laptop.click("#reset"); await laptop.waitForTimeout(300);
-  expect(saved() === null && (await laptop.locator("#journalH").textContent()) === "No reflections yet" && await laptop.isVisible("#begin") && !(await laptop.isVisible("#tabbar")), "start over deletes cloud copy");
+  await laptop.click("#acct"); await laptop.click("#signin #gsi"); await waitText(laptop, "sync", "Synced");
+  if (await laptop.isHidden("#acctPop")) await laptop.click("#acct"); await laptop.click("#reset"); await laptop.click("#reset"); await laptop.waitForTimeout(300);
+  expect(saved() === null && (await laptop.locator("#journalH").textContent()) === "Your reflections" && await laptop.isVisible("#begin") && !(await laptop.isVisible("#tabbar")), "start over deletes cloud copy");
   step("start over (two taps) clears this device, deletes the synced copy and returns to the first-visit Plan");
 
   { // Motion: ticking celebrates (burst + message), a full week gets a bigger one; the ring counts up.

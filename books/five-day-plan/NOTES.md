@@ -41,3 +41,7 @@
 ## Plan tab: year at a glance and day by day
 - The year at a glance is a river of books: a thin strip of sections (Law, History…) over one band per book, as long as the days spent in it. Across on wide screens (names inside when they fit, otherwise angled underneath), down the page on phones (container query). Tapping a book says when it's read and what's read alongside.
 - Day by day is hidden until "Show day by day" (remembered on the device), then all 52 weeks sit in one sideways river that opens on this week, with arrows on wide screens. "Open in plan" from a reflection opens it at that week.
+
+## The title is the settings
+- "The Old Testament once, the New Testament four times. Starting Sun, 3 Jan, 2027." Each of the three parts is a button: the two words open small menus, the date opens the Sunday-only calendar. "Begin my plan" sits under the intro as the main button. The old settings panel is gone; its "Set up your plan" line sits above the title.
+- Your week: the bars line up on the start edge.
