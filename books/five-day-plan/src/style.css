@@ -464,3 +464,8 @@ button.dd:not([disabled]):hover{transform:scale(1.25)}
 .rz{border-top:1px solid var(--line);padding-top:12px;display:flex;flex-direction:column;gap:6px}
 .rz:has(#reset[hidden]){display:none}
 #reset.reset{margin-top:0;text-align:start}
+
+.bktip{position:absolute;z-index:5;transform:translate(-50%,calc(-100% - 8px));pointer-events:none;display:flex;gap:8px;align-items:baseline;white-space:nowrap;padding:7px 12px;border-radius:10px;background:var(--ink);color:var(--bg);font:500 12px Montserrat,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.3);animation:tipIn .18s ease-out}
+.bktip b{font-weight:700}[lang="ar"] .bktip{font-family:Cairo,sans-serif}
+.bktip[hidden]{display:none}
+@keyframes tipIn{from{opacity:0;transform:translate(-50%,calc(-100% - 2px))}}
