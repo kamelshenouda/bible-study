@@ -6,8 +6,8 @@
 - Ported from the claude.ai artifact "Five-Day Bible Plan". Progress saved inside that artifact can't move here automatically (different storage).
 
 ## Views and getting back on track
-- First visit shows **Explore** (what the plan is, the year chart, setup with "Begin my plan"). Settings never need sign-in.
-- Once begun (`on: true`) the page is **Today · Plan · Journal** (tab bar: top on desktop, bottom on phones; `#plan` / `#journal` in the URL).
+- **Plan** holds the intro, key numbers, weekly rhythm, setup, year chart and every day. Before you begin it is the whole page (with "Begin my plan"); settings never need sign-in.
+- Once begun (`on: true`) tabs appear: **Plan · Today · Journal** (tab bar: top on desktop, bottom on phones; `#plan` / `#journal` in the URL).
   Plan holds "Your plan" (change start or NT pace any time), Read later, the year chart and every day.
 - Tracking only shows what's done (days, chapters, this week, finish line). No "behind".
 - Missed readings show as a gentle catch-up card; on rest days the oldest two can be ticked there.

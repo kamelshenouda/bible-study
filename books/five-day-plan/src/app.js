@@ -238,14 +238,13 @@
     $("setupL").textContent = state.on ? tx.setupOn : tx.setupNew; $("setupP").textContent = state.on ? tx.setupOnP : tx.setupNewP;
     $("begin").hidden = state.on;
   }
-  // Explore until the plan begins; then Today · Plan · Journal. Setup and the year chart move between them.
+  // Plan holds the intro, setup and every day: it is all there is before you begin, then one of Plan · Today · Journal.
   function renderViews() {
-    const on = state.on, v = on ? view : "explore";
-    $("hero").hidden = on; $("tabbar").hidden = !on; $("tabbar").style.setProperty("--i", ["today", "plan", "journal"].indexOf(v));
-    ["explore", "today", "plan", "journal"].forEach(n => { $("v-" + n).hidden = n !== v; });
+    const on = state.on, v = on ? view : "plan";
+    $("tabbar").hidden = !on; $("tabbar").style.setProperty("--i", ["plan", "today", "journal"].indexOf(v));
+    ["today", "plan", "journal"].forEach(n => { $("v-" + n).hidden = n !== v; });
+    $("reset").hidden = !on;
     document.querySelectorAll("#tabbar button").forEach(b => b.setAttribute("aria-current", b.dataset.v === v ? "page" : "false"));
-    const put = (part, slot) => { if ($(part).parentNode !== $(slot)) $(slot).appendChild($(part)); };
-    put("setup", on ? "planSetup" : "exploreSetup"); put("year", on ? "planYear" : "exploreYear");
   }
   const editor = (i, id) => `<textarea id="${id}" data-i="${i}" dir="auto" rows="3" placeholder="${esc(t().placeholder)}">${esc(noteOf(i))}</textarea>`;
   function renderToday() {
