@@ -19,7 +19,7 @@
       todayL: "Today", weekL: "Your week", yearL: "The year at a glance", planL: "Day-by-day plan", planH: "52 weeks, 260 readings", dbdShow: "Show day by day", dbdHide: "Hide day by day", wPrev: "Earlier weeks", wNext: "Later weeks", bkHint: "Tap a book to see when you'll read it.", bkInfo: (b, a, z, n, c, w) => `<b>${b}</b> ${a} – ${z} · ${n === 1 ? "1 reading day" : n + " reading days"} · ${c} chapters${w ? ` · alongside ${w}` : ""}`,
       lgOT: o => `Old Testament: ${otRange(o)} chapters`, lgNT: k => `New Testament: ${k} chapter${k > 1 ? "s" : ""}`,
       days: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"], read: "Read", rest: "Rest or catch up",
-      dayOf: n => `Day ${n} of 260`, weekN: w => `Week ${w}`, readOf: n => `of ${n} read`, ot: "Old Testament", nt: "New Testament", ntRound: (r, k) => `New Testament: time ${r} of ${k} through`, otRound: (r, k) => `Old Testament: time ${r} of ${k} through`, weekOf: w => `Week ${w} of 52`, soonTick: d => `You can tick your first reading on ${d}. Until then, read ahead and get ready.`, wkKey: "Tap a day to tick it. Filled: read. Ringed: today.",
+      dayOf: n => `Day ${n} of 260`, weekN: w => `Week ${w}`, readOf: n => `of ${n} read`, ot: "Old Testament", nt: "New Testament", ntRound: (r, k) => `New Testament: time ${r} of ${k} through`, otRound: (r, k) => `Old Testament: time ${r} of ${k} through`, weekOf: w => `Week ${w} of 52`, soonTick: d => `You can tick your first reading on ${d}. Until then, read ahead and get ready.`, wkKey: "Tap any day to mark it read, or tap again to undo.",
       mark: "Mark as read", unmark: "Read ✓ · Undo", restH: "Rest day", restP: "No new reading today. Use it to catch up on anything you missed this week.",
       nextUp: d => `Next reading · ${d}`, before: d => `Your plan starts ${d}. This is Day 1:`,
       complete: (o, k) => `Plan complete. You read the Old Testament ${enX[o]} and the New Testament ${enX[k]}.`,
@@ -35,7 +35,7 @@
       reH: "Your first reflection is waiting", reP: "A sentence is enough. Over the year these become a journal of what God showed you, day by day.", reGo: "Write today's reflection", reQ: ["What stood out to you today?", "What did this show you about God?", "Is there a verse you want to carry with you?", "What will you do differently today?", "What are you thankful for after reading?"], eH: n => n === 1 ? "Your journey begins tomorrow" : `Your journey begins in ${n} days`, eP: "Here's what fills in as you read.",
       eItems: [["Chapters and books", "Count up with every reading, from 0 to all 66 books."], ["Your bookshelf", "Every book of the Bible stands on the shelf and fills in as you read it."], ["Your year", "A ring of 52 weeks. Each week you read grows taller."], ["Moments", "Your first week, your first finished book, halfway… each one celebrated."]], open: "Open in plan →",
       foot: (o, k) => `Old Testament chapters are spread evenly: 929 chapters ${o === 1 ? "over 260 days" : "every 130 days, twice a year"}. The New Testament has 260 chapters, so at ${k} a day you finish it every ${52 / k} weeks.`,
-      reset: "Start over: clear my ticks and reflections", rzL: "Your plan", confirm: "Tap again to delete ticks and reflections",
+      reset: "Start over: clear my ticks and reflections", chN: n => n === 1 ? "1 chapter" : `${n} chapters`, rzL: "Your plan", confirm: "Tap again to delete ticks and reflections",
       syncH: "Sync", acctIn: "Sign in to sync", acctLocal: "On this device", acctOk: "synced", acctErr: "not synced", syncOff: "Saved on this device.", syncIn: e => `Synced with ${e}. Your ticks, reflections and settings follow you to any device.`, syncOut: "Sign in with Google to keep your ticks and reflections on all your devices. Only you can see them.",
       syncBusy: "Syncing…", syncErr: "Couldn’t sync just now. Saved on this device.", syncAgain: "Please sign in again to keep syncing.", signout: "Sign out",
       vToday: "My journey", vPlan: "Plan", vJournal: "Journal",
@@ -71,7 +71,7 @@
       todayL: "النهارده", weekL: "أسبوعك", yearL: "السنة كلها في نظرة", planL: "الخطة يوم بيوم", planH: "52 أسبوع، 260 قراءة", dbdShow: "اعرض الخطة يوم بيوم", dbdHide: "اخفي الخطة يوم بيوم", wPrev: "الأسابيع اللي فاتت", wNext: "الأسابيع الجاية", bkHint: "دوس على أي سفر علشان تعرف هتقراه إمتى.", bkInfo: (b, a, z, n, c, w) => `<b>${b}</b> ${a} – ${z} · ${n === 1 ? "يوم قراءة واحد" : n + " أيام قراءة"} · ${c} أصحاح${w ? ` · ومعاه ${w}` : ""}`,
       lgOT: o => `العهد القديم: ${otRange(o)} أصحاحات`, lgNT: k => `العهد الجديد: ${arCh(k)}`,
       days: ["الحد", "الاتنين", "التلات", "الأربع", "الخميس", "الجمعة", "السبت"], read: "قراءة", rest: "راحة أو تعويض",
-      dayOf: n => `يوم ${n} من 260`, weekN: w => `أسبوع ${w}`, readOf: n => `من ${n}`, ot: "العهد القديم", nt: "العهد الجديد", ntRound: (r, k) => `العهد الجديد: المرة ${r} من ${k}`, otRound: (r, k) => `العهد القديم: المرة ${r} من ${k}`, weekOf: w => `أسبوع ${w} من 52`, soonTick: d => `تقدر تعلّم أول قراءة يوم ${d}. لحد ساعتها اقرا واستعد.`, wkKey: "دوس على اليوم علشان تعلّمه. المليانة: اتقرا. اللي عليها دايرة: النهارده.",
+      dayOf: n => `يوم ${n} من 260`, weekN: w => `أسبوع ${w}`, readOf: n => `من ${n}`, ot: "العهد القديم", nt: "العهد الجديد", ntRound: (r, k) => `العهد الجديد: المرة ${r} من ${k}`, otRound: (r, k) => `العهد القديم: المرة ${r} من ${k}`, weekOf: w => `أسبوع ${w} من 52`, soonTick: d => `تقدر تعلّم أول قراءة يوم ${d}. لحد ساعتها اقرا واستعد.`, wkKey: "دوس على أي يوم علشان تعلّمه إنه اتقرا، ودوس تاني علشان تلغي.",
       mark: "علّم إني قريته", unmark: "قريته ✓ · رجوع", restH: "يوم راحة", restP: "مفيش قراءة جديدة النهارده. استغله تعوّض أي حاجة فاتتك الأسبوع ده.",
       nextUp: d => `القراءة الجاية · ${d}`, before: d => `خطتك هتبدأ ${d}. ده أول يوم:`,
       complete: (o, k) => `خلّصت الخطة! قريت العهد القديم ${arX[o]} والعهد الجديد ${arX[k]}.`,
@@ -87,7 +87,7 @@
       reH: "أول تأمل ليك مستنيك", reP: "جملة واحدة كفاية. على مدار السنة هيبقوا دفتر باللي ربنا وراهولك يوم بيوم.", reGo: "اكتب تأمل النهارده", reQ: ["إيه اللي لفت نظرك النهارده؟", "القراءة دي وريتك إيه عن ربنا؟", "فيه آية عايز تشيلها معاك؟", "إيه اللي هتعمله بشكل مختلف النهارده؟", "إيه اللي بتشكر ربنا عليه بعد القراءة؟"], eH: n => n === 1 ? "رحلتك تبدأ بكرة" : `رحلتك تبدأ بعد ${n} أيام`, eP: "ده اللي هيتملى وإنت بتقرا.",
       eItems: [["الأصحاحات والأسفار", "بتزيد مع كل قراءة، لحد ما تخلص الـ66 سفر."], ["مكتبتك", "كل أسفار الكتاب واقفة على الرف وبتتملى وإنت بتقراها."], ["سنتك", "دايرة من 52 أسبوع. كل أسبوع تقرا فيه بيطول."], ["لحظات", "أول أسبوع، أول سفر تخلصه، نص الطريق… كل واحدة ليها احتفال."]], open: "افتحه في الخطة ←",
       foot: (o, k) => `أصحاحات العهد القديم متوزعة بالتساوي: 929 أصحاح ${o === 1 ? "على 260 يوم" : "كل 130 يوم، مرتين في السنة"}. العهد الجديد 260 أصحاح، فلو قريت ${arCh(k)} في اليوم هتخلّصه كل ${52 / k} أسبوع.`,
-      reset: "ابدأ من الأول: امسح العلامات والتأملات", rzL: "خطتك", confirm: "دوس تاني علشان تمسح العلامات والتأملات",
+      reset: "ابدأ من الأول: امسح العلامات والتأملات", chN: n => n === 1 ? "أصحاح واحد" : `${n} أصحاح`, rzL: "خطتك", confirm: "دوس تاني علشان تمسح العلامات والتأملات",
       syncH: "المزامنة", acctIn: "ادخل للمزامنة", acctLocal: "على الجهاز ده", acctOk: "متزامن", acctErr: "مش متزامن", syncOff: "محفوظ على الجهاز ده.", syncIn: e => `متزامن مع ${e}. علاماتك وتأملاتك وإعداداتك معاك على أي جهاز.`, syncOut: "ادخل بجوجل علشان علاماتك وتأملاتك تبقى على كل أجهزتك. محدش غيرك يقدر يشوفها.",
       syncBusy: "بيتزامن…", syncErr: "مقدرناش نزامن دلوقتي. محفوظ على الجهاز ده.", syncAgain: "ادخل تاني علشان المزامنة تكمّل.", signout: "اخرج",
       vToday: "رحلتي", vPlan: "الخطة", vJournal: "التأملات",
@@ -331,7 +331,7 @@
     el.innerHTML = ring + `<div class="tbody">${head}
       ${flash ? `<p class="note ok" role="status">${tx[flash]}</p>` : ""}
       ${(() => { const sk = F.streak(state.days, p); return `<div class="streak${sk.cur ? " lit" : ""}" id="streak">${FLAME}<b>${sk.cur ? tx.streakN(sk.cur) : tx.streak0}</b>${sk.best > sk.cur ? `<span class="best">${tx.streakBest(`<span class="num">${sk.best}</span>`)}</span>` : ""}</div>`; })()}
-      <div class="wkrow"><span class="label">${tx.sWeek}</span><div class="dots" aria-label="${esc(tx.sWeek)}">${[0, 1, 2, 3, 4].map(d => { const j = (p.kind === "rest" ? Math.max(0, p.w) : w) * 5 + d; const ok = p.kind !== "before" && (p.kind === "rest" || j <= i); return `<span class="dcol"><button type="button" data-j="${j}" class="dd${isDone(j) ? " on" : ""}${j === i ? " me" : ""}" title="${esc(dayName(j) + " " + fmtShort(dateOf(j)))}" aria-label="${esc(dayName(j) + " " + fmtShort(dateOf(j)))}" aria-pressed="${isDone(j)}"${ok ? "" : " disabled"}></button><span class="dn">${esc(fmt(dateOf(j), { weekday: "short" }))}</span></span>`; }).join("")}</div><span class="small">${tx.wkKey}</span></div>
+      <div class="wkrow"><span class="label">${tx.sWeek}</span><div class="dots" aria-label="${esc(tx.sWeek)}">${[0, 1, 2, 3, 4].map(d => { const j = (p.kind === "rest" ? Math.max(0, p.w) : w) * 5 + d; const ok = p.kind !== "before" && (p.kind === "rest" || j <= i); const dj = dateOf(j); return `<button type="button" data-j="${j}" class="dd day-chip${isDone(j) ? " on" : ""}${j === i ? " me" : ""}" aria-label="${esc(dayName(j) + " " + fmtShort(dj))}" aria-pressed="${isDone(j)}"${ok ? "" : " disabled"}><span class="dk">${esc(fmt(dj, { weekday: "short" }))}</span><span class="dnum num">${dj.getDate()}</span><span class="dc" aria-hidden="true">${isDone(j) ? "✓" : j === i ? tx.todayL : ""}</span></button>`; }).join("")}</div><span class="small">${tx.wkKey}</span></div>
       <p class="pills where"><span class="pill">${tx.dayOf(i + 1)}</span><span class="pill">${tx.weekOf(w + 1)}</span>${state.ot > 1 ? `<span class="pill">${tx.otRound(oround, state.ot)}</span>` : ""}${state.nt > 1 ? `<span class="pill">${tx.ntRound(round, state.nt)}</span>` : ""}</p>
       <div class="passages"><div class="pass"><span class="label ot-l">${tx.ot}</span><span class="t">${esc(otP(i))}</span></div>
       <div class="pass"><span class="label nt-l">${tx.nt}</span><span class="t">${esc(ntP(i))}</span></div></div>
@@ -442,17 +442,25 @@
       sp.forEach(x => { const g = books[x.b][3], z = secs[secs.length - 1]; if (z && z.g === g && z.e >= x.s - 1) z.e = Math.max(z.e, x.e); else secs.push({ g, s: x.s, e: x.e }); });
       const strip = secs.map(x => `<span style="--a:${pct(x.s)};--s:${pct(x.e - x.s + 1)};--c:${scol(l, x.g)}" title="${esc(names[x.g])}">${x.e - x.s >= 12 ? esc(names[x.g]) : ""}</span>`).join("");
       const bands = sp.map((x, k) => { const n = x.e - x.s + 1, sz = (n >= 3 ? "" : "xs ") + (n >= 4 ? "" : "sm"), sel = bkSel && bkSel.l === l && bkSel.s === x.s;
-        return `<button type="button" class="bk ${sz}${sel ? " sel" : ""}" data-l="${l}" data-b="${x.b}" data-s="${x.s}" data-e="${x.e}" style="--i:${k};--a:${pct(x.s)};--s:${pct(n)};--c:${scol(l, books[x.b][3])};--o:${k % 2 ? 24 : 36}%" aria-label="${esc(bname(l, x.b))}"><b>${esc(bname(l, x.b))}</b></button>`; }).join("");
+        return `<button type="button" class="bk ${sz}${sel ? " sel" : ""}" data-l="${l}" data-b="${x.b}" data-s="${x.s}" data-e="${x.e}" style="--i:${k};--a:${pct(x.s)};--s:${pct(n)};--c:${scol(l, books[x.b][3])};--o:${k % 2 ? 24 : 36}%" aria-label="${esc(bname(l, x.b))}" data-tip="${esc(bname(l, x.b))}" data-ch="${books[x.b][2]}"><b>${esc(bname(l, x.b))}</b></button>`; }).join("");
       return `<div class="ln"><div class="lh">${l === "o" ? tx.otRow : tx.ntRow}<span>${l === "o" ? tx.otRowS(state.ot) : tx.ntRowS(state.nt)}</span></div><div class="lb"><div class="strip">${strip}</div><div class="books">${bands}${here}</div></div></div>`;
     };
     const here = p.kind === "before" || p.kind === "complete" ? "" : `<i class="hereY" style="--a:${pct(Math.min(p.idx, DAYS - 1) + .5)}"></i>`;
     let lastM = -1; const ms = [];
     let lastI = -99; for (let i = 0; i < DAYS; i++) { const d = dateOf(i); if (d.getMonth() !== lastM) { lastM = d.getMonth(); if (i - lastI < 8) ms.pop(); lastI = i; ms.push(`<span style="--a:${pct(i)}">${esc(fmt(d, { month: "short" }))}</span>`); } }
-    $("chart").innerHTML = `<div class="axisY" aria-hidden="true">${ms.join("")}</div>${lane("o")}${lane("n")}<div class="mgrid" aria-hidden="true">${ms.map(m => m.replace(/>[^<]*</, "><")).join("")}</div>`;
+    $("chart").innerHTML = `<div class="bktip" id="bkTip" role="tooltip" hidden></div><div class="axisY" aria-hidden="true">${ms.join("")}</div>${lane("o")}${lane("n")}<div class="mgrid" aria-hidden="true">${ms.map(m => m.replace(/>[^<]*</, "><")).join("")}</div>`;
     showBk();
     const lg = (l, names) => names.map((n, g) => `<span class="lg"><span class="sw" style="background:${scol(l, g)}"></span>${esc(n)} <span class="num">${(l === "o" ? F.OT : F.NT).filter(b => b[3] === g).reduce((a, b) => a + b[2], 0)}</span></span>`).join("");
     $("legends").innerHTML = `<div><span class="small">${tx.otLg}</span><div class="items">${lg("o", tx.og)}</div></div><div><span class="small">${tx.ntLg(state.nt)}</span><div class="items">${lg("n", tx.ng)}</div></div>`;
   }
+  // Hover a book band: a small tip with its name and chapter count.
+  document.addEventListener("pointerover", e => {
+    const b = e.target.closest && e.target.closest("#chart .bk"), tip = $("bkTip"); if (!tip) return;
+    if (!b || e.pointerType === "touch") { tip.hidden = true; return; }
+    const c = $("chart").getBoundingClientRect(), r = b.getBoundingClientRect();
+    tip.innerHTML = `<b>${b.dataset.tip}</b><span>${t().chN(+b.dataset.ch)}</span>`; tip.hidden = false;
+    tip.style.left = Math.min(Math.max(r.left + r.width / 2 - c.left, 50), c.width - 50) + "px"; tip.style.top = (r.top - c.top) + "px";
+  });
   function showBk() {
     const tx = t();
     if (!bkSel) { $("bkInfo").innerHTML = `<span class="small">${esc(tx.bkHint)}</span>`; return; }
@@ -516,7 +524,9 @@
   const revealIO = !calm && "IntersectionObserver" in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { const el = e.target; el.classList.add("in"); revealIO.unobserve(el); setTimeout(() => el.classList.add("settled"), 2200); } }), { threshold: .12 }) : null;
   function reveal() {
     if (!revealIO) { document.querySelectorAll(".rv").forEach(el => el.classList.add("in")); return; }
-    document.querySelectorAll(".view:not([hidden]) .panel:not(.rv), .view:not([hidden]) h2.sect:not(.rv)").forEach((el, k) => { el.classList.add("rv"); el.style.setProperty("--rd", (k % 4) * 0.07 + "s"); revealIO.observe(el); });
+    document.querySelectorAll(".view:not([hidden]) .panel:not(.rv), .view:not([hidden]) h2.sect:not(.rv)").forEach((el, k) => { const r = el.getBoundingClientRect(); if (r.top < innerHeight && r.bottom > 0) return; el.classList.add("rv"); el.style.setProperty("--rd", (k % 4) * 0.07 + "s"); revealIO.observe(el); });
+    // Never leave a section invisible if the observer can't fire (some embedded views).
+    clearTimeout(reveal.t); reveal.t = setTimeout(() => document.querySelectorAll(".rv:not(.in)").forEach(el => { const r = el.getBoundingClientRect(); if (r.top < innerHeight * 1.5) el.classList.add("in"); }), 1200);
   }
   let lastShown = 0, entering = true;
   function countUp(el, from, to, ms) {
