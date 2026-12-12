@@ -219,7 +219,7 @@ try {
 
   await laptop.click("#acct"); await laptop.click("#signin #gsi"); await waitText(laptop, "sync", "Synced");
   await laptop.click("#reset"); await laptop.click("#reset"); await laptop.waitForTimeout(300);
-  expect(saved() === null && (await laptop.locator("#journalH").textContent()) === "No reflections yet" && await laptop.isVisible("#begin") && !(await laptop.isVisible("#tabbar")), "start over deletes cloud copy");
+  expect(saved() === null && (await laptop.locator("#journalH").textContent()) === "Your reflections" && await laptop.isVisible("#begin") && !(await laptop.isVisible("#tabbar")), "start over deletes cloud copy");
   step("start over (two taps) clears this device, deletes the synced copy and returns to the first-visit Plan");
 
   { // Motion: ticking celebrates (burst + message), a full week gets a bigger one; the ring counts up.

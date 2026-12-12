@@ -19,7 +19,7 @@
       todayL: "Today", weekL: "Your week", yearL: "The year at a glance", planL: "Day-by-day plan", planH: "52 weeks, 260 readings", dbdShow: "Show day by day", dbdHide: "Hide day by day", wPrev: "Earlier weeks", wNext: "Later weeks", bkHint: "Tap a book to see when you'll read it.", bkInfo: (b, a, z, n, c, w) => `<b>${b}</b> ${a} – ${z} · ${n === 1 ? "1 reading day" : n + " reading days"} · ${c} chapters${w ? ` · alongside ${w}` : ""}`,
       lgOT: o => `Old Testament: ${otRange(o)} chapters`, lgNT: k => `New Testament: ${k} chapter${k > 1 ? "s" : ""}`,
       days: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"], read: "Read", rest: "Rest or catch up",
-      dayOf: n => `Day ${n} of 260`, weekN: w => `Week ${w}`, readOf: n => `of ${n} read`, ot: "Old Testament", nt: "New Testament", ntRound: (r, k) => `New Testament: time ${r} of ${k} through`, otRound: (r, k) => `Old Testament: time ${r} of ${k} through`, weekOf: w => `Week ${w} of 52`, wkKey: "Filled dot: read. Ringed dot: today.",
+      dayOf: n => `Day ${n} of 260`, weekN: w => `Week ${w}`, readOf: n => `of ${n} read`, ot: "Old Testament", nt: "New Testament", ntRound: (r, k) => `New Testament: time ${r} of ${k} through`, otRound: (r, k) => `Old Testament: time ${r} of ${k} through`, weekOf: w => `Week ${w} of 52`, soonTick: d => `You can tick your first reading on ${d}. Until then, read ahead and get ready.`, wkKey: "Tap a day to tick it. Filled: read. Ringed: today.",
       mark: "Mark as read", unmark: "Read ✓ · Undo", restH: "Rest day", restP: "No new reading today. Use it to catch up on anything you missed this week.",
       nextUp: d => `Next reading · ${d}`, before: d => `Your plan starts ${d}. This is Day 1:`,
       complete: (o, k) => `Plan complete. You read the Old Testament ${enX[o]} and the New Testament ${enX[k]}.`,
@@ -30,8 +30,9 @@
       snap: d => `Day 1 has to be a Sunday, so the start moved to ${d}.`,
       calPrev: "Previous month", calNext: "Next month", calNote: "Day 1 is always a Sunday.",
       reflection: n => `Reflection · Day ${n}`, placeholder: "What stood out to you today?", addNote: "Add a reflection", editNote: "Edit reflection",
-      journalL: "My reflections", journalH: n => n === 0 ? "No reflections yet" : n === 1 ? "1 reflection" : `${n} reflections`,
-      journalEmpty: "Write one under today's reading. Each one becomes a card here.", eH: n => n === 1 ? "Your journey begins tomorrow" : `Your journey begins in ${n} days`, eP: "Here's what fills in as you read.",
+      journalL: "My reflections", journalH: n => n === 0 ? "Your reflections" : n === 1 ? "1 reflection" : `${n} reflections`,
+      journalEmpty: "Write one under today's reading. Each one becomes a card here.", zStatsH: "Every chapter counts", zStatsP: "Your chapters and finished books start counting with your first reading.", zShelfH: "66 books, waiting on the shelf", zShelfP: "Each book fills in as you read it, from Genesis to Revelation.", zYearH: d => `Your year begins ${d}`, zYearP: "A ring of 52 weeks. Each week you read grows taller.", zMomH: "Moments to celebrate", zMomP: "Your first week, your first finished book, halfway… each one gets its own celebration.",
+      reH: "Your first reflection is waiting", reP: "A sentence is enough. Over the year these become a journal of what God showed you, day by day.", reGo: "Write today's reflection", reQ: ["What stood out to you today?", "What did this show you about God?", "Is there a verse you want to carry with you?", "What will you do differently today?", "What are you thankful for after reading?"], eH: n => n === 1 ? "Your journey begins tomorrow" : `Your journey begins in ${n} days`, eP: "Here's what fills in as you read.",
       eItems: [["Chapters and books", "Count up with every reading, from 0 to all 66 books."], ["Your bookshelf", "Every book of the Bible stands on the shelf and fills in as you read it."], ["Your year", "A ring of 52 weeks. Each week you read grows taller."], ["Moments", "Your first week, your first finished book, halfway… each one celebrated."]], open: "Open in plan →",
       foot: (o, k) => `Old Testament chapters are spread evenly: 929 chapters ${o === 1 ? "over 260 days" : "every 130 days, twice a year"}. The New Testament has 260 chapters, so at ${k} a day you finish it every ${52 / k} weeks.`,
       reset: "Start over: clear my ticks and reflections", confirm: "Tap again to delete ticks and reflections",
@@ -70,7 +71,7 @@
       todayL: "النهارده", weekL: "أسبوعك", yearL: "السنة كلها في نظرة", planL: "الخطة يوم بيوم", planH: "52 أسبوع، 260 قراءة", dbdShow: "اعرض الخطة يوم بيوم", dbdHide: "اخفي الخطة يوم بيوم", wPrev: "الأسابيع اللي فاتت", wNext: "الأسابيع الجاية", bkHint: "دوس على أي سفر علشان تعرف هتقراه إمتى.", bkInfo: (b, a, z, n, c, w) => `<b>${b}</b> ${a} – ${z} · ${n === 1 ? "يوم قراءة واحد" : n + " أيام قراءة"} · ${c} أصحاح${w ? ` · ومعاه ${w}` : ""}`,
       lgOT: o => `العهد القديم: ${otRange(o)} أصحاحات`, lgNT: k => `العهد الجديد: ${arCh(k)}`,
       days: ["الحد", "الاتنين", "التلات", "الأربع", "الخميس", "الجمعة", "السبت"], read: "قراءة", rest: "راحة أو تعويض",
-      dayOf: n => `يوم ${n} من 260`, weekN: w => `أسبوع ${w}`, readOf: n => `من ${n}`, ot: "العهد القديم", nt: "العهد الجديد", ntRound: (r, k) => `العهد الجديد: المرة ${r} من ${k}`, otRound: (r, k) => `العهد القديم: المرة ${r} من ${k}`, weekOf: w => `أسبوع ${w} من 52`, wkKey: "النقطة المليانة: اتقرا. النقطة اللي عليها دايرة: النهارده.",
+      dayOf: n => `يوم ${n} من 260`, weekN: w => `أسبوع ${w}`, readOf: n => `من ${n}`, ot: "العهد القديم", nt: "العهد الجديد", ntRound: (r, k) => `العهد الجديد: المرة ${r} من ${k}`, otRound: (r, k) => `العهد القديم: المرة ${r} من ${k}`, weekOf: w => `أسبوع ${w} من 52`, soonTick: d => `تقدر تعلّم أول قراءة يوم ${d}. لحد ساعتها اقرا واستعد.`, wkKey: "دوس على اليوم علشان تعلّمه. المليانة: اتقرا. اللي عليها دايرة: النهارده.",
       mark: "علّم إني قريته", unmark: "قريته ✓ · رجوع", restH: "يوم راحة", restP: "مفيش قراءة جديدة النهارده. استغله تعوّض أي حاجة فاتتك الأسبوع ده.",
       nextUp: d => `القراءة الجاية · ${d}`, before: d => `خطتك هتبدأ ${d}. ده أول يوم:`,
       complete: (o, k) => `خلّصت الخطة! قريت العهد القديم ${arX[o]} والعهد الجديد ${arX[k]}.`,
@@ -81,8 +82,9 @@
       snap: d => `أول يوم لازم يكون حد، فالبداية اتنقلت لـ ${d}.`,
       calPrev: "الشهر اللي فات", calNext: "الشهر الجاي", calNote: "أول يوم لازم يكون حد.",
       reflection: n => `تأمل · يوم ${n}`, placeholder: "إيه اللي لمسك النهارده؟", addNote: "اكتب تأمل", editNote: "عدّل التأمل",
-      journalL: "تأملاتي", journalH: n => n === 0 ? "لسه مفيش تأملات" : n === 1 ? "تأمل واحد" : n === 2 ? "تأملين" : `${n} تأملات`,
-      journalEmpty: "اكتب تأمل تحت قراءة النهارده. كل تأمل هيبقى كارت هنا.", eH: n => n === 1 ? "رحلتك تبدأ بكرة" : `رحلتك تبدأ بعد ${n} أيام`, eP: "ده اللي هيتملى وإنت بتقرا.",
+      journalL: "تأملاتي", journalH: n => n === 0 ? "تأملاتك" : n === 1 ? "تأمل واحد" : n === 2 ? "تأملين" : `${n} تأملات`,
+      journalEmpty: "اكتب تأمل تحت قراءة النهارده. كل تأمل هيبقى كارت هنا.", zStatsH: "كل أصحاح بيتحسب", zStatsP: "الأصحاحات والأسفار اللي خلصتها بتبدأ تتعد من أول قراءة.", zShelfH: "66 سفر مستنيين على الرف", zShelfP: "كل سفر بيتملى وإنت بتقراه، من التكوين للرؤيا.", zYearH: d => `سنتك تبدأ ${d}`, zYearP: "دايرة من 52 أسبوع. كل أسبوع تقرا فيه بيطول.", zMomH: "لحظات للاحتفال", zMomP: "أول أسبوع، أول سفر تخلصه، نص الطريق… كل واحدة ليها احتفالها.",
+      reH: "أول تأمل ليك مستنيك", reP: "جملة واحدة كفاية. على مدار السنة هيبقوا دفتر باللي ربنا وراهولك يوم بيوم.", reGo: "اكتب تأمل النهارده", reQ: ["إيه اللي لفت نظرك النهارده؟", "القراءة دي وريتك إيه عن ربنا؟", "فيه آية عايز تشيلها معاك؟", "إيه اللي هتعمله بشكل مختلف النهارده؟", "إيه اللي بتشكر ربنا عليه بعد القراءة؟"], eH: n => n === 1 ? "رحلتك تبدأ بكرة" : `رحلتك تبدأ بعد ${n} أيام`, eP: "ده اللي هيتملى وإنت بتقرا.",
       eItems: [["الأصحاحات والأسفار", "بتزيد مع كل قراءة، لحد ما تخلص الـ66 سفر."], ["مكتبتك", "كل أسفار الكتاب واقفة على الرف وبتتملى وإنت بتقراها."], ["سنتك", "دايرة من 52 أسبوع. كل أسبوع تقرا فيه بيطول."], ["لحظات", "أول أسبوع، أول سفر تخلصه، نص الطريق… كل واحدة ليها احتفال."]], open: "افتحه في الخطة ←",
       foot: (o, k) => `أصحاحات العهد القديم متوزعة بالتساوي: 929 أصحاح ${o === 1 ? "على 260 يوم" : "كل 130 يوم، مرتين في السنة"}. العهد الجديد 260 أصحاح، فلو قريت ${arCh(k)} في اليوم هتخلّصه كل ${52 / k} أسبوع.`,
       reset: "ابدأ من الأول: امسح العلامات والتأملات", confirm: "دوس تاني علشان تمسح العلامات والتأملات",
@@ -300,13 +302,20 @@
   const editor = (i, id) => `<textarea id="${id}" data-i="${i}" dir="auto" rows="3" placeholder="${esc(t().placeholder)}">${esc(noteOf(i))}</textarea>`;
   // Before Day 1 with nothing read: one welcoming preview instead of empty charts.
   function renderEmpty() {
-    const tx = t(), p = pos(), on = p.kind === "before" && !doneCount();
-    $("jEmpty").hidden = !on; $("stats").hidden = on; document.querySelector(".jgrid").hidden = on; $("momentsB").hidden = on;
+    // Nothing read yet: each section keeps its place and shows its own small illustration and invitation.
+    const tx = t(), on = !doneCount(), v = $("v-today");
+    v.classList.toggle("zero", on); $("jEmpty").hidden = true;
     if (!on) return;
-    const n = Math.max(1, Math.round((F.fromIso(state.start) - new Date(new Date().toDateString())) / 864e5));
-    const ic = ["#7AF5E6", "#FFB27A", "#7AD6FF", "#FF9EC7"];
-    $("jEmpty").innerHTML = `<div class="panel je"><span class="label">${esc(fmtLong(dateOf(0)))}</span><h2>${esc(tx.eH(n))}</h2><p class="sub">${esc(tx.eP)}</p>
-      <div class="je-g">${tx.eItems.map(([h, d], k) => `<div class="je-i" style="--c:${ic[k]};--k:${k}"><span class="je-n num">${k + 1}</span><b>${esc(h)}</b><span class="small">${esc(d)}</span></div>`).join("")}</div></div>`;
+    const ill = (cls, svg, h, d) => `<div class="ill ${cls}">${svg}<b>${esc(h)}</b><span class="small">${esc(d)}</span></div>`;
+    const G = `<defs><linearGradient id="ig" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7AF5E6"/><stop offset="1" stop-color="#3D6CF2"/></linearGradient></defs>`;
+    const book = `<svg viewBox="0 0 64 48" aria-hidden="true">${G}<path d="M32 10C24 4 12 4 4 7v34c8-3 20-3 28 3 8-6 20-6 28-3V7c-8-3-20-3-28 3z" fill="none" stroke="url(#ig)" stroke-width="2.5" stroke-linejoin="round"/><path d="M32 10v34" stroke="url(#ig)" stroke-width="2.5"/><path class="ill-l" d="M10 16h14M10 22h14M10 28h10M40 16h14M40 22h14M40 28h10" stroke="url(#ig)" stroke-width="2" stroke-linecap="round"/></svg>`;
+    const shelf = `<svg viewBox="0 0 96 56" aria-hidden="true">${G}${[6, 16, 24, 36, 44, 54, 66, 76, 84].map((x, k) => `<rect class="ill-s" style="--k:${k}" x="${x}" y="${10 + (k * 7) % 14}" width="${k % 3 ? 7 : 9}" height="${42 - (k * 7) % 14}" rx="2" fill="none" stroke="url(#ig)" stroke-width="2"/>`).join("")}<path d="M2 53h92" stroke="url(#ig)" stroke-width="2.5" stroke-linecap="round"/></svg>`;
+    const sun = `<svg viewBox="0 0 64 48" aria-hidden="true">${G}<path d="M8 40h48" stroke="url(#ig)" stroke-width="2.5" stroke-linecap="round"/><path class="ill-sun" d="M18 40a14 14 0 0 1 28 0" fill="none" stroke="url(#ig)" stroke-width="2.5"/>${[-60, -30, 0, 30, 60].map(a => `<path class="ill-ray" d="M32 ${20}v-8" transform="rotate(${a} 32 40)" stroke="url(#ig)" stroke-width="2.5" stroke-linecap="round"/>`).join("")}</svg>`;
+    const star = `<svg viewBox="0 0 64 48" aria-hidden="true">${G}<path class="ill-star" d="M32 6l6 13 14 2-10 10 3 14-13-7-13 7 3-14-10-10 14-2z" fill="none" stroke="url(#ig)" stroke-width="2.5" stroke-linejoin="round"/></svg>`;
+    $("stats").innerHTML = `<div class="panel zcard">${ill("", book, tx.zStatsH, tx.zStatsP)}</div>`;
+    $("shelves").innerHTML = `<span class="label">${tx.shelfL}</span>${ill("", shelf, tx.zShelfH, tx.zShelfP)}`;
+    $("yearRing").innerHTML = `<span class="label">${tx.yearRing}</span>${ill("", sun, tx.zYearH(fmtLong(dateOf(0))), tx.zYearP)}`;
+    $("moments").innerHTML = `<div class="panel zcard">${ill("", star, tx.zMomH, tx.zMomP)}</div>`;
   }
   function renderToday() {
     const tx = t(), p = pos(), el = $("today"), count = doneCount(), C = 2 * Math.PI * 52, shown = calm ? count : lastShown;
@@ -322,11 +331,11 @@
     el.innerHTML = ring + `<div class="tbody">${head}
       ${flash ? `<p class="note ok" role="status">${tx[flash]}</p>` : ""}
       ${(() => { const sk = F.streak(state.days, p); return `<div class="streak${sk.cur ? " lit" : ""}" id="streak">${FLAME}<b>${sk.cur ? tx.streakN(sk.cur) : tx.streak0}</b>${sk.best > sk.cur ? `<span class="best">${tx.streakBest(`<span class="num">${sk.best}</span>`)}</span>` : ""}</div>`; })()}
-      <div class="wkrow"><span class="label">${tx.sWeek}</span><div class="dots" aria-label="${esc(tx.sWeek)}">${[0, 1, 2, 3, 4].map(d => { const j = (p.kind === "rest" ? Math.max(0, p.w) : w) * 5 + d; return `<span class="dcol"><span data-j="${j}" class="dd${isDone(j) ? " on" : ""}${j === i ? " me" : ""}" title="${esc(dayName(j))}"></span><span class="dn">${esc(fmt(dateOf(j), { weekday: "short" }))}</span></span>`; }).join("")}</div><span class="small">${tx.wkKey}</span></div>
+      <div class="wkrow"><span class="label">${tx.sWeek}</span><div class="dots" aria-label="${esc(tx.sWeek)}">${[0, 1, 2, 3, 4].map(d => { const j = (p.kind === "rest" ? Math.max(0, p.w) : w) * 5 + d; const ok = p.kind !== "before" && (p.kind === "rest" || j <= i); return `<span class="dcol"><button type="button" data-j="${j}" class="dd${isDone(j) ? " on" : ""}${j === i ? " me" : ""}" title="${esc(dayName(j) + " " + fmtShort(dateOf(j)))}" aria-label="${esc(dayName(j) + " " + fmtShort(dateOf(j)))}" aria-pressed="${isDone(j)}"${ok ? "" : " disabled"}></button><span class="dn">${esc(fmt(dateOf(j), { weekday: "short" }))}</span></span>`; }).join("")}</div><span class="small">${tx.wkKey}</span></div>
       <p class="pills where"><span class="pill">${tx.dayOf(i + 1)}</span><span class="pill">${tx.weekOf(w + 1)}</span>${state.ot > 1 ? `<span class="pill">${tx.otRound(oround, state.ot)}</span>` : ""}${state.nt > 1 ? `<span class="pill">${tx.ntRound(round, state.nt)}</span>` : ""}</p>
       <div class="passages"><div class="pass"><span class="label ot-l">${tx.ot}</span><span class="t">${esc(otP(i))}</span></div>
       <div class="pass"><span class="label nt-l">${tx.nt}</span><span class="t">${esc(ntP(i))}</span></div></div>
-      ${p.kind === "before" ? "" : `<div><button type="button" class="solid${dn ? " done" : ""}" id="markToday" data-i="${i}" aria-pressed="${dn}">${dn ? tx.unmark : tx.mark}</button></div>`}
+      ${p.kind === "before" ? `<p class="small soonT">${esc(tx.soonTick(fmtLong(dateOf(0))))}</p>` : `<div><button type="button" class="solid${dn ? " done" : ""}" id="markToday" data-i="${i}" aria-pressed="${dn}">${dn ? tx.unmark : tx.mark}</button></div>`}
       <div><label class="label" for="todayNote">${tx.reflection(i + 1)}</label>${editor(i, "todayNote")}</div></div>`;
   }
   // ---------- My journey: chapters and books, the bookshelf, the year ring, moments ----------
@@ -490,13 +499,19 @@
     const tx = t(), ids = Object.keys(state.days).map(Number).filter(i => noteOf(i).trim()).sort((a, b) => b - a), shown = allNotes ? ids : ids.slice(0, 4);
     $("journalH").textContent = tx.journalH(ids.length);
     $("showAll").hidden = ids.length <= 4; $("showAll").textContent = allNotes ? tx.showLess : tx.showAll(ids.length);
-    $("journal").innerHTML = !ids.length ? `<div class="panel empty">${esc(tx.journalEmpty)}</div>` : shown.map(i => { const op = openRefl.has(i), long = noteOf(i).length > 180 || noteOf(i).split("\n").length > 3;
+    $("journal").innerHTML = !ids.length ? `<div class="panel refl0"><div class="r0-ghosts" aria-hidden="true"><i></i><i></i><i></i></div>
+      <svg class="r0-pen" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="r0g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7AF5E6"/><stop offset="1" stop-color="#3D6CF2"/></linearGradient></defs><path d="M46 6c6 4 10 10 10 10L26 50l-14 6 6-14z" fill="none" stroke="url(#r0g)" stroke-width="3" stroke-linejoin="round"/><path d="M40 12l10 10M18 42l6 6" stroke="url(#r0g)" stroke-width="3" stroke-linecap="round"/><path class="r0-line" d="M8 60c8-3 16 3 24 0s16-3 24 0" fill="none" stroke="url(#r0g)" stroke-width="2.5" stroke-linecap="round"/></svg>
+      <h3>${esc(tx.reH)}</h3><p class="sub">${esc(tx.reP)}</p>
+      <p class="r0-q" dir="auto"><span id="r0q">${esc(tx.reQ[0])}</span></p>
+      <button type="button" class="solid cta-main" id="r0go">${esc(tx.reGo)} ✎</button></div>` : shown.map(i => { const op = openRefl.has(i), long = noteOf(i).length > 180 || noteOf(i).split("\n").length > 3;
       return `<article class="panel jr${op ? " open" : ""}" style="--c:${bcol("o", F.otDay(i, state.ot)[0][0])};--c2:${bcol("n", F.ntDay(i, state.nt)[0][0])}"><div class="jh"><span class="label">${tx.dayOf(i + 1)}</span><span class="small">${fmtShort(dateOf(i))}</span></div>
       <span class="jp">${esc(otP(i))} · ${esc(ntP(i))}</span><p class="jt" dir="auto">${esc(noteOf(i))}</p>
       <div class="jf">${long ? `<button type="button" class="link" data-more="${i}" aria-expanded="${op}">${op ? tx.less : tx.more}</button>` : "<span></span>"}<button type="button" class="link" data-go="${i}">${tx.open}</button></div></article>`; }).join("");
   }
   // ---------- motion (off when the device asks for reduced motion) ----------
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let r0k = 0; setInterval(() => { const q = document.getElementById("r0q"); if (!q || document.hidden) return; r0k = (r0k + 1) % t().reQ.length; q.classList.remove("swap"); void q.offsetWidth; q.textContent = t().reQ[r0k]; q.classList.add("swap"); }, 4200);
+  document.addEventListener("click", e => { if (!e.target.closest("#r0go")) return; const n = $("todayNote"); if (n) { n.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "center" }); setTimeout(() => n.focus({ preventScroll: true }), calm ? 0 : 450); } });
   // Scroll reveal: panels rise in as they enter the view (once each).
   const revealIO = !calm && "IntersectionObserver" in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { const el = e.target; el.classList.add("in"); revealIO.unobserve(el); setTimeout(() => el.classList.add("settled"), 2200); } }), { threshold: .12 }) : null;
   function reveal() {
@@ -615,7 +630,7 @@
     flash = "fresh"; render();
   });
   ["catch", "later"].forEach(id => $(id).addEventListener("change", e => { if (e.target.matches(".chk")) toggle(+e.target.dataset.i); }));
-  $("today").addEventListener("click", e => { const b = e.target.closest("#markToday"); if (b) toggle(+b.dataset.i, b); });
+  $("today").addEventListener("click", e => { const b = e.target.closest("#markToday"); if (b) { toggle(+b.dataset.i, b); return; } const d = e.target.closest(".dd[data-j]:not([disabled])"); if (d) toggle(+d.dataset.j, d); });
   $("showAll").onclick = () => { allNotes = !allNotes; renderJournal(); };
   $("journal").addEventListener("click", e => {
     const m = e.target.closest("[data-more]"); if (m) { const i = +m.dataset.more; openRefl.has(i) ? openRefl.delete(i) : openRefl.add(i); renderJournal(); return; }
