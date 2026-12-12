@@ -19,7 +19,7 @@
       mark: "Mark as read", unmark: "Read ✓ · Undo", restH: "Rest day", restP: "No new reading today. Use it to catch up on anything you missed this week.",
       nextUp: d => `Next reading · ${d}`, before: d => `Your plan starts ${d}. This is Day 1:`,
       complete: k => `Plan complete. You read the Old Testament once and the New Testament ${{ 1: "once", 2: "twice", 4: "four times" }[k]}.`,
-      behind: n => `${n} to catch up`, ontrack: "On track",
+      sDone: "Days read", sLeft: "Days left", sPace: "Pace", ahead: n => `▲ ${n} ahead`, behind: n => `▼ ${n} behind`, ontrack: "On track",
       otRow: "Old Testament", otRowS: "once through the year", ntRow: "New Testament", ntRowS: k => ({ 1: "once through the year", 2: "twice, every 26 weeks", 4: "4 times, once a quarter" }[k]),
       q: n => `Q${n}`, qSub: (a, b) => `Weeks ${a}–${b}`, otLg: "Old Testament sections", ntLg: k => k === 1 ? "New Testament sections" : `New Testament sections (repeat every ${52 / k} weeks)`,
       og: ["Law", "History", "Poetry & Wisdom", "Major Prophets", "Minor Prophets"], ng: ["Gospels", "Acts", "Paul's letters", "Hebrews & general letters", "Revelation"],
@@ -45,7 +45,7 @@
       mark: "علّم إني قريته", unmark: "قريته ✓ · رجوع", restH: "يوم راحة", restP: "مفيش قراءة جديدة النهارده. استغله تعوّض أي حاجة فاتتك الأسبوع ده.",
       nextUp: d => `القراءة الجاية · ${d}`, before: d => `خطتك هتبدأ ${d}. ده أول يوم:`,
       complete: k => `خلّصت الخطة! قريت العهد القديم مرة والعهد الجديد ${{ 1: "مرة", 2: "مرتين", 4: "4 مرات" }[k]}.`,
-      behind: n => `${n} محتاج تعوّضهم`, ontrack: "ماشي في معادك",
+      sDone: "أيام قريتها", sLeft: "أيام فاضلة", sPace: "ماشي إزاي", ahead: n => `▲ سابق بـ ${n}`, behind: n => `▼ متأخر ${n}`, ontrack: "ماشي في معادك",
       otRow: "العهد القديم", otRowS: "مرة واحدة في السنة", ntRow: "العهد الجديد", ntRowS: k => ({ 1: "مرة واحدة في السنة", 2: "مرتين، كل 26 أسبوع", 4: "4 مرات، مرة كل ربع سنة" }[k]),
       q: n => `الربع ${n}`, qSub: (a, b) => `أسابيع ${a}–${b}`, otLg: "أقسام العهد القديم", ntLg: k => k === 1 ? "أقسام العهد الجديد" : `أقسام العهد الجديد (بتتكرر كل ${52 / k} أسبوع)`,
       og: ["أسفار موسى", "الأسفار التاريخية", "الشعر والحكمة", "الأنبياء الكبار", "الأنبياء الصغار"], ng: ["الأناجيل", "أعمال الرسل", "رسايل بولس", "العبرانيين والرسايل العامة", "الرؤيا"],
@@ -86,7 +86,7 @@
   const doneCount = () => Object.keys(state.days).filter(i => state.days[i].done).length;
   const otP = i => F.passage(F.otDay(i), F.OT, lang), ntP = i => F.passage(F.ntDay(i, state.nt), F.NT, lang);
 
-  // ---------- sync (same pattern as /reading-plan/) ----------
+  // ---------- sync (Google sign-in + /api/five-day-plan) ----------
   let token = null, who = "", syncMsg = GOOGLE_CLIENT_ID ? "syncOut" : "syncOff", queue = Promise.resolve(), pushTimer = null;
   const api = (method, body) => fetch("/api/five-day-plan", {
     method, headers: { Authorization: "Bearer " + token, ...(body ? { "Content-Type": "application/json" } : {}) },
@@ -208,7 +208,6 @@
   const editor = (i, id) => `<textarea id="${id}" data-i="${i}" dir="auto" rows="3" placeholder="${esc(t().placeholder)}">${esc(noteOf(i))}</textarea>`;
   function renderToday() {
     const tx = t(), p = pos(), el = $("today"), count = doneCount(), C = 2 * Math.PI * 52;
-    let due = 0; if (p.kind !== "before") for (let i = 0; i < Math.min(p.idx, DAYS); i++) if (!isDone(i)) due++;
     const ring = `<div class="ring"><svg width="120" height="120" viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7AF5E6"/><stop offset=".5" stop-color="#2EA8F5"/><stop offset="1" stop-color="#3D6CF2"/></linearGradient></defs>
       <circle cx="60" cy="60" r="52" fill="none" stroke="var(--line)" stroke-width="9"/>
       <circle cx="60" cy="60" r="52" fill="none" stroke="url(#rg)" stroke-width="9" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C * (1 - count / DAYS)}"/></svg>
@@ -218,13 +217,22 @@
     const head = p.kind === "read" ? `<h2>${fmtLong(new Date())}</h2>`
       : p.kind === "rest" ? `<div><h2>${tx.restH}</h2><p class="sub">${tx.restP}</p><span class="label">${tx.nextUp(fmtLong(dateOf(i)))}</span></div>`
       : `<h2>${tx.before(fmtLong(dateOf(0)))}</h2>`;
-    const st = p.kind === "before" ? "" : due > 0 ? `<span class="pill warn">${tx.behind(due)}</span>` : `<span class="pill ok">${tx.ontrack}</span>`;
     el.innerHTML = ring + `<div class="tbody">${head}
-      <div class="pills"><span class="pill">${tx.dayOf(i + 1)}</span><span class="pill">${tx.weekN(w + 1)}</span>${state.nt > 1 ? `<span class="pill">${tx.ntRound(round, state.nt)}</span>` : ""}${st}</div>
+      <div class="pills"><span class="pill">${tx.dayOf(i + 1)}</span><span class="pill">${tx.weekN(w + 1)}</span>${state.nt > 1 ? `<span class="pill">${tx.ntRound(round, state.nt)}</span>` : ""}</div>
       <div class="passages"><div class="pass"><span class="label ot-l">${tx.ot}</span><span class="t">${esc(otP(i))}</span></div>
       <div class="pass"><span class="label nt-l">${tx.nt}</span><span class="t">${esc(ntP(i))}</span></div></div>
       ${p.kind === "before" ? "" : `<div><button type="button" class="solid${dn ? " done" : ""}" id="markToday" data-i="${i}" aria-pressed="${dn}">${dn ? tx.unmark : tx.mark}</button></div>`}
       <div><label class="label" for="todayNote">${tx.reflection(i + 1)}</label>${editor(i, "todayNote")}</div></div>`;
+  }
+  // Days read · days left · pace. Reading days before today are due; today's isn't late until tomorrow.
+  function renderStats() {
+    const tx = t(), p = pos(), count = doneCount(), num = n => `<span class="num">${n}</span>`;
+    const overdue = Math.min(p.idx, DAYS), through = Math.min(p.kind === "read" ? p.idx + 1 : p.idx, DAYS);
+    const diff = count < overdue ? count - overdue : Math.max(0, count - through);
+    const pace = diff === 0 ? tx.ontrack : (diff > 0 ? tx.ahead : tx.behind)(num(Math.abs(diff)));
+    $("stats").innerHTML = `<div class="panel"><span class="label">${tx.sDone}</span><span class="v num">${count}</span></div>
+      <div class="panel"><span class="label">${tx.sLeft}</span><span class="v num">${DAYS - count}</span></div>
+      <div class="panel"><span class="label">${tx.sPace}</span><span class="v ${diff < 0 ? "behind" : "up"}" id="pace">${pace}</span></div>`;
   }
   function renderChart() {
     const tx = t(), p = pos(), k = state.nt, og = [0, 0, 0, 0, 0], ng = [0, 0, 0, 0, 0];
@@ -272,7 +280,7 @@
       <span class="small">${esc(otP(i))} · ${esc(ntP(i))}</span><p class="jt" dir="auto">${esc(noteOf(i))}</p>
       <button type="button" class="link" data-go="${i}">${tx.open}</button></article>`).join("");
   }
-  function render() { renderStatic(); renderToday(); renderChart(); renderTabs(); renderWeeks(); renderJournal(); renderSync(); }
+  function render() { renderStatic(); renderToday(); renderStats(); renderChart(); renderTabs(); renderWeeks(); renderJournal(); renderSync(); }
 
   // ---------- events ----------
   const toggle = i => { if (needSignIn(() => toggle(i))) { render(); return; } setDay(i, !isDone(i), noteOf(i)); render(); };
