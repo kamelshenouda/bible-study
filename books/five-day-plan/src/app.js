@@ -45,7 +45,7 @@
       mTest: "Testament finished", mAll: "Journey complete", mAllT: "The whole Bible", mAllD: "66 books in 52 weeks.", mNext: "Coming up",
       mNextBook: n => n === 1 ? "1 chapter to go." : `${n} chapters to go.`, mHalfNext: n => `${n} readings away.`, mFirstT: "Day 1", mFirstD: "Your first moment comes with your first reading.",
       showAll: n => `Show all ${n}`, showLess: "Show fewer", more: "Read more", less: "Show less", begin: "Begin my plan",
-      h1a: "The Old Testament", h1b: ", the New Testament", h1c: "Starting", beginGo: "Begin my plan →", setupNew: "Set up your plan", setupNewP: "Pick when to start and how often to read each Testament. You can change all of it any time.",
+      h1a: "The Old Testament", h1b: "the New Testament", cm: ",", h1c: "Starting", beginGo: "Begin my plan →", setupNew: "Set up your plan", setupNewP: "Pick when to start and how often to read each Testament. You can change all of it any time.",
       setupOn: "Your plan", setupOnP: "Change it any time. Your ticks and reflections stay with their days.",
       sDone: "Days read", sCh: "Chapters read", sWeek: "This week", sFinish: "Finish line", of5: n => `${n} of 5`,
       catchN: n => n === 1 ? "1 reading to catch up" : `${n} readings to catch up`, catchP: "No rush. Friday and Saturday are made for this.",
@@ -95,7 +95,7 @@
       mTest: "خلّصت عهد", mAll: "الرحلة كملت", mAllT: "الكتاب المقدس كله", mAllD: "66 سفر في 52 أسبوع.", mNext: "جاي",
       mNextBook: n => n === 1 ? "فاضل أصحاح واحد." : `فاضل ${n} أصحاح.`, mHalfNext: n => `فاضل ${n} قراءة.`, mFirstT: "أول يوم", mFirstD: "أول لحظة هتيجي مع أول قراءة.",
       showAll: n => `اعرض الكل (${n})`, showLess: "اعرض أقل", more: "اقرا أكتر", less: "اقفل", begin: "ابدأ خطتي",
-      h1a: "العهد القديم", h1b: "، والعهد الجديد", h1c: "نبدأ", beginGo: "ابدأ خطتي ←", setupNew: "جهّز خطتك", setupNewP: "اختار هتبدأ إمتى وهتقرا كل عهد كام مرة. تقدر تغيّر كل ده في أي وقت.",
+      h1a: "العهد القديم", h1b: "والعهد الجديد", cm: "،", h1c: "نبدأ", beginGo: "ابدأ خطتي ←", setupNew: "جهّز خطتك", setupNewP: "اختار هتبدأ إمتى وهتقرا كل عهد كام مرة. تقدر تغيّر كل ده في أي وقت.",
       setupOn: "خطتك", setupOnP: "غيّرها في أي وقت. علاماتك وتأملاتك بتفضل مع أيامها.",
       sDone: "أيام قريتها", sCh: "أصحاحات قريتها", sWeek: "الأسبوع ده", sFinish: "خط النهاية", of5: n => `${n} من 5`,
       catchN: n => n === 1 ? "قراءة واحدة تعوّضها" : n === 2 ? "قرايتين تعوّضهم" : `${n} قراءات تعوّضها`, catchP: "على راحتك. الجمعة والسبت معمولين لكده.",
@@ -258,7 +258,7 @@
     document.querySelectorAll("[data-t]").forEach(el => { el.textContent = tx[el.dataset.t]; });
     $("back").textContent = tx.back; $("lang").textContent = tx.lang; $("theme").textContent = theme === "dark" ? tx.light : tx.dark;
     const W = lang === "ar" ? arX : enX, CHEV = '<svg class="chev" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
-    $("h1a").textContent = tx.h1a; $("h1b").textContent = tx.h1b; $("h1c").textContent = tx.h1c; $("lede").textContent = tx.lede(o, k);
+    $("h1a").textContent = tx.h1a; $("h1b").textContent = tx.h1b; $("h1c").textContent = tx.h1c; document.querySelectorAll("#h1 .cm").forEach(c => c.textContent = tx.cm); $("lede").textContent = tx.lede(o, k);
     $("otPick").innerHTML = `<span class="grad">${W[o]}</span>${CHEV}`; $("otPick").setAttribute("aria-label", tx.otL + ": " + tx.otOpt[o]);
     $("ntPick").innerHTML = `<span class="grad">${W[k]}</span>${CHEV}`; $("ntPick").setAttribute("aria-label", tx.ntL + ": " + tx.ntOpt[k]);
     $("otMenu").innerHTML = F.OT_OPTS.map(n => `<button type="button" role="menuitemradio" data-o="${n}" aria-checked="${n === o}">${tx.otOpt[n]}</button>`).join("");
