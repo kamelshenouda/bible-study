@@ -45,7 +45,8 @@
       welSpread: "Spread it out", welSpreadP: "Keep the dates, and add a little catching up to rest days.",
       fresh: "A fresh start. Today's reading is below.",
       cheer: ["Well done.", "Beautiful.", "Another day in the Word.", "Keep going, you're doing great.", "Faithful in little things."],
-      cheerDay: n => `Day ${n} read.`, cheerWeek: "A full week. Five for five!", cheerAll: "You finished the whole plan!",
+      cheerDay: n => `Day ${n} read.`, streakN: n => `<span class="num" id="streakNum">${n}</span>-day streak`, streak0: "Start a streak today", streakBest: n => `Best ${n}`,
+      streakMile: n => `${n} in a row!`, cheerWeek: "A full week. Five for five!", cheerAll: "You finished the whole plan!",
       gateH: "Sign in to save", gateP: "Sign in with Google so your ticks and reflections are saved and follow you to all your devices.", gateClose: "Not now", lang: "عربي", light: "Light", dark: "Dark", locale: "en-GB" },
     ar: { back: "كل الدراسات →", eyebrow: "دراسات في الكتاب المقدس · من الحد للخميس",
       h1: k => k === 1 ? 'الكتاب المقدس كله <span class="grad">في سنة</span>.' : k === 2 ? 'العهد القديم مرة، والعهد الجديد <span class="grad">مرتين</span>.' : 'العهد القديم مرة، والعهد الجديد <span class="grad">4 مرات</span>.',
@@ -85,10 +86,13 @@
       welSpread: "وزّعها", welSpreadP: "خلي التواريخ زي ما هي، وزوّد شوية تعويض في أيام الراحة.",
       fresh: "بداية جديدة. قراءة النهارده تحت.",
       cheer: ["برافو عليك.", "جميل جدًا.", "يوم كمان مع الكلمة.", "كمّل، إنت ماشي حلو.", "أمين في القليل."],
-      cheerDay: n => `قريت يوم ${n}.`, cheerWeek: "أسبوع كامل. خمسة من خمسة!", cheerAll: "خلّصت الخطة كلها!",
+      cheerDay: n => `قريت يوم ${n}.`, streakN: n => n === 1 ? `يوم <span class="num" id="streakNum">1</span>، كمّل!` : `<span class="num" id="streakNum">${n}</span> ${n === 2 ? "يومين" : n <= 10 ? "أيام" : "يوم"} ورا بعض`, streak0: "ابدأ سلسلة النهارده", streakBest: n => `أحسن ${n}`,
+      streakMile: n => `${n} ${n <= 10 ? "أيام" : "يوم"} ورا بعض!`, cheerWeek: "أسبوع كامل. خمسة من خمسة!", cheerAll: "خلّصت الخطة كلها!",
       gateH: "ادخل علشان تحفظ", gateP: "ادخل بجوجل علشان علاماتك وتأملاتك تتحفظ وتبقى معاك على كل أجهزتك.", gateClose: "مش دلوقتي", lang: "English", light: "فاتح", dark: "غامق", locale: "ar-EG-u-nu-latn" },
   };
   const GC = ["var(--g1)", "var(--g2)", "var(--g3)", "var(--g4)", "var(--g5)"];
+  const FLAME = '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 2c1 3.5-1.5 5.5-1.5 8a2.5 2.5 0 0 0 5 0c0-1-.3-1.8-.8-2.6C17.6 9 19 11.5 19 14a7 7 0 0 1-14 0c0-4.5 4-6.5 7-12z"/></svg>';
+  const MILES = [3, 5, 10, 15, 20, 30, 40, 50, 75, 100, 150, 200, 260];
   const PENCIL = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9a2.83 2.83 0 0 0-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg>';
 
   const store = {
@@ -261,6 +265,7 @@
       : `<h2>${tx.before(fmtLong(dateOf(0)))}</h2>`;
     el.innerHTML = ring + `<div class="tbody">${head}
       ${flash ? `<p class="note ok" role="status">${tx[flash]}</p>` : ""}
+      ${(() => { const sk = F.streak(state.days, p); return `<div class="streak${sk.cur ? " lit" : ""}" id="streak">${FLAME}<b>${sk.cur ? tx.streakN(sk.cur) : tx.streak0}</b>${sk.best > sk.cur ? `<span class="best">${tx.streakBest(`<span class="num">${sk.best}</span>`)}</span>` : ""}</div>`; })()}
       <div class="dots" aria-label="${esc(tx.sWeek)}">${[0, 1, 2, 3, 4].map(d => { const j = (p.kind === "rest" ? Math.max(0, p.w) : w) * 5 + d; return `<span data-j="${j}" class="dd${isDone(j) ? " on" : ""}${j === i ? " me" : ""}" title="${esc(dayName(j))}"></span>`; }).join("")}</div>
       <div class="pills"><span class="pill">${tx.dayOf(i + 1)}</span><span class="pill">${tx.weekN(w + 1)}</span>${state.nt > 1 ? `<span class="pill">${tx.ntRound(round, state.nt)}</span>` : ""}</div>
       <div class="passages"><div class="pass"><span class="label ot-l">${tx.ot}</span><span class="t">${esc(otP(i))}</span></div>
@@ -383,7 +388,9 @@
   function celebrate(i, from) {
     const tx = t(), w = Math.floor(i / 5); let wk = 0; for (let d = 0; d < 5; d++) if (isDone(w * 5 + d)) wk++;
     const all = doneCount() === DAYS, full = wk === 5;
-    toast(all ? tx.cheerAll : full ? tx.cheerWeek : tx.cheerDay(i + 1) + " " + tx.cheer[doneCount() % tx.cheer.length]);
+    const sk = F.streak(state.days, pos()).cur, mile = MILES.includes(sk);
+    toast(all ? tx.cheerAll : full ? tx.cheerWeek : mile ? tx.cheerDay(i + 1) + " " + tx.streakMile(sk) : tx.cheerDay(i + 1) + " " + tx.cheer[doneCount() % tx.cheer.length]);
+    const st = $("streak"); if (st && sk && !calm) { st.classList.remove("bump"); void st.offsetWidth; st.classList.add("bump"); }
     burst(from, full || all);
     const ring = document.querySelector("#v-today:not([hidden]) .ring");
     if ((full || all) && ring) setTimeout(() => burst(ring.getBoundingClientRect(), true), 220);

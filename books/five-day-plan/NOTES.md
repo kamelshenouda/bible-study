@@ -21,3 +21,7 @@
 - Ring and stats count up; a tick bursts and shows a short cheer; five in a week (or the whole plan) gets a bigger burst.
 - Tab pill slides; a view's cards rise in when you switch tabs; today's week dot breathes; only the just-ticked box pops.
 - `prefers-reduced-motion` turns all of it off (the cheer message still shows).
+
+## Streak
+- Reading days in a row that are ticked (`Five.streak`). Fri/Sat never break it; today's reading only counts against it once the day is over.
+- "Best" is the longest run in your current ticks. Milestones (3, 5, 10, 15, 20, 30, …) get their own cheer.

@@ -78,5 +78,15 @@
     return cleanState({ start: s.start, nt: s.nt, on: s.on, lag: s.lag, mode: s.mode, ack: s.ack, st: s.st, days });
   }
 
-  return { OT, NT, DAYS, WEEKS, NT_OPTS, NOTE_MAX, OT_CH, NT_CH, otDay, ntDay, passage, iso, fromIso, addDays, nextSunday, dateOf, position, cleanState, mergeState };
+  // Reading days in a row that are ticked. Rest days never break it; today's reading doesn't until the day is over.
+  function streak(days, p) {
+    const done = i => !!(days[i] && days[i].done), end = p.kind === "before" ? -1 : Math.min(p.idx, DAYS) - 1;
+    let cur = 0, i = p.kind === "read" && done(p.idx) ? p.idx : end;
+    while (i >= 0 && done(i)) { cur++; i--; }
+    let best = 0, run = 0;
+    for (let j = 0; j < DAYS; j++) { run = done(j) ? run + 1 : 0; if (run > best) best = run; }
+    return { cur, best };
+  }
+
+  return { streak, OT, NT, DAYS, WEEKS, NT_OPTS, NOTE_MAX, OT_CH, NT_CH, otDay, ntDay, passage, iso, fromIso, addDays, nextSunday, dateOf, position, cleanState, mergeState };
 });

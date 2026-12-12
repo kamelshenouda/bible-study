@@ -188,12 +188,18 @@ try {
     expect(await m.evaluate(() => getComputedStyle(document.getElementById("tabbar")).getPropertyValue("--i").trim()) === "0", "tab indicator on Plan");
     for (let d = 0; d < 4; d++) await m.click("#d-" + d);
     const sparks = await m.locator(".spark").count();
+
     await waitText(m, "toast", "Day 4 read.");
     expect(sparks > 0 && await m.locator(".chk.new").count() === 1, "burst " + sparks);
     await m.click("#d-4"); await waitText(m, "toast", "A full week. Five for five!");
     expect(await m.locator(".spark").count() >= 40, "bigger burst for a full week");
     await m.click('#tabbar [data-v="today"]');
     await m.waitForFunction(() => document.getElementById("ringNum").textContent === "5", null, { timeout: 3000 });
+    { // all of week 1 read: streak counts the days in a row up to the last due day
+      const sk = F.streak(Object.fromEntries([0, 1, 2, 3, 4].map(i => [i, { done: true }])), F.position(sun, now));
+      expect((await txt(m, "streak")).startsWith(sk.cur ? sk.cur + "-day streak" : "Start a streak today"), "streak " + await txt(m, "streak") + " want " + sk.cur);
+      step("Today shows the streak: " + (await txt(m, "streak")));
+    }
     await m.waitForTimeout(1200);
     expect((await m.locator("#stats .v").first().innerText()) === "5", "stats settle at 5");
     await m.screenshot({ path: shots + "/fd-motion.png" });
@@ -209,6 +215,23 @@ try {
     await waitText(still, "toast", "Day 7 read.");
     expect(await still.locator(".spark").count() === 0, "no burst with reduced motion");
     step("reduced motion: the message still shows, but nothing flies");
+  }
+
+  { // milestone: a 3-day streak gets its own cheer; a gap breaks it but the best stays
+    const old = F.iso(F.addDays(now, -now.getDay() - 7)), po = F.position(old, now); // last week's Sunday
+    const prev = po.kind === "read" ? po.idx : Math.min(po.idx, 260);
+    const days = {}; [prev - 8, prev - 7, prev - 6, prev - 3, prev - 2].forEach(i => days[i] = { done: true, note: "", t: 1 });
+    db.clear(); // start this account fresh so only this plan is in play
+    const g = await device({ viewport: { width: 1200, height: 900 }, reducedMotion: "reduce" }, true);
+    await g.evaluate(st => localStorage.setItem("five-day-plan-v1", JSON.stringify(st)), { start: old, nt: 4, on: true, st: Date.now() + 1e9, days });
+    await g.reload(); await waitText(g, "sync", "Synced");
+await g.click('#tabbar [data-v="plan"]'); await g.click("#d-" + (prev - 1)); await waitText(g, "toast", "3 in a row!");
+    await g.click("#d-" + (prev - 2)); await g.click('#tabbar [data-v="today"]');
+    const tx = (await txt(g, "streak")).replace(/\s+/g, " ");
+    expect(tx === "1-day streak Best 3" || tx === "1-day streakBest 3", "after a gap: " + tx);
+    await g.click("#lang"); expect((await txt(g, "streak")).includes("كمّل"), "Arabic streak text");
+    step("a 3rd day in a row cheers \"3 in a row!\"; a gap restarts it and shows Best 3; Arabic reads naturally");
+    await g.screenshot({ path: shots + "/fd-streak-ar.png", clip: { x: 0, y: 140, width: 1200, height: 520 } });
   }
 
   expect(!errors.length, "page errors: " + errors.join(" | "));

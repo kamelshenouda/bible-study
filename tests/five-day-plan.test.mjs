@@ -103,3 +103,12 @@ test("lag shifts the plan; new settings fields are cleaned and merged", () => {
   const m = F.mergeState({ start, nt: 1, on: true, lag: 4, mode: "spread", ack: 12, st: 5, days: {} }, { start, nt: 1, on: true, st: 2, days: {} });
   assert.deepEqual([m.lag, m.mode, m.ack], [4, "spread", 12]);
 });
+
+test("streak: reading days in a row; rest days and today's open reading don't break it", () => {
+  const d = (...ids) => Object.fromEntries(ids.map(i => [i, { done: true, note: "", t: 1 }]));
+  assert.deepEqual(F.streak(d(0, 1, 2), { kind: "read", idx: 3 }), { cur: 3, best: 3 });   // today (3) not read yet
+  assert.deepEqual(F.streak(d(0, 1, 2, 3), { kind: "read", idx: 3 }), { cur: 4, best: 4 }); // today read
+  assert.deepEqual(F.streak(d(3, 4), { kind: "rest", idx: 5 }), { cur: 2, best: 2 });       // Fri/Sat after Thu
+  assert.deepEqual(F.streak(d(0, 1, 2, 4), { kind: "read", idx: 6 }), { cur: 0, best: 3 }); // day 5 missed
+  assert.deepEqual(F.streak(d(0, 1), { kind: "before", idx: 0 }).cur, 0);
+});
