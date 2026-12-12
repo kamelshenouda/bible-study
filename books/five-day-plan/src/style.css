@@ -393,14 +393,14 @@ h2.sect{font:600 22px/1.2 Sora,sans-serif;margin:0 0 12px}[lang="ar"] h2.sect{fo
   .yr.in:not(.settled) .strip span{animation:sweep 1s cubic-bezier(.2,.8,.2,1) both}
   @keyframes sweep{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
   .bk{transition:background .25s,transform .25s,filter .25s}
-  .bk:hover{filter:brightness(1.25);transform:translateY(-2px)}
+  .bk:hover{filter:brightness(1.25)}
   /* bookshelf spines rise one after another; year ring wedges bloom */
   .in:not(.settled) .sp{animation:grow .7s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0) * 14ms);transform-origin:50% 100%}
   .in:not(.settled) .yring path{animation:bloom .7s cubic-bezier(.2,.8,.2,1) both;transform-origin:160px 160px}
   @keyframes bloom{from{opacity:0;transform:scale(.85) rotate(-8deg)}to{opacity:1;transform:none}}
   /* cards lift gently; the main button glows */
   .panel{transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s,border-color .35s}
-  .stats .panel:hover,.je-i:hover,.jr:hover,.mm:hover{transform:translateY(-3px);box-shadow:0 14px 40px rgba(0,0,0,.28)}
+  .stats .panel:hover,.je-i:hover,.jr:hover,.mm:hover{box-shadow:0 14px 40px rgba(0,0,0,.28)}
   .je-i{transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
   .cta-main{animation:ctaGlow 3.2s ease-in-out 3}
   @keyframes ctaGlow{0%,100%{box-shadow:0 8px 30px color-mix(in srgb,#2EA8F5 30%,transparent)}50%{box-shadow:0 10px 44px color-mix(in srgb,#7AF5E6 55%,transparent)}}
