@@ -460,3 +460,7 @@ button.dd:not([disabled]):hover{transform:scale(1.25)}
 .zcard .ill{padding:14px 12px}
 /* Quieter section strip on the web: softer colour, slimmer */
 @container (min-width:640px){.lb{grid-template-rows:16px 104px}.strip span{font-size:9.5px;line-height:16px;opacity:.78}}
+
+.rz{border-top:1px solid var(--line);padding-top:12px;display:flex;flex-direction:column;gap:6px}
+.rz:has(#reset[hidden]){display:none}
+#reset.reset{margin-top:0;text-align:start}

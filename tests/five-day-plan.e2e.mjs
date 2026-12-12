@@ -97,7 +97,7 @@ try {
   expect(saved() === null, "nothing sent before sign-in");
   step("Begin my plan → Today view with day " + (cur + 1) + " (" + p.kind + "): right OT and NT chapters");
   await laptop.click('#tabbar [data-v="plan"]');
-  expect(await laptop.isVisible("#v-plan") && await laptop.isVisible("#hero") && await laptop.isVisible("#kf") && await laptop.isVisible("#week") && (await laptop.textContent("#setupL")) === "Your plan" && !(await laptop.isVisible("#begin")) && await laptop.isVisible("#chart") && await laptop.isVisible("#reset"), "Plan view keeps intro, setup and year");
+  expect(await laptop.isVisible("#v-plan") && await laptop.isVisible("#hero") && await laptop.isVisible("#kf") && await laptop.isVisible("#week") && (await laptop.textContent("#setupL")) === "Your plan" && !(await laptop.isVisible("#begin")) && await laptop.isVisible("#chart") && (await laptop.getAttribute("#reset", "hidden")) === null, "Plan view keeps intro, setup and year");
   expect(new URL(laptop.url()).hash === "#plan", "plan in URL");
   expect(await laptop.evaluate(() => document.querySelector("#v-plan > *").id) === "hero", "the title with its settings sits at the top of Plan");
   { // year at a glance: every book is a band; tapping one says when. Day by day is hidden until asked for, then one sideways river.
@@ -218,7 +218,7 @@ try {
   await ph.screenshot({ path: shots + "/fd-welcome-phone.png", fullPage: true });
 
   await laptop.click("#acct"); await laptop.click("#signin #gsi"); await waitText(laptop, "sync", "Synced");
-  await laptop.click("#reset"); await laptop.click("#reset"); await laptop.waitForTimeout(300);
+  if (await laptop.isHidden("#acctPop")) await laptop.click("#acct"); await laptop.click("#reset"); await laptop.click("#reset"); await laptop.waitForTimeout(300);
   expect(saved() === null && (await laptop.locator("#journalH").textContent()) === "Your reflections" && await laptop.isVisible("#begin") && !(await laptop.isVisible("#tabbar")), "start over deletes cloud copy");
   step("start over (two taps) clears this device, deletes the synced copy and returns to the first-visit Plan");
 
