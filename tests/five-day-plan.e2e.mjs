@@ -56,21 +56,16 @@ try {
   // Day 1 = the Sunday of this week, so today is a reading day (Sun–Thu) or a rest day (Fri/Sat).
   const now = new Date(), sun = F.iso(F.addDays(now, -now.getDay())), p = F.position(sun, now), cur = Math.min(p.idx, 259);
   const laptop = await device({ viewport: { width: 1200, height: 900 }, reducedMotion: "reduce" });
-  const before = await laptop.inputValue("#start");
   await laptop.fill("#start", F.iso(F.addDays(now, -now.getDay() + 1))); // a Monday
-  expect(await laptop.isVisible("#gate") && await laptop.inputValue("#start") === before && saved() === null, "date change waits for sign-in");
-  step("signed out: changing the start date asks to sign in first and isn't applied yet");
-  await laptop.click("#gateBtn #gsi"); await waitText(laptop, "sync", "Synced with kamel@example.com");
-  await laptop.waitForFunction(() => !document.getElementById("snap").hidden, null, { timeout: 5000 });
-  expect(await laptop.inputValue("#start") === F.iso(F.addDays(now, -now.getDay() + 7)), "Monday start snaps to next Sunday");
-  step("after sign-in the change goes through: a Monday start moves to the next Sunday, with a note");
+  expect(!(await laptop.isVisible("#gate")) && await laptop.inputValue("#start") === F.iso(F.addDays(now, -now.getDay() + 7)) && await laptop.isVisible("#snap"), "Monday start snaps to next Sunday, no sign-in");
+  step("signed out: settings can be explored freely; a Monday start moves to the next Sunday, with a note");
   await laptop.fill("#start", sun);
   await laptop.click('#ntCtl button[data-n="2"]');
   expect((await txt(laptop, "h1")).includes("twice"), "NT twice title");
   expect((await laptop.locator("#today .pass .t").nth(1).innerText()) === F.passage(F.ntDay(cur, 2), F.NT, "en"), "today's NT for k=2");
   expect((await laptop.locator("#today .pass .t").nth(0).innerText()) === F.passage(F.otDay(cur), F.OT, "en"), "today's OT");
   step("today shows the right OT and NT chapters for day " + (cur + 1) + " (" + p.kind + ")");
-  await laptop.click("#signout"); db.clear();
+  expect(saved() === null && !(await laptop.isVisible("#gate")), "settings changed without sign-in, nothing sent");
   await laptop.click("#d-0");
   expect(await laptop.isVisible("#gate") && !(await laptop.isChecked("#d-0")) && saved() === null, "tick opens sign-in box, nothing ticked");
   await laptop.click("#gateClose"); await laptop.click("#todayNote");

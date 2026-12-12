@@ -57,14 +57,15 @@ try {
   // Laptop: start a plan before signing in, tick day 1.
   const laptop = await device({ viewport: { width: 1100, height: 900 }, reducedMotion: "reduce" });
   await laptop.selectOption("#len", "180"); await laptop.fill("#startDate", start); await laptop.click("#begin");
-  expect(await laptop.isVisible("#gate") && !(await laptop.isVisible("#app")), "starting a plan opens the sign-in box first");
-  expect(saved() === null, "nothing stored before sign-in");
-  step("signed out: starting a plan asks to sign in first, nothing saved yet");
+  expect(!(await laptop.isVisible("#gate")) && await laptop.isVisible("#app") && saved() === null, "plan starts without sign-in");
+  step("signed out: choosing and starting a plan works without signing in");
+  await laptop.click('.check[data-i="0"]');
+  expect(await laptop.isVisible("#gate") && saved() === null, "tick asks to sign in");
+  step("…but ticking a day asks to sign in first");
   await laptop.click("#gateBtn #gsi"); await waitText(laptop, "sync", "Synced with kamel@example.com");
-  await laptop.waitForSelector("#app:not([hidden])"); expect(!(await laptop.isVisible("#gate")), "box closes after sign-in");
-  await laptop.click('.check[data-i="0"]'); await laptop.waitForTimeout(300);
+  await laptop.waitForTimeout(400); expect(!(await laptop.isVisible("#gate")), "box closes after sign-in");
   expect(JSON.stringify(saved()) === JSON.stringify({ days: 180, start, done: [0] }), "saved: " + JSON.stringify(saved()));
-  step("sign in from the box → the plan starts as chosen, and ticks save to the account");
+  step("sign in from the box → the plan and the tick are saved to the account");
   await laptop.screenshot({ path: shots + "/rp-en-dark.png", fullPage: true });
 
   // Phone: signs in quietly, gets the plan, ticks day 2.
