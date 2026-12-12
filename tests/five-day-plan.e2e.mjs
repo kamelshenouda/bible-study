@@ -112,14 +112,14 @@ try {
     await laptop.click('#chart .bk[data-l="o"][data-b="0"]');
     const info = await txt(laptop, "bkInfo"), gEnd = [...Array(260).keys()].filter(i => F.otDay(i).some(([b]) => b === 0)).pop();
     expect(ot === 39 && bands >= 39 + 27 && info.startsWith("Genesis") && info.includes((gEnd + 1) + " reading days") && info.includes("50 chapters") && info.includes("alongside Matthew"), "book river " + JSON.stringify({ bands, ot, info }));
-    expect(!(await laptop.isVisible("#weeks")) && (await laptop.getAttribute("#dbd", "aria-expanded")) === "false" && (await laptop.textContent("#dbd")) === "Show day by day", "day by day hidden at first");
-    await laptop.click("#dbd");
+    expect((await laptop.isVisible("#weeks")) && (await laptop.getAttribute("#dbd", "aria-expanded")) === "true" && (await laptop.textContent("#dbd")) === "Hide every day", "every day shown at first");
+    await laptop.click("#dbd"); expect(!(await laptop.isVisible("#weeks")), "every day can be hidden"); await laptop.click("#dbd");
     const r = await laptop.evaluate(() => { const w = document.getElementById("weeks"); return { cards: w.querySelectorAll(".wk").length, wide: w.scrollWidth > w.clientWidth * 5, rowsY: new Set([...w.querySelectorAll(".wk")].map(x => Math.round(x.getBoundingClientRect().top))).size }; });
     expect(r.cards === 52 && r.wide && r.rowsY === 1, "weeks river " + JSON.stringify(r));
     const x0 = await laptop.evaluate(() => document.getElementById("weeks").scrollLeft); await laptop.click("#wNext"); await laptop.waitForTimeout(300);
     expect(await laptop.evaluate(() => document.getElementById("weeks").scrollLeft) > x0, "next arrow scrolls to later weeks");
     dbdOn = true;
-    step(`year at a glance: ${bands} book bands; tapping Genesis says "${info.slice(0, 60)}…"; day by day opens on request as one row of 52 weeks that scrolls sideways`);
+    step(`year at a glance: ${bands} book bands; tapping Genesis says "${info.slice(0, 60)}…"; every day shows at first as one row of 52 weeks that scrolls sideways`);
   }
   step("tabs read Plan · My journey; Plan keeps the intro, key numbers, weekly rhythm, settings and year chart; #plan in the URL");
   await laptop.click("#d-0");
