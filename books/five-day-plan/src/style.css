@@ -550,3 +550,8 @@ button.dd:not([disabled]):hover{transform:scale(1.25)}
 #lbox[hidden]{display:none}
 #lbox img{max-width:100%;max-height:100%;border-radius:8px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
 .lbx{position:fixed;top:16px;inset-inline-end:16px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:24px;cursor:pointer}
+/* The way into the full plan sits right under the week, where people look for it */
+.wkrow .logmany{display:inline-flex;align-items:center;gap:10px;margin-top:12px;padding:12px 18px;letter-spacing:.02em;text-transform:none;font:600 14px Montserrat,sans-serif;border-color:color-mix(in srgb,var(--accent) 55%,transparent);color:var(--accent)}
+[lang="ar"] .wkrow .logmany{font:700 15px Cairo,sans-serif}
+.wkrow .logmany:hover{background:var(--now)}
+.wkrow .small{display:block}
