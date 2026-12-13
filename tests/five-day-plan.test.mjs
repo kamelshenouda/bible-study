@@ -154,3 +154,30 @@ test("half-ticked days: one Testament is kept; both make the day read", () => {
   assert.equal(F.cleanState({ ...base, days: { 3: { o: true, n: true, t: 5 } } }).days[3].done, true);
   assert.deepEqual(F.cleanState({ ...base, days: { 3: { done: true, o: true, t: 5 } } }).days[3], { done: true, note: "", t: 5 });
 });
+
+test("photos API: signed in only, small images only, own keys, delete one or all", async () => {
+  const { makeHandler: makePhotos } = await import("../api/five-day-plan-photos.js");
+  const db = new Map(), sets = new Map(); let n = 0;
+  const handler = makePhotos(async (url, opts = {}) => {
+    if (url.startsWith("https://oauth2.googleapis.com/tokeninfo")) { const info = TOKENS[decodeURIComponent(url.split("id_token=")[1])]; return { ok: !!info, json: async () => info }; }
+    const [cmd, key, ...rest] = JSON.parse(opts.body), s = sets.get(key) || new Set();
+    const result = cmd === "GET" ? (db.get(key) ?? null) : cmd === "SET" ? (db.set(key, rest[0]), "OK")
+      : cmd === "SADD" ? (sets.set(key, s.add(rest[0])), 1) : cmd === "SREM" ? (s.delete(rest[0]), 1) : cmd === "SCARD" ? s.size
+      : cmd === "SMEMBERS" ? [...s] : ([key, ...rest].forEach(k => { db.delete(k); sets.delete(k); }), 1);
+    return { ok: true, json: async () => ({ result }) };
+  }, () => Buffer.from([n++, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]));
+  const photo = "data:image/jpeg;base64,/9j/4AAQ";
+  assert.equal((await call(handler, "POST", "otherApp", { data: photo })).statusCode, 401);
+  assert.equal((await call(handler, "POST", "alice", { data: "data:text/html;base64,PGI+" })).statusCode, 400);
+  assert.equal((await call(handler, "POST", "alice", { data: "data:image/jpeg;base64," + "A".repeat(430000) })).statusCode, 400);
+  const a = (await call(handler, "POST", "alice", { data: photo })).body.id, b = (await call(handler, "POST", "alice", { data: photo })).body.id;
+  assert.match(a, /^[a-f0-9]{24}$/); assert.notEqual(a, b);
+  const get = (id, q) => { const res = { headers: {}, statusCode: 200, setHeader(k, v) { this.headers[k] = v; }, end(s) { this.body = s ? JSON.parse(s) : undefined; } };
+    return handler({ method: q ? "DELETE" : "GET", headers: { authorization: "Bearer alice" }, query: q || { id } }, res).then(() => res); };
+  assert.equal((await get(a)).body.data, photo);
+  assert.equal((await get("../x")).statusCode, 400);
+  assert.equal((await get(null, { id: a })).statusCode, 204);
+  assert.equal((await get(a)).statusCode, 404);
+  assert.equal((await get(null, { all: "1" })).statusCode, 204);
+  assert.equal(db.size, 0);
+});

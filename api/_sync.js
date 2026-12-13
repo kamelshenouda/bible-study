@@ -2,7 +2,7 @@
 // Files starting with "_" in api/ are not routes on Vercel.
 const env = (...names) => names.map(n => process.env[n]).find(Boolean) || "";
 
-async function verify(req, fetchImpl) {
+export async function verify(req, fetchImpl) {
   const m = /^Bearer (.+)$/.exec(req.headers.authorization || "");
   const clientId = env("PUBLIC_GOOGLE_CLIENT_ID");
   if (!m || !clientId) return null;
@@ -14,7 +14,7 @@ async function verify(req, fetchImpl) {
   return info.aud === clientId && issuer && fresh && info.sub ? info.sub : null;
 }
 
-async function redis(cmd, fetchImpl) {
+export async function redis(cmd, fetchImpl) {
   const url = env("KV_REST_API_URL", "UPSTASH_REDIS_REST_URL"), token = env("KV_REST_API_TOKEN", "UPSTASH_REDIS_REST_TOKEN");
   if (!url || !token) throw Object.assign(new Error("storage not configured"), { status: 503 });
   const r = await fetchImpl(url, { method: "POST", headers: { Authorization: "Bearer " + token, "Content-Type": "application/json" }, body: JSON.stringify(cmd) });
@@ -22,7 +22,7 @@ async function redis(cmd, fetchImpl) {
   return (await r.json()).result;
 }
 
-async function readBody(req, maxBytes) {
+export async function readBody(req, maxBytes) {
   if (req.body !== undefined) return typeof req.body === "string" ? JSON.parse(req.body) : req.body;
   let raw = "";
   for await (const chunk of req) { raw += chunk; if (raw.length > maxBytes) throw Object.assign(new Error("too large"), { status: 413 }); }

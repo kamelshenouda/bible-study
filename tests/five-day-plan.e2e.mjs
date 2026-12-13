@@ -7,6 +7,7 @@ const { chromium } = require("playwright");
 process.env.PUBLIC_GOOGLE_CLIENT_ID = "ours.apps.googleusercontent.com";
 process.env.KV_REST_API_URL = "https://redis.test"; process.env.KV_REST_API_TOKEN = "t";
 const { makeHandler } = await import("../api/five-day-plan.js");
+const { makeHandler: makePhotos } = await import("../api/five-day-plan-photos.js");
 const F = require("../books/five-day-plan/src/fiveday.cjs");
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), ".."), shots = process.argv[2] || path.join(ROOT, "tests/out");
 fs.mkdirSync(shots, { recursive: true });
@@ -17,16 +18,21 @@ const jwt = email => "h." + Buffer.from(JSON.stringify({ email })).toString("bas
 const TOKEN = jwt("kamel@example.com");
 const later = String(Math.floor(Date.now() / 1000) + 3600);
 const db = new Map();
-const handler = makeHandler(async (url, opts = {}) => {
+const sets = new Map();
+const fakeFetch = async (url, opts = {}) => {
   if (url.startsWith("https://oauth2.googleapis.com/tokeninfo")) {
     const ok = decodeURIComponent(url.split("id_token=")[1]) === TOKEN;
     return { ok, json: async () => ({ aud: process.env.PUBLIC_GOOGLE_CLIENT_ID, iss: "accounts.google.com", sub: "111", exp: later }) };
   }
-  const [cmd, key, val] = JSON.parse(opts.body);
-  const result = cmd === "GET" ? (db.get(key) ?? null) : cmd === "SET" ? (db.set(key, val), "OK") : (db.delete(key), 1);
+  const [cmd, key, ...rest] = JSON.parse(opts.body), st = sets.get(key) || new Set();
+  const result = cmd === "GET" ? (db.get(key) ?? null) : cmd === "SET" ? (db.set(key, rest[0]), "OK")
+    : cmd === "SADD" ? (sets.set(key, st.add(rest[0])), 1) : cmd === "SREM" ? (st.delete(rest[0]), 1) : cmd === "SCARD" ? st.size : cmd === "SMEMBERS" ? [...st]
+    : ([key, ...rest].forEach(k => { db.delete(k); sets.delete(k); }), 1);
   return { ok: true, json: async () => ({ result }) };
-});
+};
+const handler = makeHandler(fakeFetch), photos = makePhotos(fakeFetch);
 const server = http.createServer((req, res) => {
+  if (req.url.startsWith("/api/five-day-plan-photos")) return photos(req, res);
   if (req.url.startsWith("/api/five-day-plan")) return handler(req, res);
   res.setHeader("Content-Type", "text/html"); res.end(html);
 }).listen(0);
@@ -136,7 +142,7 @@ try {
   await laptop.click('#tabbar [data-v="today"]'); await laptop.fill("#todayNote", "Light in the beginning");
   await laptop.locator("#todayNote").blur(); await laptop.waitForTimeout(400);
   let s = saved();
-  expect(s.start === sun && s.nt === 2 && s.on === true && s.days[0].done && s.days[5].note === "Light in the beginning", "uploaded: " + JSON.stringify(s));
+  expect(s.start === sun && s.nt === 2 && s.on === true && s.days[0].done && s.days[cur].note === "Light in the beginning", "uploaded: " + JSON.stringify(s));
   await laptop.click('#tabbar [data-v="today"]');
   expect((await txt(laptop, "journalH")) === "1 reflection" && await laptop.isVisible("#journal .jr") && (await txt(laptop, "journal")).includes("Light in the beginning"), "My journey shows the note as a card");
   step("tick and reflection saved to the account (plan begun) and shown under Reflections in My journey");
@@ -168,7 +174,7 @@ try {
   step("phone: quiet sign-in opens the begun plan with the same settings, tick and reflection");
   await phone.click("#d-1"); await phone.click("#d-0"); await phone.waitForTimeout(400); // tick day 2, untick day 1
   s = saved();
-  expect(s.days[1].done && !s.days[0].done && s.days[5].note === "Light in the beginning", "phone changes saved: " + JSON.stringify(s.days));
+  expect(s.days[1].done && !s.days[0].done && s.days[cur].note === "Light in the beginning", "phone changes saved: " + JSON.stringify(s.days));
   const overflow = await phone.evaluate(() => document.documentElement.scrollWidth - innerWidth);
   const bar = await phone.locator("#tabbar").boundingBox();
   expect(overflow <= 0 && bar.y + bar.height > 844 - 40, "phone overflow " + overflow + " / tab bar at " + JSON.stringify(bar));
@@ -279,7 +285,7 @@ try {
   }
 
   { // milestone: a 3-day streak gets its own cheer; a gap breaks it but the best stays
-    const old = F.iso(F.addDays(now, -now.getDay() - 7)), po = F.position(old, now); // last week's Sunday
+    const old = F.iso(F.addDays(now, -now.getDay() - 14)), po = F.position(old, now); // the Sunday two weeks ago, so 8 days back always exist
     const prev = po.kind === "read" ? po.idx : Math.min(po.idx, 260);
     const days = {}; [prev - 8, prev - 7, prev - 6, prev - 3, prev - 2].forEach(i => days[i] = { done: true, note: "", t: 1 });
     db.clear(); // start this account fresh so only this plan is in play
@@ -294,6 +300,24 @@ try {
     await g.click("#lang"); expect((await txt(g, "streak")).includes("كمّل"), "Arabic streak text");
     step("a 3rd day in a row cheers \"3 in a row!\"; a gap restarts it and shows Best 3; Arabic reads naturally");
     await g.screenshot({ path: shots + "/fd-streak-ar.png", clip: { x: 0, y: 140, width: 1200, height: 520 } });
+  }
+
+  { // photos: added on one device, shown on another after sign-in
+    const PNG = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAIAAABLbSncAAAAEklEQVR4nGNgYGD4z0AswK4SAFXuAf8EPy+xAAAAAElFTkSuQmCC", "base64");
+    const a = await device({ viewport: { width: 1200, height: 900 }, reducedMotion: "reduce" }, true);
+    await waitText(a, "sync", "Synced"); await a.click('#tabbar [data-v="today"]');
+    await a.locator("#phIn").setInputFiles({ name: "p.png", mimeType: "image/png", buffer: PNG });
+    await a.waitForFunction(() => document.querySelectorAll("#today .ph img").length === 1 && document.querySelector("#today .ph img").naturalWidth > 0, null, { timeout: 8000 });
+    await a.waitForTimeout(1200);
+    const ph = Object.values(saved().days).flatMap(d => d.ph || []);
+    expect(ph.length === 1 && /^[a-f0-9]{24}$/.test(ph[0]) && db.has("five-day-plan-photo:111:" + ph[0]), "photo saved to the server: " + JSON.stringify(ph));
+    const b = await device({ viewport: { width: 390, height: 844 }, reducedMotion: "reduce" }, true);
+    await waitText(b, "sync", "Synced"); await b.click('#tabbar [data-v="today"]');
+    await b.waitForFunction(() => { const im = document.querySelector("#today .ph img"); return im && im.naturalWidth > 0; }, null, { timeout: 8000 });
+    await b.click("#today .phv"); expect(await b.isVisible("#lbox img"), "photo opens full size"); await b.keyboard.press("Escape");
+    await b.click("#today .phx"); await b.waitForTimeout(1200);
+    expect(!db.has("five-day-plan-photo:111:" + ph[0]) && !Object.values(saved().days).some(d => (d.ph || []).length), "removing deletes it everywhere");
+    step("a photo added on the laptop syncs to the phone, opens full size, and removing it deletes it from the server");
   }
 
   expect(!errors.length, "page errors: " + errors.join(" | "));
