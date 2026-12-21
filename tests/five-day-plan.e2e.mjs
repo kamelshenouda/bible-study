@@ -64,6 +64,13 @@ async function pick(p, v) {
   for (let n = 0; n < 30 && !(await p.locator(`#cal [data-d="${v}"]`).count()); n++) await p.click(`#cal .cnav[data-m="${v < cur ? -1 : 1}"]`);
   await p.click(`#cal [data-d="${v}"]`);
 }
+// Today and Journal are tabs; the plan is a panel behind the "Set up my plan" pill.
+const tab = async (p, v) => {
+  const open = await p.isVisible("#v-plan");
+  if (v === "plan") { if (!open) await p.click("#setup"); return; }
+  if (open) await p.click("#planX");
+  await p.click(`#tabbar [data-v="${v}"]`);
+};
 const txt = (p, id) => p.locator("#" + id).innerText();
 const waitText = (p, id, s) => p.waitForFunction(([id, s]) => document.getElementById(id).textContent.includes(s), [id, s], { timeout: 5000 });
 
@@ -72,13 +79,29 @@ try {
   const now = new Date(), sun = F.iso(F.addDays(now, -now.getDay())), p = F.position(sun, now), cur = Math.min(p.idx, 259);
   { // with motion on, every page-load animation must end fully visible (guards against @keyframes name clashes)
     const mv = await device({ viewport: { width: 1200, height: 900 }, reducedMotion: "no-preference" });
-    await mv.waitForTimeout(1800);
+    await mv.waitForTimeout(1800); await mv.click("#setup"); await mv.waitForTimeout(1200);
     const hid = await mv.evaluate(() => [...document.querySelectorAll(".view:not([hidden]) .rise, #hero, nav")].filter(e => getComputedStyle(e).opacity !== "1").map(e => e.id || e.className));
     expect(hid.length === 0, "with motion on, the hero and top bar end fully visible: " + JSON.stringify(hid));
     await mv.close();
   }
   const laptop = await device({ viewport: { width: 1200, height: 900 }, reducedMotion: "reduce" });
-  expect(await laptop.isVisible("#v-plan") && await laptop.isVisible("#hero") && !(await laptop.isVisible("#tabbar")) && await laptop.isVisible("#hero #begin") && (await laptop.textContent("#setupL")) === "Set up your plan" && !(await laptop.isVisible("#reset")), "first visit shows Plan with intro and setup");
+  { // first visit: the story (Kamel's own text, every word), no tabs; "Set up my plan" sits at the top right
+    expect(await laptop.isVisible("#v-story") && !(await laptop.isVisible("#v-plan")) && !(await laptop.isVisible("#tabbar")) && (await txt(laptop, "setup")) === "Set up my plan" && !(await laptop.isVisible("#reset")), "first visit shows the story");
+    const all = await laptop.evaluate(() => [...document.querySelectorAll("#cards .scard")].map(c => c.textContent.replace(/\s+/g, " ")).join(" "));
+    const need = ["The story of General William Harrison", "Eisenhower himself said it was the best infantry division of the war.", "Why him? Because of his character and his ability to control himself.", "But that's not the best part of the story", "the New Testament 4 times every year.", "he would sit and make up what he had missed.", "the New Testament 280 times!", "God used him for 18 years to lead a Christian fellowship for officers.", "Nobody was busier than Harrison.", "how he drew light from it for every situation.", "because I have kept your precepts.", "How about you?"];
+    const miss = need.filter(x => !all.includes(x));
+    expect(await laptop.locator("#cards .scard").count() === 11 && miss.length === 0, "story has 11 cards and every line: missing " + JSON.stringify(miss));
+    expect((await txt(laptop, "sCount")) === "1 of 11" && await laptop.isVisible("#cards .scard.on h2"), "on card 1");
+    await laptop.click("#sNext"); expect((await txt(laptop, "sCount")) === "2 of 11", "next card");
+    await laptop.keyboard.press("ArrowLeft"); expect((await txt(laptop, "sCount")) === "1 of 11", "arrow key back");
+    for (let i = 0; i < 10; i++) await laptop.click("#sNext");
+    expect(await laptop.isVisible("#sGo") && (await txt(laptop, "sGo")) === "Set up my plan", "last card: How about you? → Set up my plan");
+    await laptop.click("#sGo");
+    expect(await laptop.isVisible("#v-plan") && await laptop.isVisible("#hero") && await laptop.isVisible("#hero #begin") && (await laptop.textContent("#setupL")) === "Set up your plan" && new URL(laptop.url()).hash === "#plan", "the plan panel opens with setup");
+    await laptop.keyboard.press("Escape"); expect(!(await laptop.isVisible("#v-plan")) && await laptop.isVisible("#v-story"), "Escape closes the panel back to the story");
+    await laptop.click("#setup"); expect(await laptop.isVisible("#v-plan"), "the pill opens it too");
+  }
+  step("first visit: the story as 11 cards with all of Kamel's text; next, back, arrow keys; How about you? opens the plan panel; Escape closes it; the pill opens it");
   { // Day-1 picker: "Sun, 13 Dec, 2026" style; weeks start on Sunday; only Sundays can be picked
     const nextSun = F.nextSunday(now), want = new Intl.DateTimeFormat("en-GB", { weekday: "short" }).format(nextSun) + ", " + new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short" }).format(nextSun) + ", " + nextSun.getFullYear();
     expect((await txt(laptop, "start")) === want, "date shown as " + await txt(laptop, "start") + " want " + want);
@@ -104,15 +127,16 @@ try {
   step("the title is the settings: 'once' and 'twice' open menus that change the plan (Escape closes), the date opens the Sunday calendar; Begin my plan sits under the intro");
   await laptop.click("#begin");
   expect(await laptop.isVisible("#v-today") && await laptop.isVisible("#tabbar") && !(await laptop.isVisible("#gate")), "Begin opens Today without sign-in");
-  expect((await laptop.locator("#tabbar button").allInnerTexts()).join(",") === "Plan,Today,Journal", "tab order");
+  expect((await laptop.locator("#tabbar button").allInnerTexts()).join(",") === "Today,Journal", "tab order");
   expect((await laptop.locator("#today .chr .t").nth(1).innerText()) === F.passage(F.ntDay(cur, 2), F.NT, "en"), "today's NT for k=2");
   expect((await laptop.locator("#today .chr .t").nth(0).innerText()) === F.passage(F.otDay(cur), F.OT, "en"), "today's OT");
   expect(saved() === null, "nothing sent before sign-in");
   step("Begin my plan → Today view with day " + (cur + 1) + " (" + p.kind + "): right OT and NT chapters");
-  await laptop.click('#tabbar [data-v="plan"]');
+  await tab(laptop, "plan");
   expect(await laptop.isVisible("#v-plan") && await laptop.isVisible("#hero") && await laptop.isVisible("#kf") && await laptop.isVisible("#week") && (await laptop.textContent("#setupL")) === "Your plan" && !(await laptop.isVisible("#begin")) && await laptop.isVisible("#chart") && (await laptop.getAttribute("#reset", "hidden")) === null, "Plan view keeps intro, setup and year");
   expect(new URL(laptop.url()).hash === "#plan", "plan in URL");
-  expect(await laptop.evaluate(() => document.querySelector("#v-plan > *").id) === "hero", "the title with its settings sits at the top of Plan");
+  expect(await laptop.evaluate(() => document.querySelector("#v-plan .pin > *").id) === "hero", "the title with its settings sits at the top of the panel");
+  expect(await laptop.isVisible("#why [data-story]"), "the story is one tap away from the panel");
   { // year at a glance: every book is a band; tapping one says when. Day by day is hidden until asked for, then one sideways river.
     const bands = await laptop.locator("#chart .bk").count(), ot = await laptop.locator('#chart .bk[data-l="o"]').count();
     await laptop.click('#chart .bk[data-l="o"][data-b="0"]');
@@ -127,26 +151,26 @@ try {
     dbdOn = true;
     step(`year at a glance: ${bands} book bands; tapping Genesis says "${info.slice(0, 60)}…"; every day shows at first as one row of 52 weeks that scrolls sideways`);
   }
-  step("tabs read Plan · Today; Plan keeps the intro, key numbers, weekly rhythm, settings and year chart; #plan in the URL");
+  step("tabs read Today · Journal; the plan panel keeps the intro, key numbers, weekly rhythm, settings and year chart; #plan in the URL");
   await laptop.click("#d-0");
   expect(await laptop.isVisible("#gate") && !(await laptop.isChecked("#d-0")) && saved() === null, "tick opens sign-in box, nothing ticked");
-  await laptop.click("#gateClose"); await laptop.click('#tabbar [data-v="today"]'); await laptop.click("#reflBtn");
+  await laptop.click("#gateClose"); await tab(laptop, "today"); await laptop.click("#reflBtn");
   expect(await laptop.isVisible("#gate"), "writing a reflection opens the sign-in box");
   step("signed out: ticking or writing a reflection asks to sign in first; nothing saved");
   await laptop.click("#gateBtn #gsi"); await waitText(laptop, "sync", "Synced with kamel@example.com");
   await laptop.waitForFunction(() => document.activeElement && document.activeElement.id === "todayNote", null, { timeout: 5000 });
   step("after signing in from the box, the reflection box is ready to type in");
-  await laptop.click('#tabbar [data-v="plan"]');
+  await tab(laptop, "plan");
   await laptop.click("#d-0");
   expect(!(await laptop.$("#weeks .nbtn")), "day by day is view only: no pencil");
-  await laptop.click('#tabbar [data-v="today"]'); await laptop.fill("#todayNote", "Light in the beginning");
+  await tab(laptop, "today"); await laptop.fill("#todayNote", "Light in the beginning");
   await laptop.locator("#todayNote").blur(); await laptop.waitForTimeout(400);
   let s = saved();
   expect(s.start === sun && s.nt === 2 && s.on === true && s.days[0].done && s.days[cur].note === "Light in the beginning", "uploaded: " + JSON.stringify(s));
-  await laptop.click('#tabbar [data-v="today"]');
+  await tab(laptop, "today");
   expect(!(await laptop.isVisible("#journey")) && (await laptop.textContent("#jBtn")).startsWith("My journey"), "My journey is folded under the day");
   await laptop.click("#jBtn");
-  await laptop.click('#tabbar [data-v="journal"]');
+  await tab(laptop, "journal");
   expect(new URL(laptop.url()).hash === "#journal" && (await txt(laptop, "journalN")) === "1 reflection" && await laptop.isVisible("#journal .ent") && (await txt(laptop, "journal")).includes("Light in the beginning"), "Journal shows the reflection in full");
   { // search, reader and the text export
     await laptop.fill("#jq", "nothing like this"); expect(await laptop.locator("#journal .ent").count() === 0, "search filters"); await laptop.fill("#jq", "light");
@@ -161,7 +185,7 @@ try {
     const [pop] = await Promise.all([laptop.context().waitForEvent("page"), laptop.click("#exGo")]);
     await pop.waitForFunction(() => document.querySelector(".cover"), null, { timeout: 8000 });
     expect((await pop.locator("body").innerText()).includes("Light in the beginning"), "PDF booklet has the reflection"); await pop.close();
-    await laptop.fill("#jq", ""); await laptop.click('#tabbar [data-v="today"]');
+    await laptop.fill("#jq", ""); await tab(laptop, "today");
     step("Journal tab: search, a reader one at a time, export as a text file and as a PDF booklet");
   }
   step("tick and reflection saved to the account (plan begun) and shown under Reflections in My journey");
@@ -188,7 +212,7 @@ try {
     step("opened on Plan, signed in from the Sync box → lands on Today");
   }
   expect(await phone.locator('#ntMenu [aria-checked="true"]').getAttribute("data-n") === "2", "phone got nt");
-  await phone.click('#tabbar [data-v="plan"]');
+  await tab(phone, "plan");
   expect(await phone.locator("#d-0").isChecked() && (await phone.locator("#journal").textContent()).includes("Light in the beginning"), "phone got tick + note");
   step("phone: quiet sign-in opens the begun plan with the same settings, tick and reflection");
   await phone.click("#d-1"); await phone.click("#d-0"); await phone.waitForTimeout(400); // tick day 2, untick day 1
@@ -203,7 +227,7 @@ try {
   await laptop.waitForFunction(() => !document.getElementById("d-0").checked && document.getElementById("d-1").checked, null, { timeout: 5000 });
   step("laptop picks up the phone's untick and tick (the untick isn't undone by the laptop's older copy)");
 
-  await phone.click('#tabbar [data-v="today"]'); await phone.click("#lang"); await phone.click("#theme");
+  await tab(phone, "today"); await phone.click("#lang"); await phone.click("#theme");
   const order = await phone.evaluate(() => { // Arabic range must read 1 then 3 left-to-right
     const el = document.querySelector("#today .chr .t"), tn = [...el.childNodes].find(n => n.nodeType === 3), s = tn.textContent;
     const at = ch => { const i = s.indexOf(ch), r = document.createRange(); r.setStart(tn, i); r.setEnd(tn, i + 1); return r.getBoundingClientRect().x; };
@@ -214,7 +238,7 @@ try {
   step("Arabic: page is right-to-left and chapter ranges read in the right order" + (order === null ? " (today is a single chapter)" : ""));
   await phone.screenshot({ path: shots + "/fd-ar-light-phone.png", fullPage: true });
 
-  await laptop.click("#acct"); await laptop.click("#signout"); await laptop.click('#tabbar [data-v="plan"]'); await laptop.click("#d-3"); await laptop.waitForTimeout(300);
+  await laptop.click("#acct"); await laptop.click("#signout"); await tab(laptop, "plan"); await laptop.click("#d-3"); await laptop.waitForTimeout(300);
   expect(!saved().days[3] && await laptop.isVisible("#gate") && !(await laptop.isChecked("#d-3")), "tick after sign-out");
   await laptop.click("#gateClose");
   step("after sign out, a tick asks to sign in again and isn't made");
@@ -246,14 +270,14 @@ try {
   await k.click("#planBtn"); await k.click("#shReset");
   expect((await k.textContent("#shReset")).startsWith("Tap again"), "start over asks for a second tap");
   await k.click("#shReset"); await k.waitForTimeout(300);
-  expect(!(await k.isVisible("#sheet")) && await k.isVisible("#begin") && saved() === null, "start over from the plan sheet clears the plan");
+  expect(!(await k.isVisible("#sheet")) && await k.isVisible("#v-story") && (await txt(k, "sCount")) === "1 of 11" && saved() === null, "start over from the plan sheet clears the plan");
   step(`back after a break (${due} missed): Your plan → Catch up now reads them in order (Day 1, then Day 2…); the end date stays; Stop returns to today; Start over (two taps) in the sheet clears it`);
   const ph = await breakDevice({ viewport: { width: 390, height: 844 }, reducedMotion: "reduce", isMobile: true });
   await ph.screenshot({ path: shots + "/fd-catchup-phone.png", fullPage: true });
 
   await laptop.click("#acct"); await laptop.click("#signin #gsi"); await waitText(laptop, "sync", "Synced");
   if (await laptop.isHidden("#acctPop")) await laptop.click("#acct"); await laptop.click("#reset"); await laptop.click("#reset"); await laptop.waitForTimeout(300);
-  expect(saved() === null && (await laptop.locator("#journalN").textContent()) === "" && await laptop.isVisible("#begin") && !(await laptop.isVisible("#tabbar")), "start over deletes cloud copy");
+  expect(saved() === null && (await laptop.locator("#journalN").textContent()) === "" && await laptop.isVisible("#v-story") && !(await laptop.isVisible("#tabbar")), "start over deletes cloud copy");
   step("start over (two taps) clears this device, deletes the synced copy and returns to the first-visit Plan");
 
   { // Motion: ticking celebrates (burst + message), a full week gets a bigger one; the ring counts up.
@@ -261,7 +285,7 @@ try {
     await waitText(m, "sync", "Synced");
     await m.evaluate(st => localStorage.setItem("five-day-plan-v1", JSON.stringify(st)), { start: sun, nt: 4, on: true, st: Date.now() + 1e9, days: {} });
     await m.reload(); await waitText(m, "sync", "Synced");
-    await m.click('#tabbar [data-v="plan"]');
+    await tab(m, "plan");
     expect(await m.evaluate(() => getComputedStyle(document.getElementById("tabbar")).getPropertyValue("--i").trim()) === "0", "tab indicator on Plan");
     { // with motion on, the open calendar must cover the intro (its rise-in animation makes its own layer)
       await m.click("#start");
@@ -279,7 +303,7 @@ try {
     expect(sparks > 0 && await m.locator(".chk.new").count() === 1, "burst " + sparks);
     await m.click("#d-4"); await waitText(m, "toast", "A full week. Five for five!");
     expect(await m.locator(".spark").count() >= 40, "bigger burst for a full week");
-    await m.click('#tabbar [data-v="today"]');
+    await tab(m, "today");
     expect(await m.locator("#today .sd.on").count() === 5, "the day strip ticks all five days");
     if (!(await m.isVisible("#journey"))) await m.click("#jBtn");
     await m.waitForTimeout(1200);
@@ -295,7 +319,7 @@ try {
     const still = await device({ viewport: { width: 1200, height: 900 }, reducedMotion: "reduce" }, true);
     await waitText(still, "sync", "Synced");
     await still.evaluate(st => localStorage.setItem("five-day-plan-v1", JSON.stringify(st)), { start: sun, nt: 4, on: true, st: Date.now() + 1e9, days: {} });
-    await still.reload(); await waitText(still, "sync", "Synced"); await still.click('#tabbar [data-v="plan"]'); await still.click("#d-6");
+    await still.reload(); await waitText(still, "sync", "Synced"); await tab(still, "plan"); await still.click("#d-6");
     await waitText(still, "toast", "Day 7 read.");
     expect(await still.locator(".spark").count() === 0, "no burst with reduced motion");
     step("reduced motion: the message still shows, but nothing flies");
@@ -310,10 +334,10 @@ try {
     await waitText(g, "sync", "Synced"); // let the first sync finish so it cannot overwrite the seed
     await g.evaluate(st => localStorage.setItem("five-day-plan-v1", JSON.stringify(st)), { start: old, nt: 4, on: true, st: Date.now() + 1e9, days });
     await g.reload(); await waitText(g, "sync", "Synced");
-    await g.click('#tabbar [data-v="plan"]'); await g.click("#d-" + (prev - 1)); await waitText(g, "toast", "3 in a row!");
-    await g.click('#tabbar [data-v="today"]'); if (!(await g.isVisible("#journey"))) await g.click("#jBtn");
+    await tab(g, "plan"); await g.click("#d-" + (prev - 1)); await waitText(g, "toast", "3 in a row!");
+    await tab(g, "today"); if (!(await g.isVisible("#journey"))) await g.click("#jBtn");
     expect(/in a row/i.test(await txt(g, "moments")), "a streak of 3 is a moment");
-    await g.click('#tabbar [data-v="plan"]'); await g.click("#d-" + (prev - 2)); await g.click('#tabbar [data-v="today"]');
+    await tab(g, "plan"); await g.click("#d-" + (prev - 2)); await tab(g, "today");
     expect(!/in a row/i.test(await txt(g, "moments")), "a gap ends the streak moment");
     step("a 3rd day in a row cheers \"3 in a row!\" and shows as a moment; a gap ends it");
   }
@@ -321,14 +345,14 @@ try {
   { // photos: added on one device, shown on another after sign-in
     const PNG = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAIAAABLbSncAAAAEklEQVR4nGNgYGD4z0AswK4SAFXuAf8EPy+xAAAAAElFTkSuQmCC", "base64");
     const a = await device({ viewport: { width: 1200, height: 900 }, reducedMotion: "reduce" }, true);
-    await waitText(a, "sync", "Synced"); await a.click('#tabbar [data-v="today"]'); await a.click("#reflBtn");
+    await waitText(a, "sync", "Synced"); await tab(a, "today"); await a.click("#reflBtn");
     await a.locator("#phIn").setInputFiles({ name: "p.png", mimeType: "image/png", buffer: PNG });
     await a.waitForFunction(() => document.querySelectorAll("#today .ph img").length === 1 && document.querySelector("#today .ph img").naturalWidth > 0, null, { timeout: 8000 });
     await a.waitForTimeout(1200);
     const ph = Object.values(saved().days).flatMap(d => d.ph || []);
     expect(ph.length === 1 && /^[a-f0-9]{24}$/.test(ph[0]) && db.has("five-day-plan-photo:111:" + ph[0]), "photo saved to the server: " + JSON.stringify(ph));
     const b = await device({ viewport: { width: 390, height: 844 }, reducedMotion: "reduce" }, true);
-    await waitText(b, "sync", "Synced"); await b.click('#tabbar [data-v="today"]');
+    await waitText(b, "sync", "Synced"); await tab(b, "today");
     await b.waitForFunction(() => { const im = document.querySelector("#today .ph img"); return im && im.naturalWidth > 0; }, null, { timeout: 8000 });
     await b.click("#today .phv"); expect(await b.isVisible("#lbox img"), "photo opens full size"); await b.keyboard.press("Escape");
     await b.click("#today .phx"); await b.waitForTimeout(1200);

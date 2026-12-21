@@ -25,14 +25,24 @@
       </section></span>
     <button class="ghost" id="lang" type="button">عربي</button>
     <button class="ghost" id="theme" type="button">Light</button>
+    <button class="pillsetup" id="setup" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="v-plan"></button>
   </nav>
 
 
   <nav class="tabbar" id="tabbar" aria-label="Plan" hidden>
-    <button type="button" data-v="plan" data-t="vPlan"></button>
     <button type="button" data-v="today" data-t="vToday"></button>
     <button type="button" data-v="journal" data-t="vJournal"></button>
   </nav>
+
+  <!-- The story: for anyone who hasn't begun a plan. General Harrison, told as tap-through cards. -->
+  <div class="view" id="v-story" hidden>
+    <section class="story" aria-roledescription="carousel">
+      <div class="sbars" id="sbars" aria-hidden="true"></div>
+      <div class="cards" id="cards" aria-live="polite"></div>
+      <div class="stap" id="stap" aria-hidden="true"></div>
+      <div class="stnav"><button type="button" class="ghost sarr" id="sPrev">‹</button><span class="small" id="sCount"></span><button type="button" class="ghost sarr" id="sNext">›</button></div>
+    </section>
+  </div>
 
   <!-- Today: the day strip, the day's chapters to tick, then "My journey" folded away below -->
   <div class="view" id="v-today" hidden>
@@ -54,7 +64,9 @@
   </div>
 
   <!-- Plan: what the plan is, set it up or change it any time, every day -->
-  <div class="view" id="v-plan" hidden>
+  <div class="view planp" id="v-plan" role="dialog" aria-modal="true" aria-labelledby="planH" hidden>
+   <div class="pbar"><span class="label" id="planH"></span><button type="button" class="ghost x" id="planX">×</button></div>
+   <div class="pin">
     <!-- The title is the settings: tap "once", "four times" or the date to change them. -->
     <header class="rise" id="hero"><span class="label" id="setupL"></span>
       <h1 id="h1"><span id="h1a"></span> <span class="pk"><button type="button" class="pkb" id="otPick" aria-haspopup="true" aria-expanded="false" aria-controls="otMenu"></button><span class="cm"></span><span class="menu" id="otMenu" role="menu" hidden></span></span><br><span id="h1b"></span> <span class="pk"><button type="button" class="pkb" id="ntPick" aria-haspopup="true" aria-expanded="false" aria-controls="ntMenu"></button><span class="cm"></span><span class="menu" id="ntMenu" role="menu" hidden></span></span><br><span id="h1c"></span> <span class="pk datepick"><button type="button" class="pkb" id="start" aria-haspopup="dialog" aria-expanded="false"></button>.<span class="cal" id="cal" role="dialog" hidden></span></span></h1>
@@ -74,6 +86,7 @@
       <div class="plan-head"><div><span class="label" data-t="planL"></span><h2 data-t="planH"></h2></div>
         <div class="dbd-ctl"><button type="button" class="ghost wnav" id="wPrev" hidden></button><button type="button" class="ghost wnav" id="wNext" hidden></button><button type="button" class="ghost" id="dbd" aria-expanded="false" aria-controls="weeks"></button></div></div>
       <div class="logbar" id="logBar" hidden></div><div class="weeks" id="weeks" hidden></div></section>
+   </div>
   </div>
 
 
