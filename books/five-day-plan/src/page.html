@@ -31,6 +31,7 @@
   <nav class="tabbar" id="tabbar" aria-label="Plan" hidden>
     <button type="button" data-v="plan" data-t="vPlan"></button>
     <button type="button" data-v="today" data-t="vToday"></button>
+    <button type="button" data-v="journal" data-t="vJournal"></button>
   </nav>
 
   <!-- Today: the day strip, the day's chapters to tick, then "My journey" folded away below -->
@@ -42,8 +43,14 @@
       <section class="block" id="jEmpty" hidden></section>
       <section class="block jgrid"><div class="panel" id="shelves"></div><div class="panel" id="yearRing"></div></section>
       <section class="block" id="momentsB"><h2 class="sect" data-t="momentsH"></h2><div class="moments" id="moments"></div></section>
-      <section class="block" id="refl"><h2 class="sect" id="journalH"></h2><div class="journal" id="journal"></div><button type="button" class="link" id="showAll" hidden></button></section>
     </div>
+  </div>
+
+  <!-- Journal: every reflection in full, by month, with search, filters, a reader and export -->
+  <div class="view" id="v-journal" hidden>
+    <section class="block jhead"><div><h2 id="journalH"></h2><p class="small" id="journalN"></p></div><button type="button" class="ghost" id="expBtn" aria-haspopup="dialog"></button></section>
+    <div class="jfind" id="jFind"><input type="search" id="jq" autocomplete="off"><div class="chips" id="jChips" role="group"></div></div>
+    <div class="journal" id="journal"></div>
   </div>
 
   <!-- Plan: what the plan is, set it up or change it any time, every day -->
@@ -72,6 +79,8 @@
 
   <!-- Your plan: progress, dates, catch me up, missed days -->
   <dialog id="sheet" class="sheet" aria-labelledby="shH"></dialog>
+  <dialog id="reader" class="reader" aria-label=""></dialog>
+  <dialog id="expSheet" class="sheet" aria-labelledby="exH"></dialog>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <dialog id="gate" aria-labelledby="gateH">
     <h2 id="gateH" data-t="gateH"></h2>

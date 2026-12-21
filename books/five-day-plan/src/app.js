@@ -57,7 +57,10 @@
       cqSum: (n, c, d) => `${n === 1 ? "1 day" : n + " days"} · ${c} chapters · about ${d}`, mins: m => `${m} min`, hrs: (h, m) => `${h} h${m ? " " + m + " min" : ""}`,
       cqOn: "Catching up", cqOf: (a, b) => `day ${a} of ${b}`, cqLeft: n => `${n} left`, cqStop: "Stop", cqNext: (a, b) => `Day ${a} read. Next: Day ${b}.`, cqDone: "All caught up! You're back on the plan.",
       caught: "All caught up", caughtP: "No missed days. Friday and Saturday stay free for rest or catching up.", change: "Change start date or pace", dayRow: n => `Day ${n}`, openDay: "Open this day",
-      jShow: "My journey: books, moments, reflections", jHide: "Hide my journey", vJournal: "Journal",
+      jShow: "My journey: books and moments", jHide: "Hide my journey", vJournal: "Journal",
+      jSearch: "Search your reflections…", jFilter: "Filter", jAll: "All", jPhotos: "With photos", jNone: "Nothing matches. Try another word or filter.", rOpen: "Read", rOf: (a, b) => `${a} of ${b}`, rEarlier: "Earlier", rLater: "Later", rEdit: "Edit",
+      exBtn: "Export", exH: "Export my reflections", exPdf: "PDF to keep or print", exPdfD: "A clean booklet with each reflection's date, readings and photos. Choose Print, then Save to Files or Save as PDF.", exTxt: "Text file (Markdown)", exTxtD: "All the words, ready for Notes, Notion or Word.",
+      exAll: n => `All ${n}`, exMonth: "This month", exDates: "Choose dates", exFrom: "From", exTo: "To", exNone: "No reflections in those dates.", exGo: "Export", exTitle: "My reflections", exSub: "Five-Day Bible Plan", exBusy: "Preparing your booklet…", exPopup: "Please allow pop-ups to make the PDF.", exDone: "Text file saved.", exPhotos: n => n === 1 ? "1 photo" : `${n} photos`,
       jCh: n => `chapters read of ${n}`, jBk: "books finished of 66", shelfL: "Your bookshelf", shelfN: (a, b) => `${a} of ${b} books`,
       nowReading: (b, r, c) => `Now reading <b>${b}</b>: ${r} of ${c} chapters.`, yearRing: "Your year", ringMid: w => `of 52 weeks · ${w} to go`,
       ringBefore: "your year starts Sunday", ringDone: "all the way round", hereL: "You are here", tallerL: "Taller: more days read that week",
@@ -128,7 +131,10 @@
       cqSum: (n, c, d) => `${n === 1 ? "يوم واحد" : n === 2 ? "يومين" : n <= 10 ? n + " أيام" : n + " يوم"} · ${c} أصحاح · حوالي ${d}`, mins: m => `${m} دقيقة`, hrs: (h, m) => `${h === 1 ? "ساعة" : h === 2 ? "ساعتين" : h + " ساعات"}${m ? " و" + m + " دقيقة" : ""}`,
       cqOn: "بتعوّض", cqOf: (a, b) => `يوم ${a} من ${b}`, cqLeft: n => `فاضل ${n}`, cqStop: "وقّف", cqNext: (a, b) => `قريت اليوم ${a}. اللي بعده: اليوم ${b}.`, cqDone: "عوّضت كل اللي فاتك! رجعت على الخطة.",
       caught: "مفيش حاجة فاتتك", caughtP: "مفيش أيام فاتتك. الجمعة والسبت للراحة أو التعويض.", change: "غيّر تاريخ البداية أو السرعة", dayRow: n => `اليوم ${n}`, openDay: "افتح اليوم ده",
-      jShow: "رحلتي: الأسفار واللحظات والتأملات", jHide: "اخفي رحلتي", vJournal: "التأملات",
+      jShow: "رحلتي: الأسفار واللحظات", jHide: "اخفي رحلتي", vJournal: "التأملات",
+      jSearch: "دوّر في تأملاتك…", jFilter: "فلتر", jAll: "الكل", jPhotos: "بصور", jNone: "مفيش حاجة مطابقة. جرّب كلمة أو فلتر تاني.", rOpen: "اقرا", rOf: (a, b) => `${a} من ${b}`, rEarlier: "الأقدم", rLater: "الأحدث", rEdit: "عدّل",
+      exBtn: "تصدير", exH: "صدّر تأملاتك", exPdf: "PDF تحفظه أو تطبعه", exPdfD: "كتيّب مرتب فيه تاريخ كل تأمل وقرايته وصوره. اختار طباعة، وبعدين احفظه في الملفات أو كـ PDF.", exTxt: "ملف نصي (Markdown)", exTxtD: "كل الكلام، جاهز للـ Notes أو Notion أو Word.",
+      exAll: n => `الكل (${n})`, exMonth: "الشهر ده", exDates: "اختار التواريخ", exFrom: "من", exTo: "لحد", exNone: "مفيش تأملات في التواريخ دي.", exGo: "صدّر", exTitle: "تأملاتي", exSub: "خطة الخمس أيام", exBusy: "بنجهّز الكتيّب…", exPopup: "اسمح بالنوافذ المنبثقة علشان نعمل الـ PDF.", exDone: "الملف النصي اتحفظ.", exPhotos: n => n === 1 ? "صورة واحدة" : n === 2 ? "صورتين" : `${n} صور`,
       jCh: n => `أصحاح قريته من ${n}`, jBk: "سفر خلّصته من 66", shelfL: "مكتبتك", shelfN: (a, b) => `${a} من ${b} سفر`,
       nowReading: (b, r, c) => `بتقرا <b>${b}</b> دلوقتي: ${r} من ${c} أصحاح.`, yearRing: "سنتك", ringMid: w => `من 52 أسبوع · فاضل ${w}`,
       ringBefore: "سنتك تبدأ يوم الحد", ringDone: "اللفة كلها", hereL: "إنت هنا", tallerL: "كل ما أطول: قريت أيام أكتر في الأسبوع ده",
@@ -170,7 +176,7 @@
   let state = F.cleanState(store.get(KEY)) || fresh();
   let lang = store.get("five-day-plan-lang") === "ar" ? "ar" : "en";
   let theme = store.get("five-day-plan-theme") === "light" ? "light" : "dark";
-  let view = location.hash === "#plan" ? "plan" : "today", flash = "", allNotes = false; // old #journal links land on My journey
+  let view = location.hash === "#plan" ? "plan" : location.hash === "#journal" ? "journal" : "today", flash = "";
   const drafts = {}, openNotes = new Set();
   const t = () => T[lang];
   const fmt = (d, o) => new Intl.DateTimeFormat(t().locale, o).format(d);
@@ -347,8 +353,8 @@
   // Plan holds the intro, setup and every day: it is all there is before you begin, then one of Plan · Today · Journal.
   function renderViews() {
     const on = state.on, v = on ? view : "plan";
-    $("tabbar").hidden = !on; $("tabbar").style.setProperty("--i", ["plan", "today"].indexOf(v));
-    ["today", "plan"].forEach(n => { $("v-" + n).hidden = n !== v; });
+    $("tabbar").hidden = !on; $("tabbar").style.setProperty("--i", ["plan", "today", "journal"].indexOf(v));
+    ["today", "plan", "journal"].forEach(n => { $("v-" + n).hidden = n !== v; });
     $("reset").hidden = !on;
     document.querySelectorAll("#tabbar button").forEach(b => b.setAttribute("aria-current", b.dataset.v === v ? "page" : "false"));
   }
@@ -679,25 +685,102 @@
     else { const el = $("wk-" + target), box = $("weeks"); if (el) box.scrollLeft += el.getBoundingClientRect().left - box.getBoundingClientRect().left; }
   }
   // Reflections as cards: newest first, a strip in the day's book colours, tap to read all of one.
-  const openRefl = new Set();
+  // ---------- Journal: every reflection in full, by month; search and filters; a reader; export ----------
+  let jq = "", jf = "all"; // filter: "all", "ph" (with photos) or a book, "o:0" / "n:3"
+  const jIds = () => Object.keys(state.days).map(Number).filter(i => noteOf(i).trim() || phOf(i).length).sort((a, b) => b - a);
+  const jBooks = i => [["o", F.otDay(i, state.ot)], ["n", F.ntDay(i, state.nt)]].flatMap(([l, chs]) => [...new Set(chs.map(c => c[0]))].map(b => l + ":" + b));
+  const jText = i => (F.mdPlain(noteOf(i)) + " " + otP(i) + " " + ntP(i) + " " + fmtLong(dateOf(i))).toLowerCase();
+  const jMatch = i => (jf === "all" || (jf === "ph" ? phOf(i).length > 0 : jBooks(i).includes(jf))) && (!jq.trim() || jText(i).includes(jq.trim().toLowerCase()));
+  const DL = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>';
   function renderJournal() {
-    const tx = t(), ids = Object.keys(state.days).map(Number).filter(i => noteOf(i).trim() || phOf(i).length).sort((a, b) => b - a), shown = allNotes ? ids : ids.slice(0, 4);
-    $("journalH").textContent = tx.journalH(ids.length);
-    $("showAll").hidden = ids.length <= 4; $("showAll").textContent = allNotes ? tx.showLess : tx.showAll(ids.length);
-    $("journal").innerHTML = !ids.length ? `<div class="panel refl0"><div class="r0-ghosts" aria-hidden="true"><i></i><i></i><i></i></div>
+    const tx = t(), all = jIds(), ids = all.filter(jMatch);
+    $("journalH").textContent = tx.journalL; $("journalN").textContent = all.length ? tx.journalH(all.length) : "";
+    $("expBtn").innerHTML = DL + `<span>${esc(tx.exBtn)}</span>`; $("expBtn").hidden = !all.length; $("jFind").hidden = !all.length;
+    const q = $("jq"); q.placeholder = tx.jSearch; q.setAttribute("aria-label", tx.jSearch);
+    const cnt = new Map(); all.forEach(i => jBooks(i).forEach(k => cnt.set(k, (cnt.get(k) || 0) + 1)));
+    const top = [...cnt].sort((a, b) => b[1] - a[1]).slice(0, 6).map(x => x[0]); if (jf.includes(":") && !top.includes(jf)) top.push(jf);
+    const chip = (k, label) => `<button type="button" class="chip" data-f="${k}" aria-pressed="${jf === k}">${esc(label)}</button>`;
+    $("jChips").setAttribute("aria-label", tx.jFilter);
+    $("jChips").innerHTML = chip("all", tx.jAll) + top.map(k => chip(k, bname(k[0], +k.slice(2)))).join("") + (all.some(i => phOf(i).length) ? chip("ph", tx.jPhotos) : "");
+    if (!all.length) { $("journal").innerHTML = `<div class="panel refl0"><div class="r0-ghosts" aria-hidden="true"><i></i><i></i><i></i></div>
       <svg class="r0-pen" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="r0g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7AF5E6"/><stop offset="1" stop-color="#3D6CF2"/></linearGradient></defs><path d="M46 6c6 4 10 10 10 10L26 50l-14 6 6-14z" fill="none" stroke="url(#r0g)" stroke-width="3" stroke-linejoin="round"/><path d="M40 12l10 10M18 42l6 6" stroke="url(#r0g)" stroke-width="3" stroke-linecap="round"/><path class="r0-line" d="M8 60c8-3 16 3 24 0s16-3 24 0" fill="none" stroke="url(#r0g)" stroke-width="2.5" stroke-linecap="round"/></svg>
       <h3>${esc(tx.reH)}</h3><p class="sub">${esc(tx.reP)}</p>
       <p class="r0-q" dir="auto"><span id="r0q">${esc(tx.reQ[Math.floor(Date.now() / 864e5) % tx.reQ.length])}</span></p>
-      <button type="button" class="solid cta-main" id="r0go">${esc(tx.reGo)} ✎</button></div>` : shown.map(i => { const op = openRefl.has(i), long = noteOf(i).length > 180 || noteOf(i).split("\n").length > 3;
-      return `<article class="panel jr${op ? " open" : ""}" style="--c:${bcol("o", F.otDay(i, state.ot)[0][0])};--c2:${bcol("n", F.ntDay(i, state.nt)[0][0])}"><div class="jh"><span class="label">${tx.dayOf(i + 1)}</span><span class="small">${fmtShort(dateOf(i))}</span></div>
-      <span class="jp">${esc(otP(i))} · ${esc(ntP(i))}</span>${noteOf(i).trim() ? `<div class="jt md" dir="auto">${F.mdToHtml(noteOf(i))}</div>` : ""}${phOf(i).length ? `<div class="phs jph">${thumbs(i, false, 4)}</div>` : ""}
-      <div class="jf">${long ? `<button type="button" class="link" data-more="${i}" aria-expanded="${op}">${op ? tx.less : tx.more}</button>` : "<span></span>"}<button type="button" class="link" data-go="${i}">${tx.open}</button></div></article>`; }).join("");
+      <button type="button" class="solid cta-main" id="r0go">${esc(tx.reGo)} ✎</button></div>`; return; }
+    if (!ids.length) { $("journal").innerHTML = `<p class="sub jnone">${esc(tx.jNone)}</p>`; return; }
+    let h = "", mon = "";
+    ids.forEach(i => { const d = dateOf(i), m = fmt(d, { month: "long", year: "numeric" });
+      if (m !== mon) { h += `<h3 class="mon">${esc(m)}</h3>`; mon = m; }
+      h += `<article class="ent" data-r="${i}"><button type="button" class="eh" data-r="${i}" aria-label="${esc(tx.rOpen + ": " + fmtLong(d))}"><b>${esc(fmt(d, { weekday: "short", day: "numeric", month: "short" }))}</b><span class="small">${esc(tx.dayRow(i + 1))}</span></button>
+        <span class="ep">${esc(otP(i))} · ${esc(ntP(i))}</span>${noteOf(i).trim() ? `<div class="et md" dir="auto">${F.mdToHtml(noteOf(i))}</div>` : ""}${phOf(i).length ? `<div class="phs jph">${thumbs(i, false, 4)}</div>` : ""}</article>`; });
+    $("journal").innerHTML = h;
     hydratePhotos();
+  }
+  // The reader: one reflection at a time. Earlier = older, Later = newer, in the list's current filter.
+  let rIds = [], rAt = 0;
+  function openReader(i) { rIds = jIds().filter(jMatch); if (!rIds.includes(i)) rIds = jIds(); rAt = rIds.indexOf(i); const d = $("reader"); if (!d.open) d.showModal(); renderReader(); }
+  function renderReader() {
+    const tx = t(), d = $("reader"); if (!d.open) return;
+    rIds = rIds.filter(i => noteOf(i).trim() || phOf(i).length); rAt = Math.min(rAt, rIds.length - 1);
+    const i = rIds[rAt]; if (i === undefined) { d.close(); return; }
+    const prev = lang === "ar" ? "›" : "‹", next = lang === "ar" ? "‹" : "›";
+    d.setAttribute("aria-label", tx.journalL);
+    d.innerHTML = `<div class="rtop"><button type="button" class="shx" id="rX" aria-label="${esc(tx.close)}">✕</button><span class="small" role="status">${esc(tx.rOf(rAt + 1, rIds.length))}</span><button type="button" class="ghost" id="rEdit" data-i="${i}">${esc(tx.rEdit)}</button></div>
+      <article class="rbody"><span class="label">${esc(fmtLong(dateOf(i)))} · ${esc(tx.dayRow(i + 1))}</span><h2 class="grad">${esc(otP(i))} · ${esc(ntP(i))}</h2>${noteOf(i).trim() ? `<div class="rtext md" dir="auto">${F.mdToHtml(noteOf(i))}</div>` : ""}${phOf(i).length ? `<div class="phs rph">${thumbs(i, false)}</div>` : ""}</article>
+      <div class="rnav"><button type="button" class="ghost" id="rPrev"${rAt >= rIds.length - 1 ? " disabled" : ""}>${prev} ${esc(tx.rEarlier)}</button><button type="button" class="ghost" id="rNext"${rAt <= 0 ? " disabled" : ""}>${esc(tx.rLater)} ${next}</button></div>`;
+    d.scrollTop = 0; hydratePhotos();
+  }
+  const rStep = k => { const n = rAt + k; if (n < 0 || n >= rIds.length) return; rAt = n; renderReader(); const b = $(k > 0 ? "rPrev" : "rNext"); if (b && !b.disabled) b.focus(); };
+  // Export: a PDF booklet (print → Save as PDF) or a Markdown text file; all, this month, or chosen dates.
+  let exFmt = "pdf", exRange = "all", exFrom = "", exTo = "";
+  const exIds = () => { const all = jIds().slice().reverse(), now = new Date();
+    if (exRange === "month") return all.filter(i => { const d = dateOf(i); return d.getFullYear() === now.getFullYear() && d.getMonth() === now.getMonth(); });
+    if (exRange === "dates") return all.filter(i => { const v = F.iso(dateOf(i)); return (!exFrom || v >= exFrom) && (!exTo || v <= exTo); });
+    return all; };
+  function renderExp() {
+    const tx = t(), d = $("expSheet"); if (!d.open) return;
+    const n = exIds().length, all = jIds().length;
+    const opt = (k, ic, h, p) => `<button type="button" class="exopt" role="radio" aria-checked="${exFmt === k}" data-x="${k}"><span class="ic" aria-hidden="true">${ic}</span><span><b>${esc(h)}</b><span class="small">${esc(p)}</span></span></button>`;
+    const rg = (k, l) => `<button type="button" class="chip" data-g="${k}" aria-pressed="${exRange === k}">${esc(l)}</button>`;
+    d.innerHTML = `<div class="sh-top"><button type="button" class="shx" id="exX" aria-label="${esc(tx.close)}">✕</button><h2 id="exH">${esc(tx.exH)}</h2><span class="shx-sp"></span></div>
+      <div class="expad"><div role="radiogroup" aria-labelledby="exH">${opt("pdf", "PDF", tx.exPdf, tx.exPdfD)}${opt("txt", "TXT", tx.exTxt, tx.exTxtD)}</div>
+      <div class="chips exr" role="group">${rg("all", tx.exAll(all))}${rg("month", tx.exMonth)}${rg("dates", tx.exDates)}</div>
+      ${exRange === "dates" ? `<div class="exd"><label><span class="small">${esc(tx.exFrom)}</span><input type="date" id="exFrom" value="${exFrom}"></label><label><span class="small">${esc(tx.exTo)}</span><input type="date" id="exTo" value="${exTo}"></label></div>` : ""}
+      <p class="small exn" role="status">${n ? esc(tx.journalH(n)) : esc(tx.exNone)}</p>
+      <button type="button" class="solid wide" id="exGo"${n ? "" : " disabled"}>${esc(tx.exGo)}</button></div>`;
+  }
+  const fileDate = () => F.iso(new Date());
+  function exportText(ids) {
+    const tx = t(), L = [`# ${tx.exTitle}`, `${tx.exSub} · ${fmtLong(new Date())}`, ""];
+    ids.forEach(i => { L.push(`## ${fmtLong(dateOf(i))} · ${tx.dayRow(i + 1)}`, `*${otP(i).replace(/[\u2066\u2069]/g, "")} · ${ntP(i).replace(/[\u2066\u2069]/g, "")}*`, ""); if (noteOf(i).trim()) L.push(noteOf(i).trim(), ""); if (phOf(i).length) L.push(`(${tx.exPhotos(phOf(i).length)})`, ""); });
+    const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([L.join("\n")], { type: "text/markdown;charset=utf-8" }));
+    a.download = `${lang === "ar" ? "reflections-ar" : "reflections"}-${fileDate()}.md`; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+    toast(tx.exDone);
+  }
+  async function exportPdf(ids) {
+    const tx = t(), w = window.open("", "_blank");
+    if (!w) { toast(tx.exPopup); return; }
+    w.document.write(`<!DOCTYPE html><meta charset="utf-8"><title>${esc(tx.exTitle)}</title><p style="font:16px system-ui;padding:24px">${esc(tx.exBusy)}</p>`);
+    const pics = {}; for (const i of ids) for (const id of phOf(i)) pics[id] = await getPhoto(id).catch(() => null);
+    const ar = lang === "ar", body = ids.map(i => `<section class="e"><h2>${esc(fmtLong(dateOf(i)))} <span>· ${esc(tx.dayRow(i + 1))}</span></h2><p class="r">${esc(otP(i))} · ${esc(ntP(i))}</p>${noteOf(i).trim() ? `<div class="t" dir="auto">${F.mdToHtml(noteOf(i))}</div>` : ""}${phOf(i).filter(id => pics[id]).length ? `<div class="ph">${phOf(i).filter(id => pics[id]).map(id => `<img src="${pics[id]}" alt="">`).join("")}</div>` : ""}</section>`).join("");
+    const range = ids.length ? `${fmtLong(dateOf(ids[0]))} – ${fmtLong(dateOf(ids[ids.length - 1]))}` : "";
+    w.document.open();
+    w.document.write(`<!DOCTYPE html><html lang="${lang}" dir="${ar ? "rtl" : "ltr"}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(tx.exTitle)} · ${fileDate()}</title>
+      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&family=Montserrat:wght@600&family=Outfit:wght@300;400&family=Sora:wght@600&display=swap">
+      <style>@page{margin:18mm 16mm}*{box-sizing:border-box}body{margin:0 auto;max-width:720px;padding:24px;color:#111;background:#fff;font:400 15px/1.7 ${ar ? "Cairo" : "Outfit"},system-ui,sans-serif}
+      .cover{padding:28vh 0 0;text-align:center;page-break-after:always;break-after:page}.cover h1{font:${ar ? "700 40px Cairo" : "600 40px Sora"},sans-serif;margin:0 0 8px}.cover .bar{width:120px;height:6px;margin:18px auto;border-radius:3px;background:linear-gradient(90deg,#7AF5E6,#2EA8F5,#3D6CF2)}.cover p{color:#555;margin:4px 0}
+      .e{padding:18px 0 14px;border-bottom:1px solid #e5e5e5}.e h2{font:${ar ? "700 18px Cairo" : "600 17px Sora"},sans-serif;margin:0;break-after:avoid}.e h2 span{color:#777;font-weight:400}.r{margin:2px 0 10px;color:#0978be;font-size:13px;break-after:avoid}
+      .t blockquote{margin:6px 0;padding-inline-start:12px;border-inline-start:3px solid #2EA8F5;color:#444}.t ul,.t ol{margin:4px 0;padding-inline-start:22px}.t div{min-height:4px}
+      .ph{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.ph img{max-height:200px;max-width:48%;border-radius:6px;break-inside:avoid}
+      .foot{margin-top:24px;color:#888;font-size:12px;text-align:center}@media print{body{padding:0}}</style></head>
+      <body><div class="cover"><h1>${esc(tx.exTitle)}</h1><div class="bar"></div><p>${esc(tx.exSub)}</p><p>${esc(range)}</p><p>${esc(tx.journalH(ids.length))}</p></div>${body}<p class="foot">bible.kamelnabil.com/five-day-plan</p>
+      <script>window.onload=function(){(document.fonts&&document.fonts.ready||Promise.resolve()).then(function(){setTimeout(function(){window.print()},300)})}<\/script></body></html>`);
+    w.document.close();
   }
   // ---------- motion (off when the device asks for reduced motion) ----------
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
   // The empty-reflections question stays still (one per day) so nothing below it jumps.
-  document.addEventListener("click", e => { if (!e.target.closest("#r0go")) return; if (!$("todayNote")) { reflOpen.add(selDay !== null ? selDay : Math.min(pos().idx, DAYS - 1)); renderToday(); } const n = $("todayNote"); if (n) { n.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "center" }); setTimeout(() => n.focus({ preventScroll: true }), calm ? 0 : 450); } });
+  document.addEventListener("click", e => { if (!e.target.closest("#r0go")) return; if (view !== "today") { selDay = null; go("today"); } if (!$("todayNote")) { reflOpen.add(selDay !== null ? selDay : Math.min(pos().idx, DAYS - 1)); renderToday(); } const n = $("todayNote"); if (n) { n.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "center" }); setTimeout(() => n.focus({ preventScroll: true }), calm ? 0 : 450); } });
   // Scroll reveal: panels rise in as they enter the view (once each).
   const revealIO = !calm && "IntersectionObserver" in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { const el = e.target; el.classList.add("in"); revealIO.unobserve(el); setTimeout(() => el.classList.add("settled"), 2200); } }), { threshold: .12 }) : null;
   function reveal() {
@@ -748,7 +831,7 @@
     const ring = document.querySelector("#v-today:not([hidden]) .ring");
     if ((full || all) && ring) setTimeout(() => burst(ring.getBoundingClientRect(), true), 220);
   }
-  function render() { renderStatic(); renderWhy(); renderViews(); renderToday(); renderSheet(); renderJourneyToggle(); renderStats(); renderShelves(); renderYearRing(); renderMoments(); renderEmpty(); renderChart(); renderTabs(); renderWeeks(); renderLater(); renderJournal(); renderSync(); animateRing(); reveal(); $("momentsB").classList.toggle("fresh", entering); if (entering) { const v = document.querySelector(".view:not([hidden])"); if (v && !calm) { v.classList.remove("enter"); void v.offsetWidth; v.classList.add("enter"); } entering = false; } }
+  function render() { renderStatic(); renderWhy(); renderViews(); renderToday(); renderSheet(); renderJourneyToggle(); renderReader(); renderExp(); renderStats(); renderShelves(); renderYearRing(); renderMoments(); renderEmpty(); renderChart(); renderTabs(); renderWeeks(); renderLater(); renderJournal(); renderSync(); animateRing(); reveal(); $("momentsB").classList.toggle("fresh", entering); if (entering) { const v = document.querySelector(".view:not([hidden])"); if (v && !calm) { v.classList.remove("enter"); void v.offsetWidth; v.classList.add("enter"); } entering = false; } }
 
   // ---------- events ----------
   const tickPart = (i, l, from) => {
@@ -869,13 +952,30 @@
   let jOpen = store.get("five-day-plan-journey") === true;
   function renderJourneyToggle() { const b = $("jBtn"); b.textContent = jOpen ? t().jHide : t().jShow; b.setAttribute("aria-expanded", jOpen); $("journey").hidden = !jOpen; }
   $("jBtn").onclick = () => { jOpen = !jOpen; store.set("five-day-plan-journey", jOpen); entering = jOpen; render(); };
-  $("showAll").onclick = () => { allNotes = !allNotes; renderJournal(); };
-  $("journal").addEventListener("click", e => {
-    const m = e.target.closest("[data-more]"); if (m) { const i = +m.dataset.more; openRefl.has(i) ? openRefl.delete(i) : openRefl.add(i); renderJournal(); return; }
-    const b = e.target.closest("[data-go]"); if (!b) return;
-    const i = +b.dataset.go; dbd = true; scrollTo = Math.floor(i / 5); openNotes.add(i); view = "plan"; history.replaceState(null, "", "#plan"); render();
-    const row = $("row-" + i); if (row) { row.scrollIntoView({ block: "center" }); const ta = $("n-" + i); if (ta) ta.focus({ preventScroll: true }); }
+  $("jq").addEventListener("input", e => { jq = e.target.value; renderJournal(); });
+  $("jChips").addEventListener("click", e => { const b = e.target.closest("[data-f]"); if (!b) return; jf = b.dataset.f; renderJournal(); const f = $("jChips").querySelector(`[data-f="${jf}"]`); if (f) f.focus(); });
+  $("journal").addEventListener("click", e => { if (e.target.closest(".phv, a")) return; const a = e.target.closest("[data-r]"); if (a) openReader(+a.dataset.r); });
+  let rFrom = null;
+  $("reader").addEventListener("click", e => {
+    if (e.target === $("reader") || e.target.closest("#rX")) { $("reader").close(); return; }
+    if (e.target.closest("#rPrev")) { rStep(1); return; } if (e.target.closest("#rNext")) { rStep(-1); return; }
+    const ed = e.target.closest("#rEdit"); if (ed) { const i = +ed.dataset.i; $("reader").close(); selDay = i === Math.min(pos().idx, DAYS - 1) ? null : i; reflOpen.add(i); stripMove = "center"; go("today"); const n = $("todayNote"); if (n) { n.scrollIntoView({ block: "center" }); n.focus({ preventScroll: true }); } }
   });
+  $("reader").addEventListener("keydown", e => { if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return; const earlier = (e.key === "ArrowLeft") !== (lang === "ar"); rStep(earlier ? 1 : -1); });
+  $("reader").addEventListener("cancel", e => { const lb = $("lbox"); if (lb && !lb.hidden) { e.preventDefault(); closePhoto(); } });
+  { let x0 = null; $("reader").addEventListener("touchstart", e => { x0 = e.touches[0].clientX; }, { passive: true });
+    $("reader").addEventListener("touchend", e => { if (x0 === null || $("lbox") && !$("lbox").hidden) return; const dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) < 60) return; rStep((dx > 0) !== (lang === "ar") ? 1 : -1); }); }
+  $("reader").addEventListener("close", () => { const lb = $("lbox"); if (lb) { lb.hidden = true; document.body.appendChild(lb); } const a = document.querySelector(`#journal .eh[data-r="${rIds[rAt]}"]`); if (a) a.focus(); });
+  $("expBtn").onclick = () => { const d = $("expSheet"); d.showModal(); renderExp(); const x = $("exX"); if (x) x.focus(); };
+  $("expSheet").addEventListener("click", e => {
+    const d = $("expSheet");
+    if (e.target === d || e.target.closest("#exX")) { d.close(); return; }
+    const o = e.target.closest("[data-x]"); if (o) { exFmt = o.dataset.x; renderExp(); $("expSheet").querySelector(`[data-x="${exFmt}"]`).focus(); return; }
+    const g = e.target.closest("[data-g]"); if (g) { exRange = g.dataset.g; renderExp(); $("expSheet").querySelector(`[data-g="${exRange}"]`).focus(); return; }
+    if (e.target.closest("#exGo")) { const ids = exIds(); if (!ids.length) return; d.close(); if (exFmt === "txt") exportText(ids); else exportPdf(ids); }
+  });
+  $("expSheet").addEventListener("change", e => { if (e.target.id === "exFrom") exFrom = e.target.value; else if (e.target.id === "exTo") exTo = e.target.value; else return; renderExp(); });
+  $("expSheet").addEventListener("close", () => $("expBtn").focus());
   // Writing a reflection waits for sign-in too; afterwards the same box is focused again.
   document.addEventListener("focusin", e => {
     if (!isNote(e.target) || !GOOGLE_CLIENT_ID || token) return;
@@ -932,7 +1032,7 @@
     const d = await getPhoto(id); if (!d) return;
     lbFrom = from; let lb = $("lbox");
     if (!lb) { lb = document.createElement("div"); lb.id = "lbox"; lb.setAttribute("role", "dialog"); lb.setAttribute("aria-modal", "true"); document.body.appendChild(lb); }
-    lb.innerHTML = `<img src="${d}" alt=""><button type="button" class="lbx" aria-label="${esc(t().close || "Close")}">×</button>`; lb.hidden = false;
+    (document.querySelector("dialog.reader[open]") || document.body).appendChild(lb); lb.innerHTML = `<img src="${d}" alt=""><button type="button" class="lbx" aria-label="${esc(t().close || "Close")}">×</button>`; lb.hidden = false;
     lb.querySelector(".lbx").focus();
   }
   function closePhoto() { const lb = $("lbox"); if (!lb || lb.hidden) return; lb.hidden = true; lb.innerHTML = ""; if (lbFrom && lbFrom.isConnected) lbFrom.focus(); }
