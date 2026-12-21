@@ -736,3 +736,36 @@ dialog.reader #lbox{z-index:10}
 .exn{margin:6px 0 12px}
 .solid[disabled]{opacity:.4;cursor:default}
 @media (prefers-reduced-motion:reduce){dialog.reader[open]{animation:none}}
+/* Until 70 or 80: birth year → times through each Testament */
+.life{padding:20px clamp(18px,4vw,28px)}
+.life .lhead{display:flex;justify-content:space-between;gap:12px;margin-bottom:8px}
+.life .lrow{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.life .lby{width:8.5ch;font:600 22px/1 Sora,sans-serif;padding:10px 14px;border-radius:10px;border:1px solid var(--line);background:var(--field);color:var(--ink);text-align:center;font-variant-numeric:tabular-nums;direction:ltr}
+.life .lby:focus{outline:2px solid var(--accent);outline-offset:2px}
+.life .lto{margin:0;margin-inline-start:auto}
+.life .chip{min-width:52px;min-height:40px;font-size:14px}
+.life .lres{margin-top:16px}
+.life .lres h3{font:600 20px/1.3 Sora,sans-serif;margin:0 0 4px}
+.life .lres p{margin:0 0 12px;color:var(--sub)}
+.life .lempty{color:var(--sub)}
+.life .lnums{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.life .lnums div{border:1px solid var(--line);border-radius:6px;padding:14px;background:var(--panel)}
+.life .lnums b{display:block;font:600 clamp(32px,8vw,48px)/1.05 Sora,sans-serif;margin-bottom:4px}
+.life .lnums span{font:600 12px/1.4 Montserrat,sans-serif;color:var(--sub)}
+.life .lverse{margin:16px 0 4px;color:var(--sub);font-size:15px}
+.life .lverse a{color:var(--accent);font:600 12px Montserrat,sans-serif;text-decoration:none;white-space:nowrap}
+.life .lpriv{margin:0;color:var(--muted)}
+[lang="ar"] .life .lres h3,[lang="ar"] .life .lnums b{font-family:Cairo,sans-serif;font-weight:700}
+[lang="ar"] .life .lnums span,[lang="ar"] .life .lverse a{font-family:Cairo,sans-serif}
+/* on the story's last card: compact, sits above the button, can be typed in */
+.life.lsm{position:relative;z-index:4;text-align:start;max-width:440px;margin:6px auto 14px;padding:16px;border:1px solid var(--line);border-radius:8px;background:var(--panel)}
+.life.lsm .lres h3{font-size:17px}.life.lsm .lnums b{font-size:clamp(28px,7vw,40px)}.life.lsm .lverse{font-size:14px}
+.send .life p{max-width:none;margin-inline:0;font-size:15px}
+.send h2{font-size:clamp(38px,9vw,76px);margin-bottom:10px}
+.send>div>p{font-size:clamp(16px,4vw,20px);margin-bottom:10px}
+.life.lsm{padding:12px 14px;margin:4px auto 12px}
+.life.lsm .lby{font-size:19px;padding:8px 12px}.life.lsm .chip{min-height:36px}
+.life.lsm .lres{margin-top:10px}.life.lsm .lres p{margin-bottom:8px;font-size:14px}
+.life.lsm .lnums div{padding:10px 12px}.life.lsm .lnums b{font-size:clamp(26px,7vw,36px)}
+.life.lsm .lverse{margin:10px 0 2px;font-size:13px;line-height:1.45}.life.lsm .lpriv{font-size:12px;line-height:1.4}
+.send .sgo{margin-top:4px}

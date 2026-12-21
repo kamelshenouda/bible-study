@@ -70,7 +70,9 @@
     }
     const on = s.on === true || (s.on === undefined && Object.keys(days).length > 0);
     return { start: s.start, nt: s.nt, ot: OT_OPTS.includes(s.ot) ? s.ot : 1, on, lag: int(s.lag, 5000), mode: MODES.includes(s.mode) ? s.mode : "", ack: int(s.ack, DAYS),
-      st: Number.isFinite(s.st) && s.st >= 0 ? s.st : 0, days };
+      st: Number.isFinite(s.st) && s.st >= 0 ? s.st : 0, days,
+      // by: birth year (for "how many times until 70 or 80"); to: 70 or 80 (Psalm 90:10).
+      ...(Number.isInteger(s.by) && s.by >= 1900 && s.by <= 2100 ? { by: s.by } : {}), ...(s.to === 80 ? { to: 80 } : {}) };
   }
   // Two copies of one person's plan: newer settings win; each day keeps whichever side changed it last.
   // An untick or a deleted note keeps its time stamp (empty entry), so it isn't undone by the other device.
@@ -79,7 +81,7 @@
     if (!a || !b) return a || b;
     const s = b.st > a.st ? b : a, days = { ...a.days };
     for (const k of Object.keys(b.days)) if (!days[k] || b.days[k].t > days[k].t) days[k] = b.days[k];
-    return cleanState({ start: s.start, nt: s.nt, ot: s.ot, on: s.on, lag: s.lag, mode: s.mode, ack: s.ack, st: s.st, days });
+    return cleanState({ start: s.start, nt: s.nt, ot: s.ot, on: s.on, lag: s.lag, mode: s.mode, ack: s.ack, st: s.st, by: s.by, to: s.to, days });
   }
 
   // Reading days in a row that are ticked. Rest days never break it; today's reading doesn't until the day is over.
@@ -126,5 +128,12 @@
   }
   const mdPlain = src => String(src || "").split("\n").map(l => l.replace(/^\s*([-•]|\d+[.)]|>)\s?/, "")).join("\n").replace(/\*\*(.+?)\*\*/g, "$1").replace(/\*(.+?)\*/g, "$1");
 
-  return { mdToHtml, mdPlain, journey, streak, OT, NT, DAYS, WEEKS, NT_OPTS, OT_OPTS, NOTE_MAX, PHOTO_MAX, OT_CH, NT_CH, otDay, ntDay, passage, iso, fromIso, addDays, nextSunday, dateOf, position, cleanState, mergeState };
+  // Until 70 (or 80): years left from this year's age, and times through each Testament at ot / nt a year.
+  // Past that age: the next 10 years.
+  function lifetime(by, to, ot, nt, year) {
+    if (!Number.isInteger(by) || by > year) return null;
+    const age = year - by, past = age >= to, years = past ? 10 : to - age;
+    return { age, past, years, ot: years * ot, nt: years * nt };
+  }
+  return { lifetime, mdToHtml, mdPlain, journey, streak, OT, NT, DAYS, WEEKS, NT_OPTS, OT_OPTS, NOTE_MAX, PHOTO_MAX, OT_CH, NT_CH, otDay, ntDay, passage, iso, fromIso, addDays, nextSunday, dateOf, position, cleanState, mergeState };
 });
