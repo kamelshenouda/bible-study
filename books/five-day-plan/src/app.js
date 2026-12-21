@@ -45,15 +45,14 @@
       shH: "Your plan", pctRead: p => `${p}% read`, sd: "Start date", ed: "End date", catchBtn: "Catch up now",
       catchFine: e => `Read the days you missed, one after another, the way General Harrison did on his rest days. Your plan still ends on ${e}.`,
       restCatch: "Rest day. Like General Harrison after a battle, use it to make up what you missed.",
-      whyL: "Why this plan", whyH: "A general who never fell behind",
-      whyStory: ["William K. Harrison Jr. was a U.S. Army general in the Second World War. He was among the first Americans into Belgium, won nearly every award for bravery, and was wounded in battle, rare for a general. Later he led the long truce talks that ended the Korean War.",
-        "At 20, as a cadet at West Point, he began a habit he kept all his life: the Old Testament once a year and the New Testament four times.",
-        "Even in the war, when a battle ended and his men had two or three days of rest, he sat down and made up the readings he had missed. When the war was over, he was right on plan.",
-        "When his eyes failed at about 90, he had read the Old Testament some 70 times and the New Testament some 280 times. For 18 years he also led a Christian fellowship for military officers."],
-      whyLessonsH: "Two things his story shows",
-      whyLessons: [["It can be done.", "Few people have ever been busier. If he could read the Word every day, so can we."], ["The Word shapes the mind.", "People close to him said his home, his faith and his work all followed Scripture, and they were struck by how he found light in it for every situation."]],
-      whyPsalm: "Oh how I love your law! It is my meditation all day. Your commandments make me wiser than my enemies, for your commandments are always with me. I have more understanding than all my teachers, for your testimonies are my meditation. I understand more than the aged, because I have kept your precepts.",
-      whyRef: "Psalm 119:97–100 (WEB)", whySrc: "Story retold in our words from R. Kent Hughes, Disciplines of a Godly Man.",
+      whyL: "Why this plan", whyH: "The story of General William Harrison",
+      whySecs: [["", ["William Harrison was an officer in the American army, and no soldier in his division won more medals in the Second World War. Eisenhower himself said it was the best infantry division of the war.", "Harrison was the first American to enter Belgium, walking at the front of the armies. He received almost every medal for bravery there is. He was also wounded in battle, which was very rare for a general.", "When the Korean War came, President Eisenhower picked him to lead the long, tiring talks that would end it. Why him? Because of his character and his ability to control himself."]], ["But that's not the best part of the story", ["Busy as his life was, this man loved God's Word.", "At 20, as a student at the military academy, he started a habit: the Old Testament once every year, and the New Testament 4 times every year. He kept it up his whole life.", "Even in the middle of the war, when a battle ended and they got two or three days of rest, he would sit and make up what he had missed. When the war ended, his reading was exactly on plan.", "By 90, when his eyesight had weakened and he couldn't continue, he had read the Old Testament 70 times and the New Testament 280 times! That's why people talked about his godliness and wisdom. God used him for 18 years to lead a Christian fellowship for officers."]]],
+      whyLessonsH: "This story teaches us two things:",
+      whyLessons: [["It's possible:", "Even if you're the busiest person in the world, you can feed on God's Word regularly. Nobody was busier than Harrison."], ["The Word shapes the mind:", "Those closest to him said that everything in his life, at home, in faith and at work, followed God's Word. People were amazed at how well he knew the Bible, and how he drew light from it for every situation."]],
+      whyPsalmIn: "He lived just as the psalm says:",
+      whyPsalm: "“How I love your law! It is my meditation all day. Your commandments make me wiser than my enemies, for your commandments are always with me. I have more understanding than all my teachers, for your testimonies are my meditation. I understand more than the aged, because I have kept your precepts.”",
+      whyRef: "Psalm 119:97–100, World English Bible",
+      whySrc: "Source: R. Kent Hughes, Disciplines of a Godly Man.",
       cqSum: (n, c, d) => `${n === 1 ? "1 day" : n + " days"} · ${c} chapters · about ${d}`, mins: m => `${m} min`, hrs: (h, m) => `${h} h${m ? " " + m + " min" : ""}`,
       cqOn: "Catching up", cqOf: (a, b) => `day ${a} of ${b}`, cqLeft: n => `${n} left`, cqStop: "Stop", cqNext: (a, b) => `Day ${a} read. Next: Day ${b}.`, cqDone: "All caught up! You're back on the plan.",
       caught: "All caught up", caughtP: "No missed days. Friday and Saturday stay free for rest or catching up.", change: "Change start date or pace", dayRow: n => `Day ${n}`, openDay: "Open this day",
@@ -119,15 +118,14 @@
       shH: "خطتك", pctRead: p => `قريت ${p}%`, sd: "تاريخ البداية", ed: "تاريخ النهاية", catchBtn: "عوّض دلوقتي",
       catchFine: e => `اقرا الأيام اللي فاتتك ورا بعض، زي ما الجنرال هاريسون كان بيعمل في أيام راحته. خطتك لسه هتخلص ${e}.`,
       restCatch: "يوم راحة. زي الجنرال هاريسون بعد المعركة، استغله وعوّض اللي فاتك.",
-      whyL: "ليه الخطة دي", whyH: "جنرال عمره ما اتأخر في القراية",
-      whyStory: ["ويليام هاريسون كان جنرال في الجيش الأمريكي في الحرب العالمية التانية. كان من أول الأمريكان اللي دخلوا بلجيكا، وخد تقريبًا كل وسام شجاعة، واتصاب في المعركة، وده نادر لجنرال. وبعدين قاد مفاوضات الهدنة الطويلة اللي أنهت حرب كوريا.",
-        "وهو عنده 20 سنة، طالب في الكلية الحربية، بدأ عادة فضل عليها طول عمره: العهد القديم مرة في السنة، والعهد الجديد 4 مرات.",
-        "حتى في الحرب، لما المعركة تخلص وياخدوا يومين تلاتة راحة، كان يقعد يعوّض القراية اللي فاتته. ولما الحرب خلصت، كان ماشي على الخطة بالظبط.",
-        "ولما نظره ضعف وهو حوالي 90 سنة، كان قرا العهد القديم حوالي 70 مرة، والعهد الجديد حوالي 280 مرة. وكمان قاد شركة مسيحية للظباط 18 سنة."],
-      whyLessonsH: "حكايته بتعلّمنا حاجتين",
-      whyLessons: [["ممكن.", "قليلين قوي كانوا مشغولين زيه. لو هو قدر يقرا الكلمة كل يوم، إحنا كمان نقدر."], ["الكلمة بتشكّل العقل.", "أقرب الناس ليه قالوا إن بيته وإيمانه وشغله كانوا ماشيين بالكتاب، واستغربوا إزاي كان بيلاقي فيه نور لكل موقف."]],
-      whyPsalm: "كم احببت شريعتك. اليوم كله هي لهجي. وصيتك جعلتني احكم من اعدائي لانها الى الدهر هي لي. اكثر من كل معلّميّ تعقلت لان شهاداتك هي لهجي. اكثر من الشيوخ فطنت لاني حفظت وصاياك.",
-      whyRef: "مزمور \u2066119: 97–100\u2069 (ترجمة فان دايك)", whySrc: "الحكاية بكلامنا، عن كتاب \u2066Disciplines of a Godly Man\u2069 لكنت هيوز.",
+      whyL: "ليه الخطة دي", whyH: "حكاية الجنرال ويليام هاريسون",
+      whySecs: [["", ["ويليام هاريسون كان ظابط في الجيش الأمريكي، وكان أكتر جندي خد أوسمة في الفرقة بتاعته في الحرب العالمية التانية. أيزنهاور نفسه قال إن الفرقة دي كانت أحسن فرقة مشاة في الحرب.", "هاريسون كان أول أمريكي يدخل بلجيكا، وكان ماشي في أول الجيوش. خد تقريبًا كل وسام شجاعة موجود، وكمان اتصاب في المعركة، وده كان نادر جدًا إن جنرال يتصاب.", "ولما قامت حرب كوريا، اختاره الرئيس أيزنهاور عشان يقود المفاوضات الطويلة والمتعبة اللي هتنهي الحرب. اختاره ليه؟ عشان أخلاقه وقدرته إنه يمسك نفسه."]], ["بس الحلو في الحكاية مش هنا", ["الراجل ده، رغم إن حياته كانت مشغولة جدًا، كان راجل بيحب كلمة ربنا.", "وهو عنده ٢٠ سنة، وطالب في الكلية الحربية، بدأ عادة: يقرا العهد القديم مرة كل سنة، والعهد الجديد ٤ مرات كل سنة. وفضل على العادة دي طول عمره.", "حتى في وسط الحرب، كان لما تخلص المعركة وياخدوا يومين تلاتة راحة، يقعد يعوّض اللي فاته. ولما الحرب خلصت، كان ماشي في القراية بالظبط زي ما هو مخطط.", "ولما وصل لسن ٩٠ سنة، ونظره ضعف وماقدرش يكمل، كان قرا العهد القديم ٧٠ مرة، والعهد الجديد ٢٨٠ مرة! عشان كده الناس كانت بتتكلم عن تقواه وحكمته. وربنا استخدمه ١٨ سنة يقود شركة مسيحية للظباط."]]],
+      whyLessonsH: "الحكاية دي بتعلّمنا حاجتين:",
+      whyLessons: [["ممكن:", "حتى لو إنت أكتر واحد مشغول في الدنيا، تقدر تتغذى على كلمة ربنا بانتظام. ماحدش كان مشغول أكتر من هاريسون."], ["الكلمة بتشكّل العقل:", "أقرب الناس ليه قالوا إن كل حاجة في حياته، في البيت وفي الإيمان وفي الشغل، كانت ماشية بكلمة ربنا. والناس كانت مستغربة إزاي يعرف الكتاب المقدس كده، وإزاي يطلّع منه نور لكل موقف في الحياة."]],
+      whyPsalmIn: "وعاش بالظبط زي ما المزمور بيقول:",
+      whyPsalm: "«كم أحببت شريعتك! اليوم كله هي لهجي. وصيتك جعلتني أحكم من أعدائي، لأنها إلى الدهر هي لي. أكثر من كل معلمي تعقلت، لأن شهاداتك هي لهجي. أكثر من الشيوخ فطنت، لأني حفظت وصاياك.»",
+      whyRef: "مزمور ١١٩: ٩٧-١٠٠",
+      whySrc: "المصدر: كتاب ⁦Disciplines of a Godly Man⁩ لكنت هيوز.",
       cqSum: (n, c, d) => `${n === 1 ? "يوم واحد" : n === 2 ? "يومين" : n <= 10 ? n + " أيام" : n + " يوم"} · ${c} أصحاح · حوالي ${d}`, mins: m => `${m} دقيقة`, hrs: (h, m) => `${h === 1 ? "ساعة" : h === 2 ? "ساعتين" : h + " ساعات"}${m ? " و" + m + " دقيقة" : ""}`,
       cqOn: "بتعوّض", cqOf: (a, b) => `يوم ${a} من ${b}`, cqLeft: n => `فاضل ${n}`, cqStop: "وقّف", cqNext: (a, b) => `قريت اليوم ${a}. اللي بعده: اليوم ${b}.`, cqDone: "عوّضت كل اللي فاتك! رجعت على الخطة.",
       caught: "مفيش حاجة فاتتك", caughtP: "مفيش أيام فاتتك. الجمعة والسبت للراحة أو التعويض.", change: "غيّر تاريخ البداية أو السرعة", dayRow: n => `اليوم ${n}`, openDay: "افتح اليوم ده",
@@ -321,12 +319,12 @@
     if (a && a.tagName === "TEXTAREA") return; // redraw after typing (focusout)
     render();
   }
-  // Why this plan: General Harrison's story (our words), his two lessons, and Psalm 119:97–100.
+  // Why this plan: General Harrison's story (Kamel's own text), his two lessons, and Psalm 119:97–100.
   function renderWhy() {
     const tx = t(), url = lang === "ar" ? "https://www.bible.com/bible/13/PSA.119.97-100.AVD" : "https://www.bible.com/bible/116/PSA.119.97-100.NLT";
-    $("why").innerHTML = `<span class="label">${esc(tx.whyL)}</span><div class="panel whyp"><h2>${esc(tx.whyH)}</h2>${tx.whyStory.map(x => `<p>${esc(x)}</p>`).join("")}
+    $("why").innerHTML = `<span class="label">${esc(tx.whyL)}</span><div class="panel whyp"><h2>${esc(tx.whyH)}</h2>${tx.whySecs.map(([h, l]) => `${h ? `<h3>${esc(h)}</h3>` : ""}<ul class="story">${l.map(x => `<li>${esc(x)}</li>`).join("")}</ul>`).join("")}
       <h3>${esc(tx.whyLessonsH)}</h3><ol class="lessons">${tx.whyLessons.map(([h, d]) => `<li><b>${esc(h)}</b> ${esc(d)}</li>`).join("")}</ol>
-      <blockquote><p>${esc(tx.whyPsalm)}</p><a href="${url}" target="_blank" rel="noopener">${esc(tx.whyRef)}</a></blockquote><p class="small src">${esc(tx.whySrc)}</p></div>`;
+      <p>${esc(tx.whyPsalmIn)}</p><blockquote><p>${esc(tx.whyPsalm)}</p><a href="${url}" target="_blank" rel="noopener">${esc(tx.whyRef)}</a></blockquote><p class="small src">${esc(tx.whySrc)}</p></div>`;
   }
   function renderStatic() {
     const tx = t(), k = state.nt, o = state.ot, root = document.documentElement;

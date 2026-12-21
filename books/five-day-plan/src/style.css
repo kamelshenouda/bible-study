@@ -642,6 +642,7 @@ dialog.sheet .toast{position:fixed}
 .whyp p{margin:0 0 12px;max-width:68ch;color:var(--sub)}
 .whyp h3{font:600 17px/1.3 Sora,sans-serif;margin:22px 0 8px}
 [lang="ar"] .whyp h3{font-family:Cairo,sans-serif;font-weight:700}
+.story{margin:0 0 6px;padding-inline-start:20px;max-width:68ch}.story li{margin-bottom:8px;color:var(--sub)}
 .lessons{margin:0 0 18px;padding-inline-start:22px;max-width:68ch}.lessons li{margin-bottom:8px;color:var(--sub)}.lessons b{color:var(--ink);font-weight:600}
 .whyp blockquote{margin:0 0 12px;padding:14px 18px;border-inline-start:3px solid var(--accent);background:var(--field);border-radius:0 6px 6px 0}
 [dir="rtl"] .whyp blockquote{border-radius:6px 0 0 6px}
