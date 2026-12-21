@@ -33,14 +33,17 @@
     <button type="button" data-v="today" data-t="vToday"></button>
   </nav>
 
-  <!-- Today -->
+  <!-- Today: the day strip, the day's chapters to tick, then "My journey" folded away below -->
   <div class="view" id="v-today" hidden>
-    <div id="welcome"></div>
-    <section class="block"><div class="panel today" id="today"></div><div id="catch"></div><div class="stats" id="stats"></div></section>
-    <section class="block" id="jEmpty" hidden></section>
-    <section class="block jgrid"><div class="panel" id="shelves"></div><div class="panel" id="yearRing"></div></section>
-    <section class="block" id="momentsB"><h2 class="sect" data-t="momentsH"></h2><div class="moments" id="moments"></div></section>
-    <section class="block" id="refl"><h2 class="sect" id="journalH"></h2><div class="journal" id="journal"></div><button type="button" class="link" id="showAll" hidden></button></section>
+    <section class="block"><div class="panel trk" id="today"></div></section>
+    <div class="jtog"><button type="button" class="ghost" id="jBtn" aria-expanded="false" aria-controls="journey"></button></div>
+    <div id="journey" hidden>
+      <section class="block"><div class="stats" id="stats"></div></section>
+      <section class="block" id="jEmpty" hidden></section>
+      <section class="block jgrid"><div class="panel" id="shelves"></div><div class="panel" id="yearRing"></div></section>
+      <section class="block" id="momentsB"><h2 class="sect" data-t="momentsH"></h2><div class="moments" id="moments"></div></section>
+      <section class="block" id="refl"><h2 class="sect" id="journalH"></h2><div class="journal" id="journal"></div><button type="button" class="link" id="showAll" hidden></button></section>
+    </div>
   </div>
 
   <!-- Plan: what the plan is, set it up or change it any time, every day -->
@@ -53,6 +56,7 @@
       <button type="button" class="solid cta-main" id="begin"></button>
     </header>
     <div class="kf" id="kf"></div>
+    <section class="block" id="why"></section>
     <section class="block"><span class="label" data-t="weekL"></span><div class="week" id="week"></div>
       <div class="legend"><span class="lg"><span class="sw" style="background:var(--g2)"></span><span id="lgOT"></span></span><span class="lg"><span class="sw" style="background:var(--g3)"></span><span id="lgNT"></span></span></div></section>
     <div id="later"></div>
@@ -66,6 +70,8 @@
   </div>
 
 
+  <!-- Your plan: progress, dates, catch me up, missed days -->
+  <dialog id="sheet" class="sheet" aria-labelledby="shH"></dialog>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <dialog id="gate" aria-labelledby="gateH">
     <h2 id="gateH" data-t="gateH"></h2>

@@ -104,9 +104,9 @@ try {
   step("the title is the settings: 'once' and 'twice' open menus that change the plan (Escape closes), the date opens the Sunday calendar; Begin my plan sits under the intro");
   await laptop.click("#begin");
   expect(await laptop.isVisible("#v-today") && await laptop.isVisible("#tabbar") && !(await laptop.isVisible("#gate")), "Begin opens Today without sign-in");
-  expect((await laptop.locator("#tabbar button").allInnerTexts()).join(",") === "Plan,My journey", "tab order");
-  expect((await laptop.locator("#today .pass .t").nth(1).innerText()) === F.passage(F.ntDay(cur, 2), F.NT, "en"), "today's NT for k=2");
-  expect((await laptop.locator("#today .pass .t").nth(0).innerText()) === F.passage(F.otDay(cur), F.OT, "en"), "today's OT");
+  expect((await laptop.locator("#tabbar button").allInnerTexts()).join(",") === "Plan,Today", "tab order");
+  expect((await laptop.locator("#today .chr .t").nth(1).innerText()) === F.passage(F.ntDay(cur, 2), F.NT, "en"), "today's NT for k=2");
+  expect((await laptop.locator("#today .chr .t").nth(0).innerText()) === F.passage(F.otDay(cur), F.OT, "en"), "today's OT");
   expect(saved() === null, "nothing sent before sign-in");
   step("Begin my plan → Today view with day " + (cur + 1) + " (" + p.kind + "): right OT and NT chapters");
   await laptop.click('#tabbar [data-v="plan"]');
@@ -127,10 +127,10 @@ try {
     dbdOn = true;
     step(`year at a glance: ${bands} book bands; tapping Genesis says "${info.slice(0, 60)}…"; every day shows at first as one row of 52 weeks that scrolls sideways`);
   }
-  step("tabs read Plan · My journey; Plan keeps the intro, key numbers, weekly rhythm, settings and year chart; #plan in the URL");
+  step("tabs read Plan · Today; Plan keeps the intro, key numbers, weekly rhythm, settings and year chart; #plan in the URL");
   await laptop.click("#d-0");
   expect(await laptop.isVisible("#gate") && !(await laptop.isChecked("#d-0")) && saved() === null, "tick opens sign-in box, nothing ticked");
-  await laptop.click("#gateClose"); await laptop.click('#tabbar [data-v="today"]'); await laptop.click("#todayNote");
+  await laptop.click("#gateClose"); await laptop.click('#tabbar [data-v="today"]'); await laptop.click("#reflBtn");
   expect(await laptop.isVisible("#gate"), "writing a reflection opens the sign-in box");
   step("signed out: ticking or writing a reflection asks to sign in first; nothing saved");
   await laptop.click("#gateBtn #gsi"); await waitText(laptop, "sync", "Synced with kamel@example.com");
@@ -144,6 +144,8 @@ try {
   let s = saved();
   expect(s.start === sun && s.nt === 2 && s.on === true && s.days[0].done && s.days[cur].note === "Light in the beginning", "uploaded: " + JSON.stringify(s));
   await laptop.click('#tabbar [data-v="today"]');
+  expect(!(await laptop.isVisible("#journey")) && (await laptop.textContent("#jBtn")).startsWith("My journey"), "My journey is folded under the day");
+  await laptop.click("#jBtn");
   expect((await txt(laptop, "journalH")) === "1 reflection" && await laptop.isVisible("#journal .jr") && (await txt(laptop, "journal")).includes("Light in the beginning"), "My journey shows the note as a card");
   step("tick and reflection saved to the account (plan begun) and shown under Reflections in My journey");
   { // only encouraging numbers: chapters read and books finished. Never "behind".
@@ -186,7 +188,7 @@ try {
 
   await phone.click('#tabbar [data-v="today"]'); await phone.click("#lang"); await phone.click("#theme");
   const order = await phone.evaluate(() => { // Arabic range must read 1 then 3 left-to-right
-    const el = document.querySelector("#today .pass .t"), tn = [...el.childNodes].find(n => n.nodeType === 3), s = tn.textContent;
+    const el = document.querySelector("#today .chr .t"), tn = [...el.childNodes].find(n => n.nodeType === 3), s = tn.textContent;
     const at = ch => { const i = s.indexOf(ch), r = document.createRange(); r.setStart(tn, i); r.setEnd(tn, i + 1); return r.getBoundingClientRect().x; };
     const m = /(\d+)–(\d+)/.exec(s); return m ? at(m[1][0]) < at("–") && at("–") < at(m[2][0]) : null;
   });
@@ -200,7 +202,7 @@ try {
   await laptop.click("#gateClose");
   step("after sign out, a tick asks to sign in again and isn't made");
 
-  // Back after a break: plan began 4 weeks ago, nothing read. Three kind ways back.
+  // Back after a break: plan began 4 weeks ago, nothing read. Your plan → Catch up now walks through the missed days; the end date stays.
   const old = F.iso(F.addDays(now, -now.getDay() - 28)), po = F.position(old, now), due = Math.min(po.idx, 260);
   async function breakDevice(opts) {
     const d = await device(opts || { viewport: { width: 1200, height: 900 }, reducedMotion: "reduce" });
@@ -208,27 +210,29 @@ try {
     await d.reload(); return d;
   }
   const k = await breakDevice();
-  expect(await k.isVisible("#wel") && (await txt(k, "wel")).includes(String(due)) && !/behind/i.test(await k.locator("body").innerText()), "welcome card with " + due);
-  await k.screenshot({ path: shots + "/fd-welcome.png", fullPage: true });
-  await k.click('.choice[data-c="keep"]');
-  expect(!(await k.isVisible("#wel")) && (await k.locator("#today .pass .t").first().innerText()) === F.passage(F.otDay(0), F.OT, "en"), "keep going → day 1 today");
-  expect(await k.locator("#catch").innerText() === "" && (await txt(k, "today")).includes("Day 1 of 260"), "nothing left to catch up");
-  step(`welcome back (${due} waiting): Keep going moves the plan so today is Day 1, nothing marked missed`);
-  const j = await breakDevice();
-  await j.click('.choice[data-c="today"]');
-  expect((await j.locator("#today .pill").first().innerText()) === `Day ${Math.min(po.idx, 259) + 1} of 260` && await j.isVisible("#catch .soft"), "join today");
-  await j.click("#catch [data-view]");
-  expect(await j.isVisible("#v-plan") && await j.locator("#later .crow").count() === due, "read later list");
-  step(`Join today keeps today's reading; the ${due} missed wait in Plan → Read later`);
-  const sp = await breakDevice();
-  await sp.click('.choice[data-c="spread"]');
-  const rows = await sp.locator("#catch .crow").count();
-  expect(rows === (po.kind === "rest" ? 2 : 1) && (await sp.locator("#catch .crow").first().innerText()).includes(F.passage(F.otDay(0), F.OT, "en")), "spread rows " + rows);
-  await sp.reload();
-  expect(!(await sp.isVisible("#wel")), "choice remembered");
-  step(`Spread it out shows ${rows} oldest reading(s) to add today; the welcome isn't shown again`);
+  expect((await k.textContent("#planBtn")) === `${due} missed days` && !/behind/i.test(await k.locator("body").innerText()), "missed pill with " + due);
+  await k.click("#planBtn");
+  const end0 = await k.locator(".shd .e b").innerText();
+  expect(await k.isVisible("#sheet") && await k.locator("#sheet .miss li").count() === due && (await txt(k, "sheet")).includes("Catch up now"), "plan sheet lists the missed days");
+  await k.screenshot({ path: shots + "/fd-plan-sheet.png" });
+  await k.click("#catchMe");
+  expect(!(await k.isVisible("#sheet")) && await k.isVisible(".cqbar") && (await txt(k, "today")).includes("Day 1 of 260") && (await k.locator("#today .chr .t").first().innerText()) === F.passage(F.otDay(0), F.OT, "en"), "catch-up opens day 1");
+  db.delete("five-day-plan:111"); // this device's break plan becomes the account's plan
+  await k.click('#today .chr[data-part="o"]'); expect(await k.isVisible("#gate"), "ticking asks to sign in"); await k.click("#gateBtn #gsi"); await waitText(k, "sync", "Synced");
+  await k.waitForFunction(() => document.querySelector('#today .chr[data-part="o"]').classList.contains("on"));
+  await k.click('#today .chr[data-part="n"]'); await k.waitForTimeout(300);
+  expect((await txt(k, "today")).includes("Day 2 of 260") && (await k.locator(".cqbar").innerText()).includes("day 2 of " + due), "finishing a day moves on to the next missed one");
+  await k.click("#planBtn");
+  expect((await k.locator(".shd .e b").innerText()) === end0 && await k.locator("#sheet .miss li").count() === due - 1, "end date unchanged, one fewer missed");
+  await k.click("#shX"); await k.click("#cqStop");
+  expect(!(await k.isVisible(".cqbar")) && (await txt(k, "today")).includes(`Day ${Math.min(po.idx, 259) + 1} of 260`), "stop goes back to today");
+  await k.click("#planBtn"); await k.click("#shReset");
+  expect((await k.textContent("#shReset")).startsWith("Tap again"), "start over asks for a second tap");
+  await k.click("#shReset"); await k.waitForTimeout(300);
+  expect(!(await k.isVisible("#sheet")) && await k.isVisible("#begin") && saved() === null, "start over from the plan sheet clears the plan");
+  step(`back after a break (${due} missed): Your plan → Catch up now reads them in order (Day 1, then Day 2…); the end date stays; Stop returns to today; Start over (two taps) in the sheet clears it`);
   const ph = await breakDevice({ viewport: { width: 390, height: 844 }, reducedMotion: "reduce", isMobile: true });
-  await ph.screenshot({ path: shots + "/fd-welcome-phone.png", fullPage: true });
+  await ph.screenshot({ path: shots + "/fd-catchup-phone.png", fullPage: true });
 
   await laptop.click("#acct"); await laptop.click("#signin #gsi"); await waitText(laptop, "sync", "Synced");
   if (await laptop.isHidden("#acctPop")) await laptop.click("#acct"); await laptop.click("#reset"); await laptop.click("#reset"); await laptop.waitForTimeout(300);
@@ -259,12 +263,8 @@ try {
     await m.click("#d-4"); await waitText(m, "toast", "A full week. Five for five!");
     expect(await m.locator(".spark").count() >= 40, "bigger burst for a full week");
     await m.click('#tabbar [data-v="today"]');
-    await m.waitForFunction(() => document.getElementById("ringNum").textContent === "5", null, { timeout: 3000 });
-    { // all of week 1 read: streak counts the days in a row up to the last due day
-      const sk = F.streak(Object.fromEntries([0, 1, 2, 3, 4].map(i => [i, { done: true }])), F.position(sun, now));
-      expect((await txt(m, "streak")).startsWith(sk.cur ? sk.cur + "-day streak" : "Start a streak today"), "streak " + await txt(m, "streak") + " want " + sk.cur);
-      step("Today shows the streak: " + (await txt(m, "streak")));
-    }
+    expect(await m.locator("#today .sd.on").count() === 5, "the day strip ticks all five days");
+    if (!(await m.isVisible("#journey"))) await m.click("#jBtn");
     await m.waitForTimeout(1200);
     expect((await m.locator("#stats .v").first().innerText()) === String([0, 1, 2, 3, 4].reduce((a, i) => a + F.otDay(i).length + F.ntDay(i, 4).length, 0)), "chapters count up and settle");
     expect((await txt(m, "moments")).includes("1 week") && await m.locator("#moments .mm:not(.lock) .cf i").count() > 0, "a full week becomes a festive moment");
@@ -274,7 +274,7 @@ try {
       return { btnLeft: b.left - r.left, w: r.width }; });
     expect(pill.btnLeft < pill.w / 3, "Arabic: My journey tab sits on the left");
     await m.screenshot({ path: shots + "/fd-motion-ar.png", clip: { x: 0, y: 60, width: 1200, height: 90 } });
-    step("motion: a tick bursts and cheers (\"Day 4 read.\"), five in a week gets \"Five for five!\", the tab pill slides, the ring counts to 5");
+    step("motion: a tick bursts and cheers (\"Day 4 read.\"), five in a week gets \"Five for five!\", the tab pill slides, the day strip shows five ticks");
     const still = await device({ viewport: { width: 1200, height: 900 }, reducedMotion: "reduce" }, true);
     await waitText(still, "sync", "Synced");
     await still.evaluate(st => localStorage.setItem("five-day-plan-v1", JSON.stringify(st)), { start: sun, nt: 4, on: true, st: Date.now() + 1e9, days: {} });
@@ -294,18 +294,17 @@ try {
     await g.evaluate(st => localStorage.setItem("five-day-plan-v1", JSON.stringify(st)), { start: old, nt: 4, on: true, st: Date.now() + 1e9, days });
     await g.reload(); await waitText(g, "sync", "Synced");
     await g.click('#tabbar [data-v="plan"]'); await g.click("#d-" + (prev - 1)); await waitText(g, "toast", "3 in a row!");
-    await g.click("#d-" + (prev - 2)); await g.click('#tabbar [data-v="today"]');
-    const tx = (await txt(g, "streak")).replace(/\s+/g, " ");
-    expect(tx === "1-day streak Best 3" || tx === "1-day streakBest 3", "after a gap: " + tx);
-    await g.click("#lang"); expect((await txt(g, "streak")).includes("كمّل"), "Arabic streak text");
-    step("a 3rd day in a row cheers \"3 in a row!\"; a gap restarts it and shows Best 3; Arabic reads naturally");
-    await g.screenshot({ path: shots + "/fd-streak-ar.png", clip: { x: 0, y: 140, width: 1200, height: 520 } });
+    await g.click('#tabbar [data-v="today"]'); if (!(await g.isVisible("#journey"))) await g.click("#jBtn");
+    expect(/in a row/i.test(await txt(g, "moments")), "a streak of 3 is a moment");
+    await g.click('#tabbar [data-v="plan"]'); await g.click("#d-" + (prev - 2)); await g.click('#tabbar [data-v="today"]');
+    expect(!/in a row/i.test(await txt(g, "moments")), "a gap ends the streak moment");
+    step("a 3rd day in a row cheers \"3 in a row!\" and shows as a moment; a gap ends it");
   }
 
   { // photos: added on one device, shown on another after sign-in
     const PNG = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAIAAABLbSncAAAAEklEQVR4nGNgYGD4z0AswK4SAFXuAf8EPy+xAAAAAElFTkSuQmCC", "base64");
     const a = await device({ viewport: { width: 1200, height: 900 }, reducedMotion: "reduce" }, true);
-    await waitText(a, "sync", "Synced"); await a.click('#tabbar [data-v="today"]');
+    await waitText(a, "sync", "Synced"); await a.click('#tabbar [data-v="today"]'); await a.click("#reflBtn");
     await a.locator("#phIn").setInputFiles({ name: "p.png", mimeType: "image/png", buffer: PNG });
     await a.waitForFunction(() => document.querySelectorAll("#today .ph img").length === 1 && document.querySelector("#today .ph img").naturalWidth > 0, null, { timeout: 8000 });
     await a.waitForTimeout(1200);
