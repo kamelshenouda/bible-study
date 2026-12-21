@@ -182,15 +182,15 @@ test("photos API: signed in only, small images only, own keys, delete one or all
   assert.equal(db.size, 0);
 });
 
-test("lifetime: years left until 70 or 80, times through each Testament; past it, the next 10 years", () => {
-  assert.deepEqual(F.lifetime(1991, 70, 1, 4, 2026), { age: 35, past: false, years: 35, ot: 35, nt: 140 });
-  assert.deepEqual(F.lifetime(1991, 80, 2, 2, 2026), { age: 35, past: false, years: 45, ot: 90, nt: 90 });
-  assert.deepEqual(F.lifetime(1950, 70, 1, 1, 2026), { age: 76, past: true, years: 10, ot: 10, nt: 10 });
+test("lifetime: years left until 80 or 90, times through each Testament; past it, the next 10 years", () => {
+  assert.deepEqual(F.lifetime(1991, 80, 1, 4, 2026), { age: 35, past: false, years: 45, ot: 45, nt: 180 });
+  assert.deepEqual(F.lifetime(1991, 90, 2, 2, 2026), { age: 35, past: false, years: 55, ot: 110, nt: 110 });
+  assert.deepEqual(F.lifetime(1940, 80, 1, 1, 2026), { age: 86, past: true, years: 10, ot: 10, nt: 10 });
   assert.equal(F.lifetime(undefined, 70, 1, 1, 2026), null);
-  const s = F.cleanState({ start: "2026-12-27", nt: 1, by: 1991, to: 80, days: {} });
-  assert.equal(s.by, 1991); assert.equal(s.to, 80);
+  const s = F.cleanState({ start: "2026-12-27", nt: 1, by: 1991, to: 90, days: {} });
+  assert.equal(s.by, 1991); assert.equal(s.to, 90);
   const bad = F.cleanState({ start: "2026-12-27", nt: 1, by: "x", to: 75, days: {} });
   assert.equal(bad.by, undefined); assert.equal(bad.to, undefined);
-  const m = F.mergeState({ start: "2026-12-27", nt: 1, st: 1, days: {} }, { start: "2026-12-27", nt: 1, st: 2, by: 1980, to: 80, days: {} });
-  assert.equal(m.by, 1980); assert.equal(m.to, 80);
+  const m = F.mergeState({ start: "2026-12-27", nt: 1, st: 1, days: {} }, { start: "2026-12-27", nt: 1, st: 2, by: 1980, to: 90, days: {} });
+  assert.equal(m.by, 1980); assert.equal(m.to, 90);
 });

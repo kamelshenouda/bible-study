@@ -71,8 +71,8 @@
     const on = s.on === true || (s.on === undefined && Object.keys(days).length > 0);
     return { start: s.start, nt: s.nt, ot: OT_OPTS.includes(s.ot) ? s.ot : 1, on, lag: int(s.lag, 5000), mode: MODES.includes(s.mode) ? s.mode : "", ack: int(s.ack, DAYS),
       st: Number.isFinite(s.st) && s.st >= 0 ? s.st : 0, days,
-      // by: birth year (for "how many times until 70 or 80"); to: 70 or 80 (Psalm 90:10).
-      ...(Number.isInteger(s.by) && s.by >= 1900 && s.by <= 2100 ? { by: s.by } : {}), ...(s.to === 80 ? { to: 80 } : {}) };
+      // by: birth year (for "how many times until 80 or 90"); to: 80 (default) or 90.
+      ...(Number.isInteger(s.by) && s.by >= 1900 && s.by <= 2100 ? { by: s.by } : {}), ...(s.to === 90 ? { to: 90 } : {}) };
   }
   // Two copies of one person's plan: newer settings win; each day keeps whichever side changed it last.
   // An untick or a deleted note keeps its time stamp (empty entry), so it isn't undone by the other device.
@@ -128,7 +128,7 @@
   }
   const mdPlain = src => String(src || "").split("\n").map(l => l.replace(/^\s*([-•]|\d+[.)]|>)\s?/, "")).join("\n").replace(/\*\*(.+?)\*\*/g, "$1").replace(/\*(.+?)\*/g, "$1");
 
-  // Until 70 (or 80): years left from this year's age, and times through each Testament at ot / nt a year.
+  // Until 80 (or 90): years left from this year's age, and times through each Testament at ot / nt a year.
   // Past that age: the next 10 years.
   function lifetime(by, to, ot, nt, year) {
     if (!Number.isInteger(by) || by > year) return null;

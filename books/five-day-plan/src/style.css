@@ -769,3 +769,9 @@ dialog.reader #lbox{z-index:10}
 .life.lsm .lnums div{padding:10px 12px}.life.lsm .lnums b{font-size:clamp(26px,7vw,36px)}
 .life.lsm .lverse{margin:10px 0 2px;font-size:13px;line-height:1.45}.life.lsm .lpriv{font-size:12px;line-height:1.4}
 .send .sgo{margin-top:4px}
+.life .lage{display:flex;gap:18px;margin:4px 0 10px}
+.life .lage div{display:flex;align-items:baseline;gap:6px}
+.life .lage b{font:600 24px/1 Sora,sans-serif;color:var(--ink)}
+.life .lage span{font:600 12px Montserrat,sans-serif;color:var(--sub)}
+[lang="ar"] .life .lage b{font-family:Cairo,sans-serif;font-weight:700}[lang="ar"] .life .lage span{font-family:Cairo,sans-serif}
+.life.lsm .lage b{font-size:20px}
