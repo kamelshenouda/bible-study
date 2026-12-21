@@ -775,3 +775,11 @@ dialog.reader #lbox{z-index:10}
 .life .lage span{font:600 12px Montserrat,sans-serif;color:var(--sub)}
 [lang="ar"] .life .lage b{font-family:Cairo,sans-serif;font-weight:700}[lang="ar"] .life .lage span{font-family:Cairo,sans-serif}
 .life.lsm .lage b{font-size:20px}
+/* the "why day after day" card: Hughes's line, then the parts of life the Word shapes */
+.scard .hq{font:600 clamp(26px,6.4vw,42px)/1.25 Sora,sans-serif;color:var(--ink);margin:6px 0 8px;background:linear-gradient(100deg,#7AF5E6,#2EA8F5 55%,#3D6CF2);-webkit-background-clip:text;background-clip:text;color:transparent}
+.scard .cite{font:600 12px/1.4 Montserrat,sans-serif;color:var(--muted);margin:0 0 22px;letter-spacing:.04em}
+.scard .areas{list-style:none;padding:0;margin:0 0 20px;display:flex;flex-wrap:wrap;gap:8px}
+.scard .areas li{font:600 14px/1 Montserrat,sans-serif;padding:10px 14px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
+.scard.on .areas li{animation:rise .5s cubic-bezier(.22,1,.36,1) both;animation-delay:calc(.35s + var(--d) * .12s)}
+[lang="ar"] .scard .hq{font-family:Cairo,sans-serif;font-weight:700;line-height:1.5}
+[lang="ar"] .scard .cite,[lang="ar"] .scard .areas li{font-family:Cairo,sans-serif;font-size:14px}
