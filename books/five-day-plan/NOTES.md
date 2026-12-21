@@ -14,7 +14,7 @@
 - Kamel wants to finish within the year, so catching up never moves the dates. "Catch up now" starts a catch-up session: Today opens the first missed day with a "Catching up · day 1 of 4" bar; finishing a day moves on to the next missed one; "Stop" goes back to today. The session isn't saved (it's one sitting).
 - On rest days (Fri/Sat) with missed readings, Today invites you to catch up, like General Harrison after a battle.
 - The old "Welcome back" box (keep going / join today / spread it out) is gone. Plans that already used `lag` or `mode` keep them; Plan → Read later still lists missed readings.
-- Plan holds "Why this plan": General William K. Harrison's story in our own words (from R. Kent Hughes, Disciplines of a Godly Man; never paste the book), his two lessons, and Psalm 119:97–100 (WEB in English, Van Dyke in Arabic, both public domain).
+- Plan holds "Why this plan": General William Harrison's story exactly as Kamel wrote it himself in EN and AR (21 Dec: he asked for his text word for word; it is his own short telling, not the book's, which is much longer). Credit line: R. Kent Hughes, Disciplines of a Godly Man. Psalm 119:97–100 as he gave it (WEB in English, Van Dyke in Arabic). Never paste the book itself.
 
 ## Journal (third tab)
 - Plan · Today · Journal (`#journal`). Every reflection in full, newest first, grouped by month, with its date, Day N and readings. Search (note text, readings, date) and filter chips: the books you've reflected on most, and "With photos".
