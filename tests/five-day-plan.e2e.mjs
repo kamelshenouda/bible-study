@@ -104,7 +104,7 @@ try {
   step("the title is the settings: 'once' and 'twice' open menus that change the plan (Escape closes), the date opens the Sunday calendar; Begin my plan sits under the intro");
   await laptop.click("#begin");
   expect(await laptop.isVisible("#v-today") && await laptop.isVisible("#tabbar") && !(await laptop.isVisible("#gate")), "Begin opens Today without sign-in");
-  expect((await laptop.locator("#tabbar button").allInnerTexts()).join(",") === "Plan,Today", "tab order");
+  expect((await laptop.locator("#tabbar button").allInnerTexts()).join(",") === "Plan,Today,Journal", "tab order");
   expect((await laptop.locator("#today .chr .t").nth(1).innerText()) === F.passage(F.ntDay(cur, 2), F.NT, "en"), "today's NT for k=2");
   expect((await laptop.locator("#today .chr .t").nth(0).innerText()) === F.passage(F.otDay(cur), F.OT, "en"), "today's OT");
   expect(saved() === null, "nothing sent before sign-in");
@@ -146,7 +146,24 @@ try {
   await laptop.click('#tabbar [data-v="today"]');
   expect(!(await laptop.isVisible("#journey")) && (await laptop.textContent("#jBtn")).startsWith("My journey"), "My journey is folded under the day");
   await laptop.click("#jBtn");
-  expect((await txt(laptop, "journalH")) === "1 reflection" && await laptop.isVisible("#journal .jr") && (await txt(laptop, "journal")).includes("Light in the beginning"), "My journey shows the note as a card");
+  await laptop.click('#tabbar [data-v="journal"]');
+  expect(new URL(laptop.url()).hash === "#journal" && (await txt(laptop, "journalN")) === "1 reflection" && await laptop.isVisible("#journal .ent") && (await txt(laptop, "journal")).includes("Light in the beginning"), "Journal shows the reflection in full");
+  { // search, reader and the text export
+    await laptop.fill("#jq", "nothing like this"); expect(await laptop.locator("#journal .ent").count() === 0, "search filters"); await laptop.fill("#jq", "light");
+    expect(await laptop.locator("#journal .ent").count() === 1, "search finds it");
+    await laptop.click("#journal .ent .eh"); expect(await laptop.isVisible("#reader") && (await laptop.locator("#reader .rtext").innerText()).includes("Light in the beginning") && (await laptop.locator("#reader .rtop .small").innerText()) === "1 of 1", "reader opens it");
+    await laptop.keyboard.press("Escape"); expect(!(await laptop.isVisible("#reader")), "Escape closes the reader");
+    await laptop.click("#expBtn"); await laptop.click('[data-x="txt"]');
+    const [dl] = await Promise.all([laptop.waitForEvent("download"), laptop.click("#exGo")]);
+    const md = (await import("node:fs")).readFileSync(await dl.path(), "utf8");
+    expect(/\.md$/.test(dl.suggestedFilename()) && md.startsWith("# My reflections") && md.includes("Light in the beginning") && md.includes(`Day ${cur + 1}`), "text export: " + md.slice(0, 120));
+    await laptop.click("#expBtn"); await laptop.click('[data-x="pdf"]');
+    const [pop] = await Promise.all([laptop.context().waitForEvent("page"), laptop.click("#exGo")]);
+    await pop.waitForFunction(() => document.querySelector(".cover"), null, { timeout: 8000 });
+    expect((await pop.locator("body").innerText()).includes("Light in the beginning"), "PDF booklet has the reflection"); await pop.close();
+    await laptop.fill("#jq", ""); await laptop.click('#tabbar [data-v="today"]');
+    step("Journal tab: search, a reader one at a time, export as a text file and as a PDF booklet");
+  }
   step("tick and reflection saved to the account (plan begun) and shown under Reflections in My journey");
   { // only encouraging numbers: chapters read and books finished. Never "behind".
     const st = await laptop.locator("#stats .v").allInnerTexts(), want = String(F.otDay(0).length + 2);
@@ -236,7 +253,7 @@ try {
 
   await laptop.click("#acct"); await laptop.click("#signin #gsi"); await waitText(laptop, "sync", "Synced");
   if (await laptop.isHidden("#acctPop")) await laptop.click("#acct"); await laptop.click("#reset"); await laptop.click("#reset"); await laptop.waitForTimeout(300);
-  expect(saved() === null && (await laptop.locator("#journalH").textContent()) === "Your reflections" && await laptop.isVisible("#begin") && !(await laptop.isVisible("#tabbar")), "start over deletes cloud copy");
+  expect(saved() === null && (await laptop.locator("#journalN").textContent()) === "" && await laptop.isVisible("#begin") && !(await laptop.isVisible("#tabbar")), "start over deletes cloud copy");
   step("start over (two taps) clears this device, deletes the synced copy and returns to the first-visit Plan");
 
   { // Motion: ticking celebrates (burst + message), a full week gets a bigger one; the ring counts up.
@@ -270,9 +287,9 @@ try {
     expect((await txt(m, "moments")).includes("1 week") && await m.locator("#moments .mm:not(.lock) .cf i").count() > 0, "a full week becomes a festive moment");
     await m.screenshot({ path: shots + "/fd-motion.png" });
     await m.click("#lang"); await m.waitForTimeout(700);
-    const pill = await m.evaluate(() => { const bar = document.getElementById("tabbar"), b = bar.querySelector('[data-v="today"]').getBoundingClientRect(), r = bar.getBoundingClientRect();
+    const pill = await m.evaluate(() => { const bar = document.getElementById("tabbar"), b = bar.querySelector('[data-v="journal"]').getBoundingClientRect(), r = bar.getBoundingClientRect();
       return { btnLeft: b.left - r.left, w: r.width }; });
-    expect(pill.btnLeft < pill.w / 3, "Arabic: My journey tab sits on the left");
+    expect(pill.btnLeft < pill.w / 3, "Arabic: the Journal tab sits on the left");
     await m.screenshot({ path: shots + "/fd-motion-ar.png", clip: { x: 0, y: 60, width: 1200, height: 90 } });
     step("motion: a tick bursts and cheers (\"Day 4 read.\"), five in a week gets \"Five for five!\", the tab pill slides, the day strip shows five ticks");
     const still = await device({ viewport: { width: 1200, height: 900 }, reducedMotion: "reduce" }, true);

@@ -16,6 +16,11 @@
 - The old "Welcome back" box (keep going / join today / spread it out) is gone. Plans that already used `lag` or `mode` keep them; Plan → Read later still lists missed readings.
 - Plan holds "Why this plan": General William K. Harrison's story in our own words (from R. Kent Hughes, Disciplines of a Godly Man; never paste the book), his two lessons, and Psalm 119:97–100 (WEB in English, Van Dyke in Arabic, both public domain).
 
+## Journal (third tab)
+- Plan · Today · Journal (`#journal`). Every reflection in full, newest first, grouped by month, with its date, Day N and readings. Search (note text, readings, date) and filter chips: the books you've reflected on most, and "With photos".
+- Tap one to open the reader: one reflection at a time, Earlier / Later (buttons, arrow keys, swipe), and Edit, which opens that day on Today.
+- Export: a PDF booklet (a print page opens; Print, then Save to Files or Save as PDF) or a Markdown text file. Choose all, this month, or a date range.
+
 ## Motion
 - Ring and stats count up; a tick bursts and shows a short cheer; five in a week (or the whole plan) gets a bigger burst.
 - Tab pill slides; a view's cards rise in when you switch tabs; today's week dot breathes; only the just-ticked box pops.
