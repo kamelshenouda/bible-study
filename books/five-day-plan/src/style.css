@@ -555,3 +555,99 @@ button.dd:not([disabled]):hover{transform:scale(1.25)}
 [lang="ar"] .wkrow .logmany{font:700 15px Cairo,sans-serif}
 .wkrow .logmany:hover{background:var(--now)}
 .wkrow .small{display:block}
+
+/* ---------- Today: the simple tracker ---------- */
+.trk{padding:18px 0 22px;overflow:hidden}
+.stripw{position:relative;display:flex;align-items:center}
+.strip{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;padding:6px 20px;scrollbar-width:none;flex:1}
+.strip::-webkit-scrollbar{display:none}
+.sd{flex:0 0 72px;height:76px;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border-radius:6px;border:1.5px solid transparent;background:var(--field);color:var(--ink);cursor:pointer;scroll-snap-align:center;font:inherit}
+.sd b{font:600 21px/1 Sora,sans-serif}
+.sd small{font:400 11px/1 Montserrat,sans-serif;color:var(--muted);padding:4px 7px;border-radius:999px;white-space:nowrap}
+[lang="ar"] .sd small{font-family:Cairo,sans-serif;font-size:12px}
+.sd small.me{background:linear-gradient(90deg,#7AF5E6,#2EA8F5,#3D6CF2);color:#0b0b0d;font-weight:600}
+.sd.sel{border-color:var(--ink);background:transparent}
+.sd .tk{position:absolute;top:5px;inset-inline-end:6px;width:15px;height:15px;color:var(--accent)}
+.sd .tk svg,.ck svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.sd .hdot{position:absolute;top:9px;inset-inline-end:9px;width:7px;height:7px;border-radius:50%;background:var(--accent);opacity:.7}
+.snav{display:none;flex:0 0 34px;height:34px;margin:0 6px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:18px;line-height:1;cursor:pointer}
+@media (hover:hover) and (pointer:fine){.snav{display:block}.strip{padding:6px 4px}}
+.thd{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:22px 22px 6px}
+.thd h2{font:600 clamp(24px,6.4vw,32px)/1.1 Sora,sans-serif;margin:0;white-space:nowrap}
+.thd h2 .of{color:var(--muted)}
+[lang="ar"] .thd h2{font-family:Cairo,sans-serif;font-weight:700}
+.tsub{margin:6px 0 0;color:var(--sub)}
+.link.inl{padding:0;font-size:12px}
+.planbtn{display:inline-flex;align-items:center;gap:6px;flex:0 0 auto;background:transparent;color:var(--ink);cursor:pointer;padding:10px 14px}
+.planbtn svg{width:15px;height:15px}
+.planbtn.warn{border-color:var(--accent);color:var(--ink)}
+.chl{list-style:none;margin:0;padding:8px 22px 0}
+.chr{display:flex;align-items:center;gap:16px;width:100%;padding:11px 0;border:0;background:none;color:var(--ink);font:300 20px/1.3 Outfit,sans-serif;text-align:start;cursor:pointer}
+[lang="ar"] .chr{font-family:Cairo,sans-serif;font-weight:400}
+.ck{flex:0 0 30px;width:30px;height:30px;border-radius:50%;border:1.5px solid var(--sub);display:grid;place-items:center;color:#0b0b0d;transition:background .2s,border-color .2s}
+.ck svg{width:18px;height:18px}
+.chr.on .ck,.ck.on{border-color:transparent;background:linear-gradient(135deg,#7AF5E6,#2EA8F5,#3D6CF2)}
+.chr.on .cn{color:var(--sub)}
+.chr.new .ck{animation:pop .45s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{0%{transform:scale(.6)}100%{transform:scale(1)}}
+.chr:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+.tread{display:flex;justify-content:center;padding:22px 22px 4px}
+.readbtn{display:inline-flex;align-items:center;gap:10px;padding:17px 30px;font-size:16px;text-decoration:none}
+.trefl{padding:14px 22px 0}
+.trefl .link{display:inline-flex;align-items:center;gap:8px;padding-top:4px}
+.trefl .label{margin-bottom:8px}
+.jtog{display:flex;justify-content:center;margin:4px 0 8px}
+/* ---------- Your plan sheet ---------- */
+dialog.sheet{border:1px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);padding:18px 0 22px;width:min(460px,calc(100vw - 24px));max-height:min(760px,calc(100dvh - 32px));overflow:auto}
+dialog.sheet::backdrop{background:rgba(0,0,0,.55);backdrop-filter:blur(3px)}
+dialog.sheet[open]{animation:sheetIn .4s cubic-bezier(.22,1,.36,1)}
+@keyframes sheetIn{from{opacity:0;translate:0 24px}to{opacity:1;translate:0 0}}
+@media (max-width:640px){dialog.sheet{margin:auto auto 0;width:100%;max-width:100%;border-radius:16px 16px 0 0;max-height:88dvh;padding-bottom:max(22px,env(safe-area-inset-bottom))}}
+.sh-top{display:flex;align-items:center;justify-content:space-between;padding:0 16px 14px}
+.sh-top h2{margin:0;font-size:18px}
+.shx,.shx-sp{width:38px;height:38px}
+.shx{border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;font-size:14px}
+.shcard{margin:0 14px;padding:18px;border-radius:6px;border:1px solid var(--line);background:var(--panel)}
+.shcard h3{font:600 19px/1.3 Sora,sans-serif;margin:0 0 14px}
+.shcard h3 em{font-style:normal;font-size:14px;color:var(--muted)}
+[lang="ar"] .shcard h3,[lang="ar"] .mh,[lang="ar"] .caught h3{font-family:Cairo,sans-serif;font-weight:700}
+.shd{display:flex;justify-content:space-between;gap:12px}.shd div{display:flex;flex-direction:column}.shd .e{text-align:end}
+.shd b{font-weight:400;font-size:16px}
+.shcard .bar{height:6px;border-radius:999px;margin:16px 0 18px}.shcard .bar i{background:linear-gradient(90deg,#7AF5E6,#2EA8F5,#3D6CF2);border-radius:999px}
+.solid.wide,.ghost.wide{display:block;width:100%;padding:16px;font-size:15px}
+.fine{text-align:center;margin:12px 0 0}
+.mh{font:600 17px/1.3 Sora,sans-serif;margin:22px 22px 0}
+.chl.miss{padding-top:4px}
+.chl.miss li{display:flex;align-items:center;gap:8px}
+.chr.sm{font-size:17px;padding:9px 0;flex:1}
+.mopen{border:0;background:none;color:var(--muted);font:400 12px Montserrat,sans-serif;cursor:pointer;padding:12px 0 12px 8px;white-space:nowrap}
+[lang="ar"] .mopen{font-family:Cairo,sans-serif;font-size:13px}
+.caught{text-align:center;padding:26px 30px 6px}.caught .ck{width:48px;height:48px;margin:0 auto;flex:none}.caught .ck svg{width:26px;height:26px}.caught h3{margin:12px 0 4px;font:600 17px Sora,sans-serif}.caught p{margin:0}
+.shmore{padding:18px 22px 0}
+.grad-b{background:linear-gradient(90deg,#7AF5E6,#2EA8F5,#3D6CF2);color:#0b0b0d}
+dialog.sheet .toast{position:fixed}
+@media (prefers-reduced-motion:reduce){dialog.sheet[open],.chr.new .ck{animation:none}}
+.chr .cn{display:flex;flex-direction:column;gap:2px}
+.chr .cn .label{font-size:10px}
+.cqbar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:16px 22px 0;padding:10px 14px;border-radius:999px;background:var(--now);border:1px solid var(--accent);font:400 13px/1.3 Montserrat,sans-serif;color:var(--ink)}
+[lang="ar"] .cqbar{font-family:Cairo,sans-serif;font-size:14px}
+.cqbar b{color:var(--accent);font-weight:600}
+.cqbox{border-top:1px solid var(--line);padding-top:16px}
+.cqbox>b{display:block;font-weight:400;text-align:center;margin-bottom:12px}
+.restcq{margin:16px 22px 0;padding:14px 16px;border-radius:6px;border:1px solid var(--accent);background:var(--now);display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.restcq p{margin:0;flex:1 1 220px;font-size:15px}
+.restcq .solid{flex:0 0 auto}
+.whyp{padding:24px clamp(20px,4vw,36px)}
+.whyp h2{margin-bottom:14px}
+.whyp p{margin:0 0 12px;max-width:68ch;color:var(--sub)}
+.whyp h3{font:600 17px/1.3 Sora,sans-serif;margin:22px 0 8px}
+[lang="ar"] .whyp h3{font-family:Cairo,sans-serif;font-weight:700}
+.lessons{margin:0 0 18px;padding-inline-start:22px;max-width:68ch}.lessons li{margin-bottom:8px;color:var(--sub)}.lessons b{color:var(--ink);font-weight:600}
+.whyp blockquote{margin:0 0 12px;padding:14px 18px;border-inline-start:3px solid var(--accent);background:var(--field);border-radius:0 6px 6px 0}
+[dir="rtl"] .whyp blockquote{border-radius:6px 0 0 6px}
+.whyp blockquote p{color:var(--ink);font-style:italic;margin-bottom:8px}
+[lang="ar"] .whyp blockquote p{font-style:normal}
+.whyp blockquote a{color:var(--accent);font:600 12px Montserrat,sans-serif;text-decoration:none}
+[lang="ar"] .whyp blockquote a{font-family:Cairo,sans-serif;font-size:13px}
+.whyp .src{margin:0;color:var(--muted)}
+.shmore{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.shmore .reset{color:var(--down)}.shmore .reset.armed{font-weight:700}

@@ -5,17 +5,16 @@
 - Sync: Google sign-in, API `api/five-day-plan.js`, Redis key `five-day-plan:<sub>`. Merge: newer settings win (`st`); each day keeps its latest change (`t`), so unticks and deleted notes aren't undone by another device.
 - Ported from the claude.ai artifact "Five-Day Bible Plan". Progress saved inside that artifact can't move here automatically (different storage).
 
-## Views and getting back on track
-- **Plan** holds the intro, key numbers, weekly rhythm, setup, year chart and every day. Before you begin it is the whole page (with "Begin my plan"); settings never need sign-in.
-- Once begun (`on: true`) tabs appear: **Plan · Today · Journal** (tab bar: top on desktop, bottom on phones; `#plan` / `#journal` in the URL).
-  Plan holds "Your plan" (change start or NT pace any time), Read later, the year chart and every day.
-- Tracking only shows what's done (days, chapters, this week, finish line). No "behind".
-- Missed readings show as a gentle catch-up card; on rest days the oldest two can be ticked there.
-- After 10+ missed, "Welcome back" offers three choices (shown again only if 10 more pile up; `ack`):
-  - Keep going: `lag` shifts the plan later so the first unread reading is today.
-  - Join today: `mode: "today"`, missed readings wait in Plan → Read later.
-  - Spread it out: `mode: "spread"`, one extra reading a day (two on rest days).
-- Changing the start date resets `lag`, `mode` and `ack`. All of these are settings and sync via `st`.
+## Today: the simple tracker (Dec 2026, from Kamel's YouVersion screenshots)
+- Tabs are Plan · Today. Today is a strip of all 260 reading days (day number, date, a tick when read, a dot when half read; today's date is the gradient pill), "Day N of 260", then two rows to tick: the Old Testament reading ("Genesis 40–42") and the New Testament reading, one item each (Kamel preferred ranges over one row per chapter). "Start / Continue reading" opens the next unticked reading on Bible.com (NLT, or AVD in Arabic). The reflection box opens from "Add a reflection" (or shows when the day has one).
+- My journey (chapters and books, bookshelf, year ring, moments, reflections) is folded under "My journey" below the day; open or closed is remembered on the device.
+- The pill by the heading says "4 missed days" (or "Your plan") and opens the plan sheet: % read, start and end dates, progress bar, the missed days (tick a whole day, or open it), and "Catch up now".
+
+## Catching up (Harrison's way)
+- Kamel wants to finish within the year, so catching up never moves the dates. "Catch up now" starts a catch-up session: Today opens the first missed day with a "Catching up · day 1 of 4" bar; finishing a day moves on to the next missed one; "Stop" goes back to today. The session isn't saved (it's one sitting).
+- On rest days (Fri/Sat) with missed readings, Today invites you to catch up, like General Harrison after a battle.
+- The old "Welcome back" box (keep going / join today / spread it out) is gone. Plans that already used `lag` or `mode` keep them; Plan → Read later still lists missed readings.
+- Plan holds "Why this plan": General William K. Harrison's story in our own words (from R. Kent Hughes, Disciplines of a Godly Man; never paste the book), his two lessons, and Psalm 119:97–100 (WEB in English, Van Dyke in Arabic, both public domain).
 
 ## Motion
 - Ring and stats count up; a tick bursts and shows a short cheer; five in a week (or the whole plan) gets a bigger burst.
