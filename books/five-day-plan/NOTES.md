@@ -54,3 +54,4 @@
 - No plan begun (`state.on` false): the page is the story, General Harrison told as 11 tap-through cards (stories style, S3 typography) in Kamel's own words, every line, EN + AR (`story` in the strings). Tap right/left, arrows, swipe, hold to pause; each card waits by word count. The last card, "How about you?", opens the plan.
 - "Set up my plan" pill at the top right for everyone. The plan (setup, key numbers, week, year, every day) is a full panel that grows out of the pill (clip-path) and shrinks back; #plan in the URL, Escape or × closes. Begin my plan → Today.
 - Plan begun: Today · Journal tabs only. The story stays one tap away from the panel ("Read the story", #story).
+- Until 70 or 80 (21 Dec, Kamel chose A1 B1 C2): birth year only (`by` in the plan, synced), 70 or 80 chip (`to`, Psalm 90:10), on the story's last card and in the plan panel. Years left × ot / nt a year (`F.lifetime`); past that age it shows the next 10 years.

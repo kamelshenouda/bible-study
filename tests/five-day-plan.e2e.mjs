@@ -96,6 +96,17 @@ try {
     await laptop.keyboard.press("ArrowLeft"); expect((await txt(laptop, "sCount")) === "1 of 11", "arrow key back");
     for (let i = 0; i < 10; i++) await laptop.click("#sNext");
     expect(await laptop.isVisible("#sGo") && (await txt(laptop, "sGo")) === "Set up my plan", "last card: How about you? → Set up my plan");
+    { // until 70 or 80: birth year on the last card → times through each Testament (default plan: OT once, NT 4 times)
+      const Y = new Date().getFullYear(), by = Y - 35;
+      expect((await laptop.locator(".lsm .lres").innerText()).includes("Type your birth year"), "asks for the birth year");
+      await laptop.fill("#lbyS", String(by));
+      const r = await laptop.locator(".lsm .lnums").innerText();
+      expect(r.includes("35×") && r.includes("140×") && (await laptop.locator(".lsm .lres h3").innerText()) === "Until you're 70", "35 years left: 35× OT, 140× NT " + JSON.stringify(r));
+      await laptop.click('.lsm [data-to="80"]');
+      expect((await laptop.locator(".lsm .lnums").innerText()).includes("180×"), "80 gives 45 years: 180× NT");
+      await laptop.click('.lsm [data-to="70"]');
+      step("until 70 or 80: birth year " + by + " on the last card shows 35× OT and 140× NT until 70, 180× NT until 80");
+    }
     await laptop.click("#sGo");
     expect(await laptop.isVisible("#v-plan") && await laptop.isVisible("#hero") && await laptop.isVisible("#hero #begin") && (await laptop.textContent("#setupL")) === "Set up your plan" && new URL(laptop.url()).hash === "#plan", "the plan panel opens with setup");
     await laptop.keyboard.press("Escape"); expect(!(await laptop.isVisible("#v-plan")) && await laptop.isVisible("#v-story"), "Escape closes the panel back to the story");
@@ -128,6 +139,11 @@ try {
   await laptop.click("#begin");
   expect(await laptop.isVisible("#v-today") && await laptop.isVisible("#tabbar") && !(await laptop.isVisible("#gate")), "Begin opens Today without sign-in");
   expect((await laptop.locator("#tabbar button").allInnerTexts()).join(",") === "Today,Journal", "tab order");
+  await tab(laptop, "plan");
+  { const r = await laptop.locator('.life[data-id="lbyP"] .lnums').innerText(), Y = new Date().getFullYear();
+    expect((await laptop.inputValue("#lbyP")) === String(Y - 35) && r.includes("35×") && r.includes("70×"), "the plan panel keeps the birth year and follows the plan (NT twice → 70×): " + JSON.stringify(r)); }
+  step("the plan panel shows the same count and follows the settings (NT twice → 70× until 70)");
+  await tab(laptop, "today");
   expect((await laptop.locator("#today .chr .t").nth(1).innerText()) === F.passage(F.ntDay(cur, 2), F.NT, "en"), "today's NT for k=2");
   expect((await laptop.locator("#today .chr .t").nth(0).innerText()) === F.passage(F.otDay(cur), F.OT, "en"), "today's OT");
   expect(saved() === null, "nothing sent before sign-in");
