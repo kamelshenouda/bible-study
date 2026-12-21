@@ -45,14 +45,10 @@
       shH: "Your plan", pctRead: p => `${p}% read`, sd: "Start date", ed: "End date", catchBtn: "Catch up now",
       catchFine: e => `Read the days you missed, one after another, the way General Harrison did on his rest days. Your plan still ends on ${e}.`,
       restCatch: "Rest day. Like General Harrison after a battle, use it to make up what you missed.",
-      whyL: "Why this plan", whyH: "The story of General William Harrison",
-      whySecs: [["", ["William Harrison was an officer in the American army, and no soldier in his division won more medals in the Second World War. Eisenhower himself said it was the best infantry division of the war.", "Harrison was the first American to enter Belgium, walking at the front of the armies. He received almost every medal for bravery there is. He was also wounded in battle, which was very rare for a general.", "When the Korean War came, President Eisenhower picked him to lead the long, tiring talks that would end it. Why him? Because of his character and his ability to control himself."]], ["But that's not the best part of the story", ["Busy as his life was, this man loved God's Word.", "At 20, as a student at the military academy, he started a habit: the Old Testament once every year, and the New Testament 4 times every year. He kept it up his whole life.", "Even in the middle of the war, when a battle ended and they got two or three days of rest, he would sit and make up what he had missed. When the war ended, his reading was exactly on plan.", "By 90, when his eyesight had weakened and he couldn't continue, he had read the Old Testament 70 times and the New Testament 280 times! That's why people talked about his godliness and wisdom. God used him for 18 years to lead a Christian fellowship for officers."]]],
-      whyLessonsH: "This story teaches us two things:",
-      whyLessons: [["It's possible:", "Even if you're the busiest person in the world, you can feed on God's Word regularly. Nobody was busier than Harrison."], ["The Word shapes the mind:", "Those closest to him said that everything in his life, at home, in faith and at work, followed God's Word. People were amazed at how well he knew the Bible, and how he drew light from it for every situation."]],
-      whyPsalmIn: "He lived just as the psalm says:",
-      whyPsalm: "“How I love your law! It is my meditation all day. Your commandments make me wiser than my enemies, for your commandments are always with me. I have more understanding than all my teachers, for your testimonies are my meditation. I understand more than the aged, because I have kept your precepts.”",
-      whyRef: "Psalm 119:97–100, World English Bible",
-      whySrc: "Source: R. Kent Hughes, Disciplines of a Godly Man.",
+      whyL: "Why this plan", whyP: "General Harrison's story, the reason behind this plan.", whyRead: "Read the story",
+      story: [[["lab", "Why this plan"], ["h2", "The story of General William Harrison"], ["p", "William Harrison was an officer in the American army, and no soldier in his division won more medals in the Second World War. Eisenhower himself said it was the best infantry division of the war."]], [["pull", "Harrison was the first American to enter Belgium, walking at the front of the armies."], ["p", "He received almost every medal for bravery there is. He was also wounded in battle, which was very rare for a general."]], [["p", "When the Korean War came, President Eisenhower picked him to lead the long, tiring talks that would end it."], ["pull", "Why him? Because of his character and his ability to control himself."]], [["h2", "But that's not the best part of the story"], ["pull", "Busy as his life was, this man loved God's Word."]], [["p", "At 20, as a student at the military academy, he started a habit: the Old Testament **once every year**, and the New Testament **4 times every year**."], ["p", "He kept it up his whole life."]], [["p", "Even in the middle of the war, when a battle ended and they got two or three days of rest,"], ["pull", "he would sit and make up what he had missed."], ["p", "When the war ended, his reading was exactly on plan."]], [["p", "By 90, when his eyesight had weakened and he couldn't continue, he had read the Old Testament **70 times** and the New Testament **280 times**!"], ["p", "That's why people talked about his godliness and wisdom. God used him for 18 years to lead a Christian fellowship for officers."]], [["h3", "This story teaches us two things:"], ["num", "1. It's possible:"], ["p", "Even if you're the busiest person in the world, you can feed on God's Word regularly. Nobody was busier than Harrison."]], [["num", "2. The Word shapes the mind:"], ["p", "Those closest to him said that everything in his life, at home, in faith and at work, followed God's Word. People were amazed at how well he knew the Bible, and how he drew light from it for every situation."]], [["p", "He lived just as the psalm says:"], ["psalm", "“How I love your law! It is my meditation all day. Your commandments make me wiser than my enemies, for your commandments are always with me. I have more understanding than all my teachers, for your testimonies are my meditation. I understand more than the aged, because I have kept your precepts.”"], ["ref", "Psalm 119:97–100, World English Bible"]]],
+      sEndH: "How about you?", sEndP: "How can you read the whole Bible in one year? Five days a week, a few chapters a day.", sEndGo: "Set up my plan", sEndOn: "Back to my plan", sIn: "Already have a plan? Sign in",
+      setupBtn: "Set up my plan", close: "Close", sNext: "Next", sPrev: "Back", sPause: "Hold to pause", sOf: (a, b) => `${a} of ${b}`,
       cqSum: (n, c, d) => `${n === 1 ? "1 day" : n + " days"} · ${c} chapters · about ${d}`, mins: m => `${m} min`, hrs: (h, m) => `${h} h${m ? " " + m + " min" : ""}`,
       cqOn: "Catching up", cqOf: (a, b) => `day ${a} of ${b}`, cqLeft: n => `${n} left`, cqStop: "Stop", cqNext: (a, b) => `Day ${a} read. Next: Day ${b}.`, cqDone: "All caught up! You're back on the plan.",
       caught: "All caught up", caughtP: "No missed days. Friday and Saturday stay free for rest or catching up.", change: "Change start date or pace", dayRow: n => `Day ${n}`, openDay: "Open this day",
@@ -118,14 +114,10 @@
       shH: "خطتك", pctRead: p => `قريت ${p}%`, sd: "تاريخ البداية", ed: "تاريخ النهاية", catchBtn: "عوّض دلوقتي",
       catchFine: e => `اقرا الأيام اللي فاتتك ورا بعض، زي ما الجنرال هاريسون كان بيعمل في أيام راحته. خطتك لسه هتخلص ${e}.`,
       restCatch: "يوم راحة. زي الجنرال هاريسون بعد المعركة، استغله وعوّض اللي فاتك.",
-      whyL: "ليه الخطة دي", whyH: "حكاية الجنرال ويليام هاريسون",
-      whySecs: [["", ["ويليام هاريسون كان ظابط في الجيش الأمريكي، وكان أكتر جندي خد أوسمة في الفرقة بتاعته في الحرب العالمية التانية. أيزنهاور نفسه قال إن الفرقة دي كانت أحسن فرقة مشاة في الحرب.", "هاريسون كان أول أمريكي يدخل بلجيكا، وكان ماشي في أول الجيوش. خد تقريبًا كل وسام شجاعة موجود، وكمان اتصاب في المعركة، وده كان نادر جدًا إن جنرال يتصاب.", "ولما قامت حرب كوريا، اختاره الرئيس أيزنهاور عشان يقود المفاوضات الطويلة والمتعبة اللي هتنهي الحرب. اختاره ليه؟ عشان أخلاقه وقدرته إنه يمسك نفسه."]], ["بس الحلو في الحكاية مش هنا", ["الراجل ده، رغم إن حياته كانت مشغولة جدًا، كان راجل بيحب كلمة ربنا.", "وهو عنده ٢٠ سنة، وطالب في الكلية الحربية، بدأ عادة: يقرا العهد القديم مرة كل سنة، والعهد الجديد ٤ مرات كل سنة. وفضل على العادة دي طول عمره.", "حتى في وسط الحرب، كان لما تخلص المعركة وياخدوا يومين تلاتة راحة، يقعد يعوّض اللي فاته. ولما الحرب خلصت، كان ماشي في القراية بالظبط زي ما هو مخطط.", "ولما وصل لسن ٩٠ سنة، ونظره ضعف وماقدرش يكمل، كان قرا العهد القديم ٧٠ مرة، والعهد الجديد ٢٨٠ مرة! عشان كده الناس كانت بتتكلم عن تقواه وحكمته. وربنا استخدمه ١٨ سنة يقود شركة مسيحية للظباط."]]],
-      whyLessonsH: "الحكاية دي بتعلّمنا حاجتين:",
-      whyLessons: [["ممكن:", "حتى لو إنت أكتر واحد مشغول في الدنيا، تقدر تتغذى على كلمة ربنا بانتظام. ماحدش كان مشغول أكتر من هاريسون."], ["الكلمة بتشكّل العقل:", "أقرب الناس ليه قالوا إن كل حاجة في حياته، في البيت وفي الإيمان وفي الشغل، كانت ماشية بكلمة ربنا. والناس كانت مستغربة إزاي يعرف الكتاب المقدس كده، وإزاي يطلّع منه نور لكل موقف في الحياة."]],
-      whyPsalmIn: "وعاش بالظبط زي ما المزمور بيقول:",
-      whyPsalm: "«كم أحببت شريعتك! اليوم كله هي لهجي. وصيتك جعلتني أحكم من أعدائي، لأنها إلى الدهر هي لي. أكثر من كل معلمي تعقلت، لأن شهاداتك هي لهجي. أكثر من الشيوخ فطنت، لأني حفظت وصاياك.»",
-      whyRef: "مزمور ١١٩: ٩٧-١٠٠",
-      whySrc: "المصدر: كتاب ⁦Disciplines of a Godly Man⁩ لكنت هيوز.",
+      whyL: "ليه الخطة دي", whyP: "حكاية الجنرال هاريسون، وهي السبب ورا الخطة دي.", whyRead: "اقرا الحكاية",
+      story: [[["lab", "ليه الخطة دي"], ["h2", "حكاية الجنرال ويليام هاريسون"], ["p", "ويليام هاريسون كان ظابط في الجيش الأمريكي، وكان أكتر جندي خد أوسمة في الفرقة بتاعته في الحرب العالمية التانية. أيزنهاور نفسه قال إن الفرقة دي كانت أحسن فرقة مشاة في الحرب."]], [["pull", "هاريسون كان أول أمريكي يدخل بلجيكا، وكان ماشي في أول الجيوش."], ["p", "خد تقريبًا كل وسام شجاعة موجود، وكمان اتصاب في المعركة، وده كان نادر جدًا إن جنرال يتصاب."]], [["p", "ولما قامت حرب كوريا، اختاره الرئيس أيزنهاور عشان يقود المفاوضات الطويلة والمتعبة اللي هتنهي الحرب."], ["pull", "اختاره ليه؟ عشان أخلاقه وقدرته إنه يمسك نفسه."]], [["h2", "بس الحلو في الحكاية مش هنا"], ["pull", "الراجل ده، رغم إن حياته كانت مشغولة جدًا، كان راجل بيحب كلمة ربنا."]], [["p", "وهو عنده ٢٠ سنة، وطالب في الكلية الحربية، بدأ عادة: يقرا العهد القديم **مرة كل سنة**، والعهد الجديد **٤ مرات كل سنة**."], ["p", "وفضل على العادة دي طول عمره."]], [["p", "حتى في وسط الحرب، كان لما تخلص المعركة وياخدوا يومين تلاتة راحة،"], ["pull", "يقعد يعوّض اللي فاته."], ["p", "ولما الحرب خلصت، كان ماشي في القراية بالظبط زي ما هو مخطط."]], [["p", "ولما وصل لسن ٩٠ سنة، ونظره ضعف وماقدرش يكمل، كان قرا العهد القديم **٧٠ مرة**، والعهد الجديد **٢٨٠ مرة**!"], ["p", "عشان كده الناس كانت بتتكلم عن تقواه وحكمته. وربنا استخدمه ١٨ سنة يقود شركة مسيحية للظباط."]], [["h3", "الحكاية دي بتعلّمنا حاجتين:"], ["num", "1. ممكن:"], ["p", "حتى لو إنت أكتر واحد مشغول في الدنيا، تقدر تتغذى على كلمة ربنا بانتظام. ماحدش كان مشغول أكتر من هاريسون."]], [["num", "2. الكلمة بتشكّل العقل:"], ["p", "أقرب الناس ليه قالوا إن كل حاجة في حياته، في البيت وفي الإيمان وفي الشغل، كانت ماشية بكلمة ربنا. والناس كانت مستغربة إزاي يعرف الكتاب المقدس كده، وإزاي يطلّع منه نور لكل موقف في الحياة."]], [["p", "وعاش بالظبط زي ما المزمور بيقول:"], ["psalm", "«كم أحببت شريعتك! اليوم كله هي لهجي. وصيتك جعلتني أحكم من أعدائي، لأنها إلى الدهر هي لي. أكثر من كل معلمي تعقلت، لأن شهاداتك هي لهجي. أكثر من الشيوخ فطنت، لأني حفظت وصاياك.»"], ["ref", "مزمور ١١٩: ٩٧-١٠٠"]]],
+      sEndH: "وإنت؟", sEndP: "إزاي تقرا الكتاب المقدس كله في سنة؟ خمس أيام في الأسبوع، كام أصحاح كل يوم.", sEndGo: "جهّز خطتي", sEndOn: "ارجع لخطتي", sIn: "عندك خطة؟ سجّل دخول",
+      setupBtn: "جهّز خطتي", close: "اقفل", sNext: "اللي بعده", sPrev: "اللي قبله", sPause: "دوس واستنى عشان توقّف", sOf: (a, b) => `${a} من ${b}`,
       cqSum: (n, c, d) => `${n === 1 ? "يوم واحد" : n === 2 ? "يومين" : n <= 10 ? n + " أيام" : n + " يوم"} · ${c} أصحاح · حوالي ${d}`, mins: m => `${m} دقيقة`, hrs: (h, m) => `${h === 1 ? "ساعة" : h === 2 ? "ساعتين" : h + " ساعات"}${m ? " و" + m + " دقيقة" : ""}`,
       cqOn: "بتعوّض", cqOf: (a, b) => `يوم ${a} من ${b}`, cqLeft: n => `فاضل ${n}`, cqStop: "وقّف", cqNext: (a, b) => `قريت اليوم ${a}. اللي بعده: اليوم ${b}.`, cqDone: "عوّضت كل اللي فاتك! رجعت على الخطة.",
       caught: "مفيش حاجة فاتتك", caughtP: "مفيش أيام فاتتك. الجمعة والسبت للراحة أو التعويض.", change: "غيّر تاريخ البداية أو السرعة", dayRow: n => `اليوم ${n}`, openDay: "افتح اليوم ده",
@@ -174,7 +166,7 @@
   let state = F.cleanState(store.get(KEY)) || fresh();
   let lang = store.get("five-day-plan-lang") === "ar" ? "ar" : "en";
   let theme = store.get("five-day-plan-theme") === "light" ? "light" : "dark";
-  let view = location.hash === "#plan" ? "plan" : location.hash === "#journal" ? "journal" : "today", flash = "";
+  let view = location.hash === "#journal" ? "journal" : location.hash === "#story" ? "story" : "today", flash = "";
   const drafts = {}, openNotes = new Set();
   const t = () => T[lang];
   const fmt = (d, o) => new Intl.DateTimeFormat(t().locale, o).format(d);
@@ -228,7 +220,7 @@
   }
   function onCredential(resp) {
     token = resp.credential;
-    if (!pending) { view = "today"; history.replaceState(null, "", location.pathname); } // signing in lands on Today
+    if (!pending) { view = "today"; planOpen = false; history.replaceState(null, "", location.pathname); } // signing in lands on Today
     try { const c = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(token.split(".")[1].replace(/-/g, "+").replace(/_/g, "/")), ch => ch.charCodeAt(0)))); who = c.email || ""; whoName = c.given_name || c.name || ""; whoPic = c.picture || ""; } catch (e) { who = whoName = whoPic = ""; }
     pull();
   }
@@ -319,13 +311,69 @@
     if (a && a.tagName === "TEXTAREA") return; // redraw after typing (focusout)
     render();
   }
-  // Why this plan: General Harrison's story (Kamel's own text), his two lessons, and Psalm 119:97–100.
+  // Why this plan: in the plan panel, a door back to the story.
   function renderWhy() {
-    const tx = t(), url = lang === "ar" ? "https://www.bible.com/bible/13/PSA.119.97-100.AVD" : "https://www.bible.com/bible/116/PSA.119.97-100.NLT";
-    $("why").innerHTML = `<span class="label">${esc(tx.whyL)}</span><div class="panel whyp"><h2>${esc(tx.whyH)}</h2>${tx.whySecs.map(([h, l]) => `${h ? `<h3>${esc(h)}</h3>` : ""}<ul class="story">${l.map(x => `<li>${esc(x)}</li>`).join("")}</ul>`).join("")}
-      <h3>${esc(tx.whyLessonsH)}</h3><ol class="lessons">${tx.whyLessons.map(([h, d]) => `<li><b>${esc(h)}</b> ${esc(d)}</li>`).join("")}</ol>
-      <p>${esc(tx.whyPsalmIn)}</p><blockquote><p>${esc(tx.whyPsalm)}</p><a href="${url}" target="_blank" rel="noopener">${esc(tx.whyRef)}</a></blockquote><p class="small src">${esc(tx.whySrc)}</p></div>`;
+    const tx = t();
+    $("why").innerHTML = `<div class="panel whyp"><span class="label">${esc(tx.whyL)}</span><p>${esc(tx.whyP)}</p><button type="button" class="ghost" data-story="1">${esc(tx.whyRead)}</button></div>`;
   }
+  // ---------- the story: General Harrison as tap-through cards (Kamel's own text, word for word) ----------
+  let sIdx = 0, sLang = "", sTimer = null, sLeft = 0, sAt = 0, sDown = 0;
+  const RM = matchMedia("(prefers-reduced-motion: reduce)");
+  const emph = x => esc(x).replace(/\*\*(.+?)\*\*/g, '<b class="em">$1</b>');
+  const psalmUrl = () => lang === "ar" ? "https://www.bible.com/bible/13/PSA.119.97-100.AVD" : "https://www.bible.com/bible/116/PSA.119.97-100.NLT";
+  const block = ([k, x]) => k === "lab" ? `<span class="label">${esc(x)}</span>` : k === "h2" ? `<h2>${esc(x)}</h2>` : k === "h3" ? `<h3>${esc(x)}</h3>`
+    : k === "pull" ? `<p class="pull">${emph(x)}</p>` : k === "num" ? `<span class="snum">${esc(x)}</span>` : k === "psalm" ? `<blockquote><p>${esc(x)}</p>`
+    : k === "ref" ? `<a href="${psalmUrl()}" target="_blank" rel="noopener">${esc(x)}</a></blockquote>` : `<p>${emph(x)}</p>`;
+  const sCards = () => document.querySelectorAll("#cards .scard");
+  function renderStory() {
+    const tx = t(), n = tx.story.length + 1;
+    if (sLang !== lang + state.on) {
+      sLang = lang + state.on;
+      $("sbars").innerHTML = Array.from({ length: n }, () => "<i><b></b></i>").join("");
+      $("cards").innerHTML = tx.story.map(c => `<article class="scard"><div>${c.map(block).join("")}</div></article>`).join("")
+        + `<article class="scard send"><div><h2 class="grad">${esc(tx.sEndH)}</h2><p>${esc(tx.sEndP)}</p><button type="button" class="solid sgo" id="sGo">${esc(state.on ? tx.sEndOn : tx.sEndGo)}</button>${!state.on && GOOGLE_CLIENT_ID && !token ? `<button type="button" class="link sin" id="sIn">${esc(tx.sIn)}</button>` : ""}</div></article>`;
+      $("sPrev").setAttribute("aria-label", tx.sPrev); $("sNext").setAttribute("aria-label", tx.sNext);
+      showCard(Math.min(sIdx, n - 1), true);
+    }
+  }
+  const storyOn = () => !$("v-story").hidden && !planOpen;
+  function showCard(i, quiet) {
+    const cs = sCards(), bars = document.querySelectorAll("#sbars b"), n = cs.length; if (!n) return;
+    sIdx = Math.max(0, Math.min(n - 1, i));
+    cs.forEach((c, k) => { c.classList.toggle("on", k === sIdx); c.setAttribute("aria-hidden", k === sIdx ? "false" : "true"); c.inert = k !== sIdx; });
+    bars.forEach((b, k) => { b.style.transition = "none"; b.style.width = k < sIdx || (k === sIdx && sIdx === n - 1) ? "100%" : "0"; });
+    $("sCount").textContent = t().sOf(sIdx + 1, n);
+    clearTimeout(sTimer); sTimer = null;
+    if (!quiet && cs[sIdx]) { const f = cs[sIdx].querySelector("h2,h3,p"); if (f && document.activeElement && document.activeElement.closest && document.activeElement.closest("#v-story")) {} }
+    if (sIdx < n - 1 && storyOn() && !RM.matches && !document.hidden) requestAnimationFrame(() => requestAnimationFrame(() => runCard(Math.max(5000, cs[sIdx].textContent.trim().split(/\s+/).length * 300 + 2500))));
+  }
+  function runCard(ms) {
+    const b = document.querySelectorAll("#sbars b")[sIdx]; if (!b || !storyOn()) return;
+    sLeft = ms; sAt = performance.now(); b.style.transition = `width ${ms}ms linear`; b.style.width = "100%";
+    clearTimeout(sTimer); sTimer = setTimeout(() => showCard(sIdx + 1), ms);
+  }
+  function pauseCard() {
+    if (!sTimer) return; clearTimeout(sTimer); sTimer = null;
+    const b = document.querySelectorAll("#sbars b")[sIdx]; if (!b) return;
+    const w = getComputedStyle(b).width; b.style.transition = "none"; b.style.width = w; sLeft -= performance.now() - sAt;
+  }
+  const fwd = () => lang === "ar" ? -1 : 1;
+  $("stap").addEventListener("pointerdown", e => { sDown = performance.now(); pauseCard(); });
+  $("stap").addEventListener("pointerup", e => {
+    const held = performance.now() - sDown > 350;
+    if (held) { if (sIdx < sCards().length - 1 && storyOn() && !RM.matches) runCard(Math.max(600, sLeft)); return; }
+    const r = $("stap").getBoundingClientRect(), x = (e.clientX - r.left) / r.width, back = lang === "ar" ? x > .67 : x < .33;
+    showCard(sIdx + (back ? -1 : 1));
+  });
+  $("sPrev").onclick = () => showCard(sIdx - 1); $("sNext").onclick = () => showCard(sIdx + 1);
+  document.addEventListener("keydown", e => {
+    if (!storyOn() || e.target.closest("input,textarea,dialog")) return;
+    if (e.key === "ArrowRight") showCard(sIdx + fwd()); else if (e.key === "ArrowLeft") showCard(sIdx - fwd());
+  });
+  document.addEventListener("visibilitychange", () => { if (document.hidden) pauseCard(); else if (storyOn()) showCard(sIdx, true); });
+  let sx = null;
+  $("stap").addEventListener("touchstart", e => { sx = e.touches[0].clientX; }, { passive: true });
+  $("stap").addEventListener("touchend", e => { if (sx === null) return; const dx = e.changedTouches[0].clientX - sx; sx = null; if (Math.abs(dx) > 50) { e.preventDefault(); showCard(sIdx + (dx < 0 ? fwd() : -fwd())); } });
   function renderStatic() {
     const tx = t(), k = state.nt, o = state.ot, root = document.documentElement;
     root.lang = lang; root.dir = lang === "ar" ? "rtl" : "ltr"; root.dataset.theme = theme;
@@ -348,13 +396,37 @@
     $("setupL").textContent = state.on ? tx.setupOn : tx.setupNew; $("setupP").textContent = state.on ? tx.setupOnP : tx.setupNewP;
     $("begin").hidden = state.on; $("begin").textContent = tx.beginGo;
   }
-  // Plan holds the intro, setup and every day: it is all there is before you begin, then one of Plan · Today · Journal.
+  // Before you begin: the story, with the plan panel behind the top-right pill. After: Today · Journal (the story stays one tap away).
+  let planOpen = location.hash === "#plan";
   function renderViews() {
-    const on = state.on, v = on ? view : "plan";
-    $("tabbar").hidden = !on; $("tabbar").style.setProperty("--i", ["plan", "today", "journal"].indexOf(v));
-    ["today", "plan", "journal"].forEach(n => { $("v-" + n).hidden = n !== v; });
+    const on = state.on, v = !on ? "story" : view;
+    const tabs = on && v !== "story";
+    $("tabbar").hidden = !tabs; $("tabbar").style.setProperty("--i", ["today", "journal"].indexOf(v));
+    ["today", "story", "journal"].forEach(n => { $("v-" + n).hidden = n !== v; });
+    document.body.classList.toggle("storymode", v === "story");
+    $("v-plan").hidden = !planOpen; $("setup").setAttribute("aria-expanded", String(planOpen));
+    $("setup").textContent = t().setupBtn; $("planX").setAttribute("aria-label", t().close); $("planH").textContent = t().setupBtn;
     $("reset").hidden = !on;
     document.querySelectorAll("#tabbar button").forEach(b => b.setAttribute("aria-current", b.dataset.v === v ? "page" : "false"));
+    renderStory();
+    if (v === "story" && !planOpen && !sTimer) showCard(sIdx, true); else if (v !== "story" || planOpen) pauseCard();
+  }
+  // The plan panel grows out of the "Set up my plan" pill and shrinks back into it.
+  const pillClip = () => { const r = $("setup").getBoundingClientRect(); return `inset(${r.top}px ${innerWidth - r.right}px ${innerHeight - r.bottom}px ${r.left}px round 999px)`; };
+  function openPlan() {
+    if (planOpen) return;
+    window.scrollTo(0, 0);
+    planOpen = true; history.replaceState(null, "", "#plan"); render();
+    const p = $("v-plan"); p.scrollTop = 0; p.style.setProperty("--navh", Math.round(document.querySelector("nav").getBoundingClientRect().bottom) + "px");
+    if (!RM.matches && p.animate) p.animate([{ clipPath: pillClip() }, { clipPath: "inset(0px 0px 0px 0px round 0px)" }], { duration: 560, easing: "cubic-bezier(.2,.8,.2,1)" });
+    setTimeout(() => $("planX").focus({ preventScroll: true }), 60);
+  }
+  function closePlan(then) {
+    if (!planOpen) { if (then) then(); return; }
+    const done = () => { planOpen = false; history.replaceState(null, "", view === "journal" && state.on ? "#journal" : view === "story" && state.on ? "#story" : location.pathname); if (then) then(); else render(); $("setup").focus({ preventScroll: true }); };
+    const p = $("v-plan");
+    if (RM.matches || !p.animate) return done();
+    p.animate([{ clipPath: "inset(0px 0px 0px 0px round 0px)" }, { clipPath: pillClip() }], { duration: 420, easing: "cubic-bezier(.4,0,.2,1)", fill: "forwards" }).onfinish = a => { done(); p.getAnimations().forEach(x => x.cancel()); };
   }
   // ---------- photos on reflections (small JPEGs; synced through /api/five-day-plan-photos, or kept on this device) ----------
   const phOf = i => (state.days[i] && state.days[i].ph) || [];
@@ -918,10 +990,19 @@
     const r = e.target.closest(".day"); if (r) { const c = r.querySelector(".chk"); toggle(+c.dataset.i, c); }
   });
   $("weeks").addEventListener("change", e => { if (e.target.matches(".chk")) toggle(+e.target.dataset.i, e.target); });
-  const go = v => { entering = true; view = v; history.replaceState(null, "", v === "today" ? location.pathname : "#" + v); flash = ""; render(); window.scrollTo(0, 0); };
+  const go = v => { entering = true; view = v; if (v === "story") { sIdx = 0; sLang = ""; } history.replaceState(null, "", v === "today" ? location.pathname : "#" + v); flash = ""; render(); window.scrollTo(0, 0); };
+  $("setup").onclick = () => planOpen ? closePlan() : openPlan();
+  $("planX").onclick = () => closePlan();
+  addEventListener("hashchange", () => { if (location.hash === "#plan") openPlan(); else { if (location.hash === "#journal" || location.hash === "#story") view = location.hash.slice(1); if (planOpen) closePlan(); else render(); } });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && planOpen && !e.defaultPrevented && $("cal").hidden && $("otMenu").hidden && $("ntMenu").hidden && $("acctPop").hidden && !document.querySelector("dialog[open]")) closePlan(); }, true);
+  document.addEventListener("click", e => {
+    if (e.target.closest("[data-story]")) { closePlan(() => go("story")); return; }
+    if (e.target.closest("#sGo")) { if (state.on) go("today"); else openPlan(); return; }
+    if (e.target.closest("#sIn")) { $("acct").click(); }
+  });
   $("tabbar").addEventListener("click", e => { const b = e.target.closest("button[data-v]"); if (b) go(b.dataset.v); });
   document.addEventListener("click", e => { const b = e.target.closest("[data-view]"); if (b) go(b.dataset.view); });
-  $("begin").onclick = () => { setSettings({ on: true }); go("today"); };
+  $("begin").onclick = () => { setSettings({ on: true }); closePlan(() => go("today")); };
   $("later").addEventListener("change", e => { if (e.target.matches(".chk")) toggle(+e.target.dataset.i); });
   $("today").addEventListener("click", e => {
     const c = e.target.closest(".chr"); if (c) { tickPart(+c.dataset.i, c.dataset.part, c); return; }
@@ -940,7 +1021,7 @@
     if (e.target.closest("#catchMe")) { cq = missed(); selDay = cq[0]; stripMove = "center"; closeSheet(); if (view !== "today") go("today"); else render(); window.scrollTo({ top: 0, behavior: calm ? "auto" : "smooth" }); return; }
     const c = e.target.closest(".chr[data-day]"); if (c) { const j = +c.dataset.day; toggle(j, c); renderSheet(); return; }
     const o = e.target.closest("[data-open]"); if (o) { selDay = +o.dataset.open; stripMove = "center"; closeSheet(); if (view !== "today") go("today"); else renderToday(); return; }
-    if (e.target.closest("#shPlan")) { closeSheet(); go("plan"); return; }
+    if (e.target.closest("#shPlan")) { closeSheet(); openPlan(); return; }
     if (e.target.closest("#shReset")) { // two taps, like Start over in the Sync box
       if (!shArmed) { shArmed = setTimeout(() => { shArmed = null; renderSheet(); }, 4000); renderSheet(); return; }
       clearTimeout(shArmed); shArmed = null; closeSheet(); startOver(); }
@@ -1048,7 +1129,7 @@
   function startOver() {
     Object.values(state.days).forEach(d => (d.ph || []).forEach(id => { phCache.delete(id); try { localStorage.removeItem(phKey(id)); } catch (e) {} }));
     if (token) phApi("DELETE", { all: "1" }).catch(() => {});
-    state = fresh(); bkSel = null; view = "today"; history.replaceState(null, "", location.pathname); openNotes.clear(); Object.keys(drafts).forEach(k => delete drafts[k]);
+    state = fresh(); bkSel = null; view = "today"; planOpen = false; sIdx = 0; sLang = ""; history.replaceState(null, "", location.pathname); openNotes.clear(); Object.keys(drafts).forEach(k => delete drafts[k]);
     cq = null; selDay = null; reflOpen.clear();
     store.set(KEY, state); push(true); render(); // also deletes the synced copy
   }
