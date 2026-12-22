@@ -40,7 +40,7 @@
       syncBusy: "Syncing…", syncErr: "Couldn’t sync just now. Saved on this device.", syncAgain: "Please sign in again to keep syncing.", signout: "Sign out",
       vToday: "Today", vPlan: "Plan",
       dayN: n => `Day <span class="num">${n}</span> <span class="of">of 260</span>`, missedN: n => n === 1 ? "1 missed day" : `${n} missed days`, planBtn: "Your plan",
-      startRead: "Start reading", contRead: "Continue reading", openBible: "Open in the Bible", newTab: "opens Bible.com in a new tab",
+      startRead: "Start reading", readP: p => `Read ${p}`, contRead: "Continue reading", openBible: "Open in the Bible", newTab: "opens Bible.com in a new tab",
       restSub: d => `Rest day. Next reading ${d}.`, beforeSub: d => `Your plan starts ${d}.`, chRead: "read", chNot: "not read yet",
       shH: "Your plan", pctRead: p => `${p}% read`, sd: "Start date", ed: "End date", catchBtn: "Catch up now",
       catchFine: e => `Read the days you missed, one after another, the way General Harrison did on his rest days. Your plan still ends on ${e}.`,
@@ -112,7 +112,7 @@
       syncBusy: "بيتزامن…", syncErr: "مقدرناش نزامن دلوقتي. محفوظ على الجهاز ده.", syncAgain: "ادخل تاني علشان المزامنة تكمّل.", signout: "اخرج",
       vToday: "النهارده", vPlan: "الخطة",
       dayN: n => `اليوم <span class="num">${n}</span> <span class="of">من 260</span>`, missedN: n => n === 1 ? "يوم واحد فاتك" : n === 2 ? "يومين فاتوك" : n <= 10 ? `${n} أيام فاتتك` : `${n} يوم فاتك`, planBtn: "خطتك",
-      startRead: "ابدأ القراءة", contRead: "كمّل القراءة", openBible: "افتح في الكتاب المقدس", newTab: "بيفتح Bible.com في صفحة جديدة",
+      startRead: "ابدأ القراءة", readP: p => `اقرا ${p}`, contRead: "كمّل القراءة", openBible: "افتح في الكتاب المقدس", newTab: "بيفتح Bible.com في صفحة جديدة",
       restSub: d => `يوم راحة. القراية الجاية ${d}.`, beforeSub: d => `خطتك تبدأ ${d}.`, chRead: "اتقرا", chNot: "لسه ما اتقراش",
       shH: "خطتك", pctRead: p => `قريت ${p}%`, sd: "تاريخ البداية", ed: "تاريخ النهاية", catchBtn: "عوّض دلوقتي",
       catchFine: e => `اقرا الأيام اللي فاتتك ورا بعض، زي ما الجنرال هاريسون كان بيعمل في أيام راحته. خطتك لسه هتخلص ${e}.`,
@@ -615,7 +615,7 @@
         <button type="button" class="pill planbtn${n ? " warn" : ""}" id="planBtn" aria-haspopup="dialog">${n ? esc(tx.missedN(n)) : CAL_ICON + `<span>${esc(tx.planBtn)}</span>`}</button></div>
       ${p.kind === "rest" && n && !cq && i === it ? `<div class="restcq"><p>${esc(tx.restCatch)}</p><button type="button" class="solid grad-b" id="restCq">${esc(tx.catchBtn)}</button></div>` : ""}
       <ul class="chl">${parts.map(([l, , txt]) => { const on = partDone(i, l); return `<li><button type="button" class="chr${on ? " on" : ""}" data-i="${i}" data-part="${l}" role="checkbox" aria-checked="${on}" aria-label="${esc((l === "o" ? tx.ot : tx.nt) + ", " + txt + ": " + (on ? tx.chRead : tx.chNot))}"><span class="ck" aria-hidden="true">${on ? CHECK : ""}</span><span class="cn"><span class="label">${esc(l === "o" ? tx.ot : tx.nt)}</span><span class="t">${esc(txt)}</span></span></button></li>`; }).join("")}</ul>
-      <div class="tread"><a class="solid readbtn" id="readBtn" href="${bibleUrl(go)}" target="_blank" rel="noopener" aria-label="${esc((nx < 0 ? tx.openBible : m ? tx.contRead : tx.startRead) + ": " + gp[2] + " (" + tx.newTab + ")")}">${esc(nx < 0 ? tx.openBible : m ? tx.contRead : tx.startRead)} <span aria-hidden="true">${lang === "ar" ? "←" : "→"}</span></a></div>
+      <div class="tread"><a class="solid readbtn" id="readBtn" href="${bibleUrl(go)}" target="_blank" rel="noopener" aria-label="${esc((nx < 0 ? tx.openBible + ": " + gp[2] : tx.readP(gp[2])) + " (" + tx.newTab + ")")}">${esc(nx < 0 ? tx.openBible : tx.readP(gp[2]))} <span aria-hidden="true">${lang === "ar" ? "←" : "→"}</span></a></div>
       ${note ? `<div class="trefl"><label class="label" for="todayNote">${tx.reflection(i + 1)}</label>${editor(i, "todayNote")}${photoBar(i)}</div>` : `<div class="trefl"><button type="button" class="link" id="reflBtn" data-i="${i}">${PENCIL}<span>${esc(tx.addNote)}</span></button></div>`}`;
     const s = $("strip"), c = s.querySelector(".sd.sel");
     s.scrollLeft = keep;
