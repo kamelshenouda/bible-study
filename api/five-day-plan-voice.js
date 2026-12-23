@@ -12,7 +12,7 @@ import { randomBytes } from "node:crypto";
 import { verifyPerson, redis, readBody } from "./_sync.js";
 import { transcribe, shape, study, addedWords } from "./_voice.js";
 
-export const config = { maxDuration: 120 };
+export const config = { maxDuration: 300 };
 const MAX_AUDIO = 4000000, MAX_TEXT = 40000, MAX_NOTE = 80000, MAX_NOTES = 600; // Vercel accepts bodies up to 4.5 MB
 const PER_DAY = 6, PER_MONTH = 90; // of each step: writing down, reflection, Study Notes
 const ID_RE = /^[a-f0-9]{24}$/;

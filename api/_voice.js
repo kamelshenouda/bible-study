@@ -144,11 +144,17 @@ Keep each corrected line about as long as it was, in the same voice. Good lines 
 
 const fail = (status, message) => Object.assign(new Error(message), { status });
 
-async function call(path, headers, body, token, fetchImpl) {
+// The free credit allows only a few requests a minute (5 for Gemini 2.5 Flash), shared by everyone, and one reflection
+// needs about that many. So a "too many requests" answer is waited out instead of losing the person's notes.
+async function call(path, headers, body, token, fetchImpl, left = 90000) {
   const r = await fetchImpl(GATEWAY + path, { method: "POST", headers: { Authorization: "Bearer " + token, "Content-Type": "application/json", ...headers }, body: JSON.stringify(body) });
   if (r.ok) return r.json();
   // The gateway's own message (never the audio or the words) says what to fix, e.g. credits or a model.
   let why = ""; try { const j = await r.json(); why = String((j.error && j.error.message) || j.error || j.message || "").slice(0, 300); } catch (e) {}
+  if (r.status === 429) {
+    const m = /retry after (\d+)\s*s/i.exec(why), wait = (m ? +m[1] : 10) * 1000 + 500 + Math.random() * 1000;
+    if (wait <= left) { await new Promise(ok => setTimeout(ok, wait)); return call(path, headers, body, token, fetchImpl, left - wait); }
+  }
   throw fail(r.status === 429 ? 429 : r.status === 402 || r.status === 403 ? 402 : 502, why || "HTTP " + r.status);
 }
 

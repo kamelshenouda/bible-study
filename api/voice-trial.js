@@ -4,7 +4,7 @@
 import { readBody } from "./_sync.js";
 import { transcribe, shape, study, addedWords } from "./_voice.js";
 
-export const config = { maxDuration: 120 };
+export const config = { maxDuration: 300 };
 const MAX_AUDIO = 4000000, MAX_TEXT = 40000; // Vercel accepts bodies up to 4.5 MB: about 12 minutes of 32 kbps MP3
 
 // GET runs every step on a fixed computer-voice sentence, to prove the service works before Kamel records.

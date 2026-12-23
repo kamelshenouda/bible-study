@@ -5,11 +5,11 @@
     en: { rec: "Record", stop: "Stop", file: "Voice memo", make: "Make my notes", again: "Update my notes", retry: "Try again", study: "Write Study Notes",
       hint: "Speak or write, in Arabic, English or both. When you stop recording, your notes start by themselves.", ai: "To make notes, your words go to an AI service that does not train on them.", priv: "Privacy", recOn: "Listening. Tap Stop when you're done.", prep: "Preparing your recording…", hear: "Writing down what you said…", shape: "Making your notes and checking them against your words…", studying: "Writing your Study Notes, then checking them. A minute or two…",
       raw: "My own words", refl: "My reflection", notes: "Study Notes", unchecked: "The second check didn't run this time, so read it once yourself.", foot: "Study Notes open up your ideas, so not every word here is yours. Weigh them against Scripture.", added: "Words here that weren't in yours:", changed: "You changed your words after these notes were made.", day: n => `Open Day ${n}`,
-      eMic: "The microphone is blocked. Allow it in your browser settings, or use a voice memo.", eNone: "I couldn't hear any speech in that recording.", eLong: "That recording is longer than 10 minutes. Please try a shorter one.", eRead: "This audio file couldn't be opened.", ePay: "This month's free AI credit has run out. Your words are saved, so you can make the notes later.", eLimit: "That's today's limit for making notes. Your words are saved, so you can go on tomorrow.", eFull: "This day's box is full, so the end of the recording didn't fit.", eNet: "That didn't go through. Your words are still here.", eStudy: "The Study Notes didn't come through. Your reflection is saved." },
+      eMic: "The microphone is blocked. Allow it in your browser settings, or use a voice memo.", eNone: "I couldn't hear any speech in that recording.", eLong: "That recording is longer than 10 minutes. Please try a shorter one.", eRead: "This audio file couldn't be opened.", ePay: "This month's free AI credit has run out. Your words are saved, so you can make the notes later.", eBusy: "Many people are making notes right now. Your words are saved. Try again in a minute.", eLimit: "That's today's limit for making notes. Your words are saved, so you can go on tomorrow.", eFull: "This day's box is full, so the end of the recording didn't fit.", eNet: "That didn't go through. Your words are still here.", eStudy: "The Study Notes didn't come through. Your reflection is saved." },
     ar: { rec: "سجّل", stop: "وقّف", file: "تسجيل من عندك", make: "اعمل ملاحظاتي", again: "حدّث ملاحظاتي", retry: "جرّب تاني", study: "اكتب الـ Study Notes",
       hint: "اتكلم أو اكتب، بالعربي أو الإنجليزي أو الاتنين. لما توقّف التسجيل، ملاحظاتك بتبدأ لوحدها.", ai: "علشان الملاحظات تتعمل، كلامك بيروح لخدمة ذكاء اصطناعي مش بتتدرب عليه.", priv: "الخصوصية", recOn: "سامعك. دوس وقّف لما تخلص.", prep: "بنجهّز التسجيل…", hear: "بنكتب اللي قلته…", shape: "بنرتّب ملاحظاتك ونراجعها على كلامك…", studying: "بنكتب الـ Study Notes ونراجعها. دقيقة أو اتنين…",
       raw: "كلامي زي ما هو", refl: "تأملي", notes: "Study Notes", unchecked: "المراجعة التانية ما اشتغلتش المرة دي، فاقراه مرة بنفسك.", foot: "الـ Study Notes بتوسّع أفكارك، فمش كل كلمة هنا كلامك. راجعها على الكتاب المقدس.", added: "كلمات هنا ماكانتش في كلامك:", changed: "غيّرت كلامك بعد ما الملاحظات دي اتعملت.", day: n => `افتح يوم ${n}`,
-      eMic: "المايك مقفول. اسمح بيه من إعدادات المتصفح، أو استخدم تسجيل من عندك.", eNone: "ماسمعتش كلام في التسجيل ده.", eLong: "التسجيل أطول من 10 دقايق. جرّب واحد أقصر.", eRead: "ملف الصوت ده ما اتفتحش.", ePay: "الرصيد المجاني للشهر ده خلص. كلامك محفوظ، وتقدر تعمل الملاحظات بعدين.", eLimit: "وصلت لحد النهارده في عمل الملاحظات. كلامك محفوظ، وتقدر تكمّل بكرة.", eFull: "مربع اليوم ده اتملى، فآخر التسجيل ما دخلش.", eNet: "ما وصلش. كلامك لسه هنا.", eStudy: "الـ Study Notes ما وصلتش. تأملك محفوظ." } };
+      eMic: "المايك مقفول. اسمح بيه من إعدادات المتصفح، أو استخدم تسجيل من عندك.", eNone: "ماسمعتش كلام في التسجيل ده.", eLong: "التسجيل أطول من 10 دقايق. جرّب واحد أقصر.", eRead: "ملف الصوت ده ما اتفتحش.", ePay: "الرصيد المجاني للشهر ده خلص. كلامك محفوظ، وتقدر تعمل الملاحظات بعدين.", eBusy: "ناس كتير بتعمل ملاحظات دلوقتي. كلامك محفوظ. جرّب تاني بعد دقيقة.", eLimit: "وصلت لحد النهارده في عمل الملاحظات. كلامك محفوظ، وتقدر تكمّل بكرة.", eFull: "مربع اليوم ده اتملى، فآخر التسجيل ما دخلش.", eNet: "ما وصلش. كلامك لسه هنا.", eStudy: "الـ Study Notes ما وصلتش. تأملك محفوظ." } };
   // Labels inside the notes follow the language of the reflection, not the page's.
   const NL = { en: { sawIn: "What I saw in", saw: "What I saw", me: "For me", principle: "Kingdom Principle", apply: "In my life:", connect: n => `Connected to Day ${n}`, live: "Lord, help me live this out", question: "A question to think about" },
     ar: { sawIn: "اللي شفته في", saw: "اللي شفته", me: "ليا أنا", principle: "مبدأ الملكوت (Kingdom Principle)", apply: "تطبيقه على حياتي:", connect: n => `مرتبط بتأمل يوم ${n}`, live: "يارب ساعدني أعيش الكلام ده", question: "سؤال أفكر فيه" } };
@@ -43,7 +43,7 @@
     const j = await r.json().catch(() => ({}));
     if (r.ok) return j;
     if (r.status === 401) { token = null; syncMsg = "syncAgain"; renderSync(); }
-    throw Object.assign(new Error(j.error || "HTTP " + r.status), { status: r.status, say: r.status === 402 ? "ePay" : j.error === "daily limit" ? "eLimit" : r.status === 422 ? "eNone" : r.status === 413 ? "eLong" : "eNet" });
+    throw Object.assign(new Error(j.error || "HTTP " + r.status), { status: r.status, say: r.status === 402 ? "ePay" : j.error === "daily limit" ? "eLimit" : r.status === 429 ? "eBusy" : r.status === 422 ? "eNone" : r.status === 413 ? "eLong" : "eNet" });
   });
   // Notes made on another device: fetched once, kept on this one.
   async function loadNotes(days) {
@@ -175,7 +175,7 @@
       if (shownDay() === i) renderToday();
       if (all.length > F.NOTE_MAX) toast(vt().eFull);
       vMake(i);
-    } catch (e) { if (gen === vGen) job(i, { err: e.say || "eRead", mp3: ["eNet", "ePay", "eLimit"].includes(e.say) ? (mp3 ? { mp3 } : { blob: blob.blob || blob }) : null }); }
+    } catch (e) { if (gen === vGen) job(i, { err: e.say || "eRead", mp3: ["eNet", "ePay", "eLimit", "eBusy"].includes(e.say) ? (mp3 ? { mp3 } : { blob: blob.blob || blob }) : null }); }
   }
   const vPatch = (i, p) => { state.days[i] = { ...(state.days[i] || { done: false, note: "" }), ...p, t: Date.now() }; state = F.cleanState(state); save(); };
   // Saves the note, points the day at it, then removes the one it replaces.
@@ -206,7 +206,7 @@
       const study = await vApi("POST", null, { study: { transcript, saw: n.saw, chapters: n.chapters, others } }); if (gen !== vGen) return;
       if (!await vnSave(i, { ...n, study }, gen)) return;
       job(i); vnShow(i);
-    } catch (e) { if (gen === vGen) job(i, { err: ["ePay", "eLimit"].includes(e.say) ? e.say : "eStudy", study: true }); }
+    } catch (e) { if (gen === vGen) job(i, { err: ["ePay", "eLimit", "eBusy"].includes(e.say) ? e.say : "eStudy", study: true }); }
   }
   // Never redraw the writing box while they type in it.
   const vnShow = i => { if (shownDay() === i) renderNotes(); if (view === "journal") renderJournal(); };

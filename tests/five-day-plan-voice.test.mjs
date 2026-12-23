@@ -37,6 +37,14 @@ test("everyone signed in may use it, within limits; only Kamel's verified accoun
   assert.equal((await m.run(m.h, "POST", "kamel", { transcript: "x" })).status, 200);
 });
 
+test("too many requests a minute is waited out, not lost; a wait that is too long is said", async () => {
+  let n = 0; const flaky = async (url, o) => url.includes("ai-gateway") && n++ === 0 ? { ok: false, status: 429, json: async () => ({ error: "Rate limit exceeded. Retry after 0s." }) } : w.f(url, o);
+  const w = world(b => b.messages[0].content.startsWith("You turn") ? { title: "t", saw: ["x"], me: [] } : []);
+  assert.equal((await w.run(makeHandler(flaky, {}), "POST", "guest", { transcript: "x" })).status, 200);
+  const long = async (url, o) => url.includes("ai-gateway") ? { ok: false, status: 429, json: async () => ({ error: "Retry after 600s." }) } : w.f(url, o);
+  assert.equal((await w.run(makeHandler(long, {}), "POST", "guest", { transcript: "x" })).status, 429);
+});
+
 test("Study Notes assume nothing about anyone but Kamel", async () => {
   const count = (text, pairs) => pairs.forEach(([a]) => assert.equal(text.split(a).length, 2, a));
   count(STUDY_RULES, FOR_ANYONE.rules); count(STUDY_CHECK_RULES, FOR_ANYONE.check); for (const l of ["ar", "en"]) count(STUDY_LANG[l], FOR_ANYONE.lang[l]);
