@@ -60,9 +60,11 @@ node tools/check-quotes.mjs     # commentary headings and quotes match the books
 python3 tests/smoke.py          # needs: pip install playwright && playwright install chromium
 node --test tests/*.test.mjs                # reading plan logic + sync API (fakes for Google/Redis)
 PUBLIC_GOOGLE_CLIENT_ID=ours.apps.googleusercontent.com node tools/build.mjs five-day-plan && NODE_PATH=$(npm root -g) node tests/five-day-plan.e2e.mjs
+NODE_PATH=$(npm root -g) node tests/five-day-plan-voice.e2e.mjs desktop   # same build; also run with: mobile
 ```
 
 - Pages can read public build-time settings: `"%ENV:PUBLIC_NAME%"` in a page becomes that env var as a JSON string. Only `PUBLIC_*` names, never secrets.
+- Making notes from a reflection (/five-day-plan/) needs `REFLECTION_EMAILS` in Vercel: the Google emails allowed to use it. Without it nobody sees it.
 - /reading-plan/ was retired; it redirects to /five-day-plan/ (vercel.json).
 - The Five-Day plan's sync (/five-day-plan/) needs Vercel env vars `PUBLIC_GOOGLE_CLIENT_ID` and Upstash Redis (`KV_REST_API_URL`, `KV_REST_API_TOKEN`); without them the page works on each device only. See `books/five-day-plan/NOTES.md`.
 

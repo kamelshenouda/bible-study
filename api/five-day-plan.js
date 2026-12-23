@@ -2,5 +2,5 @@
 import Five from "../books/five-day-plan/src/fiveday.cjs";
 import { makeSyncHandler } from "./_sync.js";
 
-export const makeHandler = fetchImpl => makeSyncHandler({ prefix: "five-day-plan", clean: Five.cleanState, maxBytes: 400000 }, fetchImpl);
+export const makeHandler = fetchImpl => makeSyncHandler({ prefix: "five-day-plan", clean: Five.cleanState, maxBytes: 3500000 }, fetchImpl);
 export default makeHandler();

@@ -220,7 +220,7 @@
       state = merged; store.set(KEY, state);
       if (JSON.stringify(merged) !== JSON.stringify(F.cleanState(cloud))) push();
       syncMsg = "syncIn";
-      setTimeout(afterSignIn);
+      setTimeout(afterSignIn); voiceCheck();
       changed ? scheduleRender() : renderSync();
     } catch (e) { if (syncMsg !== "syncAgain") syncMsg = "syncErr"; renderSync(); }
   }
@@ -300,12 +300,12 @@
   // Tick one Testament's reading; both ticked makes the day read.
   function setPart(i, l, on) {
     const d = state.days[i] || {}, o = l === "o" ? on : partDone(i, "o"), n = l === "n" ? on : partDone(i, "n");
-    state.days[i] = { done: o && n, note: d.note || "", t: Date.now(), ...(o && !n ? { o: true } : {}), ...(n && !o ? { n: true } : {}), ...(d.ph ? { ph: d.ph } : {}) };
+    state.days[i] = { done: o && n, note: d.note || "", t: Date.now(), ...(o && !n ? { o: true } : {}), ...(n && !o ? { n: true } : {}), ...(d.ph ? { ph: d.ph } : {}), ...(d.sn ? { sn: d.sn } : {}) };
     state = F.cleanState(state); save();
   }
   function setDay(i, done, note, soon) {
-    const ph = state.days[i] && state.days[i].ph;
-    state.days[i] = { done, note, t: Date.now(), ...(ph ? { ph } : {}) };
+    const { ph, sn } = state.days[i] || {};
+    state.days[i] = { done, note, t: Date.now(), ...(ph ? { ph } : {}), ...(sn ? { sn } : {}) };
     state = F.cleanState(state);
     save(soon);
   }
@@ -582,6 +582,7 @@
     $("yearRing").innerHTML = `<span class="label">${tx.yearRing}</span>${ill("", sun, tx.zYearH(fmtLong(dateOf(0))), tx.zYearP)}`;
     $("moments").innerHTML = `<div class="panel zcard">${ill("", star, tx.zMomH, tx.zMomP)}</div>`;
   }
+/*@voice*/
   let selDay = null, stripMove = "center", reflOpen = new Set();
   const half = j => !isDone(j) && (partDone(j, "o") || partDone(j, "n"));
   // Catching up: the missed days, read one after another (the end date never moves). Not saved: it's one sitting.
@@ -603,7 +604,8 @@
       : p.kind === "read" ? esc(fmtLong(new Date())) : p.kind === "rest" ? esc(tx.restSub(fmtLong(dateOf(i)))) : esc(tx.beforeSub(fmtLong(dateOf(0))));
     const nx = parts.findIndex(([l]) => !partDone(i, l)), gp = parts[nx < 0 ? 0 : nx], go = { l: gp[0], b: gp[1][0], c: gp[1][1] };
     const cqi = cq ? cq.indexOf(i) : -1;
-    const note = noteOf(i).trim() || reflOpen.has(i) || phOf(i).length;
+    if (vRec && (vRec.i !== i || view !== "today")) vStop(); // leaving the day ends its recording, and its notes start
+    const note = voiceOK || noteOf(i).trim() || reflOpen.has(i) || phOf(i).length || snOf(i);
     const prev = lang === "ar" ? "›" : "‹", next = lang === "ar" ? "‹" : "›";
     el.innerHTML = `<div class="stripw"><button type="button" class="snav" data-s="-1" aria-label="${esc(tx.wPrev)}">${prev}</button><div class="strip" id="strip">${strip}</div><button type="button" class="snav" data-s="1" aria-label="${esc(tx.wNext)}">${next}</button></div>
       ${cq ? `<div class="cqbar"><span><b>${esc(tx.cqOn)}</b> · ${esc(cqi >= 0 ? tx.cqOf(cqi + 1, cq.length) : tx.cqLeft(cq.filter(j => !isDone(j)).length))}</span><button type="button" class="link inl" id="cqStop">${esc(tx.cqStop)}</button></div>` : ""}
@@ -612,7 +614,7 @@
       ${p.kind === "rest" && n && !cq && i === it ? `<div class="restcq"><p>${esc(tx.restCatch)}</p><button type="button" class="solid grad-b" id="restCq">${esc(tx.catchBtn)}</button></div>` : ""}
       <ul class="chl">${parts.map(([l, , txt]) => { const on = partDone(i, l); return `<li><button type="button" class="chr${on ? " on" : ""}" data-i="${i}" data-part="${l}" role="checkbox" aria-checked="${on}" aria-label="${esc((l === "o" ? tx.ot : tx.nt) + ", " + txt + ": " + (on ? tx.chRead : tx.chNot))}"><span class="ck" aria-hidden="true">${on ? CHECK : ""}</span><span class="cn"><span class="label">${esc(l === "o" ? tx.ot : tx.nt)}</span><span class="t">${esc(txt)}</span></span></button></li>`; }).join("")}</ul>
       <div class="tread"><a class="solid readbtn" id="readBtn" href="${bibleUrl(go)}" target="_blank" rel="noopener" aria-label="${esc((nx < 0 ? tx.openBible + ": " + gp[2] : tx.readP(gp[2])) + " (" + tx.newTab + ")")}">${esc(nx < 0 ? tx.openBible : tx.readP(gp[2]))} <span aria-hidden="true">${lang === "ar" ? "←" : "→"}</span></a></div>
-      ${note ? `<div class="trefl"><label class="label" for="todayNote">${tx.reflection(i + 1)}</label>${editor(i, "todayNote")}${photoBar(i)}</div>` : `<div class="trefl"><button type="button" class="link" id="reflBtn" data-i="${i}">${PENCIL}<span>${esc(tx.addNote)}</span></button></div>`}`;
+      ${note ? `<div class="trefl"><label class="label" for="todayNote">${tx.reflection(i + 1)}</label>${editor(i, "todayNote")}${voiceHtml(i)}${photoBar(i)}${notesBox(i)}</div>` : `<div class="trefl"><button type="button" class="link" id="reflBtn" data-i="${i}">${PENCIL}<span>${esc(tx.addNote)}</span></button></div>`}`;
     const s = $("strip"), c = s.querySelector(".sd.sel");
     s.scrollLeft = keep;
     if (stripMove && c) { const r = c.getBoundingClientRect(), b = s.getBoundingClientRect(); s.scrollBy({ left: r.left + r.width / 2 - (b.left + b.width / 2), behavior: stripMove === "smooth" && !calm ? "smooth" : "auto" }); }
@@ -791,9 +793,9 @@
   // Reflections as cards: newest first, a strip in the day's book colours, tap to read all of one.
   // ---------- Journal: every reflection in full, by month; search and filters; a reader; export ----------
   let jq = "", jf = "all"; // filter: "all", "ph" (with photos) or a book, "o:0" / "n:3"
-  const jIds = () => Object.keys(state.days).map(Number).filter(i => noteOf(i).trim() || phOf(i).length).sort((a, b) => b - a);
+  const jIds = () => Object.keys(state.days).map(Number).filter(i => noteOf(i).trim() || phOf(i).length || vnOf(i)).sort((a, b) => b - a);
   const jBooks = i => [["o", F.otDay(i, state.ot)], ["n", F.ntDay(i, state.nt)]].flatMap(([l, chs]) => [...new Set(chs.map(c => c[0]))].map(b => l + ":" + b));
-  const jText = i => (F.mdPlain(noteOf(i)) + " " + otP(i) + " " + ntP(i) + " " + fmtLong(dateOf(i))).toLowerCase();
+  const jText = i => (F.mdPlain(noteOf(i)) + " " + vnText(i) + " " + otP(i) + " " + ntP(i) + " " + fmtLong(dateOf(i))).toLowerCase();
   const jMatch = i => (jf === "all" || (jf === "ph" ? phOf(i).length > 0 : jBooks(i).includes(jf))) && (!jq.trim() || jText(i).includes(jq.trim().toLowerCase()));
   const DL = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>';
   function renderJournal() {
@@ -816,7 +818,7 @@
     ids.forEach(i => { const d = dateOf(i), m = fmt(d, { month: "long", year: "numeric" });
       if (m !== mon) { h += `<h3 class="mon">${esc(m)}</h3>`; mon = m; }
       h += `<article class="ent" data-r="${i}"><button type="button" class="eh" data-r="${i}" aria-label="${esc(tx.rOpen + ": " + fmtLong(d))}"><b>${esc(fmt(d, { weekday: "short", day: "numeric", month: "short" }))}</b><span class="small">${esc(tx.dayRow(i + 1))}</span></button>
-        <span class="ep">${esc(otP(i))} · ${esc(ntP(i))}</span>${noteOf(i).trim() ? `<div class="et md" dir="auto">${F.mdToHtml(noteOf(i))}</div>` : ""}${phOf(i).length ? `<div class="phs jph">${thumbs(i, false, 4)}</div>` : ""}</article>`; });
+        <span class="ep">${esc(otP(i))} · ${esc(ntP(i))}</span>${listHtml(i)}${phOf(i).length ? `<div class="phs jph">${thumbs(i, false, 4)}</div>` : ""}</article>`; });
     $("journal").innerHTML = h;
     hydratePhotos();
   }
@@ -825,12 +827,12 @@
   function openReader(i) { rIds = jIds().filter(jMatch); if (!rIds.includes(i)) rIds = jIds(); rAt = rIds.indexOf(i); const d = $("reader"); if (!d.open) d.showModal(); renderReader(); }
   function renderReader() {
     const tx = t(), d = $("reader"); if (!d.open) return;
-    rIds = rIds.filter(i => noteOf(i).trim() || phOf(i).length); rAt = Math.min(rAt, rIds.length - 1);
+    rIds = rIds.filter(i => noteOf(i).trim() || phOf(i).length || vnOf(i)); rAt = Math.min(rAt, rIds.length - 1);
     const i = rIds[rAt]; if (i === undefined) { d.close(); return; }
     const prev = lang === "ar" ? "›" : "‹", next = lang === "ar" ? "‹" : "›";
     d.setAttribute("aria-label", tx.journalL);
     d.innerHTML = `<div class="rtop"><button type="button" class="shx" id="rX" aria-label="${esc(tx.close)}">✕</button><span class="small" role="status">${esc(tx.rOf(rAt + 1, rIds.length))}</span><button type="button" class="ghost" id="rEdit" data-i="${i}">${esc(tx.rEdit)}</button></div>
-      <article class="rbody"><span class="label">${esc(fmtLong(dateOf(i)))} · ${esc(tx.dayRow(i + 1))}</span><h2 class="grad">${esc(otP(i))} · ${esc(ntP(i))}</h2>${noteOf(i).trim() ? `<div class="rtext md" dir="auto">${F.mdToHtml(noteOf(i))}</div>` : ""}${phOf(i).length ? `<div class="phs rph">${thumbs(i, false)}</div>` : ""}</article>
+      <article class="rbody"><span class="label">${esc(fmtLong(dateOf(i)))} · ${esc(tx.dayRow(i + 1))}</span><h2 class="grad">${esc(otP(i))} · ${esc(ntP(i))}</h2>${readHtml(i)}${phOf(i).length ? `<div class="phs rph">${thumbs(i, false)}</div>` : ""}</article>
       <div class="rnav"><button type="button" class="ghost" id="rPrev"${rAt >= rIds.length - 1 ? " disabled" : ""}>${prev} ${esc(tx.rEarlier)}</button><button type="button" class="ghost" id="rNext"${rAt <= 0 ? " disabled" : ""}>${esc(tx.rLater)} ${next}</button></div>`;
     d.scrollTop = 0; hydratePhotos();
   }
@@ -856,7 +858,7 @@
   const fileDate = () => F.iso(new Date());
   function exportText(ids) {
     const tx = t(), L = [`# ${tx.exTitle}`, `${tx.exSub} · ${fmtLong(new Date())}`, ""];
-    ids.forEach(i => { L.push(`## ${fmtLong(dateOf(i))} · ${tx.dayRow(i + 1)}`, `*${otP(i).replace(/[\u2066\u2069]/g, "")} · ${ntP(i).replace(/[\u2066\u2069]/g, "")}*`, ""); if (noteOf(i).trim()) L.push(noteOf(i).trim(), ""); if (phOf(i).length) L.push(`(${tx.exPhotos(phOf(i).length)})`, ""); });
+    ids.forEach(i => { L.push(`## ${fmtLong(dateOf(i))} · ${tx.dayRow(i + 1)}`, `*${otP(i).replace(/[\u2066\u2069]/g, "")} · ${ntP(i).replace(/[\u2066\u2069]/g, "")}*`, ""); if (noteOf(i).trim()) L.push(noteOf(i).trim(), ""); L.push(...vnMd(i)); if (phOf(i).length) L.push(`(${tx.exPhotos(phOf(i).length)})`, ""); });
     const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([L.join("\n")], { type: "text/markdown;charset=utf-8" }));
     a.download = `${lang === "ar" ? "reflections-ar" : "reflections"}-${fileDate()}.md`; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
     toast(tx.exDone);
@@ -866,7 +868,7 @@
     if (!w) { toast(tx.exPopup); return; }
     w.document.write(`<!DOCTYPE html><meta charset="utf-8"><title>${esc(tx.exTitle)}</title><p style="font:16px system-ui;padding:24px">${esc(tx.exBusy)}</p>`);
     const pics = {}; for (const i of ids) for (const id of phOf(i)) pics[id] = await getPhoto(id).catch(() => null);
-    const ar = lang === "ar", body = ids.map(i => `<section class="e"><h2>${esc(fmtLong(dateOf(i)))} <span>· ${esc(tx.dayRow(i + 1))}</span></h2><p class="r">${esc(otP(i))} · ${esc(ntP(i))}</p>${noteOf(i).trim() ? `<div class="t" dir="auto">${F.mdToHtml(noteOf(i))}</div>` : ""}${phOf(i).filter(id => pics[id]).length ? `<div class="ph">${phOf(i).filter(id => pics[id]).map(id => `<img src="${pics[id]}" alt="">`).join("")}</div>` : ""}</section>`).join("");
+    const ar = lang === "ar", body = ids.map(i => `<section class="e"><h2>${esc(fmtLong(dateOf(i)))} <span>· ${esc(tx.dayRow(i + 1))}</span></h2><p class="r">${esc(otP(i))} · ${esc(ntP(i))}</p>${noteOf(i).trim() ? `<div class="t" dir="auto">${F.mdToHtml(noteOf(i))}</div>` : ""}${vnPrint(i)}${phOf(i).filter(id => pics[id]).length ? `<div class="ph">${phOf(i).filter(id => pics[id]).map(id => `<img src="${pics[id]}" alt="">`).join("")}</div>` : ""}</section>`).join("");
     const range = ids.length ? `${fmtLong(dateOf(ids[0]))} – ${fmtLong(dateOf(ids[ids.length - 1]))}` : "";
     w.document.open();
     w.document.write(`<!DOCTYPE html><html lang="${lang}" dir="${ar ? "rtl" : "ltr"}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(tx.exTitle)} · ${fileDate()}</title>
@@ -874,7 +876,7 @@
       <style>@page{margin:18mm 16mm}*{box-sizing:border-box}body{margin:0 auto;max-width:720px;padding:24px;color:#111;background:#fff;font:400 15px/1.7 ${ar ? "Cairo" : "Outfit"},system-ui,sans-serif}
       .cover{padding:28vh 0 0;text-align:center;page-break-after:always;break-after:page}.cover h1{font:${ar ? "700 40px Cairo" : "600 40px Sora"},sans-serif;margin:0 0 8px}.cover .bar{width:120px;height:6px;margin:18px auto;border-radius:3px;background:linear-gradient(90deg,#7AF5E6,#2EA8F5,#3D6CF2)}.cover p{color:#555;margin:4px 0}
       .e{padding:18px 0 14px;border-bottom:1px solid #e5e5e5}.e h2{font:${ar ? "700 18px Cairo" : "600 17px Sora"},sans-serif;margin:0;break-after:avoid}.e h2 span{color:#777;font-weight:400}.r{margin:2px 0 10px;color:#0978be;font-size:13px;break-after:avoid}
-      .t blockquote{margin:6px 0;padding-inline-start:12px;border-inline-start:3px solid #2EA8F5;color:#444}.t ul,.t ol{margin:4px 0;padding-inline-start:22px}.t div{min-height:4px}
+      .t blockquote{margin:6px 0;padding-inline-start:12px;border-inline-start:3px solid #2EA8F5;color:#444}.t ul,.t ol{margin:4px 0;padding-inline-start:22px}.t div{min-height:4px}${VPRINT}
       .ph{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.ph img{max-height:200px;max-width:48%;border-radius:6px;break-inside:avoid}
       .foot{margin-top:24px;color:#888;font-size:12px;text-align:center}@media print{body{padding:0}}</style></head>
       <body><div class="cover"><h1>${esc(tx.exTitle)}</h1><div class="bar"></div><p>${esc(tx.exSub)}</p><p>${esc(range)}</p><p>${esc(tx.journalH(ids.length))}</p></div>${body}<p class="foot">bible.kamelnabil.com/five-day-plan</p>
@@ -961,7 +963,7 @@
     const now = !isDone(i); setDay(i, now, noteOf(i)); render();
     if (now) { document.querySelectorAll(`.chk[data-i="${i}"], .dd[data-j="${i}"]`).forEach(e => e.classList.add("new")); celebrate(i, rect); }
   };
-  function noteCommit(i) { if (!(i in drafts)) return; const v = drafts[i]; delete drafts[i]; setDay(i, isDone(i), v); }
+  function noteCommit(i) { if (!(i in drafts)) return; const v = drafts[i]; delete drafts[i]; state.days[i] = { ...(state.days[i] || { done: false }), note: v, t: Date.now() }; state = F.cleanState(state); save(); }
   // Day-1 picker: weeks start on Sunday and only Sundays can be picked.
   let calMonth = null;
   function renderCal() {
@@ -1067,7 +1069,7 @@
   $("jBtn").onclick = () => { jOpen = !jOpen; store.set("five-day-plan-journey", jOpen); entering = jOpen; render(); };
   $("jq").addEventListener("input", e => { jq = e.target.value; renderJournal(); });
   $("jChips").addEventListener("click", e => { const b = e.target.closest("[data-f]"); if (!b) return; jf = b.dataset.f; renderJournal(); const f = $("jChips").querySelector(`[data-f="${jf}"]`); if (f) f.focus(); });
-  $("journal").addEventListener("click", e => { if (e.target.closest(".phv, a")) return; const a = e.target.closest("[data-r]"); if (a) openReader(+a.dataset.r); });
+  $("journal").addEventListener("click", e => { if (e.target.closest(".phv, a, summary")) return; const a = e.target.closest("[data-r]"); if (a) openReader(+a.dataset.r); });
   let rFrom = null;
   $("reader").addEventListener("click", e => {
     if (e.target === $("reader") || e.target.closest("#rX")) { $("reader").close(); return; }
@@ -1098,7 +1100,7 @@
   document.addEventListener("input", e => {
     if (!isNote(e.target)) return;
     const i = +e.target.dataset.i, v = noteVal(e.target).slice(0, F.NOTE_MAX); drafts[i] = v;
-    state.days[i] = { ...(state.days[i] || { done: false }), note: v, t: Date.now() }; save(true);
+    state.days[i] = { ...(state.days[i] || { done: false }), note: v, t: Date.now() }; save(true); renderVoice();
   });
   document.addEventListener("focusout", e => {
     if (!isNote(e.target)) return;
@@ -1163,14 +1165,16 @@
   function startOver() {
     Object.values(state.days).forEach(d => (d.ph || []).forEach(id => { phCache.delete(id); try { localStorage.removeItem(phKey(id)); } catch (e) {} }));
     if (token) phApi("DELETE", { all: "1" }).catch(() => {});
+    voiceReset();
     state = fresh(); bkSel = null; view = "today"; planOpen = false; sIdx = 0; sLang = ""; history.replaceState(null, "", location.pathname); openNotes.clear(); Object.keys(drafts).forEach(k => delete drafts[k]);
     cq = null; selDay = null; reflOpen.clear();
     store.set(KEY, state); push(true); render(); // also deletes the synced copy
   }
   $("signout").onclick = () => {
+    vGen++; vStop(); vJobs.clear(); voiceOK = false; store.set(VKEY, false);
     token = null; who = whoName = whoPic = ""; syncMsg = "syncOut";
     try { google.accounts.id.disableAutoSelect(); } catch (e) {}
-    renderSync();
+    renderSync(); render();
   };
   $("lang").onclick = () => { lang = lang === "en" ? "ar" : "en"; store.set("five-day-plan-lang", lang); $("snap").hidden = true; render(); };
   $("theme").onclick = () => { theme = theme === "dark" ? "light" : "dark"; store.set("five-day-plan-theme", theme); render(); };
