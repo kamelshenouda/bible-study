@@ -13,6 +13,7 @@
   "shell": "src/page.html",
   "css": ["src/style.css"],
   "scripts": ["src/fiveday.cjs"],
-  "app": "src/app.js"
+  "app": "src/app.js",
+  "assets": { "voice-trial.html": "trial/voice.html", "voice-lame.js": "trial/lame.js" }
  }
 }

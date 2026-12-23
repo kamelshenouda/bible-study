@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Speak a reflection · trial</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&family=Montserrat:wght@400;600&family=Outfit:wght@300&family=Sora:wght@600&display=swap">
+<style>
+:root{--bg:linear-gradient(180deg,#0a0a0b 0%,#0b1222 50%,#10234a 100%);--base:#0a0a0b;--ink:#f5f5f7;--sub:#a7a7ae;--muted:#8d8d94;--line:rgba(255,255,255,.1);--panel:rgba(255,255,255,.05);--accent:#7AF5E6;--btn:#f5f5f7;--btn-ink:#0b0b0d;--down:#FF8A8A;--mark:rgba(255,178,122,.22)}
+[data-theme="light"]{--bg:linear-gradient(180deg,#fcfcfd 0%,#eef3fb 50%,#dce8fb 100%);--base:#fcfcfd;--ink:#0b0b0d;--sub:#45454c;--muted:#6b6b74;--line:rgba(10,10,11,.1);--panel:rgba(255,255,255,.75);--accent:#0978be;--btn:#0b0b0d;--btn-ink:#fafafa;--down:#d6363c;--mark:rgba(255,138,61,.24)}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{background:var(--base)}body{margin:0;min-height:100vh;min-height:100dvh;background:var(--bg);color:var(--ink);font:300 17px/1.6 Outfit,system-ui,sans-serif}
+[lang="ar"] body{font:400 18px/1.8 Cairo,sans-serif}
+main{max-width:680px;margin:0 auto;padding:0 16px 64px}
+nav{display:flex;gap:8px;justify-content:flex-end;padding:20px 0}
+h1{font:600 clamp(30px,6vw,44px)/1.12 Sora,sans-serif;margin:5vh 0 12px}
+[lang="ar"] h1{font-family:Cairo,sans-serif;font-weight:700;line-height:1.35}
+p{margin:0}.lede{color:var(--sub);max-width:56ch}
+.label{display:block;font:600 11px/1.4 Montserrat,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+[lang="ar"] .label{font:700 13px/1.6 Cairo,sans-serif;letter-spacing:0;text-transform:none}
+.small{font:400 13px/1.55 Montserrat,sans-serif;color:var(--muted)}[lang="ar"] .small{font:400 14px/1.7 Cairo,sans-serif}
+button,.file{font:600 14px/1 Montserrat,sans-serif;padding:14px 20px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;display:inline-block}
+[lang="ar"] button,[lang="ar"] .file{font:700 15px/1.1 Cairo,sans-serif}
+nav button{padding:10px 16px;font-size:12px}
+.solid{background:var(--btn);color:var(--btn-ink);border-color:transparent}
+button:disabled{opacity:.5;cursor:default}
+button:focus-visible,summary:focus-visible,.file:focus-within,#text:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.panel{border:1px solid var(--line);border-radius:6px;background:var(--panel);padding:20px;margin-top:12px}
+.rec{display:flex;flex-direction:column;align-items:center;gap:16px;padding:36px 20px;margin-top:28px;text-align:center}
+#mic{width:96px;height:96px;padding:0;border-radius:50%;display:grid;place-items:center;background:var(--btn);color:var(--btn-ink);border:0;box-shadow:0 0 0 calc(var(--lv,0)*26px) color-mix(in srgb,var(--accent) 24%,transparent);transition:box-shadow .12s linear}
+#time{font:600 28px/1 Sora,sans-serif;font-variant-numeric:tabular-nums}
+.row{display:flex;gap:8px;flex-wrap:wrap}.rec .row{justify-content:center}.file input{position:absolute;opacity:0;width:1px;height:1px}
+#status:not(:empty){min-height:24px}#status.bad{color:var(--down)}
+#text{outline-offset:8px;border-radius:2px;white-space:normal}
+#text p{margin:22px 0 0}#text p:first-child{margin-top:0}#text ul{margin:8px 0 0;padding-inline-start:20px}#text li{margin-top:6px;color:var(--sub)}
+mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 2px}
+.added{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+details{margin-top:12px}summary{cursor:pointer;font:600 14px/1.5 Montserrat,sans-serif}[lang="ar"] summary{font:700 15px/1.6 Cairo,sans-serif}
+#raw{white-space:pre-wrap;margin-top:12px;color:var(--sub)}
+.in{animation:in .42s cubic-bezier(.22,1,.36,1) both}@keyframes in{from{opacity:0;transform:translateY(14px)}}
+@media (prefers-reduced-motion:reduce){.in{animation:none}#mic{transition:none}}
+</style>
+</head>
+<body>
+<main>
+  <nav><button id="lang" type="button">عربي</button><button id="theme" type="button"></button></nav>
+  <h1 data-t="h"></h1><p class="lede" data-t="p"></p>
+  <section class="panel rec">
+    <button id="mic" type="button"></button>
+    <div id="time" dir="ltr" role="timer">0:00</div>
+    <p class="small" id="status" role="status"></p>
+    <div class="row"><button class="solid" id="retry" type="button" data-t="retry" hidden></button><label class="file" id="fileL"><span data-t="file"></span><input type="file" id="file" accept="audio/*,.m4a,.mp3,.wav"></label></div>
+  </section>
+  <div id="out" hidden>
+    <section class="panel"><span class="label" data-t="res"></span><div id="text" dir="auto"></div><p class="small added" id="added" hidden></p></section>
+    <details class="panel"><summary data-t="rawL"></summary><div id="raw" dir="auto"></div></details>
+  </div>
+  <p class="small" style="margin-top:20px" data-t="priv"></p>
+</main>
+<script src="voice-lame.js"></script>
+<script>
+(() => {
+  const T = {
+    en: { h: "Speak a reflection", p: "Talk the way you'd talk to a friend, in Arabic, English or both. Pauses and rambling are fine.", start: "Start recording", stop: "Stop recording", idle: "Tap the mic and talk for up to 10 minutes.", rec: "Listening. Tap again when you're done.", prep: "Preparing your recording…", hear: "Writing down what you said…", shape: "Making paragraphs and bullets…", done: "Done. Nothing was saved to your Journal.", file: "Use a voice memo", retry: "Try again", res: "Your reflection", rawL: "Everything you said, word for word",
+      added: "Highlighted words weren't in what you said. They may be a tidied spelling, or something added that shouldn't be there:", priv: "This is a trial. Your recording isn't saved: it's only used to write down your words. Close the page and it's all gone, so copy anything you want to keep.", light: "Light", dark: "Dark",
+      eMic: "The microphone is blocked. Allow it for this site in your browser settings, or use a voice memo.", eNone: "I couldn't hear any speech in that recording.", eLong: "That recording is longer than 10 minutes. Please try a shorter one.", eRead: "This audio file couldn't be opened.", ePay: "The speech service needs credit before it can run.", eNet: "That didn't go through. Your recording is still here, so you can try again." },
+    ar: { h: "احكي تأملك", p: "اتكلم زي ما بتحكي لصاحبك، بالعربي أو الإنجليزي أو الاتنين. عادي لو سكتّ أو سرحت في الكلام.", start: "ابدأ التسجيل", stop: "وقّف التسجيل", idle: "دوس على المايك واتكلم لحد 10 دقايق.", rec: "سامعك. دوس تاني لما تخلص.", prep: "بنجهّز التسجيل…", hear: "بنكتب اللي قلته…", shape: "بنرتبه فقرات ونقط…", done: "خلصنا. مفيش حاجة اتحفظت في تأملاتك.", file: "استخدم تسجيل من عندك", retry: "جرّب تاني", res: "تأملك", rawL: "كل اللي قلته، كلمة كلمة",
+      added: "الكلمات المتعلّم عليها ماكانتش في كلامك. ممكن تكون طريقة كتابة مختلفة، أو حاجة زيادة مكانها مش هنا:", priv: "دي تجربة. تسجيلك مش بيتحفظ، بنستخدمه بس علشان نكتب كلامك. لما تقفل الصفحة كل حاجة بتروح، فانسخ اللي عايز تحتفظ بيه.", light: "فاتح", dark: "غامق",
+      eMic: "المايك مقفول. اسمح بيه للموقع ده من إعدادات المتصفح، أو استخدم تسجيل من عندك.", eNone: "ماسمعتش كلام في التسجيل ده.", eLong: "التسجيل أطول من 10 دقايق. جرّب واحد أقصر.", eRead: "ملف الصوت ده ما اتفتحش.", ePay: "خدمة الصوت محتاجة رصيد علشان تشتغل.", eNet: "ما وصلش. تسجيلك لسه هنا، تقدر تجرّب تاني." } };
+  const $ = id => document.getElementById(id), MAX = 600, RATE = 16000;
+  const MIC = '<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg>';
+  const STOP = '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="1.5"/></svg>';
+  let lang = "en", msg = "idle", bad = false, rec = null, busy = false, mp3 = null, transcript = "", result = null;
+  const t = () => T[lang];
+  function paint() {
+    document.documentElement.lang = lang; document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+    document.querySelectorAll("[data-t]").forEach(e => { e.textContent = t()[e.dataset.t]; });
+    $("lang").textContent = lang === "ar" ? "English" : "عربي"; $("theme").textContent = document.documentElement.dataset.theme === "dark" ? t().light : t().dark;
+    $("mic").innerHTML = rec ? STOP : MIC; $("mic").setAttribute("aria-label", rec ? t().stop : t().start); $("mic").disabled = busy;
+    $("fileL").hidden = busy || !!rec; $("retry").hidden = busy || !!rec || !bad || !mp3;
+    $("status").textContent = t()[msg]; $("status").classList.toggle("bad", bad);
+    if (result) showResult();
+  }
+  const say = (m, isBad) => { msg = m; bad = !!isBad; paint(); };
+  const clock = s => { $("time").textContent = Math.floor(s / 60) + ":" + String(Math.floor(s % 60)).padStart(2, "0"); };
+
+  async function start() {
+    let stream; busy = true; paint();
+    try { stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } }); }
+    catch (e) { busy = false; return say("eMic", true); }
+    const mr = new MediaRecorder(stream), chunks = [], ac = new (window.AudioContext || window.webkitAudioContext)(), an = ac.createAnalyser(), buf = new Float32Array(1024), t0 = performance.now();
+    ac.createMediaStreamSource(stream).connect(an); an.fftSize = 1024;
+    let lock = null; if (navigator.wakeLock) navigator.wakeLock.request("screen").then(l => { if (rec) lock = l; else l.release(); }).catch(() => {});
+    const tick = setInterval(() => { const s = (performance.now() - t0) / 1000; clock(s); an.getFloatTimeDomainData(buf); let p = 0; for (const v of buf) p += v * v;
+      $("mic").style.setProperty("--lv", Math.min(1, Math.sqrt(p / buf.length) * 6).toFixed(2)); if (s >= MAX - 1) stop(); }, 100);
+    mr.ondataavailable = e => { if (e.data.size) chunks.push(e.data); };
+    mr.onstop = () => { clearInterval(tick); $("mic").style.removeProperty("--lv"); stream.getTracks().forEach(x => x.stop()); ac.close(); if (lock) lock.release().catch(() => {}); rec = null; take(new Blob(chunks, { type: mr.mimeType })); };
+    busy = false; rec = mr; mr.start(1000); say("rec");
+  }
+  const stop = () => { if (rec && rec.state !== "inactive") rec.stop(); };
+
+  // Any recording → 16 kHz mono 32 kbps MP3: small enough to send, and every speech service reads it.
+  async function encode(blob) {
+    const Off = window.OfflineAudioContext || window.webkitOfflineAudioContext, a = await new Off(1, 1, RATE).decodeAudioData(await blob.arrayBuffer());
+    if (a.duration > MAX + 1) throw Object.assign(new Error("long"), { say: "eLong" });
+    const chans = Array.from({ length: a.numberOfChannels }, (_, c) => a.getChannelData(c)), enc = new lamejs.Mp3Encoder(1, a.sampleRate, 32), out = [], N = 1152;
+    for (let i = 0; i < a.length; i += N) {
+      const n = Math.min(N, a.length - i), pcm = new Int16Array(n);
+      for (let k = 0; k < n; k++) { let v = 0; for (const c of chans) v += c[i + k]; v = Math.max(-1, Math.min(1, v / chans.length)); pcm[k] = v * 32767; }
+      const b = enc.encodeBuffer(pcm); if (b.length) out.push(b);
+      if (i % (N * 400) === 0) await new Promise(r => setTimeout(r));
+    }
+    const end = enc.flush(); if (end.length) out.push(end);
+    clock(a.duration); return new Blob(out, { type: "audio/mpeg" });
+  }
+  const b64 = blob => new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(r.result.split(",")[1]); r.onerror = no; r.readAsDataURL(blob); });
+  async function post(body) {
+    const r = await fetch("/api/voice-trial", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) { console.warn("voice trial:", r.status, j.error); throw Object.assign(new Error(j.error), { say: r.status === 402 ? "ePay" : r.status === 422 ? "eNone" : r.status === 413 ? "eLong" : "eNet" }); }
+    return j;
+  }
+  async function take(blob) {
+    busy = true; mp3 = null; transcript = ""; result = null; $("out").hidden = true; say("prep");
+    try { mp3 = await encode(blob); } catch (e) { busy = false; return say(e.say || "eRead", true); }
+    send();
+  }
+  async function send() {
+    busy = true;
+    try {
+      if (!transcript) { say("hear"); transcript = (await post({ audio: await b64(mp3) })).transcript; }
+      say("shape"); result = await post({ transcript }); mp3 = null;
+      busy = false; $("out").hidden = false; $("out").classList.add("in"); say("done");
+    } catch (e) { busy = false; say(e.say || "eNet", true); }
+  }
+  function showResult() {
+    const added = new Set(result.added), box = $("text"); box.textContent = "";
+    const fill = (el, s) => { el.dir = "auto"; for (const w of s.split(/([\p{L}\p{N}\p{M}'’]+)/u)) { if (added.has(w)) { const m = document.createElement("mark"); m.textContent = w; el.append(m); } else el.append(w); } return el; };
+    let ul = null;
+    for (const line of result.text.split("\n")) {
+      const m = /^\s*[-•]\s+(.*)$/.exec(line);
+      if (m) { if (!ul) box.append(ul = document.createElement("ul")); fill(ul.appendChild(document.createElement("li")), m[1]); }
+      else if (line.trim()) { ul = null; fill(box.appendChild(document.createElement("p")), line); }
+    }
+    // Lists follow the direction of what was spoken, not of the page.
+    box.querySelectorAll("ul").forEach(u => { u.dir = getComputedStyle(u.firstChild).direction; });
+    $("raw").textContent = transcript; $("added").hidden = !added.size; $("added").textContent = t().added + " " + result.added.join(lang === "ar" ? "، " : ", ");
+  }
+  $("mic").onclick = () => rec ? stop() : start();
+  $("retry").onclick = send;
+  $("file").onchange = e => { const f = e.target.files[0]; e.target.value = ""; if (f) take(f); };
+  $("lang").onclick = () => { lang = lang === "ar" ? "en" : "ar"; paint(); };
+  $("theme").onclick = () => { const d = document.documentElement; d.dataset.theme = d.dataset.theme === "dark" ? "light" : "dark"; paint(); };
+  paint();
+})();
+</script>
+</body>
+</html>
