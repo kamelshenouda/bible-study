@@ -13,11 +13,13 @@ const PLAN = { start: "2027-01-03", nt: 1, on: true, st: 1, days: {} }; // Day 1
 const KEY = "five-day-plan:111";
 
 function world(at, plan = PLAN) {
-  const w = { at: new Date(at), sent: [], down: false, db: new Map([["five-day-plan-reminder:sub", "111"], [KEY, JSON.stringify(plan)]]) };
+  const w = { at: new Date(at), sent: [], down: false, asleep: 0, waits: 0, db: new Map([["five-day-plan-reminder:sub", "111"], [KEY, JSON.stringify(plan)]]) };
   const net = async (url, o = {}) => {
     if (url.startsWith("https://oauth2")) return { ok: true, json: async () => ({ aud: "ours", iss: "accounts.google.com", sub: url.endsWith("me") ? "111" : "222", email: url.endsWith("me") ? "Me@example.com" : "other@example.com", email_verified: "true", exp: String(Date.now() / 1000 + 999) }) };
     if (url.startsWith("https://wa.test")) {
-      assert.equal(url, "https://wa.test/api/sessions/s1/messages/send-text"); assert.equal(o.headers["X-API-Key"], "k");
+      assert.equal(o.headers["X-API-Key"], "k");
+      if (url === "https://wa.test/api/sessions/s1") return w.asleep-- > 0 ? { ok: false, status: 502 } : { ok: true, json: async () => ({ status: "ready" }) };
+      assert.equal(url, "https://wa.test/api/sessions/s1/messages/send-text");
       if (w.down) return { ok: false, status: 409 };
       w.sent.push(JSON.parse(o.body)); return { ok: true, status: 201 };
     }
@@ -27,7 +29,7 @@ function world(at, plan = PLAN) {
     else result = w.db.delete(k) ? 1 : 0;
     return { ok: true, json: async () => ({ result }) };
   };
-  const h = makeHandler(net, () => w.at), sync = makeSync(net);
+  const h = makeHandler(net, () => w.at, async () => { w.waits++; }), sync = makeSync(net);
   w.cron = async (auth = "Bearer cron") => { const r = await h(new Request("https://x/api", { headers: { authorization: auth } })); return { status: r.status, ...(await r.json()) }; };
   w.reply = async (data, { secret = ENV.OPENWA_WEBHOOK_SECRET, at: ts = w.at.toISOString() } = {}) => {
     const body = JSON.stringify({ event: "message.received", timestamp: ts, sessionId: "s1", data: { from: "201000000000@c.us", fromMe: false, isGroup: false, ...data } });
@@ -106,6 +108,8 @@ test("schedule secret, gateway down (tries again), and off until set up", async 
   assert.equal((await w.cron("Bearer no")).status, 401);
   w.down = true; assert.equal((await w.cron()).status, 502);
   w.down = false; assert.equal((await w.cron()).sent, true);
+  const z = world(MORN); z.asleep = 3; assert.equal((await z.cron()).sent, true); assert.deepEqual([z.waits, z.sent.length], [3, 1], "wakes a sleeping gateway, sends once");
+  const gone = world(MORN); gone.asleep = 99; assert.equal((await gone.cron()).status, 502); assert.equal(gone.sent.length, 0);
   const key = process.env.OPENWA_API_KEY; delete process.env.OPENWA_API_KEY;
   assert.equal((await world(MORN).cron()).why, "reminders are not set up"); process.env.OPENWA_API_KEY = key;
 });

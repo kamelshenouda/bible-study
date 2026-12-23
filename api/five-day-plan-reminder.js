@@ -12,15 +12,24 @@ const LAST = "five-day-plan-reminder:last", SUB = "five-day-plan-reminder:sub";
 const same = (a, b) => { const x = Buffer.from(a || ""), y = Buffer.from(b); return x.length === y.length && timingSafeEqual(x, y); };
 const json = (status, obj) => Response.json(obj, { status, headers: { "Cache-Control": "no-store" } });
 
-export function makeHandler(fetchImpl = fetch, now = () => new Date()) {
+export function makeHandler(fetchImpl = fetch, now = () => new Date(), pause = ms => new Promise(r => setTimeout(r, ms))) {
   const db = (...cmd) => redis(cmd, fetchImpl);
+  const gateway = (path, opts = {}) => fetchImpl(`${process.env.OPENWA_URL.replace(/\/+$/, "")}/api/sessions/${encodeURIComponent(process.env.OPENWA_SESSION_ID)}${path}`, {
+    ...opts, headers: { "X-API-Key": process.env.OPENWA_API_KEY, ...(opts.body ? { "Content-Type": "application/json" } : {}) }, signal: AbortSignal.timeout(20000),
+  });
+  // A free host may be asleep or restarting: the first request wakes it, then WhatsApp needs a moment to reconnect.
+  // Only this check is repeated, never the send itself, so a message can't go out twice.
+  async function ready() {
+    for (let i = 0, last = "no answer"; ; i++) {
+      try { const r = await gateway(""); last = r.ok ? (await r.json()).status : "HTTP " + r.status; } catch (e) { last = e.message; }
+      if (last === "ready") return;
+      if (i >= 11) throw new Error("WhatsApp gateway not ready: " + last);
+      await pause(5000);
+    }
+  }
   async function send(body) {
-    const e = process.env;
-    const r = await fetchImpl(`${e.OPENWA_URL.replace(/\/+$/, "")}/api/sessions/${encodeURIComponent(e.OPENWA_SESSION_ID)}/messages/send-text`, {
-      method: "POST", headers: { "X-API-Key": e.OPENWA_API_KEY, "Content-Type": "application/json" },
-      body: JSON.stringify({ chatId: e.REMINDER_PHONE + "@c.us", text: body, linkPreview: false }),
-      signal: AbortSignal.timeout(25000),
-    });
+    await ready();
+    const r = await gateway("/messages/send-text", { method: "POST", body: JSON.stringify({ chatId: process.env.REMINDER_PHONE + "@c.us", text: body, linkPreview: false }) });
     if (!r.ok) throw new Error("WhatsApp gateway answered " + r.status);
   }
   // The plan's own Redis key, learnt when REMINDER_EMAIL syncs the plan (api/five-day-plan.js).

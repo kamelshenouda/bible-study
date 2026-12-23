@@ -4,6 +4,9 @@
   "outputDirectory": "dist",
   "installCommand": "",
   "framework": null,
+  "functions": {
+    "api/five-day-plan-reminder.js": { "maxDuration": 300 }
+  },
   "schedules": {
     "five-day-plan-morning": {
       "schedule": "0 7 * * *",
