@@ -10,7 +10,7 @@
 // Study Notes speak to a "man of God" and they have no limits. The free AI credit ($5 every 30 days, about 125
 // reflections at $0.04) is shared, so everyone else has a daily limit each and one monthly limit together.
 import { randomBytes } from "node:crypto";
-import { verifyPerson, redis, readBody } from "./_sync.js";
+import { verifyPerson, isOwner, redis, readBody } from "./_sync.js";
 import { transcribe, shape, study, translate, addedWords } from "./_voice.js";
 
 export const config = { maxDuration: 300 };
@@ -39,7 +39,7 @@ export function makeHandler(fetchImpl = fetch, env = process.env, rand = () => r
         await redis(["DEL", key(q.id)], fetchImpl); await redis(["SREM", set, q.id], fetchImpl);
         return send(204);
       }
-      const owner = !!who.email && String(env.REFLECTION_EMAILS || "").toLowerCase().split(",").map(s => s.trim()).includes(who.email);
+      const owner = isOwner(who, env);
       const count = async (name, days) => { const k = "five-day-plan-use:" + name, n = Number(await redis(["INCR", k], fetchImpl)); if (n === 1) await redis(["EXPIRE", k, days * 86400], fetchImpl); return n; };
       // Called just before a step that costs credit.
       const spend = async step => {

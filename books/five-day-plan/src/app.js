@@ -222,7 +222,7 @@
     if (!token) return;
     syncMsg = "syncBusy"; renderSync();
     try {
-      const { state: cloud } = await api("GET");
+      const { state: cloud, looks } = await api("GET"), relook = looksAllowed(looks);
       const merged = F.mergeState(cloud, state);
       const changed = JSON.stringify(merged) !== JSON.stringify(state);
       if (changed && JSON.stringify(merged.start + merged.nt + merged.ot) !== JSON.stringify(state.start + state.nt + state.ot)) bkSel = null;
@@ -230,7 +230,7 @@
       if (JSON.stringify(merged) !== JSON.stringify(F.cleanState(cloud))) push();
       syncMsg = "syncIn";
       setTimeout(afterSignIn); loadNotes(allRefs());
-      changed ? scheduleRender() : renderSync();
+      changed || relook ? scheduleRender() : renderSync();
     } catch (e) { if (syncMsg !== "syncAgain") syncMsg = "syncErr"; renderSync(); }
   }
   function onCredential(resp) {
@@ -443,14 +443,14 @@
   let planOpen = location.hash === "#plan";
   function renderViews() {
     const on = state.on, v = !on ? "story" : view;
-    const tabs = on && v !== "story";
+    const tabs = on && (v !== "story" || !!look()); lookChrome(on);
     $("tabbar").hidden = !tabs; $("tabbar").style.setProperty("--i", ["today", "journal"].indexOf(v));
     ["today", "story", "journal"].forEach(n => { $("v-" + n).hidden = n !== v; });
     document.body.classList.toggle("storymode", v === "story");
     $("v-plan").hidden = !planOpen; $("setup").setAttribute("aria-expanded", String(planOpen));
-    $("setup").textContent = t().setupBtn; $("planX").setAttribute("aria-label", t().close); $("planH").textContent = t().setupBtn;
+    $("setup").textContent = t().setupBtn; $("planX").setAttribute("aria-label", t().close); $("planH").textContent = look() && on ? lk().plan : t().setupBtn;
     $("reset").hidden = !on;
-    document.querySelectorAll("#tabbar button").forEach(b => b.setAttribute("aria-current", b.dataset.v === v ? "page" : "false"));
+    document.querySelectorAll("#tabbar button").forEach(b => b.setAttribute("aria-current", b.dataset.v === (look() && planOpen ? "plan" : v) ? "page" : "false"));
     renderStory();
     if (v === "story" && !planOpen && !sTimer) showCard(sIdx, true); else if (v !== "story" || planOpen) pauseCard();
   }
@@ -461,14 +461,14 @@
     window.scrollTo(0, 0);
     planOpen = true; history.replaceState(null, "", "#plan"); render();
     const p = $("v-plan"); p.scrollTop = 0; p.style.setProperty("--navh", Math.round(document.querySelector("nav").getBoundingClientRect().bottom) + "px");
-    if (!RM.matches && p.animate) p.animate([{ clipPath: pillClip() }, { clipPath: "inset(0px 0px 0px 0px round 0px)" }], { duration: 560, easing: "cubic-bezier(.2,.8,.2,1)" });
+    if (!look() && !RM.matches && p.animate) p.animate([{ clipPath: pillClip() }, { clipPath: "inset(0px 0px 0px 0px round 0px)" }], { duration: 560, easing: "cubic-bezier(.2,.8,.2,1)" });
     setTimeout(() => $("planX").focus({ preventScroll: true }), 60);
   }
   function closePlan(then) {
     if (!planOpen) { if (then) then(); return; }
     const done = () => { planOpen = false; history.replaceState(null, "", view === "journal" && state.on ? "#journal" : view === "story" && state.on ? "#story" : location.pathname); if (then) then(); else render(); $("setup").focus({ preventScroll: true }); };
     const p = $("v-plan");
-    if (RM.matches || !p.animate) return done();
+    if (look() || RM.matches || !p.animate) return done();
     p.animate([{ clipPath: "inset(0px 0px 0px 0px round 0px)" }, { clipPath: pillClip() }], { duration: 420, easing: "cubic-bezier(.4,0,.2,1)", fill: "forwards" }).onfinish = a => { done(); p.getAnimations().forEach(x => x.cancel()); };
   }
   // ---------- photos on reflections (small JPEGs; synced through /api/five-day-plan-photos, or kept on this device) ----------
@@ -578,7 +578,7 @@
   function renderEmpty() {
     // Nothing read yet: each section keeps its place and shows its own small illustration and invitation.
     const tx = t(), on = !doneCount(), v = $("v-today");
-    v.classList.toggle("zero", on); $("jEmpty").hidden = true;
+    v.classList.toggle("zero", on); $("v-plan").classList.toggle("zero", on); $("jEmpty").hidden = true;
     if (!on) return;
     const ill = (cls, svg, h, d) => `<div class="ill ${cls}">${svg}<b>${esc(h)}</b><span class="small">${esc(d)}</span></div>`;
     const G = `<defs><linearGradient id="ig" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7AF5E6"/><stop offset="1" stop-color="#3D6CF2"/></linearGradient></defs>`;
@@ -592,6 +592,7 @@
     $("moments").innerHTML = `<div class="panel zcard">${ill("", star, tx.zMomH, tx.zMomP)}</div>`;
   }
 /*@voice*/
+/*@looks*/
   let selDay = null, stripMove = "center";
   const edit = new Map(); // day → key of the reflection open in the writing box
   const half = j => !isDone(j) && (partDone(j, "o") || partDone(j, "n"));
@@ -608,7 +609,7 @@
     if (p.kind === "complete") { el.innerHTML = `<div class="thd"><h2>${tx.complete(state.ot, state.nt)}</h2></div>`; return; }
     const it = Math.min(p.idx, DAYS - 1), i = selDay !== null ? selDay : it, n = missed().length;
     const parts = [["o", F.otDay(i, state.ot)[0], otP(i)], ["n", F.ntDay(i, state.nt)[0], ntP(i)]], m = parts.filter(([l]) => partDone(i, l)).length;
-    const strip = Array.from({ length: DAYS }, (_, j) => { const dj = dateOf(j), dn = isDone(j), hf = !dn && half(j), me = j === it && p.kind === "read";
+    const strip = look() ? "" : Array.from({ length: DAYS }, (_, j) => { const dj = dateOf(j), dn = isDone(j), hf = !dn && half(j), me = j === it && p.kind === "read";
       return `<button type="button" class="sd${dn ? " on" : hf ? " half" : ""}${j === i ? " sel" : ""}" data-j="${j}" aria-label="${esc(tx.dayRow(j + 1) + ", " + dayName(j) + " " + fmtShort(dj) + ": " + (dn ? tx.readDone : hf ? tx.readHalf : tx.readNot))}"${j === i ? ' aria-current="date"' : ""}>${dn ? `<i class="tk">${CHECK}</i>` : hf ? '<i class="hdot"></i>' : ""}<b class="num">${j + 1}</b><small class="${me ? "me" : ""}">${esc(fmtShort(dj))}</small></button>`; }).join("");
     const sub = i !== it ? `${esc(fmtLong(dateOf(i)))} · <button type="button" class="link inl" id="backToday">${esc(p.kind === "read" ? tx.backToday : tx.backNext)}</button>`
       : p.kind === "read" ? esc(fmtLong(new Date())) : p.kind === "rest" ? esc(tx.restSub(fmtLong(dateOf(i)))) : esc(tx.beforeSub(fmtLong(dateOf(0))));
@@ -618,15 +619,22 @@
     if (vRec && (dayOf(vRec.i) !== i || editKey(i) !== vRec.i || view !== "today")) vStop(); // leaving the day or the reflection ends its recording, and its notes start
     const note = GOOGLE_CLIENT_ID || refs(i).length || edit.has(i) || phOf(i).length;
     const prev = lang === "ar" ? "›" : "‹", next = lang === "ar" ? "‹" : "›";
-    el.innerHTML = `<div class="stripw"><button type="button" class="snav" data-s="-1" aria-label="${esc(tx.wPrev)}">${prev}</button><div class="strip" id="strip">${strip}</div><button type="button" class="snav" data-s="1" aria-label="${esc(tx.wNext)}">${next}</button></div>
-      ${cq ? `<div class="cqbar"><span><b>${esc(tx.cqOn)}</b> · ${esc(cqi >= 0 ? tx.cqOf(cqi + 1, cq.length) : tx.cqLeft(cq.filter(j => !isDone(j)).length))}</span><button type="button" class="link inl" id="cqStop">${esc(tx.cqStop)}</button></div>` : ""}
+    const catching = cq ? `<div class="cqbar"><span><b>${esc(tx.cqOn)}</b> · ${esc(cqi >= 0 ? tx.cqOf(cqi + 1, cq.length) : tx.cqLeft(cq.filter(j => !isDone(j)).length))}</span><button type="button" class="link inl" id="cqStop">${esc(tx.cqStop)}</button></div>` : "";
+    const restCatch = p.kind === "rest" && n && !cq && i === it ? `<div class="restcq"><p>${esc(tx.restCatch)}</p><button type="button" class="solid grad-b" id="restCq">${esc(tx.catchBtn)}</button></div>` : "";
+    const planPill = `<button type="button" class="pill planbtn${n ? " warn" : ""}" id="planBtn" aria-haspopup="dialog">${n ? esc(tx.missedN(n)) : CAL_ICON + `<span>${esc(tx.planBtn)}</span>`}</button>`;
+    const readBtn = `<a class="solid readbtn" id="readBtn" href="${bibleUrl(go)}" target="_blank" rel="noopener" aria-label="${esc((nx < 0 ? tx.openBible + ": " + gp[2] : tx.readP(gp[2])) + " (" + tx.newTab + ")")}">${esc(nx < 0 ? tx.openBible : tx.readP(gp[2]))} <span aria-hidden="true">${lang === "ar" ? "←" : "→"}</span></a>`;
+    const tick = ([l, , txt], inner) => { const on = partDone(i, l); return `<button type="button" class="chr${on ? " on" : ""}" data-i="${i}" data-part="${l}" role="checkbox" aria-checked="${on}" aria-label="${esc((l === "o" ? tx.ot : tx.nt) + ", " + txt + ": " + (on ? tx.chRead : tx.chNot))}"><span class="ck" aria-hidden="true">${on ? CHECK : ""}</span>${inner === undefined ? `<span class="cn"><span class="label">${esc(l === "o" ? tx.ot : tx.nt)}</span><span class="t">${esc(txt)}</span></span>` : inner}</button>`; };
+    const refl = note ? `<div class="trefl" id="refl" data-day="${i}"><div class="rfh"><span class="label">${tx.reflection(i + 1)}</span>${sizer()}</div>${reflList(i)}${photoBar(i)}</div>` : `<div class="trefl"><button type="button" class="link" id="reflBtn" data-i="${i}">${PENCIL}<span>${esc(tx.addNote)}</span></button></div>`;
+    el.innerHTML = look() ? lookToday({ i, it, p, sub, parts, nx, catching, restCatch, planPill, readBtn, tick, refl }) : `<div class="stripw"><button type="button" class="snav" data-s="-1" aria-label="${esc(tx.wPrev)}">${prev}</button><div class="strip" id="strip">${strip}</div><button type="button" class="snav" data-s="1" aria-label="${esc(tx.wNext)}">${next}</button></div>
+      ${catching}
       <div class="thd"><div><h2>${tx.dayN(i + 1)}</h2><p class="small tsub">${sub}</p></div>
-        <button type="button" class="pill planbtn${n ? " warn" : ""}" id="planBtn" aria-haspopup="dialog">${n ? esc(tx.missedN(n)) : CAL_ICON + `<span>${esc(tx.planBtn)}</span>`}</button></div>
-      ${p.kind === "rest" && n && !cq && i === it ? `<div class="restcq"><p>${esc(tx.restCatch)}</p><button type="button" class="solid grad-b" id="restCq">${esc(tx.catchBtn)}</button></div>` : ""}
-      <ul class="chl">${parts.map(([l, , txt]) => { const on = partDone(i, l); return `<li><button type="button" class="chr${on ? " on" : ""}" data-i="${i}" data-part="${l}" role="checkbox" aria-checked="${on}" aria-label="${esc((l === "o" ? tx.ot : tx.nt) + ", " + txt + ": " + (on ? tx.chRead : tx.chNot))}"><span class="ck" aria-hidden="true">${on ? CHECK : ""}</span><span class="cn"><span class="label">${esc(l === "o" ? tx.ot : tx.nt)}</span><span class="t">${esc(txt)}</span></span></button></li>`; }).join("")}</ul>
-      <div class="tread"><a class="solid readbtn" id="readBtn" href="${bibleUrl(go)}" target="_blank" rel="noopener" aria-label="${esc((nx < 0 ? tx.openBible + ": " + gp[2] : tx.readP(gp[2])) + " (" + tx.newTab + ")")}">${esc(nx < 0 ? tx.openBible : tx.readP(gp[2]))} <span aria-hidden="true">${lang === "ar" ? "←" : "→"}</span></a></div>
-      ${note ? `<div class="trefl" id="refl" data-day="${i}"><div class="rfh"><span class="label">${tx.reflection(i + 1)}</span>${sizer()}</div>${reflList(i)}${photoBar(i)}</div>` : `<div class="trefl"><button type="button" class="link" id="reflBtn" data-i="${i}">${PENCIL}<span>${esc(tx.addNote)}</span></button></div>`}`;
-    const s = $("strip"), c = s.querySelector(".sd.sel");
+        ${planPill}</div>
+      ${restCatch}
+      <ul class="chl">${parts.map(x => `<li>${tick(x)}</li>`).join("")}</ul>
+      <div class="tread">${readBtn}</div>
+      ${refl}`;
+    const s = $("strip"), c = s && s.querySelector(".sd.sel");
+    if (!s) { hydratePhotos(); return; } // the "by book" look has no strip
     s.scrollLeft = keep;
     if (stripMove && c) { const r = c.getBoundingClientRect(), b = s.getBoundingClientRect(); s.scrollBy({ left: r.left + r.width / 2 - (b.left + b.width / 2), behavior: stripMove === "smooth" && !calm ? "smooth" : "auto" }); }
     if (s && s.offsetWidth) stripMove = ""; // drawn while hidden (before the plan arrives): still to be centred
@@ -810,6 +818,7 @@
   const jMatch = i => (jf === "all" || (jf === "ph" ? phOf(i).length > 0 : jBooks(i).includes(jf))) && (!jq.trim() || jText(i).includes(jq.trim().toLowerCase()));
   const DL = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>';
   function renderJournal() {
+    if (look()) return lookJournal();
     const tx = t(), all = jIds(), ids = all.filter(jMatch);
     $("journalH").textContent = tx.journalL; $("journalN").textContent = all.length ? tx.journalH(all.length) : "";
     $("expBtn").innerHTML = DL + `<span>${esc(tx.exBtn)}</span>`; $("expBtn").hidden = !all.length; $("jFind").hidden = !all.length; $("jSz").innerHTML = all.length ? sizer() : "";
@@ -838,6 +847,7 @@
   function openReader(i) { rIds = jIds().filter(jMatch); if (!rIds.includes(i)) rIds = jIds(); rAt = rIds.indexOf(i); const d = $("reader"); if (!d.open) d.showModal(); renderReader(); }
   function renderReader() {
     const tx = t(), d = $("reader"); if (!d.open) return;
+    if (look()) return lookReader();
     rIds = rIds.filter(i => refs(i).length || phOf(i).length); rAt = Math.min(rAt, rIds.length - 1);
     const i = rIds[rAt]; if (i === undefined) { d.close(); return; }
     const prev = lang === "ar" ? "›" : "‹", next = lang === "ar" ? "‹" : "›";
@@ -952,8 +962,8 @@
   // and opening any of them calls render().
   function render() {
     renderStatic(); renderViews(); lifeFill(); renderToday(); renderSheet(); renderJourneyToggle(); renderReader(); renderExp(); renderEmpty();
-    if (jOpen) { renderStats(); renderShelves(); renderYearRing(); renderMoments(); }
-    if (planOpen) { renderWhy(); renderChart(); renderTabs(); renderWeeks(); renderLater(); }
+    if (jOpen || look() && planOpen) { renderStats(); renderShelves(); renderYearRing(); renderMoments(); }
+    if (planOpen) { renderWhy(); renderChart(); renderTabs(); if (lookOpen("days")) renderWeeks(); renderLater(); }
     if (view === "journal") renderJournal();
     renderSync(); animateRing(); reveal(); $("momentsB").classList.toggle("fresh", entering); if (entering) { const v = document.querySelector(".view:not([hidden])"); if (v && !calm) { v.classList.remove("enter"); void v.offsetWidth; v.classList.add("enter"); } entering = false; } }
 
@@ -1005,7 +1015,7 @@
   const acct = on => { $("acctPop").hidden = !on; $("acct").setAttribute("aria-expanded", on); if (on) { $("signin").dataset.lang = ""; renderSync(); } };
   $("acct").addEventListener("click", e => { e.stopPropagation(); acct($("acctPop").hidden); }); // the chip re-renders, so skip the outside-click check
   $("acctPop").addEventListener("click", e => e.stopPropagation());
-  document.addEventListener("click", e => { if (!$("acctPop").hidden && !e.target.closest(".acct")) acct(false); });
+  document.addEventListener("click", e => { if (!$("acctPop").hidden && !e.target.closest(".acct") && !$("lkSheet").open) acct(false); });
   document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("acctPop").hidden) { acct(false); $("acct").focus(); } });
   $("cal").addEventListener("click", e => {
     e.stopPropagation(); // re-rendering detaches e.target, so the outside-click check would close the calendar
@@ -1052,9 +1062,9 @@
   document.addEventListener("click", e => {
     if (e.target.closest("[data-story]")) { closePlan(() => go("story")); return; }
     if (e.target.closest("#sGo")) { if (state.on) go("today"); else openPlan(); return; }
-    if (e.target.closest("#sIn")) { $("acct").click(); }
+    if (e.target.closest("#sIn")) { if (look()) lookMenu(); else $("acct").click(); }
   });
-  $("tabbar").addEventListener("click", e => { const b = e.target.closest("button[data-v]"); if (b) go(b.dataset.v); });
+  $("tabbar").addEventListener("click", e => { const b = e.target.closest("button[data-v]"); if (!b) return; const v = b.dataset.v; if (v === "plan") openPlan(); else if (planOpen) closePlan(() => go(v)); else go(v); });
   document.addEventListener("click", e => { const b = e.target.closest("[data-view]"); if (b) go(b.dataset.view); });
   $("begin").onclick = () => { setSettings({ on: true }); closePlan(() => go("today")); };
   $("later").addEventListener("change", e => { if (e.target.matches(".chk")) toggle(+e.target.dataset.i); });
@@ -1083,7 +1093,7 @@
   $("sheet").addEventListener("close", () => { if (sheetFrom && sheetFrom.isConnected) sheetFrom.focus(); else { const b = $("planBtn"); if (b) b.focus(); } });
   // My journey (books, moments, reflections) stays folded under the day until you open it.
   let jOpen = store.get("five-day-plan-journey") === true;
-  function renderJourneyToggle() { const b = $("jBtn"); b.textContent = jOpen ? t().jHide : t().jShow; b.setAttribute("aria-expanded", jOpen); $("journey").hidden = !jOpen; }
+  function renderJourneyToggle() { const b = $("jBtn"); b.textContent = jOpen ? t().jHide : t().jShow; b.setAttribute("aria-expanded", jOpen); $("journey").hidden = !jOpen && !look(); }
   $("jBtn").onclick = () => { jOpen = !jOpen; store.set("five-day-plan-journey", jOpen); entering = jOpen; render(); };
   $("jq").addEventListener("input", e => { jq = e.target.value; renderJournal(); });
   $("jChips").addEventListener("click", e => { const b = e.target.closest("[data-f]"); if (!b) return; jf = b.dataset.f; renderJournal(); const f = $("jChips").querySelector(`[data-f="${jf}"]`); if (f) f.focus(); });
@@ -1192,10 +1202,13 @@
     vGen++; vStop(); vJobs.clear();
     token = null; who = whoName = whoPic = ""; syncMsg = "syncOut";
     try { google.accounts.id.disableAutoSelect(); } catch (e) {}
+    looksAllowed(false); if ($("lkSheet").open) $("lkSheet").close();
     renderSync(); render();
   };
   $("lang").onclick = () => { lang = lang === "en" ? "ar" : "en"; store.set("five-day-plan-lang", lang); $("snap").hidden = true; render(); };
   $("theme").onclick = () => { theme = theme === "dark" ? "light" : "dark"; store.set("five-day-plan-theme", theme); render(); };
   render();
+  // The Journal's address (#journal) is also the id of its list, so the browser would jump past the title.
+  if (location.hash === "#journal") addEventListener("load", () => requestAnimationFrame(() => window.scrollTo(0, 0)));
   startGoogle();
 })();

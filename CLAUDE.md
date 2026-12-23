@@ -61,6 +61,7 @@ python3 tests/smoke.py          # needs: pip install playwright && playwright in
 node --test tests/*.test.mjs                # reading plan logic + sync API (fakes for Google/Redis)
 PUBLIC_GOOGLE_CLIENT_ID=ours.apps.googleusercontent.com node tools/build.mjs five-day-plan && NODE_PATH=$(npm root -g) node tests/five-day-plan.e2e.mjs
 NODE_PATH=$(npm root -g) node tests/five-day-plan-voice.e2e.mjs desktop   # same build; also run with: mobile
+NODE_PATH=$(npm root -g) node tests/five-day-plan-looks.e2e.mjs             # same build: the three looks
 ```
 
 - Pages can read public build-time settings: `"%ENV:PUBLIC_NAME%"` in a page becomes that env var as a JSON string. Only `PUBLIC_*` names, never secrets.
