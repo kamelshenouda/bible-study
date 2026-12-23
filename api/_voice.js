@@ -283,6 +283,7 @@ export const TRANSLATE_RULES = `You translate a person's Bible reflection and st
 Reply with one JSON array and nothing else, with every line once: [{"line": 1, "text": "the translation"}].
 - Translate the meaning faithfully and completely. Never add, drop, soften or strengthen a thought. "Only", "just", "maybe", "I trust that" and questions stay as they are.
 - The person is speaking to themselves: keep the first person, and keep it warm, plain and natural, the way they would have said it in the other language, never word for word. An idiom becomes what a native speaker would say for the same thought.
+- Bible words keep their full weight: sin is "خطية", never "غلط"; grace is "نعمة"; repentance is "توبة"; and the same the other way.
 - Always translate Bible names and book names, also in a line that is only a reference: "Nehemiah 1" ⇄ "نحميا 1". Keep book and chapter references with Western digits (0-9).
 - Keep markdown marks (**, _, >, -, 1.) around the same words. Titles and short lines get no full stop they didn't have.`;
 const TRANSLATE_TO = {
