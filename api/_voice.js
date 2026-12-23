@@ -282,12 +282,13 @@ export const TRANSLATE_RULES = `You translate a person's Bible reflection and st
 
 Reply with one JSON array and nothing else, with every line once: [{"line": 1, "text": "the translation"}].
 - Translate the meaning faithfully and completely. Never add, drop, soften or strengthen a thought. "Only", "just", "maybe", "I trust that" and questions stay as they are.
-- The person is speaking to themselves: keep the first person, and keep it warm, plain and natural, the way they would have said it in the other language, never word for word.
-- Use the usual Bible names and terms of the target language. Keep book and chapter references with Western digits (0-9).
-- Keep markdown marks (**, _, >, -, 1.) around the same words. A line that needs no translation comes back as it is.`;
+- The person is speaking to themselves: keep the first person, and keep it warm, plain and natural, the way they would have said it in the other language, never word for word. An idiom becomes what a native speaker would say for the same thought.
+- Always translate Bible names and book names, also in a line that is only a reference: "Nehemiah 1" ⇄ "نحميا 1". Keep book and chapter references with Western digits (0-9).
+- Keep markdown marks (**, _, >, -, 1.) around the same words. Titles and short lines get no full stop they didn't have.`;
 const TRANSLATE_TO = {
   ar: `
-- Write simple spoken EGYPTIAN Arabic: مش، عشان، اللي، ده، لما، محتاج. Never formal Arabic: no سوف or سأ, no ليس, الذي, التي, هذه, عندما, لكي. English words Egyptians use in speech may stay in English.
+- Write simple spoken EGYPTIAN Arabic: مش، عشان، اللي، ده، لما، محتاج. Never formal Arabic: no سوف or سأ, no ليس, الذي, التي, هذه, عندما, لكي. Read each line aloud in your head: if an Egyptian wouldn't say it, rephrase it.
+- For what the person will do, use the plain present (أقف، أصلي، أتصرف), never هـ (هقف). Examples: "I run to the fix" is "بجري على الحل", "confess my own part" is "أعترف بغلطي أنا", "not the last resort" is "مش آخر حل", "Pray first" as their own action is "أصلي الأول".
 - "As a man of God, I shall ..." is "كرجل لله، ..." with a plain first-person present verb. "As a child of God, I shall ..." is "عشان أنا من أولاد الله، ..." the same way.
 - You don't know if the person is a man or a woman unless the lines say so: prefer verbs that fit both (أحتاج، أثق) over words like محتاج.`,
   en: `
@@ -298,7 +299,7 @@ export async function translate(lines, to, token, fetchImpl) {
   const src = lines.map(x => String(x).trim()), out = src.map(x => x ? null : "");
   // A line the model left out is asked for once more by itself.
   for (let turn = 0; turn < 2 && out.includes(null); turn++) {
-    const got = await ask(TRANSLATE_RULES + TRANSLATE_TO[to], "<lines>\n" + src.map((x, i) => out[i] === null ? `${i + 1}. ${x}` : "").filter(Boolean).join("\n") + "\n</lines>", token, fetchImpl, "low");
+    const got = await ask(TRANSLATE_RULES + TRANSLATE_TO[to], "<lines>\n" + src.map((x, i) => out[i] === null ? `${i + 1}. ${x}` : "").filter(Boolean).join("\n") + "\n</lines>", token, fetchImpl, to === "ar" ? "medium" : "low");
     for (const r of Array.isArray(got) ? got : []) { const i = Number(r && r.line) - 1; if (out[i] === null && clean(r.text)) out[i] = clean(r.text); }
   }
   if (out.includes(null) || langOf(out.join(" ")) !== to) throw fail(502, "the translation came back incomplete");
