@@ -787,6 +787,7 @@ dialog.reader #lbox{z-index:10}
 .vrec svg{color:var(--down)}[data-theme="dark"] .vrec svg{color:#d6363c}
 .vfile input{position:absolute;opacity:0;width:1px;height:1px}.vfile:focus-within,.vbtn:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .vmsg{display:flex;align-items:center;gap:10px;margin:10px 0 0}.vmsg span:empty{display:none}.vmsg.bad{color:var(--down)}
+.vai{margin:10px 0 0}.vai a{color:inherit;text-decoration:underline}
 .vspin{width:16px;height:16px;flex:none;border-radius:50%;border:2px solid var(--line);border-top-color:var(--accent);animation:spin .8s linear infinite}
 .vpanel{margin-top:16px;padding:18px;border:1px solid var(--line);border-radius:6px;background:var(--panel);animation:vin .42s cubic-bezier(.22,1,.36,1) both}
 @keyframes vin{from{opacity:0;transform:translateY(14px)}}

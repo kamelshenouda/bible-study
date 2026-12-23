@@ -4,7 +4,7 @@
 import { readBody } from "./_sync.js";
 import { transcribe, shape, study, addedWords } from "./_voice.js";
 
-export const config = { maxDuration: 120 };
+export const config = { maxDuration: 300 };
 const MAX_AUDIO = 4000000, MAX_TEXT = 40000; // Vercel accepts bodies up to 4.5 MB: about 12 minutes of 32 kbps MP3
 
 // GET runs every step on a fixed computer-voice sentence, to prove the service works before Kamel records.
@@ -15,7 +15,7 @@ async function tidy(transcript, token, fetchImpl) {
 }
 async function selfCheck(token, fetchImpl) {
   const heard = await transcribe(SAMPLE, token, fetchImpl), notes = await tidy(heard.text, token, fetchImpl);
-  return { heard, ...notes, study: await study({ transcript: heard.text, saw: notes.saw, chapters: notes.chapters }, token, fetchImpl) };
+  return { heard, ...notes, study: await study({ transcript: heard.text, saw: notes.saw, chapters: notes.chapters }, token, fetchImpl) }; // the wording for everyone
 }
 
 export function makeHandler(fetchImpl = fetch, env = process.env) {
@@ -40,7 +40,7 @@ export function makeHandler(fetchImpl = fetch, env = process.env) {
         return send(200, await tidy(transcript, token, fetchImpl));
       }
       const s = body && body.study;
-      if (s && typeof s.transcript === "string" && s.transcript.trim() && JSON.stringify(s).length <= 2 * MAX_TEXT) return send(200, await study(s, token, fetchImpl));
+      if (s && typeof s.transcript === "string" && s.transcript.trim() && JSON.stringify(s).length <= 2 * MAX_TEXT) return send(200, await study(s, token, fetchImpl, true));
       return send(400, { error: "send audio or a transcript" });
     } catch (e) {
       return send(e.status || 500, { error: e.status ? e.message : "server error" });

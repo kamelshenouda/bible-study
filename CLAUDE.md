@@ -64,7 +64,7 @@ NODE_PATH=$(npm root -g) node tests/five-day-plan-voice.e2e.mjs desktop   # same
 ```
 
 - Pages can read public build-time settings: `"%ENV:PUBLIC_NAME%"` in a page becomes that env var as a JSON string. Only `PUBLIC_*` names, never secrets.
-- Making notes from a reflection (/five-day-plan/) needs `REFLECTION_EMAILS` in Vercel: the Google emails allowed to use it. Without it nobody sees it.
+- Making notes from a reflection (/five-day-plan/) is open to everyone who signs in, with limits (`api/five-day-plan-voice.js`). `REFLECTION_EMAILS` in Vercel lists Kamel's own Google emails: no limits, and Study Notes in "man of God" wording.
 - /reading-plan/ was retired; it redirects to /five-day-plan/ (vercel.json).
 - The Five-Day plan's sync (/five-day-plan/) needs Vercel env vars `PUBLIC_GOOGLE_CLIENT_ID` and Upstash Redis (`KV_REST_API_URL`, `KV_REST_API_TOKEN`); without them the page works on each device only. See `books/five-day-plan/NOTES.md`.
 

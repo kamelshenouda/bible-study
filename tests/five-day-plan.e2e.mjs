@@ -168,7 +168,7 @@ try {
   step("tabs read Today · Journal; the plan panel keeps the intro, key numbers, weekly rhythm, settings and year chart; #plan in the URL");
   await laptop.click("#d-0");
   expect(await laptop.isVisible("#gate") && !(await laptop.isChecked("#d-0")) && saved() === null, "tick opens sign-in box, nothing ticked");
-  await laptop.click("#gateClose"); await tab(laptop, "today"); await laptop.click("#reflBtn");
+  await laptop.click("#gateClose"); await tab(laptop, "today"); await laptop.click("#todayNote");
   expect(await laptop.isVisible("#gate"), "writing a reflection opens the sign-in box");
   step("signed out: ticking or writing a reflection asks to sign in first; nothing saved");
   await laptop.click("#gateBtn #gsi"); await waitText(laptop, "sync", "Synced with kamel@example.com");
@@ -360,7 +360,7 @@ try {
   { // photos: added on one device, shown on another after sign-in
     const PNG = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAIAAABLbSncAAAAEklEQVR4nGNgYGD4z0AswK4SAFXuAf8EPy+xAAAAAElFTkSuQmCC", "base64");
     const a = await device({ viewport: { width: 1200, height: 900 }, reducedMotion: "reduce" }, true);
-    await waitText(a, "sync", "Synced"); await tab(a, "today"); await a.click("#reflBtn");
+    await waitText(a, "sync", "Synced"); await tab(a, "today");
     await a.locator("#phIn").setInputFiles({ name: "p.png", mimeType: "image/png", buffer: PNG });
     await a.waitForFunction(() => document.querySelectorAll("#today .ph img").length === 1 && document.querySelector("#today .ph img").naturalWidth > 0, null, { timeout: 8000 });
     await a.waitForTimeout(1200);

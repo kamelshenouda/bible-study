@@ -220,7 +220,7 @@
       state = merged; store.set(KEY, state);
       if (JSON.stringify(merged) !== JSON.stringify(F.cleanState(cloud))) push();
       syncMsg = "syncIn";
-      setTimeout(afterSignIn); voiceCheck();
+      setTimeout(afterSignIn); loadNotes(Object.keys(state.days).map(Number));
       changed ? scheduleRender() : renderSync();
     } catch (e) { if (syncMsg !== "syncAgain") syncMsg = "syncErr"; renderSync(); }
   }
@@ -605,7 +605,7 @@
     const nx = parts.findIndex(([l]) => !partDone(i, l)), gp = parts[nx < 0 ? 0 : nx], go = { l: gp[0], b: gp[1][0], c: gp[1][1] };
     const cqi = cq ? cq.indexOf(i) : -1;
     if (vRec && (vRec.i !== i || view !== "today")) vStop(); // leaving the day ends its recording, and its notes start
-    const note = voiceOK || noteOf(i).trim() || reflOpen.has(i) || phOf(i).length || snOf(i);
+    const note = GOOGLE_CLIENT_ID || noteOf(i).trim() || reflOpen.has(i) || phOf(i).length || snOf(i);
     const prev = lang === "ar" ? "›" : "‹", next = lang === "ar" ? "‹" : "›";
     el.innerHTML = `<div class="stripw"><button type="button" class="snav" data-s="-1" aria-label="${esc(tx.wPrev)}">${prev}</button><div class="strip" id="strip">${strip}</div><button type="button" class="snav" data-s="1" aria-label="${esc(tx.wNext)}">${next}</button></div>
       ${cq ? `<div class="cqbar"><span><b>${esc(tx.cqOn)}</b> · ${esc(cqi >= 0 ? tx.cqOf(cqi + 1, cq.length) : tx.cqLeft(cq.filter(j => !isDone(j)).length))}</span><button type="button" class="link inl" id="cqStop">${esc(tx.cqStop)}</button></div>` : ""}
@@ -1171,7 +1171,7 @@
     store.set(KEY, state); push(true); render(); // also deletes the synced copy
   }
   $("signout").onclick = () => {
-    vGen++; vStop(); vJobs.clear(); voiceOK = false; store.set(VKEY, false);
+    vGen++; vStop(); vJobs.clear();
     token = null; who = whoName = whoPic = ""; syncMsg = "syncOut";
     try { google.accounts.id.disableAutoSelect(); } catch (e) {}
     renderSync(); render();
