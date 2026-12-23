@@ -170,7 +170,7 @@ details{margin-top:12px}summary{cursor:pointer;font:600 14px/1.5 Montserrat,sans
     $("studyMsg").hidden = !!notes; $("studyMsg").textContent = studying ? t().studying : t().studyBad;
     $("studyRetry").hidden = studying || !!notes; $("studyFoot").hidden = !notes; if (!notes) return;
     $("studyFoot").textContent = t().studyFoot + (notes.checked ? "" : " " + t().unchecked);
-    const ar = $("text").lang === "ar", L = T[ar ? "ar" : "en"], add = (to, tag, s, cls) => { const e = to.appendChild(document.createElement(tag)); if (s) e.textContent = s; if (cls) e.className = cls; return e; };
+    const ar = notes.lang === "ar", L = T[ar ? "ar" : "en"], add = (to, tag, s, cls) => { const e = to.appendChild(document.createElement(tag)); if (s) e.textContent = s; if (cls) e.className = cls; return e; };
     box.lang = ar ? "ar" : "en"; box.dir = ar ? "rtl" : "ltr";
     if (notes.title) add(box, "h2", notes.title);
     const p = add(box, "div", "", "principle"); add(p, "h3", L.principle); add(p, "p", notes.principle);
@@ -188,7 +188,7 @@ details{margin-top:12px}summary{cursor:pointer;font:600 14px/1.5 Montserrat,sans
     const added = new Set(result.added), box = $("text"); box.textContent = "";
     const fill = (el, s) => { for (const w of s.split(/([\p{L}\p{N}\p{M}'’]+)/u)) { if (added.has(w)) { const m = document.createElement("mark"); m.textContent = w; el.append(m); } else el.append(w); } return el; };
     // Labels follow the language that was spoken, not the page's.
-    const ar = /[\u0600-\u06ff]/.test(result.saw.concat(result.me).join("").replace(/[^A-Za-z\u0600-\u06ff]/g, "").slice(0, 1)), L = T[ar ? "ar" : "en"];
+    const ar = result.lang === "ar", L = T[ar ? "ar" : "en"];
     box.lang = ar ? "ar" : "en"; box.dir = ar ? "rtl" : "ltr";
     if (result.title) fill(box.appendChild(document.createElement("h2")), result.title);
     for (const [k, label] of [["saw", result.passage ? L.sawIn + " " + result.passage : L.saw], ["me", L.me]]) {
