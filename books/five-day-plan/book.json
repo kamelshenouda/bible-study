@@ -14,6 +14,8 @@
   "css": ["src/style.css"],
   "scripts": ["src/fiveday.cjs"],
   "app": "src/app.js",
-  "assets": { "voice-trial.html": "trial/voice.html", "voice-lame.js": "trial/lame.js" }
+  "inline": { "/*@voice*/": "src/voice.js" },
+  "assets": { "voice-lame.js": "src/lame.js" },
+  "previewAssets": { "voice-trial.html": "trial/voice.html" }
  }
 }

@@ -16,7 +16,7 @@ function buildBook(dir) {
   for (const file of p.scripts || []) script += read(f(file));
   for (const [target, file] of Object.entries(p.assign || {})) script += `${target}=${JSON.stringify(json(f(file)))};\n`;
   let app = read(f(p.app));
-  for (const [marker, file] of Object.entries(p.inline || {})) app = app.replace(marker, read(f(file)).replace(/\n$/, ""));
+  for (const [marker, file] of Object.entries(p.inline || {})) app = app.replace(marker, () => read(f(file)).replace(/\n$/, ""));
   script += app;
   const css = (p.css || []).map(c => read(f(c))).join("\n");
   const html = read(f(p.shell)).replace("\n/*@css*/\n", () => css).replace("\n/*@script*/\n", () => script)
@@ -27,6 +27,8 @@ function buildBook(dir) {
   fs.mkdirSync(out, { recursive: true });
   fs.writeFileSync(path.join(out, "index.html"), html);
   for (const [name, file] of Object.entries(p.assets || {})) fs.copyFileSync(f(file), path.join(out, name));
+  // Trial pages are only for previews, never the public site.
+  if (process.env.VERCEL_ENV !== "production") for (const [name, file] of Object.entries(p.previewAssets || {})) fs.copyFileSync(f(file), path.join(out, name));
   console.log(`built ${cfg.slug} → dist/${cfg.slug}/index.html (${(html.length / 1024).toFixed(0)} KB)`);
   return cfg;
 }

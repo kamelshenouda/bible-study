@@ -780,3 +780,28 @@ dialog.reader #lbox{z-index:10}
 .scard.on .areas li{animation:rise .5s cubic-bezier(.22,1,.36,1) both;animation-delay:calc(.35s + var(--d) * .12s)}
 [lang="ar"] .scard .hq{font-family:Cairo,sans-serif;font-weight:700;line-height:1.5}
 [lang="ar"] .scard .cite,[lang="ar"] .scard .areas li{font-family:Cairo,sans-serif;font-size:14px}
+/* ---------- Speak or write a reflection → notes ---------- */
+.vx{margin-top:12px}.vrow{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.vrow .vbtn,.vfile{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;font-size:14px;letter-spacing:0;text-transform:none;cursor:pointer}
+[lang="ar"] :is(.vrow .vbtn,.vfile){font-size:15px}.vrow .num{font-size:14px;font-variant-numeric:tabular-nums}
+.vrec svg{color:var(--down)}[data-theme="dark"] .vrec svg{color:#d6363c}
+.vfile input{position:absolute;opacity:0;width:1px;height:1px}.vfile:focus-within,.vbtn:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.vmsg{display:flex;align-items:center;gap:10px;margin:10px 0 0}.vmsg span:empty{display:none}.vmsg.bad{color:var(--down)}
+.vspin{width:16px;height:16px;flex:none;border-radius:50%;border:2px solid var(--line);border-top-color:var(--accent);animation:spin .8s linear infinite}
+.vpanel{margin-top:16px;padding:18px;border:1px solid var(--line);border-radius:6px;background:var(--panel);animation:vin .42s cubic-bezier(.22,1,.36,1) both}
+@keyframes vin{from{opacity:0;transform:translateY(14px)}}
+.trefl .vpanel .label,.vpanel .label{margin-bottom:12px}.vfoot{margin:16px 0 0;padding-top:12px;border-top:1px solid var(--line)}
+.vnote{font:300 17px/1.6 Outfit,sans-serif;overflow-wrap:anywhere}.vnote[lang="ar"]{font:400 18px/1.8 Cairo,sans-serif}
+.vnote p{margin:6px 0 0}.vnote ul{margin:4px 0 0;padding-inline-start:20px}.vnote li{margin-top:8px}.vnote li::marker{color:var(--accent)}
+.vnote h3{font:600 22px/1.3 Sora,sans-serif;margin:0 0 14px}.vnote[lang="ar"] h3{font:700 24px/1.45 Cairo,sans-serif}
+.vnote h4{font:600 13px/1.5 Montserrat,sans-serif;margin:18px 0 0;color:var(--muted)}.vnote h4.me{color:var(--accent)}.vnote[lang="ar"] h4{font:700 15px/1.6 Cairo,sans-serif}
+.vnote h5{font:600 17px/1.35 Sora,sans-serif;margin:0 0 4px}.vnote[lang="ar"] h5{font:700 18px/1.55 Cairo,sans-serif}
+.vnote section{margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.vnote b{font-weight:600;font-family:Montserrat,sans-serif;font-size:.92em}.vnote[lang="ar"] b{font:inherit;font-weight:700}
+.principle{border:1px solid var(--line);border-inline-start:2px solid var(--accent);border-radius:6px;padding:12px 16px}.principle h4{margin:0}.principle p{margin-top:4px}.et .principle{margin-top:14px}
+.vref{display:flex;width:max-content;max-width:100%;gap:5px;align-items:center;min-height:32px;margin-top:6px;padding:2px 10px;border:1px solid var(--line);border-radius:4px;background:none;color:var(--accent);text-decoration:none;font:600 12px/1.6 Montserrat,sans-serif;cursor:pointer;list-style:none}
+.vref[lang="ar"],.vnote[lang="ar"] .vref:not([lang]){font:700 13px/1.7 Cairo,sans-serif}.vref::-webkit-details-marker{display:none}.vref bdi{font-family:Sora,sans-serif;font-weight:600;font-size:12px}
+.vref:focus-visible,.vraw summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.verse p{color:var(--sub);font-size:16px}.verse a{color:var(--accent);white-space:nowrap}
+.vraw{border-bottom:1px solid var(--line);padding-bottom:14px}.vraw summary{cursor:pointer;font:600 14px/1.5 Montserrat,sans-serif}[lang="ar"] .vraw summary{font:700 15px/1.6 Cairo,sans-serif}.vraw .rtext{margin-top:12px;font-size:17px;color:var(--sub)}
+@media (prefers-reduced-motion:reduce){.vpanel,.vspin{animation:none}}

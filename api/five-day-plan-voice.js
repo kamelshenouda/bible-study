@@ -1,0 +1,81 @@
+// Five-Day Bible Plan: a day's reflection, spoken or typed, becomes a tidied reflection and Study Notes.
+//   GET                → {ok: true} when this person may use it
+//   GET ?ids=a,b,…     → {notes: {id: note}}   (at most 40)
+//   POST {audio}       → {transcript}          (base64 MP3; never stored)
+//   POST {transcript, reading} → the tidied reflection
+//   POST {study: {transcript, saw, chapters, others}} → the Study Notes
+//   POST {note}        → {id}                  (keeps what was made)
+//   DELETE ?id=… or ?all=1 → 204
+// Only for the Google accounts in REFLECTION_EMAILS (comma separated): every use costs AI credit, and the
+// Study Notes are written for Kamel. Everyone else gets 403 and the page shows them the plain writing box.
+import { randomBytes } from "node:crypto";
+import { verifyPerson, redis, readBody } from "./_sync.js";
+import { transcribe, shape, study, addedWords } from "./_voice.js";
+
+export const config = { maxDuration: 120 };
+const MAX_AUDIO = 4000000, MAX_TEXT = 40000, MAX_NOTE = 80000, MAX_NOTES = 600; // Vercel accepts bodies up to 4.5 MB
+const ID_RE = /^[a-f0-9]{24}$/;
+
+export function makeHandler(fetchImpl = fetch, env = process.env, rand = () => randomBytes(12)) {
+  return async function handler(req, res) {
+    res.setHeader("Cache-Control", "no-store");
+    const send = (status, obj) => { res.statusCode = status; if (obj === undefined) return res.end(); res.setHeader("Content-Type", "application/json"); res.end(JSON.stringify(obj)); };
+    try {
+      if (!["GET", "POST", "DELETE"].includes(req.method)) { res.setHeader("Allow", "GET, POST, DELETE"); return send(405, { error: "method not allowed" }); }
+      const who = await verifyPerson(req, fetchImpl);
+      if (!who) return send(401, { error: "sign in required" });
+      const q = req.query || Object.fromEntries(new URL(req.url || "/", "http://x").searchParams);
+      const set = "five-day-plan-notes:" + who.sub, key = id => "five-day-plan-note:" + who.sub + ":" + id;
+      // Deleting your own notes stays possible for everyone, even after losing access.
+      if (req.method === "DELETE") {
+        if (q.all === "1") {
+          const ids = ((await redis(["SMEMBERS", set], fetchImpl)) || []).filter(i => ID_RE.test(i));
+          if (ids.length) await redis(["DEL", ...ids.map(key)], fetchImpl);
+          await redis(["DEL", set], fetchImpl);
+          return send(204);
+        }
+        if (!ID_RE.test(String(q.id || ""))) return send(400, { error: "bad id" });
+        await redis(["DEL", key(q.id)], fetchImpl); await redis(["SREM", set, q.id], fetchImpl);
+        return send(204);
+      }
+      const allowed = String(env.REFLECTION_EMAILS || "").toLowerCase().split(",").map(s => s.trim()).filter(Boolean);
+      if (!who.email || !allowed.includes(who.email)) return send(403, { error: "not open to this account yet" });
+
+      if (req.method === "GET") {
+        if (q.ids === undefined) return send(200, { ok: true });
+        const ids = [...new Set(String(q.ids).split(","))].filter(i => ID_RE.test(i)).slice(0, 40), notes = {};
+        if (ids.length) ((await redis(["MGET", ...ids.map(key)], fetchImpl)) || []).forEach((raw, k) => { try { if (raw) notes[ids[k]] = JSON.parse(raw); } catch (e) {} });
+        return send(200, { notes });
+      }
+
+      let body; try { body = await readBody(req, MAX_AUDIO + 1000); } catch (e) { return send(e.status || 400, { error: "bad body" }); }
+      const { audio, transcript, reading, study: s, note } = body || {};
+      if (note !== undefined) {
+        const raw = note && typeof note === "object" && !Array.isArray(note) ? JSON.stringify(note) : "";
+        if (!raw || raw.length > MAX_NOTE) return send(400, { error: "bad note" });
+        if (Number(await redis(["SCARD", set], fetchImpl)) >= MAX_NOTES) return send(409, { error: "note limit reached" });
+        const id = [...rand()].map(b => b.toString(16).padStart(2, "0")).join("");
+        await redis(["SET", key(id), raw], fetchImpl); await redis(["SADD", set, id], fetchImpl);
+        return send(200, { id });
+      }
+      const token = req.headers["x-vercel-oidc-token"];
+      if (!token) return send(503, { error: "AI Gateway sign-in is not available" });
+      if (typeof audio === "string") {
+        if (audio.length > MAX_AUDIO) return send(413, { error: "too long" });
+        if (!audio || !/^[A-Za-z0-9+/]+={0,2}$/.test(audio)) return send(400, { error: "bad audio" });
+        const t = await transcribe(audio, token, fetchImpl);
+        return t.text ? send(200, { transcript: t.text }) : send(422, { error: "no speech" });
+      }
+      if (typeof transcript === "string" && transcript.trim() && transcript.length <= MAX_TEXT) {
+        const n = await shape(transcript, token, fetchImpl, typeof reading === "string" ? reading : "");
+        return send(200, { ...n, added: addedWords(transcript, [n.title, n.passage, ...n.saw, ...n.me].join("\n")) });
+      }
+      if (s && typeof s.transcript === "string" && s.transcript.trim() && JSON.stringify(s).length <= 2 * MAX_TEXT) return send(200, await study(s, token, fetchImpl));
+      return send(400, { error: "send audio, a transcript or a note" });
+    } catch (e) {
+      // A gateway "payment required" is about the site's credit, never the person's sign-in.
+      return send(e.status || 500, { error: e.status ? e.message : "server error" });
+    }
+  };
+}
+export default makeHandler();

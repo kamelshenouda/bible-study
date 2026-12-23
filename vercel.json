@@ -5,6 +5,9 @@
   "installCommand": "",
   "framework": null,
   "functions": {
+    "api/five-day-plan-voice.js": {
+      "includeFiles": "shared/bible/ar_svd.json"
+    },
     "api/voice-trial.js": {
       "includeFiles": "shared/bible/ar_svd.json"
     }

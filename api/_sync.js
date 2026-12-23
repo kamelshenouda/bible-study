@@ -2,7 +2,10 @@
 // Files starting with "_" in api/ are not routes on Vercel.
 const env = (...names) => names.map(n => process.env[n]).find(Boolean) || "";
 
-export async function verify(req, fetchImpl) {
+export const verify = async (req, fetchImpl) => { const p = await verifyPerson(req, fetchImpl); return p && p.sub; };
+
+// → { sub, email } of the signed-in person, or null. The email is only there when Google has verified it.
+export async function verifyPerson(req, fetchImpl) {
   const m = /^Bearer (.+)$/.exec(req.headers.authorization || "");
   const clientId = env("PUBLIC_GOOGLE_CLIENT_ID");
   if (!m || !clientId) return null;
@@ -11,7 +14,7 @@ export async function verify(req, fetchImpl) {
   const info = await r.json();
   const issuer = info.iss === "accounts.google.com" || info.iss === "https://accounts.google.com";
   const fresh = Number(info.exp) * 1000 > Date.now();
-  return info.aud === clientId && issuer && fresh && info.sub ? info.sub : null;
+  return info.aud === clientId && issuer && fresh && info.sub ? { sub: info.sub, email: String(info.email_verified) === "true" ? String(info.email || "").toLowerCase() : "" } : null;
 }
 
 export async function redis(cmd, fetchImpl) {

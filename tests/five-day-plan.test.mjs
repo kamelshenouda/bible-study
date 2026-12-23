@@ -36,7 +36,7 @@ test("cleanState: drops bad input, keeps only valid days", () => {
   assert.equal(F.cleanState({ start: "2026-12-14", nt: 4, days: {} }), null, "Monday start");
   assert.equal(F.cleanState({ start: "2026-12-13", nt: 3, days: {} }), null);
   assert.equal(F.cleanState({ start: "2026-02-30", nt: 1 }), null);
-  const s = F.cleanState({ start: "2026-12-13", nt: 2, st: 5, days: { 0: { done: true, note: "x", t: 1 }, 260: { done: true }, "-1": { done: true }, "01": { done: true }, 3: { done: "yes", note: 7 }, 4: { note: "y".repeat(5000), t: 2 } } });
+  const s = F.cleanState({ start: "2026-12-13", nt: 2, st: 5, days: { 0: { done: true, note: "x", t: 1 }, 260: { done: true }, "-1": { done: true }, "01": { done: true }, 3: { done: "yes", note: 7 }, 4: { note: "y".repeat(F.NOTE_MAX + 1000), t: 2 } } });
   assert.deepEqual(Object.keys(s.days), ["0", "4"]);
   assert.equal(s.days[4].note.length, F.NOTE_MAX);
 });

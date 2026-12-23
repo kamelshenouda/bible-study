@@ -58,6 +58,14 @@
 - Only 80 (23 Dec, Kamel): the 80/90 choice and Psalm 90:10 are gone, the count always runs to 80 (old synced `to: 90` is ignored). A new plan now starts at the New Testament once a year (was 4×), so the first count reads OT once, NT once.
 - Card 11 "Why day after day" (21 Dec, from Kamel's highlighted Hughes page): one short exact Hughes line ("You cannot be profoundly influenced by that which you do not know."), the rest of his paragraph in our words as chips (home, children, work, decisions, inner life). The rest of the Hughes paragraph is not pasted (copyrighted, public page); the Psalm stays in WEB/Van Dyke, not the book's ESV.
 
+## Spoken or written reflections → notes, on every day (23 Dec 2026)
+- Kamel asked for it on every day of the plan: write the raw words or record them, and the notes are made. For accounts in the Vercel env var `REFLECTION_EMAILS` (Google-verified email, comma separated) the box is always open under the day's readings; everyone else keeps the plain box. Stopping a recording starts everything by itself; typed words need "Make my notes", because the page can't know when typing is finished.
+- Code: `src/voice.js` (inlined into `app.js`), `api/five-day-plan-voice.js`, `api/_voice.js`. The raw words are the day's `note` (limit now 12,000 characters, sync body 3.5 MB). What is made from them is one Redis value per day, `five-day-plan-note:<sub>:<id>`; the day keeps only its id (`sn`). Changing the words offers "Update my notes".
+- Order everywhere: raw words, my reflection, Study Notes. The Journal list shows the reflection and its Kingdom Principle; the reader folds the raw words on top; search, PDF and Markdown export include all of it.
+- Study Notes get up to 12 other days' reflections as a second source and may link to one day, only when the lessons truly meet.
+- From his Acts 12 example: his own reading stays his ("I trust that…"), and a fact in the same chapter that balances a rescue is stated once (Herod had killed James).
+- The trial page below is built only for previews (`previewAssets`). Remove it once the real box has proved itself.
+
 ## Spoken reflections (trial, 23 Dec 2026)
 - Kamel speaks or types after reading (a typed reflection skips only the speech step); it becomes short notes. Format (F3, his order): a title, "اللي شفته في …" / "What I saw in …" as bullets, then "ليا أنا" / "For me" as bullets. A1: his own words, only tidied, nothing added. B1: stays in the language spoken, Egyptian Arabic included. D1: Kamel only first, then everyone. Audio is not kept (he first took C1, then said saving it doesn't matter): text only.
 - Trial page: `/five-day-plan/voice-trial.html` (`trial/`), API `api/voice-trial.js` + `api/_voice.js`. The API answers only on Vercel previews, which need Kamel's Vercel login; on the public site it is a 404.
@@ -68,4 +76,4 @@
 - Study Notes speak to a married man. Change that, and "man of God", before opening this to everyone.
 - He asked for his other reflections as a secondary source. The trial page can't see the Journal, so that comes with the Journal version.
 - NLT stays a link in the Study Notes too (copyright); the Van Dyke text is shown.
-- The page turns any recording into 16 kHz mono 32 kbps MP3 (`trial/lame.js`, LGPL) because Safari records MP4 and Chrome WebM, which the transcriber doesn't take, and Vercel limits a request to 4.5 MB.
+- The page turns any recording into 16 kHz mono 32 kbps MP3 (`src/lame.js`, LGPL) because Safari records MP4 and Chrome WebM, which the transcriber doesn't take, and Vercel limits a request to 4.5 MB.
