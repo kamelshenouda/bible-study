@@ -68,7 +68,7 @@ test("notes: kept per person, read back by id, replaced and deleted; others can'
   assert.deepEqual((await w.run(w.h, "GET", "kamel", null, { ids: a })).body.notes, {});
   await w.run(w.h, "DELETE", "kamel", null, { all: "1" });
   assert.equal([...w.db.keys()].length + [...w.sets.keys()].length, 0);
-  for (const bad of [{ note: "x" }, { note: null }, { note: [] }, { note: { x: "y".repeat(80000) } }]) assert.equal((await w.run(w.h, "POST", "kamel", bad)).status, 400);
+  for (const bad of [{ note: "x" }, { note: null }, { note: [] }, { note: { x: "y".repeat(160000) } }]) assert.equal((await w.run(w.h, "POST", "kamel", bad)).status, 400);
 });
 
 test("typed words → notes; the day's reading only helps find chapters; credit running out is 402", async () => {
@@ -101,4 +101,27 @@ test("the day keeps its note id through cleaning and merging, and a full year of
   const raw = JSON.stringify({ start, nt: 1, days });
   const res = await new Promise(ok => { const r = { setHeader() {}, end() { ok(r.statusCode); } }; makeSync(w.f)({ method: "PUT", headers: { authorization: "Bearer kamel" }, [Symbol.asyncIterator]: async function* () { yield raw; } }, r); });
   assert.equal(res, 200);
+});
+
+test("translation: same lines in the other language; a missing line is asked for once more; limits hold", async () => {
+  const rows = b => [...b.messages[1].content.matchAll(/^(\d+)\. (.*)$/gm)].map(m => ({ line: +m[1], text: "كلام " + m[1] }));
+  let skip = true; const w = world(b => { const r = rows(b); if (skip) { skip = false; return r.filter(x => x.line !== 2); } return r; });
+  const r = await w.run(w.h, "POST", "guest", { translate: { lines: ["one", "two", "", "four"], to: "ar" } });
+  assert.deepEqual([r.status, r.body.lines], [200, ["كلام 1", "كلام 2", "", "كلام 4"]]); assert.equal(w.asked.length, 2); assert.ok(w.asked[1].messages[1].content.includes("2. two") && !w.asked[1].messages[1].content.includes("four"));
+  assert.ok(w.asked.every(b => b.providerOptions.gateway.disallowPromptTraining));
+  assert.equal((await w.run(w.h, "POST", "guest", { translate: { lines: ["كلام"], to: "en" } })).status, 502, "an answer in the wrong language is refused");
+  for (const bad of [{ lines: ["a"], to: "fr" }, { lines: [], to: "ar" }, { lines: [1], to: "ar" }, { lines: ["x".repeat(40001)], to: "ar" }]) assert.equal((await w.run(w.h, "POST", "guest", { translate: bad })).status, 400);
+  w.db.set(`five-day-plan-use:${new Date().toISOString().slice(0, 10)}:translate:2`, "6");
+  assert.equal((await w.run(w.h, "POST", "guest", { translate: { lines: ["one"], to: "ar" } })).status, 429);
+});
+
+test("several reflections a day: cleaned, merged with the day, and safe from pages that don't know them", async () => {
+  const id = "b".repeat(24), start = "2026-12-20", day = { note: "a", t: 5, more: { 1: { note: "b", sn: id }, 2: { note: "" }, 9: { note: "no" }, x: { note: "no" } } };
+  assert.deepEqual(F.cleanState({ start, nt: 1, days: { 3: day } }).days[3].more, { 1: { note: "b", sn: id } });
+  assert.deepEqual(F.cleanState({ start, nt: 1, days: { 3: { more: { 2: { note: "only" } } } } }).days[3].more, { 2: { note: "only" } });
+  const w = world(() => ({})), h = makeSync(w.f), put = body => new Promise(ok => { const r = { setHeader() {}, end() { ok(r.statusCode); } }; h({ method: "PUT", body, headers: { authorization: "Bearer kamel" } }, r); });
+  const kept = () => JSON.parse([...w.db.values()][0]).days[3];
+  await put({ start, nt: 1, days: { 3: day }, v: 2 }); assert.equal(kept().more[1].note, "b");
+  await put({ start, nt: 1, days: { 3: { note: "new", t: 9 } } }); assert.deepEqual([kept().note, kept().more[1].note], ["new", "b"]);
+  await put({ start, nt: 1, days: { 3: { note: "new", t: 10 } }, v: 2 }); assert.equal(kept().more, undefined, "a page that knows them can remove them");
 });
