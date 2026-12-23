@@ -4,6 +4,11 @@
   "outputDirectory": "dist",
   "installCommand": "",
   "framework": null,
+  "functions": {
+    "api/voice-trial.js": {
+      "includeFiles": "shared/bible/ar_svd.json"
+    }
+  },
   "redirects": [
     {
       "source": "/(.*)",

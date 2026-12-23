@@ -2,12 +2,16 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { makeHandler } from "../api/voice-trial.js";
-import { addedWords } from "../api/_voice.js";
+import { addedWords, applyFixes, verse } from "../api/_voice.js";
 
 const run = async (h, body, over = {}) => { const res = { headers: {}, setHeader(k, v) { this.headers[k] = v; }, end(s) { this.body = JSON.parse(s); } };
   await h({ method: "POST", headers: { "x-vercel-oidc-token": "tok" }, body, ...over }, res); return res; };
 const json = (o, status = 200) => ({ ok: status < 400, status, json: async () => o });
 const PREVIEW = { VERCEL_ENV: "preview" };
+const chat = o => json({ choices: [{ finish_reason: "stop", message: { content: typeof o === "string" ? o : JSON.stringify(o) } }] });
+const NOTES = { title: "God is faithful", passage: "Genesis 1", saw: ["God is faithful."], me: ["I need to trust."] };
+const step = b => ({ "You turn": "shape", "You proo": "check", "You find": "verses" })[b.messages[0].content.slice(0, 8)];
+const gateway = replies => async (url, o) => chat(replies[step(JSON.parse(o.body))]);
 const never = () => { throw new Error("must not call the gateway"); };
 
 test("only runs on previews, with a token, for a POST with valid input", async () => {
@@ -19,26 +23,60 @@ test("only runs on previews, with a token, for a POST with valid input", async (
   assert.equal((await run(h, { audio: "A".repeat(4000001) })).statusCode, 413);
 });
 
-test("both steps ask for no training", async () => {
-  const calls = [];
-  const h = makeHandler(async (url, o) => { calls.push([url, o.headers, JSON.parse(o.body)]);
-    return json(url.includes("transcription") ? { text: " um God is faithful ", durationInSeconds: 3 } : { choices: [{ finish_reason: "stop", message: { content: "God is faithful." } }] }); }, PREVIEW);
-  assert.deepEqual((await run(h, { audio: "AAAA" })).body, { transcript: "um God is faithful", seconds: 3 });
-  assert.deepEqual((await run(h, { transcript: "um God is faithful" })).body, { text: "God is faithful.", added: [] });
-  assert.equal(calls.length, 2);
+test("every step asks for no training, and the second check fixes the notes", async () => {
+  const calls = [], said = "um Genesis one God is only faithful I need to trust";
+  const h = makeHandler(async (url, o) => { const b = JSON.parse(o.body); calls.push([url, o.headers, b]);
+    if (url.includes("transcription")) return json({ text: ` ${said} `, durationInSeconds: 3 });
+    return chat({ shape: { ...NOTES, chapters: ["GEN 1"] }, check: "```json\n" + JSON.stringify([{ find: "is faithful.", replace: "is only faithful." }]) + "\n```", verses: [] }[step(b)]); }, PREVIEW);
+  assert.deepEqual((await run(h, { audio: "AAAA" })).body, { transcript: said, seconds: 3 });
+  assert.deepEqual((await run(h, { transcript: said })).body, { ...NOTES, saw: ["God is only faithful."], checked: true, verses: [null], added: [] });
+  assert.equal(calls.length, 4);
   for (const [, headers, b] of calls) { assert.equal(headers.Authorization, "Bearer tok"); assert.deepEqual(b.providerOptions.gateway, { disallowPromptTraining: true }); }
   assert.ok(calls[0][2].providerOptions.azure.phraseList.phrases.includes("Genesis") && calls[0][2].providerOptions.azure.phraseList.phrases.includes("التكوين"));
+});
+
+test("if the second check fails, the notes still arrive and say so", async () => {
+  let n = 0;
+  const r = await run(makeHandler(async () => n++ ? json({ error: "x" }, 500) : chat(NOTES), PREVIEW), { transcript: "God is faithful" });
+  assert.equal(r.statusCode, 200); assert.equal(r.body.checked, false); assert.deepEqual(r.body.saw, NOTES.saw);
+});
+
+test("letters left hanging before English words go, and the chapter is a digit", async () => {
+  const said = "في تكوين واحد أنا محتاج أ slow down و listen وربنا قادر", notes = { title: "محتاج أ slow down", passage: "تكوين واحد", saw: ["ربنا قادر"], me: ["أنا محتاج أ slow down و listen"] };
+  const r = await run(makeHandler(gateway({ shape: notes, check: [] }), PREVIEW), { transcript: said });
+  assert.deepEqual(r.body, { title: "محتاج slow down", passage: "تكوين 1", saw: ["ربنا قادر"], me: ["أنا محتاج slow down و listen"], checked: true, verses: [null], added: ["ربنا"] });
+});
+
+test("verses come only from the real chapters, and a bad pick is dropped", async () => {
+  const shape = { ...NOTES, saw: ["Light.", "Rest.", "Helper.", "Other book.", "Too long."], chapters: ["GEN 1", "GEN 2", "GEN 99", "XXX 1"] };
+  const verses = [{ point: 1, ref: "GEN 1:3" }, { point: 2, ref: "GEN 2:2-3" }, { point: 3, ref: "GEN 2:99" }, { point: 4, ref: "JHN 1:5" }, { point: 5, ref: "GEN 1:1-31" }, { point: 9, ref: "GEN 1:1" }, null];
+  const r = await run(makeHandler(gateway({ shape, check: [], verses }), PREVIEW), { transcript: "x" });
+  assert.deepEqual(r.body.verses.map(v => v && [v.code, v.ch, v.from, v.to]), [["GEN", 1, 3, 3], ["GEN", 2, 2, 3], null, null, null]);
+  assert.equal(r.body.verses[0].text, "وقال الله ليكن نور فكان نور."); assert.equal(r.body.verses[0].ar, "التكوين");
+  const broken = await run(makeHandler(gateway({ shape, check: [], verses: "sorry" }), PREVIEW), { transcript: "x" });
+  assert.equal(broken.statusCode, 200); assert.equal(broken.body.checked, true); assert.deepEqual(broken.body.verses, [null, null, null, null, null]);
+  for (const bad of [null, "", "GEN 1", "GEN 0:1", "GEN 1:0", "GEN 1:3-2", "gen 1:3"]) assert.equal(verse(bad), null);
+  assert.equal(verse("REV 22:21").en, "Revelation");
+});
+
+test("applyFixes takes only small replacements that match exactly once", () => {
+  const n = { title: "نور", passage: "", saw: ["ربنا رأى آدم", "يخلق نور"], me: ["محتاج نور"] };
+  assert.deepEqual(applyFixes(n, [{ find: "رأى", replace: "شاف" }, { find: "نور", replace: "ضلمة" }, { find: "missing", replace: "x" }, { find: "محتاج", replace: "y".repeat(90) }, { find: "آدم", replace: "" }, null]),
+    { ...n, saw: ["ربنا شاف آدم", "يخلق نور"] });
+  for (const bad of [null, {}, "x"]) assert.deepEqual(applyFixes(n, bad), n);
 });
 
 test("silence, missing credit and cut-off answers are errors, never half a reflection", async () => {
   assert.equal((await run(makeHandler(async () => json({ text: "" }), PREVIEW), { audio: "AAAA" })).statusCode, 422);
   const r = await run(makeHandler(async () => json({ error: "ZDR requires a paid account" }, 403), PREVIEW), { audio: "AAAA" });
   assert.equal(r.statusCode, 402); assert.match(r.body.error, /paid/);
-  assert.equal((await run(makeHandler(async () => json({ choices: [{ finish_reason: "length", message: { content: "God is" } }] }), PREVIEW), { transcript: "God is faithful" })).statusCode, 502);
+  assert.equal((await run(makeHandler(async () => json({ choices: [{ finish_reason: "length", message: { content: "{\"title\": \"God" } }] }), PREVIEW), { transcript: "God is faithful" })).statusCode, 502);
+  for (const bad of ["sorry, no", { title: "x", saw: [], me: [] }]) assert.equal((await run(makeHandler(async () => chat(bad), PREVIEW), { transcript: "God is faithful" })).statusCode, 502);
 });
 
 test("addedWords finds what wasn't said, and ignores Arabic spelling variants", () => {
   assert.deepEqual(addedWords("Um, I I think God is patient", "I think God is patient and kind."), ["and", "kind"]);
   assert.deepEqual(addedWords("احنا شفنا ان ربنا امين في الرحله على طول", "إحنا شفنا إن ربنا أمين في الرحلة علي طول."), []);
   assert.deepEqual(addedWords("ربنا كان معاه", "ربنا كان معاه في السجن"), ["في", "السجن"]);
+  assert.deepEqual(addedWords("في تكوين واحد", "تكوين 1، 2"), ["2"]);
 });
