@@ -15,7 +15,7 @@
     ["Romans","رومية",16,2],["1 Corinthians","كورنثوس الأولى",16,2],["2 Corinthians","كورنثوس الثانية",13,2],["Galatians","غلاطية",6,2],["Ephesians","أفسس",6,2],["Philippians","فيلبي",4,2],["Colossians","كولوسي",4,2],["1 Thessalonians","تسالونيكي الأولى",5,2],["2 Thessalonians","تسالونيكي الثانية",3,2],["1 Timothy","تيموثاوس الأولى",6,2],["2 Timothy","تيموثاوس الثانية",4,2],["Titus","تيطس",3,2],["Philemon","فليمون",1,2],
     ["Hebrews","العبرانيين",13,3],["James","يعقوب",5,3],["1 Peter","بطرس الأولى",5,3],["2 Peter","بطرس الثانية",3,3],["1 John","يوحنا الأولى",5,3],["2 John","يوحنا الثانية",1,3],["3 John","يوحنا الثالثة",1,3],["Jude","يهوذا",1,3],
     ["Revelation","الرؤيا",22,4]];
-  const DAYS = 260, WEEKS = 52, NT_OPTS = [1, 2, 4], OT_OPTS = [1, 2], NOTE_MAX = 12000, PHOTO_MAX = 6;
+  const DAYS = 260, WEEKS = 52, NT_OPTS = [1, 2, 4], OT_OPTS = [1, 2], NOTE_MAX = 12000, PHOTO_MAX = 6, REFL_MAX = 6;
   const expand = books => { const a = []; books.forEach((b, i) => { for (let c = 1; c <= b[2]; c++) a.push([i, c]); }); return a; };
   const OT_CH = expand(OT), NT_CH = expand(NT);
   // OT once (o = 1) or twice (o = 2) a year, spread evenly over each pass.
@@ -68,7 +68,15 @@
       const ph = Array.isArray(v.ph) ? [...new Set(v.ph.filter(x => typeof x === "string" && /^l?[a-f0-9]{24}$/.test(x)))].slice(0, PHOTO_MAX) : [];
       // sn: id of the notes made from the day's reflection (tidied reflection + Study Notes), kept by /api/five-day-plan-voice.
       const sn = typeof v.sn === "string" && /^[a-f0-9]{24}$/.test(v.sn) ? v.sn : "";
-      if (done || note || t || o || n || ph.length || sn) days[i] = { done, note, t, ...(o ? { o } : {}), ...(n ? { n } : {}), ...(ph.length ? { ph } : {}), ...(sn ? { sn } : {}) };
+      // more: the day's other reflections (say, one for each Testament's reading), { slot 1–5: { note, sn } }. The first stays in note / sn.
+      const more = {};
+      if (v.more && typeof v.more === "object") for (let k = 1; k < REFL_MAX; k++) {
+        const m = v.more[k]; if (!m || typeof m !== "object") continue;
+        const mn = typeof m.note === "string" ? m.note.slice(0, NOTE_MAX) : "", ms = typeof m.sn === "string" && /^[a-f0-9]{24}$/.test(m.sn) ? m.sn : "";
+        if (mn || ms) more[k] = { note: mn, ...(ms ? { sn: ms } : {}) };
+      }
+      const hasMore = Object.keys(more).length > 0;
+      if (done || note || t || o || n || ph.length || sn || hasMore) days[i] = { done, note, t, ...(o ? { o } : {}), ...(n ? { n } : {}), ...(ph.length ? { ph } : {}), ...(sn ? { sn } : {}), ...(hasMore ? { more } : {}) };
     }
     const on = s.on === true || (s.on === undefined && Object.keys(days).length > 0);
     return { start: s.start, nt: s.nt, ot: OT_OPTS.includes(s.ot) ? s.ot : 1, on, lag: int(s.lag, 5000), mode: MODES.includes(s.mode) ? s.mode : "", ack: int(s.ack, DAYS),
@@ -84,6 +92,14 @@
     const s = b.st > a.st ? b : a, days = { ...a.days };
     for (const k of Object.keys(b.days)) if (!days[k] || b.days[k].t > days[k].t) days[k] = b.days[k];
     return cleanState({ start: s.start, nt: s.nt, ot: s.ot, on: s.on, lag: s.lag, mode: s.mode, ack: s.ack, st: s.st, by: s.by, to: s.to, days });
+  }
+
+  // A page opened before days could hold several reflections doesn't know `more` and would send the days back without it.
+  // Such a page doesn't mark what it sends with v: 2, so the server puts back what it already has.
+  function keepMore(old, sent, next) {
+    if (!old || (sent && sent.v === 2)) return next;
+    for (const k of Object.keys(old.days)) { const more = old.days[k].more; if (more) next.days[k] = next.days[k] ? { ...next.days[k], more } : old.days[k]; }
+    return next;
   }
 
   // Reading days in a row that are ticked. Rest days never break it; today's reading doesn't until the day is over.
@@ -137,5 +153,5 @@
     const age = year - by, past = age >= to, years = past ? 10 : to - age;
     return { age, past, years, ot: years * ot, nt: years * nt };
   }
-  return { lifetime, mdToHtml, mdPlain, journey, streak, OT, NT, DAYS, WEEKS, NT_OPTS, OT_OPTS, NOTE_MAX, PHOTO_MAX, OT_CH, NT_CH, otDay, ntDay, passage, iso, fromIso, addDays, nextSunday, dateOf, position, cleanState, mergeState };
+  return { lifetime, mdToHtml, mdPlain, journey, streak, OT, NT, DAYS, WEEKS, NT_OPTS, OT_OPTS, NOTE_MAX, PHOTO_MAX, REFL_MAX, keepMore, OT_CH, NT_CH, otDay, ntDay, passage, iso, fromIso, addDays, nextSunday, dateOf, position, cleanState, mergeState };
 });

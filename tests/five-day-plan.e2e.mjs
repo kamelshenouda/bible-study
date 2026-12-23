@@ -226,8 +226,8 @@ try {
     step("opened on Plan, signed in from the Sync box → lands on Today");
   }
   expect(await phone.locator('#ntMenu [aria-checked="true"]').getAttribute("data-n") === "2", "phone got nt");
-  await tab(phone, "plan");
-  expect(await phone.locator("#d-0").isChecked() && (await phone.locator("#journal").textContent()).includes("Light in the beginning"), "phone got tick + note");
+  await tab(phone, "journal"); expect((await phone.locator("#journal").textContent()).includes("Light in the beginning"), "phone got the note");
+  await tab(phone, "plan"); expect(await phone.locator("#d-0").isChecked(), "phone got the tick");
   step("phone: quiet sign-in opens the begun plan with the same settings, tick and reflection");
   await phone.click("#d-1"); await phone.click("#d-0"); await phone.waitForTimeout(400); // tick day 2, untick day 1
   s = saved();
@@ -237,8 +237,10 @@ try {
   expect(overflow <= 0 && bar.y + bar.height > 844 - 40, "phone overflow " + overflow + " / tab bar at " + JSON.stringify(bar));
   step("phone tick and untick saved (note kept); tab bar sits at the bottom; no sideways scroll");
 
+  await tab(laptop, "plan");
   await laptop.evaluate(() => document.dispatchEvent(new Event("visibilitychange")));
   await laptop.waitForFunction(() => !document.getElementById("d-0").checked && document.getElementById("d-1").checked, null, { timeout: 5000 });
+  await tab(laptop, "today");
   step("laptop picks up the phone's untick and tick (the untick isn't undone by the laptop's older copy)");
 
   await tab(phone, "today"); await phone.click("#lang"); await phone.click("#theme");

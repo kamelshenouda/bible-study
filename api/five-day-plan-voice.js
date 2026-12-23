@@ -3,6 +3,7 @@
 //   POST {audio}       → {transcript}          (base64 MP3; never stored)
 //   POST {transcript, reading} → the tidied reflection
 //   POST {study: {transcript, saw, chapters, others}} → the Study Notes
+//   POST {translate: {lines, to: "ar" | "en"}} → {lines}  (the same lines in the other language)
 //   POST {note}        → {id}                  (keeps what was made)
 //   DELETE ?id=… or ?all=1 → 204
 // Open to everyone who signs in. The Google accounts in REFLECTION_EMAILS (comma separated) are Kamel's own: their
@@ -10,11 +11,11 @@
 // reflections at $0.04) is shared, so everyone else has a daily limit each and one monthly limit together.
 import { randomBytes } from "node:crypto";
 import { verifyPerson, redis, readBody } from "./_sync.js";
-import { transcribe, shape, study, addedWords } from "./_voice.js";
+import { transcribe, shape, study, translate, addedWords } from "./_voice.js";
 
 export const config = { maxDuration: 300 };
-const MAX_AUDIO = 4000000, MAX_TEXT = 40000, MAX_NOTE = 80000, MAX_NOTES = 600; // Vercel accepts bodies up to 4.5 MB
-const PER_DAY = 6, PER_MONTH = 90; // of each step: writing down, reflection, Study Notes
+const MAX_AUDIO = 4000000, MAX_TEXT = 40000, MAX_NOTE = 160000, MAX_NOTES = 1600; // Vercel accepts bodies up to 4.5 MB
+const PER_DAY = 6, PER_MONTH = 90; // of each step: writing down, reflection, Study Notes, translation
 const ID_RE = /^[a-f0-9]{24}$/;
 
 export function makeHandler(fetchImpl = fetch, env = process.env, rand = () => randomBytes(12)) {
@@ -55,7 +56,7 @@ export function makeHandler(fetchImpl = fetch, env = process.env, rand = () => r
       }
 
       let body; try { body = await readBody(req, MAX_AUDIO + 1000); } catch (e) { return send(e.status || 400, { error: "bad body" }); }
-      const { audio, transcript, reading, study: s, note } = body || {};
+      const { audio, transcript, reading, study: s, translate: tr, note } = body || {};
       if (note !== undefined) {
         const raw = note && typeof note === "object" && !Array.isArray(note) ? JSON.stringify(note) : "";
         if (!raw || raw.length > MAX_NOTE) return send(400, { error: "bad note" });
@@ -79,6 +80,10 @@ export function makeHandler(fetchImpl = fetch, env = process.env, rand = () => r
         return send(200, { ...n, added: addedWords(transcript, [n.title, n.passage, ...n.saw, ...n.me].join("\n")) });
       }
       if (s && typeof s.transcript === "string" && s.transcript.trim() && JSON.stringify(s).length <= 2 * MAX_TEXT) { await spend("study"); return send(200, await study(s, token, fetchImpl, owner)); }
+      if (tr && ["ar", "en"].includes(tr.to) && Array.isArray(tr.lines) && tr.lines.length && tr.lines.length <= 400 && tr.lines.every(x => typeof x === "string") && tr.lines.some(x => x.trim()) && tr.lines.join("").length <= MAX_TEXT) {
+        await spend("translate");
+        return send(200, { lines: await translate(tr.lines, tr.to, token, fetchImpl) });
+      }
       return send(400, { error: "send audio, a transcript or a note" });
     } catch (e) {
       // A gateway "payment required" is about the site's credit, never the person's sign-in.

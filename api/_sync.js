@@ -32,7 +32,7 @@ export async function readBody(req, maxBytes) {
   return JSON.parse(raw || "null");
 }
 
-export function makeSyncHandler({ prefix, clean, maxBytes = 20000 }, fetchImpl = fetch) {
+export function makeSyncHandler({ prefix, clean, keep, maxBytes = 20000 }, fetchImpl = fetch) {
   return async function handler(req, res) {
     res.setHeader("Cache-Control", "no-store");
     const send = (status, obj) => { res.statusCode = status; if (obj === undefined) return res.end(); res.setHeader("Content-Type", "application/json"); res.end(JSON.stringify(obj)); };
@@ -48,8 +48,9 @@ export function makeSyncHandler({ prefix, clean, maxBytes = 20000 }, fetchImpl =
       }
       if (req.method === "DELETE") { await redis(["DEL", key], fetchImpl); return send(204); }
       let body; try { body = await readBody(req, maxBytes); } catch (e) { return send(e.status || 400, { error: "bad body" }); }
-      const ok = clean(body);
+      let ok = clean(body);
       if (!ok) return send(400, { error: "invalid plan" });
+      if (keep && body.v !== 2) { let old = null; try { old = clean(JSON.parse(await redis(["GET", key], fetchImpl))); } catch (e) { if (e.status) throw e; } ok = keep(old, body, ok); }
       await redis(["SET", key, JSON.stringify(ok)], fetchImpl);
       return send(200, { state: ok });
     } catch (e) {
