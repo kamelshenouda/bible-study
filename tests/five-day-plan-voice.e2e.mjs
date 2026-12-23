@@ -25,7 +25,7 @@ const fake = async (url, o = {}) => {
     const c = b.messages[0].content; asked.push(b); await new Promise(r => setTimeout(r, 150));
     if (c.startsWith("You turn") && failShape || c.startsWith("You write") && failStudy) { failShape = failStudy = false; return { ok: false, status: 500, json: async () => ({}) }; }
     // The fake translation: each line comes back marked, in the other alphabet.
-    if (c.startsWith("You translate")) { const rows = [...b.messages[1].content.matchAll(/^(\d+)\. /gm)].map(m => ({ line: +m[1], text: (ar ? "English line " : "سطر بالعربي ") + m[1] })); return { ok: true, json: async () => ({ choices: [{ finish_reason: "stop", message: { content: JSON.stringify(rows) } }] }) }; }
+    if (c.startsWith("You translate")) { const rows = [...b.messages[1].content.matchAll(/^(\d+)\. /gm)].map(m => ({ line: +m[1], text: (/EGYPTIAN/.test(c) ? "سطر بالعربي " : "English line ") + m[1] })); return { ok: true, json: async () => ({ choices: [{ finish_reason: "stop", message: { content: JSON.stringify(rows) } }] }) }; }
     return { ok: true, json: async () => ({ choices: [{ finish_reason: "stop", message: { content: JSON.stringify(c.startsWith("You turn") ? REFL : c.startsWith("You find") ? [{ point: 1, ref: "ACT 12:6" }] : c.startsWith("You write") ? (/man of God|كرجل لله/.test(c) ? STUDY : { ...STUDY, principle: ANYONE }) : []) } }] }) };
   }
   const [c, k, ...v] = b, s = sets.get(k) || new Set();
@@ -138,11 +138,21 @@ try {
   { // Day 1 has only typed words: its translation is kept on this device
     const c0 = '#journal .rcard[data-k="0"]'; await q.click(c0 + " summary"); await q.click(c0 + " [data-tr]"); const sideways = ar ? "سطر بالعربي" : "سطر بالعربي"; await q.waitForFunction(([c]) => !document.querySelector(c + " .rtext").textContent.includes("God spoke"), [c0]).catch(() => {}); await q.waitForTimeout(200);
     if (!ar) { expect((await q.textContent(c0 + " .rtext")).includes(sideways), "words without notes are translated too"); await q.click(c0 + " [data-tr]"); expect((await q.textContent(c0 + " .rtext")).includes("God spoke"), "and back"); }
+    else await q.click(c0 + " [data-tr]"); // it was already in Arabic by itself, so the first tap showed the original
   }
   await q.click("#expBtn"); await q.click('[data-x="txt"]'); const [dl] = await Promise.all([q.waitForEvent("download"), q.click("#exGo")]); const md = fs.readFileSync(await dl.path(), "utf8");
   expect(md.includes(STUDY.principle) && md.includes(REFL.saw[0]) && md.includes("James") !== ar, "text export has all three parts");
   await q.click("#expBtn"); await q.click('[data-x="pdf"]'); const [w] = await Promise.all([q.waitForEvent("popup"), q.click("#exGo")]); await w.waitForSelector(".study"); expect((await w.textContent("body")).includes(STUDY.question), "booklet has the notes"); await w.close();
   step("another device: Journal, search, reader, translation and both exports have the notes");
+  { // reflections follow the page's language by themselves; each is translated once, for every device
+    const tr = () => asked.filter(b => b.messages[0].content.startsWith("You translate")).length, other = ar ? /English line/ : /سطر بالعربي/, dn = Object.entries(saved("kamel").days).filter(([, d]) => d.sn).length;
+    const titles = pg => pg.$$eval("#journal .rcard .ch b", e => e.map(x => x.textContent)), all = pg => pg.waitForFunction(([src, n]) => [...document.querySelectorAll("#journal .rcard .ch b")].filter(x => new RegExp(src).test(x.textContent)).length >= n, [other.source, dn], { timeout: 20000 });
+    const before = await titles(q); await q.click("#lang"); await all(q); await q.waitForTimeout(800); const n0 = tr();
+    await q.waitForTimeout(1200); expect(tr() === n0, "nothing is translated twice"); await shot(q, "6-other-language");
+    await q.click("#lang"); await q.waitForTimeout(300); expect((await titles(q)).join() === before.join(), "back in the first language, the originals"); await q.click("#lang"); await q.waitForTimeout(900); expect(tr() === n0, "kept, not made again");
+    const z = await open("kamel"); await z.waitForSelector(CARD); const day1 = ar ? 1 : 0; await z.waitForTimeout(1500); const n1 = tr(); await z.click("#lang"); await z.click('#tabbar [data-v="journal"]'); await all(z); await z.waitForTimeout(900); expect(tr() - n1 <= 1 - day1, "a new device uses the saved translations: " + (tr() - n1)); await z.context().close();
+    step("the page's language decides: every reflection changes with it, translated once and kept");
+  }
 
   await p.click("#planBtn"); await p.click("#shReset"); await p.click("#shReset"); await p.waitForTimeout(600);
   expect(![...db.keys()].some(k => k.startsWith("five-day-plan-note:kamel")), "start over deletes the notes"); step("start over deletes the notes everywhere");

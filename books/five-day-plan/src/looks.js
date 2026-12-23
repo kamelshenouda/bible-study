@@ -117,7 +117,7 @@
   }
   const lookKeys = () => jIds().flatMap(i => refs(i).length ? refs(i) : [i]);
   function lookItem(k) {
-    const i = dayOf(k), n = nOf(k), raw = rawOf(k).replace(/\s+/g, " "), line = keyLine(n), title = n && n.title || raw.slice(0, 200) || (phOf(i).length && !refs(i).length ? lk().photos : vt().fresh);
+    const i = dayOf(k), n = nOf(k), raw = F.mdPlain(noteNow(k)).trim().replace(/\s+/g, " "), line = keyLine(n), title = n && n.title || raw.slice(0, 200) || (phOf(i).length && !refs(i).length ? lk().photos : vt().fresh);
     return { k, i, line, title, own: !(n && n.title), where: n && n.passage || `${otP(i)} · ${ntP(i)}`, d: dateOf(i) };
   }
   const lookText = k => (F.mdPlain(noteOf(k)) + " " + vnText(k) + " " + otP(dayOf(k)) + " " + ntP(dayOf(k)) + " " + fmtLong(dateOf(dayOf(k)))).toLowerCase();
@@ -183,7 +183,7 @@
     const L = look(), tx = t(), x = lk(), d = $("reader"), cur = rIds[rAt], full = lookKeys();
     rIds = rIds.filter(k => full.includes(k)); if (!rIds.length) { d.close(); return; }
     rAt = rIds.includes(cur) ? rIds.indexOf(cur) : Math.min(rAt, rIds.length - 1);
-    const k = rIds[rAt], i = dayOf(k), n = nOf(k), o = lookItem(k), raw = noteOf(k).trim(), has = refs(i).includes(k), v = vnOf(k), tr = v ? v.tr : trRaw(k), trName = tr && trOn.has(k) ? vt().orig : tr ? vt().trans : trLang(k) === "ar" ? vt().toEn : vt().toAr;
+    const k = rIds[rAt], i = dayOf(k), n = nOf(k), o = lookItem(k), raw = noteOf(k).trim(), has = refs(i).includes(k), v = vnOf(k), tr = v ? v.tr : trRaw(k), trName = tr && trOn(k) ? vt().orig : tr ? vt().trans : trLang(k) === "ar" ? vt().toEn : vt().toAr;
     const day = `${esc(fmtLong(o.d))} · ${esc(tx.dayRow(i + 1))}`, h1 = n && n.title ? `<h2 dir="auto">${esc(n.title)}</h2>` : "", pics = phOf(i).length ? `<div class="phs rph">${thumbs(i, false)}</div>` : "";
     let body = partsHtml(k, "l" + k, true);
     if (L === 3 && n) { // one part at a time
@@ -191,7 +191,7 @@
       body = trBar(k) + `<div class="lks kseg" role="group">${segs.map(([s, l]) => `<button type="button" data-kseg="${s}" aria-pressed="${s === at}">${esc(l)}</button>`).join("")}</div>${at === "raw" ? rawHtml(k) : at === "study" ? studyPart(n, "l" + k) : reflPart(n)}`;
     }
     d.setAttribute("aria-label", tx.vJournal);
-    d.innerHTML = `<div class="rtop"><button type="button" class="kico" id="rX" aria-label="${esc(x.back)}">${fwdIc(false)}</button><span class="rtr">${has && GOOGLE_CLIENT_ID ? `<button type="button" class="kico" data-tr="${k}" aria-label="${esc(trName)}" title="${esc(trName)}" aria-pressed="${!!tr && trOn.has(k)}">${GLOBE}</button>` : ""}<button type="button" class="kico kaa" id="kAa" aria-label="${esc(vt().size)}" aria-expanded="${d.classList.contains("sz")}">Aa</button><button type="button" class="kico" data-edit="${k}" aria-label="${esc(tx.rEdit)}">${PENCIL}</button></span></div><div class="kszr">${sizer()}</div>
+    d.innerHTML = `<div class="rtop"><button type="button" class="kico" id="rX" aria-label="${esc(x.back)}">${fwdIc(false)}</button><span class="rtr">${has && GOOGLE_CLIENT_ID ? `<button type="button" class="kico" data-tr="${k}" aria-label="${esc(trName)}" title="${esc(trName)}" aria-pressed="${!!tr && trOn(k)}">${GLOBE}</button>` : ""}<button type="button" class="kico kaa" id="kAa" aria-label="${esc(vt().size)}" aria-expanded="${d.classList.contains("sz")}">Aa</button><button type="button" class="kico" data-edit="${k}" aria-label="${esc(tx.rEdit)}">${PENCIL}</button></span></div><div class="kszr">${sizer()}</div>
       <article class="rbody">${L === 2 ? `<div class="ke khead"><span class="kd"><small>${esc(fmt(o.d, { weekday: "short" }))}</small><b class="num">${o.d.getDate()}</b></span><div class="kx"><span class="kl" dir="auto">${esc(o.where)}</span>${h1}<span class="ks">${day}</span></div></div>` : `<span class="kl"><bdi>${L === 3 ? esc(o.where) : day}</bdi></span>${h1}<p class="ks">${L === 3 ? day : `<bdi>${esc(o.where)}</bdi>`}</p>`}${body}${pics}</article>
       <div class="rnav"><button type="button" id="rPrev"${rAt >= rIds.length - 1 ? " disabled" : ""}>${fwdIc(false)}<span>${esc(tx.rEarlier)}</span></button><span class="small num" role="status" aria-label="${esc(tx.rOf(rAt + 1, rIds.length))}">${rAt + 1} / ${rIds.length}</span><button type="button" id="rNext"${rAt <= 0 ? " disabled" : ""}><span>${esc(tx.rLater)}</span>${fwdIc(true)}</button></div>`;
     d.scrollTop = 0; hydratePhotos();
