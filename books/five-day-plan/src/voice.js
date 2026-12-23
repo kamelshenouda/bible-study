@@ -89,12 +89,14 @@
   const folds = new Map(), CHEV = '<svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
   const fold = (id, open, cls, head, body) => `<details class="fold ${cls}" data-fold="${esc(id)}"${(folds.has(id) ? folds.get(id) : open) ? " open" : ""}><summary>${head}${CHEV}</summary><div class="fb">${body}</div></details>`;
   const rawHtml = k => { const tr = !vnOf(k) && trOn.has(k) && trRaw(k); return `<div class="rtext md" dir="auto">${F.mdToHtml(tr || noteOf(k))}</div>`; };
+  const reflPart = n => `${reflHtml(n, false, true)}${n.added.length || !n.checked ? `<p class="small vfoot">${esc([n.checked ? "" : vt().unchecked, n.added.length ? vt().added + " " + n.added.join(lang === "ar" ? "، " : ", ") : ""].filter(Boolean).join(" "))}</p>` : ""}`;
+  const studyPart = (n, fid) => `${studyHtml(n.study, false, fid + "|study")}<p class="small vfoot">${esc(vt().foot + (n.study.checked ? "" : " " + vt().unchecked))}</p>`;
   // One reflection's parts, each opening by itself: own words, the reflection, the Study Notes. Without notes, just the words.
   function partsHtml(k, fid, studyOpen) {
     const n = nOf(k), x = vt(), raw = noteOf(k).trim(), lab = h => `<span class="label">${esc(h)}</span>`; if (!n) return raw ? trBar(k) + rawHtml(k) : "";
     return trBar(k) + (raw ? fold(fid + "|raw", false, "part vraw", lab(x.raw), rawHtml(k)) : "")
-      + fold(fid + "|refl", true, "part prefl", lab(x.refl), `${reflHtml(n, false, true)}${n.added.length || !n.checked ? `<p class="small vfoot">${esc([n.checked ? "" : x.unchecked, n.added.length ? x.added + " " + n.added.join(lang === "ar" ? "، " : ", ") : ""].filter(Boolean).join(" "))}</p>` : ""}`)
-      + (n.study ? fold(fid + "|study", !!studyOpen, "part pstudy", lab(x.notes), `${studyHtml(n.study, false, fid + "|study")}<p class="small vfoot">${esc(x.foot + (n.study.checked ? "" : " " + x.unchecked))}</p>`) : "");
+      + fold(fid + "|refl", true, "part prefl", lab(x.refl), reflPart(n))
+      + (n.study ? fold(fid + "|study", !!studyOpen, "part pstudy", lab(x.notes), studyPart(n, fid)) : "");
   }
   // A finished reflection as a closed note: its title, then everything inside. `at` says where it is shown: t (Today) or j (Journal).
   // Its inside is drawn only when it opens, so a long Journal stays quick.

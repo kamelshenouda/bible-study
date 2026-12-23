@@ -1,5 +1,6 @@
 // node --test tests/five-day-plan.test.mjs — Five-Day plan logic, merge rules and its sync API (fakes for Google/Redis).
 import test from "node:test";
+import { isOwner } from "../api/_sync.js";
 import assert from "node:assert/strict";
 import F from "../books/five-day-plan/src/fiveday.cjs";
 import { makeHandler } from "../api/five-day-plan.js";
@@ -86,6 +87,14 @@ test("API: own key, cleaned, refuses other apps, deletes", async () => {
   assert.equal((await call(handler, "PUT", "alice", { start: "2026-12-14", nt: 4 })).statusCode, 400);
   assert.equal((await call(handler, "DELETE", "alice")).statusCode, 204);
   assert.equal(db.size, 0);
+});
+
+test("looks: only the accounts in REFLECTION_EMAILS, with an email Google verified, may switch", () => {
+  const e = { REFLECTION_EMAILS: "one@example.com, Two@example.com" };
+  assert.equal(isOwner({ sub: "1", email: "two@example.com" }, e), true);
+  assert.equal(isOwner({ sub: "2", email: "guest@example.com" }, e), false);
+  assert.equal(isOwner({ sub: "3", email: "" }, e), false);
+  assert.equal(isOwner({ sub: "4", email: "" }, {}), false);
 });
 
 test("lag shifts the plan; new settings fields are cleaned and merged", () => {

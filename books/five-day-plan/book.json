@@ -11,10 +11,10 @@
  "kindAr": "خطة قراءة",
  "page": {
   "shell": "src/page.html",
-  "css": ["src/style.css"],
+  "css": ["src/style.css", "src/looks.css"],
   "scripts": ["src/fiveday.cjs"],
   "app": "src/app.js",
-  "inline": { "/*@voice*/": "src/voice.js" },
+  "inline": { "/*@voice*/": "src/voice.js", "/*@looks*/": "src/looks.js" },
   "assets": { "voice-lame.js": "src/lame.js" },
   "previewAssets": { "voice-trial.html": "trial/voice.html" }
  }

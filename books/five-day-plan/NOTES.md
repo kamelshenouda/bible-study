@@ -85,3 +85,14 @@
 - He asked for his other reflections as a secondary source. The trial page can't see the Journal, so that comes with the Journal version.
 - NLT stays a link in the Study Notes too (copyright); the Van Dyke text is shown.
 - The page turns any recording into 16 kHz mono 32 kbps MP3 (`src/lame.js`, LGPL) because Safari records MP4 and Chrome WebM, which the transcriber doesn't take, and Vercel limits a request to 4.5 MB.
+
+## Three looks to choose from (23 Dec 2026)
+
+Kamel asked for the best phone layout on every page of the plan, saw three designs, and chose to use all three daily before keeping one: **D1 Big and quiet**, **D2 Timeline**, **D3 By book**. They cover the story, setup, Today, Journal, the reader and My plan.
+
+- Only the accounts in `REFLECTION_EMAILS` see the switch (the sync API's GET answers `looks: true`). Everyone else keeps the current design.
+- Switch: the menu button at the top corner → Look. In "Current" it's in the account menu.
+- All looks draw the same plan, ticks and reflections. The pick is kept on each device (`five-day-plan-look`), not synced.
+- Code: `src/looks.js` (inlined in `app.js` at `/*@looks*/`) and `src/looks.css`, keyed on `html[data-look]`. My plan's sections are moved into folds and put back when leaving the looks.
+- Test: `node tests/five-day-plan-looks.e2e.mjs`, same build as the other browser tests.
+- **When he chooses:** make that look the only one, for everyone; remove the other two, the switch, `looks` in the API and the old markup it replaces.

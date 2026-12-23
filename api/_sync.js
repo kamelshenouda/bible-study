@@ -2,6 +2,9 @@
 // Files starting with "_" in api/ are not routes on Vercel.
 const env = (...names) => names.map(n => process.env[n]).find(Boolean) || "";
 
+// The Google accounts in REFLECTION_EMAILS (comma separated) are Kamel's own.
+export const isOwner = (who, e = process.env) => !!who.email && String(e.REFLECTION_EMAILS || "").toLowerCase().split(",").map(s => s.trim()).includes(who.email);
+
 export const verify = async (req, fetchImpl) => { const p = await verifyPerson(req, fetchImpl); return p && p.sub; };
 
 // → { sub, email } of the signed-in person, or null. The email is only there when Google has verified it.
@@ -32,19 +35,20 @@ export async function readBody(req, maxBytes) {
   return JSON.parse(raw || "null");
 }
 
-export function makeSyncHandler({ prefix, clean, keep, maxBytes = 20000 }, fetchImpl = fetch) {
+// extra(who): more fields for the GET answer, about the person who asks.
+export function makeSyncHandler({ prefix, clean, keep, extra, maxBytes = 20000 }, fetchImpl = fetch) {
   return async function handler(req, res) {
     res.setHeader("Cache-Control", "no-store");
     const send = (status, obj) => { res.statusCode = status; if (obj === undefined) return res.end(); res.setHeader("Content-Type", "application/json"); res.end(JSON.stringify(obj)); };
     try {
       if (!["GET", "PUT", "DELETE"].includes(req.method)) { res.setHeader("Allow", "GET, PUT, DELETE"); return send(405, { error: "method not allowed" }); }
-      const sub = await verify(req, fetchImpl);
+      const who = await verifyPerson(req, fetchImpl), sub = who && who.sub;
       if (!sub) return send(401, { error: "sign in required" });
       const key = prefix + ":" + sub;
       if (req.method === "GET") {
         const raw = await redis(["GET", key], fetchImpl);
         let saved = null; try { saved = clean(JSON.parse(raw)); } catch (e) {}
-        return send(200, { state: saved });
+        return send(200, { state: saved, ...(extra ? extra(who) : {}) });
       }
       if (req.method === "DELETE") { await redis(["DEL", key], fetchImpl); return send(204); }
       let body; try { body = await readBody(req, maxBytes); } catch (e) { return send(e.status || 400, { error: "bad body" }); }

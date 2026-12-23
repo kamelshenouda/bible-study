@@ -18,6 +18,7 @@
     <span class="sp"></span>
     <span class="acct"><button class="ghost" id="acct" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="acctPop"></button>
       <section class="panel sync" id="acctPop" role="dialog" aria-label="Sync" hidden>
+        <div id="lkBack" hidden></div>
         <div><span class="label" data-t="syncH"></span><p class="sub" id="sync" role="status"></p></div>
         <div id="signin"></div>
         <button class="ghost" id="signout" type="button" data-t="signout" hidden></button>
@@ -26,6 +27,7 @@
     <button class="ghost" id="lang" type="button">عربي</button>
     <button class="ghost" id="theme" type="button">Light</button>
     <button class="pillsetup" id="setup" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="v-plan"></button>
+    <button class="lkm" id="lkBtn" type="button" aria-haspopup="dialog" hidden></button>
   </nav>
 
 
@@ -96,6 +98,8 @@
   <dialog id="reader" class="reader" aria-label=""></dialog>
   <dialog id="expSheet" class="sheet" aria-labelledby="exH"></dialog>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <!-- The menu of the new looks: look, language, light or dark, text size, account -->
+  <dialog id="lkSheet" class="sheet" aria-labelledby="lkH"><div id="lkTop"></div><div class="expad" id="lkAcct"></div></dialog>
   <dialog id="gate" aria-labelledby="gateH">
     <h2 id="gateH" data-t="gateH"></h2>
     <p class="sub" data-t="gateP"></p>
