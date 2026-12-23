@@ -48,9 +48,9 @@
       whyL: "Why this plan", whyP: "General Harrison's story, the reason behind this plan.", whyRead: "Read the story",
       story: [[["lab", "Why this plan"], ["h2", "The story of General William Harrison"], ["p", "William Harrison was an officer in the American army, and no soldier in his division won more medals in the Second World War. Eisenhower himself said it was the best infantry division of the war."]], [["pull", "Harrison was the first American to enter Belgium, walking at the front of the armies."], ["p", "He received almost every medal for bravery there is. He was also wounded in battle, which was very rare for a general."]], [["p", "When the Korean War came, President Eisenhower picked him to lead the long, tiring talks that would end it."], ["pull", "Why him? Because of his character and his ability to control himself."]], [["h2", "But that's not the best part of the story"], ["pull", "Busy as his life was, this man loved God's Word."]], [["p", "At 20, as a student at the military academy, he started a habit: the Old Testament **once every year**, and the New Testament **4 times every year**."], ["p", "He kept it up his whole life."]], [["p", "Even in the middle of the war, when a battle ended and they got two or three days of rest,"], ["pull", "he would sit and make up what he had missed."], ["p", "When the war ended, his reading was exactly on plan."]], [["p", "By 90, when his eyesight had weakened and he couldn't continue, he had read the Old Testament **70 times** and the New Testament **280 times**!"], ["p", "That's why people talked about his godliness and wisdom. God used him for 18 years to lead a Christian fellowship for officers."]], [["h3", "This story teaches us two things:"], ["num", "1. It's possible:"], ["p", "Even if you're the busiest person in the world, you can feed on God's Word regularly. Nobody was busier than Harrison."]], [["num", "2. The Word shapes the mind:"], ["p", "Those closest to him said that everything in his life, at home, in faith and at work, followed God's Word. People were amazed at how well he knew the Bible, and how he drew light from it for every situation."]], [["p", "He lived just as the psalm says:"], ["psalm", "“How I love your law! It is my meditation all day. Your commandments make me wiser than my enemies, for your commandments are always with me. I have more understanding than all my teachers, for your testimonies are my meditation. I understand more than the aged, because I have kept your precepts.”"], ["ref", "Psalm 119:97–100, World English Bible"]], [["lab", "Why day after day"], ["hq", "“You cannot be profoundly influenced by that which you do not know.”"], ["cite", "R. Kent Hughes, Disciplines of a Godly Man"], ["p", "Filled with God's Word, your whole life can be shaped and guided by Him:"], ["areas", "Your home|Your children|Your work|Your decisions|Your inner life"], ["pull", "That is why we read, day after day, year after year."]]],
       sEndH: "How about you?", sEndP: "How can you read the whole Bible in one year? Five days a week, a few chapters a day.", sEndGo: "Set up my plan", sEndOn: "Back to my plan", sIn: "Already have a plan? Sign in",
-      lifeH: n => `Until you're ${n}`, lifeL: "Your birth year", lifeTo: "Count until", lifeP: () => "On this plan, that's:", lifePast: (a, n) => `You're past ${n}. Here is what 10 more years on this plan would bring:`, lifeNext: "The next 10 years", lifeAge: "your age now", lifeLeft: n => `years until ${n}`, lifeMore: "more years", lifeX: n => `${n}×`,
+      lifeH: n => `Until you're ${n}`, lifeL: "Your birth year", lifeP: () => "On this plan, that's:", lifePast: (a, n) => `You're past ${n}. Here is what 10 more years on this plan would bring:`, lifeNext: "The next 10 years", lifeAge: "your age now", lifeLeft: n => `years until ${n}`, lifeMore: "more years", lifeX: n => `${n}×`,
       lifeOT: "through the Old Testament", lifeNT: "through the New Testament", lifeEmpty: "Type your birth year to see how many times you could read the whole Bible.",
-      lifeVerse: "“The days of our years are seventy, or even by reason of strength eighty years.”", lifeRef: "Psalm 90:10", lifePriv: "Kept on this device, and in your synced plan if you sign in.",
+      lifePriv: "Kept on this device, and in your synced plan if you sign in.",
       setupBtn: "Set up my plan", close: "Close", sNext: "Next", sPrev: "Back", sPause: "Hold to pause", sOf: (a, b) => `${a} of ${b}`,
       cqSum: (n, c, d) => `${n === 1 ? "1 day" : n + " days"} · ${c} chapters · about ${d}`, mins: m => `${m} min`, hrs: (h, m) => `${h} h${m ? " " + m + " min" : ""}`,
       cqOn: "Catching up", cqOf: (a, b) => `day ${a} of ${b}`, cqLeft: n => `${n} left`, cqStop: "Stop", cqNext: (a, b) => `Day ${a} read. Next: Day ${b}.`, cqDone: "All caught up! You're back on the plan.",
@@ -120,9 +120,9 @@
       whyL: "ليه الخطة دي", whyP: "حكاية الجنرال هاريسون، وهي السبب ورا الخطة دي.", whyRead: "اقرا الحكاية",
       story: [[["lab", "ليه الخطة دي"], ["h2", "حكاية الجنرال ويليام هاريسون"], ["p", "ويليام هاريسون كان ظابط في الجيش الأمريكي، وكان أكتر جندي خد أوسمة في الفرقة بتاعته في الحرب العالمية التانية. أيزنهاور نفسه قال إن الفرقة دي كانت أحسن فرقة مشاة في الحرب."]], [["pull", "هاريسون كان أول أمريكي يدخل بلجيكا، وكان ماشي في أول الجيوش."], ["p", "خد تقريبًا كل وسام شجاعة موجود، وكمان اتصاب في المعركة، وده كان نادر جدًا إن جنرال يتصاب."]], [["p", "ولما قامت حرب كوريا، اختاره الرئيس أيزنهاور عشان يقود المفاوضات الطويلة والمتعبة اللي هتنهي الحرب."], ["pull", "اختاره ليه؟ عشان أخلاقه وقدرته إنه يمسك نفسه."]], [["h2", "بس الحلو في الحكاية مش هنا"], ["pull", "الراجل ده، رغم إن حياته كانت مشغولة جدًا، كان راجل بيحب كلمة ربنا."]], [["p", "وهو عنده ٢٠ سنة، وطالب في الكلية الحربية، بدأ عادة: يقرا العهد القديم **مرة كل سنة**، والعهد الجديد **٤ مرات كل سنة**."], ["p", "وفضل على العادة دي طول عمره."]], [["p", "حتى في وسط الحرب، كان لما تخلص المعركة وياخدوا يومين تلاتة راحة،"], ["pull", "يقعد يعوّض اللي فاته."], ["p", "ولما الحرب خلصت، كان ماشي في القراية بالظبط زي ما هو مخطط."]], [["p", "ولما وصل لسن ٩٠ سنة، ونظره ضعف وماقدرش يكمل، كان قرا العهد القديم **٧٠ مرة**، والعهد الجديد **٢٨٠ مرة**!"], ["p", "عشان كده الناس كانت بتتكلم عن تقواه وحكمته. وربنا استخدمه ١٨ سنة يقود شركة مسيحية للظباط."]], [["h3", "الحكاية دي بتعلّمنا حاجتين:"], ["num", "1. ممكن:"], ["p", "حتى لو إنت أكتر واحد مشغول في الدنيا، تقدر تتغذى على كلمة ربنا بانتظام. ماحدش كان مشغول أكتر من هاريسون."]], [["num", "2. الكلمة بتشكّل العقل:"], ["p", "أقرب الناس ليه قالوا إن كل حاجة في حياته، في البيت وفي الإيمان وفي الشغل، كانت ماشية بكلمة ربنا. والناس كانت مستغربة إزاي يعرف الكتاب المقدس كده، وإزاي يطلّع منه نور لكل موقف في الحياة."]], [["p", "وعاش بالظبط زي ما المزمور بيقول:"], ["psalm", "«كم أحببت شريعتك! اليوم كله هي لهجي. وصيتك جعلتني أحكم من أعدائي، لأنها إلى الدهر هي لي. أكثر من كل معلمي تعقلت، لأن شهاداتك هي لهجي. أكثر من الشيوخ فطنت، لأني حفظت وصاياك.»"], ["ref", "مزمور ١١٩: ٩٧-١٠٠"]], [["lab", "ليه كل يوم"], ["hq", "«مش ممكن تتأثر بعمق بحاجة إنت مش عارفها.»"], ["cite", "كنت هيوز، ⁦Disciplines of a Godly Man⁩"], ["p", "لما تتملي بكلمة ربنا، حياتك كلها تقدر تتشكّل وتمشي بيه:"], ["areas", "بيتك|ولادك|شغلك|قراراتك|حياتك من جوه"], ["pull", "عشان كده بنقرا يوم ورا يوم، وسنة ورا سنة."]]],
       sEndH: "وإنت؟", sEndP: "إزاي تقرا الكتاب المقدس كله في سنة؟ خمس أيام في الأسبوع، كام أصحاح كل يوم.", sEndGo: "جهّز خطتي", sEndOn: "ارجع لخطتي", sIn: "عندك خطة؟ سجّل دخول",
-      lifeH: n => `لحد ما تبقى ${n} سنة`, lifeL: "سنة ميلادك", lifeTo: "احسب لحد", lifeP: () => "على الخطة دي، ده معناه:", lifePast: (a, n) => `عدّيت الـ${n}. ده اللي هتقراه في عشر سنين كمان على الخطة دي:`, lifeNext: "العشر سنين الجايين", lifeAge: "سنك دلوقتي", lifeLeft: n => `سنة لحد الـ${n}`, lifeMore: "سنين كمان", lifeX: n => `${n} مرة`,
+      lifeH: n => `لحد ما تبقى ${n} سنة`, lifeL: "سنة ميلادك", lifeP: () => "على الخطة دي، ده معناه:", lifePast: (a, n) => `عدّيت الـ${n}. ده اللي هتقراه في عشر سنين كمان على الخطة دي:`, lifeNext: "العشر سنين الجايين", lifeAge: "سنك دلوقتي", lifeLeft: n => `سنة لحد الـ${n}`, lifeMore: "سنين كمان", lifeX: n => `${n} مرة`,
       lifeOT: "تقرا العهد القديم", lifeNT: "تقرا العهد الجديد", lifeEmpty: "اكتب سنة ميلادك وشوف هتقرا الكتاب المقدس كله كام مرة.",
-      lifeVerse: "«ايام سنينا هي سبعون سنة. وان كانت مع القوة فثمانون سنة»", lifeRef: "مزمور \u206690: 10\u2069", lifePriv: "بتتحفظ على جهازك، وفي خطتك المتزامنة لو سجّلت دخول.",
+      lifePriv: "بتتحفظ على جهازك، وفي خطتك المتزامنة لو سجّلت دخول.",
       setupBtn: "جهّز خطتي", close: "اقفل", sNext: "اللي بعده", sPrev: "اللي قبله", sPause: "دوس واستنى عشان توقّف", sOf: (a, b) => `${a} من ${b}`,
       cqSum: (n, c, d) => `${n === 1 ? "يوم واحد" : n === 2 ? "يومين" : n <= 10 ? n + " أيام" : n + " يوم"} · ${c} أصحاح · حوالي ${d}`, mins: m => `${m} دقيقة`, hrs: (h, m) => `${h === 1 ? "ساعة" : h === 2 ? "ساعتين" : h + " ساعات"}${m ? " و" + m + " دقيقة" : ""}`,
       cqOn: "بتعوّض", cqOf: (a, b) => `يوم ${a} من ${b}`, cqLeft: n => `فاضل ${n}`, cqStop: "وقّف", cqNext: (a, b) => `قريت اليوم ${a}. اللي بعده: اليوم ${b}.`, cqDone: "عوّضت كل اللي فاتك! رجعت على الخطة.",
@@ -168,7 +168,7 @@
   };
   const $ = id => document.getElementById(id);
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-  const fresh = () => F.cleanState({ start: F.iso(F.nextSunday(new Date())), nt: 4, on: false, st: 0, days: {} });
+  const fresh = () => F.cleanState({ start: F.iso(F.nextSunday(new Date())), nt: 1, on: false, st: 0, days: {} });
   let state = F.cleanState(store.get(KEY)) || fresh();
   let lang = store.get("five-day-plan-lang") === "ar" ? "ar" : "en";
   let theme = store.get("five-day-plan-theme") === "light" ? "light" : "dark";
@@ -322,22 +322,19 @@
     const tx = t();
     $("why").innerHTML = `<div class="panel whyp"><span class="label">${esc(tx.whyL)}</span><p>${esc(tx.whyP)}</p><button type="button" class="ghost" data-story="1">${esc(tx.whyRead)}</button></div>`;
   }
-  // ---------- until 70 or 80: birth year → times through each Testament (story's last card + plan panel) ----------
-  const lifeUrl = () => lang === "ar" ? "https://www.bible.com/bible/13/PSA.90.10.AVD" : "https://www.bible.com/bible/116/PSA.90.10.NLT";
+  // ---------- until 80: birth year → times through each Testament (story's last card + plan panel) ----------
   function lifeShell(id) {
-    const tx = t(), to = state.to || 80;
-    return `<div class="lhead"><label class="label" for="${id}">${esc(tx.lifeL)}</label><span class="label">${esc(tx.lifeTo)}</span></div>
-      <div class="lrow"><input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="bday-year" id="${id}" class="lby" placeholder="1990" value="${state.by || ""}">
-      <span class="chips lto" role="group" aria-label="${esc(tx.lifeTo)}">${[80, 90].map(n => `<button type="button" class="chip" data-to="${n}" aria-pressed="${n === to}">${n}</button>`).join("")}</span></div>
+    const tx = t();
+    return `<div class="lhead"><label class="label" for="${id}">${esc(tx.lifeL)}</label></div>
+      <div class="lrow"><input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="bday-year" id="${id}" class="lby" placeholder="1990" value="${state.by || ""}"></div>
       <div class="lres" aria-live="polite"></div>
-      <p class="lverse">${esc(tx.lifeVerse)} <a href="${lifeUrl()}" target="_blank" rel="noopener">${esc(tx.lifeRef)}</a></p><p class="small lpriv">${esc(tx.lifePriv)}</p>`;
+      <p class="small lpriv">${esc(tx.lifePriv)}</p>`;
   }
   function lifeFill() {
-    const tx = t(), to = state.to || 80, L = F.lifetime(state.by, to, state.ot, state.nt, new Date().getFullYear());
+    const tx = t(), to = 80, L = F.lifetime(state.by, to, state.ot, state.nt, new Date().getFullYear());
     document.querySelectorAll(".life").forEach(box => {
       if (box.dataset.built !== lang) { box.innerHTML = lifeShell(box.dataset.id); box.dataset.built = lang; }
       const inp = box.querySelector(".lby"); if (document.activeElement !== inp) inp.value = state.by || "";
-      box.querySelectorAll("[data-to]").forEach(b => b.setAttribute("aria-pressed", String(+b.dataset.to === to)));
       box.querySelector(".lres").innerHTML = !L ? `<p class="lempty">${esc(tx.lifeEmpty)}</p>`
         : `<h3>${esc(L.past ? tx.lifeNext : tx.lifeH(to))}</h3><div class="lage"><div><b>${L.age}</b><span>${esc(tx.lifeAge)}</span></div><div><b>${L.past ? 10 : L.years}</b><span>${esc(L.past ? tx.lifeMore : tx.lifeLeft(to))}</span></div></div><p>${esc(L.past ? tx.lifePast(L.age, to) : tx.lifeP(L.age, L.years, to))}</p>
           <div class="lnums"><div><b class="grad">${esc(tx.lifeX(L.ot))}</b><span>${esc(tx.lifeOT)}</span></div><div><b class="grad">${esc(tx.lifeX(L.nt))}</b><span>${esc(tx.lifeNT)}</span></div></div>`;
@@ -351,7 +348,6 @@
     else if (state.by !== undefined) setSettings({ by: undefined });
     lifeFill();
   });
-  document.addEventListener("click", e => { const b = e.target.closest(".life [data-to]"); if (b && +b.dataset.to !== (state.to || 80)) { setSettings({ to: +b.dataset.to }); lifeFill(); } });
   // ---------- the story: General Harrison as tap-through cards (Kamel's own text, word for word) ----------
   let sIdx = 0, sLang = "", sTimer = null, sLeft = 0, sAt = 0, sDown = 0;
   const RM = matchMedia("(prefers-reduced-motion: reduce)");

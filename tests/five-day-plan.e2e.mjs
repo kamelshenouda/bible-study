@@ -96,16 +96,14 @@ try {
     await laptop.keyboard.press("ArrowLeft"); expect((await txt(laptop, "sCount")) === "1 of 12", "arrow key back");
     for (let i = 0; i < 11; i++) await laptop.click("#sNext");
     expect(await laptop.isVisible("#sGo") && (await txt(laptop, "sGo")) === "Set up my plan", "last card: How about you? → Set up my plan");
-    { // until 80 or 90: birth year on the last card → your age, years left, times through each Testament (default plan: OT once, NT 4 times)
+    { // until 80 or 90: birth year on the last card → your age, years left, times through each Testament (default plan: OT once, NT once)
       const Y = new Date().getFullYear(), by = Y - 35;
       expect((await laptop.locator(".lsm .lres").innerText()).includes("Type your birth year"), "asks for the birth year");
       await laptop.fill("#lbyS", String(by));
       const ag = await laptop.locator(".lsm .lage").innerText(), r = await laptop.locator(".lsm .lnums").innerText();
-      expect(/35\s*your age now/i.test(ag) && /45\s*years until 80/i.test(ag) && r.includes("45×") && r.includes("180×") && (await laptop.locator(".lsm .lres h3").innerText()) === "Until you're 80", "age 35, 45 years to 80: 45× OT, 180× NT " + JSON.stringify([ag, r]));
-      await laptop.click('.lsm [data-to="90"]');
-      expect((await laptop.locator(".lsm .lnums").innerText()).includes("220×") && /55\s*years until 90/i.test(await laptop.locator(".lsm .lage").innerText()), "90 gives 55 years: 220× NT");
-      await laptop.click('.lsm [data-to="80"]');
-      step("until 80 or 90: birth year " + by + " shows age 35 and 45 years to 80 (45× OT, 180× NT); 90 gives 55 years (220× NT)");
+      expect(/35\s*your age now/i.test(ag) && /45\s*years until 80/i.test(ag) && r.split("45×").length === 3 && (await laptop.locator(".lsm .lres h3").innerText()) === "Until you're 80", "age 35, 45 years to 80: 45× OT, 45× NT " + JSON.stringify([ag, r]));
+      expect(!(await laptop.locator(".lsm [data-to]").count()) && !(await laptop.locator(".lsm .lverse").count()), "only 80: no 80/90 choice, no verse");
+      step("until 80: birth year " + by + " shows age 35 and 45 years to 80 (45× OT, 45× NT on the default plan)");
     }
     await laptop.click("#sGo");
     expect(await laptop.isVisible("#v-plan") && await laptop.isVisible("#hero") && await laptop.isVisible("#hero #begin") && (await laptop.textContent("#setupL")) === "Set up your plan" && new URL(laptop.url()).hash === "#plan", "the plan panel opens with setup");
@@ -129,10 +127,10 @@ try {
   expect(await laptop.getAttribute("#start", "data-value") === sun, "picked " + sun);
   await laptop.click("#otPick"); expect(await laptop.isVisible("#otMenu") && (await laptop.getAttribute("#otPick", "aria-expanded")) === "true", "tapping 'once' in the title opens its menu");
   await laptop.click('#otMenu button[data-o="2"]'); expect(!(await laptop.isVisible("#otMenu")), "picking closes the menu");
-  const h1now = await txt(laptop, "h1"); expect(h1now.replace(/\s+/g, " ").startsWith("The Old Testament twice") && (await laptop.locator("#kf .v").nth(1).innerText()) === "11–12", "OT twice heading and 11–12 chapters a day (NT 4 times): " + JSON.stringify(h1now));
+  const h1now = await txt(laptop, "h1"); expect(h1now.replace(/\s+/g, " ").startsWith("The Old Testament twice") && (await laptop.locator("#kf .v").nth(1).innerText()) === "8–9", "OT twice heading and 8–9 chapters a day (NT once): " + JSON.stringify(h1now));
   await laptop.click("#otPick"); await laptop.keyboard.press("Escape"); expect(!(await laptop.isVisible("#otMenu")), "Escape closes the menu");
   await laptop.click("#otPick"); await laptop.click('#otMenu button[data-o="1"]');
-  step("Old Testament per year: Twice changes the title and chapters a day (11–12 with NT 4 times); back to Once");
+  step("Old Testament per year: Twice changes the title and chapters a day (8–9 with NT once); back to Once");
   await laptop.click("#ntPick"); await laptop.click('#ntMenu button[data-n="2"]');
   expect((await laptop.textContent("#ntPick")) === "twice" && (await laptop.textContent("#otPick")) === "once" && (await laptop.textContent("#start")).startsWith("Sun"), "the title reads the settings: " + await laptop.textContent("#h1a") + " " + await laptop.textContent("#otPick") + await laptop.textContent("#h1b") + " " + await laptop.textContent("#ntPick"));
   step("the title is the settings: 'once' and 'twice' open menus that change the plan (Escape closes), the date opens the Sunday calendar; Begin my plan sits under the intro");
@@ -246,8 +244,9 @@ try {
   await tab(phone, "today"); await phone.click("#lang"); await phone.click("#theme");
   const order = await phone.evaluate(() => { // Arabic range must read 1 then 3 left-to-right
     const el = document.querySelector("#today .chr .t"), tn = [...el.childNodes].find(n => n.nodeType === 3), s = tn.textContent;
-    const at = ch => { const i = s.indexOf(ch), r = document.createRange(); r.setStart(tn, i); r.setEnd(tn, i + 1); return r.getBoundingClientRect().x; };
-    const m = /(\d+)–(\d+)/.exec(s); return m ? at(m[1][0]) < at("–") && at("–") < at(m[2][0]) : null;
+    const at = i => { const r = document.createRange(); r.setStart(tn, i); r.setEnd(tn, i + 1); return r.getBoundingClientRect().x; };
+    const m = /(\d+)–(\d+)/.exec(s); if (!m) return null; const d = m.index + m[1].length; // positions of the first digit, the dash, and the second number's first digit
+    return at(m.index) < at(d) && at(d) < at(d + 1);
   });
   expect(order !== false, "Arabic range displayed reversed");
   expect(await phone.evaluate(() => document.documentElement.dir) === "rtl", "rtl");
@@ -255,7 +254,7 @@ try {
   await phone.screenshot({ path: shots + "/fd-ar-light-phone.png", fullPage: true });
 
   await laptop.click("#acct"); await laptop.click("#signout"); await tab(laptop, "plan"); await laptop.click("#d-3"); await laptop.waitForTimeout(300);
-  expect(!saved().days[3] && await laptop.isVisible("#gate") && !(await laptop.isChecked("#d-3")), "tick after sign-out");
+  expect(!(saved().days[3] || {}).done && await laptop.isVisible("#gate") && !(await laptop.isChecked("#d-3")), "tick after sign-out");
   await laptop.click("#gateClose");
   step("after sign out, a tick asks to sign in again and isn't made");
 
