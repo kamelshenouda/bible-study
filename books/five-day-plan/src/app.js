@@ -629,7 +629,7 @@
     const s = $("strip"), c = s.querySelector(".sd.sel");
     s.scrollLeft = keep;
     if (stripMove && c) { const r = c.getBoundingClientRect(), b = s.getBoundingClientRect(); s.scrollBy({ left: r.left + r.width / 2 - (b.left + b.width / 2), behavior: stripMove === "smooth" && !calm ? "smooth" : "auto" }); }
-    stripMove = "";
+    if (s && s.offsetWidth) stripMove = ""; // drawn while hidden (before the plan arrives): still to be centred
     hydratePhotos();
   }
   // Your plan: progress, dates, "Catch me up" (asks first), and the missed days.
