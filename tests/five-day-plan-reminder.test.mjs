@@ -7,7 +7,7 @@ import { makeHandler as makeSync } from "../api/five-day-plan.js";
 import { cairo, reminder, isDone } from "../api/_reminder.js";
 
 const ENV = { KV_REST_API_URL: "https://redis.test", KV_REST_API_TOKEN: "t", PUBLIC_GOOGLE_CLIENT_ID: "ours", OPENWA_URL: "https://wa.test/", OPENWA_API_KEY: "k", OPENWA_SESSION_ID: "s1",
-  OPENWA_WEBHOOK_SECRET: "a-long-webhook-secret", REMINDER_PHONE: "201000000000", REMINDER_EMAIL: "me@example.com", CRON_SECRET: "cron" };
+  OPENWA_WEBHOOK_SECRET: "a-long-webhook-secret", REMINDER_PHONE: "201000000000", REMINDER_EMAIL: "me@example.com", REMINDER_NAME: "Kamel", CRON_SECRET: "cron" };
 Object.assign(process.env, ENV);
 const PLAN = { start: "2027-01-03", nt: 1, on: true, st: 1, days: {} }; // Day 1 = Sunday 3 January 2027
 const KEY = "five-day-plan:111";
@@ -50,7 +50,7 @@ test("morning reminder once, evening nudge while the day is open", async () => {
   const w = world(MORN);
   assert.deepEqual(await w.cron(), { status: 200, sent: true, slot: "morning", day: 1 });
   assert.equal(w.sent[0].chatId, "201000000000@c.us");
-  assert.match(w.sent[0].text, /Day 1 of 260:\n• Genesis 1–3\n• Matthew 1\n/);
+  assert.equal(w.sent[0].text, "☀️ *Good morning, Kamel*\nDay 1 of 260\n\n📖 *Read*\nGenesis 1–3\nMatthew 1\n\n✍️ *Reflect*\nWhat stood out to you today?\nbible.kamelnabil.com/five-day-plan\n\nReply *done* when you finish.");
   assert.equal((await w.cron()).why, "already sent");
   w.at = new Date(EVE); assert.equal((await w.cron()).sent, true);
   assert.match(w.sent[1].text, /still open/); assert.equal(w.sent.length, 2);
@@ -67,7 +67,7 @@ test("rest days, before the start and after the end", () => {
   const all = Object.fromEntries([0, 1, 2, 3, 4].map(i => [i, { done: true, t: 1 }])), { 1: _, ...gap } = all;
   assert.equal(reminder({ ...PLAN, days: all }, "2027-01-08", "morning", "en"), null);
   const m = reminder({ ...PLAN, days: gap }, "2027-01-08", "morning", "en");
-  assert.equal(m.idx, 1); assert.match(m.text, /^Rest day\. 1 reading is waiting/);
+  assert.equal(m.idx, 1); assert.match(m.text, /^🌿 \*Rest day\*\n1 reading is waiting/);
   assert.equal(reminder({ ...PLAN, days: gap }, "2027-01-08", "evening", "en"), null);
   assert.equal(reminder(PLAN, "2027-01-02", "morning", "en"), null);
   assert.equal(reminder(PLAN, "2028-01-10", "morning", "en"), null);
@@ -80,7 +80,7 @@ test("a \"done\" reply ticks the reminded day, keeps its note, and quiets the ev
   await w.cron();
   assert.deepEqual(await w.reply({ body: "Done!" }), { status: 200, ticked: true, day: 1 });
   assert.deepEqual(w.day(0), { done: true, note: "kept", t: w.at.getTime() });
-  assert.match(w.sent[1].text, /marked as read/);
+  assert.match(w.sent[1].text, /Day 1 is read/);
   assert.equal((await w.reply({ body: "تم" })).ticked, false);
   w.at = new Date(EVE); assert.equal((await w.cron()).sent, false);
 });

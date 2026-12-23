@@ -35,7 +35,7 @@ export function makeHandler(fetchImpl = fetch, now = () => new Date()) {
     if (!same(req.headers.get("authorization"), "Bearer " + process.env.CRON_SECRET)) return json(401, { error: "not allowed" });
     const { iso, slot } = cairo(now()), { state } = await plan();
     if (!state) return json(200, { sent: false, why: "no synced plan yet" });
-    const m = reminder(state, iso, slot, process.env.REMINDER_LANG);
+    const m = reminder(state, iso, slot, process.env.REMINDER_LANG, process.env.REMINDER_NAME);
     if (!m) return json(200, { sent: false, why: "nothing due" });
     // A schedule can fire twice: only the first run of a slot sends.
     const once = `five-day-plan-reminder:sent:${iso}:${slot}`;
