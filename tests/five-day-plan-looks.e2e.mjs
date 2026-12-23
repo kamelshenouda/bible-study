@@ -47,7 +47,9 @@ try {
       const was = await p.locator('#today .ck.on[data-part="o"], #today [data-part="o"][aria-pressed="true"], #today [data-part="o"][aria-checked="true"]').count();
       await p.click('#today [data-part="o"]'); const now = await p.locator('#today .ck.on[data-part="o"], #today [data-part="o"][aria-pressed="true"], #today [data-part="o"][aria-checked="true"]').count();
       expect(was !== now, `look ${L}: ticking a reading`);
-      await p.click('#tabbar [data-v="journal"]'); if (L === 3) await p.click('[data-jb="all"]');
+      await p.click("[data-kpen] >> nth=0"); expect(await p.isVisible("#today .rich"), `look ${L}: the invitation opens the writing box`);
+      await p.click('#today [data-a="vDone"]'); expect(!(await p.locator("#today .rich").count()), `look ${L}: Done closes an empty box`);
+      await p.click('#tabbar [data-v="journal"]'); if (L === 3) { await p.click('[data-jb][aria-pressed="true"]'); expect(!(await p.locator('[data-jb][aria-pressed="true"]').count()), "look 3: tapping the chosen book again shows every book"); }
       if (L === 2) for (let n = 0; n < 3 && !(await p.locator('.ke[data-rk="1"]').count()); n++) await p.click(".kcal .kstep >> nth=0");
       await p.click('#journal [data-rk="1"] >> nth=-1'); expect((await p.textContent("#reader")).includes("Noah obeyed"), `look ${L}: the reader opens that reflection`);
       await p.click("#rPrev"); expect((await p.textContent("#reader")).includes("God spoke into the dark"), `look ${L}: earlier reflection`); await p.click("#rX");
@@ -55,7 +57,7 @@ try {
       await p.click('#tabbar [data-v="plan"]'); for (const id of ["books", "life", "week", "year", "days"]) if (!(await p.locator(`[data-lk="${id}"][open]`).count())) await p.click(`[data-lk="${id}"]>summary`);
       expect(await p.isVisible("#weeks") && await fits(p), `look ${L}: every plan section opens`); await p.click('#tabbar [data-v="today"]');
     }
-    await pick(p, 1); await p.click("[data-kmic]"); await p.waitForSelector("[data-a=vStop]"); step(name + ": three looks: tick, journal, search, reader, plan; the round microphone records");
+    await pick(p, 1); await p.click("[data-kmic] >> nth=0"); await p.waitForSelector("[data-a=vStop]"); step(name + ": three looks: tick, journal, search, reader, plan; the round microphone records");
     await p.reload(); expect(await lookOf(p) === "1", "the look is remembered at once"); await p.waitForSelector("#today h2");
     await pick(p, 0); expect(await order(p) === before, "after all looks, the current design is still whole");
     expect(["0", "1", "2"].every(d => saved("owner").days[d].note === JSON.parse(plan).days[d].note), "no reflection changed"); await p.context().close(); step(name + ": switching back restores the current design and changes no words");

@@ -204,7 +204,7 @@
     return `${row ? `<div class="vrow">${row}</div>` : ""}
       <p class="small vmsg${j && j.err ? " bad" : ""}" role="status">${busy ? '<i class="vspin" aria-hidden="true"></i>' : ""}<span>${esc(msg)}</span></p>${n || busy ? "" : `<p class="small vai">${esc(x.ai)} <a href="/privacy">${esc(x.priv)}</a></p>`}`;
   }
-  const doneBtn = k => rawOf(k) || refs(dayOf(k)).some(q => q !== k) ? `<button type="button" class="ghost vbtn" data-a="vDone" data-i="${k}">${esc(vt().done)}</button>` : "";
+  const doneBtn = k => look() || rawOf(k) || refs(dayOf(k)).some(q => q !== k) ? `<button type="button" class="ghost vbtn" data-a="vDone" data-i="${k}">${esc(vt().done)}</button>` : "";
   const voiceHtml = i => `<div class="vx" id="vx" data-i="${i}">${GOOGLE_CLIENT_ID ? voiceBar(i) : `<div class="vrow">${doneBtn(i)}</div>`}</div>`;
 
   // ---------- the day's reflections: finished ones as closed notes, one at a time in the writing box ----------

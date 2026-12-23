@@ -448,7 +448,7 @@
     ["today", "story", "journal"].forEach(n => { $("v-" + n).hidden = n !== v; });
     document.body.classList.toggle("storymode", v === "story");
     $("v-plan").hidden = !planOpen; $("setup").setAttribute("aria-expanded", String(planOpen));
-    $("setup").textContent = t().setupBtn; $("planX").setAttribute("aria-label", t().close); $("planH").textContent = look() && on ? lk().plan : t().setupBtn;
+    $("setup").textContent = t().setupBtn; $("planX").setAttribute("aria-label", t().close); $("planH").textContent = look() ? lk().plan : t().setupBtn;
     $("reset").hidden = !on;
     document.querySelectorAll("#tabbar button").forEach(b => b.setAttribute("aria-current", b.dataset.v === (look() && planOpen ? "plan" : v) ? "page" : "false"));
     renderStory();
@@ -626,7 +626,7 @@
     const readBtn = `<a class="solid readbtn" id="readBtn" href="${bibleUrl(go)}" target="_blank" rel="noopener" aria-label="${esc((nx < 0 ? tx.openBible + ": " + gp[2] : tx.readP(gp[2])) + " (" + tx.newTab + ")")}">${esc(nx < 0 ? tx.openBible : tx.readP(gp[2]))} <span aria-hidden="true">${lang === "ar" ? "←" : "→"}</span></a>`;
     const tick = ([l, , txt], inner) => { const on = partDone(i, l); return `<button type="button" class="chr${on ? " on" : ""}" data-i="${i}" data-part="${l}" role="checkbox" aria-checked="${on}" aria-label="${esc((l === "o" ? tx.ot : tx.nt) + ", " + txt + ": " + (on ? tx.chRead : tx.chNot))}"><span class="ck" aria-hidden="true">${on ? CHECK : ""}</span>${inner === undefined ? `<span class="cn"><span class="label">${esc(l === "o" ? tx.ot : tx.nt)}</span><span class="t">${esc(txt)}</span></span>` : inner}</button>`; };
     const refl = note ? `<div class="trefl" id="refl" data-day="${i}"><div class="rfh"><span class="label">${tx.reflection(i + 1)}</span>${sizer()}</div>${reflList(i)}${photoBar(i)}</div>` : `<div class="trefl"><button type="button" class="link" id="reflBtn" data-i="${i}">${PENCIL}<span>${esc(tx.addNote)}</span></button></div>`;
-    el.innerHTML = look() ? lookToday({ i, it, p, sub, parts, nx, catching, restCatch, planPill, readBtn, tick, refl }) : `<div class="stripw"><button type="button" class="snav" data-s="-1" aria-label="${esc(tx.wPrev)}">${prev}</button><div class="strip" id="strip">${strip}</div><button type="button" class="snav" data-s="1" aria-label="${esc(tx.wNext)}">${next}</button></div>
+    el.innerHTML = look() ? lookToday({ i, it, p, n, parts, nx, catching, restCatch, readBtn, tick, refl }) : `<div class="stripw"><button type="button" class="snav" data-s="-1" aria-label="${esc(tx.wPrev)}">${prev}</button><div class="strip" id="strip">${strip}</div><button type="button" class="snav" data-s="1" aria-label="${esc(tx.wNext)}">${next}</button></div>
       ${catching}
       <div class="thd"><div><h2>${tx.dayN(i + 1)}</h2><p class="small tsub">${sub}</p></div>
         ${planPill}</div>
@@ -634,7 +634,7 @@
       <ul class="chl">${parts.map(x => `<li>${tick(x)}</li>`).join("")}</ul>
       <div class="tread">${readBtn}</div>
       ${refl}`;
-    const s = $("strip"), c = s && s.querySelector(".sd.sel");
+    const s = $("strip"), sel = s && s.querySelector(".sd.sel"), c = sel && sel.closest(".wkp") || sel;
     if (!s) { hydratePhotos(); return; } // the "by book" look has no strip
     s.scrollLeft = keep;
     if (stripMove && c) { const r = c.getBoundingClientRect(), b = s.getBoundingClientRect(); s.scrollBy({ left: r.left + r.width / 2 - (b.left + b.width / 2), behavior: stripMove === "smooth" && !calm ? "smooth" : "auto" }); }

@@ -3,9 +3,9 @@
   // The sync API says who may switch (Kamel's own accounts). Once he chooses, keep that look and remove the others.
   const LK = {
     en: { menu: "Menu", look: "Look", names: ["Current", "Big and quiet", "Timeline", "By book"], lang: "Language", theme: "Theme", studies: "All studies", plan: "My plan", search: "Search", cal: "Calendar", back: "Back", mic: "Record a reflection", reflect: "Reflect", read: "Read", prevDay: "Previous day", nextDay: "Next day",
-      ch: (a, b, n) => a === b ? `Chapter ${a} of ${n}` : `Chapters ${a}–${b} of ${n}`, folds: { books: "Books and moments", life: "Until you're 80", week: "Your week", year: "The year at a glance", days: "Day by day" }, photos: "Photos", inBook: (n, b) => `${n === 1 ? "1 reflection" : n + " reflections"} in ${b}`, none: "No reflections this month.", full: "This day already has 6 reflections.", letters: ["S", "M", "T", "W", "T", "F", "S"] },
+      ch: (a, b, n) => a === b ? `Chapter ${a} of ${n}` : `Chapters ${a}–${b} of ${n}`, folds: { books: "Books and moments", life: "Until you're 80", week: "Your week", year: "The year at a glance", days: "Day by day" }, photos: "Photos", say: "What stood out to you?", write: "Write a reflection", mark: "Mark as read", all: "All reflections", h1b: "the New Testament", h1c: "starting", wd: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"], inBook: (n, b) => `${n === 1 ? "1 reflection" : n + " reflections"} in ${b}`, none: "No reflections this month.", full: "This day already has 6 reflections.", letters: ["S", "M", "T", "W", "T", "F", "S"] },
     ar: { menu: "القايمة", look: "الشكل", names: ["الحالي", "كبير وهادي", "خط زمني", "بالسفر"], lang: "اللغة", theme: "الألوان", studies: "كل الدراسات", plan: "خطتي", search: "دوّر", cal: "التقويم", back: "ارجع", mic: "سجّل تأمل", reflect: "تأمل", read: "اقرا", prevDay: "اليوم اللي قبله", nextDay: "اليوم اللي بعده",
-      ch: (a, b, n) => a === b ? `أصحاح ${a} من ${n}` : `أصحاحات ${a}–${b} من ${n}`, folds: { books: "الأسفار واللحظات", life: "لحد ما تبقى 80 سنة", week: "أسبوعك", year: "السنة كلها في نظرة", days: "يوم بيوم" }, photos: "صور", inBook: (n, b) => `${b}: ${n === 1 ? "تأمل واحد" : n === 2 ? "تأملين" : n <= 10 ? n + " تأملات" : n + " تأمل"}`, none: "مفيش تأملات في الشهر ده.", full: "اليوم ده فيه 6 تأملات خلاص.", letters: ["ح", "ن", "ت", "ر", "خ", "ج", "س"] },
+      ch: (a, b, n) => a === b ? `أصحاح ${a} من ${n}` : `أصحاحات ${a}–${b} من ${n}`, folds: { books: "الأسفار واللحظات", life: "لحد ما تبقى 80 سنة", week: "أسبوعك", year: "السنة كلها في نظرة", days: "يوم بيوم" }, photos: "صور", say: "إيه اللي لمسك؟", write: "اكتب تأمل", mark: "قريته", all: "كل التأملات", h1b: "والعهد الجديد", h1c: "نبدأ", wd: ["ح", "ن", "ت", "ر", "خ", "ج", "س"], inBook: (n, b) => `${n === 1 ? "تأمل واحد" : n === 2 ? "تأملين" : n <= 10 ? n + " تأملات" : n + " تأمل"} في ${b}`, none: "مفيش تأملات في الشهر ده.", full: "اليوم ده فيه 6 تأملات خلاص.", letters: ["ح", "ن", "ت", "ر", "خ", "ج", "س"] },
   };
   const lk = () => LK[lang], LOOK = "five-day-plan-look", LOOKS = "five-day-plan-looks";
   let looksOn = store.get(LOOKS) === true, lookPick = store.get(LOOK);
@@ -33,12 +33,15 @@
       });
     } else if (!L && lkMoved) {
       lkMoved.forEach(([n, c]) => c.replaceWith(n)); lkMoved = null; document.querySelectorAll(".lkf").forEach(d => d.remove());
-      bar.innerHTML = lkTabs0; bar.querySelectorAll("[data-t]").forEach(b => { b.textContent = t()[b.dataset.t]; }); $("jFind").classList.remove("on"); $("reader").className = "reader";
+      bar.innerHTML = lkTabs0; bar.querySelectorAll("[data-t]").forEach(b => { b.textContent = t()[b.dataset.t]; }); $("jFind").classList.remove("on"); $("reader").className = "reader"; $("planX").textContent = "×";
     }
     $("lkBtn").hidden = !L;
     // In the current design the way back to the looks is in the account menu.
     const back = $("lkBack"); back.hidden = !!L || !looksOn; back.innerHTML = back.hidden ? "" : `<span class="label">${esc(x.look)}</span>${lookPicks()}`;
     if (!L) return;
+    root.classList.toggle("vj", view === "journal" && !planOpen);
+    // The setup sentence reads as one sentence, and "My plan" goes back instead of closing.
+    $("h1b").textContent = x.h1b; $("h1c").textContent = x.h1c; $("begin").textContent = t().beginGo.replace(/\s*[→←]\s*$/, ""); $("planH").textContent = x.plan; $("planX").innerHTML = fwdIc(false); $("planX").setAttribute("aria-label", x.back);
     $("lkBtn").innerHTML = li("menu"); $("lkBtn").setAttribute("aria-label", x.menu);
     document.querySelectorAll(".lkf").forEach(d => { d.querySelector("summary span").textContent = x.folds[d.dataset.lk]; });
     bar.innerHTML = [["today", t().vToday], ["journal", t().vJournal], ["plan", x.plan]].map(([v, l]) => `<button type="button" data-v="${v}">${li(v)}<span>${esc(l)}</span></button>`).join("");
@@ -58,14 +61,15 @@
     $("lkTop").innerHTML = `<div class="sh-top"><button type="button" class="shx" id="lkX" aria-label="${esc(tx.close)}">✕</button><h2 id="lkH">${esc(x.menu)}</h2><span class="shx-sp"></span></div><div class="expad">
       <span class="label">${esc(x.look)}</span>${lookPicks()}
       ${seg("lkl", x.lang, [["en", "English", lang === "en"], ["ar", "عربي", lang === "ar"]])}${seg("lkt", x.theme, [["dark", tx.dark, theme === "dark"], ["light", tx.light, theme === "light"]])}
-      <div class="lkr"><span>${esc(vt().size)}</span>${sizer()}</div><a class="lkr" href="/"><span>${esc(x.studies)}</span>${fwdIc(true)}</a></div>`;
+      <div class="lkr"><span>${esc(vt().size)}</span>${sizer()}</div>${state.on && jIds().length ? `<button type="button" class="lkr" id="lkExp"><span>${esc(tx.exBtn)}</span>${li("out")}</button>` : ""}<a class="lkr" href="/"><span>${esc(x.studies)}</span>${fwdIc(true)}</a></div>`;
   }
-  function lookSet(n) { lookPick = n; store.set(LOOK, n); stripMove = "center"; entering = true; render(); window.scrollTo(0, 0); toast((n ? "D" + n + " · " : "") + lk().names[n]); }
+  function lookSet(n) { lookPick = n; jf = "all"; jAll = false; store.set(LOOK, n); stripMove = "center"; entering = true; render(); window.scrollTo(0, 0); toast((n ? "D" + n + " · " : "") + lk().names[n]); }
   $("lkBtn").onclick = lookMenu;
   $("lkBack").addEventListener("click", e => { const p = e.target.closest("button[data-look]"); if (p) { acct(false); lookSet(+p.dataset.look); } });
   $("lkSheet").addEventListener("close", () => { $("acctPop").hidden = true; document.querySelector(".acct").append($("acctPop")); });
   $("lkSheet").addEventListener("click", e => {
     const d = $("lkSheet"); if (e.target === d || e.target.closest("#lkX")) { d.close(); return; }
+    if (e.target.closest("#lkExp")) { d.close(); $("expBtn").click(); return; }
     const p = e.target.closest("button[data-look]"); if (p) { d.close(); lookSet(+p.dataset.look); return; }
     const l = e.target.closest("[data-lkl]"); if (l && l.dataset.lkl !== lang) { $("lang").click(); return; }
     const h = e.target.closest("[data-lkt]"); if (h && h.dataset.lkt !== theme) $("theme").click();
@@ -73,28 +77,45 @@
 
   // ---------- Today ----------
   const chunks = chs => chs.reduce((a, [b, c]) => { const z = a[a.length - 1]; if (z && z.b === b) z.to = c; else a.push({ b, from: c, to: c }); return a; }, []);
-  // The strip of all 260 days: round weekday letters in look 1, the day's number in look 2.
+  // The days: look 1 shows a week at a time as five circles, look 2 five numbered days. Both slide to the other days.
   function lookStrip(L, i, it, p) {
     const tx = t(), x = lk();
-    return `<div class="strip" id="strip">${Array.from({ length: DAYS }, (_, j) => { const d = dateOf(j), dn = isDone(j), hf = !dn && half(j), me = j === it && p.kind === "read";
-      return `<button type="button" class="sd${dn ? " on" : hf ? " half" : j < it ? " miss" : ""}${j === i ? " sel" : ""}${me ? " now" : ""}" data-j="${j}" aria-label="${esc(tx.dayRow(j + 1) + ", " + dayName(j) + " " + fmtShort(d) + ": " + (dn ? tx.readDone : hf ? tx.readHalf : tx.readNot))}"${j === i ? ' aria-current="date"' : ""}>${L === 1 ? `<b>${x.letters[d.getDay()]}</b><small class="num">${d.getDate()}</small>` : `<b class="num">${j + 1}</b><small>${esc(lang === "ar" ? dayName(j) : fmt(d, { weekday: "short" }))}</small>`}${dn ? `<i class="tk">${CHECK}</i>` : ""}</button>`; }).join("")}</div>`;
+    const one = j => { const d = dateOf(j), dn = isDone(j), hf = !dn && half(j), me = j === it && p.kind === "read";
+      return `<button type="button" class="sd${dn ? " on" : ""}${j === i ? " sel" : ""}${me ? " now" : ""}" data-j="${j}" aria-label="${esc(tx.dayRow(j + 1) + ", " + dayName(j) + " " + fmtShort(d) + ": " + (dn ? tx.readDone : hf ? tx.readHalf : tx.readNot))}"${j === i ? ' aria-current="date"' : ""}>${L === 1 ? (dn && j !== i ? `<i class="tk">${CHECK}</i>` : `<b>${x.letters[d.getDay()]}</b>`) : `<b class="num">${j + 1}</b><small>${esc(shortDay(j))}</small>`}</button>`; };
+    const all = Array.from({ length: DAYS }, (_, j) => j);
+    return `<div class="strip" id="strip">${L === 1 ? Array.from({ length: DAYS / 5 }, (_, w) => `<div class="wkp">${all.slice(w * 5, w * 5 + 5).map(one).join("")}</div>`).join("") : all.map(one).join("")}</div>`;
   }
-  function lookToday({ i, it, p, sub, parts, nx, catching, restCatch, planPill, readBtn, tick, refl }) {
-    const L = look(), tx = t(), x = lk(), open = ([l, [b, c], txt], cls) => `<a class="${cls}" href="${bibleUrl({ l, b, c })}" target="_blank" rel="noopener" aria-label="${esc(tx.readP(txt) + " (" + tx.newTab + ")")}">${esc(x.read)} <span aria-hidden="true">${lang === "ar" ? "←" : "→"}</span></a>`;
-    const mic = GOOGLE_CLIENT_ID ? `<button type="button" class="kmic" data-kmic="${i}" aria-label="${esc(x.mic)}">${VMIC}</button>` : "";
-    if (L === 1) return `<div class="k1"><div class="ktop">${lookStrip(1, i, it, p)}</div><div class="khero"><p class="ksub">${sub}</p><h2>${tx.dayN(i + 1)}</h2>${planPill}</div>${catching}${restCatch}
-      <ul class="chl">${parts.map(q => `<li>${tick(q)}</li>`).join("")}</ul><div class="kdock">${readBtn}${mic}</div></div>${refl}`;
-    const head = `<div class="khd"><h2>${tx.dayN(i + 1)}</h2><p class="ksub">${sub}</p></div>`;
-    if (L === 2) return `${head}<div class="ktop">${lookStrip(2, i, it, p)}</div><div class="kpl">${planPill}</div>${catching}${restCatch}
-      <ol class="krail">${parts.map((q, n) => `<li class="${partDone(i, q[0]) ? "on" : n === nx ? "nx" : ""}">${tick(q)}${n === nx ? readBtn : open(q, "kopen")}</li>`).join("")}<li class="krefl${refs(i).length ? " on" : ""}"><span class="ck${refs(i).length ? " on" : ""}" aria-hidden="true">${refs(i).length ? CHECK : ""}</span>${refl}</li></ol>`;
+  const shortDay = j => lang === "ar" ? dayName(j) : fmt(dateOf(j), { weekday: "short" }), dayMonth = d => fmt(d, { weekday: "long", day: "numeric", month: "long" });
+  // Where a reflection starts: the invitation, a pencil and a microphone. The writing box opens from it.
+  const lookSay = (i, L) => { const x = lk(), pen = `<button type="button" class="kpen" data-kpen="${i}" aria-label="${esc(x.write)}">${PENCIL}</button>`, mic = GOOGLE_CLIENT_ID ? `<button type="button" class="kmic" data-kmic="${i}" aria-label="${esc(x.mic)}">${VMIC}</button>` : "";
+    if (refs(i).length >= F.REFL_MAX) return "";
+    return L === 2 ? `<div class="ksay"><span class="label">${esc(x.reflect)}</span><p>${esc(x.say)}</p><span class="kro">${mic}${pen}</span></div>` : `<div class="kbarw"><button type="button" class="kbart" data-kpen="${i}" tabindex="-1" aria-hidden="true">${esc(x.say)}</button>${pen}${L === 3 ? mic : ""}</div>`; };
+  // The day's reflections: finished ones as closed notes, then the invitation; the full box only while one is being written.
+  function lookRefl(i, L, refl) {
+    const ek = editKey(i), open = edit.has(i) || vRec && dayOf(vRec.i) === i || ek !== null && (rawOf(ek) || vJobs.has(ek));
+    return open ? refl : `<div class="trefl" id="refl" data-day="${i}">${refs(i).filter(k => rawOf(k) || snOf(k)).map(k => cardHtml(k, "t")).join("")}${phOf(i).length ? photoBar(i) : ""}${lookSay(i, L)}</div>`;
+  }
+  function lookToday({ i, it, p, n, parts, nx, catching, restCatch, readBtn, tick, refl }) {
+    const L = look(), tx = t(), x = lk(), day = tx.dayN(i + 1), big = day.replace(/\s*<span class="of">.*$/, ""), of = (/<span class="of">(.*?)<\/span>/.exec(day) || ["", ""])[1], arr = lang === "ar" ? "←" : "→";
+    const read = (label, arrow) => readBtn.replace(/>[^<]*<span aria-hidden="true">.*$/, `>${esc(label)}${arrow ? ` <span aria-hidden="true">${arr}</span>` : ""}</a>`), href = ([l, [b, c]]) => bibleUrl({ l, b, c });
+    const miss = n ? `<button type="button" class="kmiss" id="planBtn" aria-haspopup="dialog">${esc(tx.missedN(n))}</button>` : "", dot = ' <span aria-hidden="true">·</span> ';
+    const back = i !== it ? `<button type="button" class="kmiss" id="backToday">${esc(p.kind === "read" ? tx.backToday : tx.backNext)}</button>` : "";
+    const when = i !== it || p.kind === "read" ? esc(dayMonth(i !== it ? dateOf(i) : new Date())) : esc(p.kind === "rest" ? tx.restSub(dayMonth(dateOf(i))) : tx.beforeSub(dayMonth(dateOf(0))));
+    const ps = [...parts].sort((a, b) => partDone(i, b[0]) - partDone(i, a[0])), next = nx < 0 ? null : parts[nx][0], box = lookRefl(i, L, refl); // what's read comes first, so the line runs on
+    if (L === 1) return `<div class="k1"><div class="ktop">${lookStrip(1, i, it, p)}</div><div class="khero"><p class="klab">${when}</p><h2>${big}</h2><p class="kof">${of}${back || miss ? dot : ""}${back || miss}</p></div>${catching}${restCatch}
+      <ul class="chl">${ps.map(q => `<li>${tick(q)}</li>`).join("")}</ul><div class="kdock">${read(nx < 0 ? tx.openBible : tx.readP(parts[nx][2]))}${GOOGLE_CLIENT_ID ? `<button type="button" class="kmic" data-kmic="${i}" aria-label="${esc(x.mic)}">${VMIC}</button>` : ""}</div></div>${box}`;
+    if (L === 2) { const wrote = refs(i).some(k => rawOf(k) || snOf(k));
+      return `<div class="khd"><h2>${day}</h2><p class="ksub">${when}${back || miss ? dot : ""}${back || miss}</p></div><div class="ktop">${lookStrip(2, i, it, p)}</div>${catching}${restCatch}
+      <ol class="krail">${ps.map(q => { const on = partDone(i, q[0]), nxt = q[0] === next; return `<li class="${on ? "on" : nxt ? "nx" : ""}">${tick(q, "")}<a class="klink" href="${href(q)}" target="_blank" rel="noopener"><span class="label">${esc(q[0] === "o" ? tx.ot : tx.nt)}</span><b>${esc(q[2])}</b></a>${nxt ? read(x.read, true) : ""}</li>`; }).join("")}<li class="krefl${wrote ? " on" : ""}"><span class="ck${wrote ? " on" : ""}" aria-hidden="true">${wrote ? CHECK : ""}</span>${box}</li></ol>`; }
     const step = (d, l) => `<button type="button" class="kstep" data-kday="${i + d}" aria-label="${esc(l)}"${i + d < 0 || i + d >= DAYS ? " disabled" : ""}>${fwdIc(d > 0)}</button>`;
-    return `<div class="khd k3h">${step(-1, x.prevDay)}<div><h2>${tx.dayN(i + 1)}</h2><p class="ksub">${sub}</p></div>${step(1, x.nextDay)}</div><div class="kpl">${planPill}</div>${catching}${restCatch}
+    return `<div class="k3h"><p class="ksub">${day.replace(/<[^>]+>/g, "")}${miss && !back ? dot + miss : ""}${back ? dot + when + dot + back : p.kind === "read" ? "" : dot + when}</p><span>${step(-1, x.prevDay)}${step(1, x.nextDay)}</span></div>${catching}${restCatch}
       <div class="kbooks">${parts.map(q => { const [l] = q, on = partDone(i, l), cs = chunks(l === "o" ? F.otDay(i, state.ot) : F.ntDay(i, state.nt)), all = l === "o" ? F.OT : F.NT, z = cs[0], n = all[z.b][2];
-        return `<section class="kb ${l}${on ? " on" : ""}"><span class="label">${esc(l === "o" ? tx.ot : tx.nt)}</span>${cs.map(c => `<p class="${cs.length > 1 ? "two" : ""}"><b>${esc(bname(l, c.b))}</b><strong class="num">${c.from}${c.to > c.from ? "–" + c.to : ""}</strong></p>`).join("")}
-        <span class="kbar" aria-hidden="true"><i style="width:${Math.max(3, 100 * z.to / n).toFixed(1)}%"></i></span><span class="kfoot">${cs.length > 1 ? "" : esc(x.ch(z.from, z.to, n))}</span>${tick(q, "")}${open(q, "kread")}</section>`; }).join("")}</div>${refl}`;
+        return `<section class="kb ${l}${on ? " on" : ""}"><a class="klink" href="${href(q)}" target="_blank" rel="noopener"><span class="label">${esc(l === "o" ? tx.ot : tx.nt)}</span>${cs.map(c => `<span class="kbk${cs.length > 1 ? " two" : ""}"><b>${esc(bname(l, c.b))}</b><strong class="num">${c.from}${c.to > c.from ? "–" + c.to : ""}</strong></span>`).join("")}</a>
+        <span class="kbar" aria-hidden="true"><i style="width:${Math.max(3, 100 * z.to / n).toFixed(1)}%"></i></span><span class="kfoot">${cs.length > 1 ? "" : esc(x.ch(z.from, z.to, n))}</span>${on ? tick(q, "") : `<a class="kread" href="${href(q)}" target="_blank" rel="noopener" aria-label="${esc(tx.readP(q[2]) + " (" + tx.newTab + ")")}">${esc(x.read)} <span aria-hidden="true">${arr}</span></a>${tick(q, `<span class="kmark">${esc(x.mark)}</span>`)}`}</section>`; }).join("")}</div>${box}`;
   }
   document.addEventListener("click", e => {
     const s = e.target.closest("[data-kday]"); if (s) { const j = +s.dataset.kday, d = s.nextElementSibling ? 0 : 1; selDay = j === Math.min(pos().idx, DAYS - 1) ? null : j; renderToday(); const b = document.querySelectorAll(".kstep")[d]; if (b) b.focus({ preventScroll: true }); return; }
+    const w = e.target.closest("[data-kpen]"); if (w) { const i = +w.dataset.kpen, ek = editKey(i), used = refs(i), k = ek !== null ? ek : Array.from({ length: F.REFL_MAX }, (_, n) => keyOf(i, n)).find(q => !used.includes(q)); if (k !== undefined) openEdit(k); return; }
     // The round microphone: starts a recording in the open box, or in a new one when the day's reflections are finished.
     const m = e.target.closest("[data-kmic]"); if (!m) return;
     const i = +m.dataset.kmic, show = () => { const r = $("refl"); if (r) r.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "start" }); };
@@ -107,7 +128,7 @@
   });
 
   // ---------- Journal: one row per reflection ----------
-  let jMonth = "", calOn = false;
+  let jMonth = "", calOn = false, jAll = false; // jAll: every book, in look 3
   // The line to reread first: the Kingdom Principle without its opening words, or what it meant "for me".
   const keyLine = n => { if (!n) return ""; const s = n.study ? n.study.principle.replace(/^(As an? [^,]{3,40} of God|كرجل لله|عشان أنا من أولاد الله)[,،]\s*/i, "") : n.me[0] || ""; return s.charAt(0).toUpperCase() + s.slice(1); };
   // The books a reflection is about: from its verses and chapters, or the day's readings when it has no notes.
@@ -126,9 +147,10 @@
   function lookCal(keys, m, lo, hi) {
     const first = ymDate(m), days = new Date(first.getFullYear(), first.getMonth() + 1, 0).getDate(), on = new Map(), now = new Date(); keys.forEach(k => { const d = dateOf(dayOf(k)); if (ym(d) === m && !on.has(d.getDate())) on.set(d.getDate(), k); });
     const nav = (d, l) => `<button type="button" class="kstep" data-jm="${m + d}" aria-label="${esc(l)}"${m + d < lo || m + d > hi ? " disabled" : ""}>${fwdIc(d > 0)}</button>`;
-    return `<section class="kcal"><div class="kcalh"><h3>${esc(ymName(m))}</h3>${nav(-1, t().calPrev)}${nav(1, t().calNext)}</div><div class="kgrid">${lk().letters.map(d => `<small aria-hidden="true">${d}</small>`).join("")}${"<span></span>".repeat(first.getDay())}${Array.from({ length: days }, (_, q) => { const n = q + 1, k = on.get(n), today = ym(now) === m && now.getDate() === n ? " now" : "";
+    return `<section class="kcal"><div class="kcalh"><h3>${esc(ymName(m))}</h3>${lo < hi ? nav(-1, t().calPrev) + nav(1, t().calNext) : ""}</div><div class="kgrid">${lk().wd.map(d => `<small aria-hidden="true">${d}</small>`).join("")}${"<span></span>".repeat(first.getDay())}${Array.from({ length: days }, (_, q) => { const n = q + 1, k = on.get(n), today = ym(now) === m && now.getDate() === n ? " now" : "";
       return k === undefined ? `<span class="num${today}">${n}</span>` : `<button type="button" class="num${today}" data-rk="${k}" aria-label="${esc(t().rOpen + ": " + fmtLong(dateOf(dayOf(k))))}">${n}</button>`; }).join("")}</div></section>`;
   }
+  const lng = s => s.length > 130 ? " xl" : s.length > 80 ? " lng" : ""; // long lines are set smaller, so a page never holds only one
   let lkList = []; // the reflections on the screen, in order: what Earlier and Later walk through
   function lookJournal() {
     const L = look(), tx = t(), x = lk(), all = lookKeys(), q = $("jq"), find = $("jFind").classList.contains("on"), ico = (id, n, l, on) => `<button type="button" class="kico" id="${id}" aria-label="${esc(l)}"${on === undefined ? "" : ` aria-pressed="${on}"`}>${li(n)}</button>`;
@@ -140,6 +162,7 @@
       const p = lookPick; lookPick = 0; renderJournal(); lookPick = p; $("journalH").textContent = tx.vJournal; $("jSz").innerHTML = ""; return; }
     const cnt = new Map(); all.forEach(k => reflBooks(k).forEach(b => cnt.set(b, (cnt.get(b) || 0) + 1)));
     if (jf.includes(":") && !cnt.has(jf)) jf = "all";
+    if (L === 3 && jf === "all" && !jAll) { const cur = ["o", "n"].map(l => l + ":" + curBook(l)).find(k => cnt.has(k)); jf = cur || [...cnt.keys()][0] || "all"; } // opens on the book you are in
     const chip = (k, l) => `<button type="button" class="chip" data-f="${k}" aria-pressed="${jf === k}">${esc(l)}</button>`, ph = all.some(k => phOf(dayOf(k)).length);
     $("jChips").setAttribute("aria-label", tx.jFilter);
     $("jChips").innerHTML = L === 3 ? "" : chip("all", tx.jAll) + [...cnt].sort((a, b) => b[1] - a[1]).slice(0, 8).map(([k]) => chip(k, bname(k[0], +k.slice(2)))).join("") + (ph ? chip("ph", tx.jPhotos) : "");
@@ -149,54 +172,61 @@
     if (L === 2 && free) { h += lookCal(all, jMonth, lo, hi); keys = keys.filter(k => ym(dateOf(dayOf(k))) === jMonth); }
     if (L === 1 && calOn) h += lookCal(all, jMonth, lo, hi);
     if (L === 3) { // the shelf: every book you've reflected on, in Bible order
-      const ord = [...cnt].sort((a, b) => (a[0][0] === b[0][0] ? a[0].slice(2) - b[0].slice(2) : a[0][0] === "o" ? -1 : 1)), tile = (k, l, n, c) => `<button type="button" class="ktile ${c}" data-jb="${k}" aria-pressed="${jf === k}"><b>${esc(l)}</b><strong class="num">${n}</strong></button>`;
-      h += `<div class="kshelf" id="kShelf">${tile("all", tx.jAll, all.length, "a")}${ord.map(([k, n]) => tile(k, bname(k[0], +k.slice(2)), n, k[0])).join("")}${ph ? tile("ph", tx.jPhotos, all.filter(k => phOf(dayOf(k)).length).length, "a") : ""}</div>`;
-      if (jf.includes(":")) h += `<h3 class="kin">${esc(x.inBook(keys.length, bname(jf[0], +jf.slice(2))))}</h3>`;
+      const ord = [...cnt].sort((a, b) => (a[0][0] === b[0][0] ? a[0].slice(2) - b[0].slice(2) : a[0][0] === "o" ? -1 : 1)), tile = (k, l, n, c) => `<button type="button" class="ktile ${c}" data-jb="${k}" aria-pressed="${jf === k}" style="--n:${Math.max(...l.split(" ").map(w => w.length))}"><b lang="${lang}">${esc(l)}</b><strong class="num">${n}</strong></button>`;
+      // The books you are reading now are in colour; the others are quiet. Tapping the chosen one again shows every book.
+      h += `<div class="kshelf" id="kShelf">${ord.map(([k, n]) => tile(k, bname(k[0], +k.slice(2)), n, +k.slice(2) === curBook(k[0]) ? k[0] : "c")).join("")}${ph ? tile("ph", tx.jPhotos, all.filter(k => phOf(dayOf(k)).length).length, "c") : ""}</div>`;
+      h += `<h3 class="kin">${esc(jf.includes(":") ? x.inBook(keys.length, bname(jf[0], +jf.slice(2))) : jf === "ph" ? tx.jPhotos : x.all)}</h3>`;
     }
     lkList = keys;
     if (!keys.length) h += `<p class="sub jnone">${esc(free ? x.none : tx.jNone)}</p>`;
     let mon = "";
     keys.forEach((k, n) => {
-      const o = lookItem(k), m = ymName(ym(o.d)), pics = refs(o.i)[0] === k || !refs(o.i).length ? phOf(o.i).length : 0, day = fmt(o.d, { weekday: "short" });
-      if (m !== mon) { if (!(L === 2 && free) && (mon || L !== 1)) h += `<h3 class="mon">${esc(m)}</h3>`; mon = m; }
-      const pic = pics ? `<span class="phs jph">${phOf(o.i).slice(0, 3).map(id => `<span class="ph"><img data-pid="${id}" alt=""></span>`).join("")}</span>` : "", ttl = `dir="auto" class="kt${o.own ? " own" : ""}"`;
-      h += L === 1 ? `<button type="button" class="kq${n ? "" : " first"}" data-rk="${k}"><span class="kl">${esc(fmt(o.d, { weekday: "short", day: "numeric", month: "short" }))} · <bdi>${esc(o.where)}</bdi></span><b ${ttl}>${esc(o.line || o.title)}</b>${o.line ? `<span class="ks" dir="auto">${esc(o.title)}</span>` : ""}${pic}</button>`
+      const o = lookItem(k), m = ymName(ym(o.d)), pics = refs(o.i)[0] === k || !refs(o.i).length ? phOf(o.i).length : 0, day = shortDay(o.i);
+      if (m !== mon) { if (L !== 3 && !(L === 2 && free) && (mon || L !== 1)) h += `<h3 class="mon">${esc(m)}</h3>`; mon = m; }
+      const pic = pics ? `<span class="phs jph">${phOf(o.i).slice(0, 3).map(id => `<span class="ph"><img data-pid="${id}" alt=""></span>`).join("")}</span>` : "", ttl = `dir="auto" class="kt${o.own ? " own" : ""}${lng(L === 1 && o.line || o.title)}"`;
+      h += L === 1 ? `<button type="button" class="kq${n ? "" : " first"}" data-rk="${k}"><span class="kl">${esc(day)} <span class="num">${o.d.getDate()}</span> · <bdi>${esc(o.where)}</bdi></span><b ${ttl}>${esc(o.line || o.title)}</b>${o.line ? `<span class="ks" dir="auto">${esc(o.title)}</span>` : ""}${pic}</button>`
         : L === 2 ? `<button type="button" class="ke" data-rk="${k}"><span class="kd"><small>${esc(day)}</small><b class="num">${o.d.getDate()}</b></span><span class="kx"><span class="kl" dir="auto">${esc(o.where)}</span><b ${ttl}>${esc(o.title)}</b>${o.line ? `<span class="ks" dir="auto">${esc(o.line)}</span>` : ""}${pic}</span></button>`
-        : `<button type="button" class="kr" data-rk="${k}"><span class="kl" dir="auto">${esc(o.where)}</span><b ${ttl}>${esc(o.title)}</b><span class="ks">${esc(fmt(o.d, { weekday: "short", day: "numeric", month: "long" }))}</span>${pic}</button>`;
+        : `<button type="button" class="kr" data-rk="${k}"><span class="kl" dir="auto">${esc(o.where)}</span><b ${ttl}>${esc(o.title)}</b><span class="ks">${esc(day + " " + fmt(o.d, { day: "numeric", month: "long" }))}</span>${pic}</button>`;
     });
     if (L === 2 && free) { const older = Math.max(...ms.filter(m => m < jMonth)); if (older > 0) h += `<button type="button" class="ghost kolder" data-jm="${older}">${esc(ymName(older))}</button>`; }
-    const sh = $("kShelf"), keep = sh ? sh.scrollLeft : 0; $("journal").innerHTML = h; if ($("kShelf")) $("kShelf").scrollLeft = keep;
+    const sh = $("kShelf"), keep = sh ? sh.scrollLeft : 0; $("journal").innerHTML = h;
+    if ($("kShelf")) { const s2 = $("kShelf"), on = s2.querySelector('[aria-pressed="true"]'); s2.scrollLeft = keep; if (on) { const a = on.getBoundingClientRect(), b = s2.getBoundingClientRect(); if (a.left < b.left || a.right > b.right) s2.scrollLeft += a.left + a.width / 2 - b.left - b.width / 2; } }
     hydratePhotos();
   }
   $("v-journal").addEventListener("click", e => {
     if (!look()) return;
-    if (e.target.closest("#kFind")) { const f = $("jFind"), on = f.classList.toggle("on"); if (!on) { jq = $("jq").value = ""; if (look() !== 3) jf = "all"; } renderJournal(); (on ? $("jq") : $("kFind")).focus(); return; }
+    if (e.target.closest("#kFind")) { const f = $("jFind"), on = f.classList.toggle("on"); if (!on) jq = $("jq").value = ""; jf = "all"; jAll = on; /* search looks in every book */ renderJournal(); (on ? $("jq") : $("kFind")).focus(); return; }
     if (e.target.closest("#kCal")) { calOn = !calOn; renderJournal(); $("kCal").focus(); return; }
     const m = e.target.closest("[data-jm]"); if (m) { const older = m.classList.contains("kolder"); jMonth = +m.dataset.jm; renderJournal(); if (older) window.scrollTo(0, 0); else { const b = document.querySelectorAll(".kcal .kstep"), at = m.nextElementSibling ? 0 : 1; if (b[at]) b[at].focus({ preventScroll: true }); } return; }
-    const b = e.target.closest("[data-jb]"); if (b) { jf = b.dataset.jb; renderJournal(); const n = document.querySelector(`[data-jb="${jf}"]`); if (n) n.focus({ preventScroll: true }); return; }
+    const b = e.target.closest("[data-jb]"); if (b) { const was = jf === b.dataset.jb; jf = was ? "all" : b.dataset.jb; jAll = was; renderJournal(); const n = document.querySelector(`[data-jb="${b.dataset.jb}"]`); if (n) n.focus({ preventScroll: true }); return; }
     const r = e.target.closest("[data-rk]"); if (r) { const k = +r.dataset.rk; rIds = lkList.includes(k) ? lkList.slice() : lookKeys(); rAt = rIds.indexOf(k); const d = $("reader"); if (!d.open) d.showModal(); renderReader(); }
   });
 
   // ---------- one reflection, full screen ----------
-  let lkSeg = "refl";
+  let lkSeg = "study";
   function lookReader() {
     const L = look(), tx = t(), x = lk(), d = $("reader"), cur = rIds[rAt], full = lookKeys();
     rIds = rIds.filter(k => full.includes(k)); if (!rIds.length) { d.close(); return; }
     rAt = rIds.includes(cur) ? rIds.indexOf(cur) : Math.min(rAt, rIds.length - 1);
     const k = rIds[rAt], i = dayOf(k), n = nOf(k), o = lookItem(k), raw = noteOf(k).trim(), has = refs(i).includes(k), v = vnOf(k), tr = v ? v.tr : trRaw(k), trName = tr && trOn(k) ? vt().orig : tr ? vt().trans : trLang(k) === "ar" ? vt().toEn : vt().toAr;
-    const day = `${esc(fmtLong(o.d))} · ${esc(tx.dayRow(i + 1))}`, h1 = n && n.title ? `<h2 dir="auto">${esc(n.title)}</h2>` : "", pics = phOf(i).length ? `<div class="phs rph">${thumbs(i, false)}</div>` : "";
-    let body = partsHtml(k, "l" + k, true);
-    if (L === 3 && n) { // one part at a time
-      const segs = [raw && ["raw", vt().raw], ["refl", vt().refl], n.study && ["study", vt().notes]].filter(Boolean), at = segs.some(s => s[0] === lkSeg) ? lkSeg : "refl";
-      body = trBar(k) + `<div class="lks kseg" role="group">${segs.map(([s, l]) => `<button type="button" data-kseg="${s}" aria-pressed="${s === at}">${esc(l)}</button>`).join("")}</div>${at === "raw" ? rawHtml(k) : at === "study" ? studyPart(n, "l" + k) : reflPart(n)}`;
+    const day = `${esc(dayMonth(o.d))} · ${esc(tx.dayRow(i + 1))}`, h1 = n && n.title ? `<h2 dir="auto" class="${lng(n.title)}">${esc(n.title)}</h2>` : "", pics = phOf(i).length ? `<div class="phs rph">${thumbs(i, false)}</div>` : "";
+    const bar = trBar(k), busy = trJobs.has(k), lab = l => `<span class="label">${esc(l)}</span>`, mine = raw && n ? fold("l" + k + "|raw", false, "part vraw", lab(vt().raw), rawHtml(k)) : "", notes = n && n.study ? studyPart(n, "l" + k) : "";
+    let body = n ? "" : raw ? rawHtml(k) : "";
+    if (n && L === 1) body = mine + reflPart(n) + (notes ? fold("l" + k + "|study", false, "part pstudy", lab(vt().notes), notes) : "");
+    if (n && L === 2) body = mine + `<section class="part prefl">${lab(vt().refl)}${reflPart(n)}</section>` + (notes ? fold("l" + k + "|study", false, "part pstudy", `<span class="kpv">${lab(vt().notes)}<span class="kp1" ${vDir(n.study.lang)}>${esc(n.study.principle)}</span></span>`, notes) : "");
+    if (n && L === 3) { // one part at a time, the Study Notes first
+      const segs = [raw && ["raw", vt().raw], ["refl", vt().refl], notes && ["study", vt().notes]].filter(Boolean), at = segs.some(s => s[0] === lkSeg) ? lkSeg : "refl";
+      body = `<div class="lks kseg" role="group">${segs.map(([s, l]) => `<button type="button" data-kseg="${s}" aria-pressed="${s === at}">${esc(l)}</button>`).join("")}</div>${at === "raw" ? rawHtml(k) : at === "study" ? notes : reflPart(n)}`;
     }
     d.setAttribute("aria-label", tx.vJournal);
+    const nav = `<div class="rnav"><button type="button" id="rPrev"${rAt >= rIds.length - 1 ? " disabled" : ""}>${fwdIc(false)}<span>${esc(tx.rEarlier)}</span></button><span class="small num" role="status" aria-label="${esc(tx.rOf(rAt + 1, rIds.length))}">${rAt + 1} / ${rIds.length}</span><button type="button" id="rNext"${rAt <= 0 ? " disabled" : ""}><span>${esc(tx.rLater)}</span>${fwdIc(true)}</button></div>`;
     d.innerHTML = `<div class="rtop"><button type="button" class="kico" id="rX" aria-label="${esc(x.back)}">${fwdIc(false)}</button><span class="rtr">${has && GOOGLE_CLIENT_ID ? `<button type="button" class="kico" data-tr="${k}" aria-label="${esc(trName)}" title="${esc(trName)}" aria-pressed="${!!tr && trOn(k)}">${GLOBE}</button>` : ""}<button type="button" class="kico kaa" id="kAa" aria-label="${esc(vt().size)}" aria-expanded="${d.classList.contains("sz")}">Aa</button><button type="button" class="kico" data-edit="${k}" aria-label="${esc(tx.rEdit)}">${PENCIL}</button></span></div><div class="kszr">${sizer()}</div>
-      <article class="rbody">${L === 2 ? `<div class="ke khead"><span class="kd"><small>${esc(fmt(o.d, { weekday: "short" }))}</small><b class="num">${o.d.getDate()}</b></span><div class="kx"><span class="kl" dir="auto">${esc(o.where)}</span>${h1}<span class="ks">${day}</span></div></div>` : `<span class="kl"><bdi>${L === 3 ? esc(o.where) : day}</bdi></span>${h1}<p class="ks">${L === 3 ? day : `<bdi>${esc(o.where)}</bdi>`}</p>`}${body}${pics}</article>
-      <div class="rnav"><button type="button" id="rPrev"${rAt >= rIds.length - 1 ? " disabled" : ""}>${fwdIc(false)}<span>${esc(tx.rEarlier)}</span></button><span class="small num" role="status" aria-label="${esc(tx.rOf(rAt + 1, rIds.length))}">${rAt + 1} / ${rIds.length}</span><button type="button" id="rNext"${rAt <= 0 ? " disabled" : ""}><span>${esc(tx.rLater)}</span>${fwdIc(true)}</button></div>`;
+      <article class="rbody">${L === 2 ? `<div class="ke khead"><span class="kd"><small>${esc(shortDay(i))}</small><b class="num">${o.d.getDate()}</b></span><div class="kx"><span class="kl">${esc(otP(i))} · ${esc(ntP(i))}</span>${h1}</div></div>` : `<span class="kl klab${L === 3 ? " ac" : ""}"><bdi>${L === 3 ? esc(o.where) : day}</bdi></span>${h1}`}${busy ? bar : ""}${body}${pics}${busy ? "" : bar}${L === 1 ? "" : `<p class="ks kend">${day}</p>`}${L === 2 ? nav : ""}</article>
+      ${L === 2 ? `<nav class="tabbar ktabs">${$("tabbar").innerHTML}</nav>` : nav}`;
     d.scrollTop = 0; hydratePhotos();
   }
   $("reader").addEventListener("click", e => {
+    const v = e.target.closest(".ktabs [data-v]"); if (v) { $("reader").close(); document.querySelector(`#tabbar [data-v="${v.dataset.v}"]`).click(); return; }
     const s = e.target.closest("[data-kseg]"); if (s) { lkSeg = s.dataset.kseg; const y = $("reader").scrollTop; renderReader(); $("reader").scrollTop = y; document.querySelector(`[data-kseg="${lkSeg}"]`).focus({ preventScroll: true }); return; }
     if (e.target.closest("#kAa")) { const on = $("reader").classList.toggle("sz"); $("kAa").setAttribute("aria-expanded", on); }
   });
