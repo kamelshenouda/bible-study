@@ -1,7 +1,8 @@
-// Trial of spoken reflections: POST {audio: base64 MP3} → {transcript}, then POST {transcript} → {title, passage, saw, me, checked, verses, added}.
+// Trial of spoken reflections: POST {audio: base64 MP3} → {transcript}, then POST {transcript} → {title, passage, chapters, saw, me, checked, verses, added},
+// then POST {study: {transcript, saw, chapters}} → the Study Notes.
 // Works only on Vercel preview deployments, which only Kamel's Vercel login can open. On the public site it answers 404.
 import { readBody } from "./_sync.js";
-import { transcribe, shape, addedWords } from "./_voice.js";
+import { transcribe, shape, study, addedWords } from "./_voice.js";
 
 export const config = { maxDuration: 120 };
 const MAX_AUDIO = 4000000, MAX_TEXT = 40000; // Vercel accepts bodies up to 4.5 MB: about 12 minutes of 32 kbps MP3
@@ -14,7 +15,7 @@ async function tidy(transcript, token, fetchImpl) {
 }
 async function selfCheck(token, fetchImpl) {
   const heard = await transcribe(SAMPLE, token, fetchImpl), notes = await tidy(heard.text, token, fetchImpl);
-  return { heard, ...notes };
+  return { heard, ...notes, study: await study({ transcript: heard.text, saw: notes.saw, chapters: notes.chapters }, token, fetchImpl) };
 }
 
 export function makeHandler(fetchImpl = fetch, env = process.env) {
@@ -38,6 +39,8 @@ export function makeHandler(fetchImpl = fetch, env = process.env) {
       if (typeof transcript === "string" && transcript.trim() && transcript.length <= MAX_TEXT) {
         return send(200, await tidy(transcript, token, fetchImpl));
       }
+      const s = body && body.study;
+      if (s && typeof s.transcript === "string" && s.transcript.trim() && JSON.stringify(s).length <= 2 * MAX_TEXT) return send(200, await study(s, token, fetchImpl));
       return send(400, { error: "send audio or a transcript" });
     } catch (e) {
       return send(e.status || 500, { error: e.status ? e.message : "server error" });

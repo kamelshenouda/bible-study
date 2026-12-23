@@ -39,9 +39,16 @@ button:focus-visible,summary:focus-visible,.file:focus-within,#text:focus-visibl
 #text ul{margin:4px 0 0;padding-inline-start:20px}#text li{margin-top:10px}#text li::marker{color:var(--accent)}
 #text[lang="en"]{font:300 17px/1.6 Outfit,sans-serif}#text[lang="ar"]{font:400 18px/1.8 Cairo,sans-serif}
 mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 2px}
-.verse{margin:0}#text .ref{display:inline-flex;gap:5px;align-items:center;min-height:32px;margin-top:6px;padding:2px 10px;border:1px solid var(--line);border-radius:4px;color:var(--accent);text-decoration:none;font:600 12px/1.6 Montserrat,sans-serif;cursor:pointer;list-style:none}
-#text[lang="ar"] .ref{font:700 13px/1.7 Cairo,sans-serif}#text .ref::-webkit-details-marker{display:none}#text .ref bdi{font-family:Sora,sans-serif;font-weight:600;font-size:12px}
-#text a.ref{display:flex;width:max-content}.verse p{margin-top:8px;color:var(--sub);font-size:16px}.verse a{color:var(--accent);white-space:nowrap}
+.verse{margin:0}.ref{display:inline-flex;gap:5px;align-items:center;min-height:32px;margin-top:6px;padding:2px 10px;border:1px solid var(--line);border-radius:4px;color:var(--accent);text-decoration:none;font:600 12px/1.6 Montserrat,sans-serif;cursor:pointer;list-style:none}
+:is(#text,#notes)[lang="ar"] .ref{font:700 13px/1.7 Cairo,sans-serif}.ref::-webkit-details-marker{display:none}.ref bdi{font-family:Sora,sans-serif;font-weight:600;font-size:12px}
+a.ref{display:flex;width:max-content}.verse p{margin-top:8px;color:var(--sub);font-size:16px}.verse a{color:var(--accent);white-space:nowrap}
+#notes h2{font:600 24px/1.3 Sora,sans-serif;margin:0 0 16px}#notes[lang="ar"] h2{font:700 25px/1.45 Cairo,sans-serif}
+#notes h3{font:600 13px/1.5 Montserrat,sans-serif;margin:0 0 4px;color:var(--accent)}#notes[lang="ar"] h3{font:700 15px/1.6 Cairo,sans-serif}
+#notes h4{font:600 18px/1.35 Sora,sans-serif;margin:0 0 4px}#notes[lang="ar"] h4{font:700 19px/1.55 Cairo,sans-serif}
+#notes section{margin-top:24px;padding-top:20px;border-top:1px solid var(--line)}#notes section>p{margin-top:8px}#notes ul{margin:6px 0 0;padding-inline-start:20px}#notes li{margin-top:6px}#notes li::marker{color:var(--accent)}
+#notes b{font-family:Montserrat,sans-serif;font-weight:600;font-size:.92em}#notes[lang="ar"] b{font:inherit;font-weight:700}
+.principle{border:1px solid var(--line);border-inline-start:2px solid var(--accent);border-radius:6px;padding:14px 16px}
+#notes[lang="en"]{font:300 17px/1.6 Outfit,sans-serif}#notes[lang="ar"]{font:400 17px/1.8 Cairo,sans-serif}#studyRetry{margin-top:12px}
 .added{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
 details{margin-top:12px}summary{cursor:pointer;font:600 14px/1.5 Montserrat,sans-serif}[lang="ar"] summary{font:700 15px/1.6 Cairo,sans-serif}
 #raw{white-space:pre-wrap;margin-top:12px;color:var(--sub)}
@@ -60,8 +67,9 @@ details{margin-top:12px}summary{cursor:pointer;font:600 14px/1.5 Montserrat,sans
     <div class="row"><button class="solid" id="retry" type="button" data-t="retry" hidden></button><label class="file" id="fileL"><span data-t="file"></span><input type="file" id="file" accept="audio/*,.m4a,.mp3,.wav"></label></div>
   </section>
   <div id="out" hidden>
-    <section class="panel"><span class="label" data-t="res"></span><div id="text"></div><p class="small added" id="unchecked" data-t="unchecked" hidden></p><p class="small added" id="added" hidden></p></section>
     <details class="panel"><summary data-t="rawL"></summary><div id="raw" dir="auto"></div></details>
+    <section class="panel"><span class="label" data-t="res"></span><div id="text"></div><p class="small added" id="unchecked" data-t="unchecked" hidden></p><p class="small added" id="added" hidden></p></section>
+    <section class="panel" id="study"><span class="label">STUDY NOTES</span><p class="small" id="studyMsg" role="status"></p><button class="solid" id="studyRetry" type="button" data-t="retry" hidden></button><div id="notes"></div><p class="small added" id="studyFoot" hidden></p></section>
   </div>
   <p class="small" style="margin-top:20px" data-t="priv"></p>
 </main>
@@ -69,16 +77,16 @@ details{margin-top:12px}summary{cursor:pointer;font:600 14px/1.5 Montserrat,sans
 <script>
 (() => {
   const T = {
-    en: { h: "Speak a reflection", p: "Talk the way you'd talk to a friend, in Arabic, English or both. Pauses and rambling are fine.", start: "Start recording", stop: "Stop recording", idle: "Tap the mic and talk for up to 10 minutes.", rec: "Listening. Tap again when you're done.", prep: "Preparing your recording…", hear: "Writing down what you said…", sawIn: "What I saw in", saw: "What I saw", me: "For me", open: "Open in Bible.com", unchecked: "The second check against your words didn't run this time, so read it once yourself.", shape: "Making your notes, then checking them against what you said. This can take a minute…", done: "Done. Nothing was saved to your Journal.", file: "Use a voice memo", retry: "Try again", res: "Your reflection", rawL: "Everything you said, word for word",
+    en: { h: "Speak a reflection", p: "Talk the way you'd talk to a friend, in Arabic, English or both. Pauses and rambling are fine.", start: "Start recording", stop: "Stop recording", idle: "Tap the mic and talk for up to 10 minutes.", rec: "Listening. Tap again when you're done.", prep: "Preparing your recording…", hear: "Writing down what you said…", sawIn: "What I saw in", saw: "What I saw", me: "For me", studying: "Writing your Study Notes, then checking them. This can take a minute or two…", studyBad: "The Study Notes didn't come through. Your reflection above is fine.", principle: "Kingdom Principle", apply: "In my life:", live: "Lord, help me live this out", question: "A question to think about", studyFoot: "Study Notes open up your ideas, so not every word here is yours. Weigh them against Scripture.", unchecked: "The second check against your words didn't run this time, so read it once yourself.", shape: "Making your notes, then checking them against what you said. This can take a minute…", done: "Done. Nothing was saved to your Journal.", file: "Use a voice memo", retry: "Try again", res: "Your reflection", rawL: "Everything you said, word for word",
       added: "Highlighted words weren't in what you said. They may be a tidied spelling, or something added that shouldn't be there:", priv: "This is a trial. Your recording isn't saved: it's only used to write down your words. Close the page and it's all gone, so copy anything you want to keep.", light: "Light", dark: "Dark",
       eMic: "The microphone is blocked. Allow it for this site in your browser settings, or use a voice memo.", eNone: "I couldn't hear any speech in that recording.", eLong: "That recording is longer than 10 minutes. Please try a shorter one.", eRead: "This audio file couldn't be opened.", ePay: "The speech service needs credit before it can run.", eNet: "That didn't go through. Your recording is still here, so you can try again." },
-    ar: { h: "احكي تأملك", p: "اتكلم زي ما بتحكي لصاحبك، بالعربي أو الإنجليزي أو الاتنين. عادي لو سكتّ أو سرحت في الكلام.", start: "ابدأ التسجيل", stop: "وقّف التسجيل", idle: "دوس على المايك واتكلم لحد 10 دقايق.", rec: "سامعك. دوس تاني لما تخلص.", prep: "بنجهّز التسجيل…", hear: "بنكتب اللي قلته…", sawIn: "اللي شفته في", saw: "اللي شفته", me: "ليا أنا", open: "افتحها في Bible.com", unchecked: "المراجعة التانية على كلامك ما اشتغلتش المرة دي، فاقراه مرة بنفسك.", shape: "بنرتبه نقط ونراجعه على كلامك. ممكن ياخد دقيقة…", done: "خلصنا. مفيش حاجة اتحفظت في تأملاتك.", file: "استخدم تسجيل من عندك", retry: "جرّب تاني", res: "تأملك", rawL: "كل اللي قلته، كلمة كلمة",
+    ar: { h: "احكي تأملك", p: "اتكلم زي ما بتحكي لصاحبك، بالعربي أو الإنجليزي أو الاتنين. عادي لو سكتّ أو سرحت في الكلام.", start: "ابدأ التسجيل", stop: "وقّف التسجيل", idle: "دوس على المايك واتكلم لحد 10 دقايق.", rec: "سامعك. دوس تاني لما تخلص.", prep: "بنجهّز التسجيل…", hear: "بنكتب اللي قلته…", sawIn: "اللي شفته في", saw: "اللي شفته", me: "ليا أنا", studying: "بنكتب الـ Study Notes ونراجعها. ممكن ياخد دقيقة أو اتنين…", studyBad: "الـ Study Notes ما وصلتش. تأملك اللي فوق تمام.", principle: "مبدأ الملكوت (Kingdom Principle)", apply: "تطبيقه على حياتي:", live: "يارب ساعدني أعيش الكلام ده بشكل عملي", question: "سؤال أفكّر فيه", studyFoot: "الـ Study Notes بتوسّع أفكارك، فمش كل كلمة هنا كلامك. راجعها على الكتاب المقدس.", unchecked: "المراجعة التانية على كلامك ما اشتغلتش المرة دي، فاقراه مرة بنفسك.", shape: "بنرتبه نقط ونراجعه على كلامك. ممكن ياخد دقيقة…", done: "خلصنا. مفيش حاجة اتحفظت في تأملاتك.", file: "استخدم تسجيل من عندك", retry: "جرّب تاني", res: "تأملك", rawL: "كل اللي قلته، كلمة كلمة",
       added: "الكلمات المتعلّم عليها ماكانتش في كلامك. ممكن تكون طريقة كتابة مختلفة، أو حاجة زيادة مكانها مش هنا:", priv: "دي تجربة. تسجيلك مش بيتحفظ، بنستخدمه بس علشان نكتب كلامك. لما تقفل الصفحة كل حاجة بتروح، فانسخ اللي عايز تحتفظ بيه.", light: "فاتح", dark: "غامق",
       eMic: "المايك مقفول. اسمح بيه للموقع ده من إعدادات المتصفح، أو استخدم تسجيل من عندك.", eNone: "ماسمعتش كلام في التسجيل ده.", eLong: "التسجيل أطول من 10 دقايق. جرّب واحد أقصر.", eRead: "ملف الصوت ده ما اتفتحش.", ePay: "خدمة الصوت محتاجة رصيد علشان تشتغل.", eNet: "ما وصلش. تسجيلك لسه هنا، تقدر تجرّب تاني." } };
   const $ = id => document.getElementById(id), MAX = 600, RATE = 16000;
   const MIC = '<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg>';
   const STOP = '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="1.5"/></svg>';
-  let lang = "en", msg = "idle", bad = false, rec = null, busy = false, mp3 = null, transcript = "", result = null;
+  let lang = "en", msg = "idle", bad = false, rec = null, busy = false, mp3 = null, transcript = "", result = null, notes = null, studying = false;
   const t = () => T[lang];
   function paint() {
     document.documentElement.lang = lang; document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
@@ -87,7 +95,7 @@ details{margin-top:12px}summary{cursor:pointer;font:600 14px/1.5 Montserrat,sans
     $("mic").innerHTML = rec ? STOP : MIC; $("mic").setAttribute("aria-label", rec ? t().stop : t().start); $("mic").disabled = busy;
     $("fileL").hidden = busy || !!rec; $("retry").hidden = busy || !!rec || !bad || !mp3;
     $("status").textContent = t()[msg]; $("status").classList.toggle("bad", bad);
-    if (result) showResult();
+    if (result) { showResult(); showStudy(); }
   }
   const say = (m, isBad) => { msg = m; bad = !!isBad; paint(); };
   const clock = s => { $("time").textContent = Math.floor(s / 60) + ":" + String(Math.floor(s % 60)).padStart(2, "0"); };
@@ -129,7 +137,7 @@ details{margin-top:12px}summary{cursor:pointer;font:600 14px/1.5 Montserrat,sans
     return j;
   }
   async function take(blob) {
-    busy = true; mp3 = null; transcript = ""; result = null; $("out").hidden = true; say("prep");
+    busy = true; mp3 = null; transcript = ""; result = null; notes = null; $("out").hidden = true; say("prep");
     try { mp3 = await encode(blob); } catch (e) { busy = false; return say(e.say || "eRead", true); }
     send();
   }
@@ -138,17 +146,43 @@ details{margin-top:12px}summary{cursor:pointer;font:600 14px/1.5 Montserrat,sans
     try {
       if (!transcript) { say("hear"); transcript = (await post({ audio: await b64(mp3) })).transcript; }
       say("shape"); result = await post({ transcript }); mp3 = null;
-      busy = false; $("out").hidden = false; $("out").classList.add("in"); say("done");
+      busy = false; $("out").hidden = false; $("out").classList.add("in"); say("done"); writeStudy();
     } catch (e) { busy = false; say(e.say || "eNet", true); }
   }
   // The verse behind a point. Arabic opens the Van Dyke text here; English only links out, because the NLT is copyrighted.
   function ref(v, ar) {
-    const nums = v.ch + ":" + v.from + (v.to > v.from ? "-" + v.to : ""), a = document.createElement("a"), n = document.createElement("bdi");
+    const span = v.from ? v.from + (v.to > v.from ? "-" + v.to : "") : "", nums = v.ch + (span && ":" + span), a = document.createElement("a"), n = document.createElement("bdi");
     n.dir = "ltr"; n.textContent = nums;
-    a.href = `https://www.bible.com/bible/${ar ? 13 : 116}/${v.code}.${v.ch}.${v.from}${v.to > v.from ? "-" + v.to : ""}.${ar ? "AVD" : "NLT"}`; a.target = "_blank"; a.rel = "noopener";
-    if (!ar) { a.className = "ref"; a.append(v.en + " ", n); return a; }
+    const link = (e, avd) => { e.href = `https://www.bible.com/bible/${avd ? 13 : 116}/${v.code}.${v.ch}${span && "." + span}.${avd ? "AVD" : "NLT"}`; e.target = "_blank"; e.rel = "noopener"; return e; };
+    link(a, ar);
+    if (!ar || !v.text) { a.className = "ref"; a.append((ar ? v.ar : v.en) + " ", n); return a; }
     const d = document.createElement("details"), s = d.appendChild(document.createElement("summary")), p = d.appendChild(document.createElement("p"));
-    d.className = "verse"; s.className = "ref"; s.append(v.ar + " ", n); p.append(v.text + " "); a.textContent = T.ar.open; p.append(a); return d;
+    d.className = "verse"; s.className = "ref"; s.append(v.ar + " ", n); p.append("«" + v.text + "» "); a.textContent = "AVD"; const nlt = link(document.createElement("a"), false); nlt.textContent = "NLT"; p.append(a, " · ", nlt); return d;
+  }
+  async function writeStudy() {
+    const mine = result; studying = true; showStudy();
+    let n = null; try { n = await post({ study: { transcript, saw: mine.saw, chapters: mine.chapters } }); } catch (e) {}
+    if (result !== mine) return; // a new recording has started
+    notes = n; studying = false; showStudy();
+  }
+  function showStudy() {
+    const box = $("notes"); box.textContent = "";
+    $("studyMsg").hidden = !!notes; $("studyMsg").textContent = studying ? t().studying : t().studyBad;
+    $("studyRetry").hidden = studying || !!notes; $("studyFoot").hidden = !notes; if (!notes) return;
+    $("studyFoot").textContent = t().studyFoot + (notes.checked ? "" : " " + t().unchecked);
+    const ar = $("text").lang === "ar", L = T[ar ? "ar" : "en"], add = (to, tag, s, cls) => { const e = to.appendChild(document.createElement(tag)); if (s) e.textContent = s; if (cls) e.className = cls; return e; };
+    box.lang = ar ? "ar" : "en"; box.dir = ar ? "rtl" : "ltr";
+    if (notes.title) add(box, "h2", notes.title);
+    const p = add(box, "div", "", "principle"); add(p, "h3", L.principle); add(p, "p", notes.principle);
+    for (const [i, s] of notes.sections.entries()) {
+      const sec = add(box, "section"); add(sec, "h4", i + 1 + ". " + s.heading);
+      if (s.verse) { const r = ref(s.verse, ar); if (r.tagName === "DETAILS" && s.verse.to - s.verse.from < 3) r.open = true; sec.append(r); }
+      if (s.observation) add(sec, "p", s.observation);
+      if (s.points.length) { const ul = add(sec, "ul"); for (const x of s.points) add(ul, "li", x); }
+      if (s.apply) { const a = add(sec, "p"); add(a, "b", L.apply); a.append(" " + s.apply); }
+    }
+    if (notes.live.length) { const sec = add(box, "section"); add(sec, "h4", L.live); const ul = add(sec, "ul"); for (const x of notes.live) { const li = add(ul, "li"); if (x.word) { add(li, "b", x.word + ":"); li.append(" "); } li.append(x.text); } }
+    if (notes.question) { const sec = add(box, "section"); add(sec, "h4", L.question); add(sec, "p", notes.question); }
   }
   function showResult() {
     const added = new Set(result.added), box = $("text"); box.textContent = "";
@@ -168,7 +202,7 @@ details{margin-top:12px}summary{cursor:pointer;font:600 14px/1.5 Montserrat,sans
     $("raw").textContent = transcript; $("added").hidden = !added.size; $("added").textContent = t().added + " " + result.added.join(lang === "ar" ? "، " : ", ");
   }
   $("mic").onclick = () => rec ? stop() : start();
-  $("retry").onclick = send;
+  $("retry").onclick = send; $("studyRetry").onclick = writeStudy;
   $("file").onchange = e => { const f = e.target.files[0]; e.target.value = ""; if (f) take(f); };
   $("lang").onclick = () => { lang = lang === "ar" ? "en" : "ar"; paint(); };
   $("theme").onclick = () => { const d = document.documentElement; d.dataset.theme = d.dataset.theme === "dark" ? "light" : "dark"; paint(); };

@@ -10,7 +10,7 @@ const json = (o, status = 200) => ({ ok: status < 400, status, json: async () =>
 const PREVIEW = { VERCEL_ENV: "preview" };
 const chat = o => json({ choices: [{ finish_reason: "stop", message: { content: typeof o === "string" ? o : JSON.stringify(o) } }] });
 const NOTES = { title: "God is faithful", passage: "Genesis 1", saw: ["God is faithful."], me: ["I need to trust."] };
-const step = b => ({ "You turn": "shape", "You proo": "check", "You find": "verses" })[b.messages[0].content.slice(0, 8)];
+const step = b => ({ "You turn": "shape", "You proo": "check", "You find": "verses", "You writ": "study", "You are ": "studyCheck" })[b.messages[0].content.slice(0, 8)];
 const gateway = replies => async (url, o) => chat(replies[step(JSON.parse(o.body))]);
 const never = () => { throw new Error("must not call the gateway"); };
 
@@ -29,7 +29,7 @@ test("every step asks for no training, and the second check fixes the notes", as
     if (url.includes("transcription")) return json({ text: ` ${said} `, durationInSeconds: 3 });
     return chat({ shape: { ...NOTES, chapters: ["GEN 1"] }, check: "```json\n" + JSON.stringify([{ find: "is faithful.", replace: "is only faithful." }]) + "\n```", verses: [] }[step(b)]); }, PREVIEW);
   assert.deepEqual((await run(h, { audio: "AAAA" })).body, { transcript: said, seconds: 3 });
-  assert.deepEqual((await run(h, { transcript: said })).body, { ...NOTES, saw: ["God is only faithful."], checked: true, verses: [null], added: [] });
+  assert.deepEqual((await run(h, { transcript: said })).body, { ...NOTES, saw: ["God is only faithful."], checked: true, verses: [null], chapters: ["GEN 1"], added: [] });
   assert.equal(calls.length, 4);
   for (const [, headers, b] of calls) { assert.equal(headers.Authorization, "Bearer tok"); assert.deepEqual(b.providerOptions.gateway, { disallowPromptTraining: true }); }
   assert.ok(calls[0][2].providerOptions.azure.phraseList.phrases.includes("Genesis") && calls[0][2].providerOptions.azure.phraseList.phrases.includes("التكوين"));
@@ -44,7 +44,7 @@ test("if the second check fails, the notes still arrive and say so", async () =>
 test("letters left hanging before English words go, and the chapter is a digit", async () => {
   const said = "في تكوين واحد أنا محتاج أ slow down و listen وربنا قادر", notes = { title: "محتاج أ slow down", passage: "تكوين واحد", saw: ["ربنا قادر"], me: ["أنا محتاج أ slow down و listen"] };
   const r = await run(makeHandler(gateway({ shape: notes, check: [] }), PREVIEW), { transcript: said });
-  assert.deepEqual(r.body, { title: "محتاج slow down", passage: "تكوين 1", saw: ["ربنا قادر"], me: ["أنا محتاج slow down و listen"], checked: true, verses: [null], added: ["ربنا"] });
+  assert.deepEqual(r.body, { title: "محتاج slow down", passage: "تكوين 1", saw: ["ربنا قادر"], me: ["أنا محتاج slow down و listen"], checked: true, verses: [null], chapters: [], added: ["ربنا"] });
 });
 
 test("verses come only from the real chapters, and a bad pick is dropped", async () => {
@@ -57,6 +57,23 @@ test("verses come only from the real chapters, and a bad pick is dropped", async
   assert.equal(broken.statusCode, 200); assert.equal(broken.body.checked, true); assert.deepEqual(broken.body.verses, [null, null, null, null, null]);
   for (const bad of [null, "", "GEN 1", "GEN 0:1", "GEN 1:0", "GEN 1:3-2", "gen 1:3"]) assert.equal(verse(bad), null);
   assert.equal(verse("REV 22:21").en, "Revelation");
+});
+
+test("study notes: real references only, and the second reader corrects or removes single lines", async () => {
+  const draft = { title: "T", principle: "As a man of God, I shall trust.", question: "Q?", live: [{ word: "Trust", text: "Pray first." }, { word: "x", text: "" }],
+    sections: [{ heading: "Light", ref: "GEN 1:3", observation: "God spoke.", points: ["One.", "Invented.", "Three."], apply: "I trust." },
+      { heading: "Creator", ref: "GEN 1:1-31", observation: "O", points: "no", apply: "A" }, { heading: "Elsewhere", ref: "JHN 1:5", observation: "O", points: [], apply: "A" }, null] };
+  const fixes = [{ line: 6, text: "" }, { line: 5, text: "One, corrected." }, { line: 2, text: "" }, { line: 1, text: "y".repeat(200) }, { line: 99, text: "z" }, null];
+  const input = { study: { transcript: "I trust God", saw: ["God spoke."], chapters: ["GEN 1"] } };
+  const r = await run(makeHandler(gateway({ study: draft, studyCheck: fixes }), PREVIEW), input);
+  assert.equal(r.statusCode, 200); const s = r.body;
+  assert.equal(s.title, "T"); assert.equal(s.principle, draft.principle); assert.equal(s.checked, true); assert.equal(s.live.length, 1);
+  assert.deepEqual(s.sections[0].points, ["One, corrected.", "Three."]); assert.equal(s.sections[0].verse.text, "وقال الله ليكن نور فكان نور.");
+  assert.deepEqual(s.sections[1].verse, { code: "GEN", ch: 1, en: "Genesis", ar: "التكوين" }); assert.equal(s.sections[2].verse, null);
+  const plain = await run(makeHandler(gateway({ study: draft, studyCheck: "oops" }), PREVIEW), input);
+  assert.equal(plain.body.checked, false); assert.equal(plain.body.sections[0].points.length, 3);
+  assert.equal((await run(makeHandler(gateway({ study: { title: "x" } }), PREVIEW), input)).statusCode, 502);
+  for (const bad of [{}, { transcript: " " }, { transcript: "x".repeat(90000) }]) assert.equal((await run(makeHandler(never, PREVIEW), { study: bad })).statusCode, 400);
 });
 
 test("applyFixes takes only small replacements that match exactly once", () => {
