@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Speak a reflection · trial</title>
+<title>Speak or write a reflection · trial</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&family=Montserrat:wght@400;600&family=Outfit:wght@300&family=Sora:wght@600&display=swap">
 <style>
 :root{--bg:linear-gradient(180deg,#0a0a0b 0%,#0b1222 50%,#10234a 100%);--base:#0a0a0b;--ink:#f5f5f7;--sub:#a7a7ae;--muted:#8d8d94;--line:rgba(255,255,255,.1);--panel:rgba(255,255,255,.05);--accent:#7AF5E6;--btn:#f5f5f7;--btn-ink:#0b0b0d;--down:#FF8A8A;--mark:rgba(255,178,122,.22)}
@@ -30,8 +30,10 @@ button:focus-visible,summary:focus-visible,.file:focus-within,#text:focus-visibl
 .rec{display:flex;flex-direction:column;align-items:center;gap:16px;padding:36px 20px;margin-top:28px;text-align:center}
 #mic{width:96px;height:96px;padding:0;border-radius:50%;display:grid;place-items:center;background:var(--btn);color:var(--btn-ink);border:0;box-shadow:0 0 0 calc(var(--lv,0)*26px) color-mix(in srgb,var(--accent) 24%,transparent);transition:box-shadow .12s linear}
 #time{font:600 28px/1 Sora,sans-serif;font-variant-numeric:tabular-nums}
+.or{margin:20px 0 0;text-align:center}
+.write label{display:block;margin-bottom:12px}#typed{display:block;width:100%;min-height:168px;resize:vertical;padding:14px 16px;border:0;border-radius:8px;background:color-mix(in srgb,var(--ink) 7%,transparent);color:var(--ink);font:300 17px/1.6 Outfit,Cairo,sans-serif;field-sizing:content;max-height:60vh}#typed::placeholder{color:var(--muted);opacity:1}#typed:focus-visible{outline:2px solid var(--accent);outline-offset:2px}[lang="ar"] #typed{font:400 18px/1.8 Cairo,sans-serif}#use{margin-top:12px}
 .row{display:flex;gap:8px;flex-wrap:wrap}.rec .row{justify-content:center}.file input{position:absolute;opacity:0;width:1px;height:1px}
-#status:not(:empty){min-height:24px}#status.bad{color:var(--down)}
+.tell{display:flex;flex-direction:column;align-items:center;gap:12px}.write .tell{align-items:flex-start;margin-top:12px}#status:not(:empty){min-height:24px}#status.bad{color:var(--down)}
 #text{outline-offset:8px;border-radius:2px;white-space:normal}
 #text h2{font:600 26px/1.25 Sora,sans-serif;margin:0 0 20px}#text[lang="ar"] h2{font:700 28px/1.4 Cairo,sans-serif}
 #text section+section{margin-top:24px;padding-top:20px;border-top:1px solid var(--line)}
@@ -60,11 +62,17 @@ details{margin-top:12px}summary{cursor:pointer;font:600 14px/1.5 Montserrat,sans
 <main>
   <nav><button id="lang" type="button">عربي</button><button id="theme" type="button"></button></nav>
   <h1 data-t="h"></h1><p class="lede" data-t="p"></p>
-  <section class="panel rec">
+  <section class="panel rec" id="recP">
     <button id="mic" type="button"></button>
     <div id="time" dir="ltr" role="timer">0:00</div>
-    <p class="small" id="status" role="status"></p>
-    <div class="row"><button class="solid" id="retry" type="button" data-t="retry" hidden></button><label class="file" id="fileL"><span data-t="file"></span><input type="file" id="file" accept="audio/*,.m4a,.mp3,.wav"></label></div>
+    <div class="tell" id="tell"><p class="small" id="status" role="status"></p><button class="solid" id="retry" type="button" data-t="retry" hidden></button></div>
+    <div class="row"><label class="file" id="fileL"><span data-t="file"></span><input type="file" id="file" accept="audio/*,.m4a,.mp3,.wav"></label></div>
+  </section>
+  <p class="small or" data-t="or"></p>
+  <section class="panel write" id="writeP">
+    <label class="label" for="typed" data-t="writeL"></label>
+    <textarea id="typed" dir="auto" maxlength="20000"></textarea>
+    <button class="solid" id="use" type="button" data-t="use"></button>
   </section>
   <div id="out" hidden>
     <details class="panel"><summary data-t="rawL"></summary><div id="raw" dir="auto"></div></details>
@@ -77,12 +85,12 @@ details{margin-top:12px}summary{cursor:pointer;font:600 14px/1.5 Montserrat,sans
 <script>
 (() => {
   const T = {
-    en: { h: "Speak a reflection", p: "Talk the way you'd talk to a friend, in Arabic, English or both. Pauses and rambling are fine.", start: "Start recording", stop: "Stop recording", idle: "Tap the mic and talk for up to 10 minutes.", rec: "Listening. Tap again when you're done.", prep: "Preparing your recording…", hear: "Writing down what you said…", sawIn: "What I saw in", saw: "What I saw", me: "For me", studying: "Writing your Study Notes, then checking them. This can take a minute or two…", studyBad: "The Study Notes didn't come through. Your reflection above is fine.", principle: "Kingdom Principle", apply: "In my life:", live: "Lord, help me live this out", question: "A question to think about", studyFoot: "Study Notes open up your ideas, so not every word here is yours. Weigh them against Scripture.", unchecked: "The second check against your words didn't run this time, so read it once yourself.", shape: "Making your notes, then checking them against what you said. This can take a minute…", done: "Done. Nothing was saved to your Journal.", file: "Use a voice memo", retry: "Try again", res: "Your reflection", rawL: "Everything you said, word for word",
-      added: "Highlighted words weren't in what you said. They may be a tidied spelling, or something added that shouldn't be there:", priv: "This is a trial. Your recording isn't saved: it's only used to write down your words. Close the page and it's all gone, so copy anything you want to keep.", light: "Light", dark: "Dark",
-      eMic: "The microphone is blocked. Allow it for this site in your browser settings, or use a voice memo.", eNone: "I couldn't hear any speech in that recording.", eLong: "That recording is longer than 10 minutes. Please try a shorter one.", eRead: "This audio file couldn't be opened.", ePay: "The speech service needs credit before it can run.", eNet: "That didn't go through. Your recording is still here, so you can try again." },
-    ar: { h: "احكي تأملك", p: "اتكلم زي ما بتحكي لصاحبك، بالعربي أو الإنجليزي أو الاتنين. عادي لو سكتّ أو سرحت في الكلام.", start: "ابدأ التسجيل", stop: "وقّف التسجيل", idle: "دوس على المايك واتكلم لحد 10 دقايق.", rec: "سامعك. دوس تاني لما تخلص.", prep: "بنجهّز التسجيل…", hear: "بنكتب اللي قلته…", sawIn: "اللي شفته في", saw: "اللي شفته", me: "ليا أنا", studying: "بنكتب الـ Study Notes ونراجعها. ممكن ياخد دقيقة أو اتنين…", studyBad: "الـ Study Notes ما وصلتش. تأملك اللي فوق تمام.", principle: "مبدأ الملكوت (Kingdom Principle)", apply: "تطبيقه على حياتي:", live: "يارب ساعدني أعيش الكلام ده بشكل عملي", question: "سؤال أفكّر فيه", studyFoot: "الـ Study Notes بتوسّع أفكارك، فمش كل كلمة هنا كلامك. راجعها على الكتاب المقدس.", unchecked: "المراجعة التانية على كلامك ما اشتغلتش المرة دي، فاقراه مرة بنفسك.", shape: "بنرتبه نقط ونراجعه على كلامك. ممكن ياخد دقيقة…", done: "خلصنا. مفيش حاجة اتحفظت في تأملاتك.", file: "استخدم تسجيل من عندك", retry: "جرّب تاني", res: "تأملك", rawL: "كل اللي قلته، كلمة كلمة",
-      added: "الكلمات المتعلّم عليها ماكانتش في كلامك. ممكن تكون طريقة كتابة مختلفة، أو حاجة زيادة مكانها مش هنا:", priv: "دي تجربة. تسجيلك مش بيتحفظ، بنستخدمه بس علشان نكتب كلامك. لما تقفل الصفحة كل حاجة بتروح، فانسخ اللي عايز تحتفظ بيه.", light: "فاتح", dark: "غامق",
-      eMic: "المايك مقفول. اسمح بيه للموقع ده من إعدادات المتصفح، أو استخدم تسجيل من عندك.", eNone: "ماسمعتش كلام في التسجيل ده.", eLong: "التسجيل أطول من 10 دقايق. جرّب واحد أقصر.", eRead: "ملف الصوت ده ما اتفتحش.", ePay: "خدمة الصوت محتاجة رصيد علشان تشتغل.", eNet: "ما وصلش. تسجيلك لسه هنا، تقدر تجرّب تاني." } };
+    en: { or: "or write it", writeL: "Write a reflection", hint: "Write it as it comes. Points, half sentences and typing slips are fine.", use: "Turn it into notes", h: "Speak or write a reflection", p: "Talk or type the way you'd talk to a friend, in Arabic, English or both. Pauses and rambling are fine.", start: "Start recording", stop: "Stop recording", idle: "Tap the mic and talk for up to 10 minutes.", rec: "Listening. Tap again when you're done.", prep: "Preparing your recording…", hear: "Writing down what you said…", sawIn: "What I saw in", saw: "What I saw", me: "For me", studying: "Writing your Study Notes, then checking them. This can take a minute or two…", studyBad: "The Study Notes didn't come through. Your reflection above is fine.", principle: "Kingdom Principle", apply: "In my life:", live: "Lord, help me live this out", question: "A question to think about", studyFoot: "Study Notes open up your ideas, so not every word here is yours. Weigh them against Scripture.", unchecked: "The second check against your words didn't run this time, so read it once yourself.", shape: "Making your notes, then checking them against what you said. This can take a minute…", done: "Done. Nothing was saved to your Journal.", file: "Use a voice memo", retry: "Try again", res: "Your reflection", rawL: "Your own words, exactly as you gave them",
+      added: "Highlighted words weren't in what you said. They may be a tidied spelling, or something added that shouldn't be there:", priv: "This is a trial. Nothing you say or write is saved: it's only used to make your notes. Close the page and it's all gone, so copy anything you want to keep.", light: "Light", dark: "Dark",
+      eMic: "The microphone is blocked. Allow it for this site in your browser settings, or use a voice memo.", eNone: "I couldn't hear any speech in that recording.", eLong: "That recording is longer than 10 minutes. Please try a shorter one.", eRead: "This audio file couldn't be opened.", ePay: "The speech service needs credit before it can run.", eNet: "That didn't go through. What you shared is still here, so you can try again." },
+    ar: { or: "أو اكتبه", writeL: "اكتب تأملك", hint: "اكتبه زي ما ييجي. نقط أو جمل ناقصة أو غلطات كتابة، كله عادي.", use: "حوّله لملاحظات", h: "احكي تأملك أو اكتبه", p: "اتكلم أو اكتب زي ما بتحكي لصاحبك، بالعربي أو الإنجليزي أو الاتنين. عادي لو سكتّ أو سرحت في الكلام.", start: "ابدأ التسجيل", stop: "وقّف التسجيل", idle: "دوس على المايك واتكلم لحد 10 دقايق.", rec: "سامعك. دوس تاني لما تخلص.", prep: "بنجهّز التسجيل…", hear: "بنكتب اللي قلته…", sawIn: "اللي شفته في", saw: "اللي شفته", me: "ليا أنا", studying: "بنكتب الـ Study Notes ونراجعها. ممكن ياخد دقيقة أو اتنين…", studyBad: "الـ Study Notes ما وصلتش. تأملك اللي فوق تمام.", principle: "مبدأ الملكوت (Kingdom Principle)", apply: "تطبيقه على حياتي:", live: "يارب ساعدني أعيش الكلام ده بشكل عملي", question: "سؤال أفكّر فيه", studyFoot: "الـ Study Notes بتوسّع أفكارك، فمش كل كلمة هنا كلامك. راجعها على الكتاب المقدس.", unchecked: "المراجعة التانية على كلامك ما اشتغلتش المرة دي، فاقراه مرة بنفسك.", shape: "بنرتبه نقط ونراجعه على كلامك. ممكن ياخد دقيقة…", done: "خلصنا. مفيش حاجة اتحفظت في تأملاتك.", file: "استخدم تسجيل من عندك", retry: "جرّب تاني", res: "تأملك", rawL: "كلامك زي ما هو، كلمة كلمة",
+      added: "الكلمات المتعلّم عليها ماكانتش في كلامك. ممكن تكون طريقة كتابة مختلفة، أو حاجة زيادة مكانها مش هنا:", priv: "دي تجربة. اللي بتقوله أو بتكتبه مش بيتحفظ، بنستخدمه بس علشان نعمل ملاحظاتك. لما تقفل الصفحة كل حاجة بتروح، فانسخ اللي عايز تحتفظ بيه.", light: "فاتح", dark: "غامق",
+      eMic: "المايك مقفول. اسمح بيه للموقع ده من إعدادات المتصفح، أو استخدم تسجيل من عندك.", eNone: "ماسمعتش كلام في التسجيل ده.", eLong: "التسجيل أطول من 10 دقايق. جرّب واحد أقصر.", eRead: "ملف الصوت ده ما اتفتحش.", ePay: "خدمة الصوت محتاجة رصيد علشان تشتغل.", eNet: "ما وصلش. كلامك لسه هنا، تقدر تجرّب تاني." } };
   const $ = id => document.getElementById(id), MAX = 600, RATE = 16000;
   const MIC = '<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg>';
   const STOP = '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="1.5"/></svg>';
@@ -93,15 +101,18 @@ details{margin-top:12px}summary{cursor:pointer;font:600 14px/1.5 Montserrat,sans
     document.querySelectorAll("[data-t]").forEach(e => { e.textContent = t()[e.dataset.t]; });
     $("lang").textContent = lang === "ar" ? "English" : "عربي"; $("theme").textContent = document.documentElement.dataset.theme === "dark" ? t().light : t().dark;
     $("mic").innerHTML = rec ? STOP : MIC; $("mic").setAttribute("aria-label", rec ? t().stop : t().start); $("mic").disabled = busy;
-    $("fileL").hidden = busy || !!rec; $("retry").hidden = busy || !!rec || !bad || !mp3;
+    $("fileL").hidden = busy || !!rec; $("retry").hidden = busy || !!rec || !bad || !!result || !(mp3 || transcript);
+    $("typed").placeholder = t().hint; $("typed").disabled = busy || !!rec; $("use").disabled = busy || !!rec || !$("typed").value.trim();
     $("status").textContent = t()[msg]; $("status").classList.toggle("bad", bad);
     if (result) { showResult(); showStudy(); }
   }
+  // The status sits beside whichever way was used: the recorder or the writing box.
+  function by(typed) { if (typed) $("writeP").append($("tell")); else $("recP").insertBefore($("tell"), $("recP").lastElementChild); }
   const say = (m, isBad) => { msg = m; bad = !!isBad; paint(); };
   const clock = s => { $("time").textContent = Math.floor(s / 60) + ":" + String(Math.floor(s % 60)).padStart(2, "0"); };
 
   async function start() {
-    let stream; busy = true; paint();
+    let stream; by(false); busy = true; paint();
     try { stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } }); }
     catch (e) { busy = false; return say("eMic", true); }
     const mr = new MediaRecorder(stream), chunks = [], ac = new (window.AudioContext || window.webkitAudioContext)(), an = ac.createAnalyser(), buf = new Float32Array(1024), t0 = performance.now();
@@ -137,9 +148,14 @@ details{margin-top:12px}summary{cursor:pointer;font:600 14px/1.5 Montserrat,sans
     return j;
   }
   async function take(blob) {
-    busy = true; mp3 = null; transcript = ""; result = null; notes = null; $("out").hidden = true; say("prep");
+    by(false); busy = true; mp3 = null; transcript = ""; result = null; notes = null; $("out").hidden = true; say("prep");
     try { mp3 = await encode(blob); } catch (e) { busy = false; return say(e.say || "eRead", true); }
     send();
+  }
+  // Typed words skip the speech step and go through everything else the same way.
+  function takeText() {
+    const s = $("typed").value.trim(); if (!s || busy || rec) return;
+    by(true); mp3 = null; transcript = s; result = null; notes = null; $("out").hidden = true; clock(0); send();
   }
   async function send() {
     busy = true;
@@ -202,6 +218,7 @@ details{margin-top:12px}summary{cursor:pointer;font:600 14px/1.5 Montserrat,sans
     $("raw").textContent = transcript; $("added").hidden = !added.size; $("added").textContent = t().added + " " + result.added.join(lang === "ar" ? "، " : ", ");
   }
   $("mic").onclick = () => rec ? stop() : start();
+  $("use").onclick = takeText; $("typed").oninput = () => { $("use").disabled = busy || !!rec || !$("typed").value.trim(); };
   $("retry").onclick = send; $("studyRetry").onclick = writeStudy;
   $("file").onchange = e => { const f = e.target.files[0]; e.target.value = ""; if (f) take(f); };
   $("lang").onclick = () => { lang = lang === "ar" ? "en" : "ar"; paint(); };
