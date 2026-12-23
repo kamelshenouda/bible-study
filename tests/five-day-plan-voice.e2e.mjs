@@ -14,6 +14,7 @@ const SAID = ar ? "بطرس كان نايم في السجن في سلام. أن�
 const REFL = ar ? { title: "بطرس كان نايم في سلام", passage: "أعمال 12", chapters: ["ACT 12"], saw: ["بطرس كان نايم في السجن في سلام."], me: ["أنا محتاج السلام ده."] } : { title: "Peter was calmly asleep", passage: "Acts 12", chapters: ["ACT 12"], saw: ["Peter was calmly asleep in the prison."], me: ["I need that peace."] };
 const STUDY = ar ? { title: "ربنا صاحي وبطرس نايم", principle: "كرجل لله، أنام في سلام وأنا واثق إن ربنا صاحي.", sections: [{ heading: "السلام مش محتاج باب مفتوح", ref: "ACT 12:6", observation: "بطرس كان نايم بين عسكريين.", points: ["السلاسل كانت لسه في إيده.", "ربنا كان عارف مكانه."], balance: "هيرودس كان قتل يعقوب قبلها.", apply: "أسلّم ليلتي لربنا."}], live: [{ word: "أنام", text: "أصلي وأقفل الموبايل." }], question: "إيه اللي مصحّيني؟", connect: { day: 1, text: "في اليوم الأول شفت إن ربنا بيتكلم في الضلمة." } }
   : { title: "God is awake while Peter sleeps", principle: "As a man of God, I shall rest in peace because God is awake.", sections: [{ heading: "Peace does not wait for the door to open", ref: "ACT 12:6", observation: "Peter slept between two soldiers.", points: ["The chains were still on.", "God knew where he was."], balance: "Herod had already killed James.", apply: "I give Him my night." }], live: [{ word: "Rest", text: "Pray, then put the phone away." }], question: "What keeps me awake?", connect: { day: 1, text: "On Day 1 you saw God speak into the dark." } };
+const ANYONE = STUDY.principle.replace("As a man of God", "As a child of God").replace("كرجل لله", "عشان أنا من أولاد الله");
 const TOKENS = { kamel: "h." + Buffer.from('{"email":"kamel@example.com","given_name":"Kamel"}').toString("base64url") + ".s", guest: "h." + Buffer.from('{"email":"guest@example.com","given_name":"Guest"}').toString("base64url") + ".s" };
 const db = new Map(), sets = new Map(); let failShape = false, failStudy = false, asked = [];
 const fake = async (url, o = {}) => {
@@ -23,10 +24,10 @@ const fake = async (url, o = {}) => {
   if (url.includes("ai-gateway")) {
     const c = b.messages[0].content; asked.push(b); await new Promise(r => setTimeout(r, 150));
     if (c.startsWith("You turn") && failShape || c.startsWith("You write") && failStudy) { failShape = failStudy = false; return { ok: false, status: 500, json: async () => ({}) }; }
-    return { ok: true, json: async () => ({ choices: [{ finish_reason: "stop", message: { content: JSON.stringify(c.startsWith("You turn") ? REFL : c.startsWith("You find") ? [{ point: 1, ref: "ACT 12:6" }] : c.startsWith("You write") ? STUDY : []) } }] }) };
+    return { ok: true, json: async () => ({ choices: [{ finish_reason: "stop", message: { content: JSON.stringify(c.startsWith("You turn") ? REFL : c.startsWith("You find") ? [{ point: 1, ref: "ACT 12:6" }] : c.startsWith("You write") ? (/man of God|كرجل لله/.test(c) ? STUDY : { ...STUDY, principle: ANYONE }) : []) } }] }) };
   }
   const [c, k, ...v] = b, s = sets.get(k) || new Set();
-  const result = c === "SET" ? (db.set(k, v[0]), "OK") : c === "GET" ? db.get(k) ?? null : c === "MGET" ? [k, ...v].map(x => db.get(x) ?? null) : c === "SADD" ? (sets.set(k, s.add(v[0])), 1) : c === "SREM" ? +s.delete(v[0]) : c === "SCARD" ? s.size : c === "SMEMBERS" ? [...s] : ([k, ...v].forEach(x => { db.delete(x); sets.delete(x); }), 1);
+  const result = c === "INCR" ? (db.set(k, String(Number(db.get(k) || 0) + 1)), Number(db.get(k))) : c === "EXPIRE" ? 1 : c === "SET" ? (db.set(k, v[0]), "OK") : c === "GET" ? db.get(k) ?? null : c === "MGET" ? [k, ...v].map(x => db.get(x) ?? null) : c === "SADD" ? (sets.set(k, s.add(v[0])), 1) : c === "SREM" ? +s.delete(v[0]) : c === "SCARD" ? s.size : c === "SMEMBERS" ? [...s] : ([k, ...v].forEach(x => { db.delete(x); sets.delete(x); }), 1);
   return { ok: true, json: async () => ({ result }) };
 };
 const H = { "/api/five-day-plan-voice": voice(fake, { REFLECTION_EMAILS: "kamel@example.com" }), "/api/five-day-plan-photos": photos(fake), "/api/five-day-plan": sync(fake) };
@@ -53,8 +54,15 @@ const shot = async (p, n) => { await p.waitForTimeout(500); await p.screenshot({
 const noScroll = p => p.evaluate(() => document.documentElement.scrollWidth <= innerWidth);
 try {
   db.set("five-day-plan:kamel", plan()); db.set("five-day-plan:guest", plan());
-  const g = await open("guest"); await g.waitForFunction(() => /guest/i.test(document.getElementById("acct").textContent)); await g.waitForTimeout(500);
-  expect(!(await g.$("#vx")) && await g.isVisible("#reflBtn"), "a guest sees the plain box"); step("anyone else keeps the plain reflection box");
+  const g = await open("guest"); await g.waitForFunction(() => /guest/i.test(document.getElementById("acct").textContent)); await g.waitForSelector("#vMic");
+  expect(await g.isVisible(".vai a"), "says where the words go"); await g.click("#todayNote"); await g.keyboard.type(SAID); await g.click("#vMake"); await g.waitForSelector("#vn .study .principle");
+  expect((await g.textContent("#vn")).includes(ANYONE), "neutral wording for others"); step("anyone signed in: notes in wording that fits everyone");
+  db.set(`five-day-plan-use:${new Date().toISOString().slice(0, 10)}:shape:guest`, "6"); await g.click("#todayNote"); await g.keyboard.press("End"); await g.keyboard.type(" more"); await g.click("#vMake"); await g.waitForSelector(".vmsg.bad");
+  expect(/limit|لحد/.test(await g.textContent(".vmsg.bad")) && await g.$("#vn .study"), "the daily limit is explained and nothing is lost"); step("the daily limit is explained; words and old notes stay");
+  { // signed out: the box is there, and making notes asks for sign-in first
+    const c = await browser.newContext(); c.setDefaultTimeout(9000); await c.route("https://accounts.google.com/gsi/client", r => r.abort()); const s = await c.newPage(); await s.addInitScript(pl => localStorage.setItem("five-day-plan-v1", pl), plan()); await s.goto(base);
+    await s.waitForSelector("#vMic"); await s.click("#vMic"); expect(await s.isVisible("#gate"), "asks to sign in"); await c.close(); step("signed out: Record asks to sign in first");
+  }
 
   const p = await open("kamel", ar);
   await p.waitForSelector("#vMic"); expect(await p.isVisible("#todayNote"), "the box is open on the day"); expect(!(await p.$("#vMake")), "nothing to make yet"); await shot(p, "1-empty");

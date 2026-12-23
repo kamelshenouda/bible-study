@@ -3,6 +3,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { createRequire } from "node:module";
 import { makeHandler } from "../api/five-day-plan-voice.js";
+import { STUDY_RULES, STUDY_CHECK_RULES, STUDY_LANG, FOR_ANYONE, OPEN_TO_ALL } from "../api/_voice.js";
 import { makeHandler as makeSync } from "../api/five-day-plan.js";
 const F = createRequire(import.meta.url)("../books/five-day-plan/src/fiveday.cjs");
 
@@ -15,7 +16,7 @@ function world(reply) {
     const b = JSON.parse(o.body);
     if (url.includes("ai-gateway")) { asked.push(b); const r = reply(b, url); return r.status ? { ok: false, status: r.status, json: async () => ({ error: { message: "no credit" } }) } : { ok: true, json: async () => r.text ? r : { choices: [{ finish_reason: "stop", message: { content: JSON.stringify(r) } }] } }; }
     const [c, k, ...v] = b, s = sets.get(k) || new Set();
-    const result = c === "SET" ? (db.set(k, v[0]), "OK") : c === "GET" ? db.get(k) ?? null : c === "MGET" ? [k, ...v].map(x => db.get(x) ?? null) : c === "SADD" ? (sets.set(k, s.add(v[0])), 1) : c === "SREM" ? +s.delete(v[0]) : c === "SCARD" ? s.size : c === "SMEMBERS" ? [...s] : ([k, ...v].forEach(x => { db.delete(x); sets.delete(x); }), 1);
+    const result = c === "INCR" ? (db.set(k, String(Number(db.get(k) || 0) + 1)), Number(db.get(k))) : c === "EXPIRE" ? 1 : c === "SET" ? (db.set(k, v[0]), "OK") : c === "GET" ? db.get(k) ?? null : c === "MGET" ? [k, ...v].map(x => db.get(x) ?? null) : c === "SADD" ? (sets.set(k, s.add(v[0])), 1) : c === "SREM" ? +s.delete(v[0]) : c === "SCARD" ? s.size : c === "SMEMBERS" ? [...s] : ([k, ...v].forEach(x => { db.delete(x); sets.delete(x); }), 1);
     return { ok: true, json: async () => ({ result }) };
   };
   const run = (h, method, who, body, query = {}) => new Promise(ok => { const res = { setHeader() {}, end(x) { ok({ status: res.statusCode, body: x ? JSON.parse(x) : null }); } }; h({ method, query, body, headers: { authorization: "Bearer " + who, "x-vercel-oidc-token": "oidc" } }, res); });
@@ -23,20 +24,36 @@ function world(reply) {
 }
 const STUDY = { title: "God rescues", principle: "As a man of God, I shall trust God.", sections: [{ heading: "Peter slept", ref: "ACT 12:6", observation: "Peter slept between two soldiers.", points: ["He slept."], balance: "Herod had already killed James.", apply: "I rest." }], live: [{ word: "Rest", text: "Sleep." }], question: "Where?", connect: { day: 9, text: "Both slept." } };
 
-test("only listed, Google-verified accounts may use it; nobody listed means nobody", async () => {
-  const w = world(() => ({}));
-  assert.equal((await w.run(w.h, "GET", "kamel")).status, 200);
-  for (const who of ["guest", "unverified"]) for (const [m, b] of [["GET"], ["POST", { transcript: "hi" }], ["POST", { note: { a: 1 } }]]) assert.equal((await w.run(w.h, m, who, b)).status, 403);
-  assert.equal((await w.run(w.h, "GET", "stranger")).status, 401);
-  assert.equal((await w.run(makeHandler(w.f, {}), "GET", "kamel")).status, 403);
-  assert.equal(w.asked.length, 0, "no AI credit spent on anyone else");
+test("everyone signed in may use it, within limits; only Kamel's verified accounts have none", async () => {
+  const step = body => body.messages[0].content.startsWith("You turn") ? { title: "t", saw: ["x"], me: [] } : [];
+  const w = world(step), go = (who, h = w.h) => w.run(h, "POST", who, { transcript: "x" });
+  assert.equal((await go("stranger")).status, 401);
+  for (const who of ["guest", "unverified"]) { for (let k = 0; k < 6; k++) assert.equal((await go(who)).status, 200); const r = await go(who); assert.deepEqual([r.status, r.body.error], [429, "daily limit"]); }
+  for (let k = 0; k < 9; k++) assert.equal((await go("kamel")).status, 200);
+  assert.equal((await go("guest", makeHandler(w.f, {}))).status, 429, "no list set: limits still hold");
+  // The month's shared part is used up: others are told so, Kamel goes on, and no credit is spent.
+  const m = world(step); m.db.set(`five-day-plan-use:${new Date().toISOString().slice(0, 7)}:shape`, "90");
+  assert.equal((await m.run(m.h, "POST", "guest", { transcript: "x" })).status, 402); assert.equal(m.asked.length, 0);
+  assert.equal((await m.run(m.h, "POST", "kamel", { transcript: "x" })).status, 200);
+});
+
+test("Study Notes assume nothing about anyone but Kamel", async () => {
+  const count = (text, pairs) => pairs.forEach(([a]) => assert.equal(text.split(a).length, 2, a));
+  count(STUDY_RULES, FOR_ANYONE.rules); count(STUDY_CHECK_RULES, FOR_ANYONE.check); for (const l of ["ar", "en"]) count(STUDY_LANG[l], FOR_ANYONE.lang[l]);
+  const study = { transcript: "Peter was asleep", saw: ["Peter was asleep."], chapters: ["ACT 12"] }, anyone = { ...STUDY, principle: OPEN_TO_ALL.en + " trust God." };
+  const w = world(b => b.messages[0].content.startsWith("You write") ? anyone : []);
+  assert.equal((await w.run(w.h, "POST", "guest", { study })).body.principle, anyone.principle);
+  for (const b of w.asked) assert.doesNotMatch(b.messages[0].content, /man of God|كرجل لله|شريكة حياتي|my wife|a man's/);
+  const k = world(b => b.messages[0].content.startsWith("You write") ? STUDY : []);
+  assert.equal((await k.run(k.h, "POST", "kamel", { study })).body.principle, STUDY.principle);
+  assert.match(k.asked[0].messages[0].content, /As a man of God, I shall/);
 });
 
 test("notes: kept per person, read back by id, replaced and deleted; others can't read them", async () => {
   const w = world(() => ({}));
   const a = (await w.run(w.h, "POST", "kamel", { note: { title: "A" } })).body.id, b = (await w.run(w.h, "POST", "kamel", { note: { title: "B" } })).body.id;
   assert.deepEqual((await w.run(w.h, "GET", "kamel", null, { ids: `${a},${b},nope` })).body.notes, { [a]: { title: "A" }, [b]: { title: "B" } });
-  assert.equal((await w.run(w.h, "GET", "guest", null, { ids: a })).status, 403);
+  assert.deepEqual((await w.run(w.h, "GET", "guest", null, { ids: a })).body.notes, {});
   assert.equal((await w.run(w.h, "DELETE", "guest", null, { id: a })).status, 204);
   assert.ok(w.db.has("five-day-plan-note:1:" + a), "another person's delete touches only their own keys");
   assert.equal((await w.run(w.h, "DELETE", "kamel", null, { id: a })).status, 204);
