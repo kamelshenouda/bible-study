@@ -4,6 +4,23 @@
   "outputDirectory": "dist",
   "installCommand": "",
   "framework": null,
+  "functions": {
+    "api/five-day-plan-reminder.js": { "maxDuration": 300 }
+  },
+  "schedules": {
+    "five-day-plan-morning": {
+      "schedule": "0 7 * * *",
+      "timezone": "Africa/Cairo",
+      "path": "/api/five-day-plan-reminder",
+      "requestMethod": "GET"
+    },
+    "five-day-plan-evening": {
+      "schedule": "0 21 * * *",
+      "timezone": "Africa/Cairo",
+      "path": "/api/five-day-plan-reminder",
+      "requestMethod": "GET"
+    }
+  },
   "redirects": [
     {
       "source": "/(.*)",

@@ -2,7 +2,7 @@
 // Files starting with "_" in api/ are not routes on Vercel.
 const env = (...names) => names.map(n => process.env[n]).find(Boolean) || "";
 
-export async function verify(req, fetchImpl) {
+export async function identify(req, fetchImpl) {
   const m = /^Bearer (.+)$/.exec(req.headers.authorization || "");
   const clientId = env("PUBLIC_GOOGLE_CLIENT_ID");
   if (!m || !clientId) return null;
@@ -11,8 +11,9 @@ export async function verify(req, fetchImpl) {
   const info = await r.json();
   const issuer = info.iss === "accounts.google.com" || info.iss === "https://accounts.google.com";
   const fresh = Number(info.exp) * 1000 > Date.now();
-  return info.aud === clientId && issuer && fresh && info.sub ? info.sub : null;
+  return info.aud === clientId && issuer && fresh && info.sub ? info : null;
 }
+export const verify = async (req, fetchImpl) => { const who = await identify(req, fetchImpl); return who ? who.sub : null; };
 
 export async function redis(cmd, fetchImpl) {
   const url = env("KV_REST_API_URL", "UPSTASH_REDIS_REST_URL"), token = env("KV_REST_API_TOKEN", "UPSTASH_REDIS_REST_TOKEN");
@@ -29,24 +30,27 @@ export async function readBody(req, maxBytes) {
   return JSON.parse(raw || "null");
 }
 
-export function makeSyncHandler({ prefix, clean, maxBytes = 20000 }, fetchImpl = fetch) {
+// merge(incoming, saved): keeps changes made elsewhere since this device last read. onUser(who): runs on each GET.
+export function makeSyncHandler({ prefix, clean, maxBytes = 20000, merge, onUser }, fetchImpl = fetch) {
   return async function handler(req, res) {
     res.setHeader("Cache-Control", "no-store");
     const send = (status, obj) => { res.statusCode = status; if (obj === undefined) return res.end(); res.setHeader("Content-Type", "application/json"); res.end(JSON.stringify(obj)); };
     try {
       if (!["GET", "PUT", "DELETE"].includes(req.method)) { res.setHeader("Allow", "GET, PUT, DELETE"); return send(405, { error: "method not allowed" }); }
-      const sub = await verify(req, fetchImpl);
-      if (!sub) return send(401, { error: "sign in required" });
-      const key = prefix + ":" + sub;
+      const who = await identify(req, fetchImpl);
+      if (!who) return send(401, { error: "sign in required" });
+      const key = prefix + ":" + who.sub;
+      const read = async () => { const raw = await redis(["GET", key], fetchImpl); try { return clean(JSON.parse(raw)); } catch (e) { return null; } };
       if (req.method === "GET") {
-        const raw = await redis(["GET", key], fetchImpl);
-        let saved = null; try { saved = clean(JSON.parse(raw)); } catch (e) {}
+        const saved = await read();
+        if (onUser) await onUser(who, fetchImpl);
         return send(200, { state: saved });
       }
       if (req.method === "DELETE") { await redis(["DEL", key], fetchImpl); return send(204); }
       let body; try { body = await readBody(req, maxBytes); } catch (e) { return send(e.status || 400, { error: "bad body" }); }
-      const ok = clean(body);
+      let ok = clean(body);
       if (!ok) return send(400, { error: "invalid plan" });
+      if (merge) ok = merge(ok, await read());
       await redis(["SET", key, JSON.stringify(ok)], fetchImpl);
       return send(200, { state: ok });
     } catch (e) {
