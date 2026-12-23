@@ -32,8 +32,9 @@
         live: (Array.isArray(s.live) ? s.live : []).filter(Boolean).map(o => ({ word: S(o.word), text: S(o.text) })), connect: s.connect && Number.isInteger(s.connect.day) && S(s.connect.text) ? { day: s.connect.day, text: s.connect.text } : null } : null };
   }
   const vnOf = i => { const id = snOf(i); if (!id) return null; if (!vnCache.has(id)) { const n = vnClean(store.get(vnKey(id))); if (n) vnCache.set(id, n); } return vnCache.get(id) || null; };
-  // What is on the screen: the original, or its translation when they asked to see it (trOn holds the reflections' keys).
-  const trOn = new Set(), nOf = k => { const n = vnOf(k); return n && n.tr && trOn.has(k) ? n.tr : n; };
+  // What is on the screen follows the page's language: English page, English reflection; Arabic page, Arabic reflection.
+  // trPick holds what they chose for one reflection with the globe (true: the other language), until the page's language changes.
+  const trPick = new Map(), trOn = k => trPick.has(k) ? trPick.get(k) : trLang(k) !== lang, nOf = k => { const n = vnOf(k); return n && n.tr && trOn(k) ? n.tr : n; };
   const vnKeep = (id, n) => { vnCache.set(id, vnClean(n)); store.set(vnKey(id), n); };
   const vnDrop = id => { vnCache.delete(id); try { localStorage.removeItem(vnKey(id)); } catch (e) {} };
   const rawOf = i => F.mdPlain(noteOf(i)).trim();
@@ -88,7 +89,7 @@
   // What someone opened or closed is remembered until the page is left, so redrawing never moves it.
   const folds = new Map(), CHEV = '<svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
   const fold = (id, open, cls, head, body) => `<details class="fold ${cls}" data-fold="${esc(id)}"${(folds.has(id) ? folds.get(id) : open) ? " open" : ""}><summary>${head}${CHEV}</summary><div class="fb">${body}</div></details>`;
-  const rawHtml = k => { const tr = !vnOf(k) && trOn.has(k) && trRaw(k); return `<div class="rtext md" dir="auto">${F.mdToHtml(tr || noteOf(k))}</div>`; };
+  const rawHtml = k => { return `<div class="rtext md" dir="auto">${F.mdToHtml(vnOf(k) ? noteOf(k) : noteNow(k))}</div>`; };
   const reflPart = n => `${reflHtml(n, false, true)}${n.added.length || !n.checked ? `<p class="small vfoot">${esc([n.checked ? "" : vt().unchecked, n.added.length ? vt().added + " " + n.added.join(lang === "ar" ? "، " : ", ") : ""].filter(Boolean).join(" "))}</p>` : ""}`;
   const studyPart = (n, fid) => `${studyHtml(n.study, false, fid + "|study")}<p class="small vfoot">${esc(vt().foot + (n.study.checked ? "" : " " + vt().unchecked))}</p>`;
   // One reflection's parts, each opening by itself: own words, the reflection, the Study Notes. Without notes, just the words.
@@ -102,7 +103,7 @@
   // Its inside is drawn only when it opens, so a long Journal stays quick.
   const cardBody = (k, at) => partsHtml(k, at + k) + (at === "t" && !vBusy(k) ? `<div class="ctools"><button type="button" class="ghost" data-edit="${k}">${esc(vt().edit)}</button><button type="button" class="ghost" data-rm="${k}">${esc(rmArm === k ? vt().rm2 : vt().rm)}</button></div>` : "");
   function cardHtml(k, at) {
-    const n = nOf(k), x = vt(), plain = rawOf(k).replace(/\s+/g, " "), title = (n && n.title) || plain.slice(0, 160) || x.fresh, id = at + k, open = folds.has(id) ? folds.get(id) : at === "j" && !!jq.trim();
+    const n = nOf(k), x = vt(), plain = F.mdPlain(noteNow(k)).trim().replace(/\s+/g, " "), title = (n && n.title) || plain.slice(0, 160) || x.fresh, id = at + k, open = folds.has(id) ? folds.get(id) : at === "j" && !!jq.trim();
     const head = `<span class="ch"><b dir="auto" class="${n && n.title ? "" : "pl"}">${esc(title)}</b>${n ? `<span class="small" dir="auto">${esc([n.passage, n.study ? x.notes : ""].filter(Boolean).join(" · "))}</span>` : ""}</span>`;
     return `<div class="rcard" data-k="${k}" data-at="${at}">${fold(id, open, "card", head, open ? cardBody(k, at) : "")}${at === "t" && GOOGLE_CLIENT_ID ? `<div class="vx" data-i="${k}">${voiceBar(k, true)}</div>` : ""}</div>`;
   }
@@ -119,19 +120,21 @@
     ...(s ? [[s, "title"], [s, "principle"], [s, "question"], ...s.sections.flatMap(o => [[o, "heading"], [o, "observation"], ...o.points.map((_, k) => [o.points, k]), [o, "apply"]]), ...s.live.flatMap(o => [[o, "word"], [o, "text"]]), ...(s.connect ? [[s.connect, "text"]] : [])] : [])].filter(([o, k]) => o[k]); };
   // A reflection without notes keeps its translation on this device, tied to the exact words it was made from.
   const TRK = "five-day-plan-tr", trAll = () => store.get(TRK) || {}, trRaw = k => trAll()[vHash(noteOf(k))] || "", trJobs = new Map();
+  const noteNow = k => !vnOf(k) && trOn(k) && trRaw(k) || noteOf(k); // the words as shown: translated when they have no notes
   const trLang = k => { const n = vnOf(k); if (n) return n.lang; const s = noteOf(k); return (s.match(/[\u0600-\u06ff]/g) || []).length >= (s.match(/[a-z]/gi) || []).length ? "ar" : "en"; };
   const GLOBE = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z"/></svg>';
   function trBar(k) {
     if (!GOOGLE_CLIENT_ID || vBusy(k)) return "";
-    const x = vt(), n = vnOf(k), has = n ? n.tr : trRaw(k), on = !!has && trOn.has(k), j = trJobs.get(k);
+    const x = vt(), n = vnOf(k), has = n ? n.tr : trRaw(k), on = !!has && trOn(k), j = trJobs.get(k);
     if (j === "busy") return `<div class="trbar"><p class="small vmsg" role="status"><i class="vspin" aria-hidden="true"></i><span>${esc(x.trBusy)}</span></p></div>`;
     return `<div class="trbar"><button type="button" class="ghost" data-tr="${k}">${GLOBE}${esc(on ? x.orig : has ? x.trans : trLang(k) === "ar" ? x.toEn : x.toAr)}</button>${on || j ? `<span class="small${j ? " bad" : ""}" role="status">${esc(j ? x[j] : x.trNote)}</span>` : ""}</div>`;
   }
   // Redraws a reflection wherever it is open: the day, the Journal's list and the reader.
-  const trShow = k => { document.querySelectorAll(`.rcard[data-k="${k}"]`).forEach(e => { e.outerHTML = cardHtml(k, e.dataset.at); }); const r = $("reader"); if (r.open) { const y = r.scrollTop; renderReader(); r.scrollTop = y; } };
-  async function vTranslate(k) {
+  const trShow = k => { if (look() && view === "journal") renderJournal(); document.querySelectorAll(`.rcard[data-k="${k}"]`).forEach(e => { e.outerHTML = cardHtml(k, e.dataset.at); }); const r = $("reader"); if (r.open) { const y = r.scrollTop; renderReader(); r.scrollTop = y; } };
+  // auto: made by the page itself (see trAuto), so what they chose with the globe is left alone. → the error's name, if any
+  async function vTranslate(k, auto) {
     const n = vnOf(k), raw = noteOf(k), gen = vGen;
-    if (n ? n.tr : trRaw(k)) { trJobs.delete(k); trOn.has(k) ? trOn.delete(k) : trOn.add(k); return trShow(k); }
+    if (n ? n.tr : trRaw(k)) { trJobs.delete(k); trPick.set(k, !trOn(k)); return trShow(k); }
     if (needSignIn(() => vTranslate(k))) return;
     const to = trLang(k) === "ar" ? "en" : "ar", copy = n && JSON.parse(JSON.stringify(n)), slots = n ? trSlots(copy) : [], src = n ? slots.map(([o, f]) => o[f]) : raw.split("\n");
     trJobs.set(k, "busy"); trShow(k);
@@ -144,9 +147,26 @@
         const { tr, verses, ...rest } = copy; rest.lang = to; rest.added = []; rest.checked = true; if (rest.study) { rest.study.lang = to; rest.study.checked = true; }
         if (!await vnSave(k, { ...n, tr: rest }, gen)) return;
       } else store.set(TRK, { ...trAll(), [vHash(raw)]: lines.join("\n") });
-      trOn.add(k); trJobs.delete(k);
+      if (!auto) trPick.set(k, true); trJobs.delete(k);
     } catch (e) { if (gen !== vGen) return; trJobs.set(k, ["ePay", "eLimit", "eBusy"].includes(e.say) ? e.say : "eNet"); }
-    trShow(k);
+    trShow(k); return trJobs.get(k);
+  }
+  // Reflections written in the other language are translated by themselves, one at a time, newest first, and each only once.
+  // Starts after the first sync, so another device's translation is used instead of paying for a new one.
+  const TRF = "five-day-plan-trf", trId = k => snOf(k) || vHash(noteOf(k)), trFails = k => (store.get(TRF) || {})[trId(k)] || 0;
+  let trReady = false, trRun = false, trStop = false, trWait = null, trBusyN = 0;
+  const trNeeds = k => trLang(k) !== lang && !(vnOf(k) ? vnOf(k).tr : trRaw(k)) && !(snOf(k) && !vnOf(k)) && !vBusy(k) && !trJobs.has(k) && !(k in drafts) && edit.get(dayOf(k)) !== k && /[a-z\u0600-\u06ff]/i.test(noteOf(k)) && trFails(k) < 2;
+  const trSoon = (ms = 500) => { if (!trReady || trRun || trStop) return; clearTimeout(trWait); trWait = setTimeout(trAuto, ms); };
+  async function trAuto() {
+    if (trRun || trStop || !token) return; trRun = true; let wait = 0;
+    while (token) {
+      const k = allRefs().filter(trNeeds).sort((a, b) => b - a)[0]; if (k === undefined) break;
+      const id = trId(k), err = await vTranslate(k, true);
+      if (err === "eBusy" && trBusyN++ < 5) { trJobs.delete(k); trShow(k); wait = 60000; break; }
+      if (err === "ePay" || err === "eLimit" || err === "eBusy") { trStop = true; break; } // the globe still works by hand
+      if (err) store.set(TRF, { ...store.get(TRF), [id]: ((store.get(TRF) || {})[id] || 0) + 1 });
+    }
+    trRun = false; if (wait) trSoon(wait);
   }
   document.addEventListener("click", e => { const b = e.target.closest("[data-tr]"); if (b) vTranslate(+b.dataset.tr); });
   // Text size for everything written: the box, the notes, the Journal and the reader. Kept on this device.
@@ -308,12 +328,12 @@
     } catch (e) { if (gen === vGen) job(i, { err: ["ePay", "eLimit", "eBusy"].includes(e.say) ? e.say : "eStudy", study: true }); }
   }
   // Never redraw the writing box while they type in it.
-  const vnShow = k => { redrawDay(dayOf(k)); if (view === "journal") renderJournal(); };
+  const vnShow = k => { trSoon(); redrawDay(dayOf(k)); if (view === "journal") renderJournal(); };
   function vRetry(i) {
     const j = vJobs.get(i) || {}, n = vnOf(i);
     if (j.mp3) vTake(i, j.mp3); else if (j.study && n && n.src === vHash(rawOf(i))) vStudy(i); else vMake(i);
   }
-  function voiceReset() { vGen++; trOn.clear(); trJobs.clear(); try { localStorage.removeItem(TRK); } catch (e) {} vStop(); allRefs().forEach(k => { if (snOf(k)) vnDrop(snOf(k)); }); vJobs.clear(); vnCache.clear(); vnTried.clear(); if (token) vApi("DELETE", { all: "1" }).catch(() => {}); }
+  function voiceReset() { vGen++; trPick.clear(); trJobs.clear(); try { localStorage.removeItem(TRK); localStorage.removeItem(TRF); } catch (e) {} vStop(); allRefs().forEach(k => { if (snOf(k)) vnDrop(snOf(k)); }); vJobs.clear(); vnCache.clear(); vnTried.clear(); if (token) vApi("DELETE", { all: "1" }).catch(() => {}); }
   // Pressing a button here must not take the focus out of the writing box first: that redraws the day and loses the press.
   document.addEventListener("mousedown", e => { if (e.target.closest(".vbtn")) e.preventDefault(); });
   document.addEventListener("click", e => {

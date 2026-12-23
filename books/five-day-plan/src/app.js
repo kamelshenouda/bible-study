@@ -229,7 +229,7 @@
       state = merged; store.set(KEY, state);
       if (JSON.stringify(merged) !== JSON.stringify(F.cleanState(cloud))) push();
       syncMsg = "syncIn";
-      setTimeout(afterSignIn); loadNotes(allRefs());
+      setTimeout(afterSignIn); loadNotes(allRefs()); trReady = true; trSoon();
       changed || relook ? scheduleRender() : renderSync();
     } catch (e) { if (syncMsg !== "syncAgain") syncMsg = "syncErr"; renderSync(); }
   }
@@ -605,6 +605,7 @@
   const CHECK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
   // Today: a strip of every reading day, the day's chapters each with a circle to tick, and one button to read.
   function renderToday() {
+    trSoon();
     const tx = t(), p = pos(), el = $("today"), old = $("strip"), keep = old ? old.scrollLeft : 0;
     if (p.kind === "complete") { el.innerHTML = `<div class="thd"><h2>${tx.complete(state.ot, state.nt)}</h2></div>`; return; }
     const it = Math.min(p.idx, DAYS - 1), i = selDay !== null ? selDay : it, n = missed().length;
@@ -1205,7 +1206,7 @@
     looksAllowed(false); if ($("lkSheet").open) $("lkSheet").close();
     renderSync(); render();
   };
-  $("lang").onclick = () => { lang = lang === "en" ? "ar" : "en"; store.set("five-day-plan-lang", lang); $("snap").hidden = true; render(); };
+  $("lang").onclick = () => { lang = lang === "en" ? "ar" : "en"; store.set("five-day-plan-lang", lang); trPick.clear(); $("snap").hidden = true; render(); };
   $("theme").onclick = () => { theme = theme === "dark" ? "light" : "dark"; store.set("five-day-plan-theme", theme); render(); };
   render();
   // The Journal's address (#journal) is also the id of its list, so the browser would jump past the title.
