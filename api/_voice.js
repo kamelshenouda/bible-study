@@ -1,10 +1,11 @@
 // Spoken reflections: MP3 → what was said → short paragraphs with bullets, in the speaker's own words.
-// Both steps go through Vercel AI Gateway with zero data retention and no training: nothing is stored here.
+// Both steps go through Vercel AI Gateway on its free monthly credit (P2), only to services that don't train on the
+// content. Nothing is stored here. Guaranteed zero data retention needs purchased credit: add zeroDataRetention: true.
 import Five from "../books/five-day-plan/src/fiveday.cjs";
 
 const GATEWAY = "https://ai-gateway.vercel.sh";
-export const STT_MODEL = "microsoft/mai-transcribe-2.5", SHAPE_MODEL = "anthropic/claude-sonnet-5.6";
-const PRIVATE = { gateway: { zeroDataRetention: true, disallowPromptTraining: true } };
+export const STT_MODEL = "microsoft/mai-transcribe-2.5", SHAPE_MODEL = "google/gemini-2.5-flash";
+const PRIVATE = { gateway: { disallowPromptTraining: true } };
 
 // Bible book names in both languages, so the transcriber recognises them when they're spoken.
 const PHRASES = [...Five.OT, ...Five.NT].flatMap(b => [b[0], b[1]]).filter(x => typeof x === "string");
@@ -18,7 +19,7 @@ Shape:
 - One empty line between ideas. No headings, no bold, no introduction, no closing line.
 
 Wording:
-- Keep their own words, their "I" and their tone. Remove only fillers, false starts and repetitions, and fix punctuation. If they correct themselves, keep the correction.
+- Keep their own words, their "I" and their tone. Remove only fillers ("um", "uh", "يعني" when it adds nothing), false starts and words repeated by accident ("is, is"), and fix punctuation. If they correct themselves, keep the correction.
 - Never add a thought, feeling, explanation, conclusion, Bible verse or reference they did not say. Never make their point stronger or more polished.
 - Keep every distinct thought, including doubts, questions and prayers.
 - Keep the language of each sentence exactly as spoken. Egyptian Arabic stays Egyptian Arabic, never formal Arabic. English words inside Arabic stay in English. Never translate.

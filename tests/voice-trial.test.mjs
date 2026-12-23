@@ -13,20 +13,20 @@ const never = () => { throw new Error("must not call the gateway"); };
 test("only runs on previews, with a token, for a POST with valid input", async () => {
   for (const env of [{}, { VERCEL_ENV: "production" }, { VERCEL_ENV: "development" }]) assert.equal((await run(makeHandler(never, env), { audio: "AAAA" })).statusCode, 404);
   const h = makeHandler(never, PREVIEW);
-  assert.equal((await run(h, null, { method: "GET" })).statusCode, 405);
+  assert.equal((await run(h, null, { method: "PUT" })).statusCode, 405);
   assert.equal((await run(h, { audio: "AAAA" }, { headers: {} })).statusCode, 503);
   for (const b of [null, {}, { audio: "" }, { audio: "not base64!" }, { transcript: "  " }, { transcript: "x".repeat(40001) }]) assert.equal((await run(h, b)).statusCode, 400);
   assert.equal((await run(h, { audio: "A".repeat(4000001) })).statusCode, 413);
 });
 
-test("both steps ask for zero retention and no training", async () => {
+test("both steps ask for no training", async () => {
   const calls = [];
   const h = makeHandler(async (url, o) => { calls.push([url, o.headers, JSON.parse(o.body)]);
     return json(url.includes("transcription") ? { text: " um God is faithful ", durationInSeconds: 3 } : { choices: [{ finish_reason: "stop", message: { content: "God is faithful." } }] }); }, PREVIEW);
   assert.deepEqual((await run(h, { audio: "AAAA" })).body, { transcript: "um God is faithful", seconds: 3 });
   assert.deepEqual((await run(h, { transcript: "um God is faithful" })).body, { text: "God is faithful.", added: [] });
   assert.equal(calls.length, 2);
-  for (const [, headers, b] of calls) { assert.equal(headers.Authorization, "Bearer tok"); assert.deepEqual(b.providerOptions.gateway, { zeroDataRetention: true, disallowPromptTraining: true }); }
+  for (const [, headers, b] of calls) { assert.equal(headers.Authorization, "Bearer tok"); assert.deepEqual(b.providerOptions.gateway, { disallowPromptTraining: true }); }
   assert.ok(calls[0][2].providerOptions.azure.phraseList.phrases.includes("Genesis") && calls[0][2].providerOptions.azure.phraseList.phrases.includes("التكوين"));
 });
 
