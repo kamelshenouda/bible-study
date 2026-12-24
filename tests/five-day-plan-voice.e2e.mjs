@@ -26,6 +26,7 @@ const fake = async (url, o = {}) => {
     if (c.startsWith("You turn") && failShape && failShape-- || c.startsWith("You write") && failStudy && failStudy--) { return { ok: false, status: 500, json: async () => ({}) }; }
     if (c.startsWith("You are an Egyptian")) { const rows = [...b.messages[1].content.matchAll(/^(\d+)\. (.*)$/gm)].map(m => ({ line: +m[1], text: m[2].replace("لأكون مثله", "عشان أكون زيه") })); return { ok: true, json: async () => ({ choices: [{ finish_reason: "stop", message: { content: JSON.stringify(rows) } }] }) }; }
     if (c.startsWith("You sort")) { const m = b.messages[1].content, n = (m.split("<me>")[0].match(/^\d+\. /gm) || []).length; return { ok: true, json: async () => ({ choices: [{ finish_reason: "stop", message: { content: JSON.stringify({ title: sortTitle || /<title>(.*)<\/title>/.exec(m)[1], ideas: Array.from({ length: n }, (_, i) => ({ saw: [i + 1], me: [i + 1] })) }) } }] }) }; }
+    if (c.startsWith("You file")) return { ok: true, json: async () => ({ choices: [{ finish_reason: "stop", message: { content: JSON.stringify(["peace", "trust"]) } }] }) };
     // The fake translation: each line comes back marked, in the other alphabet.
     if (c.startsWith("You translate")) { const rows = [...b.messages[1].content.matchAll(/^(\d+)\. /gm)].map(m => ({ line: +m[1], text: (/EGYPTIAN/.test(c) ? "سطر بالعربي " : "English line ") + m[1] })); return { ok: true, json: async () => ({ choices: [{ finish_reason: "stop", message: { content: JSON.stringify(rows) } }] }) }; }
     return { ok: true, json: async () => ({ choices: [{ finish_reason: "stop", message: { content: JSON.stringify(c.startsWith("You turn") ? REFL : c.startsWith("You find") ? [{ point: 1, ref: "ACT 12:6" }] : c.startsWith("You write") ? (/man of God|كرجل لله/.test(c) ? STUDY : { ...STUDY, principle: ANYONE }) : []) } }] }) };
@@ -204,6 +205,22 @@ try {
     await z.click('#tabbar [data-v="journal"]'); const card = z.locator("#journal .rcard", { hasText: sortTitle }).first(); await card.waitFor(); await card.locator("summary").first().click(); await card.locator(".idea").first().waitFor(att);
     const order = await card.locator(".vnote:not(.study) .idea").evaluateAll(e => e.map(x => [...x.children].map(c => c.className || c.tagName).join())); expect(order.join("|") === "UL,forme|UL,forme", "each idea is followed by its own part: " + order.join("|"));
     await z.reload(); await z.waitForSelector(CARD, att); await z.waitForTimeout(1500); expect(sorts() === n0 + 1, "only once"); await z.context().close(); sortTitle = ""; step("older reflections: similar points together with what they mean for me, and a clear title, once");
+  }
+
+  { // topics: made by themselves, once; the thread joins them in Bible order; I can take one away and write my own
+    const files = () => asked.filter(b => b.messages[0].content.startsWith("You file")).length, notes = () => Object.values(saved("kamel").days).filter(d => d.sn).map(d => JSON.parse(db.get([...db.keys()].find(k => k.startsWith("five-day-plan-note:kamel") && k.endsWith(d.sn))))), T = (en, a) => ar ? a : en;
+    const z = await open("kamel"); await z.waitForSelector(CARD, att); for (let t = 0; t < 60 && !notes().every(n => n.tags); t++) await z.waitForTimeout(250);
+    expect(notes().every(n => n.tags && n.tags.join() === "peace,trust"), "every reflection has its topics: " + JSON.stringify(notes().map(n => n.tags))); await z.waitForTimeout(500);
+    const n0 = files(), len = notes().length; await z.click('#tabbar [data-v="journal"]'); await z.click('[data-jtop="1"]');
+    expect((await z.$$(".thr li")).length === len && !(await z.isVisible("#jFind")) && (await z.textContent(".thh")) === T("Trust", "الثقة في ربنا"), "the thread of the most used topic"); await z.waitForTimeout(900); await shot(z, "9-thread");
+    await z.click("[data-jt2=peace]"); expect((await z.textContent(".thh")) === T("Peace", "السلام"), "a topic found together with it"); expect(await noScroll(z), "topics: no sideways scroll");
+    await z.click(".thr button"); await z.waitForSelector("#reader .tags"); expect(await z.isDisabled("#rPrev") && !(await z.isDisabled("#rNext")), "the reader walks along the thread"); await z.click("#reader .tge"); await shot(z, "9b-edit");
+    await z.click("#reader [data-tgx=trust]"); await z.fill("#reader .tgi", T("My home", "بيتي")); await z.keyboard.press("Enter"); await z.fill("#reader .tgi", T("pray", "صلاة")); await z.waitForTimeout(100); await z.keyboard.press("Enter"); await z.click("#reader .tge");
+    const own = "~" + T("My home", "بيتي"), done = n => n.tags.join() === "peace," + own + ",prayer" && n.mine; for (let t = 0; t < 40 && !notes().some(done); t++) await z.waitForTimeout(150);
+    expect(notes().filter(done).length === 1, "my changes are saved: " + JSON.stringify(notes().map(n => n.tags)));
+    await z.click(`#reader [data-tg="${own}"]`); expect(!(await z.evaluate(() => document.getElementById("reader").open)) && (await z.textContent(".thh")) === own.slice(1) && (await z.$$(".thr li")).length === 1, "a topic opens its thread");
+    await z.click('[data-jtop=""]'); expect(await z.isVisible("#journal .ent") && await z.isVisible("#jFind"), "back to the list");
+    await z.reload(); await z.waitForSelector("#journal .ent"); await z.waitForTimeout(1500); expect(files() === n0 && sets.get("five-day-plan-notes:kamel").size === len, "never made twice, and no copy left behind"); await z.context().close(); step("topics: by themselves, the thread, my own changes, once");
   }
 
   await p.click("#planBtn"); await p.click("#shReset"); await p.click("#shReset"); await p.waitForTimeout(600);
