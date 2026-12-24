@@ -22,6 +22,11 @@
   const otDay = (i, o) => { const per = DAYS / (o || 1), j = i % per; return OT_CH.slice(Math.floor(OT_CH.length * j / per), Math.floor(OT_CH.length * (j + 1) / per)); };
   const ntDay = (i, k) => { const per = DAYS / k, s = (i % per) * k; return NT_CH.slice(s, s + k); };
 
+  // One day's reading of one Testament, and which of its chapters are read: { c: { o: [0, 1] } } on a day holds the places
+  // in the whole Testament's list of the chapters ticked so far. A reading with all of them ticked is simply ticked (o / n).
+  const CH = { o: OT_CH, n: NT_CH }, dayCh = (i, l, s) => l === "o" ? otDay(i, s.ot) : ntDay(i, s.nt);
+  const readCh = (d, l, chs) => !d ? [] : d.done || d[l] ? chs : d.c && d.c[l] ? chs.filter(x => d.c[l].includes(CH[l].indexOf(x))) : [];
+
   // "Genesis 1–4" / "التكوين \u20661–4\u2069". Arabic numbers sit in LRI…PDI isolates so a range never displays reversed.
   function passage(chs, books, lang) {
     const L = lang === "ar" ? 1 : 0, groups = [];
@@ -62,8 +67,13 @@
       const i = Number(k), v = s.days[k];
       if (!Number.isInteger(i) || i < 0 || i >= DAYS || String(i) !== k || !v || typeof v !== "object") continue;
       // o / n: only the Old or only the New Testament reading ticked so far; both together make the day done.
-      const note = typeof v.note === "string" ? v.note.slice(0, NOTE_MAX) : "", done = v.done === true || (v.o === true && v.n === true);
-      const t = Number.isFinite(v.t) && v.t >= 0 ? v.t : 0, o = !done && v.o === true, n = !done && v.n === true;
+      const note = typeof v.note === "string" ? v.note.slice(0, NOTE_MAX) : "", c = {}, full = {};
+      for (const l of ["o", "n"]) {
+        const a = v.c && Array.isArray(v.c[l]) ? [...new Set(v.c[l].filter(x => Number.isInteger(x) && x >= 0 && x < CH[l].length))].sort((x, y) => x - y).slice(0, 20) : [];
+        full[l] = v[l] === true || a.length > 0 && dayCh(i, l, s).every(x => a.includes(CH[l].indexOf(x))); if (a.length && !full[l]) c[l] = a;
+      }
+      const done = v.done === true || (full.o && full.n), hasCh = !done && Object.keys(c).length > 0;
+      const t = Number.isFinite(v.t) && v.t >= 0 ? v.t : 0, o = !done && full.o, n = !done && full.n;
       // ph: ids of photos attached to the day's reflection (synced ids, or "l…" ids kept on this device only).
       const ph = Array.isArray(v.ph) ? [...new Set(v.ph.filter(x => typeof x === "string" && /^l?[a-f0-9]{24}$/.test(x)))].slice(0, PHOTO_MAX) : [];
       // sn: id of the notes made from the day's reflection (tidied reflection + Study Notes), kept by /api/five-day-plan-voice.
@@ -76,7 +86,7 @@
         if (mn || ms) more[k] = { note: mn, ...(ms ? { sn: ms } : {}) };
       }
       const hasMore = Object.keys(more).length > 0;
-      if (done || note || t || o || n || ph.length || sn || hasMore) days[i] = { done, note, t, ...(o ? { o } : {}), ...(n ? { n } : {}), ...(ph.length ? { ph } : {}), ...(sn ? { sn } : {}), ...(hasMore ? { more } : {}) };
+      if (done || note || t || o || n || ph.length || sn || hasMore || hasCh) days[i] = { done, note, t, ...(o ? { o } : {}), ...(n ? { n } : {}), ...(hasCh ? { c } : {}), ...(ph.length ? { ph } : {}), ...(sn ? { sn } : {}), ...(hasMore ? { more } : {}) };
     }
     const on = s.on === true || (s.on === undefined && Object.keys(days).length > 0);
     return { start: s.start, nt: s.nt, ot: OT_OPTS.includes(s.ot) ? s.ot : 1, on, lag: int(s.lag, 5000), mode: MODES.includes(s.mode) ? s.mode : "", ack: int(s.ack, DAYS),
@@ -98,7 +108,10 @@
   // A page opened before days could hold several reflections doesn't know `more` and would send the days back without it.
   // Such a page doesn't mark what it sends with v: 2, so the server puts back what it already has.
   function keepMore(old, sent, next) {
-    if (!old || (sent && sent.v === 2)) return next;
+    const v = sent && sent.v; if (!old || v === 3) return next;
+    // Chapters ticked one by one: put back unless that page changed the day's ticks itself.
+    for (const k of Object.keys(old.days)) { const c = old.days[k].c, d = next.days[k]; if (c && !d) next.days[k] = old.days[k]; else if (c && !d.done && !d.o && !d.n) d.c = c; }
+    if (v === 2) return next;
     for (const k of Object.keys(old.days)) { const more = old.days[k].more; if (more) next.days[k] = next.days[k] ? { ...next.days[k], more } : old.days[k]; }
     return next;
   }
@@ -118,10 +131,10 @@
   function journey(days, o, k) {
     const seen = { o: OT.map(() => new Set()), n: NT.map(() => new Set()) }, fin = { o: OT.map(() => -1), n: NT.map(() => -1) };
     let ch = 0;
-    const ids = Object.keys(days).map(Number).filter(i => i >= 0 && i < DAYS && days[i] && days[i].done).sort((a, b) => a - b);
+    const ids = Object.keys(days).map(Number).filter(i => i >= 0 && i < DAYS && days[i]).sort((a, b) => a - b);
     for (const i of ids) {
       const add = (l, chs, books) => chs.forEach(([b, c]) => { seen[l][b].add(c); if (fin[l][b] < 0 && seen[l][b].size === books[b][2]) fin[l][b] = i; });
-      const oc = otDay(i, o), nc = ntDay(i, k); ch += oc.length + nc.length;
+      const oc = readCh(days[i], "o", otDay(i, o)), nc = readCh(days[i], "n", ntDay(i, k)); ch += oc.length + nc.length;
       add("o", oc, OT); add("n", nc, NT);
     }
     return { ch, total: OT_CH.length * (o || 1) + NT_CH.length * k, read: { o: seen.o.map(s => s.size), n: seen.n.map(s => s.size) }, fin,
@@ -159,5 +172,5 @@
   const formalAr = s => FORMAL.test(String(s).replace(/«[^»]*»/g, ""));
   // The language a note is in, by its words: Arabic with many English words in it ("slow down", "model") is still Arabic.
   const langOf = s => { const n = r => (String(s).match(r) || []).length, a = n(/[\u0600-\u06ff]+/g), e = n(/[a-z]+(?:['’-][a-z]+)*/gi); return a ? (a * 2 >= e ? "ar" : "en") : e ? "en" : "ar"; };
-  return { formalAr, langOf, lifetime, mdToHtml, mdPlain, journey, streak, OT, NT, DAYS, WEEKS, NT_OPTS, OT_OPTS, NOTE_MAX, PHOTO_MAX, REFL_MAX, keepMore, OT_CH, NT_CH, otDay, ntDay, passage, iso, fromIso, addDays, nextSunday, dateOf, position, cleanState, mergeState };
+  return { formalAr, langOf, lifetime, mdToHtml, mdPlain, journey, streak, OT, NT, DAYS, WEEKS, NT_OPTS, OT_OPTS, NOTE_MAX, PHOTO_MAX, REFL_MAX, keepMore, OT_CH, NT_CH, dayCh, readCh, otDay, ntDay, passage, iso, fromIso, addDays, nextSunday, dateOf, position, cleanState, mergeState };
 });

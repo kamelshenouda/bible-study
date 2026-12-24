@@ -217,3 +217,16 @@ test("the birth year: kept when newer settings have none, the newest one wins, e
   assert.equal(F.mergeState({ ...s, st: 1, by: 1986 }, { ...s, st: 9, by: 0 }).by, 0);
   assert.equal(F.lifetime(0, 80, 1, 1, 2026), null);
 });
+
+test("chapters ticked one by one: kept, merged, counted, and a full reading when the last one is ticked", () => {
+  const S = days => F.cleanState({ start: "2026-12-27", nt: 1, days }), one = c => S({ 0: { t: 5, c } }).days[0];
+  assert.deepEqual(one({ o: [1, 0, 1, -2, "x", 5000] }).c, { o: [0, 1] }); assert.equal(one({ o: ["x"] }).c, undefined);
+  const all = one({ o: [0, 1, 2] }); assert.deepEqual([all.o, all.c, all.done], [true, undefined, false]);
+  assert.equal(one({ o: [0, 1, 2], n: [0] }).done, true); assert.equal(S({ 0: { t: 1, done: true, c: { o: [1] } } }).days[0].c, undefined);
+  const d = one({ o: [0, 2] }), day1 = F.otDay(0, 1); assert.deepEqual(F.readCh(d, "o", day1).map(x => x[1]), [1, 3]); assert.deepEqual(F.readCh(undefined, "o", day1), []); assert.equal(F.readCh(all, "o", day1).length, 3);
+  const j = F.journey({ 0: d, 1: { n: true } }, 1, 1); assert.deepEqual([j.ch, j.read.o[0], j.read.n[0]], [3, 2, 1]);
+  assert.deepEqual(F.mergeState(S({ 0: { t: 5, c: { o: [0] } } }), S({ 0: { t: 6, c: { o: [0, 1] } } })).days[0].c, { o: [0, 1] });
+  // A page still open from before chapters doesn't wipe them.
+  const old = S({ 0: { t: 5, c: { o: [0] } } }), sent = () => S({ 0: { t: 7, note: "new" } });
+  assert.deepEqual(F.keepMore(old, { v: 2 }, sent()).days[0].c, { o: [0] }); assert.equal(F.keepMore(old, { v: 3 }, sent()).days[0].c, undefined); assert.equal(F.keepMore(old, { v: 2 }, S({ 0: { t: 7, o: true } })).days[0].c, undefined);
+});

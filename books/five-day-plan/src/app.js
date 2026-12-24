@@ -41,7 +41,7 @@
       vToday: "Today", vPlan: "Plan",
       dayN: n => `Day <span class="num">${n}</span> <span class="of">of 260</span>`, missedN: n => n === 1 ? "1 missed day" : `${n} missed days`, planBtn: "My plan",
       startRead: "Start reading", readP: p => `Read ${p}`, contRead: "Continue reading", openBible: "Open in the Bible", newTab: "opens Bible.com in a new tab",
-      restSub: d => `Rest day. Next reading ${d}.`, beforeSub: d => `My plan starts ${d}.`, chRead: "read", chNot: "not read yet",
+      restSub: d => `Rest day. Next reading ${d}.`, beforeSub: d => `My plan starts ${d}.`, byCh: "Chapter by chapter", chRead: "read", chNot: "not read yet",
       shH: "My plan", pctRead: p => `${p}% read`, sd: "Start date", ed: "End date", catchBtn: "Catch up now",
       catchFine: e => `Read the days I missed, one after another, the way General Harrison did on his rest days. My plan still ends on ${e}.`,
       restCatch: "Rest day. Like General Harrison after a battle, use it to make up what I missed.",
@@ -113,7 +113,7 @@
       vToday: "النهارده", vPlan: "الخطة",
       dayN: n => `اليوم <span class="num">${n}</span> <span class="of">من 260</span>`, missedN: n => n === 1 ? "يوم واحد فاتني" : n === 2 ? "يومين فاتوني" : n <= 10 ? `${n} أيام فاتتني` : `${n} يوم فاتني`, planBtn: "خطتي",
       startRead: "ابدأ القراءة", readP: p => `اقرا ${p}`, contRead: "كمّل القراءة", openBible: "افتح في الكتاب المقدس", newTab: "بيفتح Bible.com في صفحة جديدة",
-      restSub: d => `يوم راحة. القراية الجاية ${d}.`, beforeSub: d => `خطتي تبدأ ${d}.`, chRead: "اتقرا", chNot: "لسه ما اتقراش",
+      restSub: d => `يوم راحة. القراية الجاية ${d}.`, beforeSub: d => `خطتي تبدأ ${d}.`, byCh: "أصحاح أصحاح", chRead: "اتقرا", chNot: "لسه ما اتقراش",
       shH: "خطتي", pctRead: p => `قريت ${p}%`, sd: "تاريخ البداية", ed: "تاريخ النهاية", catchBtn: "عوّض دلوقتي",
       catchFine: e => `اقرا الأيام اللي فاتتني ورا بعض، زي ما الجنرال هاريسون كان بيعمل في أيام راحته. خطتي لسه هتخلص ${e}.`,
       restCatch: "يوم راحة. زي الجنرال هاريسون بعد المعركة، فرصة أعوّض اللي فاتني.",
@@ -213,7 +213,7 @@
   });
   function push(wipe) {
     if (!token) return;
-    const body = wipe ? null : { ...state, v: 2 }; // v: this page knows days with several reflections
+    const body = wipe ? null : { ...state, v: 3 }; // v: this page knows days with several reflections (2) and single chapters (3)
     queue = queue.then(() => body ? api("PUT", body) : api("DELETE"))
       .then(() => { syncMsg = "syncIn"; }, () => { if (syncMsg !== "syncAgain") syncMsg = "syncErr"; })
       .then(renderSync);
@@ -333,9 +333,14 @@
     if (soon) pushTimer = setTimeout(() => push(), 900); else push();
   }
   // Tick one Testament's reading; both ticked makes the day read.
-  function setPart(i, l, on) {
-    const d = state.days[i] || {}, o = l === "o" ? on : partDone(i, "o"), n = l === "n" ? on : partDone(i, "n");
-    state.days[i] = { done: o && n, note: d.note || "", t: Date.now(), ...(o && !n ? { o: true } : {}), ...(n && !o ? { n: true } : {}), ...(d.ph ? { ph: d.ph } : {}), ...(d.sn ? { sn: d.sn } : {}), ...(d.more ? { more: d.more } : {}) };
+  const chsOf = (i, l) => F.dayCh(i, l, state), chRead = (i, l) => F.readCh(state.days[i], l, chsOf(i, l)), CHS = { o: F.OT_CH, n: F.NT_CH };
+  // The chapters still to read: the first ones that follow each other, so "Genesis 1–3" goes on as "Genesis 3".
+  const chNext = (i, l) => { const all = chsOf(i, l), rd = chRead(i, l), a = all.findIndex(x => !rd.includes(x)); if (a < 0) return all; let b = a; while (b < all.length && !rd.includes(all[b])) b++; return all.slice(a, b); };
+  const setPart = (i, l, on) => setRead(i, l, on ? chsOf(i, l) : []);
+  function setRead(i, l, list) {
+    const d = state.days[i] || {}, on = list.length === chsOf(i, l).length, o = l === "o" ? on : partDone(i, "o"), n = l === "n" ? on : partDone(i, "n"), c = {};
+    for (const q of ["o", "n"]) { const r = q === l ? list : chRead(i, q); if (!(q === "o" ? o : n) && r.length) c[q] = r.map(x => CHS[q].indexOf(x)); }
+    state.days[i] = { done: o && n, note: d.note || "", t: Date.now(), ...(o && !n ? { o: true } : {}), ...(n && !o ? { n: true } : {}), ...(c.o || c.n ? { c } : {}), ...(d.ph ? { ph: d.ph } : {}), ...(d.sn ? { sn: d.sn } : {}), ...(d.more ? { more: d.more } : {}) };
     state = F.cleanState(state); save();
   }
   function setDay(i, done, note, soon) {
@@ -640,10 +645,10 @@
 /*@story*/
   let selDay = null, stripMove = "center";
   const edit = new Map(); // day → key of the reflection open in the writing box
-  const half = j => !isDone(j) && (partDone(j, "o") || partDone(j, "n"));
+  const half = j => { const d = state.days[j]; return !!d && !d.done && !!(d.o || d.n || d.c); };
   // Catching up: the missed days, read one after another (the end date never moves). Not saved: it's one sitting.
   let cq = null;
-  const chCount = i => F.otDay(i, state.ot).length + F.ntDay(i, state.nt).length;
+  const chCount = i => ["o", "n"].reduce((a, l) => a + chsOf(i, l).length - chRead(i, l).length, 0); // still to read
   const dur = m => { const tx = t(), h = Math.floor(m / 60), mm = m % 60; return h ? tx.hrs(h, mm) : tx.mins(m); };
   const USFM = "GEN EXO LEV NUM DEU JOS JDG RUT 1SA 2SA 1KI 2KI 1CH 2CH EZR NEH EST JOB PSA PRO ECC SNG ISA JER LAM EZK DAN HOS JOL AMO OBA JON MIC NAM HAB ZEP HAG ZEC MAL MAT MRK LUK JHN ACT ROM 1CO 2CO GAL EPH PHP COL 1TH 2TH 1TI 2TI TIT PHM HEB JAS 1PE 2PE 1JN 2JN 3JN JUD REV".split(" ");
   const bibleUrl = x => { const code = USFM[x.l === "o" ? x.b : 39 + x.b] + "." + x.c; return lang === "ar" ? `https://www.bible.com/bible/13/${code}.AVD` : `https://www.bible.com/bible/116/${code}.NLT`; };
@@ -659,7 +664,10 @@
       return `<button type="button" class="sd${dn ? " on" : hf ? " half" : ""}${j === i ? " sel" : ""}" data-j="${j}" aria-label="${esc(tx.dayRow(j + 1) + ", " + dayName(j) + " " + fmtShort(dj) + ": " + (dn ? tx.readDone : hf ? tx.readHalf : tx.readNot))}"${j === i ? ' aria-current="date"' : ""}>${dn ? `<i class="tk">${CHECK}</i>` : hf ? '<i class="hdot"></i>' : ""}<b class="num">${j + 1}</b><small class="${me ? "me" : ""}">${esc(fmtShort(dj))}</small></button>`; }).join("");
     const sub = i !== it ? `${esc(fmtLong(dateOf(i)))} · <button type="button" class="link inl" id="backToday">${esc(p.kind === "read" ? tx.backToday : tx.backNext)}</button>`
       : p.kind === "read" ? esc(fmtLong(new Date())) : p.kind === "rest" ? esc(tx.restSub(fmtLong(dateOf(i)))) : esc(tx.beforeSub(fmtLong(dateOf(0))));
-    const nx = parts.findIndex(([l]) => !partDone(i, l)), gp = parts[nx < 0 ? 0 : nx], go = { l: gp[0], b: gp[1][0], c: gp[1][1] };
+    const nx = parts.findIndex(([l]) => !partDone(i, l)), gp = parts[nx < 0 ? 0 : nx], run = l => { const r = chNext(i, l); return { l, b: r[0][0], c: r[0][1], txt: F.passage(r, l === "o" ? F.OT : F.NT, lang) }; }, go = run(gp[0]);
+    // One circle for each chapter of a reading that has several: tick them as they are read.
+    const chips = l => { const all = chsOf(i, l), rd = chRead(i, l), two = all.some(x => x[0] !== all[0][0]); if (all.length < 2) return "";
+      return `<div class="chs" role="group" aria-label="${esc(tx.byCh)}">${all.map((x, k) => { const on = rd.includes(x), nm = two && (!k || all[k - 1][0] !== x[0]) ? bname(l, x[0]) + " " : ""; return `<button type="button" class="chn${on ? " on" : ""}${nm ? " nm" : ""}" data-i="${i}" data-l="${l}" data-k="${k}" role="checkbox" aria-checked="${on}" aria-label="${esc(F.passage([x], l === "o" ? F.OT : F.NT, lang) + ": " + (on ? tx.chRead : tx.chNot))}">${esc(nm)}<span class="num">${x[1]}</span></button>`; }).join("")}</div>`; };
     const cqi = cq ? cq.indexOf(i) : -1;
     for (const j of edit.keys()) if (j !== i) edit.delete(j);
     if (vRec && (dayOf(vRec.i) !== i || editKey(i) !== vRec.i || view !== "today")) vStop(); // leaving the day or the reflection ends its recording, and its notes start
@@ -668,15 +676,15 @@
     const catching = cq ? `<div class="cqbar"><span><b>${esc(tx.cqOn)}</b> · ${esc(cqi >= 0 ? tx.cqOf(cqi + 1, cq.length) : tx.cqLeft(cq.filter(j => !isDone(j)).length))}</span><button type="button" class="link inl" id="cqStop">${esc(tx.cqStop)}</button></div>` : "";
     const restCatch = p.kind === "rest" && n && !cq && i === it ? `<div class="restcq"><p>${esc(tx.restCatch)}</p><button type="button" class="solid grad-b" id="restCq">${esc(tx.catchBtn)}</button></div>` : "";
     const planPill = `<button type="button" class="pill planbtn${n ? " warn" : ""}" id="planBtn" aria-haspopup="dialog">${n ? esc(tx.missedN(n)) : CAL_ICON + `<span>${esc(tx.planBtn)}</span>`}</button>`;
-    const readBtn = `<a class="solid readbtn" id="readBtn" href="${bibleUrl(go)}" target="_blank" rel="noopener" aria-label="${esc((nx < 0 ? tx.openBible + ": " + gp[2] : tx.readP(gp[2])) + " (" + tx.newTab + ")")}">${esc(nx < 0 ? tx.openBible : tx.readP(gp[2]))} <span aria-hidden="true">${lang === "ar" ? "←" : "→"}</span></a>`;
+    const readBtn = `<a class="solid readbtn" id="readBtn" href="${bibleUrl(go)}" target="_blank" rel="noopener" aria-label="${esc((nx < 0 ? tx.openBible + ": " + gp[2] : tx.readP(go.txt)) + " (" + tx.newTab + ")")}">${esc(nx < 0 ? tx.openBible : tx.readP(go.txt))} <span aria-hidden="true">${lang === "ar" ? "←" : "→"}</span></a>`;
     const tick = ([l, , txt], inner) => { const on = partDone(i, l); return `<button type="button" class="chr${on ? " on" : ""}" data-i="${i}" data-part="${l}" role="checkbox" aria-checked="${on}" aria-label="${esc((l === "o" ? tx.ot : tx.nt) + ", " + txt + ": " + (on ? tx.chRead : tx.chNot))}"><span class="ck" aria-hidden="true">${on ? CHECK : ""}</span>${inner === undefined ? `<span class="cn"><span class="label">${esc(l === "o" ? tx.ot : tx.nt)}</span><span class="t">${esc(txt)}</span></span>` : inner}</button>`; };
     const refl = note ? `<div class="trefl" id="refl" data-day="${i}"><div class="rfh"><span class="label">${tx.reflection(i + 1)}</span>${sizer()}</div>${reflList(i)}${photoBar(i)}</div>` : `<div class="trefl"><button type="button" class="link" id="reflBtn" data-i="${i}">${PENCIL}<span>${esc(tx.addNote)}</span></button></div>`;
-    el.innerHTML = look() ? lookToday({ i, it, p, n, parts, nx, catching, restCatch, readBtn, tick, refl }) : `<div class="stripw"><button type="button" class="snav" data-s="-1" aria-label="${esc(tx.wPrev)}">${prev}</button><div class="strip" id="strip">${strip}</div><button type="button" class="snav" data-s="1" aria-label="${esc(tx.wNext)}">${next}</button></div>
+    el.innerHTML = look() ? lookToday({ i, it, p, n, parts, nx, catching, restCatch, readBtn, tick, refl, run, chips }) : `<div class="stripw"><button type="button" class="snav" data-s="-1" aria-label="${esc(tx.wPrev)}">${prev}</button><div class="strip" id="strip">${strip}</div><button type="button" class="snav" data-s="1" aria-label="${esc(tx.wNext)}">${next}</button></div>
       ${catching}
       <div class="thd"><div><h2>${tx.dayN(i + 1)}</h2><p class="small tsub">${sub}</p></div>
         ${planPill}</div>
       ${restCatch}
-      <ul class="chl">${parts.map(x => `<li>${tick(x)}</li>`).join("")}</ul>
+      <ul class="chl">${parts.map(x => `<li>${tick(x)}${chips(x[0])}</li>`).join("")}</ul>
       <div class="tread">${readBtn}</div>
       ${refl}`;
     const s = $("strip"), sel = s && s.querySelector(".sd.sel"), c = sel && sel.closest(".wkp") || sel;
@@ -1014,10 +1022,12 @@
     renderSync(); animateRing(); reveal(); $("momentsB").classList.toggle("fresh", entering); if (entering) { const v = document.querySelector(".view:not([hidden])"); if (v && !calm) { v.classList.remove("enter"); void v.offsetWidth; v.classList.add("enter"); } entering = false; } }
 
   // ---------- events ----------
-  const tickPart = (i, l, from) => {
-    if (needSignIn(() => tickPart(i, l, from))) { render(); return; }
-    const rect = from && from.getBoundingClientRect ? from.getBoundingClientRect() : null, was = isDone(i), on = !partDone(i, l);
-    setPart(i, l, on); render();
+  const tickPart = (i, l, from, k) => { // k: one chapter of the reading; without it, all of them
+    if (needSignIn(() => tickPart(i, l, from, k))) { render(); return; }
+    const rect = from && from.getBoundingClientRect ? from.getBoundingClientRect() : null, was = isDone(i), part = partDone(i, l);
+    if (k === undefined) setPart(i, l, !part); else { const all = chsOf(i, l), rd = chRead(i, l); setRead(i, l, all.filter((x, q) => q === k ? !rd.includes(x) : rd.includes(x))); }
+    render(); const on = !part && partDone(i, l), chip = k !== undefined && document.querySelector(`#today .chn[data-l="${l}"][data-k="${k}"]`);
+    if (chip) { chip.focus({ preventScroll: true }); if (chip.classList.contains("on")) chip.classList.add("new"); }
     const el = document.querySelector(`#today .chr[data-part="${l}"]`); if (el && on) el.classList.add("new");
     if (!was && isDone(i)) { document.querySelectorAll(`.chk[data-i="${i}"], .sd[data-j="${i}"]`).forEach(e => e.classList.add("new")); celebrate(i, rect); cqAdvance(i); }
   };
@@ -1116,6 +1126,7 @@
   $("later").addEventListener("change", e => { if (e.target.matches(".chk")) toggle(+e.target.dataset.i); });
   $("today").addEventListener("click", e => {
     const c = e.target.closest(".chr"); if (c) { tickPart(+c.dataset.i, c.dataset.part, c); return; }
+    const cn = e.target.closest(".chn"); if (cn) { tickPart(+cn.dataset.i, cn.dataset.l, cn, +cn.dataset.k); return; }
     if (e.target.closest("#restCq")) { cq = missed(); selDay = cq[0]; stripMove = "smooth"; renderToday(); return; }
     if (e.target.closest("#cqStop")) { cq = null; selDay = null; stripMove = "smooth"; renderToday(); return; }
     const d = e.target.closest(".sd[data-j]"); if (d) { const j = +d.dataset.j; selDay = j === Math.min(pos().idx, DAYS - 1) ? null : j; stripMove = "smooth"; renderToday(); const f = document.querySelector(`.sd[data-j="${j}"]`); if (f) f.focus({ preventScroll: true }); return; }
