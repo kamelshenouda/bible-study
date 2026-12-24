@@ -1,15 +1,30 @@
 // Shared by the sync endpoints: Google Sign-In check + one JSON value per person in Upstash Redis.
 // Files starting with "_" in api/ are not routes on Vercel.
+import { createHash } from "node:crypto";
 const env = (...names) => names.map(n => process.env[n]).find(Boolean) || "";
 
 // The Google accounts in REFLECTION_EMAILS (comma separated) are Kamel's own.
-export const isOwner = (who, e = process.env) => !!who.email && String(e.REFLECTION_EMAILS || "").toLowerCase().split(",").map(s => s.trim()).includes(who.email);
+// In a session the answer was worked out at sign-in, because the email itself is not kept.
+export const isOwner = (who, e = process.env) => who.session ? who.owner === true : !!who.email && String(e.REFLECTION_EMAILS || "").toLowerCase().split(",").map(s => s.trim()).includes(who.email);
 
 export const verify = async (req, fetchImpl) => { const p = await verifyPerson(req, fetchImpl); return p && p.sub; };
+
+export const SESSION_COOKIE = "__Secure-fdp-session";
+export const sessionKey = id => "five-day-plan-session:" + createHash("sha256").update(id).digest("hex");
+// "Bearer session": the page is signed in with the cookie from api/five-day-plan-session.js. The page has to say so in this
+// header, which other sites can't add to a request, so a cookie alone never counts.
+async function fromSession(req, fetchImpl) {
+  const id = (String(req.headers.cookie || "").split(/;\s*/).find(c => c.startsWith(SESSION_COOKIE + "=")) || "").slice(SESSION_COOKIE.length + 1);
+  if (!/^[A-Za-z0-9_-]{43}$/.test(id)) return null;
+  const session = sessionKey(id), raw = await redis(["GET", session], fetchImpl);
+  let s = null; try { s = JSON.parse(raw); } catch (e) {}
+  return s && s.sub ? { sub: s.sub, email: "", owner: s.owner === true, session, id } : null;
+}
 
 // → { sub, email } of the signed-in person, or null. The email is only there when Google has verified it.
 export async function verifyPerson(req, fetchImpl) {
   const m = /^Bearer (.+)$/.exec(req.headers.authorization || "");
+  if (m && m[1] === "session") return fromSession(req, fetchImpl);
   const clientId = env("PUBLIC_GOOGLE_CLIENT_ID");
   if (!m || !clientId) return null;
   const r = await fetchImpl("https://oauth2.googleapis.com/tokeninfo?id_token=" + encodeURIComponent(m[1]));
@@ -17,7 +32,7 @@ export async function verifyPerson(req, fetchImpl) {
   const info = await r.json();
   const issuer = info.iss === "accounts.google.com" || info.iss === "https://accounts.google.com";
   const fresh = Number(info.exp) * 1000 > Date.now();
-  return info.aud === clientId && issuer && fresh && info.sub ? { sub: info.sub, email: String(info.email_verified) === "true" ? String(info.email || "").toLowerCase() : "" } : null;
+  return info.aud === clientId && issuer && fresh && info.sub ? { sub: info.sub, email: String(info.email_verified) === "true" ? String(info.email || "").toLowerCase() : "", name: info.name, given: info.given_name, pic: info.picture } : null;
 }
 
 export async function redis(cmd, fetchImpl) {

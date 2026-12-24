@@ -4,7 +4,7 @@
 import http from "node:http"; import fs from "node:fs"; import path from "node:path"; import { createRequire } from "node:module";
 const require = createRequire(import.meta.url), { chromium, devices } = require("playwright");
 Object.assign(process.env, { PUBLIC_GOOGLE_CLIENT_ID: "ours.apps.googleusercontent.com", KV_REST_API_URL: "https://redis.test", KV_REST_API_TOKEN: "t" });
-const sync = (await import("../api/five-day-plan.js")).makeHandler, voice = (await import("../api/five-day-plan-voice.js")).makeHandler, photos = (await import("../api/five-day-plan-photos.js")).makeHandler;
+const session = (await import("../api/five-day-plan-session.js")).makeHandler, sync = (await import("../api/five-day-plan.js")).makeHandler, voice = (await import("../api/five-day-plan-voice.js")).makeHandler, photos = (await import("../api/five-day-plan-photos.js")).makeHandler;
 const F = require("../books/five-day-plan/src/fiveday.cjs");
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), ".."), kind = process.argv[2] || "desktop", shots = process.argv[3] || path.join(ROOT, "tests/out");
 fs.mkdirSync(shots, { recursive: true });
@@ -32,7 +32,7 @@ const fake = async (url, o = {}) => {
   const result = c === "INCR" ? (db.set(k, String(Number(db.get(k) || 0) + 1)), Number(db.get(k))) : c === "EXPIRE" ? 1 : c === "SET" ? (db.set(k, v[0]), "OK") : c === "GET" ? db.get(k) ?? null : c === "MGET" ? [k, ...v].map(x => db.get(x) ?? null) : c === "SADD" ? (sets.set(k, s.add(v[0])), 1) : c === "SREM" ? +s.delete(v[0]) : c === "SCARD" ? s.size : c === "SMEMBERS" ? [...s] : ([k, ...v].forEach(x => { db.delete(x); sets.delete(x); }), 1);
   return { ok: true, json: async () => ({ result }) };
 };
-const H = { "/api/five-day-plan-voice": voice(fake, { REFLECTION_EMAILS: "kamel@example.com" }), "/api/five-day-plan-photos": photos(fake), "/api/five-day-plan": sync(fake) };
+const H = { "/api/five-day-plan-voice": voice(fake, { REFLECTION_EMAILS: "kamel@example.com" }), "/api/five-day-plan-photos": photos(fake), "/api/five-day-plan": sync(fake), "/api/five-day-plan-session": session(fake, { REFLECTION_EMAILS: "kamel@example.com" }) };
 const server = http.createServer((q, r) => {
   const p = q.url.split("?")[0]; if (H[p]) { q.headers["x-vercel-oidc-token"] = "t"; return H[p](q, r); }
   const f = p.endsWith("voice-lame.js") ? "voice-lame.js" : "index.html"; r.setHeader("Content-Type", f.endsWith("js") ? "text/javascript" : "text/html"); r.end(fs.readFileSync(path.join(OUT, f)));
@@ -50,7 +50,7 @@ async function open(who, light) {
   const c = await browser.newContext({ ...o, permissions: ["microphone"], acceptDownloads: true });
   await c.route("https://accounts.google.com/gsi/client", r => r.fulfill({ contentType: "text/javascript", body: `window.google={accounts:{id:{initialize(o){this.cb=o.callback},prompt(){setTimeout(()=>this.cb({credential:${JSON.stringify(TOKENS[who])}}),30)},renderButton(){},disableAutoSelect(){}}}};` }));
   const p = await c.newPage(); p.setDefaultTimeout(9000); p.on("pageerror", e => errors.push(e.message));
-  await p.addInitScript(([l, th]) => { if (!localStorage.getItem("five-day-plan-lang")) { localStorage.setItem("five-day-plan-lang", JSON.stringify(l)); localStorage.setItem("five-day-plan-theme", JSON.stringify(th)); } }, [ar ? "ar" : "en", light ? "light" : "dark"]);
+  await p.addInitScript(([l, th]) => { localStorage.setItem("five-day-plan-look", "0"); /* the current design, also for the owner */ if (!localStorage.getItem("five-day-plan-lang")) { localStorage.setItem("five-day-plan-lang", JSON.stringify(l)); localStorage.setItem("five-day-plan-theme", JSON.stringify(th)); } }, [ar ? "ar" : "en", light ? "light" : "dark"]);
   await p.goto(base); return p;
 }
 const shot = async (p, n) => { await p.waitForTimeout(500); await p.screenshot({ path: path.join(shots, `${kind}-${n}.png`), fullPage: true }); };

@@ -40,7 +40,7 @@ books/<slug>/          one folder per study
   src/                 the page itself: page.html (shell), style.css, app.js, strings.en.js, strings.ar.js
   data/                the content, as JSON (milestones, Arabic text, verses, commentary)
   NOTES.md             decisions specific to this book
-api/                   Vercel functions: five-day-plan.js (Google sign-in + Upstash Redis sync); shared code in _sync.js
+api/                   Vercel functions: five-day-plan.js (Google sign-in + Upstash Redis sync), five-day-plan-session.js (staying signed in); shared code in _sync.js
 hub/                   the home page (index.html) and upcoming.json (studies being planned)
 shared/bible/          the whole Smith & Van Dyke Arabic Bible (public domain)
 shared/map/            the animated-map engine (app.js, style.css) used by Paul and Jesus; each book's src/config.js sets it up

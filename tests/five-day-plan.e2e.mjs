@@ -8,6 +8,7 @@ process.env.PUBLIC_GOOGLE_CLIENT_ID = "ours.apps.googleusercontent.com";
 process.env.KV_REST_API_URL = "https://redis.test"; process.env.KV_REST_API_TOKEN = "t";
 const { makeHandler } = await import("../api/five-day-plan.js");
 const { makeHandler: makePhotos } = await import("../api/five-day-plan-photos.js");
+const { makeHandler: makeSession } = await import("../api/five-day-plan-session.js");
 const F = require("../books/five-day-plan/src/fiveday.cjs");
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), ".."), shots = process.argv[2] || path.join(ROOT, "tests/out");
 fs.mkdirSync(shots, { recursive: true });
@@ -22,7 +23,7 @@ const sets = new Map();
 const fakeFetch = async (url, opts = {}) => {
   if (url.startsWith("https://oauth2.googleapis.com/tokeninfo")) {
     const ok = decodeURIComponent(url.split("id_token=")[1]) === TOKEN;
-    return { ok, json: async () => ({ aud: process.env.PUBLIC_GOOGLE_CLIENT_ID, iss: "accounts.google.com", sub: "111", exp: later }) };
+    return { ok, json: async () => ({ aud: process.env.PUBLIC_GOOGLE_CLIENT_ID, iss: "accounts.google.com", sub: "111", email: "kamel@example.com", email_verified: "true", exp: later }) };
   }
   const [cmd, key, ...rest] = JSON.parse(opts.body), st = sets.get(key) || new Set();
   const result = cmd === "GET" ? (db.get(key) ?? null) : cmd === "SET" ? (db.set(key, rest[0]), "OK")
@@ -30,8 +31,9 @@ const fakeFetch = async (url, opts = {}) => {
     : ([key, ...rest].forEach(k => { db.delete(k); sets.delete(k); }), 1);
   return { ok: true, json: async () => ({ result }) };
 };
-const handler = makeHandler(fakeFetch), photos = makePhotos(fakeFetch);
+const handler = makeHandler(fakeFetch), photos = makePhotos(fakeFetch), session = makeSession(fakeFetch);
 const server = http.createServer((req, res) => {
+  if (req.url.startsWith("/api/five-day-plan-session")) return session(req, res);
   if (req.url.startsWith("/api/five-day-plan-photos")) return photos(req, res);
   if (req.url.startsWith("/api/five-day-plan")) return handler(req, res);
   res.setHeader("Content-Type", "text/html"); res.end(html);
@@ -296,6 +298,21 @@ try {
   if (await laptop.isHidden("#acctPop")) await laptop.click("#acct"); await laptop.click("#reset"); await laptop.click("#reset"); await laptop.waitForTimeout(300);
   const left = saved(); expect((!left || (!left.on && !Object.keys(left.days).length && left.by)) && (await laptop.locator("#journalN").textContent()) === "" && await laptop.isVisible("#v-story") && !(await laptop.isVisible("#tabbar")), "start over clears the cloud copy, keeping only the birth year: " + JSON.stringify(left));
   step("start over (two taps) clears this device, clears the synced copy (only the birth year stays) and returns to the first-visit Plan");
+
+  { // Staying signed in: Google is asked once; the page then opens signed in without it, until signing out or an ended session.
+    const p = await device({ viewport: { width: 390, height: 844 } }), keys = () => [...db.keys()].filter(k => k.startsWith("five-day-plan-session:")), n0 = keys().length;
+    const held = () => p.evaluate(() => document.cookie), signIn = async () => { await p.click("#acct"); await p.click("#signin #gsi"); await waitText(p, "sync", "Synced"); await p.waitForFunction(() => document.cookie.includes("fdp-me=")); };
+    await signIn(); expect(keys().length === n0 + 1 && !(await held()).includes("session"), "one session is kept, and the page can't read its key");
+    expect(!JSON.stringify([...db.entries()].filter(([k]) => k.startsWith("five-day-plan-session:"))).includes("example.com"), "no email is stored");
+    await p.context().route("https://accounts.google.com/**", r => r.abort()); // Google is not needed again
+    await p.reload(); await waitText(p, "sync", "kamel@example.com"); expect(await p.isVisible("#acct.signed"), "still signed in after a reload");
+    await p.evaluate(() => localStorage.clear()); await p.reload(); await waitText(p, "sync", "Synced"); step("stays signed in after a reload, without asking Google, even if the browser cleared its storage");
+    db.delete(keys().pop()); await p.reload(); await waitText(p, "sync", "sign in again"); expect(!(await held()).includes("fdp-me"), "an ended session signs the page out");
+    await p.context().unroute("https://accounts.google.com/**"); await p.context().route("https://accounts.google.com/gsi/client", r => r.fulfill({ contentType: "text/javascript", body: GSI })); await p.reload();
+    await signIn(); const n1 = keys().length; await p.click("#acct"); if (!(await p.isVisible("#signout"))) await p.click("#acct"); await p.click("#signout"); await p.waitForTimeout(300);
+    expect(keys().length === n1 - 1 && !(await held()).includes("fdp-me") && !(await p.context().cookies()).some(c => c.name.includes("session")), "signing out ends the session and clears both cookies");
+    await p.reload(); await p.waitForTimeout(400); expect(!(await p.isVisible("#acct.signed")), "still signed out after a reload"); await p.context().close(); step("an ended session asks to sign in again; signing out really signs this device out");
+  }
 
   { // Motion: ticking celebrates (burst + message), a full week gets a bigger one; the ring counts up.
     const m = await device({ viewport: { width: 1200, height: 900 } }, true);
