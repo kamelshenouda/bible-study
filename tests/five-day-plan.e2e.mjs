@@ -67,9 +67,11 @@ async function pick(p, v) {
   await p.click(`#cal [data-d="${v}"]`);
 }
 // Today and Journal are tabs; the plan is a panel behind the "Set up my plan" pill.
+// Before a plan is begun the pill says "Continue" until the story's last card, and only then opens the panel.
+const openPlan = async p => { for (let i = 0; i < 12 && !(await p.isVisible("#v-plan")); i++) await p.click("#setup"); };
 const tab = async (p, v) => {
   const open = await p.isVisible("#v-plan");
-  if (v === "plan") { if (!open) await p.click("#setup"); return; }
+  if (v === "plan") { if (!open) await openPlan(p); return; }
   if (open) await p.click("#planX");
   await p.click(`#tabbar [data-v="${v}"]`);
 };
@@ -81,23 +83,24 @@ try {
   const now = new Date(), sun = F.iso(F.addDays(now, -now.getDay())), p = F.position(sun, now), cur = Math.min(p.idx, 259);
   { // with motion on, every page-load animation must end fully visible (guards against @keyframes name clashes)
     const mv = await device({ viewport: { width: 1200, height: 900 }, reducedMotion: "no-preference" });
-    await mv.waitForTimeout(1800); await mv.click("#setup"); await mv.waitForTimeout(1200);
+    await mv.waitForTimeout(1800); await openPlan(mv); await mv.waitForTimeout(1200);
     const hid = await mv.evaluate(() => [...document.querySelectorAll(".view:not([hidden]) .rise, #hero, nav")].filter(e => getComputedStyle(e).opacity !== "1").map(e => e.id || e.className));
     expect(hid.length === 0, "with motion on, the hero and top bar end fully visible: " + JSON.stringify(hid));
     await mv.close();
   }
   const laptop = await device({ viewport: { width: 1200, height: 900 }, reducedMotion: "reduce" });
-  { // first visit: the story (Kamel's own text, every word), no tabs; "Set up my plan" sits at the top right
-    expect(await laptop.isVisible("#v-story") && !(await laptop.isVisible("#v-plan")) && !(await laptop.isVisible("#tabbar")) && (await txt(laptop, "setup")) === "Set up my plan" && !(await laptop.isVisible("#reset")), "first visit shows the story");
+  { // first visit: the story (Kamel's own text, every word), no tabs; the pill at the top right says "Continue"
+    expect(await laptop.isVisible("#v-story") && !(await laptop.isVisible("#v-plan")) && !(await laptop.isVisible("#tabbar")) && (await txt(laptop, "setup")) === "Continue" && !(await laptop.isVisible("#reset")), "first visit shows the story");
     const all = await laptop.evaluate(() => [...document.querySelectorAll("#cards .scard")].map(c => c.textContent.replace(/\s+/g, " ")).join(" "));
-    const need = ["The story of General William Harrison", "Eisenhower himself said it was the best infantry division of the war.", "Why him? Because of his character and his ability to control himself.", "But that's not the best part of the story", "the New Testament 4 times every year.", "he would sit and make up what he had missed.", "the New Testament 280 times!", "God used him for 18 years to lead a Christian fellowship for officers.", "Nobody was busier than Harrison.", "how he drew light from it for every situation.", "because I have kept your precepts.", "You cannot be profoundly influenced by that which you do not know.", "day after day, year after year.", "How about you?"];
+    const need = ["The story of General William Harrison", "Eisenhower himself said it was the best infantry division of the war.", "Why him? Because of his character and his ability to control himself.", "But that's not the best part of the story", "the New Testament 4 times every year.", "he would sit and make up what he had missed.", "the New Testament 280 times!", "God used him for 18 years to lead a Christian fellowship for officers.", "Nobody was busier than Harrison.", "how he drew light from it for every situation.", "because I have kept your precepts.", "You cannot be profoundly influenced by that which you do not know.", "Even if I'm the busiest person in the world, I can feed", "day after day, year after year.", "How about me?"];
     const miss = need.filter(x => !all.includes(x));
     expect(await laptop.locator("#cards .scard").count() === 12 && miss.length === 0, "story has 12 cards and every line: missing " + JSON.stringify(miss));
     expect((await txt(laptop, "sCount")) === "1 of 12" && await laptop.isVisible("#cards .scard.on h2"), "on card 1");
     await laptop.click("#sNext"); expect((await txt(laptop, "sCount")) === "2 of 12", "next card");
     await laptop.keyboard.press("ArrowLeft"); expect((await txt(laptop, "sCount")) === "1 of 12", "arrow key back");
-    for (let i = 0; i < 11; i++) await laptop.click("#sNext");
-    expect(await laptop.isVisible("#sGo") && (await txt(laptop, "sGo")) === "Set up my plan", "last card: How about you? → Set up my plan");
+    for (let i = 1; i < 12; i++) { expect((await txt(laptop, "setup")) === "Continue" && !(await laptop.isVisible("#v-plan")), "Continue on card " + i); await laptop.click("#setup"); }
+    expect((await txt(laptop, "sCount")) === "12 of 12" && (await txt(laptop, "setup")) === "Set up my plan", "Continue leads to the last card, then the pill sets up the plan");
+    expect(await laptop.isVisible("#sGo") && (await txt(laptop, "sGo")) === "Set up my plan", "last card: How about me? → Set up my plan");
     { // until 80 or 90: birth year on the last card → your age, years left, times through each Testament (default plan: OT once, NT once)
       const Y = new Date().getFullYear(), by = Y - 35;
       expect((await laptop.locator(".lsm .lres").innerText()).includes("Type my birth year"), "asks for the birth year");
@@ -112,7 +115,7 @@ try {
     await laptop.keyboard.press("Escape"); expect(!(await laptop.isVisible("#v-plan")) && await laptop.isVisible("#v-story"), "Escape closes the panel back to the story");
     await laptop.click("#setup"); expect(await laptop.isVisible("#v-plan"), "the pill opens it too");
   }
-  step("first visit: the story as 12 cards with all of Kamel's text; next, back, arrow keys; How about you? opens the plan panel; Escape closes it; the pill opens it");
+  step("first visit: the story as 12 cards with all of Kamel's text; next, back, arrow keys; How about me? opens the plan panel; Escape closes it; the pill opens it");
   { // Day-1 picker: "Sun, 13 Dec, 2026" style; weeks start on Sunday; only Sundays can be picked
     const nextSun = F.nextSunday(now), want = new Intl.DateTimeFormat("en-GB", { weekday: "short" }).format(nextSun) + ", " + new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short" }).format(nextSun) + ", " + nextSun.getFullYear();
     expect((await txt(laptop, "start")) === want, "date shown as " + await txt(laptop, "start") + " want " + want);

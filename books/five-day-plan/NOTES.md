@@ -15,7 +15,7 @@
 - Kamel wants to finish within the year, so catching up never moves the dates. "Catch up now" starts a catch-up session: Today opens the first missed day with a "Catching up · day 1 of 4" bar; finishing a day moves on to the next missed one; "Stop" goes back to today. The session isn't saved (it's one sitting).
 - On rest days (Fri/Sat) with missed readings, Today invites you to catch up, like General Harrison after a battle.
 - The old "Welcome back" box (keep going / join today / spread it out) is gone. Plans that already used `lag` or `mode` keep them; Plan → Read later still lists missed readings.
-- The story (see below) is General William Harrison's story exactly as Kamel wrote it himself in EN and AR (21 Dec: he asked for his text word for word; it is his own short telling, not the book's, which is much longer). Credit line: R. Kent Hughes, Disciplines of a Godly Man. Psalm 119:97–100 as he gave it (WEB in English, Van Dyke in Arabic). Never paste the book itself.
+- The story (see below) is General William Harrison's story exactly as Kamel wrote it himself in EN and AR (21 Dec: he asked for his text word for word; it is his own short telling, not the book's, which is much longer). On 24 Dec 2026 he asked for "me" instead of "you" here too: "How about me?", "Even if I'm the busiest person…", "teaches me two things", "why I read"; the rest is still word for word. Credit line: R. Kent Hughes, Disciplines of a Godly Man. Psalm 119:97–100 as he gave it (WEB in English, Van Dyke in Arabic). Never paste the book itself.
 
 ## Journal (third tab)
 - Plan · Today · Journal (`#journal`). Every reflection in full, newest first, grouped by month, with its date, Day N and readings. Search (note text, readings, date) and filter chips: the books you've reflected on most, and "With photos".
@@ -52,7 +52,7 @@
 - Your week: the bars line up on the start edge.
 
 ## Two kinds of visitor (21 Dec 2026)
-- No plan begun (`state.on` false): the page is the story, General Harrison told as 11 tap-through cards (stories style, S3 typography) in Kamel's own words, every line, EN + AR (`story` in the strings). Tap right/left, arrows, swipe, hold to pause; each card waits by word count. The last card, "How about you?", opens the plan.
+- No plan begun (`state.on` false): the page is the story, General Harrison told as 11 tap-through cards (stories style, S3 typography) in Kamel's own words, every line, EN + AR (`story` in the strings). Tap right/left, arrows, swipe, hold to pause; each card waits by word count. The main button says "Continue" / "كمّل" and moves one card on until the last one, where it becomes "Set up my plan" (Kamel, 24 Dec 2026: "so we can make sure they continue the story"). The last card, "How about me?", opens the plan.
 - "Set up my plan" pill at the top right for everyone. The plan (setup, key numbers, week, year, every day) is a full panel that grows out of the pill (clip-path) and shrinks back; #plan in the URL, Escape or × closes. Begin my plan → Today.
 - Plan begun: Today · Journal tabs only. The story stays one tap away from the panel ("Read the story", #story).
 - Until 80 or 90 (21 Dec; Kamel first chose 70/80, then asked for 80/90 with age and years left shown): birth year only (`by` in the plan, synced), 80 or 90 chip (`to`, default 80; Psalm 90:10 shown), on the story's last card and in the plan panel. Years left × ot / nt a year (`F.lifetime`); past that age it shows the next 10 years.
