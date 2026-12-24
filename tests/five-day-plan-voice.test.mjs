@@ -178,6 +178,16 @@ test("similar points together with what they mean for me: every point once, no w
   const r = (await n.run(n.h, "POST", "kamel", { transcript: "God prepares. I trust." })).body; assert.deepEqual([r.title, r.groups], ["God prepares first", [{ saw: [0], me: [0] }]]);
 });
 
+test("topics: only from the plan's list, two to four, in both languages; limits hold; my own words are kept", async () => {
+  let answer = ["trust", "timing", "made up", "trust", "~mine", "prayer", "voice", "rest"]; const w = world(b => (assert.match(b.messages[0].content, /timing: God's timing/), answer)), go = (body, who = "kamel") => w.run(w.h, "POST", who, { tags: body });
+  assert.deepEqual((await go({ lines: ["ربنا مش مستعجل"] })).body, { tags: ["trust", "timing", "prayer", "voice"] });
+  answer = []; assert.deepEqual((await go({ lines: ["x"] })).body, { tags: [] }); answer = { a: 1 }; assert.equal((await go({ lines: ["x"] })).status, 502);
+  for (const bad of [{}, { lines: [] }, { lines: [1] }]) assert.equal((await go(bad)).status, 400);
+  answer = ["trust"]; for (let n = 0; n < 6; n++) assert.equal((await go({ lines: ["x"] }, "guest")).status, 200); assert.equal((await go({ lines: ["x"] }, "guest")).status, 429);
+  assert.ok(Object.entries(F.TOPICS).length > 40 && Object.values(F.TOPICS).every(([en, ar]) => /^[A-Z]/.test(en) && /^[\u0600-\u06ff ]+$/.test(ar) && !F.formalAr(ar)));
+  assert.deepEqual(F.cleanTags(["trust", "~بيتي", "toString", "~", "~ x", "~" + "a".repeat(31), 4, "trust"]), ["trust", "~بيتي"]); assert.equal(F.cleanTags(undefined), null); assert.equal(F.cleanTags(Object.keys(F.TOPICS)).length, F.TAG_MAX);
+});
+
 test("notes are made in the language I used, also when Arabic is full of English words; the other language never costs me my notes", async () => {
   assert.equal(F.langOf("محتاج slow down وأعمل implementation consistently"), "ar"); assert.equal(F.langOf("God said ليكن نور and there was light in the dark"), "en"); assert.equal(F.langOf("Don't rush"), "en");
   const EN = { title: "t", saw: ["God prepares everything first."], me: [] }, AR = { title: "ت", saw: ["ربنا بيجهز everything الأول."], me: [] }, said = "ربنا بيجهز everything first، وأنا محتاج architecture";
