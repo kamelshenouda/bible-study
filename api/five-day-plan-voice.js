@@ -6,6 +6,9 @@
 //   POST {translate: {lines, to: "ar" | "en"}} → {lines}  (the same lines in the other language)
 //   POST {egyptian: {lines}} → {lines}      (Arabic lines in simple Egyptian, the meaning unchanged)
 //   POST {group: {saw, me, title}} → {title, groups}   (which points belong to one idea, as places in the two lists, and a clear title)
+//   Any POST but {note} may carry `job`, 24 hex characters made by the page. The answer is then also kept for 20 minutes:
+//   GET ?job=…         → {job: {status, body} | {running: true} | null}
+//   Phones need it: Safari gives up on a request after 60 quiet seconds, and drops it when the screen locks.
 //   POST {note}        → {id}                  (keeps what was made)
 //   DELETE ?id=… or ?all=1 → 204
 // Open to everyone who signs in. The Google accounts in REFLECTION_EMAILS (comma separated) are Kamel's own: their
@@ -23,7 +26,11 @@ const ID_RE = /^[a-f0-9]{24}$/;
 export function makeHandler(fetchImpl = fetch, env = process.env, rand = () => randomBytes(12)) {
   return async function handler(req, res) {
     res.setHeader("Cache-Control", "no-store");
-    const send = (status, obj) => { res.statusCode = status; if (obj === undefined) return res.end(); res.setHeader("Content-Type", "application/json"); res.end(JSON.stringify(obj)); };
+    let job = "";
+    const send = async (status, obj) => {
+      if (job) await redis(["SET", job, JSON.stringify({ status, body: obj }), "EX", 1200], fetchImpl).catch(() => {});
+      res.statusCode = status; if (obj === undefined) return res.end(); res.setHeader("Content-Type", "application/json"); res.end(JSON.stringify(obj));
+    };
     try {
       if (!["GET", "POST", "DELETE"].includes(req.method)) { res.setHeader("Allow", "GET, POST, DELETE"); return send(405, { error: "method not allowed" }); }
       const who = await verifyPerson(req, fetchImpl);
@@ -51,6 +58,11 @@ export function makeHandler(fetchImpl = fetch, env = process.env, rand = () => r
         if (await count([today.slice(0, 7), step].join(":"), 40) > PER_MONTH) throw Object.assign(new Error("monthly limit"), { status: 402 });
       };
 
+      const jobKey = id => "five-day-plan-job:" + who.sub + ":" + id;
+      if (req.method === "GET" && q.job !== undefined) {
+        const raw = ID_RE.test(String(q.job)) ? await redis(["GET", jobKey(q.job)], fetchImpl) : null;
+        return send(200, { job: raw ? JSON.parse(raw) : null });
+      }
       if (req.method === "GET") {
         const ids = [...new Set(String(q.ids || "").split(","))].filter(i => ID_RE.test(i)).slice(0, 40), notes = {};
         if (ids.length) ((await redis(["MGET", ...ids.map(key)], fetchImpl)) || []).forEach((raw, k) => { try { if (raw) notes[ids[k]] = JSON.parse(raw); } catch (e) {} });
@@ -69,6 +81,8 @@ export function makeHandler(fetchImpl = fetch, env = process.env, rand = () => r
       }
       const token = req.headers["x-vercel-oidc-token"];
       if (!token) return send(503, { error: "AI Gateway sign-in is not available" });
+      // "running" ends by itself once the function can no longer be alive (maxDuration).
+      if (typeof body.job === "string" && ID_RE.test(body.job)) { await redis(["SET", jobKey(body.job), JSON.stringify({ running: true }), "EX", 330], fetchImpl); job = jobKey(body.job); }
       if (typeof audio === "string") {
         if (audio.length > MAX_AUDIO) return send(413, { error: "too long" });
         if (!audio || !/^[A-Za-z0-9+/]+={0,2}$/.test(audio)) return send(400, { error: "bad audio" });
@@ -91,6 +105,8 @@ export function makeHandler(fetchImpl = fetch, env = process.env, rand = () => r
       }
       return send(400, { error: "send audio, a transcript or a note" });
     } catch (e) {
+      // What went wrong, never anyone's words: without this a failure can't be explained afterwards.
+      if (req.method === "POST") console.error("five-day-plan-voice", e.status || 500, e.message);
       // A gateway "payment required" is about the site's credit, never the person's sign-in.
       return send(e.status || 500, { error: e.status ? e.message : "server error" });
     }
