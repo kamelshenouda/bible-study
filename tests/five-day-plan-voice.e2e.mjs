@@ -62,18 +62,24 @@ try {
   if (kind === "background") { // the phone drops the connection, the page is closed, there is no internet: the notes still come by themselves
     const made = w => asked.filter(b => b.messages[0].content.startsWith(w)).length, DONE = CARD + " .study .principle", api = "**/api/five-day-plan-voice*";
     const clean = () => { db.set("five-day-plan:guest", plan()); const s = sets.get("five-day-plan-notes:guest"); if (s) s.clear(); for (const k of [...db.keys()]) if (k.startsWith("five-day-plan-use:")) db.delete(k); };
-    const start = async z => { await z.waitForSelector(MIC); await z.click("#todayNote"); await z.keyboard.type(SAID); await z.click(MAKE); }, once = async (z, n0, m) => { await z.waitForSelector(DONE, { ...att, timeout: 40000 }); expect(!(await z.$(RETRY)) && made("You turn") === n0[0] + 1 && made("You write") === n0[1] + 1, m + ": " + [made("You turn") - n0[0], made("You write") - n0[1]]); await z.waitForTimeout(400); expect(!(await z.$("#refl .vmsg")), "nothing left to do"); };
+    const start = async z => { await z.waitForSelector(MIC); await z.click("#todayNote"); await z.keyboard.type(SAID); await z.click(MAKE); }, once = async (z, n0, m) => { await z.waitForSelector(DONE, { ...att, timeout: 40000 }); expect(!(await z.$(RETRY)) && made("You turn") === n0[0] + 1 && made("You write") === n0[1] + 1, m + ": " + [made("You turn") - n0[0], made("You write") - n0[1]]); await z.waitForTimeout(400); expect(!(await z.$("#refl :is(.vmsg,.vpage)")), "nothing left to do"); };
     const count = () => [made("You turn"), made("You write")];
     clean(); let z = await open("guest"), n0 = count(), cut = 0; slow = 900;
     await z.route(api, async r => { if (r.request().method() !== "POST" || !r.request().postData().includes('"make"')) return r.continue(); cut++; r.fetch().catch(() => {}); await new Promise(ok => setTimeout(ok, 200)); r.abort("connectionreset"); });
     await start(z); await once(z, n0, "connection dropped: picked up, nothing made twice"); expect(cut === 1, "asked once: " + cut); await z.context().close(); step("a dropped connection: the page picks up the finished notes");
 
-    clean(); z = await open("guest"); n0 = count(); await start(z); await z.waitForSelector(CARD + " .vspin"); await z.waitForTimeout(500); await z.route("**/away", r => r.fulfill({ contentType: "text/html", body: "away" })); await z.goto(base + "away"); await new Promise(ok => setTimeout(ok, 5000));
+    clean(); z = await open("guest"); n0 = count(); await start(z); await z.waitForSelector(CARD + " .vpage"); await z.waitForTimeout(500); await z.route("**/away", r => r.fulfill({ contentType: "text/html", body: "away" })); await z.goto(base + "away"); await new Promise(ok => setTimeout(ok, 5000));
     expect(made("You write") === n0[1] + 1, "the server went on without the page"); await z.goto(base); await once(z, n0, "page closed: done when I come back"); await z.context().close(); slow = 0; step("the page closed halfway: the server finishes, and the notes are there on coming back");
 
     clean(); z = await open("guest"); n0 = count(); await z.waitForSelector(MIC); await z.waitForTimeout(500); await z.route("**/api/**", r => r.abort()); await start(z);
-    await z.waitForFunction(() => /by itself|لوحد/.test((document.querySelector("#refl .vmsg") || {}).textContent), null, { timeout: 25000 }); expect(!(await z.$(RETRY)) && !(await z.$(".vmsg.bad")) && made("You turn") === n0[0], "no internet: said calmly, no button"); await shot(z, "7-waiting");
+    await z.waitForFunction(() => /by itself|لوحد/.test((document.querySelector("#refl .rcard > .vx") || {}).textContent), null, { timeout: 25000 }); expect(!(await z.$(RETRY)) && !(await z.$(".vmsg.bad")) && made("You turn") === n0[0], "no internet: said calmly, no button"); await shot(z, "7-waiting");
     await z.unroute("**/api/**"); await z.evaluate(() => dispatchEvent(new Event("online"))); await once(z, n0, "back online: made at once"); step("no internet: it goes on by itself when it is back");
+
+    // While it works: the parts being written, then the open reflection with the Study Notes being written, then a card that opens them.
+    await z.context().close(); clean(); z = await open("guest"); n0 = count(); slow = 1500; await start(z); await z.waitForSelector(CARD + " .vpage"); expect((await z.$$(".vpage span")).length === 4, "the parts being written"); await shot(z, "8-making");
+    await z.waitForSelector(CARD + " .vwrite .vpage", { timeout: 20000 }); expect(await z.isVisible(CARD + " .prefl .vnote") && await z.isVisible(CARD + " .vtop"), "I can read my reflection meanwhile"); await shot(z, "8-writing");
+    const y0 = await z.$eval(CARD + " .prefl", e => e.getBoundingClientRect().top); await z.waitForSelector(".vready", { timeout: 20000 }); slow = 0; expect(Math.abs(await z.$eval(CARD + " .prefl", e => e.getBoundingClientRect().top) - y0) < 30, "my place doesn't jump"); await shot(z, "8-ready");
+    await z.click("[data-a=vOpen]"); expect(await z.isVisible(DONE) && !(await z.$(".vready")), "it opens them"); await once(z, n0, "once"); step("while it works: the page writes itself, my reflection to read, then the Study Notes card");
 
     // A note left without Study Notes (from before this) gets them by itself.
     const id = noteDay("guest")[1].sn, key = [...db.keys()].find(k => k.startsWith("five-day-plan-note:guest") && k.endsWith(id)), old = JSON.parse(db.get(key)); old.study = null; await z.context().close(); db.set(key, JSON.stringify(old));
@@ -100,7 +106,7 @@ try {
   await p.click("#todayNote"); await p.keyboard.type(SAID); await p.waitForSelector(MAKE);
   // The AI fails, more than once: it is tried again by itself, and nothing asks for a tap.
   failShape = 2; failStudy = 3; await p.click(MAKE); await p.waitForSelector(CARD + " .prefl .vnote", { timeout: 20000 });
-  expect(!(await p.$("#todayNote")) && await p.isVisible(CARD) && await p.isVisible(CARD + " .vspin") && !(await p.$(RETRY)), "the reflection is a note, not a box, while its Study Notes are made");
+  expect(!(await p.$("#todayNote")) && await p.isVisible(CARD) && await p.isVisible(CARD + " .vpage") && !(await p.$(RETRY)), "the reflection is a note, not a box, while its Study Notes are made");
   expect((await p.textContent(CARD + " .ch b")) === REFL.title && !(await p.$(CARD + " .study")), "the reflection shows and is saved before the Study Notes"); 
   const first = noteDay("kamel"); expect(first && first[1].o === true && first[1].note.includes(SAID.slice(0, 10)), "saved with the day, half tick kept: " + JSON.stringify(first));
   await p.waitForSelector(CARD + " .study .principle", { ...att, timeout: 40000 }); expect(!failShape && !failStudy, "every failure happened"); const t1 = await p.textContent(CARD);

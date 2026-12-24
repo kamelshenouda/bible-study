@@ -3,14 +3,16 @@
   // saved note per day: state.days[i].sn is its id. Open to everyone; making notes asks for sign-in first.
   const VT = {
     en: { rec: "Record", stop: "Stop", file: "Voice memo", make: "Make my notes", again: "Make the notes again", edit: "Edit", done: "Done", rm: "Remove", rm2: "Tap again to remove", add: "Add another reflection", nth: n => `Reflection ${n}`, fresh: "New reflection", openAll: "Open all points", closeAll: "Close all points", size: "Text size", smaller: "Smaller text", bigger: "Bigger text", toAr: "Translate to Arabic", toEn: "Translate to English", orig: "View original", trans: "View translation", trNote: "Translated by AI. My own words are kept.", trBusy: "Translating…", retry: "Try again", study: "Write Study Notes",
-      hint: "Speak or write, in Arabic, English or both. When I stop recording, my notes start by themselves.", ai: "To make notes, my words go to an AI service that does not train on them.", priv: "Privacy", recOn: "Listening. Tap Stop to finish.", prep: "Preparing my recording…", hear: "Writing down what I said…", shape: "Making my notes and checking them against my words. I can close this page…", studying: "Writing my Study Notes, then checking them. A few minutes. I can close this page…",
+      hint: "Speak or write, in Arabic, English or both. When I stop recording, my notes start by themselves.", ai: "To make notes, my words go to an AI service that does not train on them.", priv: "Privacy", recOn: "Listening. Tap Stop to finish.", prep: "Preparing my recording…", hear: "Writing down what I said…", shape: "Gathering my words into clear points. I can also close the page.", studying: "Writing my Study Notes, then checking them. A few minutes. I can close this page…",
       raw: "My own words", refl: "My reflections", notes: "Study Notes", unchecked: "The second check didn't run this time, so it needs one careful read.", foot: "Study Notes open up my ideas, so not every word here is mine. Weigh them against Scripture.", added: "Words here that weren't in mine:", changed: "I changed my words after these notes were made.", day: n => `Open Day ${n}`,
       eMic: "The microphone is blocked. Allow it in the browser settings, or use a voice memo.", eNone: "No speech was heard in that recording.", eLong: "That recording is longer than 10 minutes. Please try a shorter one.", eRead: "This audio file couldn't be opened.", ePay: "This month's free AI credit has run out. My words are saved, so I can make the notes later.", eBusy: "Many people are making notes right now. My words are saved. Try again in a minute.", eLimit: "That's today's limit for making notes. My words are saved, so I can go on tomorrow.", eFull: "This day's box is full, so the end of the recording didn't fit.", eNet: "That didn't go through. My words are still here.", eStudy: "The Study Notes didn't come through. My reflection is saved.",
+      sReady: "My reflections are ready. I can read them while my Study Notes are being written.", sWrite: "Writing my Study Notes", sTime: "A few minutes. I can also close the page.", nDone: "My Study Notes are ready", nDone2: "I can finish reading first.", nOpen: "Open my Study Notes", parts: ["Kingdom Principle", "What the passage says", "In my life", "A question to think about"],
       wait: "This is taking longer than usual. It goes on by itself, now or when I come back.", off: "I'm offline. My words are saved, and my notes go on by themselves when I'm back online.", wHear: "The connection is slow. Still trying by itself. Keep this page open…", wPay: "This month's free AI credit has run out. My words are saved, and the notes will be made by themselves when it's back.", wLimit: "That's today's limit for making notes. My words are saved, and the notes will be made by themselves tomorrow." },
     ar: { rec: "سجّل", stop: "وقّف", file: "تسجيل من عندي", make: "اعمل ملاحظاتي", again: "اعمل الملاحظات تاني", edit: "عدّل", done: "تمام", rm: "امسح", rm2: "دوس تاني علشان تمسح", add: "ضيف تأمل تاني", nth: n => `تأمل ${n}`, fresh: "تأمل جديد", openAll: "افتح كل النقط", closeAll: "اقفل كل النقط", size: "حجم الخط", smaller: "صغّر الخط", bigger: "كبّر الخط", toAr: "ترجم للعربي", toEn: "ترجم للإنجليزي", orig: "شوف الأصل", trans: "شوف الترجمة", trNote: "ترجمة بالذكاء الاصطناعي. كلامي الأصلي محفوظ.", trBusy: "بنترجم…", retry: "جرّب تاني", study: "اكتب الـ Study Notes",
-      hint: "اتكلم أو اكتب، بالعربي أو الإنجليزي أو الاتنين. لما أوقّف التسجيل، ملاحظاتي بتبدأ لوحدها.", ai: "علشان الملاحظات تتعمل، كلامي بيروح لخدمة ذكاء اصطناعي مش بتتدرب عليه.", priv: "الخصوصية", recOn: "التسجيل شغال. دوس وقّف علشان تخلّص.", prep: "بنجهّز التسجيل…", hear: "بنكتب اللي قلته…", shape: "بنرتّب ملاحظاتي ونراجعها على كلامي. ممكن أقفل الصفحة…", studying: "بنكتب الـ Study Notes ونراجعها. كام دقيقة، وممكن أقفل الصفحة…",
+      hint: "اتكلم أو اكتب، بالعربي أو الإنجليزي أو الاتنين. لما أوقّف التسجيل، ملاحظاتي بتبدأ لوحدها.", ai: "علشان الملاحظات تتعمل، كلامي بيروح لخدمة ذكاء اصطناعي مش بتتدرب عليه.", priv: "الخصوصية", recOn: "التسجيل شغال. دوس وقّف علشان تخلّص.", prep: "بنجهّز التسجيل…", hear: "بنكتب اللي قلته…", shape: "بنجمّع كلامي في نقط واضحة. وممكن أقفل الصفحة كمان.", studying: "بنكتب الـ Study Notes ونراجعها. كام دقيقة، وممكن أقفل الصفحة…",
       raw: "كلامي زي ما هو", refl: "تأملاتي", notes: "Study Notes", unchecked: "المراجعة التانية ما اشتغلتش المرة دي، فمحتاج يتقرا مرة بتركيز.", foot: "الـ Study Notes بتوسّع أفكاري، فمش كل كلمة هنا كلامي. راجعها على الكتاب المقدس.", added: "كلمات هنا ماكانتش في كلامي:", changed: "غيّرت كلامي بعد ما الملاحظات دي اتعملت.", day: n => `افتح يوم ${n}`,
       eMic: "المايك مقفول. اسمح بيه من إعدادات المتصفح، أو استخدم تسجيل من عندي.", eNone: "مفيش كلام مسموع في التسجيل ده.", eLong: "التسجيل أطول من 10 دقايق. جرّب واحد أقصر.", eRead: "ملف الصوت ده ما اتفتحش.", ePay: "الرصيد المجاني للشهر ده خلص. كلامي محفوظ، وأقدر أعمل الملاحظات بعدين.", eBusy: "ناس كتير بتعمل ملاحظات دلوقتي. كلامي محفوظ. جرّب تاني بعد دقيقة.", eLimit: "وصلت لحد النهارده في عمل الملاحظات. كلامي محفوظ، وأقدر أكمّل بكرة.", eFull: "مربع اليوم ده اتملى، فآخر التسجيل ما دخلش.", eNet: "ما وصلش. كلامي لسه هنا.", eStudy: "الـ Study Notes ما وصلتش. تأملي محفوظ.",
+      sReady: "تأملاتي جاهزة. أقدر أقراها لحد ما الـ Study Notes تتكتب.", sWrite: "بنكتب الـ Study Notes", sTime: "كام دقيقة، وممكن أقفل الصفحة كمان.", nDone: "الـ Study Notes جاهزة", nDone2: "أقدر أكمّل قراية الأول.", nOpen: "افتح الـ Study Notes", parts: ["مبدأ الملكوت", "النص بيقول إيه", "تطبيقه على حياتي", "سؤال أفكر فيه"],
       wait: "واخدة وقت أكتر من العادي. بتكمّل لوحدها، دلوقتي أو لما أرجع.", off: "مافيش إنترنت. كلامي محفوظ، والملاحظات هتكمّل لوحدها لما النت يرجع.", wHear: "النت بطيء. بنجرّب تاني لوحدنا. أسيب الصفحة مفتوحة…", wPay: "الرصيد المجاني للشهر ده خلص. كلامي محفوظ، والملاحظات هتتعمل لوحدها لما يرجع.", wLimit: "وصلت لحد النهارده في عمل الملاحظات. كلامي محفوظ، والملاحظات هتتعمل لوحدها بكرة." } };
   // Labels inside the notes follow the language of the reflection, not the page's.
   const NL = { en: { sawIn: "What I saw in", saw: "What I saw", me: "For me", principle: "Kingdom Principle", apply: "In my life:", connect: n => `Connected to Day ${n}`, live: "Lord, help me live this out", question: "A question to think about" },
@@ -128,7 +130,7 @@
   }
   // A finished reflection as a closed note: its title, then everything inside. `at` says where it is shown: t (Today) or j (Journal).
   // Its inside is drawn only when it opens, so a long Journal stays quick.
-  const cardBody = (k, at) => partsHtml(k, at + k) + (at === "t" && !vBusy(k) ? `<div class="ctools"><button type="button" class="ghost" data-edit="${k}">${esc(vt().edit)}</button><button type="button" class="ghost" data-rm="${k}">${esc(rmArm === k ? vt().rm2 : vt().rm)}</button></div>` : "");
+  const cardBody = (k, at) => (at === "t" ? vTop(k) : "") + partsHtml(k, at + k) + (at === "t" && !vBusy(k) ? `<div class="ctools"><button type="button" class="ghost" data-edit="${k}">${esc(vt().edit)}</button><button type="button" class="ghost" data-rm="${k}">${esc(rmArm === k ? vt().rm2 : vt().rm)}</button></div>` : "");
   function cardHtml(k, at) {
     const n = nOf(k), x = vt(), plain = F.mdPlain(noteNow(k)).trim().replace(/\s+/g, " "), title = (n && n.title) || plain.slice(0, 160) || x.fresh, id = at + k, open = folds.has(id) ? folds.get(id) : at === "j" && !!jq.trim();
     const head = `<span class="ch"><b class="${n && n.title ? "" : "pl"}">${esc(title)}</b>${n ? `<span class="small">${esc([n.passage, n.study ? x.notes : ""].filter(Boolean).join(" · "))}</span>` : ""}</span>`;
@@ -137,7 +139,7 @@
   const readHtml = i => refs(i).map((k, _, a) => { const n = nOf(k); return `<section class="rone">${n && n.title ? `<h3 class="rtt" dir="${dirOf(n.title)}">${esc(n.title)}</h3>` : ""}${partsHtml(k, "r" + k, true)}${a.length > 1 ? `<div class="ctools"><button type="button" class="ghost" data-edit="${k}">${esc(vt().edit)}</button></div>` : ""}</section>`; }).join("");
   const listHtml = i => refs(i).map(k => cardHtml(k, "j")).join("");
   document.addEventListener("click", e => {
-    const s = e.target.closest("[data-fold] > summary"); if (s) { const d = s.parentNode, b = d.querySelector(".fb"); folds.set(d.dataset.fold, !d.open);
+    const s = e.target.closest("[data-fold] > summary"); if (s) { const d = s.parentNode, b = d.querySelector(".fb"); folds.set(d.dataset.fold, !d.open); if (!d.open && /^t\d+\|study$/.test(d.dataset.fold) && vFresh.delete(parseInt(d.dataset.fold.slice(1)))) setTimeout(() => document.querySelectorAll(".vready,.vtop.done").forEach(e => e.remove()));
       if (!d.open && d.classList.contains("card") && !b.firstChild) { const c = d.parentNode; b.innerHTML = cardBody(+c.dataset.k, c.dataset.at); } return; }
     const all = e.target.closest("[data-all]"); if (all) { const ps = [...all.closest(".study").querySelectorAll(".pt")], open = ps.some(d => !d.open); ps.forEach(d => { d.open = open; folds.set(d.dataset.fold, open); }); all.textContent = open ? vt().closeAll : vt().openAll; }
   });
@@ -260,10 +262,32 @@
   const vnPrint = i => { const n = vnOf(i); return n ? reflHtml(n, true) + (n.study ? `<p class="r sn">STUDY NOTES</p>` + studyHtml(n.study, true) : "") : ""; };
   const VPRINT = ".vnote h3{font-size:18px;margin:14px 0 6px}.vnote h4{font-size:13px;margin:10px 0 2px;color:#666}.vnote h5{font-size:15px;margin:14px 0 2px}.vnote p{margin:4px 0}.vnote ul{margin:4px 0;padding-inline-start:22px}.vref{color:#0978be;font-size:13px}.principle{border-inline-start:3px solid #2EA8F5;padding-inline-start:12px;margin:8px 0}.sn{margin-top:18px}.idea+.idea{margin-top:12px;padding-top:10px;border-top:1px solid #ddd}.forme{border-inline-start:2px solid #2EA8F5;padding-inline-start:12px;margin:6px 0}";
 
+  // ---------- while the notes are being made ----------
+  // Kamel (24 Dec 2026) asked for something beautiful and useful to look at, and picked "V3, Written page": the parts of
+  // the Study Notes are written one after the other; as soon as his reflection is made it opens, to read meanwhile.
+  // It shows which step is running, never a made-up percentage. A redraw goes on where it was (--t: seconds since it began).
+  const vSince = new Map(), vFresh = new Set();
+  const vPage = (ms, n) => `<div class="vpage" style="--t:-${ms / 1000}s" aria-hidden="true">${(n ? vt().parts.slice(0, n) : [""]).map((h, k) => `<div style="--i:${k}">${h ? `<span>${esc(h)}</span>` : ""}<u></u>${n === 2 ? "" : `<u style="width:${84 - k * 9}%"></u>`}</div>`).join("")}</div>`;
+  const vMaking = i => { const j = vJobs.get(i), p = pend()[i]; return j && !j.err && !j.idle && p ? p.study || p.noted ? "study" : "shape" : ""; };
+  function vWait(i, card) {
+    const x = vt(), j = vJobs.get(i), st = card ? vMaking(i) : j && ["prep", "hear", "wHear"].includes(j.st) ? "hear" : "";
+    if (!st) { vSince.delete(i); return card && vFresh.has(i) && (vnOf(i) || {}).study ? `<div class="vready"><div><b>${esc(x.nDone)}</b><p class="small">${esc(x.nDone2)}</p><button type="button" class="solid vbtn" data-a="vOpen" data-i="${i}">${esc(x.nOpen)}</button></div></div>` : ""; }
+    if ((vSince.get(i) || {}).st !== st) vSince.set(i, { st, t: Date.now() });
+    const ms = Date.now() - vSince.get(i).t, line = t => `<p class="vtop" role="status"><i aria-hidden="true"></i><span>${esc(t)}</span></p>`;
+    return st === "study" ? `<div class="vwrite"><b>${esc(x.sWrite)}</b><p class="small" role="status">${esc(j.st === "wait" ? x.wait : x.sTime)}</p>${vPage(ms, 2)}</div>` : vPage(ms, st === "shape" ? 4 : 0) + line(x[j.st]);
+  }
+  // Above the reflection in the open card: what I can do meanwhile, then that the rest has come. Same place, so nothing jumps.
+  const vTop = k => vMaking(k) === "study" ? `<p class="vtop"><i aria-hidden="true"></i><span>${esc(vt().sReady)}</span></p>` : vFresh.has(k) && (vnOf(k) || {}).study ? `<p class="vtop done"><i aria-hidden="true"></i><span>${esc(vt().nDone)}</span></p>` : "";
+  function vOpen(k) {
+    vFresh.delete(k); folds.set("t" + k, true); folds.set("t" + k + "|study", true); renderCards();
+    const e = document.querySelector(`#refl .rcard[data-k="${k}"] .pstudy`); if (e) e.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth" });
+  }
+
   // ---------- the controls under the writing box ----------
   const vBusy = k => { const j = vJobs.get(k); return !!(j && !j.err && !j.idle) || !!(vRec && vRec.i === k); };
   // In the writing box: record, voice memo, make the notes. Under a finished card: only what is running or still to do.
   function voiceBar(i, card) {
+    const wait = vWait(i, card); if (wait) return wait;
     const x = vt(), j = vJobs.get(i), on = vRec && vRec.i === i, idle = !!(j && j.idle), busy = !!(j && !j.err && !idle), n = vnOf(i), raw = rawOf(i), stale = !!(n && raw && n.src !== vHash(raw));
     const msg = on ? x.recOn : j ? x[j.err || j.st] : stale ? x.changed : n || raw ? "" : x.hint;
     const b = (id, cls, inner, dis) => `<button type="button" class="${cls} vbtn" data-a="${id}" data-i="${i}"${dis ? " disabled" : ""}>${inner}</button>`;
@@ -399,7 +423,7 @@
   function vNudge() { const a = pend(); for (const k in a) if (!a[k].hold) a[k].at = 0; store.set(VPK, a); [...naps].forEach(f => f()); vWork(); }
   addEventListener("online", vNudge); addEventListener("pageshow", vNudge);
   document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") vNudge(); });
-  function vQueue(i, study, id) { pendSet(i); pendSet(i, { job: id || jobId(), src: vHash(rawOf(i)), study, at: 0, n: 0, seen: 0 }); job(i, { st: study ? "studying" : "shape" }); [...naps].forEach(f => f()); vWork(); }
+  function vQueue(i, study, id) { vFresh.delete(i); pendSet(i); pendSet(i, { job: id || jobId(), src: vHash(rawOf(i)), study, at: 0, n: 0, seen: 0 }); job(i, { st: study ? "studying" : "shape" }); [...naps].forEach(f => f()); vWork(); }
   // After signing in: go on with what was left, and make Study Notes that never came (also begun on another device).
   function vResume() {
     for (const k of allRefs()) { const n = vnOf(k); if (!n || n.study || !rawOf(k) || pend()[k] || vJobs.has(k) || k in drafts) continue; const src = vHash(rawOf(k)), same = n.src === src; // words changed since: the reflection too
@@ -448,7 +472,7 @@
       }
       try {
         if (rec.note && !p.noted) { if (!await vnSave(i, { ...rec.note, src: p.src, study: null, making: p.job }, gen)) return; p.noted = true; pendSet(i, { noted: true }); folds.set("t" + i, true); job(i, { st: "studying" }); vnShow(i); }
-        if (rec.study) { const n = vnOf(i); if (!n) return drop(); if (!await vnSave(i, { ...n, study: rec.study, tr: null, making: "" }, gen)) return; pendSet(i); job(i); vnShow(i); return; }
+        if (rec.study) { const n = vnOf(i); if (!n) return drop(); if (!await vnSave(i, { ...n, study: rec.study, tr: null, making: "" }, gen)) return; pendSet(i); vFresh.add(i); job(i); vnShow(i); return; }
       } catch (e) { return failed(e.say, e.status); } // made but not saved yet: the server still has it
       if (rec.over) { pendSet(i); return job(i, { err: p.study || p.noted ? "eStudy" : "eNet", study: !!(p.study || p.noted) }); }
       if (!rec.running) { pendSet(i, { seen: rec.tries }); return failed(rec.err === 402 ? "ePay" : rec.why === "daily limit" ? "eLimit" : ""); }
@@ -466,6 +490,6 @@
   document.addEventListener("click", e => {
     const g = e.target.closest("[data-goday]"); if (g) { const r = $("reader"); if (r.open) r.close(); selDay = +g.dataset.goday; stripMove = "center"; go("today"); window.scrollTo({ top: 0 }); return; }
     const b = e.target.closest(".vbtn"); if (!b) return; const i = +b.dataset.i, a = document.activeElement; if (isNote(a)) a.blur();
-    ({ vMic: vStart, vStop, vMake, vStudy: k => vStudy(k), vRetry, vDone })[b.dataset.a](i);
+    ({ vMic: vStart, vStop, vMake, vStudy: k => vStudy(k), vRetry, vDone, vOpen })[b.dataset.a](i);
   });
   document.addEventListener("change", e => { if (e.target.id !== "vFile" || !e.target.files.length) return; const f = e.target.files[0], i = +e.target.dataset.i; e.target.value = ""; vTake(i, f); });
