@@ -40,13 +40,13 @@
   const rawOf = i => F.mdPlain(noteOf(i)).trim();
   const vHash = s => { let h = 5381; for (const c of s) h = (h * 33 ^ c.codePointAt(0)) >>> 0; return h.toString(36) + "-" + s.length; };
 
-  const vApi = (method, q, body) => fetch("/api/five-day-plan-voice" + (q ? "?" + new URLSearchParams(q) : ""), {
+  const vApi = (method, q, body, sent = token) => fetch("/api/five-day-plan-voice" + (q ? "?" + new URLSearchParams(q) : ""), {
     method, headers: { Authorization: "Bearer " + token, ...(body ? { "Content-Type": "application/json" } : {}) }, body: body ? JSON.stringify(body) : undefined,
   }).then(async r => {
     if (r.status === 204) return null;
     const j = await r.json().catch(() => ({}));
     if (r.ok) return j;
-    if (r.status === 401) { token = null; syncMsg = "syncAgain"; renderSync(); }
+    if (r.status === 401) { signedOutHere(sent); renderSync(); }
     throw Object.assign(new Error(j.error || "HTTP " + r.status), { status: r.status, say: r.status === 402 ? "ePay" : j.error === "daily limit" ? "eLimit" : r.status === 429 ? "eBusy" : r.status === 422 ? "eNone" : r.status === 413 ? "eLong" : "eNet" });
   });
   // Notes made on another device: fetched once, kept on this one.

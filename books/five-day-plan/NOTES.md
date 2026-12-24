@@ -3,6 +3,7 @@
 - 260 reading days: 52 weeks × Sunday–Thursday. OT 929 chapters spread evenly; NT 260 chapters read 1, 2 or 4 times (k chapters a day).
 - Saved on the device (localStorage `five-day-plan-v1`): `{start, nt, st, days: {i: {done, note, t}}}`.
 - Sync: Google sign-in, API `api/five-day-plan.js`, Redis key `five-day-plan:<sub>`. Merge: newer settings win (`st`); each day keeps its latest change (`t`), so unticks and deleted notes aren't undone by another device.
+- Staying signed in (Kamel, 24 Dec 2026): `api/five-day-plan-session.js` swaps Google's one-hour token for a session on that device, 180 days from the last visit. The secret is an HttpOnly cookie sent only to `/api`; Redis keeps its hash (`five-day-plan-session:<hash>`) with the account ID and an owner flag, no name or email. A second cookie, `fdp-me`, lets the page show the name, email and photo. Requests must also say `Authorization: Bearer session`, so a cookie alone never counts. Sign out ends that device's session. If the session can't start, Google's token still works for its hour.
 - Ported from the claude.ai artifact "Five-Day Bible Plan". Progress saved inside that artifact can't move here automatically (different storage).
 
 ## Today: the simple tracker (Dec 2026, from Kamel's YouVersion screenshots)

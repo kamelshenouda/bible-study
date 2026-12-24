@@ -203,11 +203,11 @@
 
   // ---------- sync (Google sign-in + /api/five-day-plan) ----------
   let token = null, who = "", whoName = "", whoFull = "", whoPic = "", syncMsg = GOOGLE_CLIENT_ID ? "syncOut" : "syncOff", queue = Promise.resolve(), pushTimer = null;
-  const api = (method, body) => fetch("/api/five-day-plan", {
+  const api = (method, body, sent = token) => fetch("/api/five-day-plan", {
     method, headers: { Authorization: "Bearer " + token, ...(body ? { "Content-Type": "application/json" } : {}) },
     body: body ? JSON.stringify(body) : undefined,
   }).then(r => {
-    if (r.status === 401) { token = null; syncMsg = "syncAgain"; throw new Error("signed out"); }
+    if (r.status === 401) { signedOutHere(sent); throw new Error("signed out"); }
     if (!r.ok) throw new Error("HTTP " + r.status);
     return r.status === 204 ? null : r.json();
   });
@@ -233,11 +233,36 @@
       changed || relook ? scheduleRender() : renderSync();
     } catch (e) { if (syncMsg !== "syncAgain") syncMsg = "syncErr"; renderSync(); }
   }
+  // Staying signed in on this device: api/five-day-plan-session.js swaps Google's one-hour token for a session kept in a
+  // cookie this page can't read. A second cookie, "fdp-me", says who is signed in. token = "session" means: use the cookie.
+  const ME = "fdp-me", SESSION = "/api/five-day-plan-session";
+  const readMe = () => { try { const c = document.cookie.split("; ").find(x => x.startsWith(ME + "=")); return c ? JSON.parse(decodeURIComponent(c.slice(ME.length + 1))) : null; } catch (e) { return null; } };
+  const forgetMe = () => { document.cookie = ME + "=; Path=/five-day-plan; Max-Age=0; Secure; SameSite=Strict"; };
+  const session = (method, bearer, body) => fetch(SESSION, { method, keepalive: true, headers: { Authorization: "Bearer " + bearer, ...(body ? { "Content-Type": "application/json" } : {}) }, body: body ? JSON.stringify(body) : undefined });
+  // The server no longer knows this sign-in: ask Google again, quietly if it can.
+  function signedOutHere(sent) {
+    if (sent !== token) return; // an older sign-in ran out; the newer one still holds
+    token = null; syncMsg = "syncAgain"; forgetMe();
+    if (sent === "session" && window.google && google.accounts) google.accounts.id.prompt();
+  }
+  function startSession() {
+    const g = token;
+    session("POST", g).then(r => {
+      if (r.status !== 204) return; // Google's token still works for the next hour
+      if (token === g) token = "session"; else if (!token) { session("DELETE", "session").catch(() => {}); forgetMe(); } // signed out meanwhile
+    }).catch(() => {});
+  }
+  function resumeSession() {
+    const me = GOOGLE_CLIENT_ID && readMe(); if (!me) return;
+    token = "session"; who = me.email || ""; whoName = me.given || me.name || ""; whoFull = me.name || whoName; whoPic = me.pic || "";
+    pull(); if (Date.now() - me.t > 7 * 864e5) session("PUT", "session", me).catch(() => {});
+  }
   function onCredential(resp) {
+    if (token) return; // already signed in
     token = resp.credential;
     if (!pending) { view = "today"; planOpen = false; history.replaceState(null, "", location.pathname); } // signing in lands on Today
     try { const c = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(token.split(".")[1].replace(/-/g, "+").replace(/_/g, "/")), ch => ch.charCodeAt(0)))); who = c.email || ""; whoName = c.given_name || c.name || ""; whoFull = c.name || whoName; whoPic = c.picture || ""; } catch (e) { who = whoName = whoFull = whoPic = ""; }
-    pull();
+    startSession(); pull();
   }
   function startGoogle() {
     if (!GOOGLE_CLIENT_ID) return;
@@ -245,7 +270,7 @@
     s.src = "https://accounts.google.com/gsi/client"; s.async = true;
     s.onload = () => {
       google.accounts.id.initialize({ client_id: GOOGLE_CLIENT_ID, callback: onCredential, auto_select: true, use_fedcm_for_prompt: true });
-      google.accounts.id.prompt();
+      if (!token) google.accounts.id.prompt();
       renderSync();
     };
     document.head.appendChild(s);
@@ -1215,7 +1240,8 @@
   }
   $("signout").onclick = () => {
     vGen++; vStop(); vJobs.clear();
-    token = null; who = whoName = whoFull = whoPic = ""; syncMsg = "syncOut";
+    if (token === "session") session("DELETE", "session").catch(() => {});
+    forgetMe(); token = null; who = whoName = whoFull = whoPic = ""; syncMsg = "syncOut";
     try { google.accounts.id.disableAutoSelect(); } catch (e) {}
     looksAllowed(false); if ($("lkSheet").open) $("lkSheet").close();
     renderSync(); render();
@@ -1225,5 +1251,5 @@
   render();
   // The Journal's address (#journal) is also the id of its list, so the browser would jump past the title.
   if (location.hash === "#journal") addEventListener("load", () => requestAnimationFrame(() => window.scrollTo(0, 0)));
-  startGoogle();
+  resumeSession(); startGoogle();
 })();
