@@ -192,10 +192,10 @@
     keys.forEach((k, n) => {
       const o = lookItem(k), m = ymName(ym(o.d)), pics = refs(o.i)[0] === k || !refs(o.i).length ? phOf(o.i).length : 0, day = shortDay(o.i);
       if (m !== mon) { if (L !== 3 && !(L === 2 && free) && (mon || L !== 1)) h += `<h3 class="mon">${esc(m)}</h3>`; mon = m; }
-      const pic = pics ? `<span class="phs jph">${phOf(o.i).slice(0, 3).map(id => `<span class="ph"><img data-pid="${id}" alt=""></span>`).join("")}</span>` : "", ttl = `dir="auto" class="kt${o.own ? " own" : ""}${lng(L === 1 && o.line || o.title)}"`;
-      h += L === 1 ? `<button type="button" class="kq${n ? "" : " first"}" data-rk="${k}"><span class="kl">${esc(day)} <span class="num">${o.d.getDate()}</span> · <bdi>${esc(o.where)}</bdi></span><b ${ttl}>${esc(o.line || o.title)}</b>${o.line ? `<span class="ks" dir="auto">${esc(o.title)}</span>` : ""}${pic}</button>`
-        : L === 2 ? `<button type="button" class="ke" data-rk="${k}"><span class="kd"><small>${esc(day)}</small><b class="num">${o.d.getDate()}</b></span><span class="kx"><span class="kl" dir="auto">${esc(o.where)}</span><b ${ttl}>${esc(o.title)}</b>${o.line ? `<span class="ks" dir="auto">${esc(o.line)}</span>` : ""}${pic}</span></button>`
-        : `<button type="button" class="kr" data-rk="${k}"><span class="kl" dir="auto">${esc(o.where)}</span><b ${ttl}>${esc(o.title)}</b><span class="ks">${esc(day + " " + fmt(o.d, { day: "numeric", month: "long" }))}</span>${pic}</button>`;
+      const pic = pics ? `<span class="phs jph">${phOf(o.i).slice(0, 3).map(id => `<span class="ph"><img data-pid="${id}" alt=""></span>`).join("")}</span>` : "", ttl = `dir="${dirOf(L === 1 && o.line || o.title)}" class="kt${o.own ? " own" : ""}${lng(L === 1 && o.line || o.title)}"`;
+      h += L === 1 ? `<button type="button" class="kq${n ? "" : " first"}" data-rk="${k}"><span class="kl">${esc(day)} <span class="num">${o.d.getDate()}</span> · <bdi>${esc(o.where)}</bdi></span><b ${ttl}>${esc(o.line || o.title)}</b>${o.line ? `<span class="ks" dir="${dirOf(o.title)}">${esc(o.title)}</span>` : ""}${pic}</button>`
+        : L === 2 ? `<button type="button" class="ke" data-rk="${k}"><span class="kd"><small>${esc(day)}</small><b class="num">${o.d.getDate()}</b></span><span class="kx"><span class="kl" dir="${dirOf(o.where)}">${esc(o.where)}</span><b ${ttl}>${esc(o.title)}</b>${o.line ? `<span class="ks" dir="${dirOf(o.line)}">${esc(o.line)}</span>` : ""}${pic}</span></button>`
+        : `<button type="button" class="kr" data-rk="${k}"><span class="kl" dir="${dirOf(o.where)}">${esc(o.where)}</span><b ${ttl}>${esc(o.title)}</b><span class="ks">${esc(day + " " + fmt(o.d, { day: "numeric", month: "long" }))}</span>${pic}</button>`;
     });
     if (L === 2 && free) { const older = Math.max(...ms.filter(m => m < jMonth)); if (older > 0) h += `<button type="button" class="ghost kolder" data-jm="${older}">${esc(ymName(older))}</button>`; }
     const sh = $("kShelf"), keep = sh ? sh.scrollLeft : 0; $("journal").innerHTML = h;
@@ -218,14 +218,14 @@
     rIds = rIds.filter(k => full.includes(k)); if (!rIds.length) { d.close(); return; }
     rAt = rIds.includes(cur) ? rIds.indexOf(cur) : Math.min(rAt, rIds.length - 1);
     const k = rIds[rAt], i = dayOf(k), n = nOf(k), o = lookItem(k), raw = noteOf(k).trim(), has = refs(i).includes(k), v = vnOf(k), tr = v ? v.tr : trRaw(k), trName = tr && trOn(k) ? vt().orig : tr ? vt().trans : trLang(k) === "ar" ? vt().toEn : vt().toAr;
-    const day = `${esc(dayMonth(o.d))} · ${esc(tx.dayRow(i + 1))}`, h1 = n && n.title ? `<h2 dir="auto" class="${lng(n.title)}">${esc(n.title)}</h2>` : "", pics = phOf(i).length ? `<div class="phs rph">${thumbs(i, false)}</div>` : "";
-    const bar = trBar(k), busy = trJobs.has(k), lab = l => `<span class="label">${esc(l)}</span>`, mine = raw && n ? fold("l" + k + "|raw", false, "part vraw", lab(vt().raw), rawHtml(k)) : "", notes = n && n.study ? studyPart(n, "l" + k) : "";
+    const day = `${esc(dayMonth(o.d))} · ${esc(tx.dayRow(i + 1))}`, h1 = n && n.title ? `<h2 dir="${dirOf(n.title)}" class="${lng(n.title)}">${esc(n.title)}</h2>` : "", pics = phOf(i).length ? `<div class="phs rph">${thumbs(i, false)}</div>` : "";
+    const bar = trBar(k), busy = trJobs.has(k), lab = l => `<span class="label">${esc(l)}</span>`, refl = n ? reflPart(n) + ownWords(k, "l" + k) : "", notes = n && n.study ? studyPart(n, "l" + k) : "";
     let body = n ? "" : raw ? rawHtml(k) : "";
-    if (n && L === 1) body = mine + reflPart(n) + (notes ? fold("l" + k + "|study", false, "part pstudy", lab(vt().notes), notes) : "");
-    if (n && L === 2) body = mine + `<section class="part prefl">${lab(vt().refl)}${reflPart(n)}</section>` + (notes ? fold("l" + k + "|study", false, "part pstudy", `<span class="kpv">${lab(vt().notes)}<span class="kp1" ${vDir(n.study.lang)}>${esc(n.study.principle)}</span></span>`, notes) : "");
+    if (n && L === 1) body = refl + (notes ? fold("l" + k + "|study", false, "part pstudy", lab(vt().notes), notes) : "");
+    if (n && L === 2) body = `<section class="part prefl">${lab(vt().refl)}${refl}</section>` + (notes ? fold("l" + k + "|study", false, "part pstudy", `<span class="kpv">${lab(vt().notes)}<span class="kp1" ${vDir(n.study.lang)}>${esc(n.study.principle)}</span></span>`, notes) : "");
     if (n && L === 3) { // one part at a time, the Study Notes first
-      const segs = [raw && ["raw", vt().raw], ["refl", vt().refl], notes && ["study", vt().notes]].filter(Boolean), at = segs.some(s => s[0] === lkSeg) ? lkSeg : "refl";
-      body = `<div class="lks kseg" role="group">${segs.map(([s, l]) => `<button type="button" data-kseg="${s}" aria-pressed="${s === at}">${esc(l)}</button>`).join("")}</div>${at === "raw" ? rawHtml(k) : at === "study" ? notes : reflPart(n)}`;
+      const segs = [["refl", vt().refl], notes && ["study", vt().notes]].filter(Boolean), at = segs.some(s => s[0] === lkSeg) ? lkSeg : "refl";
+      body = `<div class="lks kseg" role="group">${segs.map(([s, l]) => `<button type="button" data-kseg="${s}" aria-pressed="${s === at}">${esc(l)}</button>`).join("")}</div>${at === "study" ? notes : refl}`;
     }
     d.setAttribute("aria-label", tx.vJournal);
     const nav = `<div class="rnav"><button type="button" id="rPrev"${rAt >= rIds.length - 1 ? " disabled" : ""}>${fwdIc(false)}<span>${esc(tx.rEarlier)}</span></button><span class="small num" role="status" aria-label="${esc(tx.rOf(rAt + 1, rIds.length))}">${rAt + 1} / ${rIds.length}</span><button type="button" id="rNext"${rAt <= 0 ? " disabled" : ""}><span>${esc(tx.rLater)}</span>${fwdIc(true)}</button></div>`;

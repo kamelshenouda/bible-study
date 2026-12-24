@@ -69,6 +69,9 @@
     if (!ar || !v.text) return A(ar, ' class="vref"', `${esc(ar ? v.ar : v.en)} ${nums}`);
     return `<details class="verse"><summary class="vref">${esc(v.ar)} ${nums}</summary><p>«${esc(v.text)}» ${A(true, "", "AVD")} · ${A(false, "", "NLT")}</p></details>`;
   }
+  // Which way a text reads is decided by the text itself, not by its first word or by the page's language: Arabic with
+  // some English words in it is still right to left. Text without letters follows the page.
+  const dirOf = s => { const n = r => (String(s).match(r) || []).length, a = n(/[\u0600-\u06ff]/g), e = n(/[a-z]/gi); return a || e ? (a * 2 >= e ? "rtl" : "ltr") : lang === "ar" ? "rtl" : "ltr"; };
   const vDir = l => `lang="${l}" dir="${l === "ar" ? "rtl" : "ltr"}"`;
   function reflHtml(n, print, bare) {
     const ar = n.lang === "ar", L = NL[n.lang], sec = (h, items, vs, cls) => items.length ? `<h4 class="${cls}">${esc(h)}</h4><ul>${items.map((s, k) => `<li>${esc(s)}${vs && vs[k] ? verseHtml(vs[k], ar, print) : ""}</li>`).join("")}</ul>` : "";
@@ -88,15 +91,16 @@
   // ---------- things that open and close ----------
   // What someone opened or closed is remembered until the page is left, so redrawing never moves it.
   const folds = new Map(), CHEV = '<svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
-  const fold = (id, open, cls, head, body) => `<details class="fold ${cls}" data-fold="${esc(id)}"${(folds.has(id) ? folds.get(id) : open) ? " open" : ""}><summary>${head}${CHEV}</summary><div class="fb">${body}</div></details>`;
-  const rawHtml = k => { return `<div class="rtext md" dir="auto">${F.mdToHtml(vnOf(k) ? noteOf(k) : noteNow(k))}</div>`; };
+  const fold = (id, open, cls, head, body, dir) => `<details class="fold ${cls}" data-fold="${esc(id)}"${(folds.has(id) ? folds.get(id) : open) ? " open" : ""}><summary${dir ? ` dir="${dir}"` : ""}>${head}${CHEV}</summary><div class="fb">${body}</div></details>`;
+  const rawHtml = k => { const s = vnOf(k) ? noteOf(k) : noteNow(k); return `<div class="rtext md" dir="${dirOf(s)}">${F.mdToHtml(s)}</div>`; };
   const reflPart = n => `${reflHtml(n, false, true)}${n.added.length || !n.checked ? `<p class="small vfoot">${esc([n.checked ? "" : vt().unchecked, n.added.length ? vt().added + " " + n.added.join(lang === "ar" ? "، " : ", ") : ""].filter(Boolean).join(" "))}</p>` : ""}`;
   const studyPart = (n, fid) => `${studyHtml(n.study, false, fid + "|study")}<p class="small vfoot">${esc(vt().foot + (n.study.checked ? "" : " " + vt().unchecked))}</p>`;
-  // One reflection's parts, each opening by itself: own words, the reflection, the Study Notes. Without notes, just the words.
+  // The words as they were said or typed: one closed line at the foot of the reflection made from them (Kamel, 24 Dec 2026).
+  const ownWords = (k, fid) => noteOf(k).trim() ? fold(fid + "|raw", false, "vraw", `<span class="small">${esc(vt().raw)}</span>`, rawHtml(k)) : "";
+  // One reflection's parts, each opening by itself: the reflection, then the Study Notes. Without notes, just the words.
   function partsHtml(k, fid, studyOpen) {
     const n = nOf(k), x = vt(), raw = noteOf(k).trim(), lab = h => `<span class="label">${esc(h)}</span>`; if (!n) return raw ? trBar(k) + rawHtml(k) : "";
-    return trBar(k) + (raw ? fold(fid + "|raw", false, "part vraw", lab(x.raw), rawHtml(k)) : "")
-      + fold(fid + "|refl", true, "part prefl", lab(x.refl), reflPart(n))
+    return trBar(k) + fold(fid + "|refl", true, "part prefl", lab(x.refl), reflPart(n) + ownWords(k, fid))
       + (n.study ? fold(fid + "|study", !!studyOpen, "part pstudy", lab(x.notes), studyPart(n, fid)) : "");
   }
   // A finished reflection as a closed note: its title, then everything inside. `at` says where it is shown: t (Today) or j (Journal).
@@ -104,10 +108,10 @@
   const cardBody = (k, at) => partsHtml(k, at + k) + (at === "t" && !vBusy(k) ? `<div class="ctools"><button type="button" class="ghost" data-edit="${k}">${esc(vt().edit)}</button><button type="button" class="ghost" data-rm="${k}">${esc(rmArm === k ? vt().rm2 : vt().rm)}</button></div>` : "");
   function cardHtml(k, at) {
     const n = nOf(k), x = vt(), plain = F.mdPlain(noteNow(k)).trim().replace(/\s+/g, " "), title = (n && n.title) || plain.slice(0, 160) || x.fresh, id = at + k, open = folds.has(id) ? folds.get(id) : at === "j" && !!jq.trim();
-    const head = `<span class="ch"><b dir="auto" class="${n && n.title ? "" : "pl"}">${esc(title)}</b>${n ? `<span class="small" dir="auto">${esc([n.passage, n.study ? x.notes : ""].filter(Boolean).join(" · "))}</span>` : ""}</span>`;
-    return `<div class="rcard" data-k="${k}" data-at="${at}">${fold(id, open, "card", head, open ? cardBody(k, at) : "")}${at === "t" && GOOGLE_CLIENT_ID ? `<div class="vx" data-i="${k}">${voiceBar(k, true)}</div>` : ""}</div>`;
+    const head = `<span class="ch"><b class="${n && n.title ? "" : "pl"}">${esc(title)}</b>${n ? `<span class="small">${esc([n.passage, n.study ? x.notes : ""].filter(Boolean).join(" · "))}</span>` : ""}</span>`;
+    return `<div class="rcard" data-k="${k}" data-at="${at}">${fold(id, open, "card", head, open ? cardBody(k, at) : "", n ? (n.lang === "ar" ? "rtl" : "ltr") : dirOf(title))}${at === "t" && GOOGLE_CLIENT_ID ? `<div class="vx" data-i="${k}">${voiceBar(k, true)}</div>` : ""}</div>`;
   }
-  const readHtml = i => refs(i).map((k, _, a) => { const n = nOf(k); return `<section class="rone">${n && n.title ? `<h3 class="rtt" dir="auto">${esc(n.title)}</h3>` : ""}${partsHtml(k, "r" + k, true)}${a.length > 1 ? `<div class="ctools"><button type="button" class="ghost" data-edit="${k}">${esc(vt().edit)}</button></div>` : ""}</section>`; }).join("");
+  const readHtml = i => refs(i).map((k, _, a) => { const n = nOf(k); return `<section class="rone">${n && n.title ? `<h3 class="rtt" dir="${dirOf(n.title)}">${esc(n.title)}</h3>` : ""}${partsHtml(k, "r" + k, true)}${a.length > 1 ? `<div class="ctools"><button type="button" class="ghost" data-edit="${k}">${esc(vt().edit)}</button></div>` : ""}</section>`; }).join("");
   const listHtml = i => refs(i).map(k => cardHtml(k, "j")).join("");
   document.addEventListener("click", e => {
     const s = e.target.closest("[data-fold] > summary"); if (s) { const d = s.parentNode, b = d.querySelector(".fb"); folds.set(d.dataset.fold, !d.open);

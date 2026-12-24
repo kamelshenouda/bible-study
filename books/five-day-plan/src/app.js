@@ -586,7 +586,7 @@
   const editor = (i, id) => { const tx = t(), n = noteOf(i);
     return `<div class="rt" role="toolbar" aria-label="${esc(tx.fmtBar)}" data-for="${id}">${[["bold", "<b>B</b>", tx.fmtB], ["italic", "<i>I</i>", tx.fmtI], ["insertUnorderedList", RT_UL, tx.fmtUl], ["insertOrderedList", RT_OL, tx.fmtOl], ["quote", RT_Q, tx.fmtQ]]
       .map(([c, ic, l]) => `<button type="button" class="rtb" data-cmd="${c}" aria-label="${esc(l)}" title="${esc(l)}">${ic}</button>`).join("")}</div>
-      <div class="rich" id="${id}" data-i="${i}" contenteditable="true" role="textbox" aria-multiline="true" aria-label="${esc(tx.placeholder)}" data-ph="${esc(tx.placeholder)}" dir="auto">${n.trim() ? F.mdToHtml(n) : ""}</div>`; };
+      <div class="rich" id="${id}" data-i="${i}" contenteditable="true" role="textbox" aria-multiline="true" aria-label="${esc(tx.placeholder)}" data-ph="${esc(tx.placeholder)}" dir="${dirOf(n)}">${n.trim() ? F.mdToHtml(n) : ""}</div>`; };
   const RT_UL = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/><path d="M9 6h11M9 12h11M9 18h11"/></svg>`;
   const RT_OL = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M10 6h10M10 12h10M10 18h10"/><path d="M4 4v4M3 14h2l-2 3h2" stroke-width="1.6"/></svg>`;
   const RT_Q = `<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 7h4v4c0 3-1.5 5-4 6l-.6-1.2C8 15 8.6 13.8 8.7 12H7zm8 0h4v4c0 3-1.5 5-4 6l-.6-1.2c1.6-.8 2.2-2 2.3-3.8H15z"/></svg>`;
@@ -844,7 +844,7 @@
         const i = w * 5 + d, dn = isDone(i), note = refs(i).map(noteOf).join("\n"), lbl = dayName(i) + " " + fmtShort(dateOf(i));
         h += `<div class="day${dn ? " done" : ""}${i === todayIdx ? " now" : ""}" id="row-${i}"><input type="checkbox" class="chk" id="d-${i}" data-i="${i}"${dn ? " checked" : ""} aria-label="${esc(lbl)}">
           <label class="dt" for="d-${i}"><b>${dayName(i)}</b>${fmtShort(dateOf(i))}</label>
-          <div class="ps"><span class="pt"><span class="tag">${tx.otTag}</span>${esc(otP(i))}</span><span class="pt"><span class="tag">${tx.ntTag}</span>${esc(ntP(i))}</span>${note ? `<span class="prev" dir="auto">${esc(F.mdPlain(note))}</span>` : ""}</div>
+          <div class="ps"><span class="pt"><span class="tag">${tx.otTag}</span>${esc(otP(i))}</span><span class="pt"><span class="tag">${tx.ntTag}</span>${esc(ntP(i))}</span>${note ? `<span class="prev" dir="${dirOf(F.mdPlain(note))}">${esc(F.mdPlain(note))}</span>` : ""}</div>
 </div>`;
       }
       h += `</div>`;
@@ -935,7 +935,7 @@
     if (!w) { toast(tx.exPopup); return; }
     w.document.write(`<!DOCTYPE html><meta charset="utf-8"><title>${esc(tx.exTitle)}</title><p style="font:16px system-ui;padding:24px">${esc(tx.exBusy)}</p>`);
     const pics = {}; for (const i of ids) for (const id of phOf(i)) pics[id] = await getPhoto(id).catch(() => null);
-    const ar = lang === "ar", body = ids.map(i => `<section class="e"><h2>${esc(fmtLong(dateOf(i)))} <span>· ${esc(tx.dayRow(i + 1))}</span></h2><p class="r">${esc(otP(i))} · ${esc(ntP(i))}</p>${refs(i).map((k, n, a) => `${a.length > 1 ? `<p class="r sn">${esc(vt().nth(n + 1))}</p>` : ""}${noteOf(k).trim() ? `<div class="t" dir="auto">${F.mdToHtml(noteOf(k))}</div>` : ""}${vnPrint(k)}`).join("")}${phOf(i).filter(id => pics[id]).length ? `<div class="ph">${phOf(i).filter(id => pics[id]).map(id => `<img src="${pics[id]}" alt="">`).join("")}</div>` : ""}</section>`).join("");
+    const ar = lang === "ar", body = ids.map(i => `<section class="e"><h2>${esc(fmtLong(dateOf(i)))} <span>· ${esc(tx.dayRow(i + 1))}</span></h2><p class="r">${esc(otP(i))} · ${esc(ntP(i))}</p>${refs(i).map((k, n, a) => `${a.length > 1 ? `<p class="r sn">${esc(vt().nth(n + 1))}</p>` : ""}${noteOf(k).trim() ? `<div class="t" dir="${dirOf(noteOf(k))}">${F.mdToHtml(noteOf(k))}</div>` : ""}${vnPrint(k)}`).join("")}${phOf(i).filter(id => pics[id]).length ? `<div class="ph">${phOf(i).filter(id => pics[id]).map(id => `<img src="${pics[id]}" alt="">`).join("")}</div>` : ""}</section>`).join("");
     const range = ids.length ? `${fmtLong(dateOf(ids[0]))} – ${fmtLong(dateOf(ids[ids.length - 1]))}` : "";
     w.document.open();
     w.document.write(`<!DOCTYPE html><html lang="${lang}" dir="${ar ? "rtl" : "ltr"}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(tx.exTitle)} · ${fileDate()}</title>
@@ -1141,7 +1141,9 @@
   let jOpen = store.get("five-day-plan-journey") === true;
   function renderJourneyToggle() { const b = $("jBtn"); b.textContent = jOpen ? t().jHide : t().jShow; b.setAttribute("aria-expanded", jOpen); $("journey").hidden = !jOpen && !look(); }
   $("jBtn").onclick = () => { jOpen = !jOpen; store.set("five-day-plan-journey", jOpen); entering = jOpen; render(); };
-  $("jq").addEventListener("input", e => { jq = e.target.value; renderJournal(); });
+  $("jq").addEventListener("input", e => { jq = e.target.value; e.target.dir = dirOf(jq); renderJournal(); });
+  // The writing box turns to the side of the language being written.
+  document.addEventListener("input", e => { const b = e.target.closest && e.target.closest(".rich"); if (b) { const d = dirOf(b.textContent); if (b.dir !== d) b.dir = d; } });
   $("jChips").addEventListener("click", e => { const b = e.target.closest("[data-f]"); if (!b) return; jf = b.dataset.f; renderJournal(); const f = $("jChips").querySelector(`[data-f="${jf}"]`); if (f) f.focus(); });
   $("journal").addEventListener("click", e => { if (e.target.closest(".phv, a, .rcard")) return; const a = e.target.closest("[data-r]"); if (a) openReader(+a.dataset.r); });
   let rFrom = null;

@@ -66,6 +66,39 @@ try {
     await pick(p, 0); expect(await order(p) === before, "after all looks, the current design is still whole");
     expect(["0", "1", "2"].every(d => saved("owner").days[d].note === JSON.parse(plan).days[d].note), "no reflection changed"); await p.context().close(); step(name + ": switching back restores the current design and changes no words");
   }
+  // Each text starts from its own language's side, whatever language the page is in, even when it opens with a word of the other one.
+  for (const [lang, L] of ["en", "ar"].flatMap(l => [0, 1, 2, 3].map(n => [l, n]))) {
+    const c = await browser.newContext({ ...devices["iPhone 13"], defaultBrowserType: undefined, reducedMotion: "reduce" }); await c.route(/^https:/, r => r.abort());
+    const hash = s => { let h = 5381; for (const x of s) h = (h * 33 ^ x.codePointAt(0)) >>> 0; return h.toString(36) + "-" + s.length; };
+    const V = { code: "GEN", ch: 1, from: 1, to: 1, en: "Genesis", ar: "التكوين", text: "" };
+    const mk = (l, T, w) => ({ lang: l, title: T, passage: l === "ar" ? "تكوين 1" : "Genesis 1", saw: [w + " " + w], me: [w], verses: [V], src: hash(w), added: [], checked: true, study: { lang: l, checked: true, title: T, principle: w, question: w, sections: [{ heading: T, verse: V, observation: w, points: [w], apply: w }], live: [{ word: T, text: w }] } });
+    const AR = "Genesis بيقول إن ربنا مش مستعجل في البنا بتاعه وكان بيشتغل يوم بيوم", EN = "الله is never in a hurry when He builds, and He worked one day at a time", S = JSON.parse(plan);
+    S.start = F.iso(F.nextSunday(new Date())); S.days = { 0: { done: true, note: AR, sn: "a".repeat(24), t: 2, more: { 1: { note: EN, sn: "b".repeat(24) }, 2: { note: AR + " النهارده" } } } };
+    const p = await c.newPage(); p.setDefaultTimeout(9000); p.on("pageerror", e => errors.push(e.message));
+    await p.addInitScript(o => { for (const k in o) localStorage.setItem("five-day-plan-" + k, JSON.stringify(o[k])); }, { v1: S, looks: true, look: L, lang, ["sn-" + "a".repeat(24)]: mk("ar", "Genesis: ربنا مش مستعجل", AR), ["sn-" + "b".repeat(24)]: mk("en", "الله is never in a hurry", EN) });
+    // Every line of text: does it read and start from the side of its own language?
+    const sides = where => p.evaluate(w => { const bad = []; let seen = 0;
+      for (const e of document.querySelectorAll(w)) for (const x of e.querySelectorAll(".ch b,.ch .small,h2[dir],h3,h4,h5,li,p:not(.small),.kt,.ks,.rtext")) { if (!x.getClientRects().length || x.closest(".trbar,.vx")) continue;
+        const s = x.textContent, a = (s.match(/[\u0600-\u06ff]/g) || []).length, l = (s.match(/[a-z]/gi) || []).length; if (!a && !l || Math.min(a, l) * 3 > Math.max(a, l)) continue; seen++;
+        const r = document.createRange(); r.selectNodeContents(x); const q = r.getClientRects()[0], b = x.getBoundingClientRect(), cs = getComputedStyle(x), rtl = a > l;
+        const gap = rtl ? b.right - parseFloat(cs.paddingRight) - Math.max(...[...r.getClientRects()].filter(k => k.top < q.bottom).map(k => k.right)) : q.left - b.left - parseFloat(cs.paddingLeft);
+        if (cs.direction !== (rtl ? "rtl" : "ltr") || gap > 6) bad.push([x.tagName + "." + x.className, cs.direction, Math.round(gap), s.slice(0, 30)]); }
+      return { bad, seen }; }, where);
+    const check = async (where, name) => { const r = await sides(where); expect(r.seen > (where === "#journal" ? 3 : 6) && !r.bad.length, `${name}, page ${lang}, look ${L}: ` + JSON.stringify(r)); };
+    await p.goto(base); await p.waitForSelector("#today .rcard, #today h2");
+    // Safari gives a list item its list's own side (match-parent), and what is inside inherits it. Chromium doesn't, so copy that here.
+    await p.addStyleTag({ content: `.krail>li{text-align:${lang === "ar" ? "right" : "left"}}` });
+    const edge = await p.evaluate(() => [...document.querySelectorAll("#today .card .ch b")].map(b => { const s = b.closest("summary").getBoundingClientRect(), r = document.createRange(); r.selectNodeContents(b); const q = r.getBoundingClientRect(); return [getComputedStyle(b).direction, Math.round(s.right - q.right), Math.round(q.left - s.left)]; }));
+    expect(edge.length === 3 && edge.every(([d, r, l]) => (d === "rtl" ? r : l) < 24), `titles sit at their own edge, page ${lang}, look ${L}: ` + JSON.stringify(edge));
+    for (const s of await p.$$("#today .card > summary")) await s.click();
+    await p.evaluate(() => document.querySelectorAll("#today details").forEach(d => { d.open = true; })); await check("#today", "Today"); expect(await fits(p), "no sideways scroll");
+    await p.click('#tabbar [data-v="journal"]'); if (L) await check("#journal", "Journal");
+    await p.click(L ? '#journal [data-rk="0"]' : "#journal .eh"); await p.evaluate(() => document.querySelectorAll("#reader details").forEach(d => { d.open = true; })); await check("#reader", "reader");
+    if (L === 3) await p.click('[data-kseg="refl"]');
+    expect(await p.locator("#reader .vraw").count() >= 1 && await p.evaluate(() => [...document.querySelectorAll("#reader .vraw")].every(e => e.previousElementSibling.matches(".vnote,.vfoot"))), `own words at the foot of the reflection, page ${lang}, look ${L}`);
+    await c.close();
+  }
+  step("Arabic starts from the right and English from the left, in every look and both page languages; own words at the foot");
   // The story: every card's words fill most of a phone screen, without running over it.
   for (const lang of ["en", "ar"]) {
     const c = await browser.newContext({ ...devices["iPhone 13"], defaultBrowserType: undefined, reducedMotion: "reduce" }); await c.route(/^https:/, r => r.abort());
