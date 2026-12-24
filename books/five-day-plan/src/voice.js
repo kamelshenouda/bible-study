@@ -4,11 +4,11 @@
   const VT = {
     en: { rec: "Record", stop: "Stop", file: "Voice memo", make: "Make my notes", again: "Make the notes again", edit: "Edit", done: "Done", rm: "Remove", rm2: "Tap again to remove", add: "Add another reflection", nth: n => `Reflection ${n}`, fresh: "New reflection", openAll: "Open all points", closeAll: "Close all points", size: "Text size", smaller: "Smaller text", bigger: "Bigger text", toAr: "Translate to Arabic", toEn: "Translate to English", orig: "View original", trans: "View translation", trNote: "Translated by AI. My own words are kept.", trBusy: "Translating…", retry: "Try again", study: "Write Study Notes",
       hint: "Speak or write, in Arabic, English or both. When I stop recording, my notes start by themselves.", ai: "To make notes, my words go to an AI service that does not train on them.", priv: "Privacy", recOn: "Listening. Tap Stop to finish.", prep: "Preparing my recording…", hear: "Writing down what I said…", shape: "Making my notes and checking them against my words…", studying: "Writing my Study Notes, then checking them. A minute or two…",
-      raw: "My own words", refl: "My reflection", notes: "Study Notes", unchecked: "The second check didn't run this time, so it needs one careful read.", foot: "Study Notes open up my ideas, so not every word here is mine. Weigh them against Scripture.", added: "Words here that weren't in mine:", changed: "I changed my words after these notes were made.", day: n => `Open Day ${n}`,
+      raw: "My own words", refl: "My reflections", notes: "Study Notes", unchecked: "The second check didn't run this time, so it needs one careful read.", foot: "Study Notes open up my ideas, so not every word here is mine. Weigh them against Scripture.", added: "Words here that weren't in mine:", changed: "I changed my words after these notes were made.", day: n => `Open Day ${n}`,
       eMic: "The microphone is blocked. Allow it in the browser settings, or use a voice memo.", eNone: "No speech was heard in that recording.", eLong: "That recording is longer than 10 minutes. Please try a shorter one.", eRead: "This audio file couldn't be opened.", ePay: "This month's free AI credit has run out. My words are saved, so I can make the notes later.", eBusy: "Many people are making notes right now. My words are saved. Try again in a minute.", eLimit: "That's today's limit for making notes. My words are saved, so I can go on tomorrow.", eFull: "This day's box is full, so the end of the recording didn't fit.", eNet: "That didn't go through. My words are still here.", eStudy: "The Study Notes didn't come through. My reflection is saved." },
     ar: { rec: "سجّل", stop: "وقّف", file: "تسجيل من عندي", make: "اعمل ملاحظاتي", again: "اعمل الملاحظات تاني", edit: "عدّل", done: "تمام", rm: "امسح", rm2: "دوس تاني علشان تمسح", add: "ضيف تأمل تاني", nth: n => `تأمل ${n}`, fresh: "تأمل جديد", openAll: "افتح كل النقط", closeAll: "اقفل كل النقط", size: "حجم الخط", smaller: "صغّر الخط", bigger: "كبّر الخط", toAr: "ترجم للعربي", toEn: "ترجم للإنجليزي", orig: "شوف الأصل", trans: "شوف الترجمة", trNote: "ترجمة بالذكاء الاصطناعي. كلامي الأصلي محفوظ.", trBusy: "بنترجم…", retry: "جرّب تاني", study: "اكتب الـ Study Notes",
       hint: "اتكلم أو اكتب، بالعربي أو الإنجليزي أو الاتنين. لما أوقّف التسجيل، ملاحظاتي بتبدأ لوحدها.", ai: "علشان الملاحظات تتعمل، كلامي بيروح لخدمة ذكاء اصطناعي مش بتتدرب عليه.", priv: "الخصوصية", recOn: "التسجيل شغال. دوس وقّف علشان تخلّص.", prep: "بنجهّز التسجيل…", hear: "بنكتب اللي قلته…", shape: "بنرتّب ملاحظاتي ونراجعها على كلامي…", studying: "بنكتب الـ Study Notes ونراجعها. دقيقة أو اتنين…",
-      raw: "كلامي زي ما هو", refl: "تأملي", notes: "Study Notes", unchecked: "المراجعة التانية ما اشتغلتش المرة دي، فمحتاج يتقرا مرة بتركيز.", foot: "الـ Study Notes بتوسّع أفكاري، فمش كل كلمة هنا كلامي. راجعها على الكتاب المقدس.", added: "كلمات هنا ماكانتش في كلامي:", changed: "غيّرت كلامي بعد ما الملاحظات دي اتعملت.", day: n => `افتح يوم ${n}`,
+      raw: "كلامي زي ما هو", refl: "تأملاتي", notes: "Study Notes", unchecked: "المراجعة التانية ما اشتغلتش المرة دي، فمحتاج يتقرا مرة بتركيز.", foot: "الـ Study Notes بتوسّع أفكاري، فمش كل كلمة هنا كلامي. راجعها على الكتاب المقدس.", added: "كلمات هنا ماكانتش في كلامي:", changed: "غيّرت كلامي بعد ما الملاحظات دي اتعملت.", day: n => `افتح يوم ${n}`,
       eMic: "المايك مقفول. اسمح بيه من إعدادات المتصفح، أو استخدم تسجيل من عندي.", eNone: "مفيش كلام مسموع في التسجيل ده.", eLong: "التسجيل أطول من 10 دقايق. جرّب واحد أقصر.", eRead: "ملف الصوت ده ما اتفتحش.", ePay: "الرصيد المجاني للشهر ده خلص. كلامي محفوظ، وأقدر أعمل الملاحظات بعدين.", eBusy: "ناس كتير بتعمل ملاحظات دلوقتي. كلامي محفوظ. جرّب تاني بعد دقيقة.", eLimit: "وصلت لحد النهارده في عمل الملاحظات. كلامي محفوظ، وأقدر أكمّل بكرة.", eFull: "مربع اليوم ده اتملى، فآخر التسجيل ما دخلش.", eNet: "ما وصلش. كلامي لسه هنا.", eStudy: "الـ Study Notes ما وصلتش. تأملي محفوظ." } };
   // Labels inside the notes follow the language of the reflection, not the page's.
   const NL = { en: { sawIn: "What I saw in", saw: "What I saw", me: "For me", principle: "Kingdom Principle", apply: "In my life:", connect: n => `Connected to Day ${n}`, live: "Lord, help me live this out", question: "A question to think about" },
@@ -21,12 +21,14 @@
   const snOf = k => recOf(k).sn || "";
   const strs = x => (Array.isArray(x) ? x : []).filter(s => typeof s === "string" && s);
   // A saved note is only trusted to be text: anything of another shape is dropped here.
+  // Which points belong to one idea: places in the two lists, trusted only when every point is there exactly once.
+  const groupsOf = (g, saw, me) => { if (!Array.isArray(g)) return null; const all = k => g.flatMap(x => x && Array.isArray(x[k]) ? x[k] : [NaN]).sort((a, b) => a - b), ok = (l, n) => l.length === n && l.every((x, i) => x === i); return ok(all("saw"), saw.length) && ok(all("me"), me.length) ? g.map(x => ({ saw: x.saw, me: x.me })) : null; };
   function vnClean(n, deep) {
     if (!n || typeof n !== "object") return null;
     const S = x => typeof x === "string" ? x : "", ver = v => v && typeof v === "object" && /^[1-3]?[A-Z]{2,3}$/.test(v.code) && Number.isInteger(v.ch) ? { code: v.code, ch: v.ch, from: v.from | 0, to: v.to | 0, en: S(v.en), ar: S(v.ar), text: S(v.text) } : null;
-    const s = n.study && typeof n.study === "object" ? n.study : null, saw = strs(n.saw);
-    return { src: S(n.src), lang: n.lang === "ar" ? "ar" : "en", title: S(n.title), passage: S(n.passage), saw, me: strs(n.me), verses: saw.map((_, k) => ver((n.verses || [])[k])), added: strs(n.added), chapters: strs(n.chapters), checked: n.checked === true,
-      tr: !deep && n.tr ? vnClean({ ...n.tr, verses: n.verses }, true) : null, // the same note in the other language
+    const s = n.study && typeof n.study === "object" ? n.study : null, saw = strs(n.saw), me = strs(n.me);
+    return { src: S(n.src), lang: n.lang === "ar" ? "ar" : "en", title: S(n.title), passage: S(n.passage), saw, me, groups: groupsOf(n.groups, saw, me), verses: saw.map((_, k) => ver((n.verses || [])[k])), added: strs(n.added), chapters: strs(n.chapters), checked: n.checked === true,
+      tr: !deep && n.tr ? vnClean({ ...n.tr, verses: n.verses, groups: n.groups }, true) : null, // the same note in the other language
       study: s && S(s.principle) ? { lang: s.lang === "ar" ? "ar" : "en", title: S(s.title), principle: S(s.principle), question: S(s.question), checked: s.checked === true, eg: s.eg === true,
         sections: (Array.isArray(s.sections) ? s.sections : []).filter(Boolean).map(o => ({ heading: S(o.heading), verse: ver(o.verse), observation: S(o.observation), points: strs(o.points), apply: S(o.apply) })),
         live: (Array.isArray(s.live) ? s.live : []).filter(Boolean).map(o => ({ word: S(o.word), text: S(o.text) })), connect: s.connect && Number.isInteger(s.connect.day) && S(s.connect.text) ? { day: s.connect.day, text: s.connect.text } : null } : null };
@@ -74,8 +76,11 @@
   const dirOf = s => { const n = r => (String(s).match(r) || []).length, a = n(/[\u0600-\u06ff]/g), e = n(/[a-z]/gi); return a || e ? (a * 2 >= e ? "rtl" : "ltr") : lang === "ar" ? "rtl" : "ltr"; };
   const vDir = l => `lang="${l}" dir="${l === "ar" ? "rtl" : "ltr"}"`;
   function reflHtml(n, print, bare) {
-    const ar = n.lang === "ar", L = NL[n.lang], sec = (h, items, vs, cls) => items.length ? `<h4 class="${cls}">${esc(h)}</h4><ul>${items.map((s, k) => `<li>${esc(s)}${vs && vs[k] ? verseHtml(vs[k], ar, print) : ""}</li>`).join("")}</ul>` : "";
-    return `<div class="vnote" ${vDir(n.lang)}>${n.title && !bare ? `<h3>${esc(n.title)}</h3>` : ""}${sec(n.passage ? L.sawIn + " " + n.passage : L.saw, n.saw, n.verses, "")}${sec(L.me, n.me, null, "me")}</div>`;
+    const ar = n.lang === "ar", L = NL[n.lang], ul = (at, items, vs) => at.length ? `<ul>${at.map(k => `<li>${esc(items[k])}${vs && vs[k] ? verseHtml(vs[k], ar, print) : ""}</li>`).join("")}</ul>` : "";
+    // Each idea with what it means for me right under it. Without groups (nothing said about me, or not sorted yet): two lists.
+    const mine = at => at.length ? `<div class="forme"><h4 class="me">${esc(L.me)}</h4>${ul(at, n.me)}</div>` : "", all = l => l.map((_, k) => k);
+    const ideas = n.groups ? n.groups.map(g => `<div class="idea">${ul(g.saw, n.saw, n.verses)}${mine(g.me)}</div>`).join("") : ul(all(n.saw), n.saw, n.verses) + mine(all(n.me));
+    return `<div class="vnote" ${vDir(n.lang)}>${n.title && !bare ? `<h3>${esc(n.title)}</h3>` : ""}${n.saw.length ? `<h4>${esc(n.passage ? L.sawIn + " " + n.passage : L.saw)}</h4>` : ""}${ideas}</div>`;
   }
   function studyHtml(s, print, fid) {
     const ar = s.lang === "ar", L = NL[s.lang]; let c = 0;
@@ -125,7 +130,7 @@
   // A reflection without notes keeps its translation on this device, tied to the exact words it was made from.
   const TRK = "five-day-plan-tr", trAll = () => store.get(TRK) || {}, trRaw = k => trAll()[vHash(noteOf(k))] || "", trJobs = new Map();
   const noteNow = k => !vnOf(k) && trOn(k) && trRaw(k) || noteOf(k); // the words as shown: translated when they have no notes
-  const trLang = k => { const n = vnOf(k); if (n) return n.lang; const s = noteOf(k); return (s.match(/[\u0600-\u06ff]/g) || []).length >= (s.match(/[a-z]/gi) || []).length ? "ar" : "en"; };
+  const trLang = k => { const n = vnOf(k); if (n) return n.lang; return F.langOf(noteOf(k)); };
   const GLOBE = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z"/></svg>';
   function trBar(k) {
     if (!GOOGLE_CLIENT_ID || vBusy(k)) return "";
@@ -148,7 +153,7 @@
       if (n ? vnOf(k) !== n : noteOf(k) !== raw) { trJobs.delete(k); return trShow(k); }
       if (n) {
         slots.forEach(([o, f], q) => { o[f] = lines[q]; });
-        const { tr, verses, ...rest } = copy; rest.lang = to; rest.added = []; rest.checked = true; if (rest.study) { rest.study.lang = to; rest.study.checked = true; rest.study.eg = true; }
+        const { tr, verses, groups, ...rest } = copy; rest.lang = to; rest.added = []; rest.checked = true; if (rest.study) { rest.study.lang = to; rest.study.checked = true; rest.study.eg = true; }
         if (!await vnSave(k, { ...n, tr: rest }, gen)) return;
       } else store.set(TRK, { ...trAll(), [vHash(raw)]: lines.join("\n") });
       if (!auto) trPick.set(k, true); trJobs.delete(k);
@@ -173,14 +178,26 @@
       if (await vnSave(k, copy, gen)) trShow(k);
     } catch (e) { return e.say || "eNet"; }
   }
+  // A reflection from before its points were sorted into ideas gets that once too, with a clear title. No point changes a word.
+  const grId = k => "gr-" + snOf(k), grNeeds = k => { const n = vnOf(k); return !!(n && !n.groups && n.saw.length + n.me.length) && !vBusy(k) && !trJobs.has(k) && !(k in drafts) && edit.get(dayOf(k)) !== k && ((store.get(TRF) || {})[grId(k)] || 0) < 2; };
+  async function vGroup(k) {
+    const n = vnOf(k), gen = vGen;
+    try {
+      const { title, groups } = await vApi("POST", null, { group: { saw: n.saw, me: n.me, title: n.title } }); if (gen !== vGen || vnOf(k) !== n) return;
+      if (!groupsOf(groups, n.saw, n.me)) return "eNet";
+      let tr = n.tr; // a new title is new in the translation too
+      if (tr && title !== n.title) { const { lines } = await vApi("POST", null, { translate: { lines: [title], to: tr.lang } }); if (gen !== vGen || vnOf(k) !== n) return; tr = { ...tr, title: lines[0] }; }
+      if (await vnSave(k, { ...n, title, groups, tr }, gen)) trShow(k);
+    } catch (e) { return e.say || "eNet"; }
+  }
   const trSoon = (ms = 500) => { if (!trReady || trRun || trStop) return; clearTimeout(trWait); trWait = setTimeout(trAuto, ms); };
   async function trAuto() {
     if (trRun || trStop || !token) return; trRun = true; let wait = 0;
     while (token) {
       const k = allRefs().filter(trNeeds).sort((a, b) => b - a)[0];
       if (k === undefined) {
-        const g = egStop ? undefined : allRefs().filter(egNeeds).sort((a, b) => b - a)[0]; if (g === undefined) break;
-        const id = egId(g), err = await vEgyptian(g);
+        const g = egStop ? undefined : allRefs().filter(q => grNeeds(q) || egNeeds(q)).sort((a, b) => b - a)[0]; if (g === undefined) break;
+        const sort = grNeeds(g), id = (sort ? grId : egId)(g), err = await (sort ? vGroup : vEgyptian)(g);
         if (err === "eBusy" && trBusyN++ < 5) { wait = 60000; break; }
         if (err === "ePay" || err === "eLimit" || err === "eBusy") { egStop = true; break; }
         if (err) store.set(TRF, { ...store.get(TRF), [id]: ((store.get(TRF) || {})[id] || 0) + 1 });
@@ -204,8 +221,11 @@
   // Export: the same three parts, as Markdown or for the printed booklet.
   function vnMd(i) {
     const n = vnOf(i); if (!n) return []; const L = NL[n.lang], s = n.study, out = [], ref = (v, ar) => v ? ` (${ar ? v.ar : v.en} ${v.ch}${v.from ? ":" + v.from + (v.to > v.from ? "-" + v.to : "") : ""})` : "";
-    out.push(`### ${n.title || vt().refl}`, "", `**${n.passage ? L.sawIn + " " + n.passage : L.saw}**`, "", ...n.saw.map((x, k) => "- " + x + ref(n.verses[k], n.lang === "ar")), "");
-    if (n.me.length) out.push(`**${L.me}**`, "", ...n.me.map(x => "- " + x), "");
+    out.push(`### ${n.title || vt().refl}`, "", `**${n.passage ? L.sawIn + " " + n.passage : L.saw}**`, "");
+    for (const g of n.groups || [{ saw: n.saw.map((_, k) => k), me: n.me.map((_, k) => k) }]) {
+      if (g.saw.length) out.push(...g.saw.map(k => "- " + n.saw[k] + ref(n.verses[k], n.lang === "ar")), "");
+      if (g.me.length) out.push(`**${L.me}**`, "", ...g.me.map(k => "- " + n.me[k]), "");
+    }
     if (s) { const M = NL[s.lang], ar = s.lang === "ar"; out.push(`### Study Notes: ${s.title}`, "", `**${M.principle}**`, "", s.principle, "");
       s.sections.forEach((o, k) => out.push(`**${k + 1}. ${o.heading}**${ref(o.verse, ar)}`, "", ...(o.observation ? [o.observation, ""] : []), ...o.points.map(x => "- " + x), "", ...(o.apply ? [`**${M.apply}** ${o.apply}`, ""] : [])));
       if (s.connect) out.push(`**${M.connect(s.connect.day)}**`, "", s.connect.text, "");
@@ -214,7 +234,7 @@
     return out;
   }
   const vnPrint = i => { const n = vnOf(i); return n ? reflHtml(n, true) + (n.study ? `<p class="r sn">STUDY NOTES</p>` + studyHtml(n.study, true) : "") : ""; };
-  const VPRINT = ".vnote h3{font-size:18px;margin:14px 0 6px}.vnote h4{font-size:13px;margin:10px 0 2px;color:#666}.vnote h5{font-size:15px;margin:14px 0 2px}.vnote p{margin:4px 0}.vnote ul{margin:4px 0;padding-inline-start:22px}.vref{color:#0978be;font-size:13px}.principle{border-inline-start:3px solid #2EA8F5;padding-inline-start:12px;margin:8px 0}.sn{margin-top:18px}";
+  const VPRINT = ".vnote h3{font-size:18px;margin:14px 0 6px}.vnote h4{font-size:13px;margin:10px 0 2px;color:#666}.vnote h5{font-size:15px;margin:14px 0 2px}.vnote p{margin:4px 0}.vnote ul{margin:4px 0;padding-inline-start:22px}.vref{color:#0978be;font-size:13px}.principle{border-inline-start:3px solid #2EA8F5;padding-inline-start:12px;margin:8px 0}.sn{margin-top:18px}.idea+.idea{margin-top:12px;padding-top:10px;border-top:1px solid #ddd}.forme{border-inline-start:2px solid #2EA8F5;padding-inline-start:12px;margin:6px 0}";
 
   // ---------- the controls under the writing box ----------
   const vBusy = k => { const j = vJobs.get(k); return !!(j && !j.err) || !!(vRec && vRec.i === k); };

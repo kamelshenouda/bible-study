@@ -831,6 +831,8 @@ dialog.reader #lbox{z-index:10}
 .trbar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;padding-bottom:12px}.trbar .ghost{min-height:44px;letter-spacing:0;text-transform:none;font-size:14px}[lang="ar"] .trbar .ghost{font-size:15px}
 .trbar .ghost svg{margin-inline-end:8px;vertical-align:-3px}.trbar .bad{color:var(--down)}
 
+/* one idea: what I saw, then what it means for me, joined by a line at its side */
+.vnote .idea+.idea{margin-top:18px;padding-top:12px;border-top:1px solid var(--line)}.vnote .forme{margin-top:12px;border-inline-start:2px solid var(--accent);padding-inline-start:14px}.vnote .forme h4.me{margin:0!important}
 .fold.vraw{margin-top:16px;border-top:1px solid var(--line)}.vraw>.fb{padding-bottom:4px}
 /* A text's own direction also decides the side it starts from. Without this, Safari pins what sits inside a list item to the list's side. */
 :where([dir]:not(button)){text-align:start}

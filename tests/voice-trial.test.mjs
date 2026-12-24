@@ -10,7 +10,7 @@ const json = (o, status = 200) => ({ ok: status < 400, status, json: async () =>
 const PREVIEW = { VERCEL_ENV: "preview" };
 const chat = o => json({ choices: [{ finish_reason: "stop", message: { content: typeof o === "string" ? o : JSON.stringify(o) } }] });
 const NOTES = { title: "God is faithful", passage: "Genesis 1", saw: ["God is faithful."], me: ["I need to trust."] };
-const step = b => ({ "You turn": "shape", "You proo": "check", "You find": "verses", "You writ": "study", "You are ": "studyCheck" })[b.messages[0].content.slice(0, 8)];
+const step = b => ({ "You turn": "shape", "You proo": "check", "You find": "verses", "You writ": "study", "You are ": "studyCheck", "You sort": "sort" })[b.messages[0].content.slice(0, 8)];
 const gateway = replies => async (url, o) => chat(replies[step(JSON.parse(o.body))]);
 const never = () => { throw new Error("must not call the gateway"); };
 
@@ -27,10 +27,10 @@ test("every step asks for no training, and the second check fixes the notes", as
   const calls = [], said = "um Genesis one God is only faithful I need to trust";
   const h = makeHandler(async (url, o) => { const b = JSON.parse(o.body); calls.push([url, o.headers, b]);
     if (url.includes("transcription")) return json({ text: ` ${said} `, durationInSeconds: 3 });
-    return chat({ shape: { ...NOTES, chapters: ["GEN 1"] }, check: "```json\n" + JSON.stringify([{ find: "is faithful.", replace: "is only faithful." }]) + "\n```", verses: [] }[step(b)]); }, PREVIEW);
+    return chat({ shape: { ...NOTES, chapters: ["GEN 1"] }, check: "```json\n" + JSON.stringify([{ find: "is faithful.", replace: "is only faithful." }]) + "\n```", verses: [], sort: { title: NOTES.title, ideas: [{ saw: [1], me: [1] }] } }[step(b)]); }, PREVIEW);
   assert.deepEqual((await run(h, { audio: "AAAA" })).body, { transcript: said, seconds: 3 });
-  assert.deepEqual((await run(h, { transcript: said })).body, { ...NOTES, saw: ["God is only faithful."], checked: true, verses: [null], lang: "en", chapters: ["GEN 1"], added: [] });
-  assert.equal(calls.length, 4);
+  assert.deepEqual((await run(h, { transcript: said })).body, { ...NOTES, saw: ["God is only faithful."], groups: [{ saw: [0], me: [0] }], checked: true, verses: [null], lang: "en", chapters: ["GEN 1"], added: [] });
+  assert.equal(calls.length, 5);
   for (const [, headers, b] of calls) { assert.equal(headers.Authorization, "Bearer tok"); assert.deepEqual(b.providerOptions.gateway, { disallowPromptTraining: true }); }
   assert.ok(calls[0][2].providerOptions.azure.phraseList.phrases.includes("Genesis") && calls[0][2].providerOptions.azure.phraseList.phrases.includes("التكوين"));
 });

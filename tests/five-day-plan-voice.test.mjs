@@ -144,3 +144,23 @@ test("several reflections a day: cleaned, merged with the day, and safe from pag
   await put({ start, nt: 1, days: { 3: { note: "new", t: 9 } } }); assert.deepEqual([kept().note, kept().more[1].note], ["new", "b"]);
   await put({ start, nt: 1, days: { 3: { note: "new", t: 10 } }, v: 2 }); assert.equal(kept().more, undefined, "a page that knows them can remove them");
 });
+
+test("similar points together with what they mean for me: every point once, no word changed, and a short clear title", async () => {
+  const points = { saw: ["ربنا بيجهز.", "آدم اشتغل.", "ربنا جهز الجنة."], me: ["بأصلي أ-operate زيك.", "محتاج أثق."] }, was = "أنا بأصلي إنك تعلمني أ-operate";
+  let answer; const w = world(() => answer), go = async a => { answer = a; return w.run(w.h, "POST", "kamel", { group: { ...points, title: was } }); };
+  assert.deepEqual((await go({ title: "ربنا بيجهز كل حاجة الأول", ideas: [{ saw: [2], me: [] }, { saw: [3, 1], me: [1, 2] }] })).body, { title: "ربنا بيجهز كل حاجة الأول", groups: [{ saw: [0, 2], me: [0, 1] }, { saw: [1], me: [] }] });
+  assert.deepEqual((await go({ title: "أتعلم أ-operate زيه", ideas: [{ saw: [1, 1, 9], me: [1] }, { saw: [1, "x"], me: [1] }] })).body, { title: was, groups: [{ saw: [0], me: [0] }, { saw: [1], me: [] }, { saw: [2], me: [] }, { saw: [], me: [1] }] }, "forgotten, repeated and made-up numbers; a mixed title is refused");
+  for (const bad of ["God prepares first", "ربنا بيجهز كل حاجة قبل ما الإنسان يطلب منه أي حاجة خالص", ""]) assert.equal((await go({ title: bad, ideas: [{ saw: [1], me: [] }] })).body.title, was);
+  assert.equal((await go([])).status, 502);
+  for (const bad of [{}, { saw: [], me: [] }, { saw: [1], me: [] }, { saw: "x", me: [] }]) assert.equal((await w.run(w.h, "POST", "kamel", { group: bad })).status, 400);
+  const n = world(b => b.messages[0].content.startsWith("You turn") ? { title: "I pray", saw: ["God prepares."], me: ["I trust."] } : b.messages[0].content.startsWith("You sort") ? { title: "God prepares first", ideas: [{ saw: [1], me: [1] }] } : []);
+  const r = (await n.run(n.h, "POST", "kamel", { transcript: "God prepares. I trust." })).body; assert.deepEqual([r.title, r.groups], ["God prepares first", [{ saw: [0], me: [0] }]]);
+});
+
+test("notes are made in the language I used, also when Arabic is full of English words; the other language is refused", async () => {
+  assert.equal(F.langOf("محتاج slow down وأعمل implementation consistently"), "ar"); assert.equal(F.langOf("God said ليكن نور and there was light in the dark"), "en"); assert.equal(F.langOf("Don't rush"), "en");
+  const EN = { title: "t", saw: ["God prepares everything first."], me: [] }, AR = { title: "ت", saw: ["ربنا بيجهز everything الأول."], me: [] }, said = "ربنا بيجهز everything first، وأنا محتاج architecture";
+  const make = list => { const w = world(b => b.messages[0].content.startsWith("You turn") ? list.shift() : []); return w.run(w.h, "POST", "kamel", { transcript: said }); };
+  const ok = await make([EN, AR]); assert.deepEqual([ok.status, ok.body.lang, ok.body.saw], [200, "ar", AR.saw]);
+  assert.equal((await make([EN, EN])).status, 502);
+});
