@@ -127,3 +127,5 @@ Kamel asked for the best phone layout on every page of the plan, saw three desig
 ## Nothing bulky on the phone (Kamel, 24 Dec 2026)
 
 "I don't want anything in the mobile to look bulky please." On phones (up to 640px), `src/slim.css` turns filled tiles, boxes, black switches and big titles into words, hairlines and thin outlines, in the three looks and the current design. It comes last in `css` in `book.json`; take it out there to get the earlier sizes back. So the phone now differs on purpose from the first pictures of the looks. Tap areas stay about 44px. New phone controls follow the same rule. The story cards keep their sizes, because Kamel asked for no empty space there. Computers are unchanged.
+
+**Soft cards (P6, the same day).** Lines alone still felt uncomfortable, and Kamel couldn't name why. From six versions of the same screens (as now, more space, bigger text, fewer things, no blue, soft cards) the pick was P6: what belongs together sits on one quiet card, and the next thing to do is one solid button. It is the second block in `src/slim.css`. Large coloured tiles and big titles stay out.

@@ -75,3 +75,26 @@ a.kread{top:16px;inset-inline-end:0;height:44px;padding:0 18px;border:1px solid 
 .ktile[aria-pressed="true"]:is(.ktile,.o,.n){outline:0;color:var(--accent)}.ktile[aria-pressed="true"] b{font-weight:600}.ktile:focus-visible{outline:2px solid var(--accent)!important;outline-offset:-2px!important}
 .kin{font-size:15px}.kr{padding:14px 0}.kr .kt{font-size:17px}
 }
+/* ---------- Soft cards (Kamel picked "P6", 24 Dec 2026) ----------
+   Thin lines alone felt too flat: what belongs together sits on one quiet card, and the next thing to do is one solid button. Still nothing bulky. */
+@media (max-width:640px){
+:root{--card:rgba(255,255,255,.065);--lift:none}:root[data-theme="light"]{--card:#fff;--lift:0 1px 10px rgba(20,50,110,.08)}
+:root :is(.kb,.kb.n,.krail>li,.kq,.kq.first,.ke,.kr,.reader .vnote .idea,.reader .vnote:not(.study,.vraw .vnote):not(:has(.idea)),.reader .principle,.trefl .rcard,.ent .rcard){padding:16px 18px;border:0;border-radius:12px;background:var(--card);box-shadow:var(--lift)}
+/* the next thing to do */
+:root :is(.readbtn,.kdock .readbtn,a.kread,.vready .vbtn,.vrow .vbtn.solid){border:0;background:var(--btn);color:var(--btn-ink)}
+/* today */
+.kbooks{gap:12px}a.kread{top:18px;inset-inline-end:18px}.kb .chr:not(.on){inset-inline-end:18px;bottom:6px}[data-look] .kb .chr.on{top:14px;inset-inline-end:14px}
+.kbarw{margin-top:14px}
+[data-look="1"] .k1 .chl>li,:root:not([data-look]) .trk .chl>li{padding:8px 16px;border-radius:12px;background:var(--card);box-shadow:var(--lift)}:root:not([data-look]) .trk .chl{display:grid;gap:10px;margin-block:12px}[data-look="1"] .chs{padding-bottom:6px}
+.krail>li{margin-bottom:12px}.krail .chr{top:8px}.krail>li>.ck{top:17px}.krail>li:not(:last-child)::before{top:46px;bottom:-26px}
+:root .trefl .rcard,:root .ent .rcard{padding-block:4px}:root :is(.trefl,.ent) .card>.fb{padding-inline:0}:root[data-look="2"] #today .krefl .rcard{padding:0;background:none;box-shadow:none}:root #today .krail>li.krefl:has(.redit){padding:0;background:none;box-shadow:none}:root .rcard .vrow .vbtn.solid{border:1px solid var(--line);background:none;color:var(--ink)}
+:root .rich{border-color:transparent;border-radius:12px;background:var(--card);box-shadow:var(--lift)}:root .rich:focus-visible{box-shadow:0 0 0 1px var(--accent)}
+/* the journal */
+:root :is(.trefl,.ent) .rcard .card{border:0}:root :is(.kq,.ke,.kr){margin-bottom:10px}:root[data-look] #reader .khead{padding:0 0 14px;margin:0;border-radius:0;background:none;box-shadow:none}.ke{gap:14px}.kd{padding-top:0}
+/* one reflection */
+.reader .vnote .idea+.idea{margin-top:12px}.reader .vnote h4:first-child{margin-top:4px}:root .reader .principle{margin-bottom:12px}
+.reader .vnote .pt{padding-inline:18px;background:var(--card);box-shadow:var(--lift)}.reader .vnote .pt:not(.pt+.pt){border-top:0;border-radius:12px 12px 0 0;margin-top:12px}.reader .vnote .pt:not(:has(+.pt)){border-bottom:0;border-radius:0 0 12px 12px;margin-bottom:14px}.reader .vnote .pt:not(.pt+.pt):not(:has(+.pt)){border-radius:12px}
+/* my plan */
+.lkf{padding-inline:18px;background:var(--card);box-shadow:var(--lift)}.lkf:not(.lkf+.lkf){border-top:0;border-radius:12px 12px 0 0}.lkf:not(:has(+.lkf)){border-radius:0 0 12px 12px}
+.lkf+#why{border-top:0;margin-top:12px}
+}
