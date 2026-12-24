@@ -850,22 +850,3 @@ dialog.reader #lbox{z-index:10}
 .fold.vraw{margin-top:16px;border-top:1px solid var(--line)}.vraw>.fb{padding-bottom:4px}
 /* A text's own direction also decides the side it starts from. Without this, Safari pins what sits inside a list item to the list's side. */
 :where([dir]:not(button)){text-align:start}
-/* topics: plain words, a hairline and small dots (nothing bulky) */
-.jseg{display:flex;gap:24px;max-width:720px;margin:0 0 12px;border-bottom:1px solid var(--line)}.jseg[hidden]{display:none}
-.jseg button{min-height:44px;padding:0;margin-bottom:-1px;border:0;border-bottom:1px solid transparent;background:none;color:var(--sub);font:400 14px Montserrat,sans-serif;cursor:pointer}.jseg [aria-pressed="true"]{color:var(--ink);font-weight:600;border-color:var(--accent)}
-.tw{min-height:40px;padding:0;border:0;background:none;color:var(--sub);font:400 14px/1.4 Montserrat,sans-serif;white-space:nowrap;cursor:pointer}.tw .num{font-size:12px;opacity:.75}.tw[aria-pressed="true"]{color:var(--accent);font-weight:600}
-[lang="ar"] :is(.jseg button,.tw,.tgi){font-family:Cairo,sans-serif;font-size:15px}[lang="ar"] :is(.jseg button,.tw)[aria-pressed="true"]{font-weight:700}
-:is(.jseg button,.tw,.thr button):focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
-.twr{display:flex;gap:20px;max-width:720px;overflow-x:auto;margin-inline:-20px;padding:0 20px;scrollbar-width:none}.twr::-webkit-scrollbar{display:none}.twr .tw{flex:none;min-height:44px}
-.tws,.tags{display:flex;flex-wrap:wrap;gap:0 18px;align-items:center}
-.journal .thh{font:600 20px/1.4 Sora,sans-serif;margin:14px 0 0;color:var(--ink)}[lang="ar"] .journal .thh{font:700 21px/1.6 Cairo,sans-serif}.thn{margin:0 0 18px;color:var(--sub)}
-.thr{list-style:none;margin:0;padding:0;max-width:640px}.thr li{position:relative;padding-inline-start:22px;padding-bottom:18px;animation:thrise .5s cubic-bezier(.22,1,.36,1) both;animation-delay:calc(var(--i)*90ms)}
-.thr li::before{content:"";position:absolute;inset-inline-start:3px;top:12px;bottom:-6px;width:1px;background:linear-gradient(180deg,#2EA8F5,#3D6CF2);opacity:.55}.thr li:last-child::before{display:none}
-.thr li::after{content:"";position:absolute;inset-inline-start:0;top:6px;width:7px;height:7px;border-radius:50%;background:var(--accent)}
-.thr button{display:block;width:100%;padding:0;border:0;background:none;color:var(--ink);text-align:start;cursor:pointer}.thr small{display:block;color:var(--sub);font:400 13px/1.5 Montserrat,sans-serif}
-.thr b{display:block;font:600 16px/1.45 Sora,sans-serif;margin:1px 0}.thr span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;color:var(--sub);font:300 15px/1.5 Outfit,Cairo,sans-serif}
-.thr [dir="rtl"] small{font:400 14px/1.6 Cairo,sans-serif}.thr [dir="rtl"] b{font:700 17px/1.6 Cairo,sans-serif}.thr [dir="rtl"] span{font:400 15px/1.65 Cairo,sans-serif}
-.tha{margin-top:4px;padding-top:12px;border-top:1px solid var(--line);max-width:640px}.tha p{margin:0;color:var(--sub)}
-@keyframes thrise{from{opacity:0;transform:translateY(10px)}}@media (prefers-reduced-motion:reduce){.thr li{animation:none}}
-.tags{margin-top:14px;padding-top:6px;border-top:1px solid var(--line)}.tags [data-tg]{color:var(--accent)}.tags .tge{margin-inline-start:auto;font-size:13px}.tags.on [data-tgx]{color:var(--ink)}
-.tgi{flex:1 1 100%;min-height:44px;margin:4px 0;padding:0;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;color:var(--ink);font:300 16px Outfit,sans-serif;outline:none}[lang="ar"] .tgi{font-size:16px}.tgi:focus{border-color:var(--accent)}.tgs{flex:1 1 100%}.tgs .own{color:var(--accent)}

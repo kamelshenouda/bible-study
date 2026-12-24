@@ -642,7 +642,6 @@
   }
 /*@voice*/
 /*@looks*/
-/*@topics*/
 /*@story*/
   let selDay = null, stripMove = "center";
   const edit = new Map(); // day → key of the reflection open in the writing box
@@ -872,8 +871,7 @@
   const jText = i => (refs(i).map(k => F.mdPlain(noteOf(k)) + " " + vnText(k)).join(" ") + " " + otP(i) + " " + ntP(i) + " " + fmtLong(dateOf(i))).toLowerCase();
   const jMatch = i => (jf === "all" || (jf === "ph" ? phOf(i).length > 0 : jBooks(i).includes(jf))) && (!jq.trim() || jText(i).includes(jq.trim().toLowerCase()));
   const DL = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>';
-  const renderJournal = () => { drawJournal(); drawTopics(); };
-  function drawJournal() {
+  function renderJournal() {
     if (look()) return lookJournal();
     const tx = t(), all = jIds(), ids = all.filter(jMatch);
     $("journalH").textContent = tx.journalL; $("journalN").textContent = all.length ? tx.journalH(all.length) : "";
@@ -1164,7 +1162,7 @@
     if (e.target === $("reader") || e.target.closest("#rX")) { $("reader").close(); return; }
     if (e.target.closest("#rPrev")) { rStep(1); return; } if (e.target.closest("#rNext")) { rStep(-1); return; }
   });
-  $("reader").addEventListener("keydown", e => { if (e.key !== "ArrowLeft" && e.key !== "ArrowRight" || e.target.matches("input")) return; const earlier = (e.key === "ArrowLeft") !== (lang === "ar"); rStep(earlier ? 1 : -1); });
+  $("reader").addEventListener("keydown", e => { if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return; const earlier = (e.key === "ArrowLeft") !== (lang === "ar"); rStep(earlier ? 1 : -1); });
   $("reader").addEventListener("cancel", e => { const lb = $("lbox"); if (lb && !lb.hidden) { e.preventDefault(); closePhoto(); } });
   { let x0 = null; $("reader").addEventListener("touchstart", e => { x0 = e.touches[0].clientX; }, { passive: true });
     $("reader").addEventListener("touchend", e => { if (x0 === null || $("lbox") && !$("lbox").hidden) return; const dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) < 60) return; rStep((dx > 0) !== (lang === "ar") ? 1 : -1); }); }
