@@ -16,7 +16,7 @@ const STUDY = ar ? { title: "ربنا صاحي وبطرس نايم", principle: 
   : { title: "God is awake while Peter sleeps", principle: "As a man of God, I shall rest in peace because God is awake.", sections: [{ heading: "Peace does not wait for the door to open", ref: "ACT 12:6", observation: "Peter slept between two soldiers.", points: ["The chains were still on.", "God knew where he was."], balance: "Herod had already killed James.", apply: "I give Him my night." }], live: [{ word: "Rest", text: "Pray, then put the phone away." }], question: "What keeps me awake?", connect: { day: 1, text: "On Day 1 you saw God speak into the dark." } };
 const ANYONE = STUDY.principle.replace("As a man of God", "As a child of God").replace("كرجل لله", "عشان أنا من أولاد الله");
 const TOKENS = { kamel: "h." + Buffer.from('{"email":"kamel@example.com","given_name":"Kamel"}').toString("base64url") + ".s", guest: "h." + Buffer.from('{"email":"guest@example.com","given_name":"Guest"}').toString("base64url") + ".s" };
-const db = new Map(), sets = new Map(); let failShape = false, failStudy = false, asked = [];
+const db = new Map(), sets = new Map(); let failShape = false, failStudy = false, asked = [], sortTitle = "";
 const fake = async (url, o = {}) => {
   if (url.includes("tokeninfo")) { const tk = decodeURIComponent(url.split("id_token=")[1]), who = Object.keys(TOKENS).find(k => TOKENS[k] === tk); return { ok: !!who, json: async () => ({ aud: process.env.PUBLIC_GOOGLE_CLIENT_ID, iss: "accounts.google.com", sub: who, email: who + "@example.com", email_verified: "true", exp: Date.now() / 1000 + 3600 }) }; }
   const b = JSON.parse(o.body);
@@ -25,6 +25,7 @@ const fake = async (url, o = {}) => {
     const c = b.messages[0].content; asked.push(b); await new Promise(r => setTimeout(r, 150));
     if (c.startsWith("You turn") && failShape || c.startsWith("You write") && failStudy) { failShape = failStudy = false; return { ok: false, status: 500, json: async () => ({}) }; }
     if (c.startsWith("You are an Egyptian")) { const rows = [...b.messages[1].content.matchAll(/^(\d+)\. (.*)$/gm)].map(m => ({ line: +m[1], text: m[2].replace("لأكون مثله", "عشان أكون زيه") })); return { ok: true, json: async () => ({ choices: [{ finish_reason: "stop", message: { content: JSON.stringify(rows) } }] }) }; }
+    if (c.startsWith("You sort")) { const m = b.messages[1].content, n = (m.split("<me>")[0].match(/^\d+\. /gm) || []).length; return { ok: true, json: async () => ({ choices: [{ finish_reason: "stop", message: { content: JSON.stringify({ title: sortTitle || /<title>(.*)<\/title>/.exec(m)[1], ideas: Array.from({ length: n }, (_, i) => ({ saw: [i + 1], me: [i + 1] })) }) } }] }) }; }
     // The fake translation: each line comes back marked, in the other alphabet.
     if (c.startsWith("You translate")) { const rows = [...b.messages[1].content.matchAll(/^(\d+)\. /gm)].map(m => ({ line: +m[1], text: (/EGYPTIAN/.test(c) ? "سطر بالعربي " : "English line ") + m[1] })); return { ok: true, json: async () => ({ choices: [{ finish_reason: "stop", message: { content: JSON.stringify(rows) } }] }) }; }
     return { ok: true, json: async () => ({ choices: [{ finish_reason: "stop", message: { content: JSON.stringify(c.startsWith("You turn") ? REFL : c.startsWith("You find") ? [{ point: 1, ref: "ACT 12:6" }] : c.startsWith("You write") ? (/man of God|كرجل لله/.test(c) ? STUDY : { ...STUDY, principle: ANYONE }) : []) } }] }) };
@@ -161,6 +162,17 @@ try {
     const z = await open("kamel"); await z.waitForSelector(CARD); for (let t = 0; t < 40 && !now().study.eg; t++) await z.waitForTimeout(250); await z.waitForTimeout(800);
     expect(now().study.title === "دعوة عشان أكون زيه" && JSON.stringify([now().title, now().saw, now().me]) === own && says() === n0 + 1, "an old note is put into simple Egyptian: " + now().study.title + " " + (says() - n0)); await z.reload(); await z.waitForSelector(CARD); await z.waitForTimeout(1500); expect(says() === n0 + 1, "only once"); await z.context().close();
     step("older Arabic Study Notes become simple Egyptian by themselves, once");
+  }
+
+  { // a reflection from before: similar points go together, each with what it means for me, and it gets a clear title, once
+    const id = noteDay("kamel")[1].sn, key = [...db.keys()].find(k => k.startsWith("five-day-plan-note:kamel") && k.endsWith(id)), old = JSON.parse(db.get(key)), sorts = () => asked.filter(b => b.messages[0].content.startsWith("You sort")).length;
+    expect(old.groups, "a new reflection is grouped from the start"); delete old.groups; old.saw.push(old.saw[0]); old.verses.push(null); old.me.push(old.me[0]); if (old.tr) { old.tr.saw.push(old.tr.saw[0]); old.tr.me.push(old.tr.me[0]); } db.set(key, JSON.stringify(old));
+    sortTitle = old.lang === "ar" ? "ربنا صاحي وأنا نايم" : "God stays awake"; const n0 = sorts(), now = () => JSON.parse(db.get([...db.keys()].find(k => k.startsWith("five-day-plan-note:kamel") && k.endsWith(noteDay("kamel")[1].sn))));
+    const z = await open("kamel"); await z.waitForSelector(CARD); for (let t = 0; t < 40 && !now().groups; t++) await z.waitForTimeout(250); await z.waitForTimeout(800); const n = now();
+    expect(n.title === sortTitle && n.groups.length === 2 && JSON.stringify([n.saw, n.me]) === JSON.stringify([old.saw, old.me]) && sorts() === n0 + 1, "grouped once, words kept: " + n.title + " " + (sorts() - n0)); expect(!old.tr || n.tr.title !== old.tr.title || /1$/.test(n.tr.title), "the translation gets the new title");
+    await z.click('#tabbar [data-v="journal"]'); const card = z.locator("#journal .rcard", { hasText: sortTitle }).first(); await card.waitFor(); await card.locator("summary").first().click(); await card.locator(".idea").first().waitFor(att);
+    const order = await card.locator(".vnote:not(.study) .idea").evaluateAll(e => e.map(x => [...x.children].map(c => c.className || c.tagName).join())); expect(order.join("|") === "UL,forme|UL,forme", "each idea is followed by its own part: " + order.join("|"));
+    await z.reload(); await z.waitForSelector(CARD, att); await z.waitForTimeout(1500); expect(sorts() === n0 + 1, "only once"); await z.context().close(); sortTitle = ""; step("older reflections: similar points together with what they mean for me, and a clear title, once");
   }
 
   await p.click("#planBtn"); await p.click("#shReset"); await p.click("#shReset"); await p.waitForTimeout(600);
