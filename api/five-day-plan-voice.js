@@ -9,12 +9,15 @@
 //   Any POST but {note} may carry `job`, 24 hex characters made by the page. The answer is then also kept for 20 minutes:
 //   GET ?job=…         → {job: {status, body} | {running: true} | null}
 //   Phones need it: Safari gives up on a request after 60 quiet seconds, and drops it when the screen locks.
+//   POST {make: {transcript, reading, others, have}, job} → {job}: the reflection, then its Study Notes, in one go. The work
+//     goes on when the page is gone. `have` ({saw, chapters}) asks for the Study Notes alone. Sending the same job again
+//     goes on where it stopped, or tells how far it is: {running, tries, note, study, err, why, over}. Kept for 3 days.
 //   POST {note}        → {id}                  (keeps what was made)
 //   DELETE ?id=… or ?all=1 → 204
 // Open to everyone who signs in. The Google accounts in REFLECTION_EMAILS (comma separated) are Kamel's own: their
 // Study Notes speak to a "man of God" and they have no limits. The free AI credit ($5 every 30 days, about 125
 // reflections at $0.04) is shared, so everyone else has a daily limit each and one monthly limit together.
-import { randomBytes } from "node:crypto";
+import { createHash, randomBytes } from "node:crypto";
 import { verifyPerson, isOwner, redis, readBody } from "./_sync.js";
 import { transcribe, shape, study, translate, egyptian, group, addedWords } from "./_voice.js";
 
@@ -22,6 +25,8 @@ export const config = { maxDuration: 300 };
 const MAX_AUDIO = 4000000, MAX_TEXT = 40000, MAX_NOTE = 160000, MAX_NOTES = 1600; // Vercel accepts bodies up to 4.5 MB
 const PER_DAY = 6, PER_MONTH = 90; // of each step: writing down, reflection, Study Notes, translation
 const ID_RE = /^[a-f0-9]{24}$/;
+
+const tell = r => ({ running: r.until > Date.now(), tries: r.tries, note: r.note, study: r.study, err: r.err, why: r.why, over: !!r.over });
 
 export function makeHandler(fetchImpl = fetch, env = process.env, rand = () => randomBytes(12)) {
   return async function handler(req, res) {
@@ -61,7 +66,8 @@ export function makeHandler(fetchImpl = fetch, env = process.env, rand = () => r
       const jobKey = id => "five-day-plan-job:" + who.sub + ":" + id;
       if (req.method === "GET" && q.job !== undefined) {
         const raw = ID_RE.test(String(q.job)) ? await redis(["GET", jobKey(q.job)], fetchImpl) : null;
-        return send(200, { job: raw ? JSON.parse(raw) : null });
+        const rec = raw ? JSON.parse(raw) : null;
+        return send(200, { job: rec && rec.make ? tell(rec) : rec });
       }
       if (req.method === "GET") {
         const ids = [...new Set(String(q.ids || "").split(","))].filter(i => ID_RE.test(i)).slice(0, 40), notes = {};
@@ -70,7 +76,7 @@ export function makeHandler(fetchImpl = fetch, env = process.env, rand = () => r
       }
 
       let body; try { body = await readBody(req, MAX_AUDIO + 1000); } catch (e) { return send(e.status || 400, { error: "bad body" }); }
-      const { audio, transcript, reading, study: s, translate: tr, egyptian: eg, group: gr, note } = body || {};
+      const { audio, transcript, reading, study: s, translate: tr, egyptian: eg, group: gr, make: mk, note } = body || {};
       if (note !== undefined) {
         const raw = note && typeof note === "object" && !Array.isArray(note) ? JSON.stringify(note) : "";
         if (!raw || raw.length > MAX_NOTE) return send(400, { error: "bad note" });
@@ -81,6 +87,27 @@ export function makeHandler(fetchImpl = fetch, env = process.env, rand = () => r
       }
       const token = req.headers["x-vercel-oidc-token"];
       if (!token) return send(503, { error: "AI Gateway sign-in is not available" });
+      if (mk) {
+        if (typeof mk.transcript !== "string" || !mk.transcript.trim() || mk.transcript.length > MAX_TEXT || JSON.stringify(mk).length > 2 * MAX_TEXT || !ID_RE.test(String(body.job))) return send(400, { error: "bad request" });
+        const k = jobKey(body.job), sig = createHash("sha256").update(mk.transcript).digest("hex"), old = JSON.parse(await redis(["GET", k], fetchImpl) || "null");
+        if (old && old.sig !== sig) return send(400, { error: "another job" });
+        if (old && (old.study || old.over || old.until > Date.now())) return send(200, { job: tell(old) });
+        const rec = { make: true, sig, paid: [], bad: 0, tries: 0, ...old }, put = async p => { Object.assign(rec, p); await redis(["SET", k, JSON.stringify(rec), "EX", 3 * 86400], fetchImpl); };
+        // Each step counts once towards someone's limit, however often it has to be tried.
+        const step = async (name, make) => { if (!rec.paid.includes(name)) { await spend(name); rec.paid.push(name); } for (let n = 0; ; n++) try { return await make(); } catch (e) { if (n || [402, 429].includes(e.status)) throw e; console.error("five-day-plan-voice", name, e.status || 500, e.message); } };
+        await put({ tries: rec.tries + 1, until: Date.now() + config.maxDuration * 1000 + 5000, err: 0, why: "" });
+        try {
+          const have = mk.have && typeof mk.have === "object" ? mk.have : null;
+          if (!have && !rec.note) { const n = await step("shape", () => shape(mk.transcript, token, fetchImpl, typeof mk.reading === "string" ? mk.reading : "")); await put({ note: { ...n, added: addedWords(mk.transcript, [n.title, n.passage, ...n.saw, ...n.me].join("\n")) } }); }
+          const from = rec.note || have;
+          await put({ study: await step("study", () => study({ transcript: mk.transcript, saw: from.saw, chapters: from.chapters, others: mk.others }, token, fetchImpl, owner)), until: 0 });
+        } catch (e) {
+          const err = e.status || 500, bad = rec.bad + ([402, 429].includes(err) ? 0 : 1);
+          console.error("five-day-plan-voice make", err, e.message);
+          await put({ until: 0, err, why: e.status ? e.message : "server error", bad, over: bad >= 6 });
+        }
+        return send(200, { job: tell(rec) });
+      }
       // "running" ends by itself once the function can no longer be alive (maxDuration).
       if (typeof body.job === "string" && ID_RE.test(body.job)) { await redis(["SET", jobKey(body.job), JSON.stringify({ running: true }), "EX", 330], fetchImpl); job = jobKey(body.job); }
       if (typeof audio === "string") {
