@@ -1,6 +1,6 @@
 // Browser test of speaking or writing a reflection: real page + real API handlers; Google, Redis and the AI Gateway are faked.
 // Run: PUBLIC_GOOGLE_CLIENT_ID=ours.apps.googleusercontent.com node tools/build.mjs five-day-plan
-//      NODE_PATH=$(npm root -g) node tests/five-day-plan-voice.e2e.mjs desktop|mobile [screenshotDir]
+//      NODE_PATH=$(npm root -g) node tests/five-day-plan-voice.e2e.mjs desktop|mobile|background [screenshotDir]
 import http from "node:http"; import fs from "node:fs"; import path from "node:path"; import { createRequire } from "node:module";
 const require = createRequire(import.meta.url), { chromium, devices } = require("playwright");
 Object.assign(process.env, { PUBLIC_GOOGLE_CLIENT_ID: "ours.apps.googleusercontent.com", KV_REST_API_URL: "https://redis.test", KV_REST_API_TOKEN: "t" });
@@ -16,14 +16,14 @@ const STUDY = ar ? { title: "ربنا صاحي وبطرس نايم", principle: 
   : { title: "God is awake while Peter sleeps", principle: "As a man of God, I shall rest in peace because God is awake.", sections: [{ heading: "Peace does not wait for the door to open", ref: "ACT 12:6", observation: "Peter slept between two soldiers.", points: ["The chains were still on.", "God knew where he was."], balance: "Herod had already killed James.", apply: "I give Him my night." }], live: [{ word: "Rest", text: "Pray, then put the phone away." }], question: "What keeps me awake?", connect: { day: 1, text: "On Day 1 you saw God speak into the dark." } };
 const ANYONE = STUDY.principle.replace("As a man of God", "As a child of God").replace("كرجل لله", "عشان أنا من أولاد الله");
 const TOKENS = { kamel: "h." + Buffer.from('{"email":"kamel@example.com","given_name":"Kamel"}').toString("base64url") + ".s", guest: "h." + Buffer.from('{"email":"guest@example.com","given_name":"Guest"}').toString("base64url") + ".s" };
-const db = new Map(), sets = new Map(); let slow = 0, failShape = false, failStudy = false, asked = [], sortTitle = "";
+const db = new Map(), sets = new Map(); let slow = 0, failShape = 0, failStudy = 0, asked = [], sortTitle = "";
 const fake = async (url, o = {}) => {
   if (url.includes("tokeninfo")) { const tk = decodeURIComponent(url.split("id_token=")[1]), who = Object.keys(TOKENS).find(k => TOKENS[k] === tk); return { ok: !!who, json: async () => ({ aud: process.env.PUBLIC_GOOGLE_CLIENT_ID, iss: "accounts.google.com", sub: who, email: who + "@example.com", email_verified: "true", exp: Date.now() / 1000 + 3600 }) }; }
   const b = JSON.parse(o.body);
   if (url.includes("transcription")) return { ok: true, json: async () => ({ text: SAID, durationInSeconds: 3 }) };
   if (url.includes("ai-gateway")) {
     const c = b.messages[0].content; asked.push(b); await new Promise(r => setTimeout(r, slow || 150));
-    if (c.startsWith("You turn") && failShape || c.startsWith("You write") && failStudy) { failShape = failStudy = false; return { ok: false, status: 500, json: async () => ({}) }; }
+    if (c.startsWith("You turn") && failShape && failShape-- || c.startsWith("You write") && failStudy && failStudy--) { return { ok: false, status: 500, json: async () => ({}) }; }
     if (c.startsWith("You are an Egyptian")) { const rows = [...b.messages[1].content.matchAll(/^(\d+)\. (.*)$/gm)].map(m => ({ line: +m[1], text: m[2].replace("لأكون مثله", "عشان أكون زيه") })); return { ok: true, json: async () => ({ choices: [{ finish_reason: "stop", message: { content: JSON.stringify(rows) } }] }) }; }
     if (c.startsWith("You sort")) { const m = b.messages[1].content, n = (m.split("<me>")[0].match(/^\d+\. /gm) || []).length; return { ok: true, json: async () => ({ choices: [{ finish_reason: "stop", message: { content: JSON.stringify({ title: sortTitle || /<title>(.*)<\/title>/.exec(m)[1], ideas: Array.from({ length: n }, (_, i) => ({ saw: [i + 1], me: [i + 1] })) }) } }] }) }; }
     // The fake translation: each line comes back marked, in the other alphabet.
@@ -40,7 +40,7 @@ const server = http.createServer((q, r) => {
   const f = p.endsWith("voice-lame.js") ? "voice-lame.js" : "index.html"; r.setHeader("Content-Type", f.endsWith("js") ? "text/javascript" : "text/html"); r.end(fs.readFileSync(path.join(OUT, f)));
 }).listen(0);
 const base = `http://127.0.0.1:${server.address().port}/five-day-plan/`;
-const expect = (c, m) => { if (!c) throw new Error("FAILED: " + m); }, step = n => console.log("✓", n);
+const expect = (c, m) => { if (!c) throw new Error("FAILED: " + m); }, T0 = Date.now(), step = n => console.log("✓", Math.round((Date.now() - T0) / 1000) + "s", n);
 // A plan that began three weeks ago, with Day 1 already written: a second source for the Study Notes.
 const sun = F.nextSunday(new Date()), start = F.iso(F.addDays(sun, -28));
 const RETRY = "[data-a=vRetry]", MAKE = "[data-a=vMake]", MIC = "[data-a=vMic]", STOP = "[data-a=vStop]", CARD = "#refl .rcard", att = { state: "attached" };
@@ -59,11 +59,35 @@ const shot = async (p, n) => { await p.waitForTimeout(500); await p.screenshot({
 const noScroll = p => p.evaluate(() => document.documentElement.scrollWidth <= innerWidth);
 try {
   db.set("five-day-plan:kamel", plan()); db.set("five-day-plan:guest", plan());
+  if (kind === "background") { // the phone drops the connection, the page is closed, there is no internet: the notes still come by themselves
+    const made = w => asked.filter(b => b.messages[0].content.startsWith(w)).length, DONE = CARD + " .study .principle", api = "**/api/five-day-plan-voice*";
+    const clean = () => { db.set("five-day-plan:guest", plan()); const s = sets.get("five-day-plan-notes:guest"); if (s) s.clear(); for (const k of [...db.keys()]) if (k.startsWith("five-day-plan-use:")) db.delete(k); };
+    const start = async z => { await z.waitForSelector(MIC); await z.click("#todayNote"); await z.keyboard.type(SAID); await z.click(MAKE); }, once = async (z, n0, m) => { await z.waitForSelector(DONE, { ...att, timeout: 40000 }); expect(!(await z.$(RETRY)) && made("You turn") === n0[0] + 1 && made("You write") === n0[1] + 1, m + ": " + [made("You turn") - n0[0], made("You write") - n0[1]]); await z.waitForTimeout(400); expect(!(await z.$("#refl .vmsg")), "nothing left to do"); };
+    const count = () => [made("You turn"), made("You write")];
+    clean(); let z = await open("guest"), n0 = count(), cut = 0; slow = 900;
+    await z.route(api, async r => { if (r.request().method() !== "POST" || !r.request().postData().includes('"make"')) return r.continue(); cut++; r.fetch().catch(() => {}); await new Promise(ok => setTimeout(ok, 200)); r.abort("connectionreset"); });
+    await start(z); await once(z, n0, "connection dropped: picked up, nothing made twice"); expect(cut === 1, "asked once: " + cut); await z.context().close(); step("a dropped connection: the page picks up the finished notes");
+
+    clean(); z = await open("guest"); n0 = count(); await start(z); await z.waitForSelector(CARD + " .vspin"); await z.waitForTimeout(500); await z.route("**/away", r => r.fulfill({ contentType: "text/html", body: "away" })); await z.goto(base + "away"); await new Promise(ok => setTimeout(ok, 5000));
+    expect(made("You write") === n0[1] + 1, "the server went on without the page"); await z.goto(base); await once(z, n0, "page closed: done when I come back"); await z.context().close(); slow = 0; step("the page closed halfway: the server finishes, and the notes are there on coming back");
+
+    clean(); z = await open("guest"); n0 = count(); await z.waitForSelector(MIC); await z.waitForTimeout(500); await z.route("**/api/**", r => r.abort()); await start(z);
+    await z.waitForFunction(() => /by itself|لوحد/.test((document.querySelector("#refl .vmsg") || {}).textContent), null, { timeout: 25000 }); expect(!(await z.$(RETRY)) && !(await z.$(".vmsg.bad")) && made("You turn") === n0[0], "no internet: said calmly, no button"); await shot(z, "7-waiting");
+    await z.unroute("**/api/**"); await z.evaluate(() => dispatchEvent(new Event("online"))); await once(z, n0, "back online: made at once"); step("no internet: it goes on by itself when it is back");
+
+    // A note left without Study Notes (from before this) gets them by itself.
+    const id = noteDay("guest")[1].sn, key = [...db.keys()].find(k => k.startsWith("five-day-plan-note:guest") && k.endsWith(id)), old = JSON.parse(db.get(key)); old.study = null; await z.context().close(); db.set(key, JSON.stringify(old));
+    z = await open("guest"); await z.waitForFunction(() => /Study Notes/.test((document.querySelector("#refl .ch .small") || {}).textContent), null, { timeout: 20000 }); expect(made("You turn") === n0[0] + 1 && made("You write") === n0[1] + 2, "only the missing part is made"); await z.context().close();
+    // The same, when the words were changed and making them again had failed: both parts are made.
+    const k2 = [...db.keys()].find(k => k.startsWith("five-day-plan-note:guest") && k.endsWith(noteDay("guest")[1].sn)), o2 = JSON.parse(db.get(k2)), n2 = count(); o2.study = null; o2.src = "old"; db.set(k2, JSON.stringify(o2));
+    z = await open("guest"); await z.waitForFunction(() => /Study Notes/.test((document.querySelector("#refl .ch .small") || {}).textContent), null, { timeout: 20000 }); expect(made("You turn") === n2[0] + 1 && made("You write") === n2[1] + 1, "both parts made again"); await z.context().close(); step("a reflection left without Study Notes gets them by itself");
+    expect(!errors.length, "page errors: " + errors.join(" | ")); console.log("BACKGROUND E2E PASS");
+  } else {
   const g = await open("guest"); await g.waitForFunction(() => /guest/i.test(document.getElementById("acct").textContent)); await g.waitForSelector(MIC);
   expect(await g.isVisible(".vai a"), "says where the words go"); await g.click("#todayNote"); await g.keyboard.type(SAID); await g.click(MAKE); await g.waitForSelector(CARD + " .study .principle", att);
   expect((await g.textContent(CARD)).includes(ANYONE), "neutral wording for others"); step("anyone signed in: notes in wording that fits everyone");
-  db.set(`five-day-plan-use:${new Date().toISOString().slice(0, 10)}:shape:guest`, "6"); await g.click(CARD + " [data-edit]"); await g.keyboard.press("End"); await g.keyboard.type(" more"); await g.click(MAKE); await g.waitForSelector(".vmsg.bad");
-  expect(/limit|لحد/.test(await g.textContent(".vmsg.bad")) && await g.$(CARD + " .study"), "the daily limit is explained and nothing is lost"); step("the daily limit is explained; words and old notes stay");
+  db.set(`five-day-plan-use:${new Date().toISOString().slice(0, 10)}:shape:guest`, "6"); await g.click(CARD + " [data-edit]"); await g.keyboard.press("End"); await g.keyboard.type(" more"); await g.click(MAKE); await g.waitForFunction(() => /limit|لحد/.test((document.querySelector("#refl .vmsg") || {}).textContent));
+  expect(!(await g.$(RETRY)) && await g.$(CARD + " [data-edit]") !== undefined && await g.$(CARD + " .study"), "the daily limit is explained and nothing is lost"); step("the daily limit is explained; words and old notes stay");
   { // signed out: the box is there, and making notes asks for sign-in first
     const c = await browser.newContext(); c.setDefaultTimeout(9000); await c.route("https://accounts.google.com/gsi/client", r => r.abort()); const s = await c.newPage(); await s.addInitScript(pl => localStorage.setItem("five-day-plan-v1", pl), plan()); await s.goto(base);
     await s.waitForSelector(MIC); await s.click(MIC); expect(await s.isVisible("#gate"), "asks to sign in"); await c.close(); step("signed out: Record asks to sign in first");
@@ -74,15 +98,16 @@ try {
   // Half-read days keep their tick when a reflection is written.
   await p.click("#today .chr[data-part=o]");
   await p.click("#todayNote"); await p.keyboard.type(SAID); await p.waitForSelector(MAKE);
-  failShape = true; await p.click(MAKE); await p.waitForSelector(RETRY); expect(await p.isVisible(".vmsg.bad"), "failure is said"); step("typed: a failed step says so and keeps the words");
-  expect(!(await p.$("#todayNote")) && await p.isVisible(CARD), "the reflection is a note, not a box, while it is made"); failStudy = true; await p.click(RETRY); await p.waitForSelector(CARD + " .prefl .vnote"); await p.waitForSelector(RETRY);
+  // The AI fails, more than once: it is tried again by itself, and nothing asks for a tap.
+  failShape = 2; failStudy = 3; await p.click(MAKE); await p.waitForSelector(CARD + " .prefl .vnote", { timeout: 20000 });
+  expect(!(await p.$("#todayNote")) && await p.isVisible(CARD) && await p.isVisible(CARD + " .vspin") && !(await p.$(RETRY)), "the reflection is a note, not a box, while its Study Notes are made");
   expect((await p.textContent(CARD + " .ch b")) === REFL.title && !(await p.$(CARD + " .study")), "the reflection shows and is saved before the Study Notes"); 
   const first = noteDay("kamel"); expect(first && first[1].o === true && first[1].note.includes(SAID.slice(0, 10)), "saved with the day, half tick kept: " + JSON.stringify(first));
-  await p.click(RETRY); await p.waitForSelector(CARD + " .study .principle", att); const t1 = await p.textContent(CARD);
+  await p.waitForSelector(CARD + " .study .principle", { ...att, timeout: 40000 }); expect(!failShape && !failStudy, "every failure happened"); const t1 = await p.textContent(CARD);
   expect(t1.includes(STUDY.principle) && t1.includes(STUDY.sections[0].balance) && await p.$(CARD + " [data-goday='0']"), "Study Notes with the balancing fact and the link to Day 1");
   expect(asked.some(b => b.messages[1].content.includes("God spoke into the dark")), "other days' reflections were given as a second source");
   await p.waitForTimeout(300); expect(sets.get("five-day-plan-notes:kamel").size === 1, "the replaced copy was deleted"); expect(!(await p.$(MAKE)), "nothing more to do");
-  expect(await noScroll(p), "no sideways scroll"); await shot(p, "2-notes"); step("typed: reflection, then Study Notes, saved with the day; a failed Study Notes step retries alone");
+  expect(await noScroll(p), "no sideways scroll"); await shot(p, "2-notes"); step("typed: reflection, then Study Notes, saved with the day; failed steps go on by themselves");
 
   const day = +first[0];
   { // every part opens and closes by itself, and stays that way when the page redraws
@@ -155,20 +180,6 @@ try {
     const z = await open("kamel"); await z.waitForSelector(CARD); const day1 = ar ? 1 : 0; await z.waitForTimeout(1500); const n1 = tr(); await z.click("#lang"); await z.click('#tabbar [data-v="journal"]'); await all(z); await z.waitForTimeout(900); expect(tr() - n1 <= 1 - day1, "a new device uses the saved translations: " + (tr() - n1)); await z.context().close();
     step("the page's language decides: every reflection changes with it, translated once and kept");
   }
-  { // the phone drops the connection (screen locked, or Safari's 60 seconds): the server finishes and the page picks the notes up
-    db.set("five-day-plan:guest", plan()); const c0 = sets.get("five-day-plan-notes:guest"); if (c0) c0.clear(); for (const k of [...db.keys()]) if (k.startsWith("five-day-plan-use:")) db.delete(k);
-    const z = await open("guest"); await z.waitForSelector(MIC); let cut = 0; const made = w => asked.filter(b => b.messages[0].content.startsWith(w)).length, n0 = [made("You turn"), made("You write")];
-    await z.route("**/api/five-day-plan-voice", async r => {
-      const b = r.request().method() === "POST" ? JSON.parse(r.request().postData()) : {}; if (!b.transcript && !b.study) return r.continue();
-      cut++; r.fetch().catch(() => {}); await new Promise(ok => setTimeout(ok, 200)); r.abort("connectionreset");
-    });
-    slow = 900; await z.click("#todayNote"); await z.keyboard.type(SAID); await z.click(MAKE); await z.waitForSelector(CARD + " .study .principle", { ...att, timeout: 30000 }); slow = 0;
-    expect(cut === 2 && !(await z.$(RETRY)) && made("You turn") === n0[0] + 1 && made("You write") === n0[1] + 1, "both answers were picked up, nothing was made twice: " + cut);
-    // It never reached the server: said soon, not waited for.
-    await z.unroute("**/api/five-day-plan-voice"); await z.route("**/api/five-day-plan-voice", r => r.request().method() === "POST" ? r.abort() : r.continue());
-    await z.click(CARD + " [data-edit]"); await z.keyboard.press("End"); await z.keyboard.type(" more"); await z.click(MAKE); await z.waitForSelector(RETRY, { timeout: 15000 }); await z.context().close();
-    step("a dropped connection loses nothing: the page picks up the finished notes");
-  }
   { // Arabic Study Notes from before the Egyptian step are put right once, by themselves, and saved for every device
     const id = noteDay("kamel")[1].sn, key = [...db.keys()].find(k => k.startsWith("five-day-plan-note:kamel") && k.endsWith(id)), old = JSON.parse(db.get(key)), a = old.lang === "ar" ? old : old.tr, says = () => asked.filter(b => b.messages[0].content.startsWith("You are an Egyptian")).length;
     delete a.study.eg; a.study.title = "دعوة لأكون مثله"; db.set(key, JSON.stringify(old)); const n0 = says(), own = JSON.stringify([a.title, a.saw, a.me]);
@@ -192,5 +203,6 @@ try {
   await p.click("#planBtn"); await p.click("#shReset"); await p.click("#shReset"); await p.waitForTimeout(600);
   expect(![...db.keys()].some(k => k.startsWith("five-day-plan-note:kamel")), "start over deletes the notes"); step("start over deletes the notes everywhere");
   expect(!errors.length, "page errors: " + errors.join(" | ")); console.log(kind, "VOICE E2E PASS");
-} catch (e) { console.error(e.message, errors); process.exitCode = 1; }
+  }
+} catch (e) { console.error(e.stack.slice(0, 900), errors); process.exitCode = 1; }
 finally { await browser.close(); server.close(); }

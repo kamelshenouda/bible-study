@@ -113,6 +113,17 @@ test("an answer whose connection was lost can be picked up, by its owner only; f
   assert.equal((await bad.run(bad.h, "GET", "kamel", null, { job: id })).body.job.status, 402);
 });
 
+test("make: both parts in one go; a failure goes on where it stopped and counts once; it gives up in the end", async () => {
+  const job = "cd".repeat(12); let broken = true;
+  const w = world(b => { const c = b.messages[0].content; return c.startsWith("You turn") ? { title: "t", saw: ["Peter slept"], me: [], chapters: ["ACT 12"] } : c.startsWith("You write") ? broken ? { status: 500 } : { ...STUDY, principle: STUDY.principle.replace("man", "child") } : []; });
+  const make = (transcript = "Peter slept") => w.run(w.h, "POST", "guest", { make: { transcript, others: [] }, job }), turns = () => w.asked.filter(b => b.messages[0].content.startsWith("You turn")).length, uses = s => Number(w.db.get([...w.db.keys()].find(k => k.startsWith("five-day-plan-use:") && k.includes(":" + s + ":guest") || k.startsWith("five-day-plan-use:") && k.includes(":" + s + ":2"))));
+  const a = (await make()).body.job; assert.deepEqual([a.running, a.err, a.note.saw, a.study, a.over], [false, 502, ["Peter slept"], undefined, false]);
+  assert.equal((await make("other words")).status, 400);
+  broken = false; const b = (await make()).body.job; assert.equal(b.tries, 2); assert.ok(b.study.principle); assert.equal(turns(), 1, "the reflection isn't made again"); assert.deepEqual([uses("shape"), uses("study")], [1, 1]);
+  const n = w.asked.length; assert.ok((await make()).body.job.study); assert.equal(w.asked.length, n, "asking again costs nothing"); assert.ok((await w.run(w.h, "GET", "guest", null, { job })).body.job.study); assert.equal((await w.run(w.h, "GET", "kamel", null, { job })).body.job, null);
+  broken = true; let last; for (let k = 0; k < 6; k++) last = (await w.run(w.h, "POST", "guest", { make: { transcript: "x", have: { saw: ["x"], chapters: ["ACT 12"] } }, job: "ef".repeat(12) })).body.job; assert.equal(last.over, true); assert.equal(last.note, undefined);
+});
+
 test("translation: same lines in the other language; a missing line is asked for once more; limits hold", async () => {
   const rows = b => [...b.messages[1].content.matchAll(/^(\d+)\. (.*)$/gm)].map(m => ({ line: +m[1], text: "كلام " + m[1] }));
   let skip = true; const w = world(b => { const r = rows(b); if (skip) { skip = false; return r.filter(x => x.line !== 2); } return r; });
@@ -167,10 +178,14 @@ test("similar points together with what they mean for me: every point once, no w
   const r = (await n.run(n.h, "POST", "kamel", { transcript: "God prepares. I trust." })).body; assert.deepEqual([r.title, r.groups], ["God prepares first", [{ saw: [0], me: [0] }]]);
 });
 
-test("notes are made in the language I used, also when Arabic is full of English words; the other language is refused", async () => {
+test("notes are made in the language I used, also when Arabic is full of English words; the other language never costs me my notes", async () => {
   assert.equal(F.langOf("محتاج slow down وأعمل implementation consistently"), "ar"); assert.equal(F.langOf("God said ليكن نور and there was light in the dark"), "en"); assert.equal(F.langOf("Don't rush"), "en");
   const EN = { title: "t", saw: ["God prepares everything first."], me: [] }, AR = { title: "ت", saw: ["ربنا بيجهز everything الأول."], me: [] }, said = "ربنا بيجهز everything first، وأنا محتاج architecture";
   const make = list => { const w = world(b => b.messages[0].content.startsWith("You turn") ? list.shift() : []); return w.run(w.h, "POST", "kamel", { transcript: said }); };
   const ok = await make([EN, AR]); assert.deepEqual([ok.status, ok.body.lang, ok.body.saw], [200, "ar", AR.saw]);
-  assert.equal((await make([EN, EN])).status, 502);
+  const both = await make([EN, EN]); assert.deepEqual([both.status, both.body.lang, both.body.saw], [200, "en", EN.saw], "really mixed: kept as it came");
+  // Said in one language and twice written in the other: translated, not refused.
+  const w = world(b => { const c = b.messages[0].content; return c.startsWith("You turn") ? EN : c.startsWith("You translate") ? [...b.messages[1].content.matchAll(/^(\d+)\. /gm)].map(m => ({ line: +m[1], text: "ربنا بيجهز كل حاجة" })) : []; });
+  const r = await w.run(w.h, "POST", "kamel", { transcript: "ربنا بيجهز كل حاجة الأول وأنا لازم أصبر عليه" }); assert.deepEqual([r.status, r.body.lang, r.body.saw], [200, "ar", ["ربنا بيجهز كل حاجة"]]);
+  assert.ok(w.asked.some(b => b.messages[0].content.includes("They spoke Arabic")), "the second try is told the language");
 });

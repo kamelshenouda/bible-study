@@ -264,17 +264,24 @@ export async function group(saw, me, title, token, fetchImpl) {
 
 // → { title, passage, saw: [], me: [], checked, verses: [], groups }. `checked` is false when the second reader couldn't run;
 // `verses` has one verse or null per point of `saw`. Neither step may cost the person their notes.
+const ONLY_IN = { ar: "\n- They spoke Arabic. Write every title, saw and me line as an Egyptian Arabic sentence; single English words they used may stay.", en: "\n- They spoke English. Write every title, saw and me line in English." };
+// Both languages carry a real part of what was said (Arabic with whole English sentences, or a pasted English verse).
+const mixed = s => { const n = r => (String(s).match(r) || []).length, a = n(/[\u0600-\u06ff]+/g), e = n(/[a-z]+/gi); return Math.min(a, e) >= .2 * (a + e); };
+
 export async function shape(transcript, token, fetchImpl, reading = "", checkEffort = "low") {
   // What the plan had them read that day helps find the chapters; it is not something they said.
   const plan = clean(reading).slice(0, 200);
-  const lang = langOf(transcript), draft = () => ask(SHAPE_RULES + (plan ? "\n- <reading> is what their plan had them read that day. Use it only to choose chapters. Never write it in title, passage, saw or me unless they said it." : ""), said(transcript) + (plan ? "\n<reading>" + plan + "</reading>" : ""), token, fetchImpl);
+  let lang = langOf(transcript); const draft = (more = "") => ask(SHAPE_RULES + more + (plan ? "\n- <reading> is what their plan had them read that day. Use it only to choose chapters. Never write it in title, passage, saw or me unless they said it." : ""), said(transcript) + (plan ? "\n<reading>" + plan + "</reading>" : ""), token, fetchImpl);
   // Kamel (24 Dec 2026): notes are made in the language the person used, never in the other one. Translating comes after.
   const same = j => { const l = [...list(j.saw), ...list(j.me)]; return !l.length || langOf(l.join(" ")) === lang; };
   let j = await draft();
-  if (!same(j)) j = await draft();
-  if (!same(j)) throw fail(502, "the notes came back in the other language");
+  if (!same(j)) j = await draft(ONLY_IN[lang]);
+  // Still in the other one: when they really mixed the two, the notes are theirs either way and stay in the language they
+  // came in. Otherwise they are translated. Refusing them left Kamel without any notes, however often he tried.
+  if (!same(j) && !mixed(transcript)) { const k = ["title", "passage"], l = await translate([...k.map(x => clean(j[x])), ...list(j.saw), ...list(j.me)], lang, token, fetchImpl), n = list(j.saw).length; j = { ...j, title: l[0], passage: l[1], saw: l.slice(2, n + 2), me: l.slice(n + 2) }; }
   const notes = { title: unhang(clean(j.title)), passage: clean(j.passage).replace(/\S+$/, digit), saw: list(j.saw).map(unhang), me: list(j.me).map(unhang) };
   if (!notes.saw.length && !notes.me.length) throw fail(502, "the tidied text came back empty");
+  lang = langOf([...notes.saw, ...notes.me].join(" "));
   const [fixes, verses, sorted] = await Promise.all([
     ask(CHECK_RULES, said(transcript) + "\n<notes>\n" + [notes.title, ...notes.saw, ...notes.me].join("\n") + "\n</notes>", token, fetchImpl, checkEffort).catch(() => null),
     findVerses(notes.saw, j.chapters, token, fetchImpl, checkEffort).catch(() => notes.saw.map(() => null)),
@@ -301,12 +308,13 @@ export async function study({ transcript, saw, chapters, others }, token, fetchI
   const past = (Array.isArray(others) ? others : []).slice(0, 12).filter(o => o && Number.isInteger(o.day) && clean(o.text)).map(o => ({ day: o.day, text: clean(o.text).slice(0, 800), passage: clean(o.passage).slice(0, 120) }));
   const old = past.length ? "\n<others>\n" + past.map(o => `Day ${o.day} (${o.passage}): ${o.text}`).join("\n") + "\n</others>" : "";
   const { lines, allowed } = chapterText(chapters), bible = "\n<chapters>\n" + lines.join("\n") + "\n</chapters>";
-  const lang = langOf(transcript), draft = () => ask(fit(STUDY_RULES, FOR_ANYONE.rules) + fit(STUDY_LANG[lang], FOR_ANYONE.lang[lang]) + (old && OTHERS_RULES), said(transcript) + "\n<notes>\n" + list(saw).join("\n") + "\n</notes>" + bible + old, token, fetchImpl);
+  // In the language of the reflection made from the same words.
+  const lang = langOf(list(saw).join(" ") || transcript), draft = () => ask(fit(STUDY_RULES, FOR_ANYONE.rules) + fit(STUDY_LANG[lang], FOR_ANYONE.lang[lang]) + (old && OTHERS_RULES), said(transcript) + "\n<notes>\n" + list(saw).join("\n") + "\n</notes>" + bible + old, token, fetchImpl);
   const same = j => langOf(JSON.stringify([j.title, j.principle, (Array.isArray(j.sections) ? j.sections : []).map(o => [o && o.heading, o && o.points])]).replace(/null/g, "")) === lang;
   let j = await draft();
-  // Notes whose principle opens another way even the second time are still worth having; the other language never is.
+  // Notes whose principle opens another way even the second time are still worth having; one that
+  // came in the other language twice is translated.
   if (!same(j) || !clean(j.principle).startsWith(opening[lang])) j = await draft();
-  if (!same(j)) throw fail(502, "the study notes came back in the other language");
   const text = x => unhang(clean(x)), rows = x => (Array.isArray(x) ? x : []).filter(o => o && typeof o === "object");
   const s = { title: text(j.title), principle: text(j.principle), question: text(j.question),
     sections: rows(j.sections).map(o => ({ heading: text(o.heading), verse: studyRef(o.ref, allowed), observation: text(o.observation), points: [...list(o.points), ...list([o.balance])].map(unhang), apply: text(o.apply) })).filter(o => o.heading),
@@ -316,6 +324,7 @@ export async function study({ transcript, saw, chapters, others }, token, fetchI
 
   // Every line, with how to put a corrected one back. Titles, headings and the principle can be corrected but not removed.
   const slots = [[s, "title"], [s, "principle"], ...s.sections.flatMap(o => [[o, "heading"], [o, "observation"], ...o.points.map((_, i) => [o.points, i]), [o, "apply"]]), ...s.live.map(o => [o, "text"]), [s, "question"]];
+  if (!same(j)) { const at = [...slots, ...s.live.map(o => [o, "word"]), ...(s.connect ? [[s.connect, "text"]] : [])], l = await translate(at.map(([o, k]) => o[k]), lang, token, fetchImpl); at.forEach(([o, k], i) => { o[k] = l[i]; }); }
   let checked = false;
   try {
     const fixes = await ask(fit(STUDY_CHECK_RULES, FOR_ANYONE.check), said(transcript) + bible + "\n<lines>\n" + slots.map(([o, k], i) => `${i + 1}. ${o[k]}`).join("\n") + "\n</lines>", token, fetchImpl);

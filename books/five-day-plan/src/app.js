@@ -229,7 +229,7 @@
       state = merged; store.set(KEY, state);
       if (JSON.stringify(merged) !== JSON.stringify(F.cleanState(cloud))) push();
       syncMsg = "syncIn";
-      setTimeout(afterSignIn); loadNotes(allRefs()); trReady = true; trSoon();
+      setTimeout(afterSignIn); loadNotes(allRefs()).finally(() => { trReady = true; vResume(); trSoon(); });
       changed || relook ? scheduleRender() : renderSync();
     } catch (e) { if (syncMsg !== "syncAgain") syncMsg = "syncErr"; renderSync(); }
   }
@@ -1259,7 +1259,7 @@
     store.set(KEY, state); push(true); if (state.by) push(); render(); renderJournal(); // also deletes the synced copy; the hidden Journal is emptied too
   }
   $("signout").onclick = () => {
-    vGen++; vStop(); vJobs.clear();
+    vGen++; vStop(); vJobs.clear(); [...naps].forEach(f => f());
     if (token === "session") session("DELETE", "session").catch(() => {});
     forgetMe(); token = null; who = whoName = whoFull = whoPic = ""; syncMsg = "syncOut";
     try { google.accounts.id.disableAutoSelect(); } catch (e) {}

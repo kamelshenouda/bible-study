@@ -3,13 +3,15 @@
   // saved note per day: state.days[i].sn is its id. Open to everyone; making notes asks for sign-in first.
   const VT = {
     en: { rec: "Record", stop: "Stop", file: "Voice memo", make: "Make my notes", again: "Make the notes again", edit: "Edit", done: "Done", rm: "Remove", rm2: "Tap again to remove", add: "Add another reflection", nth: n => `Reflection ${n}`, fresh: "New reflection", openAll: "Open all points", closeAll: "Close all points", size: "Text size", smaller: "Smaller text", bigger: "Bigger text", toAr: "Translate to Arabic", toEn: "Translate to English", orig: "View original", trans: "View translation", trNote: "Translated by AI. My own words are kept.", trBusy: "Translating…", retry: "Try again", study: "Write Study Notes",
-      hint: "Speak or write, in Arabic, English or both. When I stop recording, my notes start by themselves.", ai: "To make notes, my words go to an AI service that does not train on them.", priv: "Privacy", recOn: "Listening. Tap Stop to finish.", prep: "Preparing my recording…", hear: "Writing down what I said…", shape: "Making my notes and checking them against my words…", studying: "Writing my Study Notes, then checking them. A minute or two…",
+      hint: "Speak or write, in Arabic, English or both. When I stop recording, my notes start by themselves.", ai: "To make notes, my words go to an AI service that does not train on them.", priv: "Privacy", recOn: "Listening. Tap Stop to finish.", prep: "Preparing my recording…", hear: "Writing down what I said…", shape: "Making my notes and checking them against my words. I can close this page…", studying: "Writing my Study Notes, then checking them. A few minutes. I can close this page…",
       raw: "My own words", refl: "My reflections", notes: "Study Notes", unchecked: "The second check didn't run this time, so it needs one careful read.", foot: "Study Notes open up my ideas, so not every word here is mine. Weigh them against Scripture.", added: "Words here that weren't in mine:", changed: "I changed my words after these notes were made.", day: n => `Open Day ${n}`,
-      eMic: "The microphone is blocked. Allow it in the browser settings, or use a voice memo.", eNone: "No speech was heard in that recording.", eLong: "That recording is longer than 10 minutes. Please try a shorter one.", eRead: "This audio file couldn't be opened.", ePay: "This month's free AI credit has run out. My words are saved, so I can make the notes later.", eBusy: "Many people are making notes right now. My words are saved. Try again in a minute.", eLimit: "That's today's limit for making notes. My words are saved, so I can go on tomorrow.", eFull: "This day's box is full, so the end of the recording didn't fit.", eNet: "That didn't go through. My words are still here.", eStudy: "The Study Notes didn't come through. My reflection is saved." },
+      eMic: "The microphone is blocked. Allow it in the browser settings, or use a voice memo.", eNone: "No speech was heard in that recording.", eLong: "That recording is longer than 10 minutes. Please try a shorter one.", eRead: "This audio file couldn't be opened.", ePay: "This month's free AI credit has run out. My words are saved, so I can make the notes later.", eBusy: "Many people are making notes right now. My words are saved. Try again in a minute.", eLimit: "That's today's limit for making notes. My words are saved, so I can go on tomorrow.", eFull: "This day's box is full, so the end of the recording didn't fit.", eNet: "That didn't go through. My words are still here.", eStudy: "The Study Notes didn't come through. My reflection is saved.",
+      wait: "This is taking longer than usual. It goes on by itself, now or when I come back.", off: "I'm offline. My words are saved, and my notes go on by themselves when I'm back online.", wHear: "The connection is slow. Still trying by itself. Keep this page open…", wPay: "This month's free AI credit has run out. My words are saved, and the notes will be made by themselves when it's back.", wLimit: "That's today's limit for making notes. My words are saved, and the notes will be made by themselves tomorrow." },
     ar: { rec: "سجّل", stop: "وقّف", file: "تسجيل من عندي", make: "اعمل ملاحظاتي", again: "اعمل الملاحظات تاني", edit: "عدّل", done: "تمام", rm: "امسح", rm2: "دوس تاني علشان تمسح", add: "ضيف تأمل تاني", nth: n => `تأمل ${n}`, fresh: "تأمل جديد", openAll: "افتح كل النقط", closeAll: "اقفل كل النقط", size: "حجم الخط", smaller: "صغّر الخط", bigger: "كبّر الخط", toAr: "ترجم للعربي", toEn: "ترجم للإنجليزي", orig: "شوف الأصل", trans: "شوف الترجمة", trNote: "ترجمة بالذكاء الاصطناعي. كلامي الأصلي محفوظ.", trBusy: "بنترجم…", retry: "جرّب تاني", study: "اكتب الـ Study Notes",
-      hint: "اتكلم أو اكتب، بالعربي أو الإنجليزي أو الاتنين. لما أوقّف التسجيل، ملاحظاتي بتبدأ لوحدها.", ai: "علشان الملاحظات تتعمل، كلامي بيروح لخدمة ذكاء اصطناعي مش بتتدرب عليه.", priv: "الخصوصية", recOn: "التسجيل شغال. دوس وقّف علشان تخلّص.", prep: "بنجهّز التسجيل…", hear: "بنكتب اللي قلته…", shape: "بنرتّب ملاحظاتي ونراجعها على كلامي…", studying: "بنكتب الـ Study Notes ونراجعها. دقيقة أو اتنين…",
+      hint: "اتكلم أو اكتب، بالعربي أو الإنجليزي أو الاتنين. لما أوقّف التسجيل، ملاحظاتي بتبدأ لوحدها.", ai: "علشان الملاحظات تتعمل، كلامي بيروح لخدمة ذكاء اصطناعي مش بتتدرب عليه.", priv: "الخصوصية", recOn: "التسجيل شغال. دوس وقّف علشان تخلّص.", prep: "بنجهّز التسجيل…", hear: "بنكتب اللي قلته…", shape: "بنرتّب ملاحظاتي ونراجعها على كلامي. ممكن أقفل الصفحة…", studying: "بنكتب الـ Study Notes ونراجعها. كام دقيقة، وممكن أقفل الصفحة…",
       raw: "كلامي زي ما هو", refl: "تأملاتي", notes: "Study Notes", unchecked: "المراجعة التانية ما اشتغلتش المرة دي، فمحتاج يتقرا مرة بتركيز.", foot: "الـ Study Notes بتوسّع أفكاري، فمش كل كلمة هنا كلامي. راجعها على الكتاب المقدس.", added: "كلمات هنا ماكانتش في كلامي:", changed: "غيّرت كلامي بعد ما الملاحظات دي اتعملت.", day: n => `افتح يوم ${n}`,
-      eMic: "المايك مقفول. اسمح بيه من إعدادات المتصفح، أو استخدم تسجيل من عندي.", eNone: "مفيش كلام مسموع في التسجيل ده.", eLong: "التسجيل أطول من 10 دقايق. جرّب واحد أقصر.", eRead: "ملف الصوت ده ما اتفتحش.", ePay: "الرصيد المجاني للشهر ده خلص. كلامي محفوظ، وأقدر أعمل الملاحظات بعدين.", eBusy: "ناس كتير بتعمل ملاحظات دلوقتي. كلامي محفوظ. جرّب تاني بعد دقيقة.", eLimit: "وصلت لحد النهارده في عمل الملاحظات. كلامي محفوظ، وأقدر أكمّل بكرة.", eFull: "مربع اليوم ده اتملى، فآخر التسجيل ما دخلش.", eNet: "ما وصلش. كلامي لسه هنا.", eStudy: "الـ Study Notes ما وصلتش. تأملي محفوظ." } };
+      eMic: "المايك مقفول. اسمح بيه من إعدادات المتصفح، أو استخدم تسجيل من عندي.", eNone: "مفيش كلام مسموع في التسجيل ده.", eLong: "التسجيل أطول من 10 دقايق. جرّب واحد أقصر.", eRead: "ملف الصوت ده ما اتفتحش.", ePay: "الرصيد المجاني للشهر ده خلص. كلامي محفوظ، وأقدر أعمل الملاحظات بعدين.", eBusy: "ناس كتير بتعمل ملاحظات دلوقتي. كلامي محفوظ. جرّب تاني بعد دقيقة.", eLimit: "وصلت لحد النهارده في عمل الملاحظات. كلامي محفوظ، وأقدر أكمّل بكرة.", eFull: "مربع اليوم ده اتملى، فآخر التسجيل ما دخلش.", eNet: "ما وصلش. كلامي لسه هنا.", eStudy: "الـ Study Notes ما وصلتش. تأملي محفوظ.",
+      wait: "واخدة وقت أكتر من العادي. بتكمّل لوحدها، دلوقتي أو لما أرجع.", off: "مافيش إنترنت. كلامي محفوظ، والملاحظات هتكمّل لوحدها لما النت يرجع.", wHear: "النت بطيء. بنجرّب تاني لوحدنا. أسيب الصفحة مفتوحة…", wPay: "الرصيد المجاني للشهر ده خلص. كلامي محفوظ، والملاحظات هتتعمل لوحدها لما يرجع.", wLimit: "وصلت لحد النهارده في عمل الملاحظات. كلامي محفوظ، والملاحظات هتتعمل لوحدها بكرة." } };
   // Labels inside the notes follow the language of the reflection, not the page's.
   const NL = { en: { sawIn: "What I saw in", saw: "What I saw", me: "For me", principle: "Kingdom Principle", apply: "In my life:", connect: n => `Connected to Day ${n}`, live: "Lord, help me live this out", question: "A question to think about" },
     ar: { sawIn: "اللي شفته في", saw: "اللي شفته", me: "ليا أنا", principle: "مبدأ الملكوت (Kingdom Principle)", apply: "تطبيقه على حياتي:", connect: n => `مرتبط بتأمل يوم ${n}`, live: "يارب ساعدني أعيش الكلام ده", question: "سؤال أفكر فيه" } };
@@ -27,7 +29,7 @@
     if (!n || typeof n !== "object") return null;
     const S = x => typeof x === "string" ? x : "", ver = v => v && typeof v === "object" && /^[1-3]?[A-Z]{2,3}$/.test(v.code) && Number.isInteger(v.ch) ? { code: v.code, ch: v.ch, from: v.from | 0, to: v.to | 0, en: S(v.en), ar: S(v.ar), text: S(v.text) } : null;
     const s = n.study && typeof n.study === "object" ? n.study : null, saw = strs(n.saw), me = strs(n.me);
-    return { src: S(n.src), lang: n.lang === "ar" ? "ar" : "en", title: S(n.title), passage: S(n.passage), saw, me, groups: groupsOf(n.groups, saw, me), verses: saw.map((_, k) => ver((n.verses || [])[k])), added: strs(n.added), chapters: strs(n.chapters), checked: n.checked === true,
+    return { src: S(n.src), making: /^[a-f0-9]{24}$/.test(n.making) ? n.making : "", lang: n.lang === "ar" ? "ar" : "en", title: S(n.title), passage: S(n.passage), saw, me, groups: groupsOf(n.groups, saw, me), verses: saw.map((_, k) => ver((n.verses || [])[k])), added: strs(n.added), chapters: strs(n.chapters), checked: n.checked === true,
       tr: !deep && n.tr ? vnClean({ ...n.tr, verses: n.verses, groups: n.groups }, true) : null, // the same note in the other language
       study: s && S(s.principle) ? { lang: s.lang === "ar" ? "ar" : "en", title: S(s.title), principle: S(s.principle), question: S(s.question), checked: s.checked === true, eg: s.eg === true,
         sections: (Array.isArray(s.sections) ? s.sections : []).filter(Boolean).map(o => ({ heading: S(o.heading), verse: ver(o.verse), observation: S(o.observation), points: strs(o.points), apply: S(o.apply) })),
@@ -56,7 +58,7 @@
   // while the server carries on. So each request has a name, and when the connection is lost the page asks for its answer.
   async function vApi(method, q, body) {
     if (method !== "POST" || body.note) return vFetch(method, q, body);
-    const id = [...crypto.getRandomValues(new Uint8Array(12))].map(b => b.toString(16).padStart(2, "0")).join("");
+    const id = jobId();
     try { return await vFetch(method, q, { ...body, job: id }); } catch (e) {
       if (e.status) throw e;
       for (let lost = 0, none = 0; ;) {
@@ -173,14 +175,18 @@
         if (!await vnSave(k, { ...n, tr: rest }, gen)) return;
       } else store.set(TRK, { ...trAll(), [vHash(raw)]: lines.join("\n") });
       if (!auto) trPick.set(k, true); trJobs.delete(k);
-    } catch (e) { if (gen !== vGen) return; trJobs.set(k, ["ePay", "eLimit", "eBusy"].includes(e.say) ? e.say : "eNet"); }
+    } catch (e) {
+      if (gen !== vGen) return; const err = ["ePay", "eLimit", "eBusy"].includes(e.say) ? e.say : "eNet";
+      if (auto) { trJobs.delete(k); trShow(k); return err; } // nobody asked for it, so nobody is told: it is tried again later
+      trJobs.set(k, err);
+    }
     trShow(k); return trJobs.get(k);
   }
   // Reflections written in the other language are translated by themselves, one at a time, newest first, and each only once.
   // Starts after the first sync, so another device's translation is used instead of paying for a new one.
   const TRF = "five-day-plan-trf", trId = k => snOf(k) || vHash(noteOf(k)), trFails = k => (store.get(TRF) || {})[trId(k)] || 0;
   let trReady = false, trRun = false, trStop = false, trWait = null, trBusyN = 0;
-  const trNeeds = k => trLang(k) !== lang && !(vnOf(k) ? vnOf(k).tr : trRaw(k)) && !(snOf(k) && !vnOf(k)) && !vBusy(k) && !trJobs.has(k) && !(k in drafts) && edit.get(dayOf(k)) !== k && /[a-z\u0600-\u06ff]/i.test(noteOf(k)) && trFails(k) < 2;
+  const trNeeds = k => trLang(k) !== lang && !(vnOf(k) ? vnOf(k).tr : trRaw(k)) && !(snOf(k) && !vnOf(k)) && !vBusy(k) && !trJobs.has(k) && !(k in drafts) && edit.get(dayOf(k)) !== k && /[a-z\u0600-\u06ff]/i.test(noteOf(k)) && trFails(k) < 6;
   // Arabic Study Notes from before 24 Dec 2026 (or whose last step failed) are put into simple Egyptian once, by themselves:
   // all of the Study Notes and of a translation, but in someone's own reflection only a line that shows a formal word.
   const egOf = n => n && (n.lang === "ar" ? n : n.tr), egId = k => "eg-" + snOf(k), egNeeds = k => { const a = egOf(vnOf(k)); return !!(a && a.study && !a.study.eg) && !vBusy(k) && !trJobs.has(k) && !(k in drafts) && edit.get(dayOf(k)) !== k && ((store.get(TRF) || {})[egId(k)] || 0) < 2; };
@@ -211,7 +217,7 @@
     if (trRun || trStop || !token) return; trRun = true; let wait = 0;
     while (token) {
       // Only 5 requests a minute are free: what someone is waiting for goes first.
-      if ([...vJobs.values()].some(j => !j.err)) { wait = 5000; break; }
+      if ([...vJobs.values()].some(j => !j.err && !j.idle)) { wait = 5000; break; }
       const k = allRefs().filter(trNeeds).sort((a, b) => b - a)[0];
       if (k === undefined) {
         const g = egStop ? undefined : allRefs().filter(q => grNeeds(q) || egNeeds(q)).sort((a, b) => b - a)[0]; if (g === undefined) break;
@@ -222,9 +228,9 @@
         continue;
       }
       const id = trId(k), err = await vTranslate(k, true);
-      if (err === "eBusy" && trBusyN++ < 5) { trJobs.delete(k); trShow(k); wait = 60000; break; }
-      if (err === "ePay" || err === "eLimit" || err === "eBusy") { trStop = true; break; } // the globe still works by hand
-      if (err) store.set(TRF, { ...store.get(TRF), [id]: ((store.get(TRF) || {})[id] || 0) + 1 });
+      if (err === "eBusy") { wait = Math.min(++trBusyN, 10) * 60000; break; }
+      if (err === "ePay" || err === "eLimit") { trStop = true; break; } // the globe still works by hand
+      if (err) { store.set(TRF, { ...store.get(TRF), [id]: ((store.get(TRF) || {})[id] || 0) + 1 }); wait = 60000; break; }
     }
     trRun = false; if (wait) trSoon(wait);
   }
@@ -255,13 +261,13 @@
   const VPRINT = ".vnote h3{font-size:18px;margin:14px 0 6px}.vnote h4{font-size:13px;margin:10px 0 2px;color:#666}.vnote h5{font-size:15px;margin:14px 0 2px}.vnote p{margin:4px 0}.vnote ul{margin:4px 0;padding-inline-start:22px}.vref{color:#0978be;font-size:13px}.principle{border-inline-start:3px solid #2EA8F5;padding-inline-start:12px;margin:8px 0}.sn{margin-top:18px}.idea+.idea{margin-top:12px;padding-top:10px;border-top:1px solid #ddd}.forme{border-inline-start:2px solid #2EA8F5;padding-inline-start:12px;margin:6px 0}";
 
   // ---------- the controls under the writing box ----------
-  const vBusy = k => { const j = vJobs.get(k); return !!(j && !j.err) || !!(vRec && vRec.i === k); };
+  const vBusy = k => { const j = vJobs.get(k); return !!(j && !j.err && !j.idle) || !!(vRec && vRec.i === k); };
   // In the writing box: record, voice memo, make the notes. Under a finished card: only what is running or still to do.
   function voiceBar(i, card) {
-    const x = vt(), j = vJobs.get(i), on = vRec && vRec.i === i, busy = !!(j && !j.err), n = vnOf(i), raw = rawOf(i), stale = !!(n && raw && n.src !== vHash(raw));
+    const x = vt(), j = vJobs.get(i), on = vRec && vRec.i === i, idle = !!(j && j.idle), busy = !!(j && !j.err && !idle), n = vnOf(i), raw = rawOf(i), stale = !!(n && raw && n.src !== vHash(raw));
     const msg = on ? x.recOn : j ? x[j.err || j.st] : stale ? x.changed : n || raw ? "" : x.hint;
     const b = (id, cls, inner, dis) => `<button type="button" class="${cls} vbtn" data-a="${id}" data-i="${i}"${dis ? " disabled" : ""}>${inner}</button>`;
-    const act = on || busy ? "" : j && j.err && (j.mp3 || raw) && j.err !== "eMic" ? b("vRetry", "solid", esc(x.retry)) : raw && (!snOf(i) || stale || !card) ? b("vMake", "solid", esc(n ? x.again : x.make)) : n && !n.study ? b("vStudy", "solid", esc(x.study)) : "";
+    const act = on || busy || idle ? "" : j && j.err && (j.mp3 || raw) && j.err !== "eMic" ? b("vRetry", "solid", esc(x.retry)) : raw && (!snOf(i) || stale || !card) ? b("vMake", "solid", esc(n ? x.again : x.make)) : n && !n.study ? b("vStudy", "solid", esc(x.study)) : "";
     if (card && !act && !msg) return "";
     const row = busy ? "" : card ? act : (on ? b("vStop", "solid vrec", `${VSTOP}<span>${esc(x.stop)}</span><span class="num" id="vTime" dir="ltr">0:00</span>`) : b("vMic", act ? "ghost" : "solid", `${VMIC}<span>${esc(x.rec)}</span>`, !!vRec)) + act + `<label class="ghost vfile">${esc(x.file)}<input type="file" id="vFile" data-i="${i}" accept="audio/*,.m4a,.mp3,.wav"></label>` + (on ? "" : doneBtn(i));
     return `${row ? `<div class="vrow">${row}</div>` : ""}
@@ -295,7 +301,7 @@
   function reflRemove(k) {
     if (needSignIn(() => {})) return;
     const old = snOf(k); if (old) { vnDrop(old); vApi("DELETE", { id: old }).catch(() => {}); }
-    vJobs.delete(k); delete drafts[k]; edit.delete(dayOf(k)); recSet(k, { note: "", sn: "" }); state = F.cleanState(state); save(); render();
+    pendSet(k); vJobs.delete(k); delete drafts[k]; edit.delete(dayOf(k)); recSet(k, { note: "", sn: "" }); state = F.cleanState(state); save(); render();
   }
   document.addEventListener("click", e => {
     const ed = e.target.closest("[data-edit]"); if (ed) { openEdit(+ed.dataset.edit); return; }
@@ -349,11 +355,15 @@
     try {
       if (!mp3) mp3 = await vEncode(blob.blob || blob);
       if (gen !== vGen) return; job(i, { st: "hear" });
-      const { transcript } = await vApi("POST", null, { audio: await b64(mp3) });
+      let transcript; const audio = await b64(mp3);
+      // A lost connection is tried again by itself, for about ten minutes.
+      for (let n = 0; transcript === undefined; n++) try { ({ transcript } = await vApi("POST", null, { audio })); } catch (e) {
+        if (gen !== vGen) return; if (n > 8 || !["eNet", "eBusy", undefined].includes(e.say) || e.status === 401) throw e.say ? e : Object.assign(e, { say: "eNet" });
+        job(i, { st: "wHear" }); await vNap(pause(n)); if (gen !== vGen) return;
+      }
       if (gen !== vGen) return;
       const old = noteOf(i).trim(), all = (old ? old + "\n\n" : "") + transcript;
       delete drafts[i]; vPatch(i, { note: all.slice(0, F.NOTE_MAX) });
-      vJobs.set(i, { st: "shape" });
       if (all.length > F.NOTE_MAX) toast(vt().eFull);
       vMake(i);
     } catch (e) { if (gen === vGen) job(i, { err: e.say || "eRead", mp3: ["eNet", "ePay", "eLimit", "eBusy"].includes(e.say) ? (mp3 ? { mp3 } : { blob: blob.blob || blob }) : null }); }
@@ -371,24 +381,78 @@
     if (needSignIn(() => vMake(i))) return;
     const raw = rawOf(i), gen = vGen; if (!raw) return job(i);
     edit.delete(dayOf(i)); // the box closes: from here the reflection is a note with its progress under it
-    job(i, { st: "shape" });
-    try {
-      const n = await vApi("POST", null, { transcript: raw, reading: bare(otP(dayOf(i)) + " · " + ntP(dayOf(i))) }); if (gen !== vGen) return;
-      if (!await vnSave(i, { ...n, src: vHash(raw), study: null }, gen)) return;
-      folds.set("t" + i, true); job(i); vnShow(i); vStudy(i, raw);
-    } catch (e) { if (gen === vGen) job(i, { err: e.say || "eNet" }); }
+    vQueue(i, false);
   }
-  async function vStudy(i, words) {
-    if (needSignIn(() => vStudy(i, words))) return;
-    const n = vnOf(i), gen = vGen, transcript = words || rawOf(i); if (!n) return;
-    job(i, { st: "studying" });
+  function vStudy(i) { if (needSignIn(() => vStudy(i))) return; if (vnOf(i) && rawOf(i)) vQueue(i, true); }
+
+  // ---------- notes that finish by themselves ----------
+  // Kamel (24 Dec 2026): "keep trying in the background … without the user having to click try again or anything".
+  // What still has to be made is kept on this device ({ reflection: { job, src, study, at, n, seen, noted } }) until its
+  // notes are saved. The server does the work in one go, also with the page closed. A step that fails is tried again after a
+  // while, at once when the page is opened again or the internet is back. "Try again" shows only when the server gave up.
+  const VPK = "five-day-plan-making", pend = () => store.get(VPK) || {}, pendSet = (k, p) => { const a = pend(); if (p) a[k] = { ...a[k], ...p }; else delete a[k]; store.set(VPK, a); };
+  const jobId = () => [...crypto.getRandomValues(new Uint8Array(12))].map(b => b.toString(16).padStart(2, "0")).join("");
+  const pause = n => [5, 15, 30, 60, 120, 300][Math.min(n, 5)] * 1000;
+  const naps = new Set(), vNap = ms => new Promise(ok => { const f = () => { clearTimeout(t); naps.delete(f); ok(); }, t = setTimeout(f, ms); naps.add(f); });
+  let vWorking = false;
+  // Something changed (back online, page in front again): what waits only for the connection goes on now.
+  function vNudge() { const a = pend(); for (const k in a) if (!a[k].hold) a[k].at = 0; store.set(VPK, a); [...naps].forEach(f => f()); vWork(); }
+  addEventListener("online", vNudge); addEventListener("pageshow", vNudge);
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") vNudge(); });
+  function vQueue(i, study, id) { pendSet(i); pendSet(i, { job: id || jobId(), src: vHash(rawOf(i)), study, at: 0, n: 0, seen: 0 }); job(i, { st: study ? "studying" : "shape" }); [...naps].forEach(f => f()); vWork(); }
+  // After signing in: go on with what was left, and make Study Notes that never came (also begun on another device).
+  function vResume() {
+    for (const k of allRefs()) { const n = vnOf(k); if (!n || n.study || !rawOf(k) || pend()[k] || vJobs.has(k) || k in drafts) continue; const src = vHash(rawOf(k)), same = n.src === src; // words changed since: the reflection too
+      pendSet(k, { job: same && n.making || jobId(), src, study: same, at: 0, n: 0, seen: 0 }); }
+    for (const [k, p] of Object.entries(pend())) if (!vJobs.has(+k)) job(+k, { st: p.st || (p.study || p.noted ? "studying" : "shape"), idle: !!p.idle });
+    vWork();
+  }
+  async function vWork() {
+    if (vWorking || !token) return; vWorking = true; const gen = vGen;
+    try {
+      while (token && gen === vGen) {
+        const next = Object.entries(pend()).sort((a, b) => (a[1].at || 0) - (b[1].at || 0))[0]; if (!next) break;
+        const ms = (next[1].at || 0) - Date.now(); if (ms > 0) { await vNap(Math.min(ms, 60000)); continue; }
+        await vAttempt(+next[0], next[1], gen);
+      }
+    } finally { vWorking = false; if (gen !== vGen && token) vWork(); }
+  }
+  async function vAttempt(i, p, gen) {
+    const mine = () => gen === vGen && (pend()[i] || {}).job === p.job, kept = () => vHash(rawOf(i)) === p.src;
+    const drop = () => { pendSet(i); job(i); };
+    // hold: waits for the credit or for tomorrow, so coming back to the page doesn't start it.
+    const later = (st, ms, hold = false) => { if (!mine()) return; const idle = hold || st === "off" || p.n > 3; pendSet(i, { at: Date.now() + ms, n: p.n + 1, hold, st, idle }); job(i, { st, idle }); };
+    const failed = (say, status) => {
+      if (say === "ePay") return later("wPay", 6 * 3600000, true); if (say === "eLimit") return later("wLimit", 3600000, true);
+      if (status === 401) return job(i); // goes on after signing in
+      later(navigator.onLine === false ? "off" : "wait", pause(p.n));
+    };
+    if (!kept() || !rawOf(i)) return drop(); // the words were changed or removed since
+    const n0 = vnOf(i); if (p.study && n0 && n0.study) return drop(); // another device was faster
+    job(i, { st: p.study || p.noted ? "studying" : "shape" });
     // Other days' reflections, newest first: a second source, used only where two lessons truly meet.
     const others = jIds().filter(d => d !== dayOf(i)).flatMap(refs).filter(k => rawOf(k)).slice(0, 12).map(k => { const o = vnOf(k), d = dayOf(k); return { day: d + 1, passage: bare((o && o.passage) || otP(d) + " · " + ntP(d)), text: (o ? [...o.saw, ...o.me].join(" ") : rawOf(k)).slice(0, 800) }; });
-    try {
-      const study = await vApi("POST", null, { study: { transcript, saw: n.saw, chapters: n.chapters, others } }); if (gen !== vGen) return;
-      if (!await vnSave(i, { ...n, study, tr: null }, gen)) return;
-      job(i); vnShow(i);
-    } catch (e) { if (gen === vGen) job(i, { err: ["ePay", "eLimit", "eBusy"].includes(e.say) ? e.say : "eStudy", study: true }); }
+    const make = { transcript: rawOf(i), reading: bare(otP(dayOf(i)) + " · " + ntP(dayOf(i))), others, have: (p.study || p.noted) && n0 && n0.src === p.src ? { saw: n0.saw, chapters: n0.chapters } : null };
+    // The request may take minutes and the phone may drop it, so meanwhile the page also asks how far it is.
+    let end = null, none = 0, lost = 0; vFetch("POST", null, { make, job: p.job }).then(r => { end = { rec: r.job }; }, e => { end = { e }; }).then(() => woke && woke()); let woke = null;
+    for (;;) {
+      if (!end) await new Promise(ok => { const t = setTimeout(ok, 4000); woke = () => { clearTimeout(t); ok(); }; }); else if (!end.rec) await vNap(3000);
+      woke = null; if (!mine()) return; if (!kept()) return drop();
+      let rec = end && end.rec;
+      if (!rec) {
+        if (end && end.e.status) return failed(end.e.say, end.e.status);
+        try { rec = (await vFetch("GET", { job: p.job })).job; lost = 0; } catch (e) { if (e.status === 401 || end && ++lost > 2) return failed(e.say, e.status); continue; }
+        if (!mine()) return; if (!kept()) return drop();
+        // An earlier try's failure, or nothing at all: this try hasn't arrived (yet).
+        if (!rec || !rec.running && !rec.study && rec.tries <= p.seen) { if (end && ++none > 1) return failed(); continue; }
+      }
+      try {
+        if (rec.note && !p.noted) { if (!await vnSave(i, { ...rec.note, src: p.src, study: null, making: p.job }, gen)) return; p.noted = true; pendSet(i, { noted: true }); folds.set("t" + i, true); job(i, { st: "studying" }); vnShow(i); }
+        if (rec.study) { const n = vnOf(i); if (!n) return drop(); if (!await vnSave(i, { ...n, study: rec.study, tr: null, making: "" }, gen)) return; pendSet(i); job(i); vnShow(i); return; }
+      } catch (e) { return failed(e.say, e.status); } // made but not saved yet: the server still has it
+      if (rec.over) { pendSet(i); return job(i, { err: p.study || p.noted ? "eStudy" : "eNet", study: !!(p.study || p.noted) }); }
+      if (!rec.running) { pendSet(i, { seen: rec.tries }); return failed(rec.err === 402 ? "ePay" : rec.why === "daily limit" ? "eLimit" : ""); }
+    }
   }
   // Never redraw the writing box while they type in it.
   const vnShow = k => { trSoon(); redrawDay(dayOf(k)); if (view === "journal") renderJournal(); };
@@ -396,7 +460,7 @@
     const j = vJobs.get(i) || {}, n = vnOf(i);
     if (j.mp3) vTake(i, j.mp3); else if (j.study && n && n.src === vHash(rawOf(i))) vStudy(i); else vMake(i);
   }
-  function voiceReset() { vGen++; trPick.clear(); trJobs.clear(); try { localStorage.removeItem(TRK); localStorage.removeItem(TRF); } catch (e) {} vStop(); allRefs().forEach(k => { if (snOf(k)) vnDrop(snOf(k)); }); vJobs.clear(); vnCache.clear(); vnTried.clear(); if (token) vApi("DELETE", { all: "1" }).catch(() => {}); }
+  function voiceReset() { vGen++; store.set(VPK, {}); [...naps].forEach(f => f()); trPick.clear(); trJobs.clear(); try { localStorage.removeItem(TRK); localStorage.removeItem(TRF); } catch (e) {} vStop(); allRefs().forEach(k => { if (snOf(k)) vnDrop(snOf(k)); }); vJobs.clear(); vnCache.clear(); vnTried.clear(); if (token) vApi("DELETE", { all: "1" }).catch(() => {}); }
   // Pressing a button here must not take the focus out of the writing box first: that redraws the day and loses the press.
   document.addEventListener("mousedown", e => { if (e.target.closest(".vbtn")) e.preventDefault(); });
   document.addEventListener("click", e => {
