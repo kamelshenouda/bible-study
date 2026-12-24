@@ -6,7 +6,6 @@
 //   POST {translate: {lines, to: "ar" | "en"}} → {lines}  (the same lines in the other language)
 //   POST {egyptian: {lines}} → {lines}      (Arabic lines in simple Egyptian, the meaning unchanged)
 //   POST {group: {saw, me, title}} → {title, groups}   (which points belong to one idea, as places in the two lists, and a clear title)
-//   POST {tags: {lines}}         → {tags}   (2 to 4 topics from the plan's list)
 //   Any POST but {note} may carry `job`, 24 hex characters made by the page. The answer is then also kept for 20 minutes:
 //   GET ?job=…         → {job: {status, body} | {running: true} | null}
 //   Phones need it: Safari gives up on a request after 60 quiet seconds, and drops it when the screen locks.
@@ -20,7 +19,7 @@
 // reflections at $0.04) is shared, so everyone else has a daily limit each and one monthly limit together.
 import { createHash, randomBytes } from "node:crypto";
 import { verifyPerson, isOwner, redis, readBody } from "./_sync.js";
-import { transcribe, shape, study, translate, egyptian, group, tags, addedWords } from "./_voice.js";
+import { transcribe, shape, study, translate, egyptian, group, addedWords } from "./_voice.js";
 
 export const config = { maxDuration: 300 };
 const MAX_AUDIO = 4000000, MAX_TEXT = 40000, MAX_NOTE = 160000, MAX_NOTES = 1600; // Vercel accepts bodies up to 4.5 MB
@@ -77,7 +76,7 @@ export function makeHandler(fetchImpl = fetch, env = process.env, rand = () => r
       }
 
       let body; try { body = await readBody(req, MAX_AUDIO + 1000); } catch (e) { return send(e.status || 400, { error: "bad body" }); }
-      const { audio, transcript, reading, study: s, translate: tr, egyptian: eg, group: gr, tags: tg, make: mk, note } = body || {};
+      const { audio, transcript, reading, study: s, translate: tr, egyptian: eg, group: gr, make: mk, note } = body || {};
       if (note !== undefined) {
         const raw = note && typeof note === "object" && !Array.isArray(note) ? JSON.stringify(note) : "";
         if (!raw || raw.length > MAX_NOTE) return send(400, { error: "bad note" });
@@ -126,7 +125,6 @@ export function makeHandler(fetchImpl = fetch, env = process.env, rand = () => r
       if (s && typeof s.transcript === "string" && s.transcript.trim() && JSON.stringify(s).length <= 2 * MAX_TEXT) { await spend("study"); return send(200, await study(s, token, fetchImpl, owner)); }
       const good = l => Array.isArray(l) && l.length && l.length <= 400 && l.every(x => typeof x === "string") && l.some(x => x.trim()) && l.join("").length <= MAX_TEXT;
       if (eg && good(eg.lines)) { await spend("egyptian"); return send(200, { lines: await egyptian(eg.lines, token, fetchImpl) }); }
-      if (tg && good(tg.lines)) { await spend("tags"); return send(200, { tags: await tags(tg.lines, token, fetchImpl) }); }
       if (gr && Array.isArray(gr.saw) && Array.isArray(gr.me) && good([...gr.saw, ...gr.me])) { await spend("group"); return send(200, await group(gr.saw, gr.me, typeof gr.title === "string" ? gr.title.slice(0, 300) : "", token, fetchImpl)); }
       if (tr && ["ar", "en"].includes(tr.to) && good(tr.lines)) {
         await spend("translate");

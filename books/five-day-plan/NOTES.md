@@ -96,11 +96,6 @@
 - Safari gives up on a request after 60 quiet seconds (WebKit bug 165897), so other requests have a name too (`job`) and their answer is kept for 20 minutes. The page's own translating waits while notes are being made. Failures are logged in Vercel (the reason, never the words).
 - 24 Dec 2026, Kamel: "something visual while creating it … create first the reflection points and tell the user that they can check the reflection points until the study notes get generated". He saw three moving designs (Dawn, Stars, Written page) and picked **V3, Written page**: the parts of the Study Notes are written one after the other (`vPage` in `voice.js`). The reflection opens as soon as it is made, with a line saying it can be read meanwhile; then "My Study Notes are ready" appears under it and nothing jumps. It shows the step, never a percentage. In all looks.
 - 24 Dec 2026, Kamel: the last part of the Study Notes is titled "I need God's help to live this out" / "محتاج ربنا يساعدني أعيش الكلام ده" (it was "Lord, help me live this out"). It is a label in `NL` (`voice.js`), so saved notes and exports show it too.
-- 24 Dec 2026, Kamel: "auto generate some key words tags that I can filter by later in the journal page to connect the dots of what I learn from the word of God". Out of three designs he picked **G3, The thread**, and then: "I don't want anything in the mobile to look bulky". So: plain words, a hairline and small dots (`topics.js`).
-  - The Journal has two views, Reflections and Topics. A topic shows its reflections on one line in Bible order, then the topics found with it. Tapping one opens it, and Earlier / Later walk along the thread.
-  - Topics come from one fixed list in both languages (`TOPICS` in `fiveday.cjs`), so the same lesson always gets the same word. The AI gives each reflection two to four, once, also the older ones (`vTag`). They are kept in the note (`tags`).
-  - "Edit topics" at the foot of a reflection takes one away or adds one, also a word of my own (`~word`). What I chose (`mine`) is never replaced, also when the notes are made again.
-  - Only reflections with notes have topics. Each costs one small AI request, with the same limits for other readers as the other steps.
 
 ## Three looks to choose from (23 Dec 2026)
 
@@ -124,8 +119,8 @@ Kamel asked for the best phone layout on every page of the plan, saw three desig
 - Test: `node tests/five-day-plan-looks.e2e.mjs`, same build as the other browser tests.
 - **When he chooses:** make that look the only one, for everyone; remove the other two, the switch, `looks` in the API and the old markup it replaces.
 
-## Nothing bulky on the phone (Kamel, 24 Dec 2026)
+## Back to the look of PR #50 (Kamel, 24 Dec 2026, 23:06)
 
-"I don't want anything in the mobile to look bulky please." On phones (up to 640px), `src/slim.css` turns filled tiles, boxes, black switches and big titles into words, hairlines and thin outlines, in the three looks and the current design. It comes last in `css` in `book.json`; take it out there to get the earlier sizes back. So the phone now differs on purpose from the first pictures of the looks. Tap areas stay about 44px. New phone controls follow the same rule. The story cards keep their sizes, because Kamel asked for no empty space there. Computers are unchanged.
+"Take me back to the version before that message and let's take it again from here." The message was "I don't want anything in the mobile to look bulky please" (16:11). So everything published after it is off the page: topics (#51), the slim phone styles (#52) and the soft cards (#53). The code is in those three pull requests.
 
-**Soft cards (P6, the same day).** Lines alone still felt uncomfortable, and Kamel couldn't name why. From six versions of the same screens (as now, more space, bigger text, fewer things, no blue, soft cards) the pick was P6: what belongs together sits on one quiet card, and the next thing to do is one solid button. It is the second block in `src/slim.css`. Large coloured tiles and big titles stay out.
+Topics that reflections already have stay saved in the notes, without being shown: `cleanTags` in `fiveday.cjs` and `vnClean` in `voice.js` keep them. Don't remove that while notes may hold `tags`. Kamel had picked the topics design (G3, "The thread") one message earlier, so it can come back.
