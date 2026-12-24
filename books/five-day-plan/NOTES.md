@@ -8,6 +8,7 @@
 
 ## Today: the simple tracker (Dec 2026, from Kamel's YouVersion screenshots)
 - Tabs are Plan · Today. Today is a strip of all 260 reading days (day number, date, a tick when read, a dot when half read; today's date is the gradient pill), "Day N of 260", then two rows to tick: the Old Testament reading ("Genesis 40–42") and the New Testament reading, one item each (Kamel preferred ranges over one row per chapter). "Start / Continue reading" opens the next unticked reading on Bible.com (NLT, or AVD in Arabic). The reflection box opens from "Add a reflection" (or shows when the day has one).
+- **Chapter by chapter** (Kamel, 24 Dec 2026, after reading Genesis 1 and 2 of 1–3; replaces "one tick per reading"): a reading with several chapters has a small circle for each. The big circle ticks them all; the last chapter ticks the reading; Read opens and names the next chapter ("Read Genesis 3"). Saved as `days[i].c = { o: […], n: […] }`, places in `OT_CH` / `NT_CH`; a full reading is stored as `o` / `n` / `done` as before. Every chapter ticked counts in My plan, also on a half-read day. Pages from before this (`v` under 3) can't wipe them (`keepMore`). A reflection never ticks a chapter.
 - My journey (chapters and books, bookshelf, year ring, moments, reflections) is folded under "My journey" below the day; open or closed is remembered on the device.
 - The pill by the heading says "4 missed days" (or "Your plan") and opens the plan sheet: % read, start and end dates, progress bar, the missed days (tick a whole day, or open it), and "Catch up now".
 

@@ -51,6 +51,14 @@ try {
       const was = await p.locator('#today .ck.on[data-part="o"], #today [data-part="o"][aria-pressed="true"], #today [data-part="o"][aria-checked="true"]').count();
       await p.click('#today [data-part="o"]'); const now = await p.locator('#today .ck.on[data-part="o"], #today [data-part="o"][aria-pressed="true"], #today [data-part="o"][aria-checked="true"]').count();
       expect(was !== now, `look ${L}: ticking a reading`);
+      { // one tick for each chapter: reading goes on at the next one, and the last chapter ticks the whole reading
+        const big = '#today .chr[data-part="o"]', chip = k => `#today .chn[data-l="o"][data-k="${k}"]`, on = s => p.locator(s).getAttribute("aria-checked"); if (await on(big) === "true") await p.click(big);
+        const n = await p.locator('#today .chn[data-l="o"]').count(), nums = await p.locator('#today .chn[data-l="o"] .num').allInnerTexts(); expect(n > 1, "chapters to tick: " + n);
+        await p.click(chip(0)); const href = await p.locator("#readBtn, a.kread").first().getAttribute("href"); expect(await on(chip(0)) === "true" && await on(big) === "false" && href.includes("." + nums[1] + "."), `look ${L}: Read goes on at chapter ${nums[1]}: ${href}`);
+        await p.reload(); await p.waitForSelector(chip(0)); expect(await on(chip(0)) === "true" && await on(chip(1)) === "false", `look ${L}: the chapter stays ticked`);
+        for (let k = 1; k < n; k++) await p.click(chip(k)); expect(await on(big) === "true", `look ${L}: all chapters make the reading read`);
+        await p.click(chip(n - 1)); expect(await on(big) === "false" && await on(chip(0)) === "true" && await fits(p), `look ${L}: one chapter can be taken back`); await p.click(big); expect(await on(chip(n - 1)) === "true", `look ${L}: the big circle ticks them all`); if (was === 0) await p.click(big);
+      }
       await p.click("[data-kpen] >> nth=0"); expect(await p.isVisible("#today .rich"), `look ${L}: the invitation opens the writing box`);
       await p.click('#today [data-a="vDone"]'); expect(!(await p.locator("#today .rich").count()), `look ${L}: Done closes an empty box`);
       await p.click('#tabbar [data-v="journal"]'); if (L === 3) { await p.click('[data-jb][aria-pressed="true"]'); expect(!(await p.locator('[data-jb][aria-pressed="true"]').count()), "look 3: tapping the chosen book again shows every book"); }

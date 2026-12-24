@@ -589,6 +589,11 @@ button.dd:not([disabled]):hover{transform:scale(1.25)}
 .ck svg{width:18px;height:18px}
 .chr.on .ck,.ck.on{border-color:transparent;background:linear-gradient(135deg,#7AF5E6,#2EA8F5,#3D6CF2)}
 .chr.on .cn{color:var(--sub)}
+/* a circle for each chapter of a reading */
+.chs{display:flex;flex-wrap:wrap;gap:10px;padding-inline-start:46px;margin:2px 0 8px}
+.chn{position:relative;min-width:36px;height:36px;padding:0;border:1.5px solid var(--sub);border-radius:999px;background:none;color:var(--ink);font:600 14px/1 Montserrat,sans-serif;cursor:pointer;transition:background .2s,border-color .2s}[lang="ar"] .chn{font-family:Cairo,sans-serif;font-weight:700}
+.chn .num{font-size:15px}.chn.nm{padding:0 14px}.chn::after{content:"";position:absolute;inset:-5.5px}
+.chn.on{border-color:transparent;background:linear-gradient(135deg,#7AF5E6,#2EA8F5,#3D6CF2) border-box;color:#0b0b0d}.chn.new{animation:pop .45s cubic-bezier(.3,1.6,.5,1)}.chn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .chr.new .ck{animation:pop .45s cubic-bezier(.3,1.6,.5,1)}
 @keyframes pop{0%{transform:scale(.6)}100%{transform:scale(1)}}
 .chr:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
@@ -627,7 +632,7 @@ dialog.sheet[open]{animation:sheetIn .4s cubic-bezier(.22,1,.36,1)}
 .shmore{padding:18px 22px 0}
 .grad-b{background:linear-gradient(90deg,#7AF5E6,#2EA8F5,#3D6CF2);color:#0b0b0d}
 dialog.sheet .toast{position:fixed}
-@media (prefers-reduced-motion:reduce){dialog.sheet[open],.chr.new .ck{animation:none}}
+@media (prefers-reduced-motion:reduce){dialog.sheet[open],.chr.new .ck,.chn.new{animation:none}}
 .chr .cn{display:flex;flex-direction:column;gap:2px}
 .chr .cn .label{font-size:10px}
 .cqbar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:16px 22px 0;padding:10px 14px;border-radius:999px;background:var(--now);border:1px solid var(--accent);font:400 13px/1.3 Montserrat,sans-serif;color:var(--ink)}
