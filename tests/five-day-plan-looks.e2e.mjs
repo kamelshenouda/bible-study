@@ -80,7 +80,9 @@ try {
     const at = () => p.evaluate(() => [...document.querySelectorAll(".scard")].findIndex(x => x.classList.contains("on"))), away = lang === "ar" ? 60 : w - 60, back = w - away;
     await p.waitForSelector(".scard.on"); await p.touchscreen.tap(away, 350); await p.waitForTimeout(500); expect(await at() === 1, "one tap, one card forward: " + await at());
     await p.touchscreen.tap(back, 350); await p.waitForTimeout(500); expect(await at() === 0, "a tap on the other side goes back");
-    await p.evaluate(() => { for (let i = 0; i < 11; i++) document.getElementById("sNext").click(); }); await p.waitForSelector(".send.on"); await p.fill("#lbyS", "1986"); await p.waitForTimeout(900);
+    const cta = () => p.innerText("#setup"), [more, set] = lang === "ar" ? ["كمّل", "جهّز خطتي"] : ["Continue", "Set up my plan"];
+    for (let i = 0; i < 11; i++) { expect(await at() === i && await cta() === more, `card ${i + 1} says ${more}: ` + await cta()); await p.click("#setup"); }
+    await p.waitForSelector(".send.on"); expect(await cta() === set, "the last card says " + set); await p.fill("#lbyS", "1986"); await p.waitForTimeout(900);
     const card = await p.evaluate(() => { const b = document.getElementById("setup").getBoundingClientRect(), e = document.querySelector(".send"); return { cta: b.top > 0 && b.bottom <= innerHeight, over: e.scrollHeight - e.clientHeight, wide: [...e.querySelectorAll(".lln,.llb,.lpriv")].filter(x => x.scrollWidth > x.clientWidth + 1).length, rows: e.querySelectorAll(".lln").length }; });
     expect(card.cta && card.over <= 1 && !card.wide && card.rows === 4, `last card with a year (${lang}): ` + JSON.stringify(card));
     await p.reload(); await p.waitForSelector(".scard.on"); expect(await p.inputValue("#lbyS") === "1986", "the birth year is still there after a reload");

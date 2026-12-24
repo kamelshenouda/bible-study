@@ -55,7 +55,7 @@ const EN={
   d9:"the first year of Darius the Mede (Daniel 9:1), about 539–538 BC",d6:"the reign of Darius the Mede, just after Babylon fell (Daniel 6:1, 28), about 538 BC",
   ez1:"the first year of Cyrus (Ezra 1:1), about 538 BC",d10:"the third year of Cyrus (Daniel 10:1), about 536 BC"},
  readStory:"Read the full story ↓",backFilm:"Back to the film",nextUp:"Next",theEnd:"The end of the story",theEndSub:"“As for you, go your way till the end. You will rest, and then at the end of the days you will rise.” Daniel 12:13",
- wbT:"Warren Wiersbe",wbCh:"Chapter theme",wbPts:"His teaching here",wbLife:"For my life",wbQ:"In his words",wbNote:"Headings and the quote are Wiersbe’s exact words; the points summarize his teaching.",wbView:"Wiersbe’s reading (his view): ",wbRevL:"Warren Wiersbe · Closing review",wbRevSub:"His review of Daniel’s life: nine traits, each linked to the milestones where you see it.",wbSee:"See it in",wbExact:"His heading",
+ wbT:"Warren Wiersbe",wbCh:"Chapter theme",wbPts:"His teaching here",wbLife:"For my life",wbQ:"In his words",wbNote:"Headings and the quote are Wiersbe’s exact words; the points summarize his teaching.",wbView:"Wiersbe’s reading (his view): ",wbRevL:"Warren Wiersbe · Closing review",wbRevSub:"His review of Daniel’s life: nine traits, each linked to the milestones where I see it.",wbSee:"See it in",wbExact:"His heading",
  kings:null,books:BOOKS,
  foot:[
   ["How to read this page.","Every story bullet restates what the Scripture text says. Each scene carries its verses, with links that open the passage in the New Living Translation (NLT) and the Arabic Van Dyke (AVD)."],
