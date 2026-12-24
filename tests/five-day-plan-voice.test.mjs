@@ -115,6 +115,25 @@ test("translation: same lines in the other language; a missing line is asked for
   assert.equal((await w.run(w.h, "POST", "guest", { translate: { lines: ["one"], to: "ar" } })).status, 429);
 });
 
+test("Arabic notes end in simple Egyptian; Scripture and the principle's opening are never touched", async () => {
+  const eg = b => b.messages[0].content.startsWith("You are an Egyptian"), rows = b => [...b.messages[1].content.matchAll(/^(\d+)\. (.*)$/gm)].map(m => ({ line: +m[1], text: m[2] }));
+  const fix = s => s.replace("لأكون مثله", "عشان أكون زيه");
+  const w = world(b => eg(b) ? rows(b).map(r => r.line === 2 ? { ...r, text: "كلام «متغير»" } : r.line === 3 ? { ...r, text: "أثق في ربنا." } : r.line === 6 ? { ...r, text: "ربنا قال: مش كويس آدم يبقى لوحده." } : { ...r, text: fix(r.text) }) : []);
+  const lines = ["دعوة لأكون مثله", "ربنا قال «ليكن نور»", "كرجل لله، أثق في ربنا.", "", "Genesis", "ربنا قال: ليس جيدا أن يكون آدم وحده.", "أتعلم الصبر في عملي النهاردة"];
+  const r = await w.run(w.h, "POST", "guest", { egyptian: { lines } });
+  assert.deepEqual([r.status, r.body.lines], [200, ["دعوة عشان أكون زيه", ...lines.slice(1, 6), "أتعلم الصبر في شغلي النهارده"]]); assert.ok(!w.asked[0].messages[1].content.includes("Genesis"));
+  for (const bad of [{ lines: [] }, { lines: [1] }, { lines: ["x".repeat(40001)] }]) assert.equal((await w.run(w.h, "POST", "guest", { egyptian: bad })).status, 400);
+  const AR = { title: "دعوة لأكون مثله", principle: "كرجل لله، أثق في ربنا.", sections: [{ heading: "ربنا صاحي", ref: "ACT 12:6", observation: "بطرس كان نايم.", points: ["لأكون مثله أنام في سلام."], apply: "أنام." }], live: [{ word: "أنام", text: "أصلي." }], question: "إيه اللي مصحيني؟" };
+  const study = { transcript: "بطرس كان نايم", saw: ["بطرس كان نايم."], chapters: ["ACT 12"] };
+  let ok = true; const k = world(b => eg(b) ? (ok ? rows(b).map(r => ({ ...r, text: fix(r.text) })) : []) : b.messages[0].content.startsWith("You write") ? AR : []);
+  const s = (await k.run(k.h, "POST", "kamel", { study })).body; assert.deepEqual([s.title, s.sections[0].points[0], s.eg], ["دعوة عشان أكون زيه", "عشان أكون زيه أنام في سلام.", true]);
+  ok = false; const s2 = (await k.run(k.h, "POST", "kamel", { study })).body; assert.deepEqual([s2.title, s2.eg], [AR.title, false], "a failed last step keeps the notes, to be put right later");
+  // The reflection itself is the person's own words: only a line with a formal word goes through.
+  const o = world(b => eg(b) ? rows(b).map(r => ({ ...r, text: fix(r.text) })) : b.messages[0].content.startsWith("You turn") ? { title: "ربنا صاحي", saw: ["بطرس كان نايم.", "عايز لأكون مثله."], me: [] } : []);
+  assert.deepEqual((await o.run(o.h, "POST", "kamel", { transcript: "بطرس كان نايم" })).body.saw, ["بطرس كان نايم.", "عايز عشان أكون زيه."]); assert.ok(!o.asked.find(eg).messages[1].content.includes("نايم"));
+  assert.ok(F.formalAr("قصته اللي يراها حسنة") && !F.formalAr("ربنا قال «ليس جيدا» وأنا بثق فيه"));
+});
+
 test("several reflections a day: cleaned, merged with the day, and safe from pages that don't know them", async () => {
   const id = "b".repeat(24), start = "2026-12-20", day = { note: "a", t: 5, more: { 1: { note: "b", sn: id }, 2: { note: "" }, 9: { note: "no" }, x: { note: "no" } } };
   assert.deepEqual(F.cleanState({ start, nt: 1, days: { 3: day } }).days[3].more, { 1: { note: "b", sn: id } });

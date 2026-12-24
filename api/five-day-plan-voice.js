@@ -4,6 +4,7 @@
 //   POST {transcript, reading} → the tidied reflection
 //   POST {study: {transcript, saw, chapters, others}} → the Study Notes
 //   POST {translate: {lines, to: "ar" | "en"}} → {lines}  (the same lines in the other language)
+//   POST {egyptian: {lines}} → {lines}      (Arabic lines in simple Egyptian, the meaning unchanged)
 //   POST {note}        → {id}                  (keeps what was made)
 //   DELETE ?id=… or ?all=1 → 204
 // Open to everyone who signs in. The Google accounts in REFLECTION_EMAILS (comma separated) are Kamel's own: their
@@ -11,7 +12,7 @@
 // reflections at $0.04) is shared, so everyone else has a daily limit each and one monthly limit together.
 import { randomBytes } from "node:crypto";
 import { verifyPerson, isOwner, redis, readBody } from "./_sync.js";
-import { transcribe, shape, study, translate, addedWords } from "./_voice.js";
+import { transcribe, shape, study, translate, egyptian, addedWords } from "./_voice.js";
 
 export const config = { maxDuration: 300 };
 const MAX_AUDIO = 4000000, MAX_TEXT = 40000, MAX_NOTE = 160000, MAX_NOTES = 1600; // Vercel accepts bodies up to 4.5 MB
@@ -56,7 +57,7 @@ export function makeHandler(fetchImpl = fetch, env = process.env, rand = () => r
       }
 
       let body; try { body = await readBody(req, MAX_AUDIO + 1000); } catch (e) { return send(e.status || 400, { error: "bad body" }); }
-      const { audio, transcript, reading, study: s, translate: tr, note } = body || {};
+      const { audio, transcript, reading, study: s, translate: tr, egyptian: eg, note } = body || {};
       if (note !== undefined) {
         const raw = note && typeof note === "object" && !Array.isArray(note) ? JSON.stringify(note) : "";
         if (!raw || raw.length > MAX_NOTE) return send(400, { error: "bad note" });
@@ -80,7 +81,9 @@ export function makeHandler(fetchImpl = fetch, env = process.env, rand = () => r
         return send(200, { ...n, added: addedWords(transcript, [n.title, n.passage, ...n.saw, ...n.me].join("\n")) });
       }
       if (s && typeof s.transcript === "string" && s.transcript.trim() && JSON.stringify(s).length <= 2 * MAX_TEXT) { await spend("study"); return send(200, await study(s, token, fetchImpl, owner)); }
-      if (tr && ["ar", "en"].includes(tr.to) && Array.isArray(tr.lines) && tr.lines.length && tr.lines.length <= 400 && tr.lines.every(x => typeof x === "string") && tr.lines.some(x => x.trim()) && tr.lines.join("").length <= MAX_TEXT) {
+      const good = l => Array.isArray(l) && l.length && l.length <= 400 && l.every(x => typeof x === "string") && l.some(x => x.trim()) && l.join("").length <= MAX_TEXT;
+      if (eg && good(eg.lines)) { await spend("egyptian"); return send(200, { lines: await egyptian(eg.lines, token, fetchImpl) }); }
+      if (tr && ["ar", "en"].includes(tr.to) && good(tr.lines)) {
         await spend("translate");
         return send(200, { lines: await translate(tr.lines, tr.to, token, fetchImpl) });
       }

@@ -154,5 +154,8 @@
     const age = year - by, past = age >= to, years = past ? 10 : to - age;
     return { age, past, years, ot: years * ot, nt: years * nt };
   }
-  return { lifetime, mdToHtml, mdPlain, journey, streak, OT, NT, DAYS, WEEKS, NT_OPTS, OT_OPTS, NOTE_MAX, PHOTO_MAX, REFL_MAX, keepMore, OT_CH, NT_CH, otDay, ntDay, passage, iso, fromIso, addDays, nextSunday, dateOf, position, cleanState, mergeState };
+  // Words that only formal Arabic has: a note that shows one is put into simple Egyptian.
+  const FORMAL = /(^|[^\u0600-\u06ff])[وف]?(ليس|ليست|لست|الذي|التي|الذين|هذا|هذه|ذلك|تلك|عندما|حينما|لكي|لأجل|سوف|يجب|كيف|ماذا|أين|الآن|أيضا|أيضًا|أيضاً|فقط|لن|لديه|لدي|لديها|بينما|يرى|يراه|يراها|رأى|رأيت|مثله|مثلها|يستطيع|أستطيع|لأكون|ليكون|لأنني|إنني|نحو|شيئا|شيئاً|شيئًا)(?![\u0600-\u06ff\u064b-\u065f])/;
+  const formalAr = s => FORMAL.test(String(s).replace(/«[^»]*»/g, ""));
+  return { formalAr, lifetime, mdToHtml, mdPlain, journey, streak, OT, NT, DAYS, WEEKS, NT_OPTS, OT_OPTS, NOTE_MAX, PHOTO_MAX, REFL_MAX, keepMore, OT_CH, NT_CH, otDay, ntDay, passage, iso, fromIso, addDays, nextSunday, dateOf, position, cleanState, mergeState };
 });
