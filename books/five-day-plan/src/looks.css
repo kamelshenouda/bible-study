@@ -245,3 +245,10 @@ a.kread{position:absolute;top:20px;inset-inline-end:18px;display:inline-flex;ali
 @media (max-width:640px) and (max-height:680px){[data-look] .send .lln{min-height:37px}[data-look] .send>div>p{line-height:1.45;margin-bottom:8px}[data-look] .send .life.lsm{padding-block:8px}[data-look] .send .life .lpriv{margin-top:6px}[data-look] .send .life .lres{margin-top:4px}}
 @media (max-width:640px) and (max-height:600px){[data-look] .send h2{font-size:28px;margin-bottom:4px}[data-look] .send .lln{min-height:31px;font-size:15px}[data-look] .send .lbig b{font-size:22px}[data-look] .send .life .lres .llb{padding-block:6px 4px}[data-look] .send .life .lby{height:36px}[data-look] .send .sin{min-height:36px}}
 @media (min-width:641px){[data-look] .send h2{font-size:52px;white-space:nowrap}}[lang="ar"][data-look] .send h2{padding-bottom:.14em;margin-bottom:0}
+/* My plan on a phone: its title bar stays, so sections scroll under it and not under the menu button; the page fades out behind Begin my plan */
+@media (max-width:640px){
+  [data-look] #v-plan .pbar{position:sticky;top:-12px;z-index:6;margin:-12px -20px 0;padding:12px 20px 4px;min-height:64px;background:#0a0a0b}[data-look][data-theme="light"] #v-plan .pbar{background:#fcfcfd}
+  [data-look] #v-plan .pbar::after{content:"";position:absolute;inset:100% 0 auto;height:16px;background:linear-gradient(#0a0a0b,rgba(10,10,11,0));pointer-events:none}[data-look][data-theme="light"] #v-plan .pbar::after{background:linear-gradient(#fcfcfd,rgba(252,252,253,0))}
+  [data-look]:not(.begun) #v-plan .pin::after{content:"";position:fixed;inset:auto 0 0;height:calc(118px + env(safe-area-inset-bottom));z-index:4;background:linear-gradient(rgba(16,35,74,0),#10234a 45%);pointer-events:none}[data-look][data-theme="light"]:not(.begun) #v-plan .pin::after{background:linear-gradient(rgba(220,232,251,0),#dce8fb 45%)}
+}
+[dir="rtl"][data-look] :is(.kf .v,#stats .panel>.num){text-align:right}

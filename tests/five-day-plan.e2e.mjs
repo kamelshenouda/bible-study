@@ -98,15 +98,15 @@ try {
     expect(await laptop.isVisible("#sGo") && (await txt(laptop, "sGo")) === "Set up my plan", "last card: How about you? → Set up my plan");
     { // until 80 or 90: birth year on the last card → your age, years left, times through each Testament (default plan: OT once, NT once)
       const Y = new Date().getFullYear(), by = Y - 35;
-      expect((await laptop.locator(".lsm .lres").innerText()).includes("Type your birth year"), "asks for the birth year");
+      expect((await laptop.locator(".lsm .lres").innerText()).includes("Type my birth year"), "asks for the birth year");
       await laptop.fill("#lbyS", String(by));
       const ag = await laptop.locator(".lsm .lage").innerText(), r = await laptop.locator(".lsm .lnums").innerText();
-      expect(/35\s*your age now/i.test(ag) && /45\s*years until 80/i.test(ag) && r.split("45×").length === 3 && (await laptop.locator(".lsm .lres h3").innerText()) === "Until you're 80", "age 35, 45 years to 80: 45× OT, 45× NT " + JSON.stringify([ag, r]));
+      expect(/35\s*my age now/i.test(ag) && /45\s*years until 80/i.test(ag) && r.split("45×").length === 3 && (await laptop.locator(".lsm .lres h3").innerText()) === "Until I'm 80", "age 35, 45 years to 80: 45× OT, 45× NT " + JSON.stringify([ag, r]));
       expect(!(await laptop.locator(".lsm [data-to]").count()) && !(await laptop.locator(".lsm .lverse").count()), "only 80: no 80/90 choice, no verse");
       step("until 80: birth year " + by + " shows age 35 and 45 years to 80 (45× OT, 45× NT on the default plan)");
     }
     await laptop.click("#sGo");
-    expect(await laptop.isVisible("#v-plan") && await laptop.isVisible("#hero") && await laptop.isVisible("#hero #begin") && (await laptop.textContent("#setupL")) === "Set up your plan" && new URL(laptop.url()).hash === "#plan", "the plan panel opens with setup");
+    expect(await laptop.isVisible("#v-plan") && await laptop.isVisible("#hero") && await laptop.isVisible("#hero #begin") && (await laptop.textContent("#setupL")) === "Set up my plan" && new URL(laptop.url()).hash === "#plan", "the plan panel opens with setup");
     await laptop.keyboard.press("Escape"); expect(!(await laptop.isVisible("#v-plan")) && await laptop.isVisible("#v-story"), "Escape closes the panel back to the story");
     await laptop.click("#setup"); expect(await laptop.isVisible("#v-plan"), "the pill opens it too");
   }
@@ -147,7 +147,7 @@ try {
   expect(saved() === null, "nothing sent before sign-in");
   step("Begin my plan → Today view with day " + (cur + 1) + " (" + p.kind + "): right OT and NT chapters");
   await tab(laptop, "plan");
-  expect(await laptop.isVisible("#v-plan") && await laptop.isVisible("#hero") && await laptop.isVisible("#kf") && await laptop.isVisible("#week") && (await laptop.textContent("#setupL")) === "Your plan" && !(await laptop.isVisible("#begin")) && await laptop.isVisible("#chart") && (await laptop.getAttribute("#reset", "hidden")) === null, "Plan view keeps intro, setup and year");
+  expect(await laptop.isVisible("#v-plan") && await laptop.isVisible("#hero") && await laptop.isVisible("#kf") && await laptop.isVisible("#week") && (await laptop.textContent("#setupL")) === "My plan" && !(await laptop.isVisible("#begin")) && await laptop.isVisible("#chart") && (await laptop.getAttribute("#reset", "hidden")) === null, "Plan view keeps intro, setup and year");
   expect(new URL(laptop.url()).hash === "#plan", "plan in URL");
   expect(await laptop.evaluate(() => document.querySelector("#v-plan .pin > *").id) === "hero", "the title with its settings sits at the top of the panel");
   expect(await laptop.isVisible("#why [data-story]"), "the story is one tap away from the panel");
@@ -260,7 +260,7 @@ try {
   await laptop.click("#gateClose");
   step("after sign out, a tick asks to sign in again and isn't made");
 
-  // Back after a break: plan began 4 weeks ago, nothing read. Your plan → Catch up now walks through the missed days; the end date stays.
+  // Back after a break: plan began 4 weeks ago, nothing read. My plan → Catch up now walks through the missed days; the end date stays.
   const old = F.iso(F.addDays(now, -now.getDay() - 28)), po = F.position(old, now), due = Math.min(po.idx, 260);
   async function breakDevice(opts) {
     const d = await device(opts || { viewport: { width: 1200, height: 900 }, reducedMotion: "reduce" });
@@ -288,7 +288,7 @@ try {
   expect((await k.textContent("#shReset")).startsWith("Tap again"), "start over asks for a second tap");
   await k.click("#shReset"); await k.waitForTimeout(300);
   expect(!(await k.isVisible("#sheet")) && await k.isVisible("#v-story") && (await txt(k, "sCount")) === "1 of 12" && saved() === null, "start over from the plan sheet clears the plan");
-  step(`back after a break (${due} missed): Your plan → Catch up now reads them in order (Day 1, then Day 2…); the end date stays; Stop returns to today; Start over (two taps) in the sheet clears it`);
+  step(`back after a break (${due} missed): My plan → Catch up now reads them in order (Day 1, then Day 2…); the end date stays; Stop returns to today; Start over (two taps) in the sheet clears it`);
   const ph = await breakDevice({ viewport: { width: 390, height: 844 }, reducedMotion: "reduce", isMobile: true });
   await ph.screenshot({ path: shots + "/fd-catchup-phone.png", fullPage: true });
 
