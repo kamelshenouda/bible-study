@@ -168,7 +168,7 @@
     $("expBtn").innerHTML = li("out"); $("expBtn").setAttribute("aria-label", tx.exBtn); $("expBtn").hidden = !all.length; $("jFind").hidden = !all.length || !find;
     q.placeholder = tx.jSearch; q.setAttribute("aria-label", tx.jSearch);
     if (!all.length) { // the same invitation as in the current design
-      const p = lookPick; lookPick = 0; renderJournal(); lookPick = p; $("journalH").textContent = tx.vJournal; $("jSz").innerHTML = ""; return; }
+      const p = lookPick; lookPick = 0; drawJournal(); lookPick = p; $("journalH").textContent = tx.vJournal; $("jSz").innerHTML = ""; return; }
     const cnt = new Map(); all.forEach(k => reflBooks(k).forEach(b => cnt.set(b, (cnt.get(b) || 0) + 1)));
     if (jf.includes(":") && !cnt.has(jf)) jf = "all";
     if (L === 3 && jf === "all" && !jAll) { const cur = ["o", "n"].map(l => l + ":" + curBook(l)).find(k => cnt.has(k)); jf = cur || [...cnt.keys()][0] || "all"; } // opens on the book you are in
@@ -230,7 +230,7 @@
     d.setAttribute("aria-label", tx.vJournal);
     const nav = `<div class="rnav"><button type="button" id="rPrev"${rAt >= rIds.length - 1 ? " disabled" : ""}>${fwdIc(false)}<span>${esc(tx.rEarlier)}</span></button><span class="small num" role="status" aria-label="${esc(tx.rOf(rAt + 1, rIds.length))}">${rAt + 1} / ${rIds.length}</span><button type="button" id="rNext"${rAt <= 0 ? " disabled" : ""}><span>${esc(tx.rLater)}</span>${fwdIc(true)}</button></div>`;
     d.innerHTML = `<div class="rtop"><button type="button" class="kico" id="rX" aria-label="${esc(x.back)}">${fwdIc(false)}</button><span class="rtr">${has && GOOGLE_CLIENT_ID ? `<button type="button" class="kico" data-tr="${k}" aria-label="${esc(trName)}" title="${esc(trName)}" aria-pressed="${!!tr && trOn(k)}">${GLOBE}</button>` : ""}<button type="button" class="kico kaa" id="kAa" aria-label="${esc(vt().size)}" aria-expanded="${d.classList.contains("sz")}">Aa</button><button type="button" class="kico" data-edit="${k}" aria-label="${esc(tx.rEdit)}">${PENCIL}</button></span></div><div class="kszr">${sizer()}</div>
-      <article class="rbody">${L === 2 ? `<div class="ke khead"><span class="kd"><small>${esc(shortDay(i))}</small><b class="num">${o.d.getDate()}</b></span><div class="kx"><span class="kl">${esc(otP(i))} · ${esc(ntP(i))}</span>${h1}</div></div>` : `<span class="kl klab${L === 3 ? " ac" : ""}"><bdi>${L === 3 ? esc(o.where) : day}</bdi></span>${h1}`}${busy ? bar : ""}${body}${pics}${busy ? "" : bar}${L === 1 ? "" : `<p class="ks kend">${day}</p>`}${L === 2 ? nav : ""}</article>
+      <article class="rbody">${L === 2 ? `<div class="ke khead"><span class="kd"><small>${esc(shortDay(i))}</small><b class="num">${o.d.getDate()}</b></span><div class="kx"><span class="kl">${esc(otP(i))} · ${esc(ntP(i))}</span>${h1}</div></div>` : `<span class="kl klab${L === 3 ? " ac" : ""}"><bdi>${L === 3 ? esc(o.where) : day}</bdi></span>${h1}`}${busy ? bar : ""}${body}${pics}${tagBar(k)}${busy ? "" : bar}${L === 1 ? "" : `<p class="ks kend">${day}</p>`}${L === 2 ? nav : ""}</article>
       ${L === 2 ? `<nav class="tabbar ktabs">${$("tabbar").innerHTML}</nav>` : nav}`;
     d.scrollTop = 0; hydratePhotos();
   }

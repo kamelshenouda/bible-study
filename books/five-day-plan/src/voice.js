@@ -31,7 +31,7 @@
     if (!n || typeof n !== "object") return null;
     const S = x => typeof x === "string" ? x : "", ver = v => v && typeof v === "object" && /^[1-3]?[A-Z]{2,3}$/.test(v.code) && Number.isInteger(v.ch) ? { code: v.code, ch: v.ch, from: v.from | 0, to: v.to | 0, en: S(v.en), ar: S(v.ar), text: S(v.text) } : null;
     const s = n.study && typeof n.study === "object" ? n.study : null, saw = strs(n.saw), me = strs(n.me);
-    return { /* topics chosen earlier: kept with the note, not shown (see NOTES.md) */ ...(!deep && F.cleanTags(n.tags) ? { tags: F.cleanTags(n.tags), mine: n.mine === true } : {}), src: S(n.src), making: /^[a-f0-9]{24}$/.test(n.making) ? n.making : "", lang: n.lang === "ar" ? "ar" : "en", title: S(n.title), passage: S(n.passage), saw, me, groups: groupsOf(n.groups, saw, me), verses: saw.map((_, k) => ver((n.verses || [])[k])), added: strs(n.added), chapters: strs(n.chapters), checked: n.checked === true,
+    return { ...(!deep && F.cleanTags(n.tags) ? { tags: F.cleanTags(n.tags), mine: n.mine === true } : {}), src: S(n.src), making: /^[a-f0-9]{24}$/.test(n.making) ? n.making : "", lang: n.lang === "ar" ? "ar" : "en", title: S(n.title), passage: S(n.passage), saw, me, groups: groupsOf(n.groups, saw, me), verses: saw.map((_, k) => ver((n.verses || [])[k])), added: strs(n.added), chapters: strs(n.chapters), checked: n.checked === true,
       tr: !deep && n.tr ? vnClean({ ...n.tr, verses: n.verses, groups: n.groups }, true) : null, // the same note in the other language
       study: s && S(s.principle) ? { lang: s.lang === "ar" ? "ar" : "en", title: S(s.title), principle: S(s.principle), question: S(s.question), checked: s.checked === true, eg: s.eg === true,
         sections: (Array.isArray(s.sections) ? s.sections : []).filter(Boolean).map(o => ({ heading: S(o.heading), verse: ver(o.verse), observation: S(o.observation), points: strs(o.points), apply: S(o.apply) })),
@@ -126,7 +126,7 @@
   function partsHtml(k, fid, studyOpen) {
     const n = nOf(k), x = vt(), raw = noteOf(k).trim(), lab = h => `<span class="label">${esc(h)}</span>`; if (!n) return raw ? trBar(k) + rawHtml(k) : "";
     return trBar(k) + fold(fid + "|refl", true, "part prefl", lab(x.refl), reflPart(n) + ownWords(k, fid))
-      + (n.study ? fold(fid + "|study", !!studyOpen, "part pstudy", lab(x.notes), studyPart(n, fid)) : "");
+      + (n.study ? fold(fid + "|study", !!studyOpen, "part pstudy", lab(x.notes), studyPart(n, fid)) : "") + tagBar(k);
   }
   // A finished reflection as a closed note: its title, then everything inside. `at` says where it is shown: t (Today) or j (Journal).
   // Its inside is drawn only when it opens, so a long Journal stays quick.
@@ -222,8 +222,8 @@
       if ([...vJobs.values()].some(j => !j.err && !j.idle)) { wait = 5000; break; }
       const k = allRefs().filter(trNeeds).sort((a, b) => b - a)[0];
       if (k === undefined) {
-        const g = egStop ? undefined : allRefs().filter(q => grNeeds(q) || egNeeds(q)).sort((a, b) => b - a)[0]; if (g === undefined) break;
-        const sort = grNeeds(g), id = (sort ? grId : egId)(g), err = await (sort ? vGroup : vEgyptian)(g);
+        const g = egStop ? undefined : allRefs().filter(q => grNeeds(q) || egNeeds(q) || tgNeeds(q)).sort((a, b) => b - a)[0]; if (g === undefined) break;
+        const [idOf, make] = grNeeds(g) ? [grId, vGroup] : egNeeds(g) ? [egId, vEgyptian] : [tgId, vTag], id = idOf(g), err = await make(g);
         if (err === "eBusy" && trBusyN++ < 5) { wait = 60000; break; }
         if (err === "ePay" || err === "eLimit" || err === "eBusy") { egStop = true; break; }
         if (err) store.set(TRF, { ...store.get(TRF), [id]: ((store.get(TRF) || {})[id] || 0) + 1 });
@@ -242,7 +242,7 @@
   const sizer = () => { const x = vt(), b = (d, c, l) => `<button type="button" data-sz="${d}" class="${c}" aria-label="${esc(l)}" title="${esc(l)}"${sz + d in SIZES ? "" : " disabled"}>A</button>`; return `<span class="rsz" role="group" aria-label="${esc(x.size)}" dir="ltr">${b(-1, "s", x.smaller)}${b(1, "b", x.bigger)}</span>`; };
   const sizeSet = () => document.documentElement.style.setProperty("--rs", SIZES[sz]); sizeSet();
   document.addEventListener("click", e => { const b = e.target.closest("[data-sz]"); if (!b || !(sz + +b.dataset.sz in SIZES)) return; sz += +b.dataset.sz; store.set("five-day-plan-size", sz); sizeSet(); document.querySelectorAll("[data-sz]").forEach(q => { q.disabled = !(sz + +q.dataset.sz in SIZES); }); });
-  const vnText = i => { const n = vnOf(i); return n ? words1(n) + (n.tr ? " " + words1(n.tr) : "") : ""; };
+  const vnText = i => { const n = vnOf(i); return n ? words1(n) + (n.tr ? " " + words1(n.tr) : "") + " " + tagsOf(i).map(tagName).join(" ") : ""; };
   const words1 = n => { const s = n.study; return [n.title, n.passage, ...n.saw, ...n.me, ...(s ? [s.title, s.principle, s.question, ...s.sections.flatMap(o => [o.heading, o.observation, ...o.points, o.apply]), ...s.live.map(o => o.word + " " + o.text)] : [])].join(" "); };
   // Export: the same three parts, as Markdown or for the printed booklet.
   function vnMd(i) {
