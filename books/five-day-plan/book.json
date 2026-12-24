@@ -11,7 +11,7 @@
  "kindAr": "خطة قراءة",
  "page": {
   "shell": "src/page.html",
-  "css": ["src/style.css", "src/looks.css"],
+  "css": ["src/style.css", "src/looks.css", "src/slim.css"],
   "scripts": ["src/fiveday.cjs"],
   "app": "src/app.js",
   "inline": { "/*@voice*/": "src/voice.js", "/*@looks*/": "src/looks.js", "/*@topics*/": "src/topics.js", "/*@story*/": "src/story.js" },
