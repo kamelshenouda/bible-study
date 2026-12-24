@@ -96,6 +96,11 @@
 - Safari gives up on a request after 60 quiet seconds (WebKit bug 165897), so other requests have a name too (`job`) and their answer is kept for 20 minutes. The page's own translating waits while notes are being made. Failures are logged in Vercel (the reason, never the words).
 - 24 Dec 2026, Kamel: "something visual while creating it … create first the reflection points and tell the user that they can check the reflection points until the study notes get generated". He saw three moving designs (Dawn, Stars, Written page) and picked **V3, Written page**: the parts of the Study Notes are written one after the other (`vPage` in `voice.js`). The reflection opens as soon as it is made, with a line saying it can be read meanwhile; then "My Study Notes are ready" appears under it and nothing jumps. It shows the step, never a percentage. In all looks.
 - 24 Dec 2026, Kamel: the last part of the Study Notes is titled "I need God's help to live this out" / "محتاج ربنا يساعدني أعيش الكلام ده" (it was "Lord, help me live this out"). It is a label in `NL` (`voice.js`), so saved notes and exports show it too.
+- 24 Dec 2026, Kamel: "auto generate some key words tags that I can filter by later in the journal page to connect the dots of what I learn from the word of God". Out of three designs he picked **G3, The thread**, and then: "I don't want anything in the mobile to look bulky". So: plain words, a hairline and small dots (`topics.js`).
+  - The Journal has two views, Reflections and Topics. A topic shows its reflections on one line in Bible order, then the topics found with it. Tapping one opens it, and Earlier / Later walk along the thread.
+  - Topics come from one fixed list in both languages (`TOPICS` in `fiveday.cjs`), so the same lesson always gets the same word. The AI gives each reflection two to four, once, also the older ones (`vTag`). They are kept in the note (`tags`).
+  - "Edit topics" at the foot of a reflection takes one away or adds one, also a word of my own (`~word`). What I chose (`mine`) is never replaced, also when the notes are made again.
+  - Only reflections with notes have topics. Each costs one small AI request, with the same limits for other readers as the other steps.
 
 ## Three looks to choose from (23 Dec 2026)
 

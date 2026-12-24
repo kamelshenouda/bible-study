@@ -58,6 +58,22 @@
   //           ack: missed readings already answered, st: settings time, days: { "i": { done, note, t } } }
   const MODES = ["", "today", "spread"];
   const int = (v, max) => Number.isInteger(v) && v >= 0 ? Math.min(v, max) : 0;
+  // The topics a reflection can be tagged with. One fixed list in both languages, so the same lesson always gets the same
+  // word and reflections really meet. A tag someone writes themselves is kept as "~their word".
+  const TOPICS = {
+    voice: ["God's voice", "صوت ربنا"], word: ["God's word", "كلمة ربنا"], presence: ["God's presence", "حضور ربنا"], love: ["God's love", "محبة ربنا"], power: ["God's power", "قوة ربنا"],
+    promise: ["God's promises", "وعود ربنا"], plan: ["God's plan", "خطة ربنا"], timing: ["God's timing", "توقيت ربنا"], provision: ["God's provision", "تدبير ربنا"], creation: ["Creation", "الخليقة"],
+    holiness: ["Holiness", "القداسة"], grace: ["Grace", "النعمة"], mercy: ["Mercy", "الرحمة"], justice: ["Justice", "العدل"], salvation: ["Salvation", "الخلاص"],
+    kingdom: ["God's kingdom", "ملكوت ربنا"], jesus: ["Who Jesus is", "يسوع مين"], cross: ["The cross", "الصليب"], resurrection: ["Resurrection", "القيامة"], spirit: ["Holy Spirit", "الروح القدس"],
+    covenant: ["Covenant", "العهد"], trust: ["Trust", "الثقة في ربنا"], obedience: ["Obedience", "الطاعة"], prayer: ["Prayer", "الصلاة"], worship: ["Worship", "العبادة"],
+    thanks: ["Thankfulness", "الشكر"], repentance: ["Repentance", "التوبة"], sin: ["Sin and temptation", "الخطية والتجربة"], battle: ["Spiritual battle", "الحرب الروحية"], forgiveness: ["Forgiveness", "الغفران"],
+    humility: ["Humility", "التواضع"], courage: ["Courage", "الشجاعة"], peace: ["Peace", "السلام"], patience: ["Patience", "الصبر"], hope: ["Hope", "الرجاء"],
+    joy: ["Joy", "الفرح"], rest: ["Rest", "الراحة"], wisdom: ["Wisdom", "الحكمة"], choices: ["Choices", "القرارات"], discipline: ["Discipline", "الالتزام"],
+    identity: ["Who I am", "أنا مين"], calling: ["Calling", "الدعوة"], serving: ["Serving", "الخدمة"], work: ["Work", "الشغل"], money: ["Money and giving", "الفلوس والعطاء"],
+    speech: ["My words", "لساني وكلامي"], heart: ["The heart", "القلب"], suffering: ["Suffering", "الألم"], faithfulness: ["Faithfulness", "الأمانة"], leadership: ["Leadership", "القيادة"],
+    marriage: ["Marriage", "الجواز"], family: ["Family", "العيلة"], friendship: ["Friendship", "الصحبة"], others: ["Loving others", "محبة الناس"], church: ["The church", "الكنيسة"],
+    witness: ["Telling others", "الشهادة للناس"], freedom: ["Freedom", "الحرية"], healing: ["Healing", "الشفا"], blessing: ["Blessing", "البركة"], beginnings: ["New beginnings", "بداية جديدة"] };
+  const TAG_MAX = 8, cleanTags = l => Array.isArray(l) ? [...new Set(l.filter(x => typeof x === "string" && (Object.hasOwn(TOPICS, x) || /^~\S.{0,29}$/u.test(x))))].slice(0, TAG_MAX) : null;
   function cleanState(s) {
     if (!s || typeof s !== "object") return null;
     const d = fromIso(s.start);
@@ -172,5 +188,5 @@
   const formalAr = s => FORMAL.test(String(s).replace(/«[^»]*»/g, ""));
   // The language a note is in, by its words: Arabic with many English words in it ("slow down", "model") is still Arabic.
   const langOf = s => { const n = r => (String(s).match(r) || []).length, a = n(/[\u0600-\u06ff]+/g), e = n(/[a-z]+(?:['’-][a-z]+)*/gi); return a ? (a * 2 >= e ? "ar" : "en") : e ? "en" : "ar"; };
-  return { formalAr, langOf, lifetime, mdToHtml, mdPlain, journey, streak, OT, NT, DAYS, WEEKS, NT_OPTS, OT_OPTS, NOTE_MAX, PHOTO_MAX, REFL_MAX, keepMore, OT_CH, NT_CH, dayCh, readCh, otDay, ntDay, passage, iso, fromIso, addDays, nextSunday, dateOf, position, cleanState, mergeState };
+  return { TOPICS, TAG_MAX, cleanTags, formalAr, langOf, lifetime, mdToHtml, mdPlain, journey, streak, OT, NT, DAYS, WEEKS, NT_OPTS, OT_OPTS, NOTE_MAX, PHOTO_MAX, REFL_MAX, keepMore, OT_CH, NT_CH, dayCh, readCh, otDay, ntDay, passage, iso, fromIso, addDays, nextSunday, dateOf, position, cleanState, mergeState };
 });
