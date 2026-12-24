@@ -42,6 +42,10 @@ try {
     const before = await order(p);
     // The current design keeps a way back to the looks.
     await p.click("#acct"); await p.click('#lkBack [data-look="1"]'); expect(await lookOf(p) === "1", "back to a look from the account menu");
+    await pick(p, 0); const nav = await p.evaluate(() => [...document.querySelectorAll(".wrap>nav:not(.tabbar)>*")].map(e => e.getBoundingClientRect()).filter(b => b.width && (b.left < 0 || b.right > innerWidth)).length);
+    expect(await p.isVisible("#lkBtn") && !nav && await fits(p), "the menu button stays in the current design, and the top bar fits: " + nav);
+    await p.click("#lkBtn"); expect(await p.isVisible("#lkBack"), "it opens the menu with the looks"); await p.click("#lkBtn"); expect(!(await p.isVisible("#lkBack")), "and closes it");
+    await p.click("#lkBtn"); await p.click('#lkBack [data-look="1"]'); expect(await lookOf(p) === "1", "back to a look from the menu button");
     for (const L of [1, 2, 3]) {
       await pick(p, L); expect(await lookOf(p) === String(L) && await p.locator("#tabbar button").count() === 3 && await fits(p), "look " + L + " opens with three tabs");
       const was = await p.locator('#today .ck.on[data-part="o"], #today [data-part="o"][aria-pressed="true"], #today [data-part="o"][aria-checked="true"]').count();
