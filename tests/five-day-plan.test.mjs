@@ -203,3 +203,17 @@ test("lifetime: years left until 80 or 90, times through each Testament; past it
   const m = F.mergeState({ start: "2026-12-27", nt: 1, st: 1, days: {} }, { start: "2026-12-27", nt: 1, st: 2, by: 1980, to: 90, days: {} });
   assert.equal(m.by, 1980); assert.equal(m.to, 90);
 });
+test("mergeState: a begun plan is never replaced by a copy that wasn't begun", () => {
+  const mine = { start: "2026-11-29", nt: 2, on: true, st: 5, days: { 0: { t: 4, done: true } } };
+  const phone = { start: "2026-12-27", nt: 1, on: false, st: 99, by: 1986, days: {} }; // a new phone: only the birth year was typed
+  for (const m of [F.mergeState(mine, phone), F.mergeState(phone, mine)]) {
+    assert.equal(m.on, true); assert.equal(m.start, "2026-11-29"); assert.equal(m.nt, 2); assert.equal(m.by, 1986); assert.ok(m.days[0].done);
+  }
+});
+test("the birth year: kept when newer settings have none, the newest one wins, emptying the box clears it everywhere", () => {
+  const s = { start: "2026-12-27", nt: 1, on: true, days: {} };
+  assert.equal(F.mergeState({ ...s, st: 1, by: 1986 }, { ...s, st: 9 }).by, 1986);
+  assert.equal(F.mergeState({ ...s, st: 1, by: 1986 }, { ...s, st: 9, by: 1987 }).by, 1987);
+  assert.equal(F.mergeState({ ...s, st: 1, by: 1986 }, { ...s, st: 9, by: 0 }).by, 0);
+  assert.equal(F.lifetime(0, 80, 1, 1, 2026), null);
+});

@@ -294,8 +294,8 @@ try {
 
   await laptop.click("#acct"); await laptop.click("#signin #gsi"); await waitText(laptop, "sync", "Synced");
   if (await laptop.isHidden("#acctPop")) await laptop.click("#acct"); await laptop.click("#reset"); await laptop.click("#reset"); await laptop.waitForTimeout(300);
-  expect(saved() === null && (await laptop.locator("#journalN").textContent()) === "" && await laptop.isVisible("#v-story") && !(await laptop.isVisible("#tabbar")), "start over deletes cloud copy");
-  step("start over (two taps) clears this device, deletes the synced copy and returns to the first-visit Plan");
+  const left = saved(); expect((!left || (!left.on && !Object.keys(left.days).length && left.by)) && (await laptop.locator("#journalN").textContent()) === "" && await laptop.isVisible("#v-story") && !(await laptop.isVisible("#tabbar")), "start over clears the cloud copy, keeping only the birth year: " + JSON.stringify(left));
+  step("start over (two taps) clears this device, clears the synced copy (only the birth year stays) and returns to the first-visit Plan");
 
   { // Motion: ticking celebrates (burst + message), a full week gets a bigger one; the ring counts up.
     const m = await device({ viewport: { width: 1200, height: 900 } }, true);
