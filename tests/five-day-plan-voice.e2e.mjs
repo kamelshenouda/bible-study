@@ -16,13 +16,13 @@ const STUDY = ar ? { title: "ربنا صاحي وبطرس نايم", principle: 
   : { title: "God is awake while Peter sleeps", principle: "As a man of God, I shall rest in peace because God is awake.", sections: [{ heading: "Peace does not wait for the door to open", ref: "ACT 12:6", observation: "Peter slept between two soldiers.", points: ["The chains were still on.", "God knew where he was."], balance: "Herod had already killed James.", apply: "I give Him my night." }], live: [{ word: "Rest", text: "Pray, then put the phone away." }], question: "What keeps me awake?", connect: { day: 1, text: "On Day 1 you saw God speak into the dark." } };
 const ANYONE = STUDY.principle.replace("As a man of God", "As a child of God").replace("كرجل لله", "عشان أنا من أولاد الله");
 const TOKENS = { kamel: "h." + Buffer.from('{"email":"kamel@example.com","given_name":"Kamel"}').toString("base64url") + ".s", guest: "h." + Buffer.from('{"email":"guest@example.com","given_name":"Guest"}').toString("base64url") + ".s" };
-const db = new Map(), sets = new Map(); let failShape = false, failStudy = false, asked = [], sortTitle = "";
+const db = new Map(), sets = new Map(); let slow = 0, failShape = false, failStudy = false, asked = [], sortTitle = "";
 const fake = async (url, o = {}) => {
   if (url.includes("tokeninfo")) { const tk = decodeURIComponent(url.split("id_token=")[1]), who = Object.keys(TOKENS).find(k => TOKENS[k] === tk); return { ok: !!who, json: async () => ({ aud: process.env.PUBLIC_GOOGLE_CLIENT_ID, iss: "accounts.google.com", sub: who, email: who + "@example.com", email_verified: "true", exp: Date.now() / 1000 + 3600 }) }; }
   const b = JSON.parse(o.body);
   if (url.includes("transcription")) return { ok: true, json: async () => ({ text: SAID, durationInSeconds: 3 }) };
   if (url.includes("ai-gateway")) {
-    const c = b.messages[0].content; asked.push(b); await new Promise(r => setTimeout(r, 150));
+    const c = b.messages[0].content; asked.push(b); await new Promise(r => setTimeout(r, slow || 150));
     if (c.startsWith("You turn") && failShape || c.startsWith("You write") && failStudy) { failShape = failStudy = false; return { ok: false, status: 500, json: async () => ({}) }; }
     if (c.startsWith("You are an Egyptian")) { const rows = [...b.messages[1].content.matchAll(/^(\d+)\. (.*)$/gm)].map(m => ({ line: +m[1], text: m[2].replace("لأكون مثله", "عشان أكون زيه") })); return { ok: true, json: async () => ({ choices: [{ finish_reason: "stop", message: { content: JSON.stringify(rows) } }] }) }; }
     if (c.startsWith("You sort")) { const m = b.messages[1].content, n = (m.split("<me>")[0].match(/^\d+\. /gm) || []).length; return { ok: true, json: async () => ({ choices: [{ finish_reason: "stop", message: { content: JSON.stringify({ title: sortTitle || /<title>(.*)<\/title>/.exec(m)[1], ideas: Array.from({ length: n }, (_, i) => ({ saw: [i + 1], me: [i + 1] })) }) } }] }) }; }
@@ -154,6 +154,20 @@ try {
     await q.click("#lang"); await q.waitForTimeout(300); expect((await titles(q)).join() === before.join(), "back in the first language, the originals"); await q.click("#lang"); await q.waitForTimeout(900); expect(tr() === n0, "kept, not made again");
     const z = await open("kamel"); await z.waitForSelector(CARD); const day1 = ar ? 1 : 0; await z.waitForTimeout(1500); const n1 = tr(); await z.click("#lang"); await z.click('#tabbar [data-v="journal"]'); await all(z); await z.waitForTimeout(900); expect(tr() - n1 <= 1 - day1, "a new device uses the saved translations: " + (tr() - n1)); await z.context().close();
     step("the page's language decides: every reflection changes with it, translated once and kept");
+  }
+  { // the phone drops the connection (screen locked, or Safari's 60 seconds): the server finishes and the page picks the notes up
+    db.set("five-day-plan:guest", plan()); const c0 = sets.get("five-day-plan-notes:guest"); if (c0) c0.clear(); for (const k of [...db.keys()]) if (k.startsWith("five-day-plan-use:")) db.delete(k);
+    const z = await open("guest"); await z.waitForSelector(MIC); let cut = 0; const made = w => asked.filter(b => b.messages[0].content.startsWith(w)).length, n0 = [made("You turn"), made("You write")];
+    await z.route("**/api/five-day-plan-voice", async r => {
+      const b = r.request().method() === "POST" ? JSON.parse(r.request().postData()) : {}; if (!b.transcript && !b.study) return r.continue();
+      cut++; r.fetch().catch(() => {}); await new Promise(ok => setTimeout(ok, 200)); r.abort("connectionreset");
+    });
+    slow = 900; await z.click("#todayNote"); await z.keyboard.type(SAID); await z.click(MAKE); await z.waitForSelector(CARD + " .study .principle", { ...att, timeout: 30000 }); slow = 0;
+    expect(cut === 2 && !(await z.$(RETRY)) && made("You turn") === n0[0] + 1 && made("You write") === n0[1] + 1, "both answers were picked up, nothing was made twice: " + cut);
+    // It never reached the server: said soon, not waited for.
+    await z.unroute("**/api/five-day-plan-voice"); await z.route("**/api/five-day-plan-voice", r => r.request().method() === "POST" ? r.abort() : r.continue());
+    await z.click(CARD + " [data-edit]"); await z.keyboard.press("End"); await z.keyboard.type(" more"); await z.click(MAKE); await z.waitForSelector(RETRY, { timeout: 15000 }); await z.context().close();
+    step("a dropped connection loses nothing: the page picks up the finished notes");
   }
   { // Arabic Study Notes from before the Egyptian step are put right once, by themselves, and saved for every device
     const id = noteDay("kamel")[1].sn, key = [...db.keys()].find(k => k.startsWith("five-day-plan-note:kamel") && k.endsWith(id)), old = JSON.parse(db.get(key)), a = old.lang === "ar" ? old : old.tr, says = () => asked.filter(b => b.messages[0].content.startsWith("You are an Egyptian")).length;

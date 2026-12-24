@@ -40,17 +40,33 @@
   const vnKeep = (id, n) => { vnCache.set(id, vnClean(n)); store.set(vnKey(id), n); };
   const vnDrop = id => { vnCache.delete(id); try { localStorage.removeItem(vnKey(id)); } catch (e) {} };
   const rawOf = i => F.mdPlain(noteOf(i)).trim();
+  const vError = (status, j) => Object.assign(new Error(j.error || "HTTP " + status), { status, say: status === 402 ? "ePay" : j.error === "daily limit" ? "eLimit" : status === 429 ? "eBusy" : status === 422 ? "eNone" : status === 413 ? "eLong" : "eNet" });
   const vHash = s => { let h = 5381; for (const c of s) h = (h * 33 ^ c.codePointAt(0)) >>> 0; return h.toString(36) + "-" + s.length; };
 
-  const vApi = (method, q, body, sent = token) => fetch("/api/five-day-plan-voice" + (q ? "?" + new URLSearchParams(q) : ""), {
+  const vFetch = (method, q, body, sent = token) => fetch("/api/five-day-plan-voice" + (q ? "?" + new URLSearchParams(q) : ""), {
     method, headers: { Authorization: "Bearer " + token, ...(body ? { "Content-Type": "application/json" } : {}) }, body: body ? JSON.stringify(body) : undefined,
   }).then(async r => {
     if (r.status === 204) return null;
+    if (r.ok) return r.json(); // cut off halfway: an error without a status, like any lost connection
     const j = await r.json().catch(() => ({}));
-    if (r.ok) return j;
     if (r.status === 401) { signedOutHere(sent); renderSync(); }
-    throw Object.assign(new Error(j.error || "HTTP " + r.status), { status: r.status, say: r.status === 402 ? "ePay" : j.error === "daily limit" ? "eLimit" : r.status === 429 ? "eBusy" : r.status === 422 ? "eNone" : r.status === 413 ? "eLong" : "eNet" });
+    throw vError(r.status, j);
   });
+  // Making notes can take minutes. A phone gives up on a quiet request after 60 seconds (Safari) or when the screen locks,
+  // while the server carries on. So each request has a name, and when the connection is lost the page asks for its answer.
+  async function vApi(method, q, body) {
+    if (method !== "POST" || body.note) return vFetch(method, q, body);
+    const id = [...crypto.getRandomValues(new Uint8Array(12))].map(b => b.toString(16).padStart(2, "0")).join("");
+    try { return await vFetch(method, q, { ...body, job: id }); } catch (e) {
+      if (e.status) throw e;
+      for (let lost = 0, none = 0; ;) {
+        await new Promise(r => setTimeout(r, 3000)); let j;
+        try { j = (await vFetch("GET", { job: id })).job; lost = 0; } catch (x) { if (x.status || ++lost > 9) throw e; continue; }
+        if (!j) { if (++none > 1) throw e; } // it never arrived
+        else if (!j.running) { if (j.status === 200) return j.body; throw vError(j.status, j.body || {}); }
+      }
+    }
+  }
   // Notes made on another device: fetched once, kept on this one.
   async function loadNotes(days) {
     const ids = days.filter(i => snOf(i) && !vnOf(i)).map(snOf).filter(id => !vnTried.has(id)); if (!ids.length || !token) return;
@@ -194,6 +210,8 @@
   async function trAuto() {
     if (trRun || trStop || !token) return; trRun = true; let wait = 0;
     while (token) {
+      // Only 5 requests a minute are free: what someone is waiting for goes first.
+      if ([...vJobs.values()].some(j => !j.err)) { wait = 5000; break; }
       const k = allRefs().filter(trNeeds).sort((a, b) => b - a)[0];
       if (k === undefined) {
         const g = egStop ? undefined : allRefs().filter(q => grNeeds(q) || egNeeds(q)).sort((a, b) => b - a)[0]; if (g === undefined) break;

@@ -103,6 +103,16 @@ test("the day keeps its note id through cleaning and merging, and a full year of
   assert.equal(res, 200);
 });
 
+test("an answer whose connection was lost can be picked up, by its owner only; failures too", async () => {
+  const id = "ab".repeat(12), w = world(b => b.messages[0].content.startsWith("You turn") ? { title: "t", saw: ["x"], me: [] } : []), ask = who => w.run(w.h, "GET", who, null, { job: id });
+  assert.deepEqual((await ask("kamel")).body, { job: null }, "never arrived");
+  let during; const slow = async (u, o) => { if (u.includes("ai-gateway") && !during) during = (await ask("kamel")).body; return w.f(u, o); };
+  const r = await w.run(makeHandler(slow, {}), "POST", "kamel", { transcript: "x", job: id });
+  assert.deepEqual(during, { job: { running: true } }); assert.deepEqual((await ask("kamel")).body, { job: { status: 200, body: r.body } }); assert.deepEqual((await ask("guest")).body, { job: null });
+  const bad = world(() => ({ status: 402 })); await bad.run(bad.h, "POST", "kamel", { transcript: "x", job: id });
+  assert.equal((await bad.run(bad.h, "GET", "kamel", null, { job: id })).body.job.status, 402);
+});
+
 test("translation: same lines in the other language; a missing line is asked for once more; limits hold", async () => {
   const rows = b => [...b.messages[1].content.matchAll(/^(\d+)\. (.*)$/gm)].map(m => ({ line: +m[1], text: "كلام " + m[1] }));
   let skip = true; const w = world(b => { const r = rows(b); if (skip) { skip = false; return r.filter(x => x.line !== 2); } return r; });

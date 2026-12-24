@@ -91,6 +91,7 @@
 - He asked for his other reflections as a secondary source. The trial page can't see the Journal, so that comes with the Journal version.
 - NLT stays a link in the Study Notes too (copyright); the Van Dyke text is shown.
 - The page turns any recording into 16 kHz mono 32 kbps MP3 (`src/lame.js`, LGPL) because Safari records MP4 and Chrome WebM, which the transcriber doesn't take, and Vercel limits a request to 4.5 MB.
+- 24 Dec 2026: notes failed four times in a row on Kamel's iPhone. Safari gives up on a request after 60 quiet seconds (WebKit bug 165897), and with 5 AI requests a minute one step can take longer; the server finished, but its answer had nowhere to go, and each new try used up the next minute. Now each request has a name (`job`), its answer is kept for 20 minutes, and the page asks for it when the connection is lost (also a locked screen). The page's own translating and sorting wait while someone's notes are being made. Failures are logged in Vercel (the reason, never the words).
 
 ## Three looks to choose from (23 Dec 2026)
 

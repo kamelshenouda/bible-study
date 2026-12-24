@@ -76,13 +76,14 @@ test("study notes: real references only, and the second reader corrects or remov
   for (const bad of [{}, { transcript: " " }, { transcript: "x".repeat(90000) }]) assert.equal((await run(makeHandler(never, PREVIEW), { study: bad })).statusCode, 400);
 });
 
-test("study notes in the wrong language or without the opening are asked for again, then refused", async () => {
+test("study notes in the wrong language or without the opening are asked for again, the language always, the opening once", async () => {
   const ok = { title: "ربنا أمين", principle: "كرجل لله، أثق فيه.", sections: [{ heading: "ربنا أمين", ref: "GEN 1:3", points: ["وعده ثابت."] }], live: [], question: "" };
   const input = { study: { transcript: "أنا محتاج أثق في ربنا و recharge", saw: [], chapters: ["GEN 1"] } };
   const h = drafts => { let n = 0; return makeHandler(async (u, o) => chat(step(JSON.parse(o.body)) === "study" ? drafts[n++] : []), PREVIEW); };
   const wrongLanguage = { ...ok, title: "God is faithful", sections: [{ heading: "God is faithful and keeps every promise He makes", points: ["His word stands."] }] }, noOpening = { ...ok, principle: "أثق فيه." };
   for (const first of [wrongLanguage, noOpening]) { const r = await run(h([first, ok]), input); assert.equal(r.statusCode, 200); assert.equal(r.body.lang, "ar"); assert.equal(r.body.principle, ok.principle); }
   assert.equal((await run(h([noOpening, wrongLanguage]), input)).statusCode, 502);
+  const r = await run(h([noOpening, noOpening]), input); assert.deepEqual([r.statusCode, r.body.principle], [200, noOpening.principle], "still worth having");
 });
 
 test("applyFixes takes only small replacements that match exactly once", () => {

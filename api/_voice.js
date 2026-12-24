@@ -173,7 +173,7 @@ const fail = (status, message) => Object.assign(new Error(message), { status });
 
 // The free credit allows only a few requests a minute (5 for Gemini 2.5 Flash), shared by everyone, and one reflection
 // needs about that many. So a "too many requests" answer is waited out instead of losing the person's notes.
-async function call(path, headers, body, token, fetchImpl, left = 90000) {
+async function call(path, headers, body, token, fetchImpl, left = 130000) {
   const r = await fetchImpl(GATEWAY + path, { method: "POST", headers: { Authorization: "Bearer " + token, "Content-Type": "application/json", ...headers }, body: JSON.stringify(body) });
   if (r.ok) return r.json();
   // The gateway's own message (never the audio or the words) says what to fix, e.g. credits or a model.
@@ -302,10 +302,11 @@ export async function study({ transcript, saw, chapters, others }, token, fetchI
   const old = past.length ? "\n<others>\n" + past.map(o => `Day ${o.day} (${o.passage}): ${o.text}`).join("\n") + "\n</others>" : "";
   const { lines, allowed } = chapterText(chapters), bible = "\n<chapters>\n" + lines.join("\n") + "\n</chapters>";
   const lang = langOf(transcript), draft = () => ask(fit(STUDY_RULES, FOR_ANYONE.rules) + fit(STUDY_LANG[lang], FOR_ANYONE.lang[lang]) + (old && OTHERS_RULES), said(transcript) + "\n<notes>\n" + list(saw).join("\n") + "\n</notes>" + bible + old, token, fetchImpl);
-  const right = j => clean(j.principle).startsWith(opening[lang]) && langOf(JSON.stringify([j.title, j.principle, (Array.isArray(j.sections) ? j.sections : []).map(o => [o && o.heading, o && o.points])]).replace(/null/g, "")) === lang;
+  const same = j => langOf(JSON.stringify([j.title, j.principle, (Array.isArray(j.sections) ? j.sections : []).map(o => [o && o.heading, o && o.points])]).replace(/null/g, "")) === lang;
   let j = await draft();
-  if (!right(j)) j = await draft();
-  if (!right(j)) throw fail(502, "the study notes came back in the wrong form");
+  // Notes whose principle opens another way even the second time are still worth having; the other language never is.
+  if (!same(j) || !clean(j.principle).startsWith(opening[lang])) j = await draft();
+  if (!same(j)) throw fail(502, "the study notes came back in the other language");
   const text = x => unhang(clean(x)), rows = x => (Array.isArray(x) ? x : []).filter(o => o && typeof o === "object");
   const s = { title: text(j.title), principle: text(j.principle), question: text(j.question),
     sections: rows(j.sections).map(o => ({ heading: text(o.heading), verse: studyRef(o.ref, allowed), observation: text(o.observation), points: [...list(o.points), ...list([o.balance])].map(unhang), apply: text(o.apply) })).filter(o => o.heading),
@@ -321,7 +322,7 @@ export async function study({ transcript, saw, chapters, others }, token, fetchI
     for (const f of rows(fixes)) {
       const slot = slots[Number(f.line) - 1]; if (!slot || typeof f.text !== "string") continue;
       const [o, k] = slot, to = text(f.text);
-      if (to ? to.length <= o[k].length * 2 + 40 && (k !== "principle" || to.startsWith(opening[lang])) : !["title", "principle", "heading"].includes(k)) o[k] = to;
+      if (to ? to.length <= o[k].length * 2 + 40 && (k !== "principle" || to.startsWith(opening[lang]) || !o[k].startsWith(opening[lang])) : !["title", "principle", "heading"].includes(k)) o[k] = to;
     }
     checked = Array.isArray(fixes);
   } catch (e) {}
