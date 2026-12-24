@@ -123,3 +123,7 @@ Kamel asked for the best phone layout on every page of the plan, saw three desig
 - Code: `src/looks.js` (inlined in `app.js` at `/*@looks*/`) and `src/looks.css`, keyed on `html[data-look]`. My plan's sections are moved into folds and put back when leaving the looks.
 - Test: `node tests/five-day-plan-looks.e2e.mjs`, same build as the other browser tests.
 - **When he chooses:** make that look the only one, for everyone; remove the other two, the switch, `looks` in the API and the old markup it replaces.
+
+## Nothing bulky on the phone (Kamel, 24 Dec 2026)
+
+"I don't want anything in the mobile to look bulky please." On phones (up to 640px), `src/slim.css` turns filled tiles, boxes, black switches and big titles into words, hairlines and thin outlines, in the three looks and the current design. It comes last in `css` in `book.json`; take it out there to get the earlier sizes back. So the phone now differs on purpose from the first pictures of the looks. Tap areas stay about 44px. New phone controls follow the same rule. The story cards keep their sizes, because Kamel asked for no empty space there. Computers are unchanged.
