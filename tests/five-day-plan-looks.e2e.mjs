@@ -62,5 +62,40 @@ try {
     await pick(p, 0); expect(await order(p) === before, "after all looks, the current design is still whole");
     expect(["0", "1", "2"].every(d => saved("owner").days[d].note === JSON.parse(plan).days[d].note), "no reflection changed"); await p.context().close(); step(name + ": switching back restores the current design and changes no words");
   }
+  // The story: every card's words fill most of a phone screen, without running over it.
+  for (const lang of ["en", "ar"]) {
+    const c = await browser.newContext({ ...devices["iPhone 13"], defaultBrowserType: undefined, reducedMotion: "reduce" }); await c.route(/^https:/, r => r.abort());
+    const p = await c.newPage(); await p.addInitScript(l => { for (const [k, v] of [["looks", true], ["look", 1], ["lang", l]]) localStorage.setItem("five-day-plan-" + k, JSON.stringify(v)); }, lang); await p.goto(base); await p.waitForSelector(".scard.on");
+    const bad = await p.evaluate(() => [...document.querySelectorAll(".scard:not(.send)")].map((c, i) => [i + 1, c.firstElementChild.offsetHeight / c.clientHeight, c.scrollHeight - c.clientHeight]).filter(([, fill, over]) => fill < .5 || over > 1));
+    expect(!bad.length, `story cards fill the screen (${lang}): ` + JSON.stringify(bad)); await c.close();
+  }
+  step("the story's words fill each card on a phone, in both languages");
+  // The last card, the birth year and the account card, on a phone that has never opened the plan.
+  for (const [lang, w, h] of [["en", 393, 695], ["ar", 390, 664]]) {
+    db.set("five-day-plan:owner", plan);
+    const c = await browser.newContext({ ...devices["iPhone 13"], defaultBrowserType: undefined, viewport: { width: w, height: h } });
+    let signIn = false; await c.route(/^https:/, r => signIn && r.request().url().includes("gsi/client") ? r.fulfill({ contentType: "text/javascript", body: `window.google={accounts:{id:{initialize(o){this.cb=o.callback},prompt(){setTimeout(()=>this.cb({credential:${JSON.stringify(TOKENS.owner)}}),30)},renderButton(){},disableAutoSelect(){}}}};` }) : r.abort());
+    const p = await c.newPage(); p.setDefaultTimeout(9000); p.on("pageerror", e => errors.push(e.message));
+    await p.addInitScript(l => { for (const [k, v] of [["looks", true], ["look", 1], ["lang", l]]) if (!localStorage.getItem("five-day-plan-" + k)) localStorage.setItem("five-day-plan-" + k, JSON.stringify(v)); }, lang); await p.goto(base);
+    const at = () => p.evaluate(() => [...document.querySelectorAll(".scard")].findIndex(x => x.classList.contains("on"))), away = lang === "ar" ? 60 : w - 60, back = w - away;
+    await p.waitForSelector(".scard.on"); await p.touchscreen.tap(away, 350); await p.waitForTimeout(500); expect(await at() === 1, "one tap, one card forward: " + await at());
+    await p.touchscreen.tap(back, 350); await p.waitForTimeout(500); expect(await at() === 0, "a tap on the other side goes back");
+    await p.evaluate(() => { for (let i = 0; i < 11; i++) document.getElementById("sNext").click(); }); await p.waitForSelector(".send.on"); await p.fill("#lbyS", "1986"); await p.waitForTimeout(900);
+    const card = await p.evaluate(() => { const b = document.getElementById("setup").getBoundingClientRect(), e = document.querySelector(".send"); return { cta: b.top > 0 && b.bottom <= innerHeight, over: e.scrollHeight - e.clientHeight, wide: [...e.querySelectorAll(".lln,.llb,.lpriv")].filter(x => x.scrollWidth > x.clientWidth + 1).length, rows: e.querySelectorAll(".lln").length }; });
+    expect(card.cta && card.over <= 1 && !card.wide && card.rows === 4, `last card with a year (${lang}): ` + JSON.stringify(card));
+    await p.reload(); await p.waitForSelector(".scard.on"); expect(await p.inputValue("#lbyS") === "1986", "the birth year is still there after a reload");
+    // Signing in on this phone: the begun plan comes back, and the year joins it.
+    signIn = true; await p.reload(); await p.waitForSelector("#today h2"); await p.waitForTimeout(500);
+    expect(saved("owner").on && saved("owner").start === start && saved("owner").by === 1986 && saved("owner").days[0].done, "a begun plan wins over a new phone, and gets its birth year: " + JSON.stringify(saved("owner")).slice(0, 200));
+    await p.click("#lkBtn"); await p.waitForTimeout(500); const me = await p.innerText("#lkMe"), box = await p.locator("#lkX").boundingBox(), sheet = await p.locator("#lkSheet").boundingBox();
+    expect(me.includes("owner@example.com") && await p.locator("#lkMe li").count() === 3 && box.y >= sheet.y, "the menu shows who is signed in, what it gives, and its whole top: " + me);
+    await p.evaluate(() => { document.getElementById("lkSheet").scrollTop = 9999; }); expect((await p.locator("#lkX").boundingBox()).y >= sheet.y, "the menu's close button stays while it scrolls");
+    await p.click("#lkX"); await p.click('#tabbar [data-v="plan"]');
+    for (const [b, m] of [["otPick", "otMenu"], ["ntPick", "ntMenu"]]) { await p.click("#" + b); await p.click(`#${m} button >> nth=-1`); }
+    const lines = await p.evaluate(() => [...document.querySelectorAll("#h1 .hl")].map(e => [e.offsetHeight < 1.6 * parseFloat(getComputedStyle(e).lineHeight), Math.max(...[...e.querySelectorAll(".pkb,.cm")].map(x => x.getBoundingClientRect().right)) <= innerWidth - 8, Math.min(...[...e.querySelectorAll(".pkb,.cm")].map(x => x.getBoundingClientRect().left)) >= 8]));
+    expect(lines.length === 3 && lines.flat().every(Boolean), `each part of the plan sentence stays on one line (${lang}): ` + JSON.stringify(lines));
+    await p.click("#lkBtn"); await p.click("#lkOut"); await p.waitForTimeout(300); expect(await p.isVisible("#setup") || await p.isVisible("#acct"), "signed out from the account card"); await c.close();
+  }
+  step("last card, birth year, a begun plan on a new phone, the account card and the plan sentence, in both languages");
   expect(!errors.length, "no page errors: " + errors.join("; ")); console.log("ALL OK");
 } catch (e) { console.error(e.message); process.exitCode = 1; } finally { await browser.close(); server.close(); }

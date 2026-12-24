@@ -81,17 +81,18 @@
     const on = s.on === true || (s.on === undefined && Object.keys(days).length > 0);
     return { start: s.start, nt: s.nt, ot: OT_OPTS.includes(s.ot) ? s.ot : 1, on, lag: int(s.lag, 5000), mode: MODES.includes(s.mode) ? s.mode : "", ack: int(s.ack, DAYS),
       st: Number.isFinite(s.st) && s.st >= 0 ? s.st : 0, days,
-      // by: birth year (for "how many times until 80 or 90"); to: 80 (default) or 90.
-      ...(Number.isInteger(s.by) && s.by >= 1900 && s.by <= 2100 ? { by: s.by } : {}), ...(s.to === 90 ? { to: 90 } : {}) };
+      // by: birth year, or 0 once it was cleared (for "how many times until 80 or 90"); to: 80 (default) or 90.
+      ...(Number.isInteger(s.by) && (s.by === 0 || (s.by >= 1900 && s.by <= 2100)) ? { by: s.by } : {}), ...(s.to === 90 ? { to: 90 } : {}) };
   }
-  // Two copies of one person's plan: newer settings win; each day keeps whichever side changed it last.
+  // Two copies of one person's plan: newer settings win, but a plan that was begun is never replaced by one that wasn't
+  // (a new phone where only a birth year was typed). The birth year is the newest one given. Each day keeps whichever side changed it last.
   // An untick or a deleted note keeps its time stamp (empty entry), so it isn't undone by the other device.
   function mergeState(a, b) {
     a = cleanState(a); b = cleanState(b);
     if (!a || !b) return a || b;
-    const s = b.st > a.st ? b : a, days = { ...a.days };
+    const late = b.st > a.st ? b : a, first = late === a ? b : a, s = !late.on && first.on ? first : late, days = { ...a.days };
     for (const k of Object.keys(b.days)) if (!days[k] || b.days[k].t > days[k].t) days[k] = b.days[k];
-    return cleanState({ start: s.start, nt: s.nt, ot: s.ot, on: s.on, lag: s.lag, mode: s.mode, ack: s.ack, st: s.st, by: s.by, to: s.to, days });
+    return cleanState({ start: s.start, nt: s.nt, ot: s.ot, on: s.on, lag: s.lag, mode: s.mode, ack: s.ack, st: s.st, by: late.by !== undefined ? late.by : first.by, to: s.to, days });
   }
 
   // A page opened before days could hold several reflections doesn't know `more` and would send the days back without it.
@@ -149,7 +150,7 @@
   // Until 80 (or 90): years left from this year's age, and times through each Testament at ot / nt a year.
   // Past that age: the next 10 years.
   function lifetime(by, to, ot, nt, year) {
-    if (!Number.isInteger(by) || by > year) return null;
+    if (!by || !Number.isInteger(by) || by > year) return null;
     const age = year - by, past = age >= to, years = past ? 10 : to - age;
     return { age, past, years, ot: years * ot, nt: years * nt };
   }

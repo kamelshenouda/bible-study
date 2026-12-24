@@ -95,6 +95,14 @@ Kamel asked for the best phone layout on every page of the plan, saw three desig
 - All looks draw the same plan, ticks and reflections. The pick is kept on each device (`five-day-plan-look`), not synced.
 - 23 Dec, evening: Kamel said the live looks didn't match the pictures he chose from, so every screen was rebuilt to the pictures' sizes and checked side by side at 390×844. Keep them that way: a new control goes in the menu or below, not into the designed screen.
 - What the pictures don't show, kept on purpose: the missed days link, "Mark as read" and the small day arrows in D3, the folded Study Notes at the end of the D1 reader. Export is in the menu. The writing box opens from "What stood out to you?" and closes with Done.
+- 24 Dec: Kamel asked "Why all this free space?" about the story cards (short text at the bottom, half the screen empty, as in the picture). On phones each card's words now grow to fill the card and sit in the middle (`lookStory`).
+- 24 Dec, his other asks, same release (looks only, unless noted):
+  - "Make it beautiful fluid smooth natural lively": `src/story.js`. Words light up one by one at a reading pace, and the card lasts as long as its words take; cards follow the finger; the sky brightens to dawn by the last card. Still with reduced motion. His Harrison text stays word for word.
+  - Last card and the birth-year fold: one fact per line, never wrapping. It names the plan ("By 80, with the Five-Day Bible Plan") and counts with the chosen times a year. "Set up my plan" stays in view.
+  - Birth year (everyone): it stays through Start over (the synced copy then holds only the year), a half-typed year never replaces it, and only emptying the box clears it (`by: 0`).
+  - Sync (everyone): a begun plan is never replaced by a copy that wasn't begun. Before, typing a birth year on a new phone made that empty copy the newer one, and signing in put it over the real plan.
+  - Menu: who is signed in comes first (photo, name, email, what it gives, Sign out). Signed out, the same promise sits above Google's button. The top bar stays while the menu scrolls.
+  - My plan's sentence: one line per part, sized so "the New Testament four times," fits.
 - The text size setting changes only what you read or write (reader, notes, writing box), never titles and lists.
 - Code: `src/looks.js` (inlined in `app.js` at `/*@looks*/`) and `src/looks.css`, keyed on `html[data-look]`. My plan's sections are moved into folds and put back when leaving the looks.
 - Test: `node tests/five-day-plan-looks.e2e.mjs`, same build as the other browser tests.

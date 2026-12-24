@@ -202,7 +202,7 @@
   const otP = i => F.passage(F.otDay(i, state.ot), F.OT, lang), ntP = i => F.passage(F.ntDay(i, state.nt), F.NT, lang);
 
   // ---------- sync (Google sign-in + /api/five-day-plan) ----------
-  let token = null, who = "", whoName = "", whoPic = "", syncMsg = GOOGLE_CLIENT_ID ? "syncOut" : "syncOff", queue = Promise.resolve(), pushTimer = null;
+  let token = null, who = "", whoName = "", whoFull = "", whoPic = "", syncMsg = GOOGLE_CLIENT_ID ? "syncOut" : "syncOff", queue = Promise.resolve(), pushTimer = null;
   const api = (method, body) => fetch("/api/five-day-plan", {
     method, headers: { Authorization: "Bearer " + token, ...(body ? { "Content-Type": "application/json" } : {}) },
     body: body ? JSON.stringify(body) : undefined,
@@ -236,7 +236,7 @@
   function onCredential(resp) {
     token = resp.credential;
     if (!pending) { view = "today"; planOpen = false; history.replaceState(null, "", location.pathname); } // signing in lands on Today
-    try { const c = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(token.split(".")[1].replace(/-/g, "+").replace(/_/g, "/")), ch => ch.charCodeAt(0)))); who = c.email || ""; whoName = c.given_name || c.name || ""; whoPic = c.picture || ""; } catch (e) { who = whoName = whoPic = ""; }
+    try { const c = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(token.split(".")[1].replace(/-/g, "+").replace(/_/g, "/")), ch => ch.charCodeAt(0)))); who = c.email || ""; whoName = c.given_name || c.name || ""; whoFull = c.name || whoName; whoPic = c.picture || ""; } catch (e) { who = whoName = whoFull = whoPic = ""; }
     pull();
   }
   function startGoogle() {
@@ -268,6 +268,7 @@
     const m = t()[syncMsg];
     $("sync").textContent = typeof m === "function" ? m(who || "Google") : m;
     $("signout").hidden = !token; renderAcct();
+    if (look()) { lookMe(); lifeFill(); } // "Saved in your account" or "on this device"
     const box = $("signin");
     box.hidden = !GOOGLE_CLIENT_ID || !!token;
     if (!box.hidden && window.google && google.accounts && box.dataset.lang !== lang + theme) {
@@ -344,19 +345,22 @@
     document.querySelectorAll(".life").forEach(box => {
       if (box.dataset.built !== lang) { box.innerHTML = lifeShell(box.dataset.id); box.dataset.built = lang; }
       const inp = box.querySelector(".lby"); if (document.activeElement !== inp) inp.value = state.by || "";
-      box.querySelector(".lres").innerHTML = !L ? `<p class="lempty">${esc(tx.lifeEmpty)}</p>`
+      const res = box.querySelector(".lres"), now = look() ? lifeLines(L, to) : !L ? `<p class="lempty">${esc(tx.lifeEmpty)}</p>`
         : `<h3>${esc(L.past ? tx.lifeNext : tx.lifeH(to))}</h3><div class="lage"><div><b>${L.age}</b><span>${esc(tx.lifeAge)}</span></div><div><b>${L.past ? 10 : L.years}</b><span>${esc(L.past ? tx.lifeMore : tx.lifeLeft(to))}</span></div></div><p>${esc(L.past ? tx.lifePast(L.age, to) : tx.lifeP(L.age, L.years, to))}</p>
           <div class="lnums"><div><b class="grad">${esc(tx.lifeX(L.ot))}</b><span>${esc(tx.lifeOT)}</span></div><div><b class="grad">${esc(tx.lifeX(L.nt))}</b><span>${esc(tx.lifeNT)}</span></div></div>`;
+      if (res.dataset.now !== now) { res.dataset.now = now; res.innerHTML = now; } // only when it changed, so nothing moves by itself
+      box.querySelector(".lpriv").textContent = look() ? lk().life[token ? "acct" : "dev"] : tx.lifePriv;
     });
   }
   document.addEventListener("input", e => {
     if (!e.target.matches(".lby")) return;
     const v = e.target.value.replace(/\D/g, "").slice(0, 4), y = +v, now = new Date().getFullYear();
     if (e.target.value !== v) e.target.value = v;
-    if (v.length === 4 && y >= now - 110 && y <= now) { if (y !== state.by) setSettings({ by: y }); }
-    else if (state.by !== undefined) setSettings({ by: undefined });
+    if (v.length === 4 && y >= now - 110 && y <= now) { if (y !== state.by) setSettings({ by: y }); if (look() && innerWidth <= 640) e.target.blur(); }
     lifeFill();
   });
+  // A half-typed year never replaces the saved one; only an emptied box clears it (0, so the other devices know it was cleared).
+  document.addEventListener("focusout", e => { if (!e.target.matches(".lby")) return; if (!e.target.value && state.by) setSettings({ by: 0 }); setTimeout(lifeFill); });
   // ---------- the story: General Harrison as tap-through cards (Kamel's own text, word for word) ----------
   let sIdx = 0, sLang = "", sTimer = null, sLeft = 0, sAt = 0, sDown = 0;
   const RM = matchMedia("(prefers-reduced-motion: reduce)");
@@ -370,14 +374,17 @@
   const sCards = () => document.querySelectorAll("#cards .scard");
   function renderStory() {
     const tx = t(), n = tx.story.length + 1;
-    if (sLang !== lang + state.on) {
-      sLang = lang + state.on;
+    const key = [lang, state.on, look()].join();
+    if (sLang !== key) {
+      sLang = key;
       $("sbars").innerHTML = Array.from({ length: n }, () => "<i><b></b></i>").join("");
       $("cards").innerHTML = tx.story.map(c => `<article class="scard"><div>${c.map(block).join("")}</div></article>`).join("")
-        + `<article class="scard send"><div><h2 class="grad">${esc(tx.sEndH)}</h2><p>${esc(tx.sEndP)}</p><div class="life lsm" data-id="lbyS"></div><button type="button" class="solid sgo" id="sGo">${esc(state.on ? tx.sEndOn : tx.sEndGo)}</button>${!state.on && GOOGLE_CLIENT_ID && !token ? `<button type="button" class="link sin" id="sIn">${esc(tx.sIn)}</button>` : ""}</div></article>`;
+        + `<article class="scard send"><div><h2 class="grad">${esc(tx.sEndH)}</h2><p>${esc(tx.sEndP).replace(/([?؟]) /, "$1<br>")}</p><div class="life lsm" data-id="lbyS"></div><button type="button" class="solid sgo" id="sGo">${esc(state.on ? tx.sEndOn : tx.sEndGo)}</button>${!state.on && GOOGLE_CLIENT_ID && !token ? `<button type="button" class="link sin" id="sIn">${esc(tx.sIn)}</button>` : ""}</div></article>`;
+      storyWords();
       $("sPrev").setAttribute("aria-label", tx.sPrev); $("sNext").setAttribute("aria-label", tx.sNext);
       showCard(Math.min(sIdx, n - 1), true);
     }
+    lookStory();
   }
   const storyOn = () => !$("v-story").hidden && !planOpen;
   function showCard(i, quiet) {
@@ -387,8 +394,8 @@
     bars.forEach((b, k) => { b.style.transition = "none"; b.style.width = k < sIdx || (k === sIdx && sIdx === n - 1) ? "100%" : "0"; });
     $("sCount").textContent = t().sOf(sIdx + 1, n);
     clearTimeout(sTimer); sTimer = null;
-    if (!quiet && cs[sIdx]) { const f = cs[sIdx].querySelector("h2,h3,p"); if (f && document.activeElement && document.activeElement.closest && document.activeElement.closest("#v-story")) {} }
-    if (sIdx < n - 1 && storyOn() && !RM.matches && !document.hidden) requestAnimationFrame(() => requestAnimationFrame(() => runCard(Math.max(5000, cs[sIdx].textContent.trim().split(/\s+/).length * 300 + 2500))));
+    storyLive();
+    if (sIdx < n - 1 && storyOn() && !RM.matches && !document.hidden) requestAnimationFrame(() => requestAnimationFrame(() => runCard(+cs[sIdx].dataset.ms || Math.max(5000, cs[sIdx].textContent.trim().split(/\s+/).length * 300 + 2500))));
   }
   function runCard(ms) {
     const b = document.querySelectorAll("#sbars b")[sIdx]; if (!b || !storyOn()) return;
@@ -401,10 +408,18 @@
     const w = getComputedStyle(b).width; b.style.transition = "none"; b.style.width = w; sLeft -= performance.now() - sAt;
   }
   const fwd = () => lang === "ar" ? -1 : 1;
-  $("stap").addEventListener("pointerdown", e => { sDown = performance.now(); pauseCard(); });
+  // Tap a side to move, hold to pause, or drag: the card follows the finger and lets go into the next one.
+  let sx = null;
+  const drag = dx => { const st = document.querySelector(".story"); st.classList.toggle("drag", dx !== null); st.style.setProperty("--dx", dx || 0); };
+  const resume = () => { document.body.classList.remove("hold"); if (sIdx < sCards().length - 1 && storyOn() && !RM.matches) runCard(Math.max(600, sLeft)); };
+  $("stap").addEventListener("pointerdown", e => { sDown = performance.now(); sx = e.clientX; try { $("stap").setPointerCapture(e.pointerId); } catch (x) {} document.body.classList.add("hold"); pauseCard(); });
+  $("stap").addEventListener("pointermove", e => { if (sx !== null && Math.abs(e.clientX - sx) > 6) drag(e.clientX - sx); });
+  $("stap").addEventListener("pointercancel", () => { sx = null; drag(null); resume(); });
   $("stap").addEventListener("pointerup", e => {
-    const held = performance.now() - sDown > 350;
-    if (held) { if (sIdx < sCards().length - 1 && storyOn() && !RM.matches) runCard(Math.max(600, sLeft)); return; }
+    if (sx === null) return;
+    const dx = e.clientX - sx, held = performance.now() - sDown > 350; sx = null; drag(null);
+    if (Math.abs(dx) > 50) return showCard(sIdx + (dx < 0 ? fwd() : -fwd()));
+    if (held || Math.abs(dx) > 10) return resume();
     const r = $("stap").getBoundingClientRect(), x = (e.clientX - r.left) / r.width, back = lang === "ar" ? x > .67 : x < .33;
     showCard(sIdx + (back ? -1 : 1));
   });
@@ -414,9 +429,6 @@
     if (e.key === "ArrowRight") showCard(sIdx + fwd()); else if (e.key === "ArrowLeft") showCard(sIdx - fwd());
   });
   document.addEventListener("visibilitychange", () => { if (document.hidden) pauseCard(); else if (storyOn()) showCard(sIdx, true); });
-  let sx = null;
-  $("stap").addEventListener("touchstart", e => { sx = e.touches[0].clientX; }, { passive: true });
-  $("stap").addEventListener("touchend", e => { if (sx === null) return; const dx = e.changedTouches[0].clientX - sx; sx = null; if (Math.abs(dx) > 50) { e.preventDefault(); showCard(sIdx + (dx < 0 ? fwd() : -fwd())); } });
   function renderStatic() {
     const tx = t(), k = state.nt, o = state.ot, root = document.documentElement;
     root.lang = lang; root.dir = lang === "ar" ? "rtl" : "ltr"; root.dataset.theme = theme;
@@ -593,6 +605,7 @@
   }
 /*@voice*/
 /*@looks*/
+/*@story*/
   let selDay = null, stripMove = "center";
   const edit = new Map(); // day → key of the reflection open in the writing box
   const half = j => !isDone(j) && (partDone(j, "o") || partDone(j, "n"));
@@ -1195,13 +1208,14 @@
     Object.values(state.days).forEach(d => (d.ph || []).forEach(id => { phCache.delete(id); try { localStorage.removeItem(phKey(id)); } catch (e) {} }));
     if (token) phApi("DELETE", { all: "1" }).catch(() => {});
     voiceReset();
-    state = fresh(); bkSel = null; view = "today"; planOpen = false; sIdx = 0; sLang = ""; history.replaceState(null, "", location.pathname); Object.keys(drafts).forEach(k => delete drafts[k]);
+    state = F.cleanState({ ...fresh(), by: state.by }); // the birth year is about the person, not the plan: it stays
+    bkSel = null; view = "today"; planOpen = false; sIdx = 0; sLang = ""; history.replaceState(null, "", location.pathname); Object.keys(drafts).forEach(k => delete drafts[k]);
     cq = null; selDay = null; edit.clear(); folds.clear();
-    store.set(KEY, state); push(true); render(); renderJournal(); // also deletes the synced copy; the hidden Journal is emptied too
+    store.set(KEY, state); push(true); if (state.by) push(); render(); renderJournal(); // also deletes the synced copy; the hidden Journal is emptied too
   }
   $("signout").onclick = () => {
     vGen++; vStop(); vJobs.clear();
-    token = null; who = whoName = whoPic = ""; syncMsg = "syncOut";
+    token = null; who = whoName = whoFull = whoPic = ""; syncMsg = "syncOut";
     try { google.accounts.id.disableAutoSelect(); } catch (e) {}
     looksAllowed(false); if ($("lkSheet").open) $("lkSheet").close();
     renderSync(); render();
