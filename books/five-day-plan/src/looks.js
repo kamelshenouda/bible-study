@@ -35,14 +35,13 @@
       lkMoved.forEach(([n, c]) => c.replaceWith(n)); lkMoved = null; document.querySelectorAll(".lkf").forEach(d => d.remove());
       bar.innerHTML = lkTabs0; bar.querySelectorAll("[data-t]").forEach(b => { b.textContent = t()[b.dataset.t]; }); $("jFind").classList.remove("on"); $("reader").className = "reader"; $("planX").textContent = "×";
     }
-    $("lkBtn").hidden = !L;
-    // In the current design the way back to the looks is in the account menu.
+    $("lkBtn").hidden = !looksOn; $("lkBtn").innerHTML = li("menu"); $("lkBtn").setAttribute("aria-label", x.menu); root.classList.toggle("lk0", looksOn && !L);
+    // In the current design the same menu button opens the account menu, with the looks at its top.
     const back = $("lkBack"); back.hidden = !!L || !looksOn; back.innerHTML = back.hidden ? "" : `<span class="label">${esc(x.look)}</span>${lookPicks()}`;
     if (!L) return;
     root.classList.toggle("vj", view === "journal" && !planOpen);
     // The setup sentence reads as one sentence, and "My plan" goes back instead of closing.
     $("h1b").textContent = x.h1b; $("h1c").textContent = x.h1c; $("begin").textContent = t().beginGo.replace(/\s*[→←]\s*$/, ""); $("planH").textContent = x.plan; $("planX").innerHTML = fwdIc(false); $("planX").setAttribute("aria-label", x.back);
-    $("lkBtn").innerHTML = li("menu"); $("lkBtn").setAttribute("aria-label", x.menu);
     document.querySelectorAll(".lkf").forEach(d => { d.querySelector("summary span").textContent = x.folds[d.dataset.lk]; });
     bar.innerHTML = [["today", t().vToday], ["journal", t().vJournal], ["plan", x.plan]].map(([v, l]) => `<button type="button" data-v="${v}">${li(v)}<span>${esc(l)}</span></button>`).join("");
     lookMenuDraw();
@@ -74,7 +73,7 @@
   }
   $("lkMe").addEventListener("click", e => { if (e.target.closest("#lkOut")) $("signout").click(); });
   function lookSet(n) { lookPick = n; jf = "all"; jAll = false; store.set(LOOK, n); stripMove = "center"; entering = true; render(); window.scrollTo(0, 0); toast((n ? "D" + n + " · " : "") + lk().names[n]); }
-  $("lkBtn").onclick = lookMenu;
+  $("lkBtn").onclick = e => { if (look()) return lookMenu(); e.stopPropagation(); acct($("acctPop").hidden); };
   $("lkBack").addEventListener("click", e => { const p = e.target.closest("button[data-look]"); if (p) { acct(false); lookSet(+p.dataset.look); } });
   $("lkSheet").addEventListener("close", () => { $("acctPop").hidden = true; document.querySelector(".acct").append($("acctPop")); });
   $("lkSheet").addEventListener("click", e => {

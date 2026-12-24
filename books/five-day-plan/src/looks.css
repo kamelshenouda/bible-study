@@ -1,5 +1,8 @@
 /* ---------- Three looks to try (html[data-look="1|2|3"]); everyone else keeps the current design ---------- */
 .lkm{display:none}
+/* the current design, for those who may switch: the menu button joins the top bar */
+.lk0 .lkm{display:grid;place-items:center;flex:none;width:44px;height:44px;margin-inline-end:-10px;padding:0;border:0;border-radius:50%;background:none;color:var(--ink);cursor:pointer}
+@media (max-width:520px){.lk0 nav:not(.tabbar){gap:4px}.lk0 nav:not(.tabbar)>.ghost:not(#back){padding-inline:8px;letter-spacing:.04em}.lk0 #back{padding-inline:10px}.lk0 .pillsetup{padding-inline:10px}.lk0 .lkm{width:40px}}
 [data-look]{--fade:linear-gradient(180deg,#0a0a0b 0%,#0b1222 50%,#10234a 100%);--barbg:#0c1630;--soft:rgba(122,245,230,.13)}
 [data-look][data-theme="light"]{--fade:linear-gradient(180deg,#fcfcfd 0%,#eef3fb 50%,#dce8fb 100%);--barbg:#f4f8fe;--soft:rgba(9,120,190,.1)}
 [data-look] .rib-wrap{background:var(--fade)}[data-look] .ribbon{display:none}
