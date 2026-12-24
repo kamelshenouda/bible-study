@@ -27,7 +27,7 @@
     const s = n.study && typeof n.study === "object" ? n.study : null, saw = strs(n.saw);
     return { src: S(n.src), lang: n.lang === "ar" ? "ar" : "en", title: S(n.title), passage: S(n.passage), saw, me: strs(n.me), verses: saw.map((_, k) => ver((n.verses || [])[k])), added: strs(n.added), chapters: strs(n.chapters), checked: n.checked === true,
       tr: !deep && n.tr ? vnClean({ ...n.tr, verses: n.verses }, true) : null, // the same note in the other language
-      study: s && S(s.principle) ? { lang: s.lang === "ar" ? "ar" : "en", title: S(s.title), principle: S(s.principle), question: S(s.question), checked: s.checked === true,
+      study: s && S(s.principle) ? { lang: s.lang === "ar" ? "ar" : "en", title: S(s.title), principle: S(s.principle), question: S(s.question), checked: s.checked === true, eg: s.eg === true,
         sections: (Array.isArray(s.sections) ? s.sections : []).filter(Boolean).map(o => ({ heading: S(o.heading), verse: ver(o.verse), observation: S(o.observation), points: strs(o.points), apply: S(o.apply) })),
         live: (Array.isArray(s.live) ? s.live : []).filter(Boolean).map(o => ({ word: S(o.word), text: S(o.text) })), connect: s.connect && Number.isInteger(s.connect.day) && S(s.connect.text) ? { day: s.connect.day, text: s.connect.text } : null } : null };
   }
@@ -148,7 +148,7 @@
       if (n ? vnOf(k) !== n : noteOf(k) !== raw) { trJobs.delete(k); return trShow(k); }
       if (n) {
         slots.forEach(([o, f], q) => { o[f] = lines[q]; });
-        const { tr, verses, ...rest } = copy; rest.lang = to; rest.added = []; rest.checked = true; if (rest.study) { rest.study.lang = to; rest.study.checked = true; }
+        const { tr, verses, ...rest } = copy; rest.lang = to; rest.added = []; rest.checked = true; if (rest.study) { rest.study.lang = to; rest.study.checked = true; rest.study.eg = true; }
         if (!await vnSave(k, { ...n, tr: rest }, gen)) return;
       } else store.set(TRK, { ...trAll(), [vHash(raw)]: lines.join("\n") });
       if (!auto) trPick.set(k, true); trJobs.delete(k);
@@ -160,11 +160,32 @@
   const TRF = "five-day-plan-trf", trId = k => snOf(k) || vHash(noteOf(k)), trFails = k => (store.get(TRF) || {})[trId(k)] || 0;
   let trReady = false, trRun = false, trStop = false, trWait = null, trBusyN = 0;
   const trNeeds = k => trLang(k) !== lang && !(vnOf(k) ? vnOf(k).tr : trRaw(k)) && !(snOf(k) && !vnOf(k)) && !vBusy(k) && !trJobs.has(k) && !(k in drafts) && edit.get(dayOf(k)) !== k && /[a-z\u0600-\u06ff]/i.test(noteOf(k)) && trFails(k) < 2;
+  // Arabic Study Notes from before 24 Dec 2026 (or whose last step failed) are put into simple Egyptian once, by themselves:
+  // all of the Study Notes and of a translation, but in someone's own reflection only a line that shows a formal word.
+  const egOf = n => n && (n.lang === "ar" ? n : n.tr), egId = k => "eg-" + snOf(k), egNeeds = k => { const a = egOf(vnOf(k)); return !!(a && a.study && !a.study.eg) && !vBusy(k) && !trJobs.has(k) && !(k in drafts) && edit.get(dayOf(k)) !== k && ((store.get(TRF) || {})[egId(k)] || 0) < 2; };
+  let egStop = false;
+  async function vEgyptian(k) {
+    const n = vnOf(k), gen = vGen, copy = JSON.parse(JSON.stringify(n)), a = egOf(copy), own = a === copy;
+    const slots = trSlots(a).filter(([o, f]) => f !== "passage" && (!own || ![a, a.saw, a.me].includes(o) || F.formalAr(o[f])));
+    try {
+      const { lines } = await vApi("POST", null, { egyptian: { lines: slots.map(([o, f]) => o[f]) } }); if (gen !== vGen || vnOf(k) !== n) return;
+      slots.forEach(([o, f], q) => { o[f] = lines[q]; }); a.study.eg = true;
+      if (await vnSave(k, copy, gen)) trShow(k);
+    } catch (e) { return e.say || "eNet"; }
+  }
   const trSoon = (ms = 500) => { if (!trReady || trRun || trStop) return; clearTimeout(trWait); trWait = setTimeout(trAuto, ms); };
   async function trAuto() {
     if (trRun || trStop || !token) return; trRun = true; let wait = 0;
     while (token) {
-      const k = allRefs().filter(trNeeds).sort((a, b) => b - a)[0]; if (k === undefined) break;
+      const k = allRefs().filter(trNeeds).sort((a, b) => b - a)[0];
+      if (k === undefined) {
+        const g = egStop ? undefined : allRefs().filter(egNeeds).sort((a, b) => b - a)[0]; if (g === undefined) break;
+        const id = egId(g), err = await vEgyptian(g);
+        if (err === "eBusy" && trBusyN++ < 5) { wait = 60000; break; }
+        if (err === "ePay" || err === "eLimit" || err === "eBusy") { egStop = true; break; }
+        if (err) store.set(TRF, { ...store.get(TRF), [id]: ((store.get(TRF) || {})[id] || 0) + 1 });
+        continue;
+      }
       const id = trId(k), err = await vTranslate(k, true);
       if (err === "eBusy" && trBusyN++ < 5) { trJobs.delete(k); trShow(k); wait = 60000; break; }
       if (err === "ePay" || err === "eLimit" || err === "eBusy") { trStop = true; break; } // the globe still works by hand

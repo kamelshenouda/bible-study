@@ -24,6 +24,7 @@ const fake = async (url, o = {}) => {
   if (url.includes("ai-gateway")) {
     const c = b.messages[0].content; asked.push(b); await new Promise(r => setTimeout(r, 150));
     if (c.startsWith("You turn") && failShape || c.startsWith("You write") && failStudy) { failShape = failStudy = false; return { ok: false, status: 500, json: async () => ({}) }; }
+    if (c.startsWith("You are an Egyptian")) { const rows = [...b.messages[1].content.matchAll(/^(\d+)\. (.*)$/gm)].map(m => ({ line: +m[1], text: m[2].replace("لأكون مثله", "عشان أكون زيه") })); return { ok: true, json: async () => ({ choices: [{ finish_reason: "stop", message: { content: JSON.stringify(rows) } }] }) }; }
     // The fake translation: each line comes back marked, in the other alphabet.
     if (c.startsWith("You translate")) { const rows = [...b.messages[1].content.matchAll(/^(\d+)\. /gm)].map(m => ({ line: +m[1], text: (/EGYPTIAN/.test(c) ? "سطر بالعربي " : "English line ") + m[1] })); return { ok: true, json: async () => ({ choices: [{ finish_reason: "stop", message: { content: JSON.stringify(rows) } }] }) }; }
     return { ok: true, json: async () => ({ choices: [{ finish_reason: "stop", message: { content: JSON.stringify(c.startsWith("You turn") ? REFL : c.startsWith("You find") ? [{ point: 1, ref: "ACT 12:6" }] : c.startsWith("You write") ? (/man of God|كرجل لله/.test(c) ? STUDY : { ...STUDY, principle: ANYONE }) : []) } }] }) };
@@ -152,6 +153,14 @@ try {
     await q.click("#lang"); await q.waitForTimeout(300); expect((await titles(q)).join() === before.join(), "back in the first language, the originals"); await q.click("#lang"); await q.waitForTimeout(900); expect(tr() === n0, "kept, not made again");
     const z = await open("kamel"); await z.waitForSelector(CARD); const day1 = ar ? 1 : 0; await z.waitForTimeout(1500); const n1 = tr(); await z.click("#lang"); await z.click('#tabbar [data-v="journal"]'); await all(z); await z.waitForTimeout(900); expect(tr() - n1 <= 1 - day1, "a new device uses the saved translations: " + (tr() - n1)); await z.context().close();
     step("the page's language decides: every reflection changes with it, translated once and kept");
+  }
+  { // Arabic Study Notes from before the Egyptian step are put right once, by themselves, and saved for every device
+    const id = noteDay("kamel")[1].sn, key = [...db.keys()].find(k => k.startsWith("five-day-plan-note:kamel") && k.endsWith(id)), old = JSON.parse(db.get(key)), a = old.lang === "ar" ? old : old.tr, says = () => asked.filter(b => b.messages[0].content.startsWith("You are an Egyptian")).length;
+    delete a.study.eg; a.study.title = "دعوة لأكون مثله"; db.set(key, JSON.stringify(old)); const n0 = says(), own = JSON.stringify([a.title, a.saw, a.me]);
+    const now = () => { const x = JSON.parse(db.get([...db.keys()].find(k => k.startsWith("five-day-plan-note:kamel") && k.endsWith(noteDay("kamel")[1].sn)))); return x.lang === "ar" ? x : x.tr; };
+    const z = await open("kamel"); await z.waitForSelector(CARD); for (let t = 0; t < 40 && !now().study.eg; t++) await z.waitForTimeout(250); await z.waitForTimeout(800);
+    expect(now().study.title === "دعوة عشان أكون زيه" && JSON.stringify([now().title, now().saw, now().me]) === own && says() === n0 + 1, "an old note is put into simple Egyptian: " + now().study.title + " " + (says() - n0)); await z.reload(); await z.waitForSelector(CARD); await z.waitForTimeout(1500); expect(says() === n0 + 1, "only once"); await z.context().close();
+    step("older Arabic Study Notes become simple Egyptian by themselves, once");
   }
 
   await p.click("#planBtn"); await p.click("#shReset"); await p.click("#shReset"); await p.waitForTimeout(600);
