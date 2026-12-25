@@ -2,14 +2,14 @@
   // The writing box keeps the raw words (typed, or written down from the recording). What is made from them is one
   // saved note per day: state.days[i].sn is its id. Open to everyone; making notes asks for sign-in first.
   const VT = {
-    en: { rec: "Record", stop: "Stop", file: "Voice memo", make: "Make my notes", again: "Make the notes again", edit: "Edit", done: "Done", rm: "Remove", rm2: "Tap again to remove", add: "Add another reflection", nth: n => `Reflection ${n}`, fresh: "New reflection", openAll: "Open all points", closeAll: "Close all points", size: "Text size", smaller: "Smaller text", bigger: "Bigger text", toAr: "Translate to Arabic", toEn: "Translate to English", orig: "View original", trans: "View translation", trNote: "Translated by AI. My own words are kept.", trBusy: "Translating…", retry: "Try again", study: "Write Study Notes", cancel: "Cancel", yes: "Yes, go on", recAgain: "Record again", qShort: "That recording was very short. Should I use it?", qFew: w => `Only a few words were heard: “${w}” Should I make notes from them?`, qText: "That’s only a few words. A full sentence gives better notes. Should I make my notes anyway?", more: "Keep writing",
+    en: { rec: "Record", stop: "Stop", file: "Voice memo", make: "Make my notes", again: "Make the notes again", edit: "Edit", done: "Done", rm: "Remove", rm2: "Tap again to remove", add: "Add another reflection", nth: n => `Reflection ${n}`, fresh: "New reflection", openAll: "Open all", closeAll: "Close all", size: "Text size", smaller: "Smaller text", bigger: "Bigger text", copy: "Copy this reflection", copied: "Copied", noCopy: "Couldn't copy", toAr: "Translate to Arabic", toEn: "Translate to English", orig: "View original", trans: "View translation", trNote: "Translated by AI. My own words are kept.", trBusy: "Translating…", retry: "Try again", study: "Write Study Notes", cancel: "Cancel", yes: "Yes, go on", recAgain: "Record again", qShort: "That recording was very short. Should I use it?", qFew: w => `Only a few words were heard: “${w}” Should I make notes from them?`, qText: "That’s only a few words. A full sentence gives better notes. Should I make my notes anyway?", more: "Keep writing",
       hint: "Speak or write, in Arabic, English or both. When I stop recording, my notes start by themselves.", ai: "To make notes, my words go to an AI service that does not train on them.", priv: "Privacy", recOn: "Listening. Tap Stop to finish.", recOnI: "Listening. I can open my Bible app and come back. Tap Stop to finish.", recOnA: "Listening. This phone may turn the microphone off when I leave this page. Tap Stop to finish.",
       kBack: c => `My recording of ${c} is still here. Its words aren't written down yet.`, kCut: c => `The phone turned the microphone off. My ${c} so far is saved.`, goOn: "Continue recording", muted: "The phone paused the microphone. What I say now isn't recorded.", gap: c => `The microphone was off for ${c} while I was away. If I said something then, I need to say it again.`, prep: "Preparing my recording…", hear: "Writing down what I said…", shape: "Gathering my words into clear points. I can also close the page.", studying: "Writing my Study Notes, then checking them. A few minutes. I can close this page…",
       raw: "My own words", refl: "Reflections", notes: "Study Notes", unchecked: "The second check didn't run this time, so it needs one careful read.", foot: "Study Notes open up my ideas, so not every word here is mine. Weigh them against Scripture.", changed: "I changed my words after these notes were made.", day: n => `Open Day ${n}`,
       eMic: "The microphone is blocked. Allow it in the browser settings, or use a voice memo.", eNone: "No speech was heard in that recording.", eLong: "That recording is longer than 10 minutes. Please try a shorter one.", eRead: "This audio file couldn't be opened.", ePay: "This month's free AI credit has run out. My words are saved, so I can make the notes later.", eBusy: "Many people are making notes right now. My words are saved. Try again in a minute.", eLimit: "That's today's limit for making notes. My words are saved, so I can go on tomorrow.", eFull: "This day's box is full, so the end of the recording didn't fit.", eNet: "That didn't go through. My words are still here.", eStudy: "The Study Notes didn't come through. My reflection is saved.",
       sReady: "My reflections are ready. I can read them while my Study Notes are being written.", sWrite: "Writing my Study Notes", sTime: "A few minutes. I can also close the page.", nNew: "Ready", parts: ["Kingdom Principle", "What the passage says", "In my life", "A question to think about"],
       wait: "This is taking longer than usual. It goes on by itself, now or when I come back.", off: "I'm offline. My words are saved, and my notes go on by themselves when I'm back online.", wHear: "The connection is slow. Still trying by itself. Keep this page open…", wPay: "This month's free AI credit has run out. My words are saved, and the notes will be made by themselves when it's back.", wLimit: "That's today's limit for making notes. My words are saved, and the notes will be made by themselves tomorrow." },
-    ar: { rec: "سجّل", stop: "وقّف", file: "تسجيل من عندي", make: "اعمل ملاحظاتي", again: "اعمل الملاحظات تاني", edit: "عدّل", done: "تمام", rm: "امسح", rm2: "دوس تاني علشان تمسح", add: "ضيف تأمل تاني", nth: n => `تأمل ${n}`, fresh: "تأمل جديد", openAll: "افتح كل النقط", closeAll: "اقفل كل النقط", size: "حجم الخط", smaller: "صغّر الخط", bigger: "كبّر الخط", toAr: "ترجم للعربي", toEn: "ترجم للإنجليزي", orig: "شوف الأصل", trans: "شوف الترجمة", trNote: "ترجمة بالذكاء الاصطناعي. كلامي الأصلي محفوظ.", trBusy: "بنترجم…", retry: "جرّب تاني", study: "اكتب الـ Study Notes", cancel: "إلغاء", yes: "أيوه، كمّل", recAgain: "سجّل تاني", qShort: "التسجيل ده قصير أوي. أستخدمه؟", qFew: w => `اتسمع كلام قليل بس: «${w}» أعمل منه ملاحظات؟`, qText: "دول كام كلمة بس. جملة كاملة هتطلّع ملاحظات أحسن. أعمل ملاحظاتي كده؟", more: "أكتب كمان",
+    ar: { rec: "سجّل", stop: "وقّف", file: "تسجيل من عندي", make: "اعمل ملاحظاتي", again: "اعمل الملاحظات تاني", edit: "عدّل", done: "تمام", rm: "امسح", rm2: "دوس تاني علشان تمسح", add: "ضيف تأمل تاني", nth: n => `تأمل ${n}`, fresh: "تأمل جديد", openAll: "افتح الكل", closeAll: "اقفل الكل", size: "حجم الخط", smaller: "صغّر الخط", bigger: "كبّر الخط", copy: "انسخ التأمل", copied: "اتنسخ", noCopy: "ماعرفتش أنسخ", toAr: "ترجم للعربي", toEn: "ترجم للإنجليزي", orig: "شوف الأصل", trans: "شوف الترجمة", trNote: "ترجمة بالذكاء الاصطناعي. كلامي الأصلي محفوظ.", trBusy: "بنترجم…", retry: "جرّب تاني", study: "اكتب الـ Study Notes", cancel: "إلغاء", yes: "أيوه، كمّل", recAgain: "سجّل تاني", qShort: "التسجيل ده قصير أوي. أستخدمه؟", qFew: w => `اتسمع كلام قليل بس: «${w}» أعمل منه ملاحظات؟`, qText: "دول كام كلمة بس. جملة كاملة هتطلّع ملاحظات أحسن. أعمل ملاحظاتي كده؟", more: "أكتب كمان",
       hint: "اتكلم أو اكتب، بالعربي أو الإنجليزي أو الاتنين. لما أوقّف التسجيل، ملاحظاتي بتبدأ لوحدها.", ai: "علشان الملاحظات تتعمل، كلامي بيروح لخدمة ذكاء اصطناعي مش بتتدرب عليه.", priv: "الخصوصية", recOn: "التسجيل شغال. دوس وقّف علشان تخلّص.", recOnI: "التسجيل شغال. أقدر أفتح تطبيق الكتاب المقدس وأرجع. دوس وقّف علشان تخلّص.", recOnA: "التسجيل شغال. التليفون ده ممكن يقفل المايك لو سبت الصفحة. دوس وقّف علشان تخلّص.",
       kBack: c => `تسجيلي (${c}) لسه هنا، وكلامه لسه ما اتكتبش.`, kCut: c => `التليفون قفل المايك. اللي سجّلته (${c}) محفوظ.`, goOn: "كمّل التسجيل", muted: "التليفون وقّف المايك. اللي بقوله دلوقتي مش بيتسجّل.", gap: c => `المايك كان مقفول ${c} وأنا برّه الصفحة. لو قلت حاجة ساعتها، محتاج أقولها تاني.`, prep: "بنجهّز التسجيل…", hear: "بنكتب اللي قلته…", shape: "بنجمّع كلامي في نقط واضحة. وممكن أقفل الصفحة كمان.", studying: "بنكتب الـ Study Notes ونراجعها. كام دقيقة، وممكن أقفل الصفحة…",
       raw: "كلامي زي ما هو", refl: "التأملات", notes: "Study Notes", unchecked: "المراجعة التانية ما اشتغلتش المرة دي، فمحتاج يتقرا مرة بتركيز.", foot: "الـ Study Notes بتوسّع أفكاري، فمش كل كلمة هنا كلامي. راجعها على الكتاب المقدس.", changed: "غيّرت كلامي بعد ما الملاحظات دي اتعملت.", day: n => `افتح يوم ${n}`,
@@ -115,8 +115,9 @@
       const body = own ? ul(g.me.slice(1), n.me) : (n.verses[k] ? verseHtml(n.verses[k], ar) : "") + ul(g.saw.slice(1), n.saw, n.verses) + mine(g.me);
       return rest || body ? fold(`${fid}|i${c}`, opened, "pt idea", head, body) : `<div class="pt idea one">${head}</div>`;
     };
-    const ideas = !print ? (list.length > 1 ? `<button type="button" class="link vall" data-all="${esc(fid)}" ${vDir(lang)}>${esc(vt().openAll)}</button>` : "") + list.filter(g => g.saw.length + g.me.length).map(point).join("") : n.groups ? n.groups.map(g => `<div class="idea">${ul(g.saw, n.saw, n.verses)}${mine(g.me)}</div>`).join("") : ul(all(n.saw), n.saw, n.verses) + mine(all(n.me));
-    return `<div class="vnote" ${vDir(n.lang)}>${n.title && !bare ? `<h3>${esc(n.title)}</h3>` : ""}${n.saw.length ? `<h4>${esc(n.passage ? L.sawIn + " " + n.passage : L.saw)}</h4>` : ""}${ideas}</div>`;
+    const ideas = !print ? list.filter(g => g.saw.length + g.me.length).map(point).join("") : n.groups ? n.groups.map(g => `<div class="idea">${ul(g.saw, n.saw, n.verses)}${mine(g.me)}</div>`).join("") : ul(all(n.saw), n.saw, n.verses) + mine(all(n.me));
+    const h4 = n.saw.length ? `<h4>${esc(n.passage ? L.sawIn + " " + n.passage : L.saw)}</h4>` : "", head = print || list.length < 2 ? h4 : `<div class="vhead">${h4}<button type="button" class="link vall" data-all="${esc(fid)}" ${vDir(lang)}>${esc(vt().openAll)}</button></div>`;
+    return `<div class="vnote" ${vDir(n.lang)}>${n.title && !bare ? `<h3>${esc(n.title)}</h3>` : ""}${head}${ideas}</div>`;
   }
   function studyHtml(s, print, fid) {
     const ar = s.lang === "ar", L = NL[s.lang]; let c = 0;
@@ -139,26 +140,30 @@
   // The words as they were said or typed: one closed line at the foot of the reflection made from them (Kamel, 24 Dec 2026).
   const ownWords = (k, fid) => noteOf(k).trim() ? fold(fid + "|raw", false, "vraw", `<span class="label">${esc(vt().raw)}</span>`, rawHtml(k)) : "";
   // One reflection's parts, each opening by itself: the Study Notes first, then the reflections (Kamel, 25 Dec 2026). Without notes, just the words.
-  function partsHtml(k, fid, studyOpen) {
-    const n = nOf(k), x = vt(), raw = noteOf(k).trim(), fresh = !studyOpen && vIsNew(k), lab = h => `<span class="label">${esc(h)}</span>`; if (!n) return raw ? trBar(k) + rawHtml(k) : "";
-    return trBar(k) + (n.study ? fold(fid + "|study", !!studyOpen, "part pstudy" + (fresh ? " vnew" : ""), lab(x.notes) + (fresh ? `<span class="vtag">${esc(x.nNew)}</span>` : ""), studyPart(n, fid)) : "")
+  function partsHtml(k, fid, studyOpen, foot) { // foot: the translate button is at the foot of the card instead
+   
+    const n = nOf(k), x = vt(), raw = noteOf(k).trim(), fresh = !studyOpen && vIsNew(k), lab = h => `<span class="label">${esc(h)}</span>`; bar = foot ? "" : trBar(k); if (!n) return raw ? bar + rawHtml(k) : "";
+    return bar + (n.study ? fold(fid + "|study", !!studyOpen, "part pstudy" + (fresh ? " vnew" : ""), lab(x.notes) + (fresh ? `<span class="vtag">${esc(x.nNew)}</span>` : ""), studyPart(n, fid)) : "")
       + fold(fid + "|refl", true, "part prefl", lab(x.refl), reflPart(n, fid) + ownWords(k, fid)) + tagBar(k);
   }
   // A finished reflection as a closed note: its title, then everything inside. `at` says where it is shown: t (Today) or j (Journal).
   // Its inside is drawn only when it opens, so a long Journal stays quick.
-  const cardBody = (k, at) => (at === "t" ? vTop(k) : "") + partsHtml(k, at + k) + (at === "t" && !vBusy(k) ? `<div class="ctools"><button type="button" class="ghost" data-edit="${k}">${esc(vt().edit)}</button><button type="button" class="ghost" data-rm="${k}">${esc(rmArm === k ? vt().rm2 : vt().rm)}</button></div>` : "");
+  function cardBody(k, at) {
+    const tools = trBar(k) + (at === "t" && !vBusy(k) ? `<button type="button" class="ghost" data-edit="${k}">${esc(vt().edit)}</button><button type="button" class="ghost" data-rm="${k}">${esc(rmArm === k ? vt().rm2 : vt().rm)}</button>` : "");
+    return (at === "t" ? vTop(k) : "") + partsHtml(k, at + k, false, true) + (tools ? `<div class="ctools">${tools}</div>` : "");
+  }
   function cardHtml(k, at) {
     const n = nOf(k), x = vt(), plain = F.mdPlain(noteNow(k)).trim().replace(/\s+/g, " "), title = (n && n.title) || plain.slice(0, 160) || x.fresh, id = at + k, open = folds.has(id) ? folds.get(id) : at === "j" && !!jq.trim();
     const head = `<span class="ch"><b class="${n && n.title ? "" : "pl"}">${esc(title)}</b>${n ? `<span class="small">${[esc(n.passage || ""), n.study ? `<span class="${vIsNew(k) ? "vnew" : ""}">${esc(x.notes)}</span>` : ""].filter(Boolean).join(" · ")}</span>` : ""}</span>`;
-    return `<div class="rcard" data-k="${k}" data-at="${at}">${fold(id, open, "card", head, open ? cardBody(k, at) : "", n ? (n.lang === "ar" ? "rtl" : "ltr") : dirOf(title))}${at === "t" && GOOGLE_CLIENT_ID ? `<div class="vx" data-i="${k}">${voiceBar(k, true)}</div>` : ""}</div>`;
+    return `<div class="rcard" data-k="${k}" data-at="${at}">${fold(id, open, "card", head, open ? cardBody(k, at) : "", n ? (n.lang === "ar" ? "rtl" : "ltr") : dirOf(title))}${n || plain ? copyBtn(k, "cpy") : ""}${at === "t" && GOOGLE_CLIENT_ID ? `<div class="vx" data-i="${k}">${voiceBar(k, true)}</div>` : ""}</div>`;
   }
   const readHtml = i => refs(i).map((k, _, a) => { const n = nOf(k); vSeen(k); // the reader shows the Study Notes open
-    return `<section class="rone">${n && n.title ? `<h3 class="rtt" dir="${dirOf(n.title)}">${esc(n.title)}</h3>` : ""}${partsHtml(k, "r" + k, true)}${a.length > 1 ? `<div class="ctools"><button type="button" class="ghost" data-edit="${k}">${esc(vt().edit)}</button></div>` : ""}</section>`; }).join("");
+    return `<section class="rone">${n || noteNow(k).trim() ? copyBtn(k, "cpy") : ""}${n && n.title ? `<h3 class="rtt" dir="${dirOf(n.title)}">${esc(n.title)}</h3>` : ""}${partsHtml(k, "r" + k, true)}${a.length > 1 ? `<div class="ctools"><button type="button" class="ghost" data-edit="${k}">${esc(vt().edit)}</button></div>` : ""}</section>`; }).join("");
   const listHtml = i => refs(i).map(k => cardHtml(k, "j")).join("");
   document.addEventListener("click", e => {
-    const s = e.target.closest("[data-fold] > summary"); if (s) { const d = s.parentNode, b = d.querySelector(".fb"); folds.set(d.dataset.fold, !d.open); if (!d.open && /^[tj]\d+\|study$/.test(d.dataset.fold)) vSeen(parseInt(d.dataset.fold.slice(1)));
+    const s = e.target.closest("[data-fold] > summary"); if (s) { const d = s.parentNode, b = d.querySelector(".fb"); folds.set(d.dataset.fold, !d.open); d.classList.toggle("op", !d.open); if (!d.open && /^[tj]\d+\|study$/.test(d.dataset.fold)) vSeen(parseInt(d.dataset.fold.slice(1)));
       if (!d.open && d.classList.contains("card") && !b.firstChild) { const c = d.parentNode; b.innerHTML = cardBody(+c.dataset.k, c.dataset.at); } return; }
-    const all = e.target.closest("[data-all]"); if (all) { const ps = [...all.closest(".vnote").querySelectorAll("details.pt")], open = ps.some(d => !d.open); ps.forEach(d => { d.open = open; folds.set(d.dataset.fold, open); }); all.textContent = open ? vt().closeAll : vt().openAll; }
+    const all = e.target.closest("[data-all]"); if (all) { const ps = [...all.closest(".vnote").querySelectorAll("details.pt")], open = ps.some(d => !d.open); ps.forEach(d => { d.classList.toggle("op", open); d.open = open; folds.set(d.dataset.fold, open); }); all.textContent = open ? vt().closeAll : vt().openAll; }
   });
   // ---------- the same reflection in the other language ----------
   // Every line of a note, with how to put its translation back. Bible verses are not translated: each language shows its own.
@@ -262,8 +267,8 @@
   const vnText = i => { const n = vnOf(i); return n ? words1(n) + (n.tr ? " " + words1(n.tr) : "") + " " + tagsOf(i).map(tagName).join(" ") : ""; };
   const words1 = n => { const s = n.study; return [n.title, n.passage, ...n.saw, ...n.me, ...(s ? [s.title, s.principle, s.question, ...s.sections.flatMap(o => [o.heading, o.observation, ...o.points, o.apply]), ...s.live.map(o => o.word + " " + o.text)] : [])].join(" "); };
   // Export: the same three parts, as Markdown or for the printed booklet.
-  function vnMd(i) {
-    const n = vnOf(i); if (!n) return []; const L = NL[n.lang], s = n.study, out = [], ref = (v, ar) => v ? ` (${ar ? v.ar : v.en} ${v.ch}${v.from ? ":" + v.from + (v.to > v.from ? "-" + v.to : "") : ""})` : "";
+  function vnMd(i, n = vnOf(i)) {
+    if (!n) return []; const L = NL[n.lang], s = n.study, out = [], ref = (v, ar) => v ? ` (${ar ? v.ar : v.en} ${v.ch}${v.from ? ":" + v.from + (v.to > v.from ? "-" + v.to : "") : ""})` : "";
     out.push(`### ${n.title || vt().refl}`, "", `**${n.passage ? L.sawIn + " " + n.passage : L.saw}**`, "");
     for (const g of n.groups || [{ saw: n.saw.map((_, k) => k), me: n.me.map((_, k) => k) }]) {
       if (g.saw.length) out.push(...g.saw.map(k => "- " + n.saw[k] + ref(n.verses[k], n.lang === "ar")), "");
@@ -276,6 +281,21 @@
       if (s.question) out.push(`**${M.question}**`, "", s.question, ""); }
     return out;
   }
+  // The copy icon (Kamel, 25 Dec 2026): the whole reflection as it is shown, in plain text for a message or a note. Without notes, my own words.
+  function copyText(k) {
+    const n = nOf(k); if (!n) return F.mdPlain(noteNow(k)).trim();
+    return bare(vnMd(k, n).join("\n")).replace(/^### /gm, "").replace(/\*\*(.+?)\*\*/g, "$1").replace(/^- /gm, "• ").replace(/^(?!• )(.+)\n{2,}(?=• )/gm, "$1\n").replace(/\n{3,}/g, "\n\n").trim();
+  }
+  const ic = d => `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+  const COPY = ic('<rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M15 9V6.5A2.5 2.5 0 0 0 12.5 4h-6A2.5 2.5 0 0 0 4 6.5v6A2.5 2.5 0 0 0 6.5 15H9"/>'), TICK = ic('<path d="M5 12.5l4.5 4.5L19 7.5"/>');
+  const copyBtn = (k, cls) => `<button type="button" class="${cls}" data-copy="${k}" aria-label="${esc(vt().copy)}" title="${esc(vt().copy)}">${COPY}</button>`;
+  async function copyIt(b) {
+    const s = copyText(+b.dataset.copy); let ok = true;
+    try { await navigator.clipboard.writeText(s); } catch { // an older browser: copy from a hidden box
+      const a = document.createElement("textarea"); a.value = s; a.style.cssText = "position:fixed;top:0;opacity:0"; (b.closest("dialog") || document.body).append(a); a.select(); ok = document.execCommand("copy"); a.remove(); }
+    b.classList.toggle("ok", ok); b.innerHTML = (ok ? TICK : COPY) + `<span role="status">${esc(ok ? vt().copied : vt().noCopy)}</span>`; clearTimeout(b._t); b._t = setTimeout(() => { b.classList.remove("ok"); b.innerHTML = COPY; }, 1800);
+  }
+  document.addEventListener("click", e => { const b = e.target.closest("[data-copy]"); if (b) copyIt(b); });
   const vnPrint = i => { const n = vnOf(i); return n ? reflHtml(n, true) + (n.study ? `<p class="r sn">STUDY NOTES</p>` + studyHtml(n.study, true) : "") : ""; };
   const VPRINT = ".vnote h3{font-size:18px;margin:14px 0 6px}.vnote h4{font-size:13px;margin:10px 0 2px;color:#666}.vnote h5{font-size:15px;margin:14px 0 2px}.vnote p{margin:4px 0}.vnote ul{margin:4px 0;padding-inline-start:22px}.vref{color:#0978be;font-size:13px}.principle{border-inline-start:3px solid #2EA8F5;padding-inline-start:12px;margin:8px 0}.sn{margin-top:18px}.idea+.idea{margin-top:12px;padding-top:10px;border-top:1px solid #ddd}.forme{border-inline-start:2px solid #2EA8F5;padding-inline-start:12px;margin:6px 0}";
 
@@ -567,7 +587,7 @@
         if (rec.note && !p.noted) { const was = vnOf(i); if (!await vnSave(i, { ...rec.note, ...(was && was.mine ? { tags: was.tags, mine: true } : {}), src: p.src, study: null, making: p.job }, gen, mine)) return; p.noted = true; pendSet(i, { noted: true }); folds.set("t" + i, true); job(i, { st: "studying" }); vnShow(i); }
         if (rec.study) { const n = vnOf(i); if (!n) return drop(); if (!await vnSave(i, { ...n, study: rec.study, tr: null, making: "", stopped: false }, gen, mine)) return; pendSet(i);
           if (!folds.get("t" + i + "|study")) { vNew.add(i); vNewSave(); }
-          const top = () => { const e = document.querySelector(`#refl .rcard[data-k="${i}"] .prefl`); return e ? e.getBoundingClientRect().top : null; }, y = top(); job(i); vnShow(i);
+          const top = () => { const e = document.querySelector(`#refl .rcard[data-k="${i}"] .prefl`); let t = 0; for (let x = e; x; x = x.offsetParent) t += x.offsetTop; return e ? t - scrollY : null; }, y = top(); /* offsetTop: where it stands, not where its opening animation is */ job(i); vnShow(i);
           const y2 = top(); if (y !== null && y2 !== null && y < innerHeight) scrollBy({ top: y2 - y, behavior: "instant" }); return; } // the line above it went: the words I'm reading stay where they are
       } catch (e) { return failed(e.say, e.status); } // made but not saved yet: the server still has it
       if (rec.over) { pendSet(i); return job(i, { err: p.study || p.noted ? "eStudy" : "eNet", study: !!(p.study || p.noted) }); }

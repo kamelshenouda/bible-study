@@ -80,7 +80,7 @@
     const d = $("lkSheet"); if (e.target === d || e.target.closest("#lkX")) { d.close(); return; }
     if (e.target.closest("#lkExp")) { d.close(); $("expBtn").click(); return; }
     const p = e.target.closest("button[data-look]"); if (p) { d.close(); lookSet(+p.dataset.look); return; }
-    const dw = e.target.closest("[data-lkd]"); if (dw) { dayWay = +dw.dataset.lkd; store.set(DAYWAY, dayWay); d.close(); render(); window.scrollTo(0, 0); return; }
+    const dw = e.target.closest("[data-lkd]"); if (dw) { dayWay = +dw.dataset.lkd; store.set(DAYWAY, dayWay); cardShape(); d.close(); render(); window.scrollTo(0, 0); return; }
     const l = e.target.closest("[data-lkl]"); if (l && l.dataset.lkl !== lang) { $("lang").click(); return; }
     const h = e.target.closest("[data-lkt]"); if (h && h.dataset.lkt !== theme) $("theme").click();
   });
@@ -110,6 +110,7 @@
   // their edge with each chapter read, a missed day is dashed orange.
   // The selected day is the one whose edge is thick (Kamel, 25 Dec): the progress is its border, so a read day opens into a full edge.
   const DAYWAY = "five-day-plan-day-shape"; let dayWay = store.get(DAYWAY) === 2 ? 2 : 1; const dayWas = new Map();
+  const cardShape = () => { document.documentElement.dataset.shape = dayWay === 2 ? "square" : "round"; }; cardShape(); // the cards' corners follow the days
   const daysRead = j => { const q = ["o", "n"].map(l => [chRead(j, l).length, chsOf(j, l).length]); return (q[0][0] + q[1][0]) / (q[0][1] + q[1][1]); };
   // The square's corner looks like the cards' 6px (Kamel, 25 Dec: "Let the radius be the same in all").
   const DAYEDGE = ["M23 2.5a20.5 20.5 0 1 1 0 41a20.5 20.5 0 1 1 0-41Z", "M23 2.5H39a4.5 4.5 0 0 1 4.5 4.5V39a4.5 4.5 0 0 1-4.5 4.5H7a4.5 4.5 0 0 1-4.5-4.5V7a4.5 4.5 0 0 1 4.5-4.5Z"];
@@ -268,7 +269,7 @@
     }
     d.setAttribute("aria-label", tx.vJournal);
     const nav = `<div class="rnav"><button type="button" id="rPrev"${rAt >= rIds.length - 1 ? " disabled" : ""}>${fwdIc(false)}<span>${esc(tx.rEarlier)}</span></button><span class="small num" role="status" aria-label="${esc(tx.rOf(rAt + 1, rIds.length))}">${rAt + 1} / ${rIds.length}</span><button type="button" id="rNext"${rAt <= 0 ? " disabled" : ""}><span>${esc(tx.rLater)}</span>${fwdIc(true)}</button></div>`;
-    d.innerHTML = `<div class="rtop"><button type="button" class="kico" id="rX" aria-label="${esc(x.back)}">${fwdIc(false)}</button><span class="rtr">${has && GOOGLE_CLIENT_ID ? `<button type="button" class="kico" data-tr="${k}" aria-label="${esc(trName)}" title="${esc(trName)}" aria-pressed="${!!tr && trOn(k)}">${GLOBE}</button>` : ""}<button type="button" class="kico kaa" id="kAa" aria-label="${esc(vt().size)}" aria-expanded="${d.classList.contains("sz")}">Aa</button><button type="button" class="kico" data-edit="${k}" aria-label="${esc(tx.rEdit)}">${PENCIL}</button></span></div><div class="kszr">${sizer()}</div>
+    d.innerHTML = `<div class="rtop"><button type="button" class="kico" id="rX" aria-label="${esc(x.back)}">${fwdIc(false)}</button><span class="rtr">${has && GOOGLE_CLIENT_ID ? `<button type="button" class="kico" data-tr="${k}" aria-label="${esc(trName)}" title="${esc(trName)}" aria-pressed="${!!tr && trOn(k)}">${GLOBE}</button>` : ""}${n || raw ? copyBtn(k, "kico") : ""}<button type="button" class="kico kaa" id="kAa" aria-label="${esc(vt().size)}" aria-expanded="${d.classList.contains("sz")}">Aa</button><button type="button" class="kico" data-edit="${k}" aria-label="${esc(tx.rEdit)}">${PENCIL}</button></span></div><div class="kszr">${sizer()}</div>
       <article class="rbody">${L === 2 ? `<div class="ke khead"><span class="kd"><small>${esc(shortDay(i))}</small><b class="num">${o.d.getDate()}</b></span><div class="kx"><span class="kl">${esc(otP(i))} · ${esc(ntP(i))}</span>${h1}</div></div>` : `<span class="kl klab${L === 3 ? " ac" : ""}"><bdi>${L === 3 ? esc(o.where) : day}</bdi></span>${h1}`}${busy ? bar : ""}${body}${pics}${tagBar(k)}${busy ? "" : bar}${L === 1 ? "" : `<p class="ks kend">${day}</p>`}${L === 2 ? nav : ""}</article>
       ${L === 2 ? `<nav class="tabbar ktabs">${$("tabbar").innerHTML}</nav>` : nav}`;
     d.scrollTop = 0; hydratePhotos();

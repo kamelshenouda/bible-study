@@ -167,6 +167,10 @@ Kamel's four asks: smaller titles (15px in the looks, 16px in Arabic); topics th
 
 **Points that open, and two inner cards** (Kamel, 25 Dec 2026, 19:41: "it looks a very long wall. We need to make them like the study notes, expandable points"). Each idea is one closed line, its first words up to where the sentence pauses (`leadOf` in `voice.js`: his own words, never a made-up title). Opened, the same line goes on with the rest of the sentence, then the verse, the other points of that idea and its "For me". A single idea starts open, and so do all while searching the Journal. Print and export stay in full. Study Notes and Reflections are cards inside the reflection's card (`.card .part`); the Kingdom Principle keeps only its side line there, so there is no third box.
 
+**E2 Light** (Kamel, 25 Dec 2026, 20:02: "I need a visual elegance"; out of E1 Quiet, E2 Light and E3 Page he picked E2). An open reflection has a soft light from its corner, Study Notes an aqua to blue wash, points a round chevron, "For me" its own softly lit panel. Translate, Edit and Remove are plain words at the foot of the card (`cardBody`), "Open all" sits beside the heading. All in `style.css` under "E2 Light", only inside `.card`; the full-screen reader keeps its own style.
+
+**Copy icon** (Kamel, 25 Dec 2026, 20:42: "I need a copy icon if I want to copy any reflection"). Beside the arrow of every reflection card, open or closed, and in the reader's top bar (`copyText`). It copies the whole reflection in the language shown, as plain text with the verse references: title, what I saw, "For me", then the Study Notes. Without notes it copies my own words.
+
 ## The Home Screen app (Kamel, 25 Dec 2026)
 
 He sent iPhone's Add to Home Screen sheet (a plain "F", a long name) and said "Let's make it world class". From pictures he chose I1, the open Bible, **without the cross**; the name **Five-Day** (N1; "الخمس أيام" when added from the Arabic page); and a daily reminder (R1).
@@ -178,3 +182,5 @@ He sent iPhone's Add to Home Screen sheet (a plain "F", a long name) and said "L
 - Tapping a reminder only brings an open app forward, never reloads it, so a recording goes on.
 - Not tested on a real iPhone yet: recording while in another app (one report says the installed app loses the microphone, although Safari keeps it), Google's sign-in window, and the reminder itself.
 - Test: `node tests/five-day-plan-app.e2e.mjs`, same build as the other browser tests.
+
+**Round or square** (Kamel, 25 Dec 2026, 20:55: "How about making the reflection cards also round or square so that they match each other?"). In By book the corners follow Menu > Days (`cardShape`, `html[data-shape]`): with Rings the reflection cards are round, and so are the book cards, tags, photos and Journal tiles (24px outside, 15px inside, tags as pills), because he also asked for one radius everywhere; with Squares all are 6px. A fold now rises in only when it is opened by hand (`.op`), so a redraw no longer moves the words.
