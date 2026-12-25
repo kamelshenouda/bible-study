@@ -590,9 +590,11 @@
       + (max && ids.length > max ? `<span class="ph more">+${ids.length - max}</span>` : ""); };
   const GRID = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 4v17M13 4v17M18 4v17"/><path d="M5 13l1 1 2-2" stroke-width="1.6"/></svg>`;
   const CAM = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>`;
-  const photoBar = i => { const tx = t(), busy = phBusy.get(i) || 0, full = phOf(i).length + busy >= F.PHOTO_MAX;
+  // Adding photos is hidden until Kamel asks for it again (26 Dec 2026): make this true. Photos added before still show, and can be removed.
+  const photoAdd = !!store.get("five-day-plan-photo-add");
+  const photoBar = i => { const tx = t(), busy = phBusy.get(i) || 0, full = phOf(i).length + busy >= F.PHOTO_MAX; if (!photoAdd && !phOf(i).length && !busy) return "";
     return `<div class="phbar"><div class="phs">${thumbs(i, true)}${Array.from({ length: busy }, () => `<span class="ph busy" role="status" aria-label="${esc(tx.photoBusy)}"><i></i></span>`).join("")}</div>
-      ${full ? `<span class="small">${esc(tx.photoMax)}</span>` : `<button type="button" class="ghost addph" id="addPh" data-i="${i}">${CAM}<span>${esc(tx.addPhoto)}</span></button><input type="file" id="phIn" data-i="${i}" accept="image/*" multiple hidden>`}</div>`; };
+      ${!photoAdd ? "" : full ? `<span class="small">${esc(tx.photoMax)}</span>` : `<button type="button" class="ghost addph" id="addPh" data-i="${i}">${CAM}<span>${esc(tx.addPhoto)}</span></button><input type="file" id="phIn" data-i="${i}" accept="image/*" multiple hidden>`}</div>`; };
   // Reflection editor: a small toolbar over a writing box. What you write is kept as simple Markdown.
   const editor = (i, id) => { const tx = t(), n = noteOf(i);
     return `<div class="rt" role="toolbar" aria-label="${esc(tx.fmtBar)}" data-for="${id}">${[["bold", "<b>B</b>", tx.fmtB], ["italic", "<i>I</i>", tx.fmtI], ["insertUnorderedList", RT_UL, tx.fmtUl], ["insertOrderedList", RT_OL, tx.fmtOl], ["quote", RT_Q, tx.fmtQ]]

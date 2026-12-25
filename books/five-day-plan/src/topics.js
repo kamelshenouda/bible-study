@@ -32,9 +32,11 @@
     const r = $("jtRow"), on = r.querySelector('[aria-pressed="true"]'); r.scrollLeft = keep; const a = on.getBoundingClientRect(), b = r.getBoundingClientRect(); if (a.left < b.left + 20 || a.right > b.right - 20) r.scrollLeft += a.left + a.width / 2 - b.left - b.width / 2;
   }
   // ---------- the topics of one reflection, at its foot ----------
-  function tagBar(k) {
-    const n = vnOf(k), x = tp(), ts = tagsOf(k); if (!n || !GOOGLE_CLIENT_ID || vBusy(k) || !n.tags && !tagWant.has(k)) return "";
-    if (tagEdit !== k) return `<div class="tags" data-k="${k}" dir="${lang === "ar" ? "rtl" : "ltr"}" role="group" aria-label="${esc(x.of)}">${ts.map(t => topicWord(t, 0, "tg")).join("")}<button type="button" class="tw tge" data-tge="${k}">${esc(ts.length ? x.edit : x.add)}</button></div>`;
+  const tagsOn = k => { const n = vnOf(k); return !!(n && GOOGLE_CLIENT_ID && !vBusy(k) && (n.tags || tagWant.has(k))); };
+  const tagWord = k => tagsOn(k) && tagEdit !== k ? (tagsOf(k).length ? tp().edit : tp().add) : ""; // for the card's three dots
+  function tagBar(k, foot) { // foot: on a card, one line that slides; "Edit topics" is behind its three dots
+    const x = tp(), ts = tagsOf(k); if (!tagsOn(k) || foot && !ts.length && tagEdit !== k) return "";
+    if (tagEdit !== k) return `<div class="tags" data-k="${k}" dir="${lang === "ar" ? "rtl" : "ltr"}" role="group" aria-label="${esc(x.of)}">${ts.map(t => topicWord(t, 0, "tg")).join("")}${foot ? "" : `<button type="button" class="tw tge" data-tge="${k}">${esc(ts.length ? x.edit : x.add)}</button>`}</div>`;
     return `<div class="tags on" data-k="${k}" dir="${lang === "ar" ? "rtl" : "ltr"}" role="group" aria-label="${esc(x.of)}">${ts.map(t => `<button type="button" class="tw" data-tgx="${esc(t)}" aria-label="${esc(x.rm(tagName(t)))}">${esc(tagName(t))} <span aria-hidden="true">×</span></button>`).join("")}<button type="button" class="tw tge" data-tge="${k}">${esc(x.done)}</button>
       ${ts.length < F.TAG_MAX ? `<input type="text" class="tgi" maxlength="30" autocomplete="off" enterkeyhint="done" placeholder="${esc(x.find)}" aria-label="${esc(x.find)}"><div class="tws tgs">${tagHints(k, "")}</div>` : `<p class="small">${esc(x.full)}</p>`}</div>`;
   }
@@ -64,8 +66,8 @@
   }
   const openTopic = x => { const r = $("reader"); if (r.open) r.close(); tagEdit = null; jTop = true; jt = x; go("journal"); window.scrollTo(0, 0); };
   document.addEventListener("click", e => {
-    const b = e.target.closest("[data-jtop],[data-jt],[data-jt2],[data-th],[data-tg],[data-tge],[data-tgx],[data-tga]"); if (!b) return; const d = b.dataset, box = b.closest(".tags"), k = box && +box.dataset.k;
-    const back = s => { const n = (box.closest("#reader") || document).querySelector(`.tags[data-k="${k}"] ${s}`); if (n) n.focus({ preventScroll: true }); };
+    const b = e.target.closest("[data-jtop],[data-jt],[data-jt2],[data-th],[data-tg],[data-tge],[data-tgx],[data-tga]"); if (!b) return; const d = b.dataset, box = b.closest(".tags"), k = box ? +box.dataset.k : +d.tge;
+    const back = s => { const n = (box && box.closest("#reader") || document).querySelector(`.tags[data-k="${k}"] ${s}`); if (n) n.focus({ preventScroll: true }); };
     if (d.jtop !== undefined) { jTop = !!d.jtop; renderJournal(); document.querySelector(`[data-jtop="${d.jtop}"]`).focus({ preventScroll: true }); }
     else if (d.jt || d.jt2) { jt = d.jt || d.jt2; renderJournal(); if (d.jt2) window.scrollTo(0, 0); $("jtRow").querySelector('[aria-pressed="true"]').focus({ preventScroll: true }); }
     else if (d.th) { const l = threadOf(jt).reverse(); rIds = look() ? l : [...new Set(l.map(dayOf))]; rAt = rIds.indexOf(look() ? +d.th : dayOf(+d.th)); const r = $("reader"); if (!r.open) r.showModal(); renderReader(); }

@@ -186,3 +186,10 @@ He sent iPhone's Add to Home Screen sheet (a plain "F", a long name) and said "L
 **Round or square** (Kamel, 25 Dec 2026, 20:55: "How about making the reflection cards also round or square so that they match each other?"). In By book the corners follow Menu > Days (`cardShape`, `html[data-shape]`): with Rings the reflection cards are round, and so are the book cards, tags, photos and Journal tiles (24px outside, 15px inside, tags as pills), because he also asked for one radius everywhere; with Squares all are 6px. A fold now rises in only when it is opened by hand (`.op`), so a redraw no longer moves the words.
 
 **E2 Light in the Journal** (25 Dec 2026, after his pick of E2 for Today's card). A reflection opened from the Journal has the same light: on the page itself, behind the title and the bar, with the Study Notes or the Reflections in one lit card (`.card.lit`), the points, circles and "For me" as on Today, larger text for reading. The switch and the card follow Menu > Days too. The Study Notes / Reflections switch stays. The Current look's reader uses the same parts.
+
+**A quieter card foot, Record, and photos** (Kamel, 26 Dec 2026).
+- "This part needs to be visually cleaner": of K1 icons only, K2 one line with three dots, K3 two words, he took K2 (he first wrote K3, then "No I meant k2"). The topics are one line that slides, soft, without outlines; Translate, Edit my words, Edit topics and Remove are behind the dots (`.cfoot`, `.cmore`).
+- "Let voice memo button be a secondary button I can reach from a small down arrow inside the record button": `recBtn`. Both menus are the same small `.pop`.
+- "Hide the add photo feature, I'll tell you if I need it one day": `photoAdd` in app.js. Photos added before still show and can be removed; the test turns it on to keep it working.
+- "The study notes ready highlight shall become normal when I open it": it only cleared for a day's first reflection; a second one (key 20.1) stayed lit. Fixed, with a test.
+- The writing box: R1 one card with words, R2 one round button, R3 open page (sketch-today/writing-box.png) were all refused ("None of the Rs"). Don't propose them again.
