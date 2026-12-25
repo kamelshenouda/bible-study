@@ -158,3 +158,9 @@ He tapped record by mistake, stopped at once, and notes were made from "So."
 
 - A finger moving left or right on Today goes to the next or previous day, in every look (`touchstart`/`touchend` before the `#today` click handler in `app.js`; mirrored in Arabic). On the two cards it first slides from one card to the other; past the last or first card it changes the day. The strip of days still slides by itself. It does nothing while writing or recording, for slanted moves, or from the outer 20px, which is Safari's own Back.
 - Kamel: "Let the radius be the same in all". Day squares, book cards, reflections, photos and the writing box are all 6px in the looks. Buttons stay pills and ticks stay round.
+
+## The reflections section (25 Dec 2026)
+
+Kamel's four asks: smaller titles (15px in the looks, 16px in Arabic); topics that look like tags (thin 6px outline, `.tw`); Study Notes first, then "Reflections" / "التأملات" (was "My reflections"), also in the full-screen reader; "My own words" the same label, size and height as the other sections, still at the foot of the reflections. The exports keep their order.
+
+`vnSave` drops a save when the reflection was removed while it was on its way (topics or a translation made after the notes could bring it back).

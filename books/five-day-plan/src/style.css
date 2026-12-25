@@ -811,7 +811,6 @@ dialog.reader #lbox{z-index:10}
 .vref[lang="ar"],.vnote[lang="ar"] .vref:not([lang]){font:700 calc(13px*var(--rs,1))/1.7 Cairo,sans-serif}.vref::-webkit-details-marker{display:none}.vref bdi{font-family:Sora,sans-serif;font-weight:600;font-size:calc(12px*var(--rs,1))}
 .vref:focus-visible,.vraw summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .verse p{color:var(--sub);font-size:calc(16px*var(--rs,1))}.verse a{color:var(--accent);white-space:nowrap}
-.vraw .rtext{color:var(--sub)}
 /* while the notes are being made: the parts of the Study Notes being written */
 .vwrite b{font:600 17px/1.4 Sora,Cairo,sans-serif}[lang="ar"] .vwrite b{font:700 18px/1.6 Cairo,sans-serif}.vwrite .small{margin:2px 0 14px}
 .vpage{display:grid;gap:18px;padding:22px 20px;border-radius:6px;background:#050810;animation:vin .6s cubic-bezier(.22,1,.36,1) both}[data-theme="light"] .vpage{background:#e6eefb}.vpage+.vtop{margin-top:14px}.vpage span{font:600 13px/1.5 Montserrat,sans-serif;color:var(--sub);animation:vtone 10s infinite;animation-delay:calc(var(--t) + var(--i)*2.3s)}[lang="ar"] .vpage span{font:700 14px/1.6 Cairo,sans-serif}
@@ -839,7 +838,7 @@ dialog.reader #lbox{z-index:10}
 .fold[open]>.fb{animation:vin .32s cubic-bezier(.22,1,.36,1) both}
 .rcard{margin-top:10px}.ent .rcard{cursor:auto}.rcard>.vx{margin:10px 0 18px}.rcard>.vx:empty{display:none}
 .card{border:1px solid var(--line);border-radius:6px;background:var(--panel)}.card>summary{padding:14px 16px}.card>.fb{padding:0 16px 16px}
-.ch{min-width:0}.ch b{display:block;font:600 calc(18px*var(--rs,1))/1.4 Sora,Cairo,sans-serif;overflow-wrap:anywhere}.ch .pl{font:300 calc(17px*var(--rs,1))/1.6 Outfit,Cairo,sans-serif;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.ch{min-width:0}.ch b{display:block;font:600 calc(16px*var(--rs,1))/1.4 Sora,Cairo,sans-serif;overflow-wrap:anywhere}.ch .pl{font:300 calc(17px*var(--rs,1))/1.6 Outfit,Cairo,sans-serif;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
 .ch .small{display:block;margin-top:2px}.card[open]>summary .pl{-webkit-line-clamp:1;color:var(--muted)}
 .part{border-top:1px solid var(--line)}.part>summary{min-height:52px}.trefl .part .label,.part .label{margin:0}.part>.fb{padding-bottom:18px}
 .vnote .pt{border-top:1px solid var(--line)}.vnote .pt>summary{padding:10px 0}.vnote .pt h5{margin:0}.vnote .pt>.fb{padding-bottom:16px}
@@ -853,7 +852,8 @@ dialog.reader #lbox{z-index:10}
 
 /* one idea: what I saw, then what it means for me, joined by a line at its side */
 .vnote .idea+.idea{margin-top:18px;padding-top:12px;border-top:1px solid var(--line)}.vnote .forme{margin-top:12px;border-inline-start:2px solid var(--accent);padding-inline-start:14px}.vnote .forme h4.me{margin:0!important}
-.fold.vraw{margin-top:16px;border-top:1px solid var(--line)}.vraw>.fb{padding-bottom:4px}
+/* my own words: a section like the others, at the foot of the reflections */
+.fold.vraw{margin-top:16px;border-top:1px solid var(--line)}.vraw>summary{min-height:52px}.vraw>.fb{padding-bottom:18px}.prefl>.fb:has(>.vraw){padding-bottom:0}
 /* A text's own direction also decides the side it starts from. Without this, Safari pins what sits inside a list item to the list's side. */
 :where([dir]:not(button)){text-align:start}
 /* topics: plain words, a hairline and small dots (nothing bulky) */
@@ -862,8 +862,10 @@ dialog.reader #lbox{z-index:10}
 .tw{min-height:40px;padding:0;border:0;background:none;color:var(--sub);font:400 14px/1.4 Montserrat,sans-serif;white-space:nowrap;cursor:pointer}.tw .num{font-size:12px;opacity:.75}.tw[aria-pressed="true"]{color:var(--accent);font-weight:600}
 [lang="ar"] :is(.jseg button,.tw,.tgi){font-family:Cairo,sans-serif;font-size:15px}[lang="ar"] :is(.jseg button,.tw)[aria-pressed="true"]{font-weight:700}
 :is(.jseg button,.tw,.thr button):focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
-.twr{display:flex;gap:20px;max-width:720px;overflow-x:auto;margin-inline:-20px;padding:0 20px;scrollbar-width:none}.twr::-webkit-scrollbar{display:none}.twr .tw{flex:none;min-height:44px}
-.tws,.tags{display:flex;flex-wrap:wrap;gap:0 18px;align-items:center}
+.twr{display:flex;gap:8px;max-width:720px;overflow-x:auto;margin-inline:-20px;padding:6px 20px;scrollbar-width:none}.twr::-webkit-scrollbar{display:none}.twr .tw{flex:none}
+.tws,.tags{display:flex;flex-wrap:wrap;gap:12px 8px;align-items:center}
+/* topics look like tags (Kamel, 25 Dec 2026): small, thin, the same corners as the cards; a finger has more room than the eye sees */
+.tw:not(.tge){position:relative;min-height:32px;padding:0 11px;border:1px solid color-mix(in srgb,var(--ink) 20%,transparent);border-radius:6px;background:color-mix(in srgb,var(--ink) 5%,transparent)}.tw:not(.tge)::after{content:"";position:absolute;inset:-6px -4px}.tw:not(.tge)[aria-pressed="true"]{border-color:var(--accent)}
 .journal .thh{font:600 20px/1.4 Sora,sans-serif;margin:14px 0 0;color:var(--ink)}[lang="ar"] .journal .thh{font:700 21px/1.6 Cairo,sans-serif}.thn{margin:0 0 18px;color:var(--sub)}
 .thr{list-style:none;margin:0;padding:0;max-width:640px}.thr li{position:relative;padding-inline-start:22px;padding-bottom:18px;animation:thrise .5s cubic-bezier(.22,1,.36,1) both;animation-delay:calc(var(--i)*90ms)}
 .thr li::before{content:"";position:absolute;inset-inline-start:3px;top:12px;bottom:-6px;width:1px;background:linear-gradient(180deg,#2EA8F5,#3D6CF2);opacity:.55}.thr li:last-child::before{display:none}
@@ -873,5 +875,5 @@ dialog.reader #lbox{z-index:10}
 .thr [dir="rtl"] small{font:400 14px/1.6 Cairo,sans-serif}.thr [dir="rtl"] b{font:700 17px/1.6 Cairo,sans-serif}.thr [dir="rtl"] span{font:400 15px/1.65 Cairo,sans-serif}
 .tha{margin-top:4px;padding-top:12px;border-top:1px solid var(--line);max-width:640px}.tha p{margin:0;color:var(--sub)}
 @keyframes thrise{from{opacity:0;transform:translateY(10px)}}@media (prefers-reduced-motion:reduce){.thr li{animation:none}}
-.tags{margin-top:14px;padding-top:6px;border-top:1px solid var(--line)}.tags [data-tg]{color:var(--accent)}.tags .tge{margin-inline-start:auto;font-size:13px}.tags.on [data-tgx]{color:var(--ink)}
-.tgi{flex:1 1 100%;min-height:44px;margin:4px 0;padding:0;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;color:var(--ink);font:300 16px Outfit,sans-serif;outline:none}[lang="ar"] .tgi{font-size:16px}.tgi:focus{border-color:var(--accent)}.tgs{flex:1 1 100%}.tgs .own{color:var(--accent)}
+.tags{margin-top:0;padding-block:16px;border-top:1px solid var(--line)}.tags [data-tg]{color:var(--accent)}.tags .tge{margin-inline-start:auto;font-size:13px}.tags.on [data-tgx]{color:var(--ink)}
+.tgi{flex:1 1 100%;min-height:44px;margin:4px 0;padding:0;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;color:var(--ink);font:300 16px Outfit,sans-serif;outline:none}[lang="ar"] .tgi{font-size:16px}.tgi:focus{border-color:var(--accent)}.tgs{flex:1 1 100%;margin-top:8px}.tgs .own{color:var(--accent)}

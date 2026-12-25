@@ -260,10 +260,10 @@
     const day = `${esc(dayMonth(o.d))} · ${esc(tx.dayRow(i + 1))}`, h1 = n && n.title ? `<h2 dir="${dirOf(n.title)}" class="${lng(n.title)}">${esc(n.title)}</h2>` : "", pics = phOf(i).length ? `<div class="phs rph">${thumbs(i, false)}</div>` : "";
     const bar = trBar(k), busy = trJobs.has(k), lab = l => `<span class="label">${esc(l)}</span>`, refl = n ? reflPart(n) + ownWords(k, "l" + k) : "", notes = n && n.study ? studyPart(n, "l" + k) : "";
     let body = n ? "" : raw ? rawHtml(k) : "";
-    if (n && L === 1) body = refl + (notes ? fold("l" + k + "|study", false, "part pstudy", lab(vt().notes), notes) : "");
-    if (n && L === 2) body = `<section class="part prefl">${lab(vt().refl)}${refl}</section>` + (notes ? fold("l" + k + "|study", false, "part pstudy", `<span class="kpv">${lab(vt().notes)}<span class="kp1" ${vDir(n.study.lang)}>${esc(n.study.principle)}</span></span>`, notes) : "");
+    if (n && L === 1) body = notes ? fold("l" + k + "|study", false, "part pstudy", lab(vt().notes), notes) + `<section class="part prefl">${lab(vt().refl)}${refl}</section>` : refl;
+    if (n && L === 2) body = (notes ? fold("l" + k + "|study", false, "part pstudy", `<span class="kpv">${lab(vt().notes)}<span class="kp1" ${vDir(n.study.lang)}>${esc(n.study.principle)}</span></span>`, notes) : "") + `<section class="part prefl">${lab(vt().refl)}${refl}</section>`;
     if (n && L === 3) { // one part at a time, the Study Notes first
-      const segs = [["refl", vt().refl], notes && ["study", vt().notes]].filter(Boolean), at = segs.some(s => s[0] === lkSeg) ? lkSeg : "refl";
+      const segs = [notes && ["study", vt().notes], ["refl", vt().refl]].filter(Boolean), at = segs.some(s => s[0] === lkSeg) ? lkSeg : "refl"; if (at === "study") vSeen(k);
       body = `<div class="lks kseg" role="group">${segs.map(([s, l]) => `<button type="button" data-kseg="${s}" aria-pressed="${s === at}">${esc(l)}</button>`).join("")}</div>${at === "study" ? notes : refl}`;
     }
     d.setAttribute("aria-label", tx.vJournal);
