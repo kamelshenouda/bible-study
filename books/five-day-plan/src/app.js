@@ -688,6 +688,7 @@
       <ul class="chl">${parts.map(x => `<li>${tick(x)}${chips(x[0])}</li>`).join("")}</ul>
       <div class="tread">${readBtn}</div>
       ${refl}`;
+    cardShow();
     const s = $("strip"), sel = s && s.querySelector(".sd.sel"), c = sel && sel.closest(".wkp") || sel;
     s.scrollLeft = keep;
     if (stripMove && c) { const r = c.getBoundingClientRect(), b = s.getBoundingClientRect(); s.scrollBy({ left: r.left + r.width / 2 - (b.left + b.width / 2), behavior: stripMove === "smooth" && !calm ? "smooth" : "auto" }); }
@@ -1027,9 +1028,10 @@
     if (needSignIn(() => tickPart(i, l, from, k))) { render(); return; }
     const rect = from && from.getBoundingClientRect ? from.getBoundingClientRect() : null, was = isDone(i), part = partDone(i, l);
     if (k === undefined) setPart(i, l, !part); else { const all = chsOf(i, l), rd = chRead(i, l); setRead(i, l, all.filter((x, q) => q === k ? !rd.includes(x) : rd.includes(x))); }
+    if (!part && partDone(i, l)) cardDone(i, l);
     render(); const on = !part && partDone(i, l), chip = k !== undefined && document.querySelector(`#today .chn[data-l="${l}"][data-k="${k}"]`);
     if (chip) { chip.focus({ preventScroll: true }); if (chip.classList.contains("on")) chip.classList.add("new"); }
-    const el = document.querySelector(`#today .chr[data-part="${l}"]`); if (el && on) el.classList.add("new"); if (el && k !== undefined && !chip) el.focus({ preventScroll: true }); // the finished card has folded
+    const el = document.querySelector(`#today .chr[data-part="${l}"]`); if (el && on) el.classList.add("new");
     if (!was && isDone(i)) { document.querySelectorAll(`.chk[data-i="${i}"], .sd[data-j="${i}"]`).forEach(e => e.classList.add("new")); celebrate(i, rect); cqAdvance(i); }
   };
   // In a catch-up session, a finished day moves you on to the next missed one.

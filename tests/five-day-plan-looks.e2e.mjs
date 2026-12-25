@@ -20,7 +20,7 @@ const start = F.iso(F.addDays(F.nextSunday(new Date()), -28)), plan = JSON.strin
 const saved = who => JSON.parse(db.get("five-day-plan:" + who));
 const browser = await chromium.launch({ args: ["--use-fake-ui-for-media-stream", "--use-fake-device-for-media-stream"] }), errors = [];
 async function open(who, opts) {
-  const { defaultBrowserType, ...o } = opts, c = await browser.newContext({ ...o, reducedMotion: "reduce", permissions: ["microphone"] });
+  const { defaultBrowserType, ...o } = opts, c = await browser.newContext({ reducedMotion: "reduce", ...o, permissions: ["microphone"] });
   await c.route("https://accounts.google.com/gsi/client", r => r.fulfill({ contentType: "text/javascript", body: `window.google={accounts:{id:{initialize(o){this.cb=o.callback},prompt(){setTimeout(()=>this.cb({credential:${JSON.stringify(TOKENS[who])}}),30)},renderButton(){},disableAutoSelect(){}}}};` }));
   await c.route("https://fonts.googleapis.com/**", r => r.abort());
   const p = await c.newPage(); p.setDefaultTimeout(9000); p.on("pageerror", e => errors.push(e.message)); await p.goto(base); return p;
@@ -57,10 +57,7 @@ try {
         await p.click(chip(0)); const href = await p.locator("#readBtn, a.kread").first().getAttribute("href"); expect(await on(chip(0)) === "true" && await on(big) === "false" && href.includes("." + nums[1] + "."), `look ${L}: Read goes on at chapter ${nums[1]}: ${href}`);
         await p.reload(); await p.waitForSelector(chip(0)); expect(await on(chip(0)) === "true" && await on(chip(1)) === "false", `look ${L}: the chapter stays ticked`);
         for (let k = 1; k < n; k++) await p.click(chip(k)); expect(await on(big) === "true", `look ${L}: all chapters make the reading read`);
-        if (L === 3) { // by book: a finished card folds to one line; its tick opens it again, with every chapter to read
-          expect(await p.locator('#today .chn[data-l="o"]').count() === 0 && await fits(p), "the finished card folds"); await p.click(big);
-          expect(await p.locator('#today .chn[data-l="o"]').count() === n && await on(big) === "false" && await on(chip(0)) === "false", "its tick opens it again"); if (was !== 0) await p.click(big);
-        } else { await p.click(chip(n - 1)); expect(await on(big) === "false" && await on(chip(0)) === "true" && await fits(p), `look ${L}: one chapter can be taken back`); await p.click(big); expect(await on(chip(n - 1)) === "true", `look ${L}: the big circle ticks them all`); if (was === 0) await p.click(big); }
+        await p.click(chip(n - 1)); expect(await on(big) === "false" && await on(chip(0)) === "true" && await fits(p), `look ${L}: one chapter can be taken back`); await p.click(big); expect(await on(chip(n - 1)) === "true", `look ${L}: the big circle ticks them all`); if (was === 0) await p.click(big);
       }
       await p.click("[data-kpen] >> nth=0"); expect(await p.isVisible("#today .rich"), `look ${L}: the invitation opens the writing box`);
       await p.click('#today [data-a="vDone"]'); expect(!(await p.locator("#today .rich").count()), `look ${L}: Done closes an empty box`);
@@ -147,5 +144,23 @@ try {
     await p.click("#lkBtn"); await p.click("#lkOut"); await p.waitForTimeout(300); expect(await p.isVisible("#setup") || await p.isVisible("#acct"), "signed out from the account card"); await c.close();
   }
   step("last card, birth year, a begun plan on a new phone, the account card and the plan sentence, in both languages");
+  // By book: the two cards side by side, or the next one behind the first. A finished reading brings the other card forward.
+  for (const lang of ["en", "ar"]) {
+    db.set("five-day-plan:owner", plan); const p = await open("owner", { ...devices["iPhone 13"], reducedMotion: "no-preference" }); await p.waitForSelector("#lkBtn"); await p.waitForSelector("#today h2"); await pick(p, 3);
+    if (lang === "ar") { await p.click("#lkBtn"); await p.click('[data-lkl="ar"]'); if (await p.isVisible("#lkX")) await p.click("#lkX"); }
+    const way = async n => { await p.click("#lkBtn"); await p.click(`[data-lkc="${n}"]`); await p.waitForSelector(".kbooks.w" + n); };
+    await p.click('#today .sd[data-j="5"]');
+    const front = () => p.evaluate(() => { const b = document.querySelector(".kbooks"), r = b.getBoundingClientRect(), best = [...b.querySelectorAll(".ks")].map(e => { const q = e.getBoundingClientRect(); return [e.dataset.l, Math.min(q.right, innerWidth) - Math.max(q.left, 0)]; }).sort((x, y) => y[1] - x[1])[0]; return best[0]; });
+    const until = l => p.waitForFunction(l => { const b = document.querySelector(".kbooks"), c = b.querySelector(`.ks[data-l="${l}"]`); if (!c) return false; const q = c.getBoundingClientRect(); return q.left >= 0 && q.right <= innerWidth; }, l);
+    await way(1); await until("o"); expect(await front() === "o" && await p.locator(".kdots i.on").count() === 1 && await fits(p), `side by side starts on the Old Testament (${lang})`);
+    await p.click('.ks[data-l="o"] .chr'); await until("n"); expect(await p.locator('.ks[data-l="n"] .kgood, .klate').count() === 1, "the other card slides in once the first is read");
+    await p.evaluate(() => { const b = document.querySelector(".kbooks"); b.scrollLeft = 0; }); await until("o"); await p.waitForTimeout(200); await p.click('.ks[data-l="o"] .chn >> nth=0'); await p.waitForTimeout(300);
+    expect(await front() === "o" && await p.getAttribute('.ks[data-l="o"] .chn >> nth=0', "aria-checked") === "false", "a swipe back stays while a chapter is taken back"); await p.click('.ks[data-l="o"] .chn >> nth=0'); await until("n");
+    await p.waitForTimeout(500); await p.evaluate(() => document.querySelector('.ks[data-l="o"] .kname').click()); await until("o"); await p.evaluate(() => document.querySelector('.ks[data-l="n"] .kname').click()); await until("n"); await p.waitForTimeout(400); // a tap on the card that peeks in
+    await way(2); expect(await p.locator(".ks").count() === 1 && await front() === "n" && await p.locator('.kpeek.o .ck').count() === 1 && await fits(p), `stacked: the read one waits behind, ticked (${lang})`);
+    await p.click(".kpeek"); expect(await front() === "o" && await p.locator(".kpeek.n").count() === 1, "a tap brings the card behind forward");
+    await p.click(".kpeek"); await p.click('.ks[data-l="n"] .chr'); await p.waitForTimeout(1200); expect(await front() === "n" && saved("owner").days[5].done, "with both read, the last card stays"); await p.context().close();
+  }
+  step("by book: cards side by side and stacked, in both languages");
   expect(!errors.length, "no page errors: " + errors.join("; ")); console.log("ALL OK");
 } catch (e) { console.error(e.message); process.exitCode = 1; } finally { await browser.close(); server.close(); }
