@@ -161,9 +161,9 @@
     return `<section class="rone">${n || noteNow(k).trim() ? copyBtn(k, "cpy") : ""}${n && n.title ? `<h3 class="rtt" dir="${dirOf(n.title)}">${esc(n.title)}</h3>` : ""}${partsHtml(k, "r" + k, true)}${a.length > 1 ? `<div class="ctools"><button type="button" class="ghost" data-edit="${k}">${esc(vt().edit)}</button></div>` : ""}</section>`; }).join("");
   const listHtml = i => refs(i).map(k => cardHtml(k, "j")).join("");
   document.addEventListener("click", e => {
-    const s = e.target.closest("[data-fold] > summary"); if (s) { const d = s.parentNode, b = d.querySelector(".fb"); folds.set(d.dataset.fold, !d.open); if (!d.open && /^[tj]\d+\|study$/.test(d.dataset.fold)) vSeen(parseInt(d.dataset.fold.slice(1)));
+    const s = e.target.closest("[data-fold] > summary"); if (s) { const d = s.parentNode, b = d.querySelector(".fb"); folds.set(d.dataset.fold, !d.open); d.classList.toggle("op", !d.open); if (!d.open && /^[tj]\d+\|study$/.test(d.dataset.fold)) vSeen(parseInt(d.dataset.fold.slice(1)));
       if (!d.open && d.classList.contains("card") && !b.firstChild) { const c = d.parentNode; b.innerHTML = cardBody(+c.dataset.k, c.dataset.at); } return; }
-    const all = e.target.closest("[data-all]"); if (all) { const ps = [...all.closest(".vnote").querySelectorAll("details.pt")], open = ps.some(d => !d.open); ps.forEach(d => { d.open = open; folds.set(d.dataset.fold, open); }); all.textContent = open ? vt().closeAll : vt().openAll; }
+    const all = e.target.closest("[data-all]"); if (all) { const ps = [...all.closest(".vnote").querySelectorAll("details.pt")], open = ps.some(d => !d.open); ps.forEach(d => { d.classList.toggle("op", open); d.open = open; folds.set(d.dataset.fold, open); }); all.textContent = open ? vt().closeAll : vt().openAll; }
   });
   // ---------- the same reflection in the other language ----------
   // Every line of a note, with how to put its translation back. Bible verses are not translated: each language shows its own.

@@ -166,7 +166,7 @@ try {
     if (lang === "ar") { await p.click("#lkBtn"); await p.click('[data-lkl="ar"]'); if (await p.isVisible("#lkX")) await p.click("#lkX"); }
     const D = '#today .sd[data-j="5"]', fill = () => p.evaluate(D => { const e = document.querySelector(D + " .dp"); return e ? parseInt(getComputedStyle(e).strokeDasharray) : 0; }, D); await p.click(D);
     for (const way of [2, 1]) {
-      await p.click("#lkBtn"); await p.click(`[data-lkd="${way}"]`); expect(await p.isVisible(`.strip.d${way}`) && await fits(p), `days as ${way === 2 ? "squares" : "rings"} (${lang})`);
+      await p.click("#lkBtn"); await p.click(`[data-lkd="${way}"]`); expect(await p.isVisible(`.strip.d${way}`) && await fits(p), `days as ${way === 2 ? "squares" : "rings"} (${lang})`); expect(await p.evaluate(() => getComputedStyle(document.querySelector("#today .kb")).borderRadius) === (way === 2 ? "6px" : "24px"), "the cards' corners follow the days");
       expect(await fill() === 0 && (await p.textContent(D + " .num")) === "6", "an unread day is empty and shows its number"); expect((await p.locator(D + " .num").boundingBox()).height > 10, "the number can be seen"); expect(await p.evaluate(D => { const s = getComputedStyle(document.querySelector(D + " .de")); return s.strokeOpacity === "1" && s.stroke === getComputedStyle(document.querySelector(D + " small")).color; }, D), "the unread part of the selected day is as strong as its name");
       const n = await p.locator("#today .chn").count(); await p.click("#today .chn >> nth=0"); expect(Math.abs(await fill() - 100 / n) <= 1, `one chapter of ${n} fills its share`);
       await p.click("#today .chn >> nth=0"); expect(await fill() === 0, "taking it back empties the day");

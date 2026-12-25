@@ -813,7 +813,7 @@ dialog.reader #lbox{z-index:10}
 .verse p{color:var(--sub);font-size:calc(16px*var(--rs,1))}.verse a{color:var(--accent);white-space:nowrap}
 /* while the notes are being made: the parts of the Study Notes being written */
 .vwrite b{font:600 17px/1.4 Sora,Cairo,sans-serif}[lang="ar"] .vwrite b{font:700 18px/1.6 Cairo,sans-serif}.vwrite .small{margin:2px 0 14px}
-.vpage{display:grid;gap:18px;padding:22px 20px;border-radius:6px;background:#050810;animation:vin .6s cubic-bezier(.22,1,.36,1) both}[data-theme="light"] .vpage{background:#e6eefb}.vpage+.vtop{margin-top:14px}.vpage span{font:600 13px/1.5 Montserrat,sans-serif;color:var(--sub);animation:vtone 10s infinite;animation-delay:calc(var(--t) + var(--i)*2.3s)}[lang="ar"] .vpage span{font:700 14px/1.6 Cairo,sans-serif}
+.vpage{display:grid;gap:18px;padding:22px 20px;border-radius:var(--rc,6px);background:#050810;animation:vin .6s cubic-bezier(.22,1,.36,1) both}[data-theme="light"] .vpage{background:#e6eefb}.vpage+.vtop{margin-top:14px}.vpage span{font:600 13px/1.5 Montserrat,sans-serif;color:var(--sub);animation:vtone 10s infinite;animation-delay:calc(var(--t) + var(--i)*2.3s)}[lang="ar"] .vpage span{font:700 14px/1.6 Cairo,sans-serif}
 @keyframes vtone{0%,22%{color:var(--accent)}30%,100%{color:var(--sub)}}
 .vpage u{display:block;height:8px;margin-top:8px;border-radius:8px;background:var(--line);overflow:hidden;text-decoration:none}.vpage u::after{content:"";display:block;height:100%;border-radius:8px;background:linear-gradient(90deg,#7AF5E6,#2EA8F5,#3D6CF2);transform:scaleX(0);transform-origin:left;animation:vpen 10s cubic-bezier(.4,0,.3,1) infinite;animation-delay:calc(var(--t) + var(--i)*2.3s)}.vpage u+u::after{animation-delay:calc(var(--t) + var(--i)*2.3s + 1.1s)}[dir="rtl"] .vpage u::after{transform-origin:right}
 @keyframes vpen{12%{transform:scaleX(1);opacity:1}70%{transform:scaleX(1);opacity:.45}100%{transform:scaleX(1);opacity:0}}
@@ -822,10 +822,10 @@ dialog.reader #lbox{z-index:10}
 @keyframes dayin{from{opacity:0;transform:translateX(var(--dx))}}
 #today.dayin>:not(.ktop,.stripw){animation:dayin .36s cubic-bezier(.22,1,.36,1) both}@media (prefers-reduced-motion:reduce){#today.dayin>*{animation:none!important}}
 /* Study Notes that are ready and not opened yet */
-.part.vnew{position:relative;border-color:transparent;margin:4px -12px 12px;padding:0 12px;animation:vin .7s cubic-bezier(.22,1,.36,1) both}.part.vnew::before{content:"";position:absolute;inset:0;border-radius:6px;padding:1.5px;background:linear-gradient(100deg,#7AF5E6,#2EA8F5,#3D6CF2);-webkit-mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);pointer-events:none}
+.part.vnew{position:relative;border-color:transparent;margin:4px -12px 12px;padding:0 12px;animation:vin .7s cubic-bezier(.22,1,.36,1) both}.part.vnew::before{content:"";position:absolute;inset:0;border-radius:var(--ri,6px);padding:1.5px;background:linear-gradient(100deg,#7AF5E6,#2EA8F5,#3D6CF2);-webkit-mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);pointer-events:none}
 .part.vnew .label{color:var(--ink)}.vtag{margin-inline-start:auto;font:600 13px/1.5 Montserrat,sans-serif;color:var(--accent)}[lang="ar"] .vtag{font:700 14px/1.6 Cairo,sans-serif}.small .vnew{color:var(--accent);font-weight:600}
 @media (prefers-reduced-motion:reduce){.vpage,.vpage *,.vpage u::after,.vtop i,.part.vnew{animation:none}.vpage u::after{transform:none;opacity:.5}}
-@media (prefers-reduced-motion:reduce){.fold[open]>.fb,.vspin{animation:none}.chev{transition:none}}
+@media (prefers-reduced-motion:reduce){.fold.op[open]>.fb.fb,.vspin{animation:none}.chev{transition:none}}
 /* ---------- Reflections as notes that open and close ---------- */
 .rfh{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px}.trefl .rfh .label{margin:0}
 .rsz{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
@@ -835,9 +835,10 @@ dialog.reader #lbox{z-index:10}
 .fold>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;cursor:pointer;list-style:none}.fold>summary::-webkit-details-marker{display:none}
 .fold>summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
 .chev{flex:none;color:var(--muted);transition:transform .25s cubic-bezier(.22,1,.36,1)}.fold[open]>summary>.chev{transform:rotate(180deg)}
-.fold[open]>.fb{animation:vin .32s cubic-bezier(.22,1,.36,1) both}
+/* only what I open myself rises in: a redraw (new topics, the notes arriving) never moves the words */
+.fold.op[open]>.fb{animation:vin .32s cubic-bezier(.22,1,.36,1) both}
 .rcard{margin-top:10px}.ent .rcard{cursor:auto}.rcard>.vx{margin:10px 0 18px}.rcard>.vx:empty{display:none}
-.card{border:1px solid var(--line);border-radius:6px;background:var(--panel)}.card>summary{padding:14px 16px}.card>.fb{padding:0 16px 16px}
+.card{border:1px solid var(--line);border-radius:var(--rc,6px);background:var(--panel)}.card>summary{padding:14px 16px}.card>.fb{padding:0 16px 16px}
 .ch{min-width:0}.ch b{display:block;font:600 calc(16px*var(--rs,1))/1.4 Sora,Cairo,sans-serif;overflow-wrap:anywhere}.ch .pl{font:300 calc(17px*var(--rs,1))/1.6 Outfit,Cairo,sans-serif;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
 .ch .small{display:block;margin-top:2px}.card[open]>summary .pl{-webkit-line-clamp:1;color:var(--muted)}
 .part{border-top:1px solid var(--line)}.part>summary{min-height:52px}.trefl .part .label,.part .label{margin:0}.part>.fb{padding-bottom:18px}
@@ -845,13 +846,13 @@ dialog.reader #lbox{z-index:10}
 /* inside a reflection's card, Study Notes and Reflections are cards of their own; E2 Light: a soft light from the corner (Kamel, 25 Dec 2026) */
 .card{--gl:rgba(46,168,245,.2);--ga:rgba(122,245,230,.2);--gb:rgba(61,108,242,.2);--gline:rgba(122,214,255,.18)}[data-theme="light"] .card{--gl:rgba(46,168,245,.2);--ga:rgba(122,245,230,.24);--gline:rgba(46,168,245,.22)}
 .card[open]{border-color:color-mix(in srgb,#2EA8F5 30%,var(--line));background:radial-gradient(120% 220px at 0 0,var(--gl),transparent 70%),var(--panel)}[dir="rtl"] .card[open]{background:radial-gradient(120% 220px at 100% 0,var(--gl),transparent 70%),var(--panel)}
-.card .part{border:1px solid var(--gline);border-radius:6px;margin:0 0 10px;padding:2px 16px}.card .prefl{background:linear-gradient(180deg,rgba(122,214,255,.1),rgba(61,108,242,.04) 60%)}.card .pstudy{background:linear-gradient(110deg,var(--ga),rgba(46,168,245,.12) 50%,var(--gb))}.card .pstudy[open]{background:linear-gradient(170deg,var(--ga),rgba(46,168,245,.08) 180px,rgba(61,108,242,.06))}
+.card .part{border:1px solid var(--gline);border-radius:var(--ri,6px);margin:0 0 10px;padding:2px 16px}.card .prefl{background:linear-gradient(180deg,rgba(122,214,255,.1),rgba(61,108,242,.04) 60%)}.card .pstudy{background:linear-gradient(110deg,var(--ga),rgba(46,168,245,.12) 50%,var(--gb))}.card .pstudy[open]{background:linear-gradient(170deg,var(--ga),rgba(46,168,245,.08) 180px,rgba(61,108,242,.06))}
 .card .part.vnew{border-color:transparent;margin:0 0 10px;padding:2px 16px}.card .part>.fb{padding-bottom:6px}.card .part>summary .chev,.card .vraw>summary .chev{width:18px;height:18px}
 .card .part .label{font:600 14px/1.5 Montserrat,sans-serif;letter-spacing:0;text-transform:none;color:var(--ink)}[lang="ar"] .card .part .label{font:700 16px/1.6 Cairo,sans-serif}
 .card .part .vfoot{padding-bottom:10px}.card .principle{border-width:0;border-inline-start:2px solid var(--accent);border-radius:0;padding:0;padding-inline-start:14px}.card .vraw{margin-top:0;border-top-color:var(--gline)}
 .card .vnote .pt{border-top-color:var(--gline)}.card .vnote .pt>summary{padding:12px 0;align-items:flex-start}.card .vnote h5{font-size:calc(16px*var(--rs,1));line-height:1.45}.card .vnote[lang="ar"] h5{font-size:calc(17px*var(--rs,1))}.card .vnote h3{font-size:calc(19px*var(--rs,1))}
 .card .vnote .pt>summary .chev{box-sizing:border-box;width:26px;height:26px;margin:0;padding:5px;border-radius:50%;background:color-mix(in srgb,#2EA8F5 18%,transparent);color:var(--accent)}
-.card .vnote .forme{border:0;border-radius:6px;padding:12px 14px;background:linear-gradient(110deg,rgba(122,245,230,.13),rgba(61,108,242,.1))}.card .vnote .forme ul{list-style:none;padding:0}
+.card .vnote .forme{border:0;border-radius:var(--ri,6px);padding:12px 14px;background:linear-gradient(110deg,rgba(122,245,230,.13),rgba(61,108,242,.1))}.card .vnote .forme ul{list-style:none;padding:0}
 .card>.fb>.tags{border-top:0;padding-top:6px}.card .tags .tw:not(.tge){background:none}
 /* the copy icon: beside the arrow of a reflection's card, on its own so a tap on it doesn't open the card */
 .rcard,.rone{position:relative}.cpy{position:absolute;top:12px;inset-inline-end:44px;display:grid;place-items:center;width:44px;height:48px;padding:0;border:0;background:none;color:var(--muted);cursor:pointer}[lang="ar"] .cpy{top:15px}.rone>.cpy.cpy{top:-10px;inset-inline-end:0}.rone>.rtt{padding-inline-end:44px}.card>summary>.ch{padding-inline-end:36px}
@@ -882,7 +883,7 @@ dialog.reader #lbox{z-index:10}
 .twr{display:flex;gap:8px;max-width:720px;overflow-x:auto;margin-inline:-20px;padding:6px 20px;scrollbar-width:none}.twr::-webkit-scrollbar{display:none}.twr .tw{flex:none}
 .tws,.tags{display:flex;flex-wrap:wrap;gap:12px 8px;align-items:center}
 /* topics look like tags (Kamel, 25 Dec 2026): small, thin, the same corners as the cards; a finger has more room than the eye sees */
-.tw:not(.tge){position:relative;min-height:32px;padding:0 11px;border:1px solid color-mix(in srgb,var(--ink) 20%,transparent);border-radius:6px;background:color-mix(in srgb,var(--ink) 5%,transparent)}.tw:not(.tge)::after{content:"";position:absolute;inset:-6px -4px}.tw:not(.tge)[aria-pressed="true"]{border-color:var(--accent)}
+.tw:not(.tge){position:relative;min-height:32px;padding:0 11px;border:1px solid color-mix(in srgb,var(--ink) 20%,transparent);border-radius:var(--rt,6px);background:color-mix(in srgb,var(--ink) 5%,transparent)}.tw:not(.tge)::after{content:"";position:absolute;inset:-6px -4px}.tw:not(.tge)[aria-pressed="true"]{border-color:var(--accent)}
 .journal .thh{font:600 20px/1.4 Sora,sans-serif;margin:14px 0 0;color:var(--ink)}[lang="ar"] .journal .thh{font:700 21px/1.6 Cairo,sans-serif}.thn{margin:0 0 18px;color:var(--sub)}
 .thr{list-style:none;margin:0;padding:0;max-width:640px}.thr li{position:relative;padding-inline-start:22px;padding-bottom:18px;animation:thrise .5s cubic-bezier(.22,1,.36,1) both;animation-delay:calc(var(--i)*90ms)}
 .thr li::before{content:"";position:absolute;inset-inline-start:3px;top:12px;bottom:-6px;width:1px;background:linear-gradient(180deg,#2EA8F5,#3D6CF2);opacity:.55}.thr li:last-child::before{display:none}

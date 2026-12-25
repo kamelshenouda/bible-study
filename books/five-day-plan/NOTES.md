@@ -182,3 +182,5 @@ He sent iPhone's Add to Home Screen sheet (a plain "F", a long name) and said "L
 - Tapping a reminder only brings an open app forward, never reloads it, so a recording goes on.
 - Not tested on a real iPhone yet: recording while in another app (one report says the installed app loses the microphone, although Safari keeps it), Google's sign-in window, and the reminder itself.
 - Test: `node tests/five-day-plan-app.e2e.mjs`, same build as the other browser tests.
+
+**Round or square** (Kamel, 25 Dec 2026, 20:55: "How about making the reflection cards also round or square so that they match each other?"). In By book the corners follow Menu > Days (`cardShape`, `html[data-shape]`): with Rings the reflection cards are round, and so are the book cards, tags, photos and Journal tiles (24px outside, 15px inside, tags as pills), because he also asked for one radius everywhere; with Squares all are 6px. A fold now rises in only when it is opened by hand (`.op`), so a redraw no longer moves the words.
