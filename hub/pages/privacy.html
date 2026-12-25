@@ -8,7 +8,8 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&family=Montserrat:wght@600&family=Outfit:wght@300&family=Sora:wght@600&display=swap">
 <style>
 :root{--bg:#0a0a0b;--ink:#f5f5f7;--sub:#a7a7ae;--muted:#8d8d94;--line:rgba(255,255,255,.1);--accent:#7AF5E6}
-@media (prefers-color-scheme:light){:root{--bg:#fafafa;--ink:#0b0b0d;--sub:#45454c;--muted:#6b6b74;--line:rgba(10,10,11,.1);--accent:#0978be}}
+@media (prefers-color-scheme:light){:root:not([data-theme=dark]){--bg:#fafafa;--ink:#0b0b0d;--sub:#45454c;--muted:#6b6b74;--line:rgba(10,10,11,.1);--accent:#0978be}}
+:root[data-theme=light]{--bg:#fafafa;--ink:#0b0b0d;--sub:#45454c;--muted:#6b6b74;--line:rgba(10,10,11,.1);--accent:#0978be}
 *{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink)}
 body{font:300 17px/1.7 Outfit,system-ui,sans-serif}
 .wrap{max-width:720px;margin:0 auto;padding:24px 16px 64px}
@@ -20,31 +21,46 @@ h2{font:600 20px/1.3 Sora,sans-serif;margin:32px 0 6px}
 p,li{color:var(--sub)}
 section[lang=ar]{direction:rtl;font-family:Cairo,sans-serif;font-weight:400;font-size:18px;line-height:1.9;border-top:1px solid var(--line);margin-top:48px}
 section[lang=ar] h1,section[lang=ar] h2{font-family:Cairo,sans-serif;font-weight:700}
+.back.ar{display:block;width:max-content;margin-left:auto;font:700 14px/1.4 Cairo,sans-serif;letter-spacing:0;direction:rtl}.back.ar+section{border:0;margin:0}
 </style>
 </head>
 <body><div class="wrap">
 <a class="back" href="/">← All studies</a>
 <section>
-<h1>Privacy</h1><span class="label">bible.kamelnabil.com · Updated 25 December 2026</span>
+<h1>Privacy</h1><span class="label">bible.kamelnabil.com · Updated 26 December 2026</span>
 <h2>Without signing in</h2>
 <p>The studies and reading plans work without an account. Your reading progress, reflections, language and theme are saved only in your own browser (local storage). Nothing is sent to us.</p>
 <h2>If you sign in with Google</h2>
 <p>Signing in is optional and is only used to keep your reading plans in step across your devices. Google tells us your account ID, name and email address. We keep:</p>
 <ul><li>your Google account ID, used as the key for your saved plan;</li><li>your reading plan: start date, plan settings, which days you have read, and any reflections you write;</li><li>a sign-in key for each device, so you stay signed in there. It ends when you sign out, or after 180 days without a visit;</li><li>if you turn on the daily reminder: your device’s notification address, the time, your time zone and language. It is deleted when you turn the reminder off or sign out.</li></ul>
 <p>Your name, email and photo address stay in a cookie in your own browser, to show who is signed in. We do not store them, do not use your data for advertising, and do not sell or share it. It is stored with our hosting providers, Vercel and Upstash, only to run this feature.</p>
-<p>In the Five-Day plan you can turn a spoken or typed reflection into notes, or translate it. Only when you ask for that, it sends the recording or your words (and, for notes, up to 12 of your other reflections) to AI services through Vercel that do not train on them. While you record, the recording is also saved on your own device so it isn't lost if the page closes, and it is deleted there once its words are written down. We do not keep the recording; the notes are saved with your plan. We also count how many times you use it each day, to share a limited credit fairly.</p>
+<h2>Making notes and translating</h2>
+<p>In the Five-Day plan you can speak or write a reflection, in Arabic, English or both, and turn it into notes or translate it. Notes start by themselves when you stop a recording, or when you press “Make my notes”. To do this, it sends the recording or your words (and, for notes, up to 12 of your other reflections) to AI services through Vercel that do not train on them. While you record, the recording is also saved on your own device so it isn't lost if the page closes, and it is deleted there once its words are written down. We do not keep the recording; the notes are saved with your plan. We also count how many times you use it each day, to share a limited credit fairly.</p>
+<p>Notes and translations are made by AI, so they can contain mistakes. Your own words are always kept next to them.</p>
 <h2>Deleting your data</h2>
 <p>Press “Start over” on a reading plan while signed in to delete its saved copy. You can also remove this site’s access at <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>, or email <a href="mailto:kamelnabil@gmail.com">kamelnabil@gmail.com</a> and we will delete everything.</p>
 <h2>Other services</h2>
 <p>Pages load fonts from Google Fonts, and Bible links open Bible.com, which have their own privacy policies.</p></section>
-<section lang="ar">
+<section lang="ar" id="ar">
 <h1>الخصوصية</h1>
 <h2>من غير ما تسجّل دخول</h2>
 <p>الدراسات وخطط القراءة شغالة من غير حساب. تقدّمك وتأملاتك واللغة والشكل بيتحفظوا في المتصفح بتاعك بس، ومفيش حاجة بتتبعت لنا.</p>
 <h2>لو دخلت بجوجل</h2>
-<p>الدخول اختياري، وفايدته الوحيدة إن خطط القراءة تبقى زي بعض على كل أجهزتك. بنحتفظ برقم حسابك في جوجل (كمفتاح لخطتك)، وبخطتك: تاريخ البداية والإعدادات والأيام اللي قريتها والتأملات اللي كتبتها، ومفتاح دخول لكل جهاز علشان تفضل داخل عليه. المفتاح بينتهي لما تخرج، أو بعد 180 يوم من غير زيارة. اسمك وإيميلك وعنوان صورتك بيفضلوا في كوكي في المتصفح بتاعك بس علشان يبان مين اللي داخل، ومش بنحفظهم عندنا. ومش بنستخدم بياناتك في إعلانات، ولا بنبيعها أو نديها لحد.</p>
-<p>في خطة الخمس أيام تقدر تحوّل التأمل المتسجّل أو المكتوب لملاحظات، أو تترجمه. لما تطلب ده بس، بيتبعت التسجيل أو كلامك (وفي الملاحظات، معاه لحد 12 من تأملاتك التانية) لخدمات ذكاء اصطناعي عن طريق Vercel مش بتتدرب عليه. التسجيل مش بيتحفظ، والملاحظات بتتحفظ مع خطتك. وبنعدّ استخدمتها كام مرة في اليوم، علشان الرصيد المحدود يكفي الكل.</p>
+<p>الدخول اختياري، وفايدته الوحيدة إن خطط القراءة تبقى زي بعض على كل أجهزتك. بنحتفظ برقم حسابك في جوجل (كمفتاح لخطتك)، وبخطتك: تاريخ البداية والإعدادات والأيام اللي قريتها والتأملات اللي كتبتها، ومفتاح دخول لكل جهاز علشان تفضل داخل عليه. المفتاح بينتهي لما تخرج، أو بعد 180 يوم من غير زيارة. ولو شغّلت التذكير اليومي، بنحتفظ بعنوان الإشعارات بتاع جهازك والميعاد والتوقيت واللغة، وبيتمسحوا لما توقّف التذكير أو تخرج. اسمك وإيميلك وعنوان صورتك بيفضلوا في كوكي في المتصفح بتاعك بس علشان يبان مين اللي داخل، ومش بنحفظهم عندنا. ومش بنستخدم بياناتك في إعلانات، ولا بنبيعها أو نديها لحد.</p>
+<h2>الملاحظات والترجمة</h2>
+<p>في خطة الخمس أيام تقدر تتكلم أو تكتب تأملك، بالعربي أو الإنجليزي أو الاتنين، وتحوّله لملاحظات أو تترجمه. الملاحظات بتبدأ لوحدها لما توقّف التسجيل، أو لما تدوس "اعمل ملاحظاتي". علشان ده يحصل، بيتبعت التسجيل أو كلامك (وفي الملاحظات، معاه لحد 12 من تأملاتك التانية) لخدمات ذكاء اصطناعي عن طريق Vercel مش بتتدرب عليه. وانت بتسجّل، التسجيل بيتحفظ على جهازك كمان علشان ما يضيعش لو الصفحة قفلت، وبيتمسح من عليه لما كلامك يتكتب. التسجيل مش بيتحفظ عندنا، والملاحظات بتتحفظ مع خطتك. وبنعدّ استخدمتها كام مرة في اليوم، علشان الرصيد المحدود يكفي الكل.</p>
+<p>الملاحظات والترجمة بيعملهم ذكاء اصطناعي، فممكن يبقى فيهم غلط. كلامك الأصلي دايمًا محفوظ معاهم.</p>
 <h2>مسح بياناتك</h2>
 <p>دوس "ابدأ من الأول" في الخطة وانت داخل علشان تمسح النسخة المحفوظة، أو ابعت لنا على <a href="mailto:kamelnabil@gmail.com">kamelnabil@gmail.com</a> وهنمسح كل حاجة.</p></section>
-</div></body>
+</div>
+<script>
+// Opened from the Five-Day plan's menu: go back to the plan, in its language and theme.
+if (/^\?plan/.test(location.search)) {
+  var ar = location.search === "?plan=ar", b = document.querySelector(".back"), s = document.getElementById("ar"), th = "dark";
+  try { if (JSON.parse(localStorage.getItem("five-day-plan-theme")) === "light") th = "light"; } catch (e) {}
+  document.documentElement.dataset.theme = th; b.href = "/five-day-plan/"; b.textContent = ar ? "→ خطتي" : "← My plan";
+  if (ar) { b.className = "back ar"; b.after(s); }
+}
+</script>
+</body>
 </html>
