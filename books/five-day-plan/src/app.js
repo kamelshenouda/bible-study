@@ -164,8 +164,14 @@
 
   const store = {
     get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } },
-    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} },
+    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} if (PREFS.includes(k)) prefsKeep(); },
   };
+  // iPhone gives a new Home Screen app a copy of Safari's cookies but not of its storage. So how I like the page (language,
+  // colours, look, text size) also sits in a cookie, and the app opens the same way the first time.
+  const PREFS = ["lang", "theme", "look", "looks", "day-shape", "size"].map(k => "five-day-plan-" + k), PC = "fdp-prefs";
+  const prefsKeep = () => { document.cookie = PC + "=" + encodeURIComponent(JSON.stringify(PREFS.map(k => store.get(k)))) + "; Path=/five-day-plan; Max-Age=15552000; Secure; SameSite=Strict"; };
+  if (PREFS.some(k => store.get(k) !== null)) prefsKeep();
+  else if (matchMedia("(display-mode: standalone)").matches) try { const c = document.cookie.split("; ").find(x => x.startsWith(PC + "=")); if (c) JSON.parse(decodeURIComponent(c.slice(PC.length + 1))).forEach((v, i) => { if (v !== null && PREFS[i]) localStorage.setItem(PREFS[i], JSON.stringify(v)); }); } catch (e) {}
   const $ = id => document.getElementById(id);
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const fresh = () => F.cleanState({ start: F.iso(F.nextSunday(new Date())), nt: 1, on: false, st: 0, days: {} });
@@ -273,8 +279,8 @@
       if (!token) google.accounts.id.prompt();
       renderSync();
     };
+    s.onerror = () => { s.remove(); addEventListener("online", startGoogle, { once: true }); }; // opened without internet
     document.head.appendChild(s);
-    document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") pull(); });
   }
   // Top-bar account chip, like most apps: "Sign in to sync" when signed out; photo, name and a sync dot when signed in.
   const PERSON = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>`;
@@ -292,7 +298,7 @@
   function renderSync() {
     const m = t()[syncMsg];
     $("sync").textContent = typeof m === "function" ? m(who || "Google") : m;
-    $("signout").hidden = !token; renderAcct();
+    $("signout").hidden = !token; renderAcct(); rmDraw(); rmCheck();
     if (look()) { lookMe(); lifeFill(); } // "Saved in your account" or "on this device"
     const box = $("signin");
     box.hidden = !GOOGLE_CLIENT_ID || !!token;
@@ -468,7 +474,7 @@
   document.addEventListener("visibilitychange", () => { if (document.hidden) pauseCard(); else if (storyOn()) showCard(sIdx, true); });
   function renderStatic() {
     const tx = t(), k = state.nt, o = state.ot, root = document.documentElement;
-    root.lang = lang; root.dir = lang === "ar" ? "rtl" : "ltr"; root.dataset.theme = theme;
+    root.lang = lang; root.dir = lang === "ar" ? "rtl" : "ltr"; root.dataset.theme = theme; homeLook();
     document.querySelectorAll("[data-t]").forEach(el => { el.textContent = tx[el.dataset.t]; });
     $("back").textContent = tx.back; $("lang").textContent = tx.lang; $("theme").textContent = theme === "dark" ? tx.light : tx.dark;
     const W = lang === "ar" ? arX : enX, CHEV = '<svg class="chev" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
@@ -1259,6 +1265,7 @@
   }
   function closePhoto() { const lb = $("lbox"); if (!lb || lb.hidden) return; lb.hidden = true; lb.innerHTML = ""; if (lbFrom && lbFrom.isConnected) lbFrom.focus(); }
   document.addEventListener("keydown", e => { if (e.key === "Escape") closePhoto(); });
+/*@homeapp*/
   let armed = null;
   $("reset").onclick = () => { // two taps, no browser dialog
     const b = $("reset");
@@ -1270,6 +1277,7 @@
     clearTimeout(armed); armed = null; b.classList.remove("armed"); b.textContent = t().reset; startOver();
   };
   function startOver() {
+    rmOff();
     Object.values(state.days).forEach(d => (d.ph || []).forEach(id => { phCache.delete(id); try { localStorage.removeItem(phKey(id)); } catch (e) {} }));
     if (token) phApi("DELETE", { all: "1" }).catch(() => {});
     voiceReset();
@@ -1280,7 +1288,7 @@
   }
   $("signout").onclick = () => {
     vGen++; if (vRec) vRec.drop = true; vStop(); recDropAll(); vJobs.clear(); [...naps].forEach(f => f());
-    if (token === "session") session("DELETE", "session").catch(() => {});
+    const was = token; rmOff().finally(() => { if (was === "session") session("DELETE", "session").catch(() => {}); }); // the reminder first: it needs the sign-in
     forgetMe(); token = null; who = whoName = whoFull = whoPic = ""; syncMsg = "syncOut";
     try { google.accounts.id.disableAutoSelect(); } catch (e) {}
     looksAllowed(false); if ($("lkSheet").open) $("lkSheet").close();
@@ -1291,5 +1299,6 @@
   render();
   // The Journal's address (#journal) is also the id of its list, so the browser would jump past the title.
   if (location.hash === "#journal") addEventListener("load", () => requestAnimationFrame(() => window.scrollTo(0, 0)));
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") pull(); });
   resumeSession(); startGoogle(); if (GOOGLE_CLIENT_ID) recBack();
 })();
