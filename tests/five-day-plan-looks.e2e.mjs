@@ -171,7 +171,7 @@ try {
       await p.click("#today .chn >> nth=0"); expect(await fill() === 0, "taking it back empties the day");
     }
     for (const l of ["o", "n"]) await p.evaluate(l => document.querySelector(`.ks[data-l="${l}"] .chr`).click(), l);
-    expect(await p.locator(D + ".on b > svg").count() === 1 && !(await p.locator(D + " .num").count()), "a read day is a tick"); expect(await p.evaluate(D => { const s = getComputedStyle(document.querySelector(D + " b > svg")); return s.fill === "none" && s.stroke !== "none"; }, D), "the tick is a line"); await p.reload(); await p.waitForSelector(".strip.d1"); await p.context().close();
+    expect(await p.locator(D + '.on b > svg[viewBox="0 0 24 24"]').count() === 1 && !(await p.locator(D + " .num").count()), "a read day is a tick"); expect(await p.evaluate(D => { const s = getComputedStyle(document.querySelector(D + " b > svg")); return s.fill === "none" && s.stroke !== "none"; }, D), "the tick is a line"); const edge = d => p.evaluate(D => { const e = document.querySelector(D + " .dp"), s = getComputedStyle(e); return s.display === "none" ? 0 : parseFloat(s.strokeWidth); }, d); expect(await edge(D) === 4 && await p.evaluate(D => getComputedStyle(document.querySelector(D + " b")).outlineStyle, D) === "none", "the selected day has its progress as its border, nothing around it"); await p.click('#today .sd[data-j="6"]'); expect(await edge(D) === 0, "a read day that is not selected is filled"); await p.reload(); await p.waitForSelector(".strip.d1"); await p.context().close();
   }
   step("by book: the days as rings and squares, in both languages");
   expect(!errors.length, "no page errors: " + errors.join("; ")); console.log("ALL OK");

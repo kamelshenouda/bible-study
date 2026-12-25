@@ -42,6 +42,8 @@ const server = http.createServer((q, r) => {
 }).listen(0);
 const base = `http://127.0.0.1:${server.address().port}/five-day-plan/`;
 const expect = (c, m) => { if (!c) throw new Error("FAILED: " + m); }, T0 = Date.now(), step = n => console.log("✓", Math.round((Date.now() - T0) / 1000) + "s", n);
+// What the page sends in the background arrives a little later: wait for it, up to 5 seconds, instead of a fixed moment.
+const soon = async f => { for (let i = 0; i < 100; i++) { if (await f()) return true; await new Promise(r => setTimeout(r, 50)); } return false; };
 // A plan that began three weeks ago, with Day 1 already written: a second source for the Study Notes.
 const sun = F.nextSunday(new Date()), start = F.iso(F.addDays(sun, -28));
 const RETRY = "[data-a=vRetry]", MAKE = "[data-a=vMake]", MIC = "[data-a=vMic]", STOP = "[data-a=vStop]", CARD = "#refl .rcard", att = { state: "attached" };
@@ -113,7 +115,7 @@ try {
   await p.waitForSelector(CARD + " .study .principle", { ...att, timeout: 40000 }); expect(!failShape && !failStudy, "every failure happened"); const t1 = await p.textContent(CARD);
   expect(t1.includes(STUDY.principle) && t1.includes(STUDY.sections[0].balance) && await p.$(CARD + " [data-goday='0']"), "Study Notes with the balancing fact and the link to Day 1");
   expect(asked.some(b => b.messages[1].content.includes("God spoke into the dark")), "other days' reflections were given as a second source");
-  await p.waitForTimeout(300); expect(sets.get("five-day-plan-notes:kamel").size === 1, "the replaced copy was deleted"); expect(!(await p.$(MAKE)), "nothing more to do");
+  expect(await soon(() => sets.get("five-day-plan-notes:kamel").size === 1), "the replaced copy was deleted"); expect(!(await p.$(MAKE)), "nothing more to do");
   expect(await noScroll(p), "no sideways scroll"); await shot(p, "2-notes"); step("typed: reflection, then Study Notes, saved with the day; failed steps go on by themselves");
 
   const day = +first[0];
@@ -146,7 +148,7 @@ try {
     // An old page that knows one reflection a day can't wipe the second.
     const oldPage = saved("kamel"); Object.values(oldPage.days).forEach(x => { delete x.more; x.t = Date.now(); });
     await p.evaluate(([b, k]) => fetch("/api/five-day-plan", { method: "PUT", headers: { Authorization: "Bearer " + k, "Content-Type": "application/json" }, body: JSON.stringify(b) }), [oldPage, TOKENS.kamel]); expect(saved("kamel").days[day].more, "kept when an old page syncs"); step("a page opened before this update can't lose it");
-    await p.click(`#refl .rcard[data-k="${day}.1"] [data-rm]`); await p.click(`#refl .rcard[data-k="${day}.1"] [data-rm]`); await p.waitForTimeout(300); expect(!saved("kamel").days[day].more && saved("kamel").days[day].sn && (await p.$$(CARD)).length === 1, "removed alone"); step("removing it (two taps) leaves the first");
+    await p.click(`#refl .rcard[data-k="${day}.1"] [data-rm]`); await p.click(`#refl .rcard[data-k="${day}.1"] [data-rm]`); expect(await soon(async () => !saved("kamel").days[day].more && saved("kamel").days[day].sn && (await p.$$(CARD)).length === 1), "removed alone"); step("removing it (two taps) leaves the first");
   }
   await p.click(`#today .sd[data-j="${day - 1}"]`); await p.waitForFunction(d => +document.getElementById("refl").dataset.day === d, day - 1);
   await p.click(MIC); await p.waitForSelector(STOP); await p.waitForTimeout(1200); await shot(p, "3-recording");
