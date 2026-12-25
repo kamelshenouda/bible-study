@@ -844,9 +844,9 @@ dialog.reader #lbox{z-index:10}
 .part{border-top:1px solid var(--line)}.part>summary{min-height:52px}.trefl .part .label,.part .label{margin:0}.part>.fb{padding-bottom:18px}
 .vnote .pt{border-top:1px solid var(--line)}.vnote .pt>summary{padding:10px 0}.vnote .pt h5{margin:0}.vnote .pt>.fb{padding-bottom:16px}
 /* inside a reflection's card, Study Notes and Reflections are cards of their own; E2 Light: a soft light from the corner (Kamel, 25 Dec 2026) */
-.card{--gl:rgba(46,168,245,.2);--ga:rgba(122,245,230,.2);--gb:rgba(61,108,242,.2);--gline:rgba(122,214,255,.18)}[data-theme="light"] .card{--gl:rgba(46,168,245,.2);--ga:rgba(122,245,230,.24);--gline:rgba(46,168,245,.22)}
+.card,.reader{--gl:rgba(46,168,245,.2);--ga:rgba(122,245,230,.2);--gb:rgba(61,108,242,.2);--gline:rgba(122,214,255,.18)}[data-theme="light"] :is(.card,.reader){--gl:rgba(46,168,245,.2);--ga:rgba(122,245,230,.24);--gline:rgba(46,168,245,.22)}
 .card[open]{border-color:color-mix(in srgb,#2EA8F5 30%,var(--line));background:radial-gradient(120% 220px at 0 0,var(--gl),transparent 70%),var(--panel)}[dir="rtl"] .card[open]{background:radial-gradient(120% 220px at 100% 0,var(--gl),transparent 70%),var(--panel)}
-.card .part{border:1px solid var(--gline);border-radius:var(--ri,6px);margin:0 0 10px;padding:2px 16px}.card .prefl{background:linear-gradient(180deg,rgba(122,214,255,.1),rgba(61,108,242,.04) 60%)}.card .pstudy{background:linear-gradient(110deg,var(--ga),rgba(46,168,245,.12) 50%,var(--gb))}.card .pstudy[open]{background:linear-gradient(170deg,var(--ga),rgba(46,168,245,.08) 180px,rgba(61,108,242,.06))}
+.card .part{border:1px solid var(--gline);border-radius:var(--ri,6px);margin:0 0 10px;padding:2px 16px}.card .prefl{background:linear-gradient(180deg,rgba(122,214,255,.1),rgba(61,108,242,.04) 60%)}.card .pstudy{background:linear-gradient(110deg,var(--ga),rgba(46,168,245,.12) 50%,var(--gb))}.card .pstudy:is([open],div){background:linear-gradient(170deg,var(--ga),rgba(46,168,245,.08) 180px,rgba(61,108,242,.06))}
 .card .part.vnew{border-color:transparent;margin:0 0 10px;padding:2px 16px}.card .part>.fb{padding-bottom:6px}.card .part>summary .chev,.card .vraw>summary .chev{width:18px;height:18px}
 .card .part .label{font:600 14px/1.5 Montserrat,sans-serif;letter-spacing:0;text-transform:none;color:var(--ink)}[lang="ar"] .card .part .label{font:700 16px/1.6 Cairo,sans-serif}
 .card .part .vfoot{padding-bottom:10px}.card .principle{border-width:0;border-inline-start:2px solid var(--accent);border-radius:0;padding:0;padding-inline-start:14px}.card .vraw{margin-top:0;border-top-color:var(--gline)}
@@ -854,6 +854,8 @@ dialog.reader #lbox{z-index:10}
 .card .vnote .pt>summary .chev{box-sizing:border-box;width:26px;height:26px;margin:0;padding:5px;border-radius:50%;background:color-mix(in srgb,#2EA8F5 18%,transparent);color:var(--accent)}
 .card .vnote .forme{border:0;border-radius:var(--ri,6px);padding:12px 14px;background:linear-gradient(110deg,rgba(122,245,230,.13),rgba(61,108,242,.1))}.card .vnote .forme ul{list-style:none;padding:0}
 .card>.fb>.tags{border-top:0;padding-top:6px}.card .tags .tw:not(.tge){background:none}
+/* a reflection opened from the Journal: the same light on the whole page, so its card has no frame of its own */
+.card.lit{border:0;border-radius:0;background:none}
 /* the copy icon: beside the arrow of a reflection's card, on its own so a tap on it doesn't open the card */
 .rcard,.rone{position:relative}.cpy{position:absolute;top:12px;inset-inline-end:44px;display:grid;place-items:center;width:44px;height:48px;padding:0;border:0;background:none;color:var(--muted);cursor:pointer}[lang="ar"] .cpy{top:15px}.rone>.cpy.cpy{top:-10px;inset-inline-end:0}.rone>.rtt{padding-inline-end:44px}.card>summary>.ch{padding-inline-end:36px}
 [data-copy].ok{color:var(--accent)}[data-copy]>span{position:absolute;top:100%;margin-top:-6px;padding:4px 10px;border-radius:999px;background:var(--btn);color:var(--btn-ink);font:600 12px/1.5 Montserrat,Cairo,sans-serif;white-space:nowrap;z-index:5;pointer-events:none}.kico[data-copy]{position:relative}.cpy:focus-visible{outline:2px solid var(--accent);outline-offset:-4px;border-radius:12px}

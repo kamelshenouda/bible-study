@@ -265,8 +265,9 @@
     if (n && L === 2) body = (notes ? fold("l" + k + "|study", false, "part pstudy", `<span class="kpv">${lab(vt().notes)}<span class="kp1" ${vDir(n.study.lang)}>${esc(n.study.principle)}</span></span>`, notes) : "") + `<section class="part prefl">${lab(vt().refl)}${refl}</section>`;
     if (n && L === 3) { // one part at a time, the Study Notes first
       const segs = [notes && ["study", vt().notes], ["refl", vt().refl]].filter(Boolean), at = segs.some(s => s[0] === lkSeg) ? lkSeg : "refl"; if (at === "study") vSeen(k);
-      body = `<div class="lks kseg" role="group">${segs.map(([s, l]) => `<button type="button" data-kseg="${s}" aria-pressed="${s === at}">${esc(l)}</button>`).join("")}</div>${at === "study" ? notes : refl}`;
-    }
+      body = `<div class="lks kseg" role="group">${segs.map(([s, l]) => `<button type="button" data-kseg="${s}" aria-pressed="${s === at}">${esc(l)}</button>`).join("")}</div><div class="part ${at === "study" ? "pstudy" : "prefl"}">${at === "study" ? notes : refl}</div>`;
+    } else if (L === 3 && body) body = `<div class="part prefl">${body}</div>`;
+    if (L === 3 && body) body = `<div class="card lit">${body}</div>`; // E2 Light, as on Today's cards
     d.setAttribute("aria-label", tx.vJournal);
     const nav = `<div class="rnav"><button type="button" id="rPrev"${rAt >= rIds.length - 1 ? " disabled" : ""}>${fwdIc(false)}<span>${esc(tx.rEarlier)}</span></button><span class="small num" role="status" aria-label="${esc(tx.rOf(rAt + 1, rIds.length))}">${rAt + 1} / ${rIds.length}</span><button type="button" id="rNext"${rAt <= 0 ? " disabled" : ""}><span>${esc(tx.rLater)}</span>${fwdIc(true)}</button></div>`;
     d.innerHTML = `<div class="rtop"><button type="button" class="kico" id="rX" aria-label="${esc(x.back)}">${fwdIc(false)}</button><span class="rtr">${has && GOOGLE_CLIENT_ID ? `<button type="button" class="kico" data-tr="${k}" aria-label="${esc(trName)}" title="${esc(trName)}" aria-pressed="${!!tr && trOn(k)}">${GLOBE}</button>` : ""}${n || raw ? copyBtn(k, "kico") : ""}<button type="button" class="kico kaa" id="kAa" aria-label="${esc(vt().size)}" aria-expanded="${d.classList.contains("sz")}">Aa</button><button type="button" class="kico" data-edit="${k}" aria-label="${esc(tx.rEdit)}">${PENCIL}</button></span></div><div class="kszr">${sizer()}</div>
