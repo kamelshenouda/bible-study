@@ -790,6 +790,7 @@ dialog.reader #lbox{z-index:10}
 .vx{margin-top:12px}.vrow{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
 .vrow .vbtn,.vfile{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;font-size:14px;letter-spacing:0;text-transform:none;cursor:pointer}
 [lang="ar"] :is(.vrow .vbtn,.vfile){font-size:15px}.vrow .num{font-size:14px;font-variant-numeric:tabular-nums}
+@media (max-width:520px){.vrow{gap:8px}.vrow>.vbtn{padding-inline:14px}} /* Record, Make my notes and Done on one line */
 /* Record with its arrow, one button (Kamel, 26 Dec 2026); .pop is the small menu it opens */
 .vsplit{position:relative;display:inline-flex;align-items:stretch;padding:0;letter-spacing:0;text-transform:none}.solid.vsplit:active{transform:none}.vrow .vsplit>.vbtn{border:0;background:none;color:inherit;font:inherit;font-size:14px;padding:0;padding-inline:20px 10px}[lang="ar"] .vrow .vsplit>.vbtn{font-size:15px}.vsplit>.vbtn[disabled]{opacity:.4}
 .vsplit .pop{position:static}.vsplit .popm{inset-inline:0 auto;min-width:100%}.vsplit .pop>summary{width:44px;min-height:44px;padding-inline-end:4px;border-radius:999px}.vsplit .pop>summary::before{content:"";position:absolute;inset-inline-start:0;top:13px;bottom:13px;width:1px;background:currentColor;opacity:.22}.vsplit .pop .chev{width:18px;height:18px;margin:0;color:inherit}
@@ -801,7 +802,8 @@ dialog.reader #lbox{z-index:10}
 .vfile input{position:absolute;opacity:0;width:1px;height:1px}.vfile:focus-within,.vbtn:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .vno{margin-top:14px}.vask{margin:0 0 14px;font:300 17px/1.5 Outfit,Cairo,sans-serif}[lang="ar"] .vask{font:400 17px/1.7 Cairo,sans-serif}
 .vmsg{display:flex;align-items:center;gap:10px;margin:10px 0 0}.vmsg span:empty{display:none}.vmsg.bad{color:var(--down)}
-.vai{margin:10px 0 0}.vai a{color:inherit;text-decoration:underline}
+.vmsg:not(:has(i)):has(span:empty){margin:0} /* nothing to say: no space either */
+.privl{align-self:start;color:var(--sub)}#lkSheet .privl{display:none} /* in the looks' menu, Privacy is a row */
 .vspin{width:16px;height:16px;flex:none;border-radius:50%;border:2px solid var(--line);border-top-color:var(--accent);animation:spin .8s linear infinite}
 .vpanel{margin-top:16px;padding:18px;border:1px solid var(--line);border-radius:6px;background:var(--panel);animation:vin .42s cubic-bezier(.22,1,.36,1) both}
 @keyframes vin{from{opacity:0;transform:translateY(14px)}}
