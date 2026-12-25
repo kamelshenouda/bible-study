@@ -127,3 +127,12 @@ Kamel asked for the best phone layout on every page of the plan, saw three desig
 ## Back to the earlier phone design (Kamel, 24 Dec 2026, 23:06)
 
 "Take me back to the version before that message and let's take it again from here." The message was "I don't want anything in the mobile to look bulky please". The slim phone styles (#52) and the soft cards (#53) are off the page; their code is in those pull requests. Topics went off with them (#54) and came back at 23:16: "First bring topics back". From here the design changes one thing at a time, shown to Kamel before it goes live.
+
+## Today, from Kamel's sketch (25 Dec 2026)
+
+He wants one look only ("the 4 looks are confusing me") and is leaning to "By book" (D3), with Today redrawn from his own sketch. Built in D3; the other looks and the switch stay until he says this is the one.
+
+- Top: "Day 5 of 260", the short date ("Thu, 24 Dec"), then the five days of the plan's week: read is green with a tick, today is outlined with a dot, days to come are grey, missed days are dashed orange. Swipe for other weeks.
+- "On track!" (opens My plan), or how many days behind with "Catch up", which walks through the missed days in order. Dates never move.
+- Per Testament: its name above a slim card (book, Read, progress, "Chapters 15–17 of 50", "Mark all read"), then one row to tick per chapter. The bar counts chapters actually read; Read goes on at the first unread chapter ("Read 16–17").
+- "What stood out today?" on today only; other days keep "What stood out to me?".

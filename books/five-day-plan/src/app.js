@@ -689,7 +689,6 @@
       <div class="tread">${readBtn}</div>
       ${refl}`;
     const s = $("strip"), sel = s && s.querySelector(".sd.sel"), c = sel && sel.closest(".wkp") || sel;
-    if (!s) { hydratePhotos(); return; } // the "by book" look has no strip
     s.scrollLeft = keep;
     if (stripMove && c) { const r = c.getBoundingClientRect(), b = s.getBoundingClientRect(); s.scrollBy({ left: r.left + r.width / 2 - (b.left + b.width / 2), behavior: stripMove === "smooth" && !calm ? "smooth" : "auto" }); }
     if (s && s.offsetWidth) stripMove = ""; // drawn while hidden (before the plan arrives): still to be centred
