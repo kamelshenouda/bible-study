@@ -159,5 +159,20 @@ try {
     expect(!(await p.locator("[data-lkc]").count()), "one way only: no switch in the menu"); await p.click('.ks[data-l="n"] .chr'); await p.waitForTimeout(1200); expect(await front() === "n" && saved("owner").days[5].done, "with both read, the last card stays"); await p.context().close();
   }
   step("by book: the two cards side by side, in both languages");
+  // By book: the week's days as rings or squares. The day fills with each chapter read, then becomes a tick.
+  for (const lang of ["en", "ar"]) {
+    db.set("five-day-plan:owner", plan); const p = await open("owner", devices["iPhone 13"]); await p.waitForSelector("#lkBtn"); await p.waitForSelector("#today h2"); await pick(p, 3);
+    if (lang === "ar") { await p.click("#lkBtn"); await p.click('[data-lkl="ar"]'); if (await p.isVisible("#lkX")) await p.click("#lkX"); }
+    const D = '#today .sd[data-j="5"]', fill = () => p.evaluate(D => { const e = document.querySelector(D + " .dp"); return e ? parseInt(getComputedStyle(e).strokeDasharray) : 0; }, D); await p.click(D);
+    for (const way of [2, 1]) {
+      await p.click("#lkBtn"); await p.click(`[data-lkd="${way}"]`); expect(await p.isVisible(`.strip.d${way}`) && await fits(p), `days as ${way === 2 ? "squares" : "rings"} (${lang})`);
+      expect(await fill() === 0 && (await p.textContent(D + " .num")) === "6", "an unread day is empty and shows its number"); expect((await p.locator(D + " .num").boundingBox()).height > 10, "the number can be seen");
+      const n = await p.locator("#today .chn").count(); await p.click("#today .chn >> nth=0"); expect(Math.abs(await fill() - 100 / n) <= 1, `one chapter of ${n} fills its share`);
+      await p.click("#today .chn >> nth=0"); expect(await fill() === 0, "taking it back empties the day");
+    }
+    for (const l of ["o", "n"]) await p.evaluate(l => document.querySelector(`.ks[data-l="${l}"] .chr`).click(), l);
+    expect(await p.locator(D + ".on b > svg").count() === 1 && !(await p.locator(D + " .num").count()), "a read day is a tick"); expect(await p.evaluate(D => { const s = getComputedStyle(document.querySelector(D + " b > svg")); return s.fill === "none" && s.stroke !== "none"; }, D), "the tick is a line"); await p.reload(); await p.waitForSelector(".strip.d1"); await p.context().close();
+  }
+  step("by book: the days as rings and squares, in both languages");
   expect(!errors.length, "no page errors: " + errors.join("; ")); console.log("ALL OK");
 } catch (e) { console.error(e.message); process.exitCode = 1; } finally { await browser.close(); server.close(); }
