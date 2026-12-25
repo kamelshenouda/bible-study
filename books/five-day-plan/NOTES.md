@@ -136,8 +136,4 @@ He wants one look only ("the 4 looks are confusing me") and is leaning to "By bo
 - "On track!" (opens My plan), or how many days behind with "Catch up", which walks through the missed days in order. Dates never move.
 - Per Testament: its name above a slim card (book, Read, progress, "Chapters 15–17 of 50", "Mark all read"), then one row to tick per chapter. The bar counts chapters actually read; Read goes on at the first unread chapter ("Read 16–17").
 - "What stood out today?" on today only; other days keep "What stood out to me?".
-- 25 Dec, 9:50: he chose the chapters as checkboxes inside the coloured card. It took too much space for the reflection to show; a tighter version (two chapters per line, finished cards folded to one line) he did not like. So the card keeps its size, and he is trying two ways to place the pair, in the menu under "Cards" (By book only, kept on the device as `five-day-plan-cards`):
-  - 1 Side by side: swipe, or tap the card that peeks in.
-  - 2 Stacked: the other card peeks out from behind; tap to bring it forward.
-  - In both, the Old Testament is in front until it is read, then the New comes forward by itself.
-  - When he picks one, remove the other and the "Cards" row.
+- 25 Dec, 9:50: he chose the chapters as checkboxes inside the coloured card. It took too much space for the reflection to show; a tighter version (two chapters per line, finished cards folded to one line) he did not like. So the card keeps its size and the two cards sit **side by side**: he tried this against stacked cards on his phone and chose it at 10:33 ("Side by side wins"). Swipe, or tap the card that peeks in. The Old Testament is in front until it is read, then the New slides in by itself.
