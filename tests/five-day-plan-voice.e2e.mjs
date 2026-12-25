@@ -83,7 +83,7 @@ try {
     await z.reload(); await z.waitForSelector(CARD); await z.waitForTimeout(1500); expect(made("You write") === n0[1] && !(await z.$(".vpage")), "it doesn't start again by itself"); step("Cancel while my notes are made keeps my words and stops everything");
     await z.click(CARD + " " + MAKE); await z.waitForSelector(CARD + " .vwrite", { timeout: 20000 }); await z.click(NO); const STUDYB = CARD + " [data-a=vStudy]"; await z.waitForSelector(STUDYB); expect(await z.isVisible(CARD + " .prefl .vnote"), "my reflection stays"); await z.waitForTimeout(4000); const n1 = count();
     await z.reload(); await z.waitForSelector(STUDYB); await z.waitForTimeout(1500); expect(String(count()) === String(n1) && !(await z.$(".vwrite")), "the Study Notes don't start again by themselves"); slow = 0;
-    await z.click(STUDYB); await z.click("[data-a=vOpen]", { timeout: 20000 }); await z.waitForSelector(DONE); // after a reload the card is closed: this opens it
+    await z.click(STUDYB); await z.waitForSelector(CARD + " > .card > summary .vnew", { timeout: 20000 }); await z.click(CARD + " > .card > summary"); await z.click(CARD + " .pstudy.vnew > summary"); await z.waitForSelector(DONE); // after a reload the card is closed
     step("Cancel while the Study Notes are written keeps the reflection; I can ask for them later");
     heard = "So."; await z.click("#addRefl"); await record(z, 3300); await z.click(YES); await z.waitForFunction(() => document.querySelectorAll("#refl .rcard .study").length === 2 || document.querySelectorAll("#refl .rcard").length === 2 && !document.querySelector(".vpage,.vask"), null, { timeout: 20000 }); heard = ""; step("Yes goes on with the few words");
     expect(await noScroll(z), "no sideways scroll"); expect(!errors.length, "page errors: " + errors.join(" | ")); console.log("CANCEL E2E PASS");
@@ -135,13 +135,14 @@ try {
 
     // While it works: the parts being written, then the open reflection with the Study Notes being written, then a card that opens them.
     await z.context().close(); clean(); z = await open("guest"); n0 = count(); slow = 1500; await start(z); await z.waitForSelector(CARD + " .vpage"); expect((await z.$$(".vpage span")).length === 4, "the parts being written"); await shot(z, "8-making");
-    await z.waitForSelector(CARD + " .vwrite .vpage", { timeout: 20000 }); expect(await z.isVisible(CARD + " .prefl .vnote") && await z.isVisible(CARD + " .vtop"), "I can read my reflection meanwhile"); await shot(z, "8-writing");
-    const y0 = await z.$eval(CARD + " .prefl", e => e.getBoundingClientRect().top); await z.waitForSelector(".vready", { timeout: 20000 }); slow = 0; expect(Math.abs(await z.$eval(CARD + " .prefl", e => e.getBoundingClientRect().top) - y0) < 30, "my place doesn't jump"); await shot(z, "8-ready");
-    await z.click("[data-a=vOpen]"); expect(await z.isVisible(DONE) && !(await z.$(".vready")), "it opens them"); await once(z, n0, "once"); step("while it works: the page writes itself, my reflection to read, then the Study Notes card");
+    await z.waitForSelector(CARD + " .vwrite .vpage", { timeout: 20000 }); expect(await z.isVisible(CARD + " .prefl .vnote") && await z.isVisible(CARD + " .vtop"), "I can read my reflection meanwhile"); await z.waitForTimeout(400);
+    await z.evaluate(c => scrollBy(0, document.querySelector(c + " .prefl").getBoundingClientRect().top - 420), CARD); const y0 = await z.$eval(CARD + " .prefl", e => e.getBoundingClientRect().top); expect(!(await z.$(".pstudy")), "measured before the Study Notes are there"); await z.waitForSelector(".pstudy.vnew", { timeout: 20000 }); slow = 0; expect(Math.abs(await z.$eval(CARD + " .prefl", e => e.getBoundingClientRect().top) - y0) < 3, "my place doesn't jump"); await shot(z, "8-ready");
+    expect(/Ready|جاهزة/.test(await z.textContent(".pstudy.vnew > summary")) && !(await z.$("#refl .rcard > .vx > *")), "the section itself is highlighted, no box under the card"); await z.reload(); await z.waitForSelector(CARD + " .vnew"); await z.click(CARD + " > .card > summary"); await z.waitForSelector(".pstudy.vnew");
+    await z.click(".pstudy.vnew > summary"); expect(await z.isVisible(DONE) && !(await z.$(".vnew,.vtag")), "opening it takes the highlight away"); await once(z, n0, "once"); await z.reload(); await z.waitForSelector(CARD); expect(!(await z.$(".vnew")), "and it stays away"); step("while it works: the page writes itself, my reflection to read, then the Study Notes highlighted until I open them");
 
     // A note left without Study Notes (from before this) gets them by itself.
     const id = noteDay("guest")[1].sn, key = [...db.keys()].find(k => k.startsWith("five-day-plan-note:guest") && k.endsWith(id)), old = JSON.parse(db.get(key)); old.study = null; await z.context().close(); db.set(key, JSON.stringify(old));
-    z = await open("guest"); await z.waitForFunction(() => /Study Notes/.test((document.querySelector("#refl .ch .small") || {}).textContent), null, { timeout: 20000 }); expect(made("You turn") === n0[0] + 1 && made("You write") === n0[1] + 2, "only the missing part is made"); await z.context().close();
+    z = await open("guest"); await z.waitForFunction(() => /Study Notes/.test((document.querySelector("#refl .ch .small") || {}).textContent), null, { timeout: 20000 }); expect(made("You turn") === n0[0] + 1 && made("You write") === n0[1] + 2, "only the missing part is made"); for (let t = 0; t < 40 && ![...db.keys()].some(k => k.startsWith("five-day-plan-note:guest") && k.endsWith(noteDay("guest")[1].sn)); t++) await z.waitForTimeout(150); /* the day is synced a moment after the note */ await z.context().close();
     // The same, when the words were changed and making them again had failed: both parts are made.
     const k2 = [...db.keys()].find(k => k.startsWith("five-day-plan-note:guest") && k.endsWith(noteDay("guest")[1].sn)), o2 = JSON.parse(db.get(k2)), n2 = count(); o2.study = null; o2.src = "old"; db.set(k2, JSON.stringify(o2));
     z = await open("guest"); await z.waitForFunction(() => /Study Notes/.test((document.querySelector("#refl .ch .small") || {}).textContent), null, { timeout: 20000 }); expect(made("You turn") === n2[0] + 1 && made("You write") === n2[1] + 1, "both parts made again"); await z.context().close(); step("a reflection left without Study Notes gets them by itself");
@@ -175,12 +176,12 @@ try {
 
   const day = +first[0];
   { // every part opens and closes by itself, and stays that way when the page redraws
-    const pts = () => p.$$eval("#refl .pt", e => e.map(d => d.open)), open = c => p.$eval("#refl " + c, d => d.open);
+    const pts = () => p.$$eval("#refl .pstudy .pt", e => e.map(d => d.open)), open = c => p.$eval("#refl " + c, d => d.open);
     expect(await open(".prefl") && !(await open(".pstudy")) && !(await open(".vraw")), "my reflection open, the rest closed");
     await p.click("#refl .pstudy > summary"); expect(await p.isVisible("#refl .principle") && (await pts()).every(x => !x), "Study Notes open on the principle, points closed"); await shot(p, "2b-study");
-    await p.click("#refl .pt > summary"); expect((await pts()).filter(Boolean).length === 1, "one point opens by itself"); await p.click("#today .chr[data-part=o]"); await p.waitForTimeout(200);
+    await p.click("#refl .pstudy .pt > summary"); expect((await pts()).filter(Boolean).length === 1, "one point opens by itself"); await p.click("#today .chr[data-part=o]"); await p.waitForTimeout(200);
     expect(await open(".pstudy") && (await pts()).filter(Boolean).length === 1, "still open after a redraw"); await p.click("#today .chr[data-part=o]");
-    await p.click("#refl [data-all]"); expect((await pts()).every(Boolean), "all points open"); await shot(p, "2c-open"); await p.click("#refl [data-all]"); expect((await pts()).every(x => !x), "all points close");
+    await p.click("#refl .pstudy [data-all]"); expect((await pts()).every(Boolean), "all points open"); await shot(p, "2c-open"); await p.click("#refl .pstudy [data-all]"); expect((await pts()).every(x => !x), "all points close");
     await p.click("#refl .card > summary"); expect(!(await p.isVisible("#refl .prefl")) && await p.isVisible(CARD + " .ch b"), "the note closes to its title"); await shot(p, "2d-closed"); await p.click("#refl .card > summary"); step("note, My reflection, Study Notes and every point open and close, and stay so");
   }
   { // text size: bigger and smaller, on the box and the notes, remembered
@@ -223,7 +224,7 @@ try {
   await q.click("#journal .card > summary"); await q.waitForSelector("#journal .prefl .vnote"); expect(!(await q.evaluate(() => document.getElementById("reader").open)), "opening a note stays in the list"); await q.click("#journal .pstudy > summary"); expect(await q.isVisible("#journal .principle"), "Study Notes open in the list");
   await q.click('#jSz [data-sz="1"]'); expect(await noScroll(q), "journal: no sideways scroll"); await shot(q, "4b-journal-open"); await q.click('#jSz [data-sz="-1"]');
   await q.fill("#jq", ar ? "يعقوب" : "James"); await q.waitForTimeout(200); expect((await q.$$("#journal .ent")).length === 3, "search reaches the notes"); await q.fill("#jq", "");
-  await q.click("#journal .eh"); await q.waitForSelector("#reader .study"); const order = await q.$$eval("#reader .part", e => e.map(x => x.className.split(" ").pop())); expect(order.join() === "prefl,pstudy" && await q.$eval("#reader .prefl > .fb", e => e.lastElementChild.matches(".vraw:not([open])")), "reflection with the own words closed at its foot, then Study Notes: " + order);
+  await q.click("#journal .eh"); await q.waitForSelector("#reader .study"); const order = await q.$$eval("#reader .part", e => e.map(x => x.className.split(" ").pop())); expect(order.join() === "pstudy,prefl" && await q.$eval("#reader .prefl > .fb", e => e.lastElementChild.matches(".vraw:not([open])")), "reflection with the own words closed at its foot, after the Study Notes: " + order);
   { const was = await q.textContent("#reader .prefl"); await q.click("#reader [data-tr]"); await q.waitForFunction(w => document.querySelector("#reader .prefl").textContent !== w, was); await q.click("#reader [data-tr]"); expect((await q.textContent("#reader .prefl")) === was, "original back in the reader"); }
   await q.waitForTimeout(500); await q.screenshot({ path: path.join(shots, `${kind}-5-reader.png`) }); await q.click("#rX");
   { // Day 1 has only typed words: its translation is kept on this device
@@ -260,7 +261,8 @@ try {
     const z = await open("kamel"); await z.waitForSelector(CARD); for (let t = 0; t < 40 && !now().groups; t++) await z.waitForTimeout(250); await z.waitForTimeout(800); const n = now();
     expect(n.title === sortTitle && n.groups.length === 2 && JSON.stringify([n.saw, n.me]) === JSON.stringify([old.saw, old.me]) && sorts() === n0 + 1, "grouped once, words kept: " + n.title + " " + (sorts() - n0)); expect(!old.tr || n.tr.title !== old.tr.title || /1$/.test(n.tr.title), "the translation gets the new title");
     await z.click('#tabbar [data-v="journal"]'); const card = z.locator("#journal .rcard", { hasText: sortTitle }).first(); await card.waitFor(); await card.locator("summary").first().click(); await card.locator(".idea").first().waitFor(att);
-    const order = await card.locator(".vnote:not(.study) .idea").evaluateAll(e => e.map(x => [...x.children].map(c => c.className || c.tagName).join())); expect(order.join("|") === "UL,forme|UL,forme", "each idea is followed by its own part: " + order.join("|"));
+    const order = await card.locator(".vnote:not(.study) .idea").evaluateAll(e => e.map(x => [x.open, x.querySelectorAll("h5").length, x.querySelectorAll(".fb > .forme").length].join())); expect(order.join("|") === "false,1,1|false,1,1", "each idea is one closed line, with its own part inside: " + order.join("|"));
+    await card.locator(".idea > summary").first().click(); expect(await card.locator(".idea .forme").first().isVisible() && !(await card.locator(".idea .forme").nth(1).isVisible()), "a point opens by itself"); await card.locator(".prefl .vall").click(); expect(await card.locator(".idea .forme").nth(1).isVisible(), "all points open together");
     await z.reload(); await z.waitForSelector(CARD, att); await z.waitForTimeout(1500); expect(sorts() === n0 + 1, "only once"); await z.context().close(); sortTitle = ""; step("older reflections: similar points together with what they mean for me, and a clear title, once");
   }
 
