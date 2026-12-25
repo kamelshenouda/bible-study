@@ -792,6 +792,7 @@ dialog.reader #lbox{z-index:10}
 [lang="ar"] :is(.vrow .vbtn,.vfile){font-size:15px}.vrow .num{font-size:14px;font-variant-numeric:tabular-nums}
 .vrec svg{color:var(--down)}[data-theme="dark"] .vrec svg{color:#d6363c}
 .vfile input{position:absolute;opacity:0;width:1px;height:1px}.vfile:focus-within,.vbtn:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.vno{margin-top:14px}.vask{margin:0 0 14px;font:300 17px/1.5 Outfit,Cairo,sans-serif}[lang="ar"] .vask{font:400 17px/1.7 Cairo,sans-serif}
 .vmsg{display:flex;align-items:center;gap:10px;margin:10px 0 0}.vmsg span:empty{display:none}.vmsg.bad{color:var(--down)}
 .vai{margin:10px 0 0}.vai a{color:inherit;text-decoration:underline}
 .vspin{width:16px;height:16px;flex:none;border-radius:50%;border:2px solid var(--line);border-top-color:var(--accent);animation:spin .8s linear infinite}

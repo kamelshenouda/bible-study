@@ -61,7 +61,7 @@ node tools/check-quotes.mjs     # commentary headings and quotes match the books
 python3 tests/smoke.py          # needs: pip install playwright && playwright install chromium
 node --test tests/*.test.mjs                # reading plan logic + sync API (fakes for Google/Redis)
 PUBLIC_GOOGLE_CLIENT_ID=ours.apps.googleusercontent.com node tools/build.mjs five-day-plan && NODE_PATH=$(npm root -g) node tests/five-day-plan.e2e.mjs
-NODE_PATH=$(npm root -g) node tests/five-day-plan-voice.e2e.mjs desktop   # same build; also run with: mobile, background
+NODE_PATH=$(npm root -g) node tests/five-day-plan-voice.e2e.mjs desktop   # same build; also run with: mobile, background, cancel
 NODE_PATH=$(npm root -g) node tests/five-day-plan-looks.e2e.mjs             # same build: the three looks
 ```
 
