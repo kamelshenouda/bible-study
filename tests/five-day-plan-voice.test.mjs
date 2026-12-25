@@ -199,3 +199,12 @@ test("notes are made in the language I used, also when Arabic is full of English
   const r = await w.run(w.h, "POST", "kamel", { transcript: "ربنا بيجهز كل حاجة الأول وأنا لازم أصبر عليه" }); assert.deepEqual([r.status, r.body.lang, r.body.saw], [200, "ar", ["ربنا بيجهز كل حاجة"]]);
   assert.ok(w.asked.some(b => b.messages[0].content.includes("They spoke Arabic")), "the second try is told the language");
 });
+
+test("a cancelled job stops before its next step, and never starts again", async () => {
+  const job = "12".repeat(12); let w; const stop = () => w.run(w.h, "DELETE", "guest", null, { job });
+  w = world(b => { const c = b.messages[0].content; if (c.startsWith("You turn")) w.db.set([...w.db.keys()].find(k => k.endsWith(job)) + ":stop", "1"); return c.startsWith("You turn") ? { title: "t", saw: ["Peter slept"], me: [], chapters: ["ACT 12"] } : []; });
+  const make = () => w.run(w.h, "POST", "guest", { make: { transcript: "Peter slept", others: [] }, job }), a = (await make()).body.job;
+  assert.deepEqual([a.running, a.over, a.study], [false, true, undefined]); assert.equal(w.asked.filter(b => b.messages[0].content.startsWith("You write")).length, 0);
+  w = world(() => ({ title: "t", saw: ["x"], me: [] })); assert.equal((await stop()).status, 204); assert.equal((await make()).body.job.over, true); assert.equal(w.asked.length, 0, "cancelled before it arrived: nothing is spent");
+  assert.equal((await w.run(w.h, "DELETE", "guest", null, { job: "x" })).status, 400);
+});

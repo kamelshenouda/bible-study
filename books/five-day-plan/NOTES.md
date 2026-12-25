@@ -137,3 +137,11 @@ He wants one look only ("the 4 looks are confusing me") and is leaning to "By bo
 - Per Testament: its name above a slim card (book, Read, progress, "Chapters 15–17 of 50", "Mark all read"), then one row to tick per chapter. The bar counts chapters actually read; Read goes on at the first unread chapter ("Read 16–17").
 - "What stood out today?" on today only; other days keep "What stood out to me?".
 - 25 Dec, 9:50: he chose the chapters as checkboxes inside the coloured card. It took too much space for the reflection to show; a tighter version (two chapters per line, finished cards folded to one line) he did not like. So the card keeps its size and the two cards sit **side by side**: he tried this against stacked cards on his phone and chose it at 10:33 ("Side by side wins"). Swipe, or tap the card that peeks in. The Old Testament is in front until it is read, then the New slides in by itself.
+
+## Recordings made by mistake, and Cancel (25 Dec 2026)
+
+He tapped record by mistake, stopped at once, and notes were made from "So."
+
+- A recording under 3 seconds asks before anything is sent; one with fewer than 6 words asks before anything is saved or made: Yes, go on / Record again / Cancel (`SHORT`, `FEW` in voice.js). Typed words don't ask: "Make my notes" is already a choice.
+- Cancel shows while recording, while the words are written down, and while the notes are made. Before the words are written down the recording is thrown away (`vDropRec`). After that my words stay as a note to edit, remove or make notes from later, and a reflection already made stays without its Study Notes.
+- The server stops before its next step (`DELETE ?job=`), so no credit goes on it. A note cancelled before its Study Notes carries `stopped: true`, so no device starts them by itself.

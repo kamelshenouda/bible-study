@@ -14,6 +14,7 @@
 //     goes on when the page is gone. `have` ({saw, chapters}) asks for the Study Notes alone. Sending the same job again
 //     goes on where it stopped, or tells how far it is: {running, tries, note, study, err, why, over}. Kept for 3 days.
 //   POST {note}        → {id}                  (keeps what was made)
+//   DELETE ?job=…      → 204                  (cancelled: a {make} job stops before its next step)
 //   DELETE ?id=… or ?all=1 → 204
 // Open to everyone who signs in. The Google accounts in REFLECTION_EMAILS (comma separated) are Kamel's own: their
 // Study Notes speak to a "man of God" and they have no limits. The free AI credit ($5 every 30 days, about 125
@@ -43,12 +44,17 @@ export function makeHandler(fetchImpl = fetch, env = process.env, rand = () => r
       if (!who) return send(401, { error: "sign in required" });
       const q = req.query || Object.fromEntries(new URL(req.url || "/", "http://x").searchParams);
       const set = "five-day-plan-notes:" + who.sub, key = id => "five-day-plan-note:" + who.sub + ":" + id;
+      const jobKey = id => "five-day-plan-job:" + who.sub + ":" + id;
       if (req.method === "DELETE") {
         if (q.all === "1") {
           const ids = ((await redis(["SMEMBERS", set], fetchImpl)) || []).filter(i => ID_RE.test(i));
           if (ids.length) await redis(["DEL", ...ids.map(key)], fetchImpl);
           await redis(["DEL", set], fetchImpl);
           return send(204);
+        }
+        if (q.job !== undefined) {
+          if (!ID_RE.test(String(q.job))) return send(400, { error: "bad id" });
+          await redis(["SET", jobKey(q.job) + ":stop", "1", "EX", 3600], fetchImpl); return send(204);
         }
         if (!ID_RE.test(String(q.id || ""))) return send(400, { error: "bad id" });
         await redis(["DEL", key(q.id)], fetchImpl); await redis(["SREM", set, q.id], fetchImpl);
@@ -64,7 +70,6 @@ export function makeHandler(fetchImpl = fetch, env = process.env, rand = () => r
         if (await count([today.slice(0, 7), step].join(":"), 40) > PER_MONTH) throw Object.assign(new Error("monthly limit"), { status: 402 });
       };
 
-      const jobKey = id => "five-day-plan-job:" + who.sub + ":" + id;
       if (req.method === "GET" && q.job !== undefined) {
         const raw = ID_RE.test(String(q.job)) ? await redis(["GET", jobKey(q.job)], fetchImpl) : null;
         const rec = raw ? JSON.parse(raw) : null;
@@ -95,7 +100,7 @@ export function makeHandler(fetchImpl = fetch, env = process.env, rand = () => r
         if (old && (old.study || old.over || old.until > Date.now())) return send(200, { job: tell(old) });
         const rec = { make: true, sig, paid: [], bad: 0, tries: 0, ...old }, put = async p => { Object.assign(rec, p); await redis(["SET", k, JSON.stringify(rec), "EX", 3 * 86400], fetchImpl); };
         // Each step counts once towards someone's limit, however often it has to be tried.
-        const step = async (name, make) => { if (!rec.paid.includes(name)) { await spend(name); rec.paid.push(name); } for (let n = 0; ; n++) try { return await make(); } catch (e) { if (n || [402, 429].includes(e.status)) throw e; console.error("five-day-plan-voice", name, e.status || 500, e.message); } };
+        const step = async (name, make) => { if (await redis(["GET", k + ":stop"], fetchImpl)) throw Object.assign(new Error("cancelled"), { status: 409, stop: true }); if (!rec.paid.includes(name)) { await spend(name); rec.paid.push(name); } for (let n = 0; ; n++) try { return await make(); } catch (e) { if (n || [402, 429].includes(e.status)) throw e; console.error("five-day-plan-voice", name, e.status || 500, e.message); } };
         await put({ tries: rec.tries + 1, until: Date.now() + config.maxDuration * 1000 + 5000, err: 0, why: "" });
         try {
           const have = mk.have && typeof mk.have === "object" ? mk.have : null;
@@ -104,8 +109,8 @@ export function makeHandler(fetchImpl = fetch, env = process.env, rand = () => r
           await put({ study: await step("study", () => study({ transcript: mk.transcript, saw: from.saw, chapters: from.chapters, others: mk.others }, token, fetchImpl, owner)), until: 0 });
         } catch (e) {
           const err = e.status || 500, bad = rec.bad + ([402, 429].includes(err) ? 0 : 1);
-          console.error("five-day-plan-voice make", err, e.message);
-          await put({ until: 0, err, why: e.status ? e.message : "server error", bad, over: bad >= 6 });
+          if (!e.stop) console.error("five-day-plan-voice make", err, e.message);
+          await put({ until: 0, err, why: e.status ? e.message : "server error", bad, over: bad >= 6 || !!e.stop });
         }
         return send(200, { job: tell(rec) });
       }

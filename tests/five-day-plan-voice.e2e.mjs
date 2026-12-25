@@ -16,11 +16,11 @@ const STUDY = ar ? { title: "ربنا صاحي وبطرس نايم", principle: 
   : { title: "God is awake while Peter sleeps", principle: "As a man of God, I shall rest in peace because God is awake.", sections: [{ heading: "Peace does not wait for the door to open", ref: "ACT 12:6", observation: "Peter slept between two soldiers.", points: ["The chains were still on.", "God knew where he was."], balance: "Herod had already killed James.", apply: "I give Him my night." }], live: [{ word: "Rest", text: "Pray, then put the phone away." }], question: "What keeps me awake?", connect: { day: 1, text: "On Day 1 you saw God speak into the dark." } };
 const ANYONE = STUDY.principle.replace("As a man of God", "As a child of God").replace("كرجل لله", "عشان أنا من أولاد الله");
 const TOKENS = { kamel: "h." + Buffer.from('{"email":"kamel@example.com","given_name":"Kamel"}').toString("base64url") + ".s", guest: "h." + Buffer.from('{"email":"guest@example.com","given_name":"Guest"}').toString("base64url") + ".s" };
-const db = new Map(), sets = new Map(); let slow = 0, failShape = 0, failStudy = 0, asked = [], sortTitle = "";
+const db = new Map(), sets = new Map(); let slow = 0, failShape = 0, failStudy = 0, asked = [], sortTitle = "", heard = "", sent = 0;
 const fake = async (url, o = {}) => {
   if (url.includes("tokeninfo")) { const tk = decodeURIComponent(url.split("id_token=")[1]), who = Object.keys(TOKENS).find(k => TOKENS[k] === tk); return { ok: !!who, json: async () => ({ aud: process.env.PUBLIC_GOOGLE_CLIENT_ID, iss: "accounts.google.com", sub: who, email: who + "@example.com", email_verified: "true", exp: Date.now() / 1000 + 3600 }) }; }
   const b = JSON.parse(o.body);
-  if (url.includes("transcription")) return { ok: true, json: async () => ({ text: SAID, durationInSeconds: 3 }) };
+  if (url.includes("transcription")) { sent++; if (slow) await new Promise(r => setTimeout(r, slow)); } if (url.includes("transcription")) return { ok: true, json: async () => ({ text: heard || SAID, durationInSeconds: 3 }) };
   if (url.includes("ai-gateway")) {
     const c = b.messages[0].content; asked.push(b); await new Promise(r => setTimeout(r, slow || 150));
     if (c.startsWith("You turn") && failShape && failShape-- || c.startsWith("You write") && failStudy && failStudy--) { return { ok: false, status: 500, json: async () => ({}) }; }
@@ -62,7 +62,26 @@ const shot = async (p, n) => { await p.waitForTimeout(500); await p.screenshot({
 const noScroll = p => p.evaluate(() => document.documentElement.scrollWidth <= innerWidth);
 try {
   db.set("five-day-plan:kamel", plan()); db.set("five-day-plan:guest", plan());
-  if (kind === "background") { // the phone drops the connection, the page is closed, there is no internet: the notes still come by themselves
+  if (kind === "cancel") { // recordings made by mistake, and changing my mind at every step
+    const made = w => asked.filter(b => b.messages[0].content.startsWith(w)).length, count = () => [made("You turn"), made("You write")], YES = "[data-a=vYes]", AGAIN = "[data-a=vAgain]", NO = "[data-a=vCancel]", DONE = CARD + " .study .principle";
+    const words = () => (saved("guest").days[Object.keys(saved("guest").days).pop()] || {}).note || "", box = z => z.waitForSelector(MIC), record = async (z, ms) => { await z.click(MIC); await z.waitForSelector(STOP); await z.waitForTimeout(ms); await z.click(STOP); };
+    const z = await open("guest"), n0 = count(); await box(z); await z.waitForFunction(() => /guest/i.test(document.getElementById("acct").textContent));
+    await z.click(MIC); await z.waitForSelector(STOP); await z.waitForTimeout(600); await shot(z, "9-recording"); expect(!(await z.$("#vFile")), "nothing but Stop and Cancel while recording"); await z.click(NO); await box(z); await z.waitForTimeout(400);
+    expect(sent === 0 && !(await z.$(STOP)) && !(await z.$(YES)), "cancelled while recording: nothing is sent"); step("Cancel while recording drops it");
+    await record(z, 500); await z.waitForSelector(YES); await z.waitForTimeout(300); expect(sent === 0, "a very short recording is not sent before I say so"); await shot(z, "9-short"); await z.click(NO); await box(z); expect(sent === 0 && !(await z.$(YES)), "dropped");
+    await record(z, 500); await z.click(AGAIN); await z.waitForSelector(STOP); heard = "So."; await z.waitForTimeout(3300); await z.click(STOP); await z.waitForSelector(YES); expect(/“So\.”/.test(await z.textContent(".vask")) && sent === 1 && words() === "God spoke into the dark", "a few words: shown and asked, not saved yet"); await shot(z, "9-few");
+    await z.click(NO); await box(z); await z.waitForTimeout(400); expect(String(count()) === String(n0) && words() === "God spoke into the dark" && !(await z.$(CARD)), "nothing is made or kept from a mistake"); step("a very short recording, or a few words, asks first; Record again and Cancel");
+    heard = ""; slow = 1200; await record(z, 3300); await z.waitForSelector("#vx .vpage"); await z.click(NO); await box(z); await z.waitForTimeout(1800); expect(!(await z.$(CARD)) && words() === "God spoke into the dark", "cancelled while it is written down"); step("Cancel while my words are written down drops the recording");
+    slow = 3500; await z.click("#todayNote"); await z.keyboard.type(SAID); await z.click(MAKE); await z.waitForSelector(CARD + " .vpage"); await shot(z, "9-making"); await z.click(NO); await z.waitForSelector(CARD + " " + MAKE);
+    expect(words() === SAID && await z.isVisible(CARD + " [data-edit]") && await z.isVisible(CARD + " [data-rm]"), "my words stay, to edit or remove"); await shot(z, "9-cancelled"); await z.waitForTimeout(7500); expect(made("You write") === n0[1] && !noteDay("guest"), "the server stops too");
+    await z.reload(); await z.waitForSelector(CARD); await z.waitForTimeout(1500); expect(made("You write") === n0[1] && !(await z.$(".vpage")), "it doesn't start again by itself"); step("Cancel while my notes are made keeps my words and stops everything");
+    await z.click(CARD + " " + MAKE); await z.waitForSelector(CARD + " .vwrite", { timeout: 20000 }); await z.click(NO); const STUDYB = CARD + " [data-a=vStudy]"; await z.waitForSelector(STUDYB); expect(await z.isVisible(CARD + " .prefl .vnote"), "my reflection stays"); await z.waitForTimeout(4000); const n1 = count();
+    await z.reload(); await z.waitForSelector(STUDYB); await z.waitForTimeout(1500); expect(String(count()) === String(n1) && !(await z.$(".vwrite")), "the Study Notes don't start again by themselves"); slow = 0;
+    await z.click(STUDYB); await z.click("[data-a=vOpen]", { timeout: 20000 }); await z.waitForSelector(DONE); // after a reload the card is closed: this opens it
+    step("Cancel while the Study Notes are written keeps the reflection; I can ask for them later");
+    heard = "So."; await z.click("#addRefl"); await record(z, 3300); await z.click(YES); await z.waitForFunction(() => document.querySelectorAll("#refl .rcard .study").length === 2 || document.querySelectorAll("#refl .rcard").length === 2 && !document.querySelector(".vpage,.vask"), null, { timeout: 20000 }); heard = ""; step("Yes goes on with the few words");
+    expect(await noScroll(z), "no sideways scroll"); expect(!errors.length, "page errors: " + errors.join(" | ")); console.log("CANCEL E2E PASS");
+  } else if (kind === "background") { // the phone drops the connection, the page is closed, there is no internet: the notes still come by themselves
     const made = w => asked.filter(b => b.messages[0].content.startsWith(w)).length, DONE = CARD + " .study .principle", api = "**/api/five-day-plan-voice*";
     const clean = () => { db.set("five-day-plan:guest", plan()); const s = sets.get("five-day-plan-notes:guest"); if (s) s.clear(); for (const k of [...db.keys()]) if (k.startsWith("five-day-plan-use:")) db.delete(k); };
     const start = async z => { await z.waitForSelector(MIC); await z.click("#todayNote"); await z.keyboard.type(SAID); await z.click(MAKE); }, once = async (z, n0, m) => { await z.waitForSelector(DONE, { ...att, timeout: 40000 }); expect(!(await z.$(RETRY)) && made("You turn") === n0[0] + 1 && made("You write") === n0[1] + 1, m + ": " + [made("You turn") - n0[0], made("You write") - n0[1]]); await z.waitForTimeout(400); expect(!(await z.$("#refl :is(.vmsg,.vpage)")), "nothing left to do"); };
@@ -151,11 +170,11 @@ try {
     await p.click(`#refl .rcard[data-k="${day}.1"] [data-rm]`); await p.click(`#refl .rcard[data-k="${day}.1"] [data-rm]`); expect(await soon(async () => !saved("kamel").days[day].more && saved("kamel").days[day].sn && (await p.$$(CARD)).length === 1), "removed alone"); step("removing it (two taps) leaves the first");
   }
   await p.click(`#today .sd[data-j="${day - 1}"]`); await p.waitForFunction(d => +document.getElementById("refl").dataset.day === d, day - 1);
-  await p.click(MIC); await p.waitForSelector(STOP); await p.waitForTimeout(1200); await shot(p, "3-recording");
+  await p.click(MIC); await p.waitForSelector(STOP); await p.waitForTimeout(3300); await shot(p, "3-recording");
   await p.click(STOP); await p.waitForSelector(CARD + " .study", { ...att, timeout: 15000 });
   expect((await p.textContent(CARD + " .vraw")).includes(SAID.slice(0, 10)), "the words are kept"); step("spoken on another day: stopping starts everything by itself; the raw words are kept");
   await p.click(`#today .sd[data-j="${day - 2}"]`); await p.waitForFunction(d => +document.getElementById("refl").dataset.day === d, day - 2);
-  await p.click(MIC); await p.waitForSelector(STOP); await p.waitForTimeout(1200); await p.click(`#today .sd[data-j="${day}"]`);
+  await p.click(MIC); await p.waitForSelector(STOP); await p.waitForTimeout(3300); await p.click(`#today .sd[data-j="${day}"]`);
   await p.waitForFunction(() => !document.querySelector("[data-a=vStop]")); for (let k = 0; k < 40 && !(saved("kamel").days[day - 2] || {}).sn; k++) await p.waitForTimeout(150);
   expect(saved("kamel").days[day - 2].sn && +(await p.getAttribute("#refl", "data-day")) === day, "leaving the day finishes its recording for that day"); step("leaving the day while recording keeps the words with the right day");
 
