@@ -135,8 +135,8 @@ try {
 
     // While it works: the parts being written, then the open reflection with the Study Notes being written, then a card that opens them.
     await z.context().close(); clean(); z = await open("guest"); n0 = count(); slow = 1500; await start(z); await z.waitForSelector(CARD + " .vpage"); expect((await z.$$(".vpage span")).length === 4, "the parts being written"); await shot(z, "8-making");
-    await z.waitForSelector(CARD + " .vwrite .vpage", { timeout: 20000 }); expect(await z.isVisible(CARD + " .prefl .vnote") && await z.isVisible(CARD + " .vtop"), "I can read my reflection meanwhile"); await shot(z, "8-writing");
-    const y0 = await z.$eval(CARD + " .prefl", e => e.getBoundingClientRect().top); await z.waitForSelector(".pstudy.vnew", { timeout: 20000 }); slow = 0; expect(Math.abs(await z.$eval(CARD + " .prefl", e => e.getBoundingClientRect().top) - y0) < 50, "my place doesn't jump"); await shot(z, "8-ready");
+    await z.waitForSelector(CARD + " .vwrite .vpage", { timeout: 20000 }); expect(await z.isVisible(CARD + " .prefl .vnote") && await z.isVisible(CARD + " .vtop"), "I can read my reflection meanwhile"); await z.waitForTimeout(400);
+    await z.evaluate(c => scrollBy(0, document.querySelector(c + " .prefl").getBoundingClientRect().top - 420), CARD); const y0 = await z.$eval(CARD + " .prefl", e => e.getBoundingClientRect().top); expect(!(await z.$(".pstudy")), "measured before the Study Notes are there"); await z.waitForSelector(".pstudy.vnew", { timeout: 20000 }); slow = 0; expect(Math.abs(await z.$eval(CARD + " .prefl", e => e.getBoundingClientRect().top) - y0) < 3, "my place doesn't jump"); await shot(z, "8-ready");
     expect(/Ready|جاهزة/.test(await z.textContent(".pstudy.vnew > summary")) && !(await z.$("#refl .rcard > .vx > *")), "the section itself is highlighted, no box under the card"); await z.reload(); await z.waitForSelector(CARD + " .vnew"); await z.click(CARD + " > .card > summary"); await z.waitForSelector(".pstudy.vnew");
     await z.click(".pstudy.vnew > summary"); expect(await z.isVisible(DONE) && !(await z.$(".vnew,.vtag")), "opening it takes the highlight away"); await once(z, n0, "once"); await z.reload(); await z.waitForSelector(CARD); expect(!(await z.$(".vnew")), "and it stays away"); step("while it works: the page writes itself, my reflection to read, then the Study Notes highlighted until I open them");
 
@@ -176,12 +176,12 @@ try {
 
   const day = +first[0];
   { // every part opens and closes by itself, and stays that way when the page redraws
-    const pts = () => p.$$eval("#refl .pt", e => e.map(d => d.open)), open = c => p.$eval("#refl " + c, d => d.open);
+    const pts = () => p.$$eval("#refl .pstudy .pt", e => e.map(d => d.open)), open = c => p.$eval("#refl " + c, d => d.open);
     expect(await open(".prefl") && !(await open(".pstudy")) && !(await open(".vraw")), "my reflection open, the rest closed");
     await p.click("#refl .pstudy > summary"); expect(await p.isVisible("#refl .principle") && (await pts()).every(x => !x), "Study Notes open on the principle, points closed"); await shot(p, "2b-study");
-    await p.click("#refl .pt > summary"); expect((await pts()).filter(Boolean).length === 1, "one point opens by itself"); await p.click("#today .chr[data-part=o]"); await p.waitForTimeout(200);
+    await p.click("#refl .pstudy .pt > summary"); expect((await pts()).filter(Boolean).length === 1, "one point opens by itself"); await p.click("#today .chr[data-part=o]"); await p.waitForTimeout(200);
     expect(await open(".pstudy") && (await pts()).filter(Boolean).length === 1, "still open after a redraw"); await p.click("#today .chr[data-part=o]");
-    await p.click("#refl [data-all]"); expect((await pts()).every(Boolean), "all points open"); await shot(p, "2c-open"); await p.click("#refl [data-all]"); expect((await pts()).every(x => !x), "all points close");
+    await p.click("#refl .pstudy [data-all]"); expect((await pts()).every(Boolean), "all points open"); await shot(p, "2c-open"); await p.click("#refl .pstudy [data-all]"); expect((await pts()).every(x => !x), "all points close");
     await p.click("#refl .card > summary"); expect(!(await p.isVisible("#refl .prefl")) && await p.isVisible(CARD + " .ch b"), "the note closes to its title"); await shot(p, "2d-closed"); await p.click("#refl .card > summary"); step("note, My reflection, Study Notes and every point open and close, and stay so");
   }
   { // text size: bigger and smaller, on the box and the notes, remembered
@@ -261,7 +261,8 @@ try {
     const z = await open("kamel"); await z.waitForSelector(CARD); for (let t = 0; t < 40 && !now().groups; t++) await z.waitForTimeout(250); await z.waitForTimeout(800); const n = now();
     expect(n.title === sortTitle && n.groups.length === 2 && JSON.stringify([n.saw, n.me]) === JSON.stringify([old.saw, old.me]) && sorts() === n0 + 1, "grouped once, words kept: " + n.title + " " + (sorts() - n0)); expect(!old.tr || n.tr.title !== old.tr.title || /1$/.test(n.tr.title), "the translation gets the new title");
     await z.click('#tabbar [data-v="journal"]'); const card = z.locator("#journal .rcard", { hasText: sortTitle }).first(); await card.waitFor(); await card.locator("summary").first().click(); await card.locator(".idea").first().waitFor(att);
-    const order = await card.locator(".vnote:not(.study) .idea").evaluateAll(e => e.map(x => [...x.children].map(c => c.className || c.tagName).join())); expect(order.join("|") === "UL,forme|UL,forme", "each idea is followed by its own part: " + order.join("|"));
+    const order = await card.locator(".vnote:not(.study) .idea").evaluateAll(e => e.map(x => [x.open, x.querySelectorAll("h5").length, x.querySelectorAll(".fb > .forme").length].join())); expect(order.join("|") === "false,1,1|false,1,1", "each idea is one closed line, with its own part inside: " + order.join("|"));
+    await card.locator(".idea > summary").first().click(); expect(await card.locator(".idea .forme").first().isVisible() && !(await card.locator(".idea .forme").nth(1).isVisible()), "a point opens by itself"); await card.locator(".prefl .vall").click(); expect(await card.locator(".idea .forme").nth(1).isVisible(), "all points open together");
     await z.reload(); await z.waitForSelector(CARD, att); await z.waitForTimeout(1500); expect(sorts() === n0 + 1, "only once"); await z.context().close(); sortTitle = ""; step("older reflections: similar points together with what they mean for me, and a clear title, once");
   }
 
