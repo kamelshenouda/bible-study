@@ -2,15 +2,36 @@
 <html lang="en" dir="ltr" data-theme="dark">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Five-Day Bible Plan · Kamel Nabil</title>
 <meta name="description" content="A year of Bible reading, Sunday to Thursday: the Old Testament once and the New Testament up to four times. In English and simple Egyptian Arabic.">
+<!-- The Home Screen app. The pictures are drawn by tools/app-icons.mjs. -->
+<link rel="manifest" href="/five-day-plan/manifest.webmanifest">
+<link rel="icon" type="image/png" href="/five-day-plan/icon-192.png">
+<link rel="apple-touch-icon" href="/five-day-plan/icon-180.png">
+<meta name="apple-mobile-web-app-title" content="Five-Day">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#0a0a0b">
+<link rel="apple-touch-startup-image" media="(device-width: 375px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/five-day-plan/launch-375-3x.png">
+<link rel="apple-touch-startup-image" media="(device-width: 375px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/five-day-plan/launch-375-2x.png">
+<link rel="apple-touch-startup-image" media="(device-width: 390px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/five-day-plan/launch-390-3x.png">
+<link rel="apple-touch-startup-image" media="(device-width: 393px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/five-day-plan/launch-393-3x.png">
+<link rel="apple-touch-startup-image" media="(device-width: 402px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/five-day-plan/launch-402-3x.png">
+<link rel="apple-touch-startup-image" media="(device-width: 414px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/five-day-plan/launch-414-2x.png">
+<link rel="apple-touch-startup-image" media="(device-width: 414px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/five-day-plan/launch-414-3x.png">
+<link rel="apple-touch-startup-image" media="(device-width: 420px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/five-day-plan/launch-420-3x.png">
+<link rel="apple-touch-startup-image" media="(device-width: 428px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/five-day-plan/launch-428-3x.png">
+<link rel="apple-touch-startup-image" media="(device-width: 430px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/five-day-plan/launch-430-3x.png">
+<link rel="apple-touch-startup-image" media="(device-width: 440px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/five-day-plan/launch-440-3x.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=Montserrat:wght@400;600&family=Outfit:wght@300&family=Sora:wght@600;800&display=swap">
 <style>
 /*@css*/
 </style>
 </head>
 <body>
+<!-- The opening moment, only in the Home Screen app: it takes over from the launch picture, in the same place on the screen. -->
+<div class="openm" aria-hidden="true"><svg viewBox="0 0 1024 1024" width="250" height="250"><defs><linearGradient id="om" gradientUnits="userSpaceOnUse" x1="200" y1="430" x2="830" y2="800"><stop offset="0" stop-color="#7AF5E6"/><stop offset=".5" stop-color="#2EA8F5"/><stop offset="1" stop-color="#3D6CF2"/></linearGradient></defs><g transform="translate(-51.2 -192)scale(1.1)" fill="none" stroke-width="50" stroke-linecap="round" stroke-linejoin="round"><g stroke="url(#om)" opacity=".16"><path d="M512,800 C430,726 310,706 190,728 V500 C290,482 420,496 512,570"/><path d="M512,800 C594,726 714,706 834,728 V500 C734,482 604,496 512,570"/></g><g class="omd" stroke="url(#om)"><path pathLength="1" d="M512,800 C430,726 310,706 190,728 V500 C290,482 420,496 512,570"/><path pathLength="1" d="M512,800 C594,726 714,706 834,728 V500 C734,482 604,496 512,570"/></g><path d="M512,800 V570" stroke="#fff"/></g></svg></div>
+<script>document.documentElement.style.setProperty("--omy", (innerHeight < screen.height && innerWidth === screen.width ? (innerHeight - screen.height) / 2 : 0) + "px");</script>
 <div class="rib-wrap" aria-hidden="true"><div class="ribbon"><svg viewBox="0 0 800 520" preserveAspectRatio="xMaxYMid slice" style="position:absolute;inset:0;width:100%;height:100%"><defs><linearGradient id="rb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7AF5E6"/><stop offset=".5" stop-color="#2EA8F5"/><stop offset="1" stop-color="#3D6CF2"/></linearGradient><filter id="rbb"><feGaussianBlur stdDeviation="2"/></filter></defs><g filter="url(#rbb)" fill="none" stroke="url(#rb)" stroke-linecap="round"><path d="M560,-60 C380,160 820,300 600,600" stroke-width="34" opacity="0.92"/><path d="M586,-60 C410,166 798,292 640,600" stroke-width="32" opacity="0.86"/><path d="M612,-60 C440,172 776,284 680,600" stroke-width="30" opacity="0.80"/><path d="M638,-60 C470,178 754,276 720,600" stroke-width="28" opacity="0.74"/><path d="M664,-60 C500,184 732,268 760,600" stroke-width="26" opacity="0.68"/><path d="M690,-60 C530,190 710,260 800,600" stroke-width="24" opacity="0.62"/><path d="M716,-60 C560,196 688,252 840,600" stroke-width="22" opacity="0.56"/><path d="M742,-60 C590,202 666,244 880,600" stroke-width="20" opacity="0.50"/><path d="M768,-60 C620,208 644,236 920,600" stroke-width="18" opacity="0.44"/><path d="M794,-60 C650,214 622,228 960,600" stroke-width="16" opacity="0.38"/></g></svg></div></div>
 <div class="sky" id="sky" aria-hidden="true"><i></i><i></i><canvas id="motes"></canvas></div>
 <div class="wrap">
@@ -22,6 +43,7 @@
         <div id="lkBack" hidden></div>
         <div><span class="label" data-t="syncH"></span><p class="sub" id="sync" role="status"></p></div>
         <div id="signin"></div>
+        <div id="rmd" hidden></div>
         <button class="ghost" id="signout" type="button" data-t="signout" hidden></button>
         <div class="rz" id="rz"><span class="label" data-t="rzL"></span><button class="link reset" id="reset" type="button" data-t="reset"></button></div>
       </section></span>

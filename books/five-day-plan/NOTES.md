@@ -153,3 +153,15 @@ He tapped record by mistake, stopped at once, and notes were made from "So."
 - A recording under 3 seconds asks before anything is sent; one with fewer than 6 words asks before anything is saved or made: Yes, go on / Record again / Cancel (`SHORT`, `FEW` in voice.js). Written words ask too, when "Make my notes" is tapped with fewer than 6 words (Kamel, 25 Dec: "At least it has to be a sentence"): Yes, go on / Keep writing. It asks and doesn't block, because a true sentence can be shorter ("God is with me").
 - Cancel shows while recording, while the words are written down, and while the notes are made. Before the words are written down the recording is thrown away (`vDropRec`). After that my words stay as a note to edit, remove or make notes from later, and a reflection already made stays without its Study Notes.
 - The server stops before its next step (`DELETE ?job=`), so no credit goes on it. A note cancelled before its Study Notes carries `stopped: true`, so no device starts them by itself.
+
+## The Home Screen app (Kamel, 25 Dec 2026)
+
+He sent iPhone's Add to Home Screen sheet (a plain "F", a long name) and said "Let's make it world class". From pictures he chose I1, the open Bible, **without the cross**; the name **Five-Day** (N1; "الخمس أيام" when added from the Arabic page); and a daily reminder (R1).
+
+- Pictures: `app/`, drawn by `tools/app-icons.mjs` (`NODE_PATH=$(npm root -g) node tools/app-icons.mjs`). The launch pictures match iPhones by width and pixel ratio only, because iOS 27 misreads the height (WebKit bug 326500). The same drawing, `.openm` in page.html, then draws itself in under a second. Only in the installed app; never with reduced motion.
+- No internet: `app/sw.js` keeps the last page and fonts. The newest page wins; the saved one is used only when the network fails or takes over 3 seconds. Nothing under `/api` is ever kept.
+- A new Home Screen app gets a copy of Safari's cookies, not its storage. The sign-in is a cookie already; language, colours, look and text size are now also in one (`fdp-prefs`).
+- Reminder (`src/homeapp.js`, `api/five-day-plan-push.js`, `api/five-day-plan-remind.js`, `api/_push.js`): in the menu, for signed-in readers with a plan. On iPhone only the installed app can have it. It names what is left to read, says nothing when the day is read, and on Friday and Saturday speaks only when a day was missed. Vercel Schedules (`vercel.json`) runs every 15 minutes and on the Hobby plan can start 15 minutes late, so the page says "around". The site's key pair is made once and kept in Redis (`five-day-plan-push-key`): never delete it, or every reminder stops.
+- Tapping a reminder only brings an open app forward, never reloads it, so a recording goes on.
+- Not tested on a real iPhone yet: recording while in another app (one report says the installed app loses the microphone, although Safari keeps it), Google's sign-in window, and the reminder itself.
+- Test: `node tests/five-day-plan-app.e2e.mjs`, same build as the other browser tests.
