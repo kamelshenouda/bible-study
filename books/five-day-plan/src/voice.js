@@ -158,7 +158,7 @@
     return `<div class="rcard" data-k="${k}" data-at="${at}">${fold(id, open, "card", head, open ? cardBody(k, at) : "", n ? (n.lang === "ar" ? "rtl" : "ltr") : dirOf(title))}${n || plain ? copyBtn(k, "cpy") : ""}${at === "t" && GOOGLE_CLIENT_ID ? `<div class="vx" data-i="${k}">${voiceBar(k, true)}</div>` : ""}</div>`;
   }
   const readHtml = i => refs(i).map((k, _, a) => { const n = nOf(k); vSeen(k); // the reader shows the Study Notes open
-    return `<section class="rone">${n || noteNow(k).trim() ? copyBtn(k, "cpy") : ""}${n && n.title ? `<h3 class="rtt" dir="${dirOf(n.title)}">${esc(n.title)}</h3>` : ""}${partsHtml(k, "r" + k, true)}${a.length > 1 ? `<div class="ctools"><button type="button" class="ghost" data-edit="${k}">${esc(vt().edit)}</button></div>` : ""}</section>`; }).join("");
+    return `<section class="rone card lit">${n || noteNow(k).trim() ? copyBtn(k, "cpy") : ""}${n && n.title ? `<h3 class="rtt" dir="${dirOf(n.title)}">${esc(n.title)}</h3>` : ""}${partsHtml(k, "r" + k, true)}${a.length > 1 ? `<div class="ctools"><button type="button" class="ghost" data-edit="${k}">${esc(vt().edit)}</button></div>` : ""}</section>`; }).join("");
   const listHtml = i => refs(i).map(k => cardHtml(k, "j")).join("");
   document.addEventListener("click", e => {
     const s = e.target.closest("[data-fold] > summary"); if (s) { const d = s.parentNode, b = d.querySelector(".fb"); folds.set(d.dataset.fold, !d.open); d.classList.toggle("op", !d.open); if (!d.open && /^[tj]\d+\|study$/.test(d.dataset.fold)) vSeen(parseInt(d.dataset.fold.slice(1)));
