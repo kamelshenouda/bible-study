@@ -5,11 +5,20 @@
   "installCommand": "",
   "framework": null,
   "functions": {
+    "api/five-day-plan-remind.js": {
+      "experimentalTriggers": [{ "type": "schedule/v1beta" }]
+    },
     "api/five-day-plan-voice.js": {
       "includeFiles": "shared/bible/ar_svd.json"
     },
     "api/voice-trial.js": {
       "includeFiles": "shared/bible/ar_svd.json"
+    }
+  },
+  "schedules": {
+    "five-day-plan-remind": {
+      "schedule": "*/15 * * * *",
+      "function": "api/five-day-plan-remind"
     }
   },
   "redirects": [

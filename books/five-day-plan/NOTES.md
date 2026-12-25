@@ -166,3 +166,15 @@ Kamel's four asks: smaller titles (15px in the looks, 16px in Arabic); topics th
 `vnSave` drops a save when the reflection was removed while it was on its way (topics or a translation made after the notes could bring it back).
 
 **Points that open, and two inner cards** (Kamel, 25 Dec 2026, 19:41: "it looks a very long wall. We need to make them like the study notes, expandable points"). Each idea is one closed line, its first words up to where the sentence pauses (`leadOf` in `voice.js`: his own words, never a made-up title). Opened, the same line goes on with the rest of the sentence, then the verse, the other points of that idea and its "For me". A single idea starts open, and so do all while searching the Journal. Print and export stay in full. Study Notes and Reflections are cards inside the reflection's card (`.card .part`); the Kingdom Principle keeps only its side line there, so there is no third box.
+
+## The Home Screen app (Kamel, 25 Dec 2026)
+
+He sent iPhone's Add to Home Screen sheet (a plain "F", a long name) and said "Let's make it world class". From pictures he chose I1, the open Bible, **without the cross**; the name **Five-Day** (N1; "الخمس أيام" when added from the Arabic page); and a daily reminder (R1).
+
+- Pictures: `app/`, drawn by `tools/app-icons.mjs` (`NODE_PATH=$(npm root -g) node tools/app-icons.mjs`). The launch pictures match iPhones by width and pixel ratio only, because iOS 27 misreads the height (WebKit bug 326500). The same drawing, `.openm` in page.html, then draws itself in under a second. Only in the installed app; never with reduced motion.
+- No internet: `app/sw.js` keeps the last page and fonts. The newest page wins; the saved one is used only when the network fails or takes over 3 seconds. Nothing under `/api` is ever kept.
+- A new Home Screen app gets a copy of Safari's cookies, not its storage. The sign-in is a cookie already; language, colours, look and text size are now also in one (`fdp-prefs`).
+- Reminder (`src/homeapp.js`, `api/five-day-plan-push.js`, `api/five-day-plan-remind.js`, `api/_push.js`): in the menu, for signed-in readers with a plan. On iPhone only the installed app can have it. It names what is left to read, says nothing when the day is read, and on Friday and Saturday speaks only when a day was missed. Vercel Schedules (`vercel.json`) runs every 15 minutes and on the Hobby plan can start 15 minutes late, so the page says "around". The site's key pair is made once and kept in Redis (`five-day-plan-push-key`): never delete it, or every reminder stops.
+- Tapping a reminder only brings an open app forward, never reloads it, so a recording goes on.
+- Not tested on a real iPhone yet: recording while in another app (one report says the installed app loses the microphone, although Safari keeps it), Google's sign-in window, and the reminder itself.
+- Test: `node tests/five-day-plan-app.e2e.mjs`, same build as the other browser tests.

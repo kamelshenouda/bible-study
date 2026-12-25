@@ -155,7 +155,7 @@ dialog#gate .sub{margin:8px 0 18px}
 [lang="ar"] .tabbar button{font-family:Cairo,sans-serif;font-weight:700;font-size:15px}
 .tabbar button[aria-current="page"]{background:var(--now);color:var(--accent)}
 .tabbar button:focus-visible,.choice:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-@media (max-width:640px){.tabbar{position:fixed;top:auto;bottom:12px;left:16px;right:16px;margin:0}.wrap{padding-bottom:96px}}
+@media (max-width:640px){.tabbar{position:fixed;top:auto;bottom:max(12px,env(safe-area-inset-bottom));left:16px;right:16px;margin:0}.wrap{padding-bottom:96px}}
 .panel.settings.setup{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;column-gap:40px;gap:16px;align-items:end;justify-items:start;margin:8px 0 28px}
 .setup .setup-h,.setup .note,.setup #begin{grid-column:1/-1}.setup #begin{justify-self:start}
 @media (max-width:640px){.panel.settings.setup{grid-template-columns:1fr}}
@@ -174,7 +174,7 @@ dialog#gate .sub{margin:8px 0 18px}
 /* motion: celebrates progress, calm otherwise */
 .ring circle[stroke^="url"]{transition:stroke-dashoffset 1s cubic-bezier(.22,1,.36,1)}
 .spark{position:fixed;width:8px;height:8px;border-radius:2px;pointer-events:none;z-index:50}
-.toast{position:fixed;left:50%;top:18px;z-index:60;transform:translate(-50%,-140%);opacity:0;padding:12px 20px;border-radius:999px;background:var(--btn);color:var(--btn-ink);font:600 14px/1.3 Montserrat,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.25);transition:transform .45s cubic-bezier(.22,1,.36,1),opacity .3s;max-width:calc(100vw - 32px);text-align:center}
+.toast{position:fixed;left:50%;top:max(18px,env(safe-area-inset-top));z-index:60;transform:translate(-50%,-140%);opacity:0;padding:12px 20px;border-radius:999px;background:var(--btn);color:var(--btn-ink);font:600 14px/1.3 Montserrat,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.25);transition:transform .45s cubic-bezier(.22,1,.36,1),opacity .3s;max-width:calc(100vw - 32px);text-align:center}
 [lang="ar"] .toast{font-family:Cairo,sans-serif;font-weight:700;font-size:15px}
 .toast.show{transform:translate(-50%,0);opacity:1}
 .tabbar button{position:relative;z-index:1}.tabbar button[aria-current="page"]{background:transparent}
@@ -881,3 +881,15 @@ dialog.reader #lbox{z-index:10}
 @keyframes thrise{from{opacity:0;transform:translateY(10px)}}@media (prefers-reduced-motion:reduce){.thr li{animation:none}}
 .tags{margin-top:0;padding-block:16px;border-top:1px solid var(--line)}.tags [data-tg]{color:var(--accent)}.tags .tge{margin-inline-start:auto;font-size:13px}.tags.on [data-tgx]{color:var(--ink)}
 .tgi{flex:1 1 100%;min-height:44px;margin:4px 0;padding:0;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;color:var(--ink);font:300 16px Outfit,sans-serif;outline:none}[lang="ar"] .tgi{font-size:16px}.tgi:focus{border-color:var(--accent)}.tgs{flex:1 1 100%;margin-top:8px}.tgs .own{color:var(--accent)}
+
+/* ---------- the Home Screen app: the opening moment and the reminder ---------- */
+.openm{display:none}
+@media (display-mode:standalone){.openm{position:fixed;inset:0;z-index:200;display:grid;place-items:center;pointer-events:none;background:linear-gradient(180deg,#0a0a0b,#0b1222 50%,#10234a);animation:omout .3s ease .7s forwards}}
+.openm svg{transform:translateY(var(--omy,0px))}.omd path{stroke-dasharray:1 2;stroke-dashoffset:1;animation:omdraw .6s cubic-bezier(.3,.6,.3,1) .05s forwards}
+@keyframes omdraw{to{stroke-dashoffset:0}}@keyframes omout{to{opacity:0;visibility:hidden}}
+@media (prefers-reduced-motion:reduce){.openm{display:none}} /* every animation is off then, so it would never leave */
+.rmd{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px;border-top:1px solid var(--line);color:var(--ink)}.rmd .rc{display:flex;align-items:center;gap:8px}
+.rmd input{min-height:44px;padding:0 12px;border:0;border-radius:8px;background:var(--field);color:var(--ink);font:600 16px Sora,sans-serif;color-scheme:dark}[data-theme="light"] .rmd input{color-scheme:light}
+.rmd button{white-space:nowrap;min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:999px;background:none;color:var(--ink);font:600 13px Montserrat,sans-serif;cursor:pointer}[lang="ar"] .rmd button{font-family:Cairo,sans-serif;font-size:15px}.rmd button.go{background:var(--btn);color:var(--btn-ink);border-color:transparent}.rmd :disabled{opacity:.5}
+#acctPop .rmd{flex-wrap:wrap;padding:8px 0}
+.rmdn{margin:0 0 12px;color:var(--sub);font-size:14px}

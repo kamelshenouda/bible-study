@@ -1,0 +1,17 @@
+{
+  "id": "/five-day-plan/",
+  "name": "Five-Day Bible Plan",
+  "short_name": "Five-Day",
+  "description": "A year of Bible reading, Sunday to Thursday.",
+  "start_url": "/five-day-plan/",
+  "scope": "/five-day-plan/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0a0a0b",
+  "theme_color": "#0a0a0b",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icon-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
