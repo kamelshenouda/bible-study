@@ -97,11 +97,25 @@
   // some English words in it is still right to left. Text without letters follows the page.
   const dirOf = s => { const n = r => (String(s).match(r) || []).length, a = n(/[\u0600-\u06ff]/g), e = n(/[a-z]/gi); return a || e ? (a * 2 >= e ? "rtl" : "ltr") : lang === "ar" ? "rtl" : "ltr"; };
   const vDir = l => `lang="${l}" dir="${l === "ar" ? "rtl" : "ltr"}"`;
-  function reflHtml(n, print, bare) {
+  // A point's short line: my own first words, up to where the sentence pauses, never new ones. The rest of the sentence shows when it opens.
+  function leadOf(s) {
+    for (const m of s.matchAll(/[,،;؛:.!?؟](?=\s|$)/g)) { const a = s.slice(0, m.index); if (a.length > 60) break; if (a.length >= 14 && a.split(/\s+/).length > 2) return /[^\s\p{P}]/u.test(s.slice(m.index)) ? [a, s.slice(m.index)] : [s, ""]; }
+    if (s.length <= 60) return [s, ""];
+    const at = s.lastIndexOf(" ", 50); return at > 0 ? [s.slice(0, at), s.slice(at), "cut"] : [s, ""];
+  }
+  function reflHtml(n, print, bare, fid) {
     const ar = n.lang === "ar", L = NL[n.lang], ul = (at, items, vs) => at.length ? `<ul>${at.map(k => `<li>${esc(items[k])}${vs && vs[k] ? verseHtml(vs[k], ar, print) : ""}</li>`).join("")}</ul>` : "";
     // Each idea with what it means for me right under it. Without groups (nothing said about me, or not sorted yet): two lists.
     const mine = at => at.length ? `<div class="forme"><h4 class="me">${esc(L.me)}</h4>${ul(at, n.me)}</div>` : "", all = l => l.map((_, k) => k);
-    const ideas = n.groups ? n.groups.map(g => `<div class="idea">${ul(g.saw, n.saw, n.verses)}${mine(g.me)}</div>`).join("") : ul(all(n.saw), n.saw, n.verses) + mine(all(n.me));
+    // On the page every idea is one short line that opens, like the points of the Study Notes (Kamel, 25 Dec 2026).
+    const list = n.groups || [...n.saw.map((_, k) => ({ saw: [k], me: [] })), ...(n.me.length ? [{ saw: [], me: all(n.me) }] : [])], opened = list.length === 1 || /^j/.test(fid) && !!jq.trim();
+    const point = (g, c) => {
+      const own = !g.saw.length, k = own ? g.me[0] : g.saw[0], [a, rest, cut] = leadOf((own ? n.me : n.saw)[k]);
+      const head = `<h5${cut ? ` class="cut"` : ""}>${own ? `<span class="pme">${esc(L.me)}</span>` : ""}${esc(a)}${rest ? `<span class="more">${esc(rest)}</span>` : ""}</h5>`;
+      const body = own ? ul(g.me.slice(1), n.me) : (n.verses[k] ? verseHtml(n.verses[k], ar) : "") + ul(g.saw.slice(1), n.saw, n.verses) + mine(g.me);
+      return rest || body ? fold(`${fid}|i${c}`, opened, "pt idea", head, body) : `<div class="pt idea one">${head}</div>`;
+    };
+    const ideas = !print ? (list.length > 1 ? `<button type="button" class="link vall" data-all="${esc(fid)}" ${vDir(lang)}>${esc(vt().openAll)}</button>` : "") + list.filter(g => g.saw.length + g.me.length).map(point).join("") : n.groups ? n.groups.map(g => `<div class="idea">${ul(g.saw, n.saw, n.verses)}${mine(g.me)}</div>`).join("") : ul(all(n.saw), n.saw, n.verses) + mine(all(n.me));
     return `<div class="vnote" ${vDir(n.lang)}>${n.title && !bare ? `<h3>${esc(n.title)}</h3>` : ""}${n.saw.length ? `<h4>${esc(n.passage ? L.sawIn + " " + n.passage : L.saw)}</h4>` : ""}${ideas}</div>`;
   }
   function studyHtml(s, print, fid) {
@@ -120,7 +134,7 @@
   const folds = new Map(), CHEV = '<svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
   const fold = (id, open, cls, head, body, dir) => `<details class="fold ${cls}" data-fold="${esc(id)}"${(folds.has(id) ? folds.get(id) : open) ? " open" : ""}><summary${dir ? ` dir="${dir}"` : ""}>${head}${CHEV}</summary><div class="fb">${body}</div></details>`;
   const rawHtml = k => { const s = vnOf(k) ? noteOf(k) : noteNow(k); return `<div class="rtext md" dir="${dirOf(s)}">${F.mdToHtml(s)}</div>`; };
-  const reflPart = n => `${reflHtml(n, false, true)}${n.checked ? "" : `<p class="small vfoot">${esc(vt().unchecked)}</p>`}`;
+  const reflPart = (n, fid) => `${reflHtml(n, false, true, fid + "|refl")}${n.checked ? "" : `<p class="small vfoot">${esc(vt().unchecked)}</p>`}`;
   const studyPart = (n, fid) => `${studyHtml(n.study, false, fid + "|study")}<p class="small vfoot">${esc(vt().foot + (n.study.checked ? "" : " " + vt().unchecked))}</p>`;
   // The words as they were said or typed: one closed line at the foot of the reflection made from them (Kamel, 24 Dec 2026).
   const ownWords = (k, fid) => noteOf(k).trim() ? fold(fid + "|raw", false, "vraw", `<span class="label">${esc(vt().raw)}</span>`, rawHtml(k)) : "";
@@ -128,7 +142,7 @@
   function partsHtml(k, fid, studyOpen) {
     const n = nOf(k), x = vt(), raw = noteOf(k).trim(), fresh = !studyOpen && vIsNew(k), lab = h => `<span class="label">${esc(h)}</span>`; if (!n) return raw ? trBar(k) + rawHtml(k) : "";
     return trBar(k) + (n.study ? fold(fid + "|study", !!studyOpen, "part pstudy" + (fresh ? " vnew" : ""), lab(x.notes) + (fresh ? `<span class="vtag">${esc(x.nNew)}</span>` : ""), studyPart(n, fid)) : "")
-      + fold(fid + "|refl", true, "part prefl", lab(x.refl), reflPart(n) + ownWords(k, fid)) + tagBar(k);
+      + fold(fid + "|refl", true, "part prefl", lab(x.refl), reflPart(n, fid) + ownWords(k, fid)) + tagBar(k);
   }
   // A finished reflection as a closed note: its title, then everything inside. `at` says where it is shown: t (Today) or j (Journal).
   // Its inside is drawn only when it opens, so a long Journal stays quick.
@@ -144,7 +158,7 @@
   document.addEventListener("click", e => {
     const s = e.target.closest("[data-fold] > summary"); if (s) { const d = s.parentNode, b = d.querySelector(".fb"); folds.set(d.dataset.fold, !d.open); if (!d.open && /^[tj]\d+\|study$/.test(d.dataset.fold)) vSeen(parseInt(d.dataset.fold.slice(1)));
       if (!d.open && d.classList.contains("card") && !b.firstChild) { const c = d.parentNode; b.innerHTML = cardBody(+c.dataset.k, c.dataset.at); } return; }
-    const all = e.target.closest("[data-all]"); if (all) { const ps = [...all.closest(".study").querySelectorAll(".pt")], open = ps.some(d => !d.open); ps.forEach(d => { d.open = open; folds.set(d.dataset.fold, open); }); all.textContent = open ? vt().closeAll : vt().openAll; }
+    const all = e.target.closest("[data-all]"); if (all) { const ps = [...all.closest(".vnote").querySelectorAll("details.pt")], open = ps.some(d => !d.open); ps.forEach(d => { d.open = open; folds.set(d.dataset.fold, open); }); all.textContent = open ? vt().closeAll : vt().openAll; }
   });
   // ---------- the same reflection in the other language ----------
   // Every line of a note, with how to put its translation back. Bible verses are not translated: each language shows its own.
@@ -554,7 +568,7 @@
         if (rec.study) { const n = vnOf(i); if (!n) return drop(); if (!await vnSave(i, { ...n, study: rec.study, tr: null, making: "", stopped: false }, gen, mine)) return; pendSet(i);
           if (!folds.get("t" + i + "|study")) { vNew.add(i); vNewSave(); }
           const top = () => { const e = document.querySelector(`#refl .rcard[data-k="${i}"] .prefl`); return e ? e.getBoundingClientRect().top : null; }, y = top(); job(i); vnShow(i);
-          const y2 = top(); if (y !== null && y2 !== null && y < 0) scrollBy({ top: y2 - y, behavior: "instant" }); return; } // the line above it went: the words I'm reading stay where they are
+          const y2 = top(); if (y !== null && y2 !== null && y < innerHeight) scrollBy({ top: y2 - y, behavior: "instant" }); return; } // the line above it went: the words I'm reading stay where they are
       } catch (e) { return failed(e.say, e.status); } // made but not saved yet: the server still has it
       if (rec.over) { pendSet(i); return job(i, { err: p.study || p.noted ? "eStudy" : "eNet", study: !!(p.study || p.noted) }); }
       if (!rec.running) { pendSet(i, { seen: rec.tries }); return failed(rec.err === 402 ? "ePay" : rec.why === "daily limit" ? "eLimit" : ""); }

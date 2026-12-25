@@ -842,6 +842,10 @@ dialog.reader #lbox{z-index:10}
 .ch .small{display:block;margin-top:2px}.card[open]>summary .pl{-webkit-line-clamp:1;color:var(--muted)}
 .part{border-top:1px solid var(--line)}.part>summary{min-height:52px}.trefl .part .label,.part .label{margin:0}.part>.fb{padding-bottom:18px}
 .vnote .pt{border-top:1px solid var(--line)}.vnote .pt>summary{padding:10px 0}.vnote .pt h5{margin:0}.vnote .pt>.fb{padding-bottom:16px}
+/* inside a reflection's card, Study Notes and Reflections are cards of their own (Kamel, 25 Dec 2026) */
+.card .part{border:1px solid var(--line);border-radius:6px;background:var(--panel);margin:0 0 10px;padding:0 14px}.card .part.vnew{border-color:transparent;margin:0 0 10px;padding:0 14px}.card .part>.fb{padding-bottom:6px}
+.card .part .vfoot{padding-bottom:10px}.card .principle{border-width:0;border-inline-start:2px solid var(--accent);border-radius:0;padding:0;padding-inline-start:14px}.card .part .vnote>h4:first-child{margin-top:2px}.card .vraw{margin-top:0}.card>.fb>.tags{border-top:0;padding-top:6px}
+@media (max-width:520px){.card>.fb{padding:0 11px 14px}.card>.fb>:not(.part){margin-inline:5px}}
 .vall.link{display:block;min-height:44px;padding:0;margin-top:8px}
 .ctools{display:flex;gap:10px;padding-top:14px;border-top:1px solid var(--line)}.ctools .ghost,.radd{min-height:44px}
 .radd{margin-top:14px;letter-spacing:0;text-transform:none;font-size:14px}[lang="ar"] .radd{font-size:15px}
@@ -851,7 +855,7 @@ dialog.reader #lbox{z-index:10}
 .trbar .ghost svg{margin-inline-end:8px;vertical-align:-3px}.trbar .bad{color:var(--down)}
 
 /* one idea: what I saw, then what it means for me, joined by a line at its side */
-.vnote .idea+.idea{margin-top:18px;padding-top:12px;border-top:1px solid var(--line)}.vnote .forme{margin-top:12px;border-inline-start:2px solid var(--accent);padding-inline-start:14px}.vnote .forme h4.me{margin:0!important}
+.vnote .idea>summary{align-items:flex-start}.vnote .idea>summary .chev{margin-top:2px}.vnote .idea.one{padding:12px 0}.vnote .idea>.fb:empty{display:none}.vnote .more{font:300 calc(17px*var(--rs,1))/1.6 Outfit,sans-serif}.vnote[lang="ar"] .more{font:400 calc(18px*var(--rs,1))/1.8 Cairo,sans-serif}.idea:not([open])>summary .more{display:none}.idea:not([open])>summary .cut::after{content:"…"}.pme{display:block;font:600 calc(13px*var(--rs,1))/1.5 Montserrat,sans-serif;color:var(--accent)}[lang="ar"] .pme{font:700 calc(15px*var(--rs,1))/1.6 Cairo,sans-serif}.vnote .forme{margin-top:12px;border-inline-start:2px solid var(--accent);padding-inline-start:14px}.vnote .forme h4.me{margin:0!important}
 /* my own words: a section like the others, at the foot of the reflections */
 .fold.vraw{margin-top:16px;border-top:1px solid var(--line)}.vraw>summary{min-height:52px}.vraw>.fb{padding-bottom:18px}.prefl>.fb:has(>.vraw){padding-bottom:0}
 /* A text's own direction also decides the side it starts from. Without this, Safari pins what sits inside a list item to the list's side. */
