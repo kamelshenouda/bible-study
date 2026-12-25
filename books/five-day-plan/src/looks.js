@@ -107,15 +107,16 @@
   const chunks = chs => chs.reduce((a, [b, c]) => { const z = a[a.length - 1]; if (z && z.b === b) z.to = c; else a.push({ b, from: c, to: c }); return a; }, []);
   // The days: look 1 shows a week at a time as five circles, looks 2 and 3 five numbered days. All slide to the other days.
   // Look 3 is a path of rings or squares, both to try (Kamel, 25 Dec): a read day is filled with a tick, the others fill along
-  // their edge with each chapter read, today is the strong one, a missed day is dashed orange.
+  // their edge with each chapter read, a missed day is dashed orange.
+  // The selected day is the one whose edge is thick (Kamel, 25 Dec): the progress is its border, so a read day opens into a full edge.
   const DAYWAY = "five-day-plan-day-shape"; let dayWay = store.get(DAYWAY) === 2 ? 2 : 1; const dayWas = new Map();
   const daysRead = j => { const q = ["o", "n"].map(l => [chRead(j, l).length, chsOf(j, l).length]); return (q[0][0] + q[1][0]) / (q[0][1] + q[1][1]); };
   const DAYEDGE = ["M23 2.5a20.5 20.5 0 1 1 0 41a20.5 20.5 0 1 1 0-41Z", "M23 2.5H35.5a8 8 0 0 1 8 8V35.5a8 8 0 0 1-8 8H10.5a8 8 0 0 1-8-8V10.5a8 8 0 0 1 8-8Z"];
-  const dayMark = (j, dn) => { if (dn) { dayWas.delete(j); return `<b>${CHECK}</b>`; }
+  const dayMark = (j, dn) => { if (dn) { dayWas.delete(j); const e = DAYEDGE[dayWay - 1]; return `<b>${CHECK}<svg viewBox="0 0 46 46" fill="none" aria-hidden="true"><path class="dp" d="${e}"/></svg></b>`; }
     const v = Math.round(daysRead(j) * 100), was = dayWas.has(j) ? dayWas.get(j) : v, e = DAYEDGE[dayWay - 1]; dayWas.set(j, v);
     return `<b><i class="num">${j + 1}</i><svg viewBox="0 0 46 46" fill="none" aria-hidden="true"><path class="de" d="${e}"/>${v || was ? `<path class="dp" d="${e}" pathLength="100" stroke-dasharray="${was} 200" data-v="${v}"/>` : ""}</svg></b>`; };
   // The edge grows from what it showed before to what is read now.
-  function daysGrow() { const ps = [...document.querySelectorAll("#strip .dp")].filter(e => parseInt(e.getAttribute("stroke-dasharray")) !== +e.dataset.v); if (!ps.length) return; void ps[0].getBoundingClientRect(); ps.forEach(e => { e.style.strokeDasharray = e.dataset.v + " 200"; }); }
+  function daysGrow() { const ps = [...document.querySelectorAll("#strip .dp[data-v]")].filter(e => parseInt(e.getAttribute("stroke-dasharray")) !== +e.dataset.v); if (!ps.length) return; void ps[0].getBoundingClientRect(); ps.forEach(e => { e.style.strokeDasharray = e.dataset.v + " 200"; }); }
   function lookStrip(L, i, it, p) {
     const tx = t(), x = lk();
     const one = j => { const d = dateOf(j), dn = isDone(j), hf = !dn && half(j), me = j === it && p.kind === "read", late = L === 3 && !dn && p.kind !== "before" && j < it;
