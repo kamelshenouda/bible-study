@@ -59,6 +59,7 @@ async function open(who, light) {
   await p.goto(base); return p;
 }
 const shot = async (p, n) => { await p.waitForTimeout(500); await p.screenshot({ path: path.join(shots, `${kind}-${n}.png`), fullPage: true }); };
+const vnAdded = () => [...db].filter(([k]) => /note|voice|vn/.test(k)).flatMap(([, v]) => { const m = /"added":\[([^\]]*)\]/.exec(typeof v === "string" ? v : JSON.stringify(v)); return m && m[1] ? [m[1]] : []; });
 const noScroll = p => p.evaluate(() => document.documentElement.scrollWidth <= innerWidth);
 try {
   db.set("five-day-plan:kamel", plan()); db.set("five-day-plan:guest", plan());
@@ -166,7 +167,7 @@ try {
   expect(!(await p.$("#todayNote")) && await p.isVisible(CARD) && await p.isVisible(CARD + " .vpage") && !(await p.$(RETRY)), "the reflection is a note, not a box, while its Study Notes are made");
   expect((await p.textContent(CARD + " .ch b")) === REFL.title && !(await p.$(CARD + " .study")), "the reflection shows and is saved before the Study Notes"); 
   const first = noteDay("kamel"); expect(first && first[1].o === true && first[1].note.includes(SAID.slice(0, 10)), "saved with the day, half tick kept: " + JSON.stringify(first));
-  await p.waitForSelector(CARD + " .study .principle", { ...att, timeout: 40000 }); expect(!failShape && !failStudy, "every failure happened"); const t1 = await p.textContent(CARD);
+  await p.waitForSelector(CARD + " .study .principle", { ...att, timeout: 40000 }); expect(!failShape && !failStudy, "every failure happened"); expect(vnAdded().length && !(await p.$(CARD + " .prefl .vfoot")), "no list of words under my reflection"); const t1 = await p.textContent(CARD);
   expect(t1.includes(STUDY.principle) && t1.includes(STUDY.sections[0].balance) && await p.$(CARD + " [data-goday='0']"), "Study Notes with the balancing fact and the link to Day 1");
   expect(asked.some(b => b.messages[1].content.includes("God spoke into the dark")), "other days' reflections were given as a second source");
   expect(await soon(() => sets.get("five-day-plan-notes:kamel").size === 1), "the replaced copy was deleted"); expect(!(await p.$(MAKE)), "nothing more to do");
