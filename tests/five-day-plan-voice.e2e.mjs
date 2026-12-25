@@ -1,6 +1,6 @@
 // Browser test of speaking or writing a reflection: real page + real API handlers; Google, Redis and the AI Gateway are faked.
 // Run: PUBLIC_GOOGLE_CLIENT_ID=ours.apps.googleusercontent.com node tools/build.mjs five-day-plan
-//      NODE_PATH=$(npm root -g) node tests/five-day-plan-voice.e2e.mjs desktop|mobile|background [screenshotDir]
+//      NODE_PATH=$(npm root -g) node tests/five-day-plan-voice.e2e.mjs desktop|mobile|background|cancel|away [screenshotDir] [ar]
 import http from "node:http"; import fs from "node:fs"; import path from "node:path"; import { createRequire } from "node:module";
 const require = createRequire(import.meta.url), { chromium, devices } = require("playwright");
 Object.assign(process.env, { PUBLIC_GOOGLE_CLIENT_ID: "ours.apps.googleusercontent.com", KV_REST_API_URL: "https://redis.test", KV_REST_API_TOKEN: "t" });
@@ -8,7 +8,7 @@ const session = (await import("../api/five-day-plan-session.js")).makeHandler, s
 const F = require("../books/five-day-plan/src/fiveday.cjs");
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), ".."), kind = process.argv[2] || "desktop", shots = process.argv[3] || path.join(ROOT, "tests/out");
 fs.mkdirSync(shots, { recursive: true });
-const ar = kind === "mobile", OUT = path.join(ROOT, "dist/five-day-plan");
+const ar = kind === "mobile" || process.argv[4] === "ar", OUT = path.join(ROOT, "dist/five-day-plan");
 // What the fake AI answers, in the language of the run.
 const SAID = ar ? "بطرس كان نايم في السجن في سلام. أنا محتاج السلام ده." : "Peter was calmly asleep in the prison. I need that peace.";
 const REFL = ar ? { title: "بطرس كان نايم في سلام", passage: "أعمال 12", chapters: ["ACT 12"], saw: ["بطرس كان نايم في السجن في سلام."], me: ["أنا محتاج السلام ده."] } : { title: "Peter was calmly asleep", passage: "Acts 12", chapters: ["ACT 12"], saw: ["Peter was calmly asleep in the prison."], me: ["I need that peace."] };
@@ -16,11 +16,11 @@ const STUDY = ar ? { title: "ربنا صاحي وبطرس نايم", principle: 
   : { title: "God is awake while Peter sleeps", principle: "As a man of God, I shall rest in peace because God is awake.", sections: [{ heading: "Peace does not wait for the door to open", ref: "ACT 12:6", observation: "Peter slept between two soldiers.", points: ["The chains were still on.", "God knew where he was."], balance: "Herod had already killed James.", apply: "I give Him my night." }], live: [{ word: "Rest", text: "Pray, then put the phone away." }], question: "What keeps me awake?", connect: { day: 1, text: "On Day 1 you saw God speak into the dark." } };
 const ANYONE = STUDY.principle.replace("As a man of God", "As a child of God").replace("كرجل لله", "عشان أنا من أولاد الله");
 const TOKENS = { kamel: "h." + Buffer.from('{"email":"kamel@example.com","given_name":"Kamel"}').toString("base64url") + ".s", guest: "h." + Buffer.from('{"email":"guest@example.com","given_name":"Guest"}').toString("base64url") + ".s" };
-const db = new Map(), sets = new Map(); let slow = 0, failShape = 0, failStudy = 0, asked = [], sortTitle = "", heard = "", sent = 0;
+const db = new Map(), sets = new Map(); let slow = 0, failShape = 0, failStudy = 0, asked = [], sortTitle = "", heard = "", sent = 0, audio = "";
 const fake = async (url, o = {}) => {
   if (url.includes("tokeninfo")) { const tk = decodeURIComponent(url.split("id_token=")[1]), who = Object.keys(TOKENS).find(k => TOKENS[k] === tk); return { ok: !!who, json: async () => ({ aud: process.env.PUBLIC_GOOGLE_CLIENT_ID, iss: "accounts.google.com", sub: who, email: who + "@example.com", email_verified: "true", exp: Date.now() / 1000 + 3600 }) }; }
   const b = JSON.parse(o.body);
-  if (url.includes("transcription")) { sent++; if (slow) await new Promise(r => setTimeout(r, slow)); } if (url.includes("transcription")) return { ok: true, json: async () => ({ text: heard || SAID, durationInSeconds: 3 }) };
+  if (url.includes("transcription")) { sent++; audio = b.audio; if (slow) await new Promise(r => setTimeout(r, slow)); } if (url.includes("transcription")) return { ok: true, json: async () => ({ text: heard || SAID, durationInSeconds: 3 }) };
   if (url.includes("ai-gateway")) {
     const c = b.messages[0].content; asked.push(b); await new Promise(r => setTimeout(r, slow || 150));
     if (c.startsWith("You turn") && failShape && failShape-- || c.startsWith("You write") && failStudy && failStudy--) { return { ok: false, status: 500, json: async () => ({}) }; }
@@ -81,6 +81,36 @@ try {
     step("Cancel while the Study Notes are written keeps the reflection; I can ask for them later");
     heard = "So."; await z.click("#addRefl"); await record(z, 3300); await z.click(YES); await z.waitForFunction(() => document.querySelectorAll("#refl .rcard .study").length === 2 || document.querySelectorAll("#refl .rcard").length === 2 && !document.querySelector(".vpage,.vask"), null, { timeout: 20000 }); heard = ""; step("Yes goes on with the few words");
     expect(await noScroll(z), "no sideways scroll"); expect(!errors.length, "page errors: " + errors.join(" | ")); console.log("CANCEL E2E PASS");
+  } else if (kind === "away") { // I leave the page while recording: nothing said is lost, and I'm told when the microphone was off
+    const GO = "[data-a=vGoOn]", USE = "[data-a=vUse]", NO = "[data-a=vCancel]", DONE = CARD + " .study .principle", text = z => z.textContent("#vx");
+    const left = z => z.evaluate(() => new Promise(ok => { const q = indexedDB.open("five-day-plan-rec", 1); q.onsuccess = () => { const c = q.result.transaction("chunks").objectStore("chunks").count(); c.onsuccess = () => { q.result.close(); ok(c.result); }; }; }));
+    const empty = z => soon(async () => await left(z) === 0), clean = () => { db.set("five-day-plan:guest", plan()); for (const k of [...db.keys()]) if (k.startsWith("five-day-plan-use:")) db.delete(k); };
+    const ready = async z => { await z.waitForFunction(() => /guest/i.test(document.getElementById("acct").textContent)); await z.waitForSelector(MIC); }, secs = () => audio.length * .75 / 4000; // 32 kbps
+    // The page's own microphone, with a volume the test can turn to nothing, and a page that can be "behind another app".
+    const mic = z => z.addInitScript(() => {
+      navigator.mediaDevices.getUserMedia = async () => { const ac = new AudioContext(), o = ac.createOscillator(), g = ac.createGain(), d = ac.createMediaStreamDestination(); g.gain.value = .2; o.connect(g).connect(d); o.start(); window.mic = { gain: v => { g.gain.value = v; }, track: d.stream.getAudioTracks()[0] }; return d.stream; };
+      let hid = false; Object.defineProperty(document, "hidden", { get: () => hid }); window.away = v => { hid = v; document.dispatchEvent(new Event("visibilitychange")); };
+      const m = new WeakMap(); Object.defineProperty(MediaStreamTrack.prototype, "muted", { get() { return !!m.get(this); } }); window.mute = v => { m.set(mic.track, v); mic.track.dispatchEvent(new Event(v ? "mute" : "unmute")); };
+    });
+    clean(); let z = await open("guest"); await ready(z); await z.click(MIC); await z.waitForSelector(STOP); await z.waitForTimeout(4500);
+    const two = await z.context().newPage(); await two.goto(base); await two.waitForSelector("#refl"); await two.waitForTimeout(900); expect(!(await two.$(GO)), "another tab doesn't offer a recording that is still running"); await two.close();
+    await z.reload(); await z.waitForSelector(GO); expect(/0:0[4-9]/.test(await text(z)) && !(await z.$(MIC)) && sent === 0, "after a reload it is still here: " + await text(z)); expect(await noScroll(z), "no sideways scroll"); await shot(z, "10-back");
+    await z.click(GO); await z.waitForSelector(STOP); expect(/0:0[4-9]/.test(await z.textContent("#vTime")), "the clock goes on"); await z.waitForTimeout(4000); slow = 1500; await z.click(STOP); await z.waitForSelector("#vx .vpage"); expect(await soon(() => sent === 1) && secs() > 7, "both parts are sent as one: " + secs());
+    await z.reload(); await z.waitForSelector(USE); step("a reload while recording, and while my words are written down: the recording is still here"); slow = 0; await z.waitForFunction(() => /guest/i.test(document.getElementById("acct").textContent)); await z.click(USE); await z.waitForSelector(DONE, att); expect(secs() > 7 && await empty(z), "deleted from the device once the words are saved");
+    await z.reload(); await z.waitForSelector(CARD); await z.waitForTimeout(900); expect(!(await z.$(GO)), "not offered again"); await z.context().close(); step("I go on with it as one recording, and then it is gone from the device");
+
+    clean(); z = await open("guest"); await mic(z); await z.reload(); await ready(z); const n0 = sent; await z.click(MIC); await z.waitForSelector(STOP); await z.waitForTimeout(3500);
+    await z.evaluate(() => mute(true)); await z.waitForTimeout(2500); expect(/paused|وقّف المايك/.test(await text(z)), "says that the microphone is off"); await z.evaluate(() => mute(false)); expect(/0:0[23]/.test(await z.textContent("#vx .vmsg")), "says how long it was off: " + await text(z)); await shot(z, "10-gap");
+    await z.evaluate(() => { away(true); mute(true); }); await z.waitForTimeout(1000); await z.evaluate(() => away(false)); await z.waitForSelector(GO); expect(sent === n0, "still off when I come back: it waits for me"); await shot(z, "10-cut");
+    await z.click(NO); await z.waitForSelector(MIC); expect(await empty(z) && sent === n0, "Cancel deletes it from the device"); step("the phone turns the microphone off: I'm told, and nothing is lost");
+    await z.click(MIC); await z.waitForSelector(STOP); await z.waitForTimeout(3600); await z.evaluate(() => mic.track.stop()); await z.waitForSelector(USE); await z.click(USE); await z.waitForSelector(DONE, att); step("the microphone ends by itself: I can make my notes from what was said");
+    await z.click("#addRefl"); await z.click(MIC); await z.waitForSelector(STOP); await z.waitForTimeout(2500); expect(await left(z) > 0, "kept meanwhile"); await z.evaluate(() => document.getElementById("signout").click()); expect(await empty(z), "signing out deletes it"); await z.context().close(); step("signing out deletes the recording");
+
+    // Android: silence without a word from the browser.
+    clean(); z = await open("guest"); await z.addInitScript(() => Object.defineProperty(navigator, "userAgent", { get: () => "Mozilla/5.0 (Linux; Android 14) Chrome/140 Mobile" })); await mic(z); await z.reload(); await ready(z); await z.click(MIC); await z.waitForSelector(STOP); expect(/may turn|ممكن يقفل/.test(await text(z)), "Android: said beforehand"); await z.waitForTimeout(2000);
+    await z.evaluate(() => { away(true); }); await z.waitForTimeout(6000); await z.evaluate(() => away(false)); await z.waitForTimeout(2500); expect(!/was off|كان مقفول/.test(await text(z)), "sound all the time: no warning");
+    await z.evaluate(() => { away(true); mic.gain(0); }); await z.waitForTimeout(7000); await z.evaluate(() => { mic.gain(.2); away(false); }); await z.waitForFunction(() => /was off|كان مقفول/.test(document.getElementById("vx").textContent)); expect(/0:0[5-8]/.test(await z.textContent("#vx .vmsg")), "how long: " + await text(z)); await z.context().close(); step("Android: silence while I was away is noticed");
+    expect(!errors.length, "page errors: " + errors.join(" | ")); console.log("AWAY E2E PASS");
   } else if (kind === "background") { // the phone drops the connection, the page is closed, there is no internet: the notes still come by themselves
     const made = w => asked.filter(b => b.messages[0].content.startsWith(w)).length, DONE = CARD + " .study .principle", api = "**/api/five-day-plan-voice*";
     const clean = () => { db.set("five-day-plan:guest", plan()); const s = sets.get("five-day-plan-notes:guest"); if (s) s.clear(); for (const k of [...db.keys()]) if (k.startsWith("five-day-plan-use:")) db.delete(k); };

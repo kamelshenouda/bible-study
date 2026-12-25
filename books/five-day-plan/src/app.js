@@ -640,6 +640,7 @@
     $("yearRing").innerHTML = `<span class="label">${tx.yearRing}</span>${ill("", sun, tx.zYearH(fmtLong(dateOf(0))), tx.zYearP)}`;
     $("moments").innerHTML = `<div class="panel zcard">${ill("", star, tx.zMomH, tx.zMomP)}</div>`;
   }
+/*@keep*/
 /*@voice*/
 /*@looks*/
 /*@topics*/
@@ -1262,7 +1263,7 @@
     store.set(KEY, state); push(true); if (state.by) push(); render(); renderJournal(); // also deletes the synced copy; the hidden Journal is emptied too
   }
   $("signout").onclick = () => {
-    vGen++; vStop(); vJobs.clear(); [...naps].forEach(f => f());
+    vGen++; if (vRec) vRec.drop = true; vStop(); recDropAll(); vJobs.clear(); [...naps].forEach(f => f());
     if (token === "session") session("DELETE", "session").catch(() => {});
     forgetMe(); token = null; who = whoName = whoFull = whoPic = ""; syncMsg = "syncOut";
     try { google.accounts.id.disableAutoSelect(); } catch (e) {}
@@ -1274,5 +1275,5 @@
   render();
   // The Journal's address (#journal) is also the id of its list, so the browser would jump past the title.
   if (location.hash === "#journal") addEventListener("load", () => requestAnimationFrame(() => window.scrollTo(0, 0)));
-  resumeSession(); startGoogle();
+  resumeSession(); startGoogle(); if (GOOGLE_CLIENT_ID) recBack();
 })();

@@ -3,13 +3,15 @@
   // saved note per day: state.days[i].sn is its id. Open to everyone; making notes asks for sign-in first.
   const VT = {
     en: { rec: "Record", stop: "Stop", file: "Voice memo", make: "Make my notes", again: "Make the notes again", edit: "Edit", done: "Done", rm: "Remove", rm2: "Tap again to remove", add: "Add another reflection", nth: n => `Reflection ${n}`, fresh: "New reflection", openAll: "Open all points", closeAll: "Close all points", size: "Text size", smaller: "Smaller text", bigger: "Bigger text", toAr: "Translate to Arabic", toEn: "Translate to English", orig: "View original", trans: "View translation", trNote: "Translated by AI. My own words are kept.", trBusy: "Translating…", retry: "Try again", study: "Write Study Notes", cancel: "Cancel", yes: "Yes, go on", recAgain: "Record again", qShort: "That recording was very short. Should I use it?", qFew: w => `Only a few words were heard: “${w}” Should I make notes from them?`,
-      hint: "Speak or write, in Arabic, English or both. When I stop recording, my notes start by themselves.", ai: "To make notes, my words go to an AI service that does not train on them.", priv: "Privacy", recOn: "Listening. Tap Stop to finish.", prep: "Preparing my recording…", hear: "Writing down what I said…", shape: "Gathering my words into clear points. I can also close the page.", studying: "Writing my Study Notes, then checking them. A few minutes. I can close this page…",
+      hint: "Speak or write, in Arabic, English or both. When I stop recording, my notes start by themselves.", ai: "To make notes, my words go to an AI service that does not train on them.", priv: "Privacy", recOn: "Listening. Tap Stop to finish.", recOnI: "Listening. I can open my Bible app and come back. Tap Stop to finish.", recOnA: "Listening. This phone may turn the microphone off when I leave this page. Tap Stop to finish.",
+      kBack: c => `My recording of ${c} is still here. Its words aren't written down yet.`, kCut: c => `The phone turned the microphone off. My ${c} so far is saved.`, goOn: "Continue recording", muted: "The phone paused the microphone. What I say now isn't recorded.", gap: c => `The microphone was off for ${c} while I was away. If I said something then, I need to say it again.`, prep: "Preparing my recording…", hear: "Writing down what I said…", shape: "Gathering my words into clear points. I can also close the page.", studying: "Writing my Study Notes, then checking them. A few minutes. I can close this page…",
       raw: "My own words", refl: "My reflections", notes: "Study Notes", unchecked: "The second check didn't run this time, so it needs one careful read.", foot: "Study Notes open up my ideas, so not every word here is mine. Weigh them against Scripture.", added: "Words here that weren't in mine:", changed: "I changed my words after these notes were made.", day: n => `Open Day ${n}`,
       eMic: "The microphone is blocked. Allow it in the browser settings, or use a voice memo.", eNone: "No speech was heard in that recording.", eLong: "That recording is longer than 10 minutes. Please try a shorter one.", eRead: "This audio file couldn't be opened.", ePay: "This month's free AI credit has run out. My words are saved, so I can make the notes later.", eBusy: "Many people are making notes right now. My words are saved. Try again in a minute.", eLimit: "That's today's limit for making notes. My words are saved, so I can go on tomorrow.", eFull: "This day's box is full, so the end of the recording didn't fit.", eNet: "That didn't go through. My words are still here.", eStudy: "The Study Notes didn't come through. My reflection is saved.",
       sReady: "My reflections are ready. I can read them while my Study Notes are being written.", sWrite: "Writing my Study Notes", sTime: "A few minutes. I can also close the page.", nDone: "My Study Notes are ready", nDone2: "I can finish reading first.", nOpen: "Open my Study Notes", parts: ["Kingdom Principle", "What the passage says", "In my life", "A question to think about"],
       wait: "This is taking longer than usual. It goes on by itself, now or when I come back.", off: "I'm offline. My words are saved, and my notes go on by themselves when I'm back online.", wHear: "The connection is slow. Still trying by itself. Keep this page open…", wPay: "This month's free AI credit has run out. My words are saved, and the notes will be made by themselves when it's back.", wLimit: "That's today's limit for making notes. My words are saved, and the notes will be made by themselves tomorrow." },
     ar: { rec: "سجّل", stop: "وقّف", file: "تسجيل من عندي", make: "اعمل ملاحظاتي", again: "اعمل الملاحظات تاني", edit: "عدّل", done: "تمام", rm: "امسح", rm2: "دوس تاني علشان تمسح", add: "ضيف تأمل تاني", nth: n => `تأمل ${n}`, fresh: "تأمل جديد", openAll: "افتح كل النقط", closeAll: "اقفل كل النقط", size: "حجم الخط", smaller: "صغّر الخط", bigger: "كبّر الخط", toAr: "ترجم للعربي", toEn: "ترجم للإنجليزي", orig: "شوف الأصل", trans: "شوف الترجمة", trNote: "ترجمة بالذكاء الاصطناعي. كلامي الأصلي محفوظ.", trBusy: "بنترجم…", retry: "جرّب تاني", study: "اكتب الـ Study Notes", cancel: "إلغاء", yes: "أيوه، كمّل", recAgain: "سجّل تاني", qShort: "التسجيل ده قصير أوي. أستخدمه؟", qFew: w => `اتسمع كلام قليل بس: «${w}» أعمل منه ملاحظات؟`,
-      hint: "اتكلم أو اكتب، بالعربي أو الإنجليزي أو الاتنين. لما أوقّف التسجيل، ملاحظاتي بتبدأ لوحدها.", ai: "علشان الملاحظات تتعمل، كلامي بيروح لخدمة ذكاء اصطناعي مش بتتدرب عليه.", priv: "الخصوصية", recOn: "التسجيل شغال. دوس وقّف علشان تخلّص.", prep: "بنجهّز التسجيل…", hear: "بنكتب اللي قلته…", shape: "بنجمّع كلامي في نقط واضحة. وممكن أقفل الصفحة كمان.", studying: "بنكتب الـ Study Notes ونراجعها. كام دقيقة، وممكن أقفل الصفحة…",
+      hint: "اتكلم أو اكتب، بالعربي أو الإنجليزي أو الاتنين. لما أوقّف التسجيل، ملاحظاتي بتبدأ لوحدها.", ai: "علشان الملاحظات تتعمل، كلامي بيروح لخدمة ذكاء اصطناعي مش بتتدرب عليه.", priv: "الخصوصية", recOn: "التسجيل شغال. دوس وقّف علشان تخلّص.", recOnI: "التسجيل شغال. أقدر أفتح تطبيق الكتاب المقدس وأرجع. دوس وقّف علشان تخلّص.", recOnA: "التسجيل شغال. التليفون ده ممكن يقفل المايك لو سبت الصفحة. دوس وقّف علشان تخلّص.",
+      kBack: c => `تسجيلي (${c}) لسه هنا، وكلامه لسه ما اتكتبش.`, kCut: c => `التليفون قفل المايك. اللي سجّلته (${c}) محفوظ.`, goOn: "كمّل التسجيل", muted: "التليفون وقّف المايك. اللي بقوله دلوقتي مش بيتسجّل.", gap: c => `المايك كان مقفول ${c} وأنا برّه الصفحة. لو قلت حاجة ساعتها، محتاج أقولها تاني.`, prep: "بنجهّز التسجيل…", hear: "بنكتب اللي قلته…", shape: "بنجمّع كلامي في نقط واضحة. وممكن أقفل الصفحة كمان.", studying: "بنكتب الـ Study Notes ونراجعها. كام دقيقة، وممكن أقفل الصفحة…",
       raw: "كلامي زي ما هو", refl: "تأملاتي", notes: "Study Notes", unchecked: "المراجعة التانية ما اشتغلتش المرة دي، فمحتاج يتقرا مرة بتركيز.", foot: "الـ Study Notes بتوسّع أفكاري، فمش كل كلمة هنا كلامي. راجعها على الكتاب المقدس.", added: "كلمات هنا ماكانتش في كلامي:", changed: "غيّرت كلامي بعد ما الملاحظات دي اتعملت.", day: n => `افتح يوم ${n}`,
       eMic: "المايك مقفول. اسمح بيه من إعدادات المتصفح، أو استخدم تسجيل من عندي.", eNone: "مفيش كلام مسموع في التسجيل ده.", eLong: "التسجيل أطول من 10 دقايق. جرّب واحد أقصر.", eRead: "ملف الصوت ده ما اتفتحش.", ePay: "الرصيد المجاني للشهر ده خلص. كلامي محفوظ، وأقدر أعمل الملاحظات بعدين.", eBusy: "ناس كتير بتعمل ملاحظات دلوقتي. كلامي محفوظ. جرّب تاني بعد دقيقة.", eLimit: "وصلت لحد النهارده في عمل الملاحظات. كلامي محفوظ، وأقدر أكمّل بكرة.", eFull: "مربع اليوم ده اتملى، فآخر التسجيل ما دخلش.", eNet: "ما وصلش. كلامي لسه هنا.", eStudy: "الـ Study Notes ما وصلتش. تأملي محفوظ.",
       sReady: "تأملاتي جاهزة. أقدر أقراها لحد ما الـ Study Notes تتكتب.", sWrite: "بنكتب الـ Study Notes", sTime: "كام دقيقة، وممكن أقفل الصفحة كمان.", nDone: "الـ Study Notes جاهزة", nDone2: "أقدر أكمّل قراية الأول.", nOpen: "افتح الـ Study Notes", parts: ["مبدأ الملكوت", "النص بيقول إيه", "تطبيقه على حياتي", "سؤال أفكر فيه"],
@@ -290,13 +292,15 @@
   function voiceBar(i, card) {
     const wait = vWait(i, card); if (wait) return wait;
     const x = vt(), j = vJobs.get(i), on = vRec && vRec.i === i, idle = !!(j && j.idle), busy = !!(j && !j.err && !idle), n = vnOf(i), raw = rawOf(i), stale = !!(n && raw && n.src !== vHash(raw));
-    const msg = on ? x.recOn : j ? x[j.err || j.st] : stale ? x.changed : n || raw ? "" : x.hint;
+    const msg = on ? vSay(x) : j ? x[j.err || j.st] : stale ? x.changed : n || raw ? "" : x.hint;
     const b = (id, cls, inner, dis) => `<button type="button" class="${cls} vbtn" data-a="${id}" data-i="${i}"${dis ? " disabled" : ""}>${inner}</button>`;
     // A recording made by mistake: nothing goes on before I say so.
     if (j && j.ask && !on) return `<p class="vask" role="status" dir="${lang === "ar" ? "rtl" : "ltr"}">${esc(j.ask.words === undefined ? x.qShort : x.qFew(j.ask.words))}</p><div class="vrow">${b("vYes", "solid", esc(x.yes))}${b("vAgain", "ghost", esc(x.recAgain))}${b("vCancel", "ghost", esc(x.cancel))}</div>`;
+    // A recording that stopped without me: what was said is safe, and I can go on or use it.
+    if (j && j.kept && !on) return `<p class="vask" role="status" dir="${lang === "ar" ? "rtl" : "ltr"}">${esc((j.why === "back" ? x.kBack : x.kCut)(vClock(j.kept.secs)))}</p>${j.mic ? `<p class="small vmsg bad"><span>${esc(x.eMic)}</span></p>` : ""}<div class="vrow">${j.kept.secs < VMAX - 5 ? b("vGoOn", "solid", esc(x.goOn), !!vRec) : ""}${b("vUse", "ghost", esc(x.make))}${b("vCancel", "ghost", esc(x.cancel))}</div>`;
     const act = idle && card ? b("vCancel", "ghost", esc(x.cancel)) : on || busy || idle ? "" : j && j.err && (j.mp3 || raw) && j.err !== "eMic" ? b("vRetry", "solid", esc(x.retry)) : raw && (!snOf(i) || stale || !card) ? b("vMake", "solid", esc(n ? x.again : x.make)) : n && !n.study ? b("vStudy", "solid", esc(x.study)) : "";
     if (card && !act && !msg) return "";
-    const row = busy ? "" : card ? act : (on ? b("vStop", "solid vrec", `${VSTOP}<span>${esc(x.stop)}</span><span class="num" id="vTime" dir="ltr">0:00</span>`) : b("vMic", act ? "ghost" : "solid", `${VMIC}<span>${esc(x.rec)}</span>`, !!vRec)) + act + (on ? b("vCancel", "ghost", esc(x.cancel)) : `<label class="ghost vfile">${esc(x.file)}<input type="file" id="vFile" data-i="${i}" accept="audio/*,.m4a,.mp3,.wav"></label>` + doneBtn(i));
+    const row = busy ? "" : card ? act : (on ? b("vStop", "solid vrec", `${VSTOP}<span>${esc(x.stop)}</span><span class="num" id="vTime" dir="ltr">${on ? vMin(vRec.secs()) : ""}</span>`) : b("vMic", act ? "ghost" : "solid", `${VMIC}<span>${esc(x.rec)}</span>`, !!vRec)) + act + (on ? b("vCancel", "ghost", esc(x.cancel)) : `<label class="ghost vfile">${esc(x.file)}<input type="file" id="vFile" data-i="${i}" accept="audio/*,.m4a,.mp3,.wav"></label>` + doneBtn(i));
     return `${row ? `<div class="vrow">${row}</div>` : ""}
       <p class="small vmsg${j && j.err ? " bad" : ""}" role="status">${busy ? '<i class="vspin" aria-hidden="true"></i>' : ""}<span>${esc(msg)}</span></p>${n || busy ? "" : `<p class="small vai">${esc(x.ai)} <a href="/privacy">${esc(x.priv)}</a></p>`}`;
   }
@@ -305,7 +309,7 @@
 
   // ---------- the day's reflections: finished ones as closed notes, one at a time in the writing box ----------
   let rmArm = null, rmT = 0;
-  const editKey = i => { if (edit.has(i)) return edit.get(i); const r = refs(i); return r.some(k => noteOf(k).trim() || snOf(k)) ? null : r.length ? r[0] : i; };
+  const editKey = i => { if (edit.has(i)) return edit.get(i); const kp = [...vJobs].find(([k, j]) => j.kept && dayOf(k) === i); if (kp) return kp[0]; const r = refs(i); return r.some(k => noteOf(k).trim() || snOf(k)) ? null : r.length ? r[0] : i; };
   function reflList(i) {
     const ek = editKey(i), ks = refs(i); if (ek !== null && !ks.includes(ek)) ks.push(ek);
     return ks.sort((a, b) => a - b).map(k => k === ek ? `<div class="redit">${editor(k, "todayNote")}${voiceHtml(k)}</div>` : cardHtml(k, "t")).join("")
@@ -338,34 +342,66 @@
   });
 
   // ---------- recording ----------
-  async function vStart(i) {
-    if (vRec || needSignIn(() => vStart(i))) return;
-    const me = vRec = { i }; vJobs.delete(i); edit.set(dayOf(i), i); renderVoice();
+  const vMin = s => Math.floor(s / 60) + ":" + String(Math.floor(s % 60)).padStart(2, "0"), vClock = s => "\u2066" + vMin(s) + "\u2069";
+  // Tested by Kamel (25 Dec 2026): Safari on the iPhone keeps recording while another app is in front. Chrome on Android
+  // doesn't: after some seconds the page gets silence, and nothing tells it.
+  const ANDROID = /Android/i.test(navigator.userAgent), IPHONE = /iPhone|iPad/.test(navigator.userAgent) && !/CriOS|FxiOS|EdgiOS/.test(navigator.userAgent);
+  const vSay = x => vRec.muted ? x.muted : vRec.gap ? x.gap(vClock(vRec.gap)) : IPHONE ? x.recOnI : ANDROID ? x.recOnA : x.recOn;
+  // kept: a recording that was cut off, to go on with ({ secs, parts, r }).
+  async function vStart(i, kept) {
+    if (vRec || needSignIn(() => vStart(i, kept))) return;
+    const me = vRec = { i, secs: () => kept ? kept.secs : 0 }; if (!kept) recDrop(i); vJobs.delete(i); edit.set(dayOf(i), i); renderVoice();
     const stopAll = [];
     try {
       const stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } });
       stopAll.push(() => stream.getTracks().forEach(x => x.stop()));
       if (me.drop) { stopAll.forEach(f => f()); vRec = null; return vForget(i); } // cancelled while the browser was asking for the microphone
-      const mr = new MediaRecorder(stream), chunks = [], t0 = performance.now();
-      if (navigator.wakeLock) navigator.wakeLock.request("screen").then(l => { if (vRec && vRec.mr === mr) stopAll.push(() => l.release().catch(() => {})); else l.release(); }).catch(() => {});
-      const tick = setInterval(() => { const s = (performance.now() - t0) / 1000, e = $("vTime"); if (e) e.textContent = Math.floor(s / 60) + ":" + String(Math.floor(s % 60)).padStart(2, "0"); if (s >= VMAX - 1) vStop(); }, 250);
+      const mr = new MediaRecorder(stream), track = stream.getAudioTracks()[0], chunks = [], t0 = performance.now(), before = kept ? kept.parts : [], base = kept ? kept.secs : 0, r = kept ? kept.r : recNew(i);
+      const own = () => (performance.now() - t0) / 1000, part = () => new Blob(chunks, { type: mr.mimeType }); me.secs = () => base + own();
+      const awake = () => { if (navigator.wakeLock) navigator.wakeLock.request("screen").then(l => { if (vRec && vRec.mr === mr) stopAll.push(() => l.release().catch(() => {})); else l.release(); }).catch(() => {}); };
+      const tick = setInterval(() => { const s = me.secs(), e = $("vTime"); if (e) e.textContent = vMin(s); if (s >= VMAX - 1) vStop(); }, 250);
       stopAll.push(() => clearInterval(tick));
-      mr.ondataavailable = e => { if (e.data.size) chunks.push(e.data); };
-      mr.onstop = () => { stopAll.forEach(f => f()); vRec = null; if (me.drop) vForget(i); else vTake(i, { blob: new Blob(chunks, { type: mr.mimeType }), secs: (performance.now() - t0) / 1000 }); };
-      me.mr = mr; mr.start(1000); renderVoice();
-    } catch (e) { stopAll.forEach(f => f()); vRec = null; job(i, { err: "eMic" }); }
+      mr.ondataavailable = e => { if (e.data.size) { chunks.push(e.data); recAdd(r, before.length, e.data, me.secs()); } };
+      // Stopped by me: its words are written down. Stopped by the phone: it waits, and I choose.
+      mr.onstop = () => { const secs = me.secs(), parts = chunks.length ? [...before, part()] : before; stopAll.forEach(f => f()); vRec = null; if (me.drop) vForget(i); else if (me.stop) vTake(i, { blob: parts, secs }); else { edit.set(dayOf(i), i); job(i, { kept: { i, secs, parts, r }, why: "cut", idle: true }); } };
+      // The microphone taken away for a while: by a phone call, or because another app is in front.
+      let off = 0; if (track.muted) me.muted = true;
+      track.onmute = () => { off = own(); me.muted = true; renderVoice(); };
+      track.onunmute = () => { if (!me.muted) return; const s = own() - off; me.muted = false; if (s >= 2) me.gap = s; renderVoice(); };
+      let left = 0; const seen = async () => {
+        if (document.hidden) { left = own(); if (mr.state === "recording") mr.requestData(); return; } // saved up to here, in case the page is closed
+        awake(); const from = left, away = own() - from;
+        await new Promise(ok => setTimeout(ok, 1500)); if (vRec !== me || mr.state !== "recording" || document.hidden) return;
+        if (track.muted) { mr.stop(); return; } // it doesn't come back by itself
+        if (ANDROID && away >= 5) { mr.requestData(); await new Promise(ok => setTimeout(ok, 300)); const s = await vQuiet(part(), from, own()); if (vRec === me && s >= 4) { me.gap = Math.min(s, away); renderVoice(); } }
+      };
+      document.addEventListener("visibilitychange", seen); stopAll.push(() => document.removeEventListener("visibilitychange", seen));
+      awake(); me.mr = mr; mr.start(1000); renderVoice();
+    } catch (e) { stopAll.forEach(f => f()); vRec = null; job(i, kept ? { kept, why: "back", mic: true, idle: true } : { err: "eMic" }); }
   }
-  const vStop = () => { if (vRec && vRec.mr && vRec.mr.state !== "inactive") vRec.mr.stop(); };
+  // How long the page got nothing at all from the microphone since `from`: the longest run without any sound, and what is
+  // missing from the recording. A quiet room is not silence: it always has a little noise.
+  async function vQuiet(blob, from, now) {
+    try {
+      const Off = window.OfflineAudioContext || window.webkitOfflineAudioContext, a = await new Off(1, 1, 16000).decodeAudioData(await blob.arrayBuffer()), d = a.getChannelData(0), miss = Math.max(0, now - a.duration - 1);
+      let run = 0, top = 0; for (let k = Math.max(0, Math.floor((from - miss) * a.sampleRate)); k < d.length; k++) { run = Math.abs(d[k]) < 1e-4 ? run + 1 : 0; if (run > top) top = run; }
+      return top / a.sampleRate + miss;
+    } catch (e) { return 0; }
+  }
+  const vStop = () => { if (vRec && vRec.mr && vRec.mr.state !== "inactive") { vRec.stop = true; vRec.mr.stop(); } };
+  const vKept = i => (vJobs.get(i) || {}).kept;
+  function vGoOn(i) { const k = vKept(i); if (k) vStart(i, k); }
+  function vUse(i) { const k = vKept(i); if (k) vTake(i, { blob: k.parts, secs: k.secs }); }
   // ---------- cancel, and recordings made by mistake (Kamel, 25 Dec 2026) ----------
   // The one place where a recording is thrown away.
-  const vDropRec = i => { vTakes.delete(i); vJobs.delete(i); };
+  const vDropRec = i => { vTakes.delete(i); vJobs.delete(i); recDrop(i); };
   // Back to how it was before the recording: an empty box closes, words that were already there stay.
   function vForget(i) { vDropRec(i); if (!rawOf(i) && !(drafts[i] || "").trim()) { delete drafts[i]; edit.delete(dayOf(i)); } job(i); }
   // Recording or writing down: it is dropped. Making the notes: that stops, here and on the server, and my words stay as a
   // note I can edit, remove or make notes from later. A reflection already made stays too, without its Study Notes.
   function vCancel(i) {
     if (vRec && vRec.i === i) { vRec.drop = true; vStop(); return; }
-    const p = pend()[i]; if (!p) return vForget(i);
+    const p = pend()[i]; if (!p || vKept(i)) return vForget(i);
     pendSet(i); vApi("DELETE", { job: p.job }).catch(() => {});
     const n = vnOf(i), id = snOf(i); folds.set("t" + i, true); job(i); [...naps].forEach(f => f());
     if (n && !n.study) { const kept = { ...n, stopped: true, making: "" }; vnKeep(id, kept); vnSave(i, kept, vGen, () => snOf(i) === id && !pend()[i]).catch(() => {}); }
@@ -377,16 +413,22 @@
   let lameP = null;
   const lame = () => lameP || (lameP = new Promise((ok, no) => { const s = document.createElement("script"); s.src = "/five-day-plan/voice-lame.js"; s.onload = ok; s.onerror = () => { lameP = null; s.remove(); no(new Error("lame")); }; document.head.appendChild(s); }));
   // Any recording → 16 kHz mono 32 kbps MP3: small enough to send, and the speech service reads it.
+  // A recording with several parts becomes one.
   async function vEncode(blob) {
     try { await lame(); } catch (e) { throw Object.assign(e, { say: "eNet" }); }
-    const Off = window.OfflineAudioContext || window.webkitOfflineAudioContext, a = await new Off(1, 1, 16000).decodeAudioData(await blob.arrayBuffer());
-    if (a.duration > VMAX + 1) throw Object.assign(new Error("long"), { say: "eLong" });
-    const chans = Array.from({ length: a.numberOfChannels }, (_, c) => a.getChannelData(c)), enc = new window.lamejs.Mp3Encoder(1, a.sampleRate, 32), out = [], N = 1152;
-    for (let k = 0; k < a.length; k += N) {
-      const n = Math.min(N, a.length - k), pcm = new Int16Array(n);
-      for (let m = 0; m < n; m++) { let v = 0; for (const c of chans) v += c[k + m]; pcm[m] = Math.max(-1, Math.min(1, v / chans.length)) * 32767; }
-      const b = enc.encodeBuffer(pcm); if (b.length) out.push(b);
-      if (k % (N * 400) === 0) await new Promise(r => setTimeout(r));
+    const Off = window.OfflineAudioContext || window.webkitOfflineAudioContext, all = []; let bad = null;
+    for (const p of [blob].flat()) try { all.push(await new Off(1, 1, 16000).decodeAudioData(await p.arrayBuffer())); } catch (e) { bad = e; }
+    if (!all.length) throw bad || new Error("empty");
+    if (all.reduce((n, a) => n + a.duration, 0) > VMAX + 1) throw Object.assign(new Error("long"), { say: "eLong" });
+    const enc = new window.lamejs.Mp3Encoder(1, all[0].sampleRate, 32), out = [], N = 1152;
+    for (const a of all) {
+      const chans = Array.from({ length: a.numberOfChannels }, (_, c) => a.getChannelData(c));
+      for (let k = 0; k < a.length; k += N) {
+        const n = Math.min(N, a.length - k), pcm = new Int16Array(n);
+        for (let m = 0; m < n; m++) { let v = 0; for (const c of chans) v += c[k + m]; pcm[m] = Math.max(-1, Math.min(1, v / chans.length)) * 32767; }
+        const b = enc.encodeBuffer(pcm); if (b.length) out.push(b);
+        if (k % (N * 400) === 0) await new Promise(r => setTimeout(r));
+      }
     }
     const end = enc.flush(); if (end.length) out.push(end);
     return new Blob(out, { type: "audio/mpeg" });
@@ -394,7 +436,7 @@
   const b64 = blob => new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(r.result.split(",")[1]); r.onerror = no; r.readAsDataURL(blob); });
 
   // ---------- recording → words → notes ----------
-  // The recording stays only in memory (job.mp3 or job.blob) until its words are written down, so a failed step can be tried again.
+  // The recording stays in memory (job.mp3) and on this device (keep.js) until its words are written down, so a failed step can be tried again.
   // sure: I already said yes, so nothing is asked again.
   const vTakes = new Map(); // reflection → the recording being written down; cancelled or replaced: its answer is dropped
   async function vTake(i, blob, sure) {
@@ -413,12 +455,12 @@
       if (gone()) return; vTakes.delete(i);
       if (!sure && transcript.trim().split(/\s+/).length < FEW) return vAsk(i, { words: transcript.trim() });
       vPut(i, transcript);
-    } catch (e) { if (!gone()) job(i, { err: e.say || "eRead", mp3: ["eNet", "ePay", "eLimit", "eBusy"].includes(e.say) ? (mp3 ? { mp3 } : { blob: blob.blob || blob }) : null }); }
+    } catch (e) { if (gone()) return; const again = ["eNet", "ePay", "eLimit", "eBusy"].includes(e.say); if (!again) recDrop(i); job(i, { err: e.say || "eRead", mp3: again ? (mp3 ? { mp3 } : { blob: blob.blob || blob }) : null }); }
   }
   // The words join what was already written, and the notes start.
   function vPut(i, transcript) {
     const old = noteOf(i).trim(), all = (old ? old + "\n\n" : "") + transcript;
-    delete drafts[i]; vPatch(i, { note: all.slice(0, F.NOTE_MAX) });
+    delete drafts[i]; vPatch(i, { note: all.slice(0, F.NOTE_MAX) }); recDrop(i); // safe as words now
     if (all.length > F.NOTE_MAX) toast(vt().eFull);
     vMake(i);
   }
@@ -515,12 +557,12 @@
     const j = vJobs.get(i) || {}, n = vnOf(i);
     if (j.mp3) vTake(i, j.mp3); else if (j.study && n && n.src === vHash(rawOf(i))) vStudy(i); else vMake(i);
   }
-  function voiceReset() { vGen++; store.set(VPK, {}); [...naps].forEach(f => f()); trPick.clear(); trJobs.clear(); try { localStorage.removeItem(TRK); localStorage.removeItem(TRF); } catch (e) {} vStop(); allRefs().forEach(k => { if (snOf(k)) vnDrop(snOf(k)); }); vJobs.clear(); vnCache.clear(); vnTried.clear(); if (token) vApi("DELETE", { all: "1" }).catch(() => {}); }
+  function voiceReset() { vGen++; store.set(VPK, {}); [...naps].forEach(f => f()); trPick.clear(); trJobs.clear(); try { localStorage.removeItem(TRK); localStorage.removeItem(TRF); } catch (e) {} if (vRec) vRec.drop = true; vStop(); recDropAll(); allRefs().forEach(k => { if (snOf(k)) vnDrop(snOf(k)); }); vJobs.clear(); vnCache.clear(); vnTried.clear(); if (token) vApi("DELETE", { all: "1" }).catch(() => {}); }
   // Pressing a button here must not take the focus out of the writing box first: that redraws the day and loses the press.
   document.addEventListener("mousedown", e => { if (e.target.closest(".vbtn")) e.preventDefault(); });
   document.addEventListener("click", e => {
     const g = e.target.closest("[data-goday]"); if (g) { const r = $("reader"); if (r.open) r.close(); selDay = +g.dataset.goday; stripMove = "center"; go("today"); window.scrollTo({ top: 0 }); return; }
     const b = e.target.closest(".vbtn"); if (!b) return; const i = +b.dataset.i, a = document.activeElement; if (isNote(a)) a.blur();
-    ({ vMic: vStart, vStop, vCancel, vYes, vAgain, vMake, vStudy: k => vStudy(k), vRetry, vDone, vOpen })[b.dataset.a](i);
+    ({ vMic: k => vStart(k), vStop, vGoOn, vUse, vCancel, vYes, vAgain, vMake, vStudy: k => vStudy(k), vRetry, vDone, vOpen })[b.dataset.a](i);
   });
   document.addEventListener("change", e => { if (e.target.id !== "vFile" || !e.target.files.length) return; const f = e.target.files[0], i = +e.target.dataset.i; e.target.value = ""; vTake(i, f); });
