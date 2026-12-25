@@ -1190,7 +1190,7 @@
   });
   document.addEventListener("input", e => {
     if (!isNote(e.target)) return;
-    const i = +e.target.dataset.i, v = noteVal(e.target).slice(0, F.NOTE_MAX); drafts[i] = v;
+    const i = +e.target.dataset.i, v = noteVal(e.target).slice(0, F.NOTE_MAX); drafts[i] = v; vUnask(i);
     recSet(i, { note: v }); save(true); renderVoiceBar();
   });
   document.addEventListener("focusout", e => {
