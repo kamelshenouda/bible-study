@@ -136,3 +136,4 @@ He wants one look only ("the 4 looks are confusing me") and is leaning to "By bo
 - "On track!" (opens My plan), or how many days behind with "Catch up", which walks through the missed days in order. Dates never move.
 - Per Testament: its name above a slim card (book, Read, progress, "Chapters 15–17 of 50", "Mark all read"), then one row to tick per chapter. The bar counts chapters actually read; Read goes on at the first unread chapter ("Read 16–17").
 - "What stood out today?" on today only; other days keep "What stood out to me?".
+- 25 Dec, 9:50: he chose the chapters as checkboxes inside the coloured card (not the list under it, nor circles joined by a dashed line), then asked for less space so the reflection shows. So: two chapters per line (one when the book's name is long), a single chapter shares its line with "Chapter 5 of 28", and a finished card folds to one line with "Read again"; its tick opens it again, unread.

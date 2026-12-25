@@ -1029,7 +1029,7 @@
     if (k === undefined) setPart(i, l, !part); else { const all = chsOf(i, l), rd = chRead(i, l); setRead(i, l, all.filter((x, q) => q === k ? !rd.includes(x) : rd.includes(x))); }
     render(); const on = !part && partDone(i, l), chip = k !== undefined && document.querySelector(`#today .chn[data-l="${l}"][data-k="${k}"]`);
     if (chip) { chip.focus({ preventScroll: true }); if (chip.classList.contains("on")) chip.classList.add("new"); }
-    const el = document.querySelector(`#today .chr[data-part="${l}"]`); if (el && on) el.classList.add("new");
+    const el = document.querySelector(`#today .chr[data-part="${l}"]`); if (el && on) el.classList.add("new"); if (el && k !== undefined && !chip) el.focus({ preventScroll: true }); // the finished card has folded
     if (!was && isDone(i)) { document.querySelectorAll(`.chk[data-i="${i}"], .sd[data-j="${i}"]`).forEach(e => e.classList.add("new")); celebrate(i, rect); cqAdvance(i); }
   };
   // In a catch-up session, a finished day moves you on to the next missed one.

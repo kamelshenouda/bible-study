@@ -57,7 +57,10 @@ try {
         await p.click(chip(0)); const href = await p.locator("#readBtn, a.kread").first().getAttribute("href"); expect(await on(chip(0)) === "true" && await on(big) === "false" && href.includes("." + nums[1] + "."), `look ${L}: Read goes on at chapter ${nums[1]}: ${href}`);
         await p.reload(); await p.waitForSelector(chip(0)); expect(await on(chip(0)) === "true" && await on(chip(1)) === "false", `look ${L}: the chapter stays ticked`);
         for (let k = 1; k < n; k++) await p.click(chip(k)); expect(await on(big) === "true", `look ${L}: all chapters make the reading read`);
-        await p.click(chip(n - 1)); expect(await on(big) === "false" && await on(chip(0)) === "true" && await fits(p), `look ${L}: one chapter can be taken back`); await p.click(big); expect(await on(chip(n - 1)) === "true", `look ${L}: the big circle ticks them all`); if (was === 0) await p.click(big);
+        if (L === 3) { // by book: a finished card folds to one line; its tick opens it again, with every chapter to read
+          expect(await p.locator('#today .chn[data-l="o"]').count() === 0 && await fits(p), "the finished card folds"); await p.click(big);
+          expect(await p.locator('#today .chn[data-l="o"]').count() === n && await on(big) === "false" && await on(chip(0)) === "false", "its tick opens it again"); if (was !== 0) await p.click(big);
+        } else { await p.click(chip(n - 1)); expect(await on(big) === "false" && await on(chip(0)) === "true" && await fits(p), `look ${L}: one chapter can be taken back`); await p.click(big); expect(await on(chip(n - 1)) === "true", `look ${L}: the big circle ticks them all`); if (was === 0) await p.click(big); }
       }
       await p.click("[data-kpen] >> nth=0"); expect(await p.isVisible("#today .rich"), `look ${L}: the invitation opens the writing box`);
       await p.click('#today [data-a="vDone"]'); expect(!(await p.locator("#today .rich").count()), `look ${L}: Done closes an empty box`);
