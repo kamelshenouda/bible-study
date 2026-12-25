@@ -28,6 +28,7 @@ async function open(who, opts) {
 const lookOf = p => p.evaluate(() => document.documentElement.dataset.look || "0"), fits = p => p.evaluate(() => document.documentElement.scrollWidth <= innerWidth);
 const pick = async (p, n) => { await p.click("#lkBtn"); await p.click(`#lkSheet [data-look="${n}"]`); };
 const order = p => p.evaluate(() => [...document.querySelectorAll("#v-plan [id]")].map(e => e.id).filter(id => !/^lk/.test(id)).join(" "));
+const noWide = p => p.evaluate(() => document.documentElement.scrollWidth <= innerWidth);
 try {
   db.set("five-day-plan:owner", plan); db.set("five-day-plan:guest", plan);
   const g = await open("guest", devices["iPhone 13"]); await g.waitForFunction(() => /guest/i.test(document.getElementById("acct").textContent)); await g.waitForSelector("#today h2");
@@ -174,5 +175,18 @@ try {
     expect(await p.locator(D + '.on b > svg[viewBox="0 0 24 24"]').count() === 1 && !(await p.locator(D + " .num").count()), "a read day is a tick"); expect(await p.evaluate(D => { const s = getComputedStyle(document.querySelector(D + " b > svg")); return s.fill === "none" && s.stroke !== "none"; }, D), "the tick is a line"); const edge = d => p.evaluate(D => { const e = document.querySelector(D + " .dp"), s = getComputedStyle(e); return s.display === "none" ? 0 : parseFloat(s.strokeWidth); }, d); expect(await edge(D) === 4 && await p.evaluate(D => getComputedStyle(document.querySelector(D + " b")).outlineStyle, D) === "none", "the selected day has its progress as its border, nothing around it"); await p.click('#today .sd[data-j="6"]'); expect(await edge(D) === 0, "a read day that is not selected is filled"); await p.reload(); await p.waitForSelector(".strip.d1"); await p.context().close();
   }
   step("by book: the days as rings and squares, in both languages");
+  for (const l of ["en", "ar"]) { // a finger moving left or right goes to the next or previous day
+    db.set("five-day-plan:owner", plan); const p = await open("owner", { ...devices["iPhone 13"], reducedMotion: "no-preference" }); await p.waitForSelector("#lkBtn"); await p.waitForSelector("#today h2"); await pick(p, 3); if (l === "ar") { await p.evaluate(() => document.getElementById("lang").click()); await p.waitForTimeout(300); }
+    const c = await p.context().newCDPSession(p), W = p.viewportSize().width, f = l === "ar" ? -1 : 1, day = () => p.evaluate(() => +document.querySelector("#strip .sd.sel").dataset.j), touch = (type, x, y) => c.send("Input.dispatchTouchEvent", { type, touchPoints: type === "touchEnd" ? [] : [{ x, y }] });
+    const swipe = async (dx, y, dy = 0, x = W / 2 - dx / 2) => { await touch("touchStart", x, y); for (let k = 1; k <= 6; k++) { await touch("touchMove", x + dx * k / 6, y + dy * k / 6); await p.waitForTimeout(12); } await touch("touchEnd"); await p.waitForTimeout(700); };
+    const mid = s => p.evaluate(s => { const b = document.querySelector(s).getBoundingClientRect(); return b.top + b.height / 2; }, s), next = -160 * f, back = 160 * f;
+    await p.click('#today .sd[data-j="6"]'); await p.waitForTimeout(500); await swipe(next, await mid(".khd")); expect(await day() === 7, `${l}: forward to the next day: ` + await day()); expect(await noWide(p), "nothing wider than the screen"); await swipe(back, await mid(".khd")); expect(await day() === 6, `${l}: back to the day before`);
+    await swipe(next / 5, await mid(".khd")); await swipe(next, 300, 170); expect(await day() === 6, `${l}: a small or slanted move does nothing`); await swipe(next, await mid(".khd"), 0, l === "ar" ? 6 : W - 6); expect(await day() === 6, `${l}: the edge of the screen is the phone's`);
+    const front = () => p.evaluate(() => [...document.querySelectorAll(".kdots i")].findIndex(d => d.classList.contains("on"))), at = await front(), bk = await mid(".kbooks"); if (at === 0) { await swipe(next, bk); expect(await day() === 6 && await front() === 1, `${l}: on the first card it slides to the second`); }
+    await swipe(next, await mid(".kbooks")); expect(await day() === 7, `${l}: on the last card it goes to the next day: ` + await day());
+    await p.click('#today .sd[data-j="4"]').catch(() => p.evaluate(() => document.querySelector('#today .sd[data-j="4"]').click())); await p.waitForTimeout(600); await swipe(next, await mid(".khd")); expect(await day() === 5 && await p.evaluate(() => { const r = document.querySelector("#strip .sd.sel").getBoundingClientRect(); return r.left >= 0 && r.right <= innerWidth; }), `${l}: into the next week, its days come with it`);
+    await p.context().close();
+  }
+  step("swiping goes from day to day, in both languages");
   expect(!errors.length, "no page errors: " + errors.join("; ")); console.log("ALL OK");
 } catch (e) { console.error(e.message); process.exitCode = 1; } finally { await browser.close(); server.close(); }

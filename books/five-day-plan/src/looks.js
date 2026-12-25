@@ -111,7 +111,8 @@
   // The selected day is the one whose edge is thick (Kamel, 25 Dec): the progress is its border, so a read day opens into a full edge.
   const DAYWAY = "five-day-plan-day-shape"; let dayWay = store.get(DAYWAY) === 2 ? 2 : 1; const dayWas = new Map();
   const daysRead = j => { const q = ["o", "n"].map(l => [chRead(j, l).length, chsOf(j, l).length]); return (q[0][0] + q[1][0]) / (q[0][1] + q[1][1]); };
-  const DAYEDGE = ["M23 2.5a20.5 20.5 0 1 1 0 41a20.5 20.5 0 1 1 0-41Z", "M23 2.5H35.5a8 8 0 0 1 8 8V35.5a8 8 0 0 1-8 8H10.5a8 8 0 0 1-8-8V10.5a8 8 0 0 1 8-8Z"];
+  // The square's corner looks like the cards' 6px (Kamel, 25 Dec: "Let the radius be the same in all").
+  const DAYEDGE = ["M23 2.5a20.5 20.5 0 1 1 0 41a20.5 20.5 0 1 1 0-41Z", "M23 2.5H39a4.5 4.5 0 0 1 4.5 4.5V39a4.5 4.5 0 0 1-4.5 4.5H7a4.5 4.5 0 0 1-4.5-4.5V7a4.5 4.5 0 0 1 4.5-4.5Z"];
   const dayMark = (j, dn) => { if (dn) { dayWas.delete(j); const e = DAYEDGE[dayWay - 1]; return `<b>${CHECK}<svg viewBox="0 0 46 46" fill="none" aria-hidden="true"><path class="dp" d="${e}"/></svg></b>`; }
     const v = Math.round(daysRead(j) * 100), was = dayWas.has(j) ? dayWas.get(j) : v, e = DAYEDGE[dayWay - 1]; dayWas.set(j, v);
     return `<b><i class="num">${j + 1}</i><svg viewBox="0 0 46 46" fill="none" aria-hidden="true"><path class="de" d="${e}"/>${v || was ? `<path class="dp" d="${e}" pathLength="100" stroke-dasharray="${was} 200" data-v="${v}"/>` : ""}</svg></b>`; };

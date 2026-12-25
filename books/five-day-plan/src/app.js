@@ -1128,12 +1128,28 @@
   document.addEventListener("click", e => { const b = e.target.closest("[data-view]"); if (b) go(b.dataset.view); });
   $("begin").onclick = () => { setSettings({ on: true }); closePlan(() => go("today")); };
   $("later").addEventListener("change", e => { if (e.target.matches(".chk")) toggle(+e.target.dataset.i); });
+  const dayGo = j => { selDay = j === Math.min(pos().idx, DAYS - 1) ? null : j; stripMove = "smooth"; renderToday(); };
+  // A finger moving left or right on Today goes to the next or previous day (Kamel, 25 Dec 2026). The days and the two cards
+  // slide by themselves: on them it counts only when they can't slide further that way. Not while writing or recording, and not from
+  // the very edge of the screen, which is the phone's own Back.
+  { let s = null, quiet = 0; const el = $("today"), way = dx => (dx < 0) === (lang !== "ar") ? 1 : -1;
+    document.addEventListener("touchstart", e => { s = null; const p = e.touches[0], o = e.target.closest && e.target; if (!o || e.touches.length > 1 || view !== "today" || planOpen || vRec || isNote(document.activeElement) || p.clientX < 20 || p.clientX > innerWidth - 20 || o.closest("dialog,#lbox,#tabbar,input,textarea,.rich") || !el.offsetWidth) return;
+      let n = o; while (n && n !== document.body && !(n.scrollWidth > n.clientWidth + 2 && /auto|scroll/.test(getComputedStyle(n).overflowX))) n = n.parentElement; if (n === document.body) n = null;
+      s = { x: p.clientX, y: p.clientY, t: e.timeStamp, room: n ? { left: Math.abs(n.scrollLeft), max: n.scrollWidth - n.clientWidth } : null }; }, { passive: true });
+    document.addEventListener("touchmove", e => { if (e.touches.length > 1) s = null; }, { passive: true });
+    document.addEventListener("touchcancel", () => { s = null; });
+    document.addEventListener("touchend", e => { const a = s; s = null; if (!a) return; const p = e.changedTouches[0], dx = p.clientX - a.x, dy = p.clientY - a.y; if (Math.abs(dx) < 56 || Math.abs(dx) < Math.abs(dy) * 1.6 || e.timeStamp - a.t > 900 || !getSelection().isCollapsed) return;
+      const to = way(dx); if (a.room && (to > 0 ? a.room.max - a.room.left > 4 : a.room.left > 4)) return;
+      const i = selDay !== null ? selDay : Math.min(pos().idx, DAYS - 1), j = i + to; if (pos().kind === "complete" || j < 0 || j >= DAYS) return;
+      quiet = e.timeStamp; dayGo(j); if (scrollY > 0) scrollTo({ top: 0, behavior: "instant" });
+      el.style.setProperty("--dx", (dx < 0 ? 36 : -36) + "px"); el.classList.remove("dayin"); void el.offsetWidth; el.classList.add("dayin"); setTimeout(() => el.classList.remove("dayin"), 420); }, { passive: true });
+    document.addEventListener("click", e => { if (quiet && e.timeStamp - quiet < 350) { e.preventDefault(); e.stopPropagation(); } quiet = 0; }, true); }
   $("today").addEventListener("click", e => {
     const c = e.target.closest(".chr"); if (c) { tickPart(+c.dataset.i, c.dataset.part, c); return; }
     const cn = e.target.closest(".chn"); if (cn) { tickPart(+cn.dataset.i, cn.dataset.l, cn, +cn.dataset.k); return; }
     if (e.target.closest("#restCq")) { cq = missed(); selDay = cq[0]; stripMove = "smooth"; renderToday(); return; }
     if (e.target.closest("#cqStop")) { cq = null; selDay = null; stripMove = "smooth"; renderToday(); return; }
-    const d = e.target.closest(".sd[data-j]"); if (d) { const j = +d.dataset.j; selDay = j === Math.min(pos().idx, DAYS - 1) ? null : j; stripMove = "smooth"; renderToday(); const f = document.querySelector(`.sd[data-j="${j}"]`); if (f) f.focus({ preventScroll: true }); return; }
+    const d = e.target.closest(".sd[data-j]"); if (d) { const j = +d.dataset.j; dayGo(j); const f = document.querySelector(`.sd[data-j="${j}"]`); if (f) f.focus({ preventScroll: true }); return; }
     const sn = e.target.closest(".snav"); if (sn) { const s = $("strip"); s.scrollBy({ left: +sn.dataset.s * (lang === "ar" ? -1 : 1) * s.clientWidth * .8, behavior: calm ? "auto" : "smooth" }); return; }
     if (e.target.closest("#backToday")) { selDay = null; stripMove = "smooth"; renderToday(); return; }
     if (e.target.closest("#planBtn")) { openSheet($("planBtn")); return; }
