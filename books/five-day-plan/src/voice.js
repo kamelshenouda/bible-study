@@ -2,14 +2,14 @@
   // The writing box keeps the raw words (typed, or written down from the recording). What is made from them is one
   // saved note per day: state.days[i].sn is its id. Open to everyone; making notes asks for sign-in first.
   const VT = {
-    en: { rec: "Record", stop: "Stop", file: "Voice memo", make: "Make my notes", again: "Make the notes again", edit: "Edit", done: "Done", rm: "Remove", rm2: "Tap again to remove", add: "Add another reflection", nth: n => `Reflection ${n}`, fresh: "New reflection", openAll: "Open all points", closeAll: "Close all points", size: "Text size", smaller: "Smaller text", bigger: "Bigger text", toAr: "Translate to Arabic", toEn: "Translate to English", orig: "View original", trans: "View translation", trNote: "Translated by AI. My own words are kept.", trBusy: "Translating…", retry: "Try again", study: "Write Study Notes", cancel: "Cancel", yes: "Yes, go on", recAgain: "Record again", qShort: "That recording was very short. Should I use it?", qFew: w => `Only a few words were heard: “${w}” Should I make notes from them?`,
+    en: { rec: "Record", stop: "Stop", file: "Voice memo", make: "Make my notes", again: "Make the notes again", edit: "Edit", done: "Done", rm: "Remove", rm2: "Tap again to remove", add: "Add another reflection", nth: n => `Reflection ${n}`, fresh: "New reflection", openAll: "Open all points", closeAll: "Close all points", size: "Text size", smaller: "Smaller text", bigger: "Bigger text", toAr: "Translate to Arabic", toEn: "Translate to English", orig: "View original", trans: "View translation", trNote: "Translated by AI. My own words are kept.", trBusy: "Translating…", retry: "Try again", study: "Write Study Notes", cancel: "Cancel", yes: "Yes, go on", recAgain: "Record again", qShort: "That recording was very short. Should I use it?", qFew: w => `Only a few words were heard: “${w}” Should I make notes from them?`, qText: "That’s only a few words. A full sentence gives better notes. Should I make my notes anyway?", more: "Keep writing",
       hint: "Speak or write, in Arabic, English or both. When I stop recording, my notes start by themselves.", ai: "To make notes, my words go to an AI service that does not train on them.", priv: "Privacy", recOn: "Listening. Tap Stop to finish.", recOnI: "Listening. I can open my Bible app and come back. Tap Stop to finish.", recOnA: "Listening. This phone may turn the microphone off when I leave this page. Tap Stop to finish.",
       kBack: c => `My recording of ${c} is still here. Its words aren't written down yet.`, kCut: c => `The phone turned the microphone off. My ${c} so far is saved.`, goOn: "Continue recording", muted: "The phone paused the microphone. What I say now isn't recorded.", gap: c => `The microphone was off for ${c} while I was away. If I said something then, I need to say it again.`, prep: "Preparing my recording…", hear: "Writing down what I said…", shape: "Gathering my words into clear points. I can also close the page.", studying: "Writing my Study Notes, then checking them. A few minutes. I can close this page…",
       raw: "My own words", refl: "My reflections", notes: "Study Notes", unchecked: "The second check didn't run this time, so it needs one careful read.", foot: "Study Notes open up my ideas, so not every word here is mine. Weigh them against Scripture.", added: "Words here that weren't in mine:", changed: "I changed my words after these notes were made.", day: n => `Open Day ${n}`,
       eMic: "The microphone is blocked. Allow it in the browser settings, or use a voice memo.", eNone: "No speech was heard in that recording.", eLong: "That recording is longer than 10 minutes. Please try a shorter one.", eRead: "This audio file couldn't be opened.", ePay: "This month's free AI credit has run out. My words are saved, so I can make the notes later.", eBusy: "Many people are making notes right now. My words are saved. Try again in a minute.", eLimit: "That's today's limit for making notes. My words are saved, so I can go on tomorrow.", eFull: "This day's box is full, so the end of the recording didn't fit.", eNet: "That didn't go through. My words are still here.", eStudy: "The Study Notes didn't come through. My reflection is saved.",
       sReady: "My reflections are ready. I can read them while my Study Notes are being written.", sWrite: "Writing my Study Notes", sTime: "A few minutes. I can also close the page.", nDone: "My Study Notes are ready", nDone2: "I can finish reading first.", nOpen: "Open my Study Notes", parts: ["Kingdom Principle", "What the passage says", "In my life", "A question to think about"],
       wait: "This is taking longer than usual. It goes on by itself, now or when I come back.", off: "I'm offline. My words are saved, and my notes go on by themselves when I'm back online.", wHear: "The connection is slow. Still trying by itself. Keep this page open…", wPay: "This month's free AI credit has run out. My words are saved, and the notes will be made by themselves when it's back.", wLimit: "That's today's limit for making notes. My words are saved, and the notes will be made by themselves tomorrow." },
-    ar: { rec: "سجّل", stop: "وقّف", file: "تسجيل من عندي", make: "اعمل ملاحظاتي", again: "اعمل الملاحظات تاني", edit: "عدّل", done: "تمام", rm: "امسح", rm2: "دوس تاني علشان تمسح", add: "ضيف تأمل تاني", nth: n => `تأمل ${n}`, fresh: "تأمل جديد", openAll: "افتح كل النقط", closeAll: "اقفل كل النقط", size: "حجم الخط", smaller: "صغّر الخط", bigger: "كبّر الخط", toAr: "ترجم للعربي", toEn: "ترجم للإنجليزي", orig: "شوف الأصل", trans: "شوف الترجمة", trNote: "ترجمة بالذكاء الاصطناعي. كلامي الأصلي محفوظ.", trBusy: "بنترجم…", retry: "جرّب تاني", study: "اكتب الـ Study Notes", cancel: "إلغاء", yes: "أيوه، كمّل", recAgain: "سجّل تاني", qShort: "التسجيل ده قصير أوي. أستخدمه؟", qFew: w => `اتسمع كلام قليل بس: «${w}» أعمل منه ملاحظات؟`,
+    ar: { rec: "سجّل", stop: "وقّف", file: "تسجيل من عندي", make: "اعمل ملاحظاتي", again: "اعمل الملاحظات تاني", edit: "عدّل", done: "تمام", rm: "امسح", rm2: "دوس تاني علشان تمسح", add: "ضيف تأمل تاني", nth: n => `تأمل ${n}`, fresh: "تأمل جديد", openAll: "افتح كل النقط", closeAll: "اقفل كل النقط", size: "حجم الخط", smaller: "صغّر الخط", bigger: "كبّر الخط", toAr: "ترجم للعربي", toEn: "ترجم للإنجليزي", orig: "شوف الأصل", trans: "شوف الترجمة", trNote: "ترجمة بالذكاء الاصطناعي. كلامي الأصلي محفوظ.", trBusy: "بنترجم…", retry: "جرّب تاني", study: "اكتب الـ Study Notes", cancel: "إلغاء", yes: "أيوه، كمّل", recAgain: "سجّل تاني", qShort: "التسجيل ده قصير أوي. أستخدمه؟", qFew: w => `اتسمع كلام قليل بس: «${w}» أعمل منه ملاحظات؟`, qText: "دول كام كلمة بس. جملة كاملة هتطلّع ملاحظات أحسن. أعمل ملاحظاتي كده؟", more: "أكتب كمان",
       hint: "اتكلم أو اكتب، بالعربي أو الإنجليزي أو الاتنين. لما أوقّف التسجيل، ملاحظاتي بتبدأ لوحدها.", ai: "علشان الملاحظات تتعمل، كلامي بيروح لخدمة ذكاء اصطناعي مش بتتدرب عليه.", priv: "الخصوصية", recOn: "التسجيل شغال. دوس وقّف علشان تخلّص.", recOnI: "التسجيل شغال. أقدر أفتح تطبيق الكتاب المقدس وأرجع. دوس وقّف علشان تخلّص.", recOnA: "التسجيل شغال. التليفون ده ممكن يقفل المايك لو سبت الصفحة. دوس وقّف علشان تخلّص.",
       kBack: c => `تسجيلي (${c}) لسه هنا، وكلامه لسه ما اتكتبش.`, kCut: c => `التليفون قفل المايك. اللي سجّلته (${c}) محفوظ.`, goOn: "كمّل التسجيل", muted: "التليفون وقّف المايك. اللي بقوله دلوقتي مش بيتسجّل.", gap: c => `المايك كان مقفول ${c} وأنا برّه الصفحة. لو قلت حاجة ساعتها، محتاج أقولها تاني.`, prep: "بنجهّز التسجيل…", hear: "بنكتب اللي قلته…", shape: "بنجمّع كلامي في نقط واضحة. وممكن أقفل الصفحة كمان.", studying: "بنكتب الـ Study Notes ونراجعها. كام دقيقة، وممكن أقفل الصفحة…",
       raw: "كلامي زي ما هو", refl: "تأملاتي", notes: "Study Notes", unchecked: "المراجعة التانية ما اشتغلتش المرة دي، فمحتاج يتقرا مرة بتركيز.", foot: "الـ Study Notes بتوسّع أفكاري، فمش كل كلمة هنا كلامي. راجعها على الكتاب المقدس.", added: "كلمات هنا ماكانتش في كلامي:", changed: "غيّرت كلامي بعد ما الملاحظات دي اتعملت.", day: n => `افتح يوم ${n}`,
@@ -295,7 +295,7 @@
     const msg = on ? vSay(x) : j ? x[j.err || j.st] : stale ? x.changed : n || raw ? "" : x.hint;
     const b = (id, cls, inner, dis) => `<button type="button" class="${cls} vbtn" data-a="${id}" data-i="${i}"${dis ? " disabled" : ""}>${inner}</button>`;
     // A recording made by mistake: nothing goes on before I say so.
-    if (j && j.ask && !on) return `<p class="vask" role="status" dir="${lang === "ar" ? "rtl" : "ltr"}">${esc(j.ask.words === undefined ? x.qShort : x.qFew(j.ask.words))}</p><div class="vrow">${b("vYes", "solid", esc(x.yes))}${b("vAgain", "ghost", esc(x.recAgain))}${b("vCancel", "ghost", esc(x.cancel))}</div>`;
+    if (j && j.ask && !on) return `<p class="vask" role="status" dir="${lang === "ar" ? "rtl" : "ltr"}">${esc(j.ask.typed ? x.qText : j.ask.words === undefined ? x.qShort : x.qFew(j.ask.words))}</p><div class="vrow">${b("vYes", "solid", esc(x.yes))}${j.ask.typed ? b("vMore", "ghost", esc(x.more)) : b("vAgain", "ghost", esc(x.recAgain)) + b("vCancel", "ghost", esc(x.cancel))}</div>`;
     // A recording that stopped without me: what was said is safe, and I can go on or use it.
     if (j && j.kept && !on) return `<p class="vask" role="status" dir="${lang === "ar" ? "rtl" : "ltr"}">${esc((j.why === "back" ? x.kBack : x.kCut)(vClock(j.kept.secs)))}</p>${j.mic ? `<p class="small vmsg bad"><span>${esc(x.eMic)}</span></p>` : ""}<div class="vrow">${j.kept.secs < VMAX - 5 ? b("vGoOn", "solid", esc(x.goOn), !!vRec) : ""}${b("vUse", "ghost", esc(x.make))}${b("vCancel", "ghost", esc(x.cancel))}</div>`;
     const act = idle && card ? b("vCancel", "ghost", esc(x.cancel)) : on || busy || idle ? "" : j && j.err && (j.mp3 || raw) && j.err !== "eMic" ? b("vRetry", "solid", esc(x.retry)) : raw && (!snOf(i) || stale || !card) ? b("vMake", "solid", esc(n ? x.again : x.make)) : n && !n.study ? b("vStudy", "solid", esc(x.study)) : "";
@@ -408,7 +408,10 @@
   }
   const SHORT = 3, FEW = 6; // seconds, words
   const vAsk = (i, ask) => { edit.set(dayOf(i), i); job(i, { ask, idle: true }); };
-  function vYes(i) { const a = (vJobs.get(i) || {}).ask; if (!a) return; if (a.words === undefined) vTake(i, { blob: a.blob }, true); else vPut(i, a.words); }
+  function vYes(i) { const a = (vJobs.get(i) || {}).ask; if (!a) return; if (a.typed) vMake(i, true); else if (a.words === undefined) vTake(i, { blob: a.blob }, true); else vPut(i, a.words); }
+  // Written words ask too (Kamel, 25 Dec 2026: "At least it has to be a sentence"). Writing on takes the question away.
+  function vMore(i) { vUnask(i); const e = $("todayNote"); if (e) { e.focus(); getSelection().selectAllChildren(e); getSelection().collapseToEnd(); } }
+  function vUnask(i) { const j = vJobs.get(i); if (j && j.ask && j.ask.typed) { vJobs.delete(i); renderVoiceBar(); } }
   const vAgain = i => { vDropRec(i); vStart(i); };
   let lameP = null;
   const lame = () => lameP || (lameP = new Promise((ok, no) => { const s = document.createElement("script"); s.src = "/five-day-plan/voice-lame.js"; s.onload = ok; s.onerror = () => { lameP = null; s.remove(); no(new Error("lame")); }; document.head.appendChild(s); }));
@@ -462,7 +465,7 @@
     const old = noteOf(i).trim(), all = (old ? old + "\n\n" : "") + transcript;
     delete drafts[i]; vPatch(i, { note: all.slice(0, F.NOTE_MAX) }); recDrop(i); // safe as words now
     if (all.length > F.NOTE_MAX) toast(vt().eFull);
-    vMake(i);
+    vMake(i, true);
   }
   const vPatch = (k, p) => { recSet(k, p); state = F.cleanState(state); save(); };
   // Saves the note, points the day at it, then removes the one it replaces.
@@ -474,9 +477,10 @@
     return true;
   }
   const bare = s => s.replace(/[\u2066\u2069]/g, "");
-  async function vMake(i) {
-    if (needSignIn(() => vMake(i))) return;
+  async function vMake(i, sure) {
+    if (needSignIn(() => vMake(i, sure))) return;
     const raw = rawOf(i), gen = vGen; if (!raw) return job(i);
+    if (!sure && raw.split(/\s+/).length < FEW) return vAsk(i, { typed: true });
     edit.delete(dayOf(i)); // the box closes: from here the reflection is a note with its progress under it
     vQueue(i, false);
   }
@@ -555,7 +559,7 @@
   const vnShow = k => { trSoon(); redrawDay(dayOf(k)); if (view === "journal") renderJournal(); };
   function vRetry(i) {
     const j = vJobs.get(i) || {}, n = vnOf(i);
-    if (j.mp3) vTake(i, j.mp3); else if (j.study && n && n.src === vHash(rawOf(i))) vStudy(i); else vMake(i);
+    if (j.mp3) vTake(i, j.mp3); else if (j.study && n && n.src === vHash(rawOf(i))) vStudy(i); else vMake(i, true);
   }
   function voiceReset() { vGen++; store.set(VPK, {}); [...naps].forEach(f => f()); trPick.clear(); trJobs.clear(); try { localStorage.removeItem(TRK); localStorage.removeItem(TRF); } catch (e) {} if (vRec) vRec.drop = true; vStop(); recDropAll(); allRefs().forEach(k => { if (snOf(k)) vnDrop(snOf(k)); }); vJobs.clear(); vnCache.clear(); vnTried.clear(); if (token) vApi("DELETE", { all: "1" }).catch(() => {}); }
   // Pressing a button here must not take the focus out of the writing box first: that redraws the day and loses the press.
@@ -563,6 +567,6 @@
   document.addEventListener("click", e => {
     const g = e.target.closest("[data-goday]"); if (g) { const r = $("reader"); if (r.open) r.close(); selDay = +g.dataset.goday; stripMove = "center"; go("today"); window.scrollTo({ top: 0 }); return; }
     const b = e.target.closest(".vbtn"); if (!b) return; const i = +b.dataset.i, a = document.activeElement; if (isNote(a)) a.blur();
-    ({ vMic: k => vStart(k), vStop, vGoOn, vUse, vCancel, vYes, vAgain, vMake, vStudy: k => vStudy(k), vRetry, vDone, vOpen })[b.dataset.a](i);
+    ({ vMic: k => vStart(k), vStop, vGoOn, vUse, vCancel, vYes, vAgain, vMore, vMake: k => vMake(k), vStudy: k => vStudy(k), vRetry, vDone, vOpen })[b.dataset.a](i);
   });
   document.addEventListener("change", e => { if (e.target.id !== "vFile" || !e.target.files.length) return; const f = e.target.files[0], i = +e.target.dataset.i; e.target.value = ""; vTake(i, f); });

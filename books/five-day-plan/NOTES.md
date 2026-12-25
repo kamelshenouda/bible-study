@@ -150,6 +150,6 @@ He wants one look only ("the 4 looks are confusing me") and is leaning to "By bo
 
 He tapped record by mistake, stopped at once, and notes were made from "So."
 
-- A recording under 3 seconds asks before anything is sent; one with fewer than 6 words asks before anything is saved or made: Yes, go on / Record again / Cancel (`SHORT`, `FEW` in voice.js). Typed words don't ask: "Make my notes" is already a choice.
+- A recording under 3 seconds asks before anything is sent; one with fewer than 6 words asks before anything is saved or made: Yes, go on / Record again / Cancel (`SHORT`, `FEW` in voice.js). Written words ask too, when "Make my notes" is tapped with fewer than 6 words (Kamel, 25 Dec: "At least it has to be a sentence"): Yes, go on / Keep writing. It asks and doesn't block, because a true sentence can be shorter ("God is with me").
 - Cancel shows while recording, while the words are written down, and while the notes are made. Before the words are written down the recording is thrown away (`vDropRec`). After that my words stay as a note to edit, remove or make notes from later, and a reflection already made stays without its Study Notes.
 - The server stops before its next step (`DELETE ?job=`), so no credit goes on it. A note cancelled before its Study Notes carries `stopped: true`, so no device starts them by itself.
