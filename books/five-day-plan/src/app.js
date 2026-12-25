@@ -688,7 +688,7 @@
       <ul class="chl">${parts.map(x => `<li>${tick(x)}${chips(x[0])}</li>`).join("")}</ul>
       <div class="tread">${readBtn}</div>
       ${refl}`;
-    cardShow();
+    cardShow(); daysGrow();
     const s = $("strip"), sel = s && s.querySelector(".sd.sel"), c = sel && sel.closest(".wkp") || sel;
     s.scrollLeft = keep;
     if (stripMove && c) { const r = c.getBoundingClientRect(), b = s.getBoundingClientRect(); s.scrollBy({ left: r.left + r.width / 2 - (b.left + b.width / 2), behavior: stripMove === "smooth" && !calm ? "smooth" : "auto" }); }
