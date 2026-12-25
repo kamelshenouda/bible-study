@@ -46,6 +46,8 @@ const expect = (c, m) => { if (!c) throw new Error("FAILED: " + m); }, T0 = Date
 const soon = async f => { for (let i = 0; i < 100; i++) { if (await f()) return true; await new Promise(r => setTimeout(r, 50)); } return false; };
 // A plan that began three weeks ago, with Day 1 already written: a second source for the Study Notes.
 const sun = F.nextSunday(new Date()), start = F.iso(F.addDays(sun, -28));
+// Translate, edit and remove are behind a card's three dots.
+const act = async (p, sel) => { const d = p.locator(sel).first().locator("xpath=ancestor::details[contains(@class,'cmore')]"); if (await d.count() && !(await d.evaluate(e => e.open))) await d.locator("summary").click(); await p.click(sel); };
 const RETRY = "[data-a=vRetry]", MAKE = "[data-a=vMake]", MIC = "[data-a=vMic]", STOP = "[data-a=vStop]", CARD = "#refl .rcard", att = { state: "attached" };
 const plan = () => JSON.stringify(F.cleanState({ start, nt: 1, on: true, st: 1, days: { 0: { note: "God spoke into the dark", t: 1 } } }));
 const saved = who => JSON.parse(db.get("five-day-plan:" + who)), noteDay = who => Object.entries(saved(who).days).find(([, d]) => d.sn);
@@ -67,6 +69,7 @@ try {
     const made = w => asked.filter(b => b.messages[0].content.startsWith(w)).length, count = () => [made("You turn"), made("You write")], YES = "[data-a=vYes]", AGAIN = "[data-a=vAgain]", NO = "[data-a=vCancel]", DONE = CARD + " .study .principle";
     const words = () => (saved("guest").days[Object.keys(saved("guest").days).pop()] || {}).note || "", box = z => z.waitForSelector(MIC), record = async (z, ms) => { await z.click(MIC); await z.waitForSelector(STOP); await z.waitForTimeout(ms); await z.click(STOP); };
     const z = await open("guest"), n0 = count(); await box(z); await z.waitForFunction(() => /guest/i.test(document.getElementById("acct").textContent));
+    expect(!(await z.isVisible(".vfile")), "voice memo waits behind the arrow in Record"); await z.click(".vsplit summary"); { const [f] = await Promise.all([z.waitForEvent("filechooser"), z.click(".popm .vfile")]); expect(!!f && await noScroll(z), "the arrow opens it"); } await z.keyboard.press("Escape");
     await z.click(MIC); await z.waitForSelector(STOP); await z.waitForTimeout(600); await shot(z, "9-recording"); expect(!(await z.$("#vFile")), "nothing but Stop and Cancel while recording"); await z.click(NO); await box(z); await z.waitForTimeout(400);
     expect(sent === 0 && !(await z.$(STOP)) && !(await z.$(YES)), "cancelled while recording: nothing is sent"); step("Cancel while recording drops it");
     await record(z, 500); await z.waitForSelector(YES); await z.waitForTimeout(300); expect(sent === 0, "a very short recording is not sent before I say so"); await shot(z, "9-short"); await z.click(NO); await box(z); expect(sent === 0 && !(await z.$(YES)), "dropped");
@@ -77,9 +80,9 @@ try {
     await few("God is with me"); await z.waitForSelector(MORE); await shot(z, "9-typed-few"); expect(String(count()) === String(n0) && !(await z.$(CARD)) && await z.isVisible("#todayNote"), "a few written words ask first");
     await z.click(MORE); await z.waitForSelector(MAKE); expect(await z.evaluate(() => document.activeElement.id) === "todayNote" && /God is with me/.test(await z.textContent("#todayNote")), "Keep writing goes back to my words"); await z.keyboard.type("!"); expect(/God is with me!/.test(await z.textContent("#todayNote")), "at the end of them");
     await z.click(MAKE); await z.waitForSelector(MORE); await z.click("#todayNote"); await z.keyboard.type(" a"); await z.waitForSelector(MORE, { state: "detached" }); step("a few written words ask first; Keep writing, or just writing on");
-    slow = 3500; await few("God is with me"); await z.click(YES); await z.waitForSelector(CARD + " .vpage"); await z.click(NO); await z.click(CARD + " [data-edit]"); await z.waitForSelector("#todayNote"); step("Yes goes on with a few written words");
+    slow = 3500; await few("God is with me"); await z.click(YES); await z.waitForSelector(CARD + " .vpage"); await z.click(NO); await act(z, CARD + " [data-edit]"); await z.waitForSelector("#todayNote"); step("Yes goes on with a few written words");
     await z.click("#todayNote"); await z.keyboard.press("Control+A"); await z.keyboard.type(SAID); await z.click(MAKE); await z.waitForSelector(CARD + " .vpage"); await shot(z, "9-making"); await z.click(NO); await z.waitForSelector(CARD + " " + MAKE);
-    expect(words() === SAID && await z.isVisible(CARD + " [data-edit]") && await z.isVisible(CARD + " [data-rm]"), "my words stay, to edit or remove"); await shot(z, "9-cancelled"); await z.waitForTimeout(7500); expect(made("You write") === n0[1] && !noteDay("guest"), "the server stops too");
+    expect(words() === SAID && !(await z.isVisible(CARD + " [data-edit]")), "my words stay, the rest is behind the three dots"); await z.click(CARD + " .cmore > summary"); expect(await z.isVisible(CARD + " [data-edit]") && await z.isVisible(CARD + " [data-rm]") && await noScroll(z), "edit and remove in the menu"); await z.keyboard.press("Escape"); expect(!(await z.isVisible(CARD + " .popm")), "Escape closes it"); await shot(z, "9-cancelled"); await z.waitForTimeout(7500); expect(made("You write") === n0[1] && !noteDay("guest"), "the server stops too");
     await z.reload(); await z.waitForSelector(CARD); await z.waitForTimeout(1500); expect(made("You write") === n0[1] && !(await z.$(".vpage")), "it doesn't start again by itself"); step("Cancel while my notes are made keeps my words and stops everything");
     await z.click(CARD + " " + MAKE); await z.waitForSelector(CARD + " .vwrite", { timeout: 20000 }); await z.click(NO); const STUDYB = CARD + " [data-a=vStudy]"; await z.waitForSelector(STUDYB); expect(await z.isVisible(CARD + " .prefl .vnote"), "my reflection stays"); await z.waitForTimeout(4000); const n1 = count();
     await z.reload(); await z.waitForSelector(STUDYB); await z.waitForTimeout(1500); expect(String(count()) === String(n1) && !(await z.$(".vwrite")), "the Study Notes don't start again by themselves"); slow = 0;
@@ -151,7 +154,7 @@ try {
   const g = await open("guest"); await g.waitForFunction(() => /guest/i.test(document.getElementById("acct").textContent)); await g.waitForSelector(MIC);
   expect(await g.isVisible(".vai a"), "says where the words go"); await g.click("#todayNote"); await g.keyboard.type(SAID); await g.click(MAKE); await g.waitForSelector(CARD + " .study .principle", att);
   expect((await g.textContent(CARD)).includes(ANYONE), "neutral wording for others"); step("anyone signed in: notes in wording that fits everyone");
-  db.set(`five-day-plan-use:${new Date().toISOString().slice(0, 10)}:shape:guest`, "6"); await g.click(CARD + " [data-edit]"); await g.keyboard.press("End"); await g.keyboard.type(" more"); await g.click(MAKE); await g.waitForFunction(() => /limit|لحد/.test((document.querySelector("#refl .vmsg") || {}).textContent));
+  db.set(`five-day-plan-use:${new Date().toISOString().slice(0, 10)}:shape:guest`, "6"); await act(g, CARD + " [data-edit]"); await g.keyboard.press("End"); await g.keyboard.type(" more"); await g.click(MAKE); await g.waitForFunction(() => /limit|لحد/.test((document.querySelector("#refl .vmsg") || {}).textContent));
   expect(!(await g.$(RETRY)) && await g.$(CARD + " [data-edit]") !== undefined && await g.$(CARD + " .study"), "the daily limit is explained and nothing is lost"); step("the daily limit is explained; words and old notes stay");
   { // signed out: the box is there, and making notes asks for sign-in first
     const c = await browser.newContext(); c.setDefaultTimeout(9000); await c.route("https://accounts.google.com/gsi/client", r => r.abort()); const s = await c.newPage(); await s.addInitScript(pl => localStorage.setItem("five-day-plan-v1", pl), plan()); await s.goto(base);
@@ -191,9 +194,9 @@ try {
     for (let k = 0; k < 4; k++) await p.click('#refl [data-sz="1"]:not([disabled])').catch(() => {}); expect(await noScroll(p) && await p.isDisabled('#refl [data-sz="1"]'), "largest text still fits the screen"); await shot(p, "2e-biggest");
   }
   { // translation: made once, saved with the note, and the original is one tap away
-    const n0 = asked.length, was = await p.textContent("#refl .prefl"); await p.click("#refl [data-tr]"); await p.waitForFunction(w => document.querySelector("#refl .prefl").textContent !== w, was);
+    const n0 = asked.length, was = await p.textContent("#refl .prefl"); await act(p, "#refl [data-tr]"); await p.waitForFunction(w => document.querySelector("#refl .prefl").textContent !== w, was);
     const now = await p.textContent(CARD); expect(/English line|سطر بالعربي/.test(now) && await p.$eval("#refl .prefl .vnote", e => e.lang) === (ar ? "en" : "ar"), "shown in the other language"); expect(asked.length === n0 + 1, "one request"); await shot(p, "2f-translated");
-    await p.click("#refl [data-tr]"); expect((await p.textContent("#refl .prefl")) === was, "the original is back"); await p.click("#refl [data-tr]"); expect(asked.length === n0 + 1 && (await p.textContent("#refl .prefl")) !== was, "the translation is kept, not made again"); await p.click("#refl [data-tr]"); step("translate, view original, view translation");
+    await act(p, "#refl [data-tr]"); expect((await p.textContent("#refl .prefl")) === was, "the original is back"); await act(p, "#refl [data-tr]"); expect(asked.length === n0 + 1 && (await p.textContent("#refl .prefl")) !== was, "the translation is kept, not made again"); await act(p, "#refl [data-tr]"); step("translate, view original, view translation");
   }
   await p.reload(); await p.waitForSelector(CARD); expect(!(await p.$("#todayNote")) && !(await p.$(CARD + " .prefl")), "after reloading: a closed note, no box");
   expect(await p.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue("--rs").trim()) === "1.5", "text size remembered"); for (let k = 0; k < 3; k++) await p.click('#refl [data-sz="-1"]');
@@ -202,10 +205,11 @@ try {
     await p.click("#addRefl"); await p.waitForSelector("#todayNote"); expect((await p.textContent("#todayNote")) === "" && (await p.$$(CARD)).length === 1, "an empty box under the first note"); const w2 = ar ? "ربنا بيسمع الصلاة في كل وقت." : "God hears prayer, also in the night.";
     await p.keyboard.type(w2); await p.waitForTimeout(200); await shot(p, "2g-second"); await p.click(MAKE); await p.waitForFunction(() => document.querySelectorAll("#refl .rcard .study").length === 2); await p.waitForTimeout(200);
     const d = saved("kamel").days[day]; expect(d.more && d.more[1].sn && d.more[1].note.includes(w2) && d.sn && d.note.includes(SAID.slice(0, 10)) && d.o, "both saved with the day: " + JSON.stringify(d)); step("a second reflection the same day gets its own note and Study Notes");
+    { const c2 = `#refl .rcard[data-k="${day}.1"]`; await p.waitForSelector(c2 + " .pstudy.vnew", att); if (!(await p.isVisible(c2 + " .pstudy"))) await p.click(c2 + " .card > summary"); await p.click(c2 + " .pstudy > summary"); expect(!(await p.$(c2 + " .vnew")) && !(await p.$(c2 + " .vtag")), "opening its Study Notes ends the highlight"); await p.reload(); await p.waitForSelector(c2); expect(!(await p.$(c2 + " .vnew")), "also after reloading"); await p.click(c2 + " .card > summary"); }
     // An old page that knows one reflection a day can't wipe the second.
     const oldPage = saved("kamel"); Object.values(oldPage.days).forEach(x => { delete x.more; x.t = Date.now(); });
     await p.evaluate(([b, k]) => fetch("/api/five-day-plan", { method: "PUT", headers: { Authorization: "Bearer " + k, "Content-Type": "application/json" }, body: JSON.stringify(b) }), [oldPage, TOKENS.kamel]); expect(saved("kamel").days[day].more, "kept when an old page syncs"); step("a page opened before this update can't lose it");
-    await p.click(`#refl .rcard[data-k="${day}.1"] [data-rm]`); await p.click(`#refl .rcard[data-k="${day}.1"] [data-rm]`); expect(await soon(async () => !saved("kamel").days[day].more && saved("kamel").days[day].sn && (await p.$$(CARD)).length === 1), "removed alone"); step("removing it (two taps) leaves the first");
+    await act(p, `#refl .rcard[data-k="${day}.1"] [data-rm]`); await act(p, `#refl .rcard[data-k="${day}.1"] [data-rm]`); expect(await soon(async () => !saved("kamel").days[day].more && saved("kamel").days[day].sn && (await p.$$(CARD)).length === 1), "removed alone"); step("removing it (two taps) leaves the first");
   }
   await p.click(`#today .sd[data-j="${day - 1}"]`); await p.waitForFunction(d => +document.getElementById("refl").dataset.day === d, day - 1);
   await p.click(MIC); await p.waitForSelector(STOP); await p.waitForTimeout(3300); await shot(p, "3-recording");
@@ -216,7 +220,7 @@ try {
   await p.waitForFunction(() => !document.querySelector("[data-a=vStop]")); for (let k = 0; k < 40 && !(saved("kamel").days[day - 2] || {}).sn; k++) await p.waitForTimeout(150);
   expect(saved("kamel").days[day - 2].sn && +(await p.getAttribute("#refl", "data-day")) === day, "leaving the day finishes its recording for that day"); step("leaving the day while recording keeps the words with the right day");
 
-  if (!(await p.$(CARD + " [data-edit]"))) await p.click("#refl .card > summary"); await p.click(CARD + " [data-edit]"); await p.waitForSelector("#todayNote"); await p.keyboard.press("Control+End"); await p.keyboard.type(" more"); await p.waitForSelector("#vx " + MAKE); await shot(p, "3b-edit");
+  if (!(await p.$(CARD + " [data-edit]"))) await p.click("#refl .card > summary"); await act(p, CARD + " [data-edit]"); await p.waitForSelector("#todayNote"); await p.keyboard.press("Control+End"); await p.keyboard.type(" more"); await p.waitForSelector("#vx " + MAKE); await shot(p, "3b-edit");
   await p.click("[data-a=vDone]"); await p.waitForSelector(CARD + " .study", att); expect(await p.isVisible(CARD + " " + MAKE), "old notes stay, with the offer to make them again"); step("Edit reopens the box; changed words offer to make the notes again");
   { const id = saved("kamel").days[day].sn; await p.click(CARD + " " + MAKE); for (let k = 0; k < 40 && (saved("kamel").days[day].sn === id || !(await p.$(CARD + " .study"))); k++) await p.waitForTimeout(150); expect(saved("kamel").days[day].sn !== id && !(await p.$(CARD + " " + MAKE)), "made again"); step("making the notes again replaces them"); }
   await p.waitForTimeout(500);
@@ -226,12 +230,12 @@ try {
   await q.click('#jSz [data-sz="1"]'); expect(await noScroll(q), "journal: no sideways scroll"); await shot(q, "4b-journal-open"); await q.click('#jSz [data-sz="-1"]');
   await q.fill("#jq", ar ? "يعقوب" : "James"); await q.waitForTimeout(200); expect((await q.$$("#journal .ent")).length === 3, "search reaches the notes"); await q.fill("#jq", "");
   await q.click("#journal .eh"); await q.waitForSelector("#reader .study"); const order = await q.$$eval("#reader .part", e => e.map(x => x.className.split(" ").pop())); expect(order.join() === "pstudy,prefl" && await q.$eval("#reader .prefl > .fb", e => e.lastElementChild.matches(".vraw:not([open])")), "reflection with the own words closed at its foot, after the Study Notes: " + order);
-  { const was = await q.textContent("#reader .prefl"); await q.click("#reader [data-tr]"); await q.waitForFunction(w => document.querySelector("#reader .prefl").textContent !== w, was); await q.click("#reader [data-tr]"); expect((await q.textContent("#reader .prefl")) === was, "original back in the reader"); }
+  { const was = await q.textContent("#reader .prefl"); await act(q, "#reader [data-tr]"); await q.waitForFunction(w => document.querySelector("#reader .prefl").textContent !== w, was); await act(q, "#reader [data-tr]"); expect((await q.textContent("#reader .prefl")) === was, "original back in the reader"); }
   await q.waitForTimeout(500); await q.screenshot({ path: path.join(shots, `${kind}-5-reader.png`) }); await q.click("#rX");
   { // Day 1 has only typed words: its translation is kept on this device
-    const c0 = '#journal .rcard[data-k="0"]'; await q.click(c0 + " summary"); await q.click(c0 + " [data-tr]"); const sideways = ar ? "سطر بالعربي" : "سطر بالعربي"; await q.waitForFunction(([c]) => !document.querySelector(c + " .rtext").textContent.includes("God spoke"), [c0]).catch(() => {}); await q.waitForTimeout(200);
-    if (!ar) { expect((await q.textContent(c0 + " .rtext")).includes(sideways), "words without notes are translated too"); await q.click(c0 + " [data-tr]"); expect((await q.textContent(c0 + " .rtext")).includes("God spoke"), "and back"); }
-    else await q.click(c0 + " [data-tr]"); // it was already in Arabic by itself, so the first tap showed the original
+    const c0 = '#journal .rcard[data-k="0"]'; await q.click(c0 + " summary"); await act(q, c0 + " [data-tr]"); const sideways = ar ? "سطر بالعربي" : "سطر بالعربي"; await q.waitForFunction(([c]) => !document.querySelector(c + " .rtext").textContent.includes("God spoke"), [c0]).catch(() => {}); await q.waitForTimeout(200);
+    if (!ar) { expect((await q.textContent(c0 + " .rtext")).includes(sideways), "words without notes are translated too"); await act(q, c0 + " [data-tr]"); expect((await q.textContent(c0 + " .rtext")).includes("God spoke"), "and back"); }
+    else await act(q, c0 + " [data-tr]"); // it was already in Arabic by itself, so the first tap showed the original
   }
   await q.click("#expBtn"); await q.click('[data-x="txt"]'); const [dl] = await Promise.all([q.waitForEvent("download"), q.click("#exGo")]); const md = fs.readFileSync(await dl.path(), "utf8");
   expect(md.includes(STUDY.principle) && md.includes(REFL.saw[0]) && md.includes("James") !== ar, "text export has all three parts");

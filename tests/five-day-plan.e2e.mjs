@@ -383,6 +383,7 @@ try {
     const PNG = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAIAAABLbSncAAAAEklEQVR4nGNgYGD4z0AswK4SAFXuAf8EPy+xAAAAAElFTkSuQmCC", "base64");
     const a = await device({ viewport: { width: 1200, height: 900 }, reducedMotion: "reduce" }, true);
     await waitText(a, "sync", "Synced"); await tab(a, "today");
+    expect(!(await a.locator("#addPh").count()), "adding photos is hidden for now"); await a.evaluate(() => localStorage.setItem("five-day-plan-photo-add", "true")); await a.reload(); await waitText(a, "sync", "Synced"); await tab(a, "today");
     await a.locator("#phIn").setInputFiles({ name: "p.png", mimeType: "image/png", buffer: PNG });
     await a.waitForFunction(() => document.querySelectorAll("#today .ph img").length === 1 && document.querySelector("#today .ph img").naturalWidth > 0, null, { timeout: 8000 });
     await a.waitForTimeout(1200);

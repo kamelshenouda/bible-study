@@ -790,6 +790,13 @@ dialog.reader #lbox{z-index:10}
 .vx{margin-top:12px}.vrow{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
 .vrow .vbtn,.vfile{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;font-size:14px;letter-spacing:0;text-transform:none;cursor:pointer}
 [lang="ar"] :is(.vrow .vbtn,.vfile){font-size:15px}.vrow .num{font-size:14px;font-variant-numeric:tabular-nums}
+/* Record with its arrow, one button (Kamel, 26 Dec 2026); .pop is the small menu it opens */
+.vsplit{position:relative;display:inline-flex;align-items:stretch;padding:0;letter-spacing:0;text-transform:none}.solid.vsplit:active{transform:none}.vrow .vsplit>.vbtn{border:0;background:none;color:inherit;font:inherit;font-size:14px;padding:0;padding-inline:20px 10px}[lang="ar"] .vrow .vsplit>.vbtn{font-size:15px}.vsplit>.vbtn[disabled]{opacity:.4}
+.vsplit .pop{position:static}.vsplit .popm{inset-inline:0 auto;min-width:100%}.vsplit .pop>summary{width:44px;min-height:44px;padding-inline-end:4px;border-radius:999px}.vsplit .pop>summary::before{content:"";position:absolute;inset-inline-start:0;top:13px;bottom:13px;width:1px;background:currentColor;opacity:.22}.vsplit .pop .chev{width:18px;height:18px;margin:0;color:inherit}
+.pop{position:relative}.pop>summary{position:relative;display:grid;place-items:center;list-style:none;cursor:pointer}.pop>summary::-webkit-details-marker{display:none}.pop>summary:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}.pop[open]>summary .chev{transform:rotate(180deg)}
+.popm{position:absolute;z-index:4;top:calc(100% + 8px);inset-inline-end:0;min-width:190px;padding:6px;border:1px solid var(--line);border-radius:var(--ri,8px);background:var(--pop);box-shadow:0 16px 40px rgba(0,0,0,.35);animation:popin .22s cubic-bezier(.22,1,.36,1)}:root{--pop:#16233f}[data-theme="light"]{--pop:#fff}[data-theme="light"] .popm{box-shadow:0 16px 40px rgba(16,35,74,.18)}
+.popm>*{display:flex;align-items:center;gap:12px;width:100%;min-height:46px;padding:0 12px;border:0;border-radius:calc(var(--ri,8px) - 5px);background:none;color:var(--ink);font:400 15px/1.4 Montserrat,sans-serif;letter-spacing:0;text-transform:none;text-align:start;white-space:nowrap;cursor:pointer}[lang="ar"] .popm>*{font:400 16px/1.5 Cairo,sans-serif}.popm svg{flex:none;width:20px;height:20px;margin:0;color:var(--sub)}
+@keyframes popin{from{opacity:0;transform:translateY(-6px)}}@media (prefers-reduced-motion:reduce){.popm{animation:none}}
 .vrec svg{color:var(--down)}[data-theme="dark"] .vrec svg{color:#d6363c}
 .vfile input{position:absolute;opacity:0;width:1px;height:1px}.vfile:focus-within,.vbtn:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .vno{margin-top:14px}.vask{margin:0 0 14px;font:300 17px/1.5 Outfit,Cairo,sans-serif}[lang="ar"] .vask{font:400 17px/1.7 Cairo,sans-serif}
@@ -853,7 +860,7 @@ dialog.reader #lbox{z-index:10}
 .card .vnote .pt{border-top-color:var(--gline)}.card .vnote .pt>summary{padding:12px 0;align-items:flex-start}.card .vnote h5{font-size:calc(16px*var(--rs,1));line-height:1.45}.card .vnote[lang="ar"] h5{font-size:calc(17px*var(--rs,1))}.card .vnote h3{font-size:calc(19px*var(--rs,1))}
 .card .vnote .pt>summary .chev{box-sizing:border-box;width:26px;height:26px;margin:0;padding:5px;border-radius:50%;background:color-mix(in srgb,#2EA8F5 18%,transparent);color:var(--accent)}
 .card .vnote .forme{border:0;border-radius:var(--ri,6px);padding:12px 14px;background:linear-gradient(110deg,rgba(122,245,230,.13),rgba(61,108,242,.1))}.card .vnote .forme ul{list-style:none;padding:0}
-.card>.fb>.tags{border-top:0;padding-top:6px}.card .tags .tw:not(.tge){background:none}
+
 /* a reflection opened from the Journal: the same light on the whole page, so its card has no frame of its own */
 .card.lit{border:0;border-radius:0;background:none}
 /* the copy icon: beside the arrow of a reflection's card, on its own so a tap on it doesn't open the card */
@@ -861,6 +868,9 @@ dialog.reader #lbox{z-index:10}
 [data-copy].ok{color:var(--accent)}[data-copy]>span{position:absolute;top:100%;margin-top:-6px;padding:4px 10px;border-radius:999px;background:var(--btn);color:var(--btn-ink);font:600 12px/1.5 Montserrat,Cairo,sans-serif;white-space:nowrap;z-index:5;pointer-events:none}.kico[data-copy]{position:relative}.cpy:focus-visible{outline:2px solid var(--accent);outline-offset:-4px;border-radius:12px}
 .vhead{margin:-8px 0 2px;display:flex;align-items:center;justify-content:space-between;gap:12px}.vnote .vhead h4{margin:0}.vhead .vall.link{flex:none;margin:0;margin-inline-start:auto}.card .vall.link{font:400 13px/1.5 Montserrat,sans-serif;color:var(--muted);text-decoration:none}[lang="ar"] .card .vall.link{font:400 14px/1.6 Cairo,sans-serif}
 .card .ctools{flex-wrap:wrap;align-items:center;gap:0 22px;border-top:0;padding-top:0}.card .ctools .trbar{padding:0}.card .ctools .ghost{border:0;background:none;padding:0;color:var(--muted);font:400 14px/1.5 Montserrat,sans-serif;letter-spacing:0;text-transform:none}[lang="ar"] .card .ctools .ghost{font:400 15px/1.6 Cairo,sans-serif}.card .trbar .ghost svg{width:15px;height:15px;margin-inline-end:6px}
+/* the foot of a reflection's card: one line of topics that slides, and three dots */
+.cfoot{display:flex;align-items:center;gap:4px;min-height:44px}.card .cfoot .tags{flex:1;min-width:0;border:0;padding:0}.card .cfoot .tags:not(.on){flex-wrap:nowrap;overflow-x:auto;padding-block:6px;padding-inline-end:28px;scrollbar-width:none;-webkit-mask:linear-gradient(90deg,#000 calc(100% - 32px),transparent);mask:linear-gradient(90deg,#000 calc(100% - 32px),transparent)}.card .cfoot .tags[dir="rtl"]:not(.on){-webkit-mask:linear-gradient(270deg,#000 calc(100% - 32px),transparent);mask:linear-gradient(270deg,#000 calc(100% - 32px),transparent)}.cfoot .tags::-webkit-scrollbar{display:none}.cfoot .tags:not(.on) .tw{flex:none}
+.cmore{flex:none;margin-inline:auto -10px}.cmore>summary{width:44px;height:44px;border-radius:50%;color:var(--sub)}.cmore .popm{top:auto;bottom:calc(100% + 4px);inset-inline-end:6px}.popm [data-rm],.popm [data-rm] svg{color:var(--down)}.card .trn{margin-block:4px 8px}.trn.bad{color:var(--down)}
 @media (max-width:520px){.card>.fb{padding:0 11px 10px}.card>.fb>:not(.part){margin-inline:5px}}
 .vall.link{display:block;min-height:44px;padding:0;margin-top:8px}
 .ctools{display:flex;gap:10px;padding-top:14px;border-top:1px solid var(--line)}.ctools .ghost,.radd{min-height:44px}
@@ -883,9 +893,9 @@ dialog.reader #lbox{z-index:10}
 [lang="ar"] :is(.jseg button,.tw,.tgi){font-family:Cairo,sans-serif;font-size:15px}[lang="ar"] :is(.jseg button,.tw)[aria-pressed="true"]{font-weight:700}
 :is(.jseg button,.tw,.thr button):focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
 .twr{display:flex;gap:8px;max-width:720px;overflow-x:auto;margin-inline:-20px;padding:6px 20px;scrollbar-width:none}.twr::-webkit-scrollbar{display:none}.twr .tw{flex:none}
-.tws,.tags{display:flex;flex-wrap:wrap;gap:12px 8px;align-items:center}
+.tws,.tags{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 /* topics look like tags (Kamel, 25 Dec 2026): small, thin, the same corners as the cards; a finger has more room than the eye sees */
-.tw:not(.tge){position:relative;min-height:32px;padding:0 11px;border:1px solid color-mix(in srgb,var(--ink) 20%,transparent);border-radius:var(--rt,6px);background:color-mix(in srgb,var(--ink) 5%,transparent)}.tw:not(.tge)::after{content:"";position:absolute;inset:-6px -4px}.tw:not(.tge)[aria-pressed="true"]{border-color:var(--accent)}
+.tw:not(.tge){position:relative;min-height:32px;padding:0 11px;border:1px solid transparent;border-radius:var(--rt,6px);background:color-mix(in srgb,#2EA8F5 14%,transparent);color:var(--ink);font-size:13px}[lang="ar"] .tw:not(.tge){font-size:14px}.tw:not(.tge)::after{content:"";position:absolute;inset:-6px -4px}.tw:not(.tge)[aria-pressed="true"]{border-color:var(--accent)}
 .journal .thh{font:600 20px/1.4 Sora,sans-serif;margin:14px 0 0;color:var(--ink)}[lang="ar"] .journal .thh{font:700 21px/1.6 Cairo,sans-serif}.thn{margin:0 0 18px;color:var(--sub)}
 .thr{list-style:none;margin:0;padding:0;max-width:640px}.thr li{position:relative;padding-inline-start:22px;padding-bottom:18px;animation:thrise .5s cubic-bezier(.22,1,.36,1) both;animation-delay:calc(var(--i)*90ms)}
 .thr li::before{content:"";position:absolute;inset-inline-start:3px;top:12px;bottom:-6px;width:1px;background:linear-gradient(180deg,#2EA8F5,#3D6CF2);opacity:.55}.thr li:last-child::before{display:none}
@@ -895,7 +905,7 @@ dialog.reader #lbox{z-index:10}
 .thr [dir="rtl"] small{font:400 14px/1.6 Cairo,sans-serif}.thr [dir="rtl"] b{font:700 17px/1.6 Cairo,sans-serif}.thr [dir="rtl"] span{font:400 15px/1.65 Cairo,sans-serif}
 .tha{margin-top:4px;padding-top:12px;border-top:1px solid var(--line);max-width:640px}.tha p{margin:0;color:var(--sub)}
 @keyframes thrise{from{opacity:0;transform:translateY(10px)}}@media (prefers-reduced-motion:reduce){.thr li{animation:none}}
-.tags{margin-top:0;padding-block:16px;border-top:1px solid var(--line)}.tags [data-tg]{color:var(--accent)}.tags .tge{margin-inline-start:auto;font-size:13px}.tags.on [data-tgx]{color:var(--ink)}
+.tags{margin-top:0;padding-block:16px;border-top:1px solid var(--line)}.tags .tge{margin-inline-start:auto;font-size:13px}.tags.on [data-tgx]{color:var(--ink)}
 .tgi{flex:1 1 100%;min-height:44px;margin:4px 0;padding:0;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;color:var(--ink);font:300 16px Outfit,sans-serif;outline:none}[lang="ar"] .tgi{font-size:16px}.tgi:focus{border-color:var(--accent)}.tgs{flex:1 1 100%;margin-top:8px}.tgs .own{color:var(--accent)}
 
 /* ---------- the Home Screen app: the opening moment and the reminder ---------- */
