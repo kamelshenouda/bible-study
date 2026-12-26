@@ -1,4 +1,4 @@
-/* Verse links and the verse popover, shared by Daniel and From Adam to the Nations.
+/* Verse links and the verse popover, shared by Daniel, From Adam to the Nations and the Miracles.
    The page provides: U (strings, with U.books), VD (from tools/verses.mjs), esc().
    Optional: onVerse(open), called when the popover opens and closes, so a playing page can wait. */
 function ref(code){

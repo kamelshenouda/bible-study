@@ -12,6 +12,10 @@
 
 - An interactive family tree of the names in Genesis 4, 5 and 10, in English and Arabic. Went live on 26 Dec 2026. See `books/nations/NOTES.md`.
 
+## The Miracles of Jesus (`books/miracles`), https://bible.kamelnabil.com/miracles/
+
+- A numbered record of the 35 miracles the Gospels tell one by one, with the Gospels and verses for each, in English and Arabic. See `books/miracles/NOTES.md`.
+
 ## Next: Jesus in the Gospels (animated map)
 
 Kamel's idea (9 Dec 2026), in his words:
