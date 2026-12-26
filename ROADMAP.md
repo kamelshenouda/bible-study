@@ -8,7 +8,7 @@
 
 - All seven parts are written in English and Arabic (Damascus road to Rome, plus the later travels, labelled reconstructed), with the letters pinned where he wrote them and Wiersbe for every part. Went live on 9 Dec 2026. See `books/paul/NOTES.md`.
 
-## In preview: Adam to Jesus (`books/adam-to-jesus`)
+## Live: Adam to Jesus (`books/adam-to-jesus`), https://bible.kamelnabil.com/adam-to-jesus/
 
 - One family line with 59 key people, for youth in a study or on their own. Next: try it with 3 to 5 of them before adding names. See `books/adam-to-jesus/NOTES.md`.
 
