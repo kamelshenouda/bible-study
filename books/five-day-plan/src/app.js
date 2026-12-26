@@ -168,7 +168,7 @@
   };
   // iPhone gives a new Home Screen app a copy of Safari's cookies but not of its storage. So how I like the page (language,
   // colours, look, text size) also sits in a cookie, and the app opens the same way the first time.
-  const PREFS = ["lang", "theme", "look", "looks", "day-shape", "size"].map(k => "five-day-plan-" + k), PC = "fdp-prefs";
+  const PREFS = ["lang", "theme", "look", "looks", "day-shape", "size", "write"].map(k => "five-day-plan-" + k), PC = "fdp-prefs";
   const prefsKeep = () => { document.cookie = PC + "=" + encodeURIComponent(JSON.stringify(PREFS.map(k => store.get(k)))) + "; Path=/five-day-plan; Max-Age=15552000; Secure; SameSite=Strict"; };
   if (PREFS.some(k => store.get(k) !== null)) prefsKeep();
   else if (matchMedia("(display-mode: standalone)").matches) try { const c = document.cookie.split("; ").find(x => x.startsWith(PC + "=")); if (c) JSON.parse(decodeURIComponent(c.slice(PC.length + 1))).forEach((v, i) => { if (v !== null && PREFS[i]) localStorage.setItem(PREFS[i], JSON.stringify(v)); }); } catch (e) {}
@@ -1206,21 +1206,38 @@
   });
   $("expSheet").addEventListener("change", e => { if (e.target.id === "exFrom") exFrom = e.target.value; else if (e.target.id === "exTo") exTo = e.target.value; else return; renderExp(); });
   $("expSheet").addEventListener("close", () => $("expBtn").focus());
+  // Writing on a phone: only my words and their row, in exactly the space above the keyboard (Kamel, 26 Dec 2026: "the text …
+  // stay in the screen fully while eliminating all distractions"). The keyboard makes only the visual viewport smaller, so the
+  // page follows that one. Nothing moves in the document, so the keyboard and the cursor stay as they are.
+  const phone = matchMedia("(max-width:640px) and (pointer:coarse)"), vv = window.visualViewport; let wrBox = null, wrY = 0;
+  function wrFit() {
+    if (!wrBox) return; const st = document.documentElement.style; st.setProperty("--wt", vv.offsetTop + "px"); st.setProperty("--wh", vv.height + "px");
+    const s = getSelection(); if (!s.rangeCount || !wrBox.contains(s.anchorNode)) return; // the line I'm on stays in view
+    const r = s.getRangeAt(0).getBoundingClientRect(), b = wrBox.getBoundingClientRect(); if (r.height && r.bottom > b.bottom - 24) wrBox.scrollTop += r.bottom - b.bottom + 32;
+  }
+  // Two ways to try (Kamel, 26 Dec 2026: "I need to try p1 and p2 to assess"): Menu > Writing, in the looks only. See html[data-write].
+  function writing(box) {
+    const root = document.documentElement; if (box ? wrBox === box || !vv || !look() || !phone.matches : !wrBox) return;
+    if (box) { if (!wrBox) wrY = scrollY; wrBox = box; root.classList.add("writing"); wrFit(); }
+    else { wrBox = null; root.classList.remove("writing"); window.scrollTo({ top: wrY, behavior: "instant" }); }
+  }
+  if (vv) ["resize", "scroll"].forEach(n => vv.addEventListener(n, wrFit));
+  document.addEventListener("touchmove", e => { if (wrBox && !(wrBox.contains(e.target) && wrBox.scrollHeight > wrBox.clientHeight)) e.preventDefault(); }, { passive: false });
   // Writing a reflection waits for sign-in too; afterwards the same box is focused again.
   document.addEventListener("focusin", e => {
     if (!isNote(e.target)) return;
-    if (!GOOGLE_CLIENT_ID || token) { const k = +e.target.dataset.i; edit.set(dayOf(k), k); return; }
+    if (!GOOGLE_CLIENT_ID || token) { const k = +e.target.dataset.i; edit.set(dayOf(k), k); writing(e.target); return; }
     const id = e.target.id; e.target.blur();
     needSignIn(() => { const ta = $(id); if (ta) ta.focus(); });
   });
   document.addEventListener("input", e => {
     if (!isNote(e.target)) return;
-    const i = +e.target.dataset.i, v = noteVal(e.target).slice(0, F.NOTE_MAX); drafts[i] = v; vUnask(i);
+    const i = +e.target.dataset.i, v = noteVal(e.target).slice(0, F.NOTE_MAX); drafts[i] = v;
     recSet(i, { note: v }); save(true); renderVoiceBar();
   });
   document.addEventListener("focusout", e => {
     if (!isNote(e.target)) return;
-    noteCommit(+e.target.dataset.i);
+    writing(null); noteCommit(+e.target.dataset.i);
     setTimeout(() => { if (!isNote(document.activeElement)) render(); }, 250);
   });
   // Toolbar: keep the selection in the box, apply the format, save.
