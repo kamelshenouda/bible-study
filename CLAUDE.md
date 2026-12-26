@@ -44,7 +44,8 @@ api/                   Vercel functions: five-day-plan.js (Google sign-in + Upst
 hub/                   the home page (index.html) and upcoming.json (studies being planned)
 shared/bible/          the whole Smith & Van Dyke Arabic Bible (public domain)
 shared/map/            the animated-map engine (app.js, style.css) used by Paul and Jesus; each book's src/config.js sets it up
-shared/verses/         verse links and the Van Dyke popover (verses.js, style.css), used by Daniel and From Adam to the Nations
+shared/family/         the look shared by the family-tree studies (style.css), used by From Adam to the Nations and Adam to Jesus
+shared/verses/         verse links and the Van Dyke popover (verses.js, style.css), used by Daniel and the family-tree studies
 tools/                 build.mjs, avd.mjs (verse lookup), verses.mjs (tooltip verses for a book), check-quotes.mjs, basemap.mjs + relief.py (map data for map studies)
 tests/smoke.py         browser test: every page in EN/AR, dark/light, desktop/mobile, no errors
 commentary/            your copies of commentary books (gitignored, never commit)

@@ -8,6 +8,10 @@
 
 - All seven parts are written in English and Arabic (Damascus road to Rome, plus the later travels, labelled reconstructed), with the letters pinned where he wrote them and Wiersbe for every part. Went live on 9 Dec 2026. See `books/paul/NOTES.md`.
 
+## In preview: Adam to Jesus (`books/adam-to-jesus`)
+
+- One family line with 59 key people, for youth in a study or on their own. Next: try it with 3 to 5 of them before adding names. See `books/adam-to-jesus/NOTES.md`.
+
 ## Live: From Adam to the Nations (`books/nations`), https://bible.kamelnabil.com/nations/
 
 - An interactive family tree of the names in Genesis 4, 5 and 10, in English and Arabic. Went live on 26 Dec 2026. See `books/nations/NOTES.md`.

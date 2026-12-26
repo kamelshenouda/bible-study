@@ -1,0 +1,19 @@
+{
+ "slug": "adam-to-jesus",
+ "status": "planning",
+ "order": 6,
+ "title": "Adam to Jesus",
+ "titleAr": "من آدم ليسوع",
+ "summary": "One family line from Adam to Jesus, with 59 key people: why each one matters, what to read, and how they connect to Jesus.",
+ "summaryAr": "نسل واحد من آدم ليسوع، وفيه 59 شخص مهم: كل واحد مهم ليه، وأقرا عنه فين، وإزاي بيوصل ليسوع.",
+ "span": "Genesis–Luke",
+ "kind": "Family tree",
+ "kindAr": "شجرة عيلة",
+ "page": {
+  "shell": "src/page.html",
+  "css": ["../../shared/verses/style.css", "../../shared/family/style.css", "src/style.css"],
+  "globals": {"PEOPLE": "data/people.json", "CHAPTERS": "data/chapters.json", "VD": "data/avd-verses.json"},
+  "scripts": ["src/strings.en.js", "src/strings.ar.js", "../../shared/verses/verses.js"],
+  "app": "src/app.js"
+ }
+}

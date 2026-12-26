@@ -1,0 +1,69 @@
+/* Adam to Jesus: the tree. The rest of the page is in shared/family/style.css. */
+#tree-sec{--c:var(--ch)}
+.find{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin-bottom:12px}
+.search{position:relative;flex:0 1 320px}
+#q{width:100%;height:44px;padding:0 18px;font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:999px}
+#q::placeholder{color:var(--muted)}
+#hits{position:absolute;z-index:12;inset-inline:0;top:50px;padding:6px;background:var(--sheet);border:1px solid var(--line);border-radius:6px;box-shadow:0 10px 40px rgba(0,0,0,.3)}
+#hits button{display:block;width:100%;padding:9px 12px;border-radius:4px}#hits button:hover,#hits button:focus-visible{background:var(--panel-2)}
+#hits small{color:var(--muted);margin-inline-start:6px}#hits p{margin:0;padding:9px 12px;color:var(--muted)}
+.tries{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.tries span{color:var(--muted);margin-inline-start:6px}
+
+.tree{position:relative;max-width:760px;margin:0 auto;padding-bottom:12px}
+#links{position:absolute;top:0;left:0;overflow:visible;pointer-events:none}
+.link{--l:color-mix(in srgb,var(--c) 45%,var(--bg));fill:none;stroke:var(--l);stroke-width:1.5;stroke-linecap:round;transition:stroke .3s,stroke-width .3s}
+.link.thick{stroke-width:3;--l:color-mix(in srgb,var(--ink) 32%,var(--bg))}
+.link.far{stroke-dasharray:2 5}
+.link.lit{stroke:var(--accent);stroke-width:2.6}.link.thick.lit{stroke-width:5}
+[data-theme="dark"] .link.lit{filter:drop-shadow(0 0 5px var(--accent))}
+.chap{position:relative;width:fit-content;max-width:100%;margin:38px auto 0;padding:8px 18px;text-align:center}
+.chap h2{font-size:20px;line-height:1.35;margin-top:2px}.chap p{max-width:330px;margin:4px auto 0;font-size:14px;line-height:1.5;color:var(--muted)}
+.gap{position:relative;width:fit-content;margin:22px auto 0;text-align:center}
+.gap button{padding:3px 12px;font-size:13px;line-height:1.5;color:var(--muted);border:1px dashed var(--line);border-radius:999px}
+.gap button::after{content:" +"}.gap button[aria-expanded="true"]::after{content:" −"}
+.gap button:hover{color:var(--ink);border-color:var(--muted)}
+.gap ol{list-style:none;margin:6px 0 0;padding:0 10px 4px}.gap li{margin:0;line-height:1.65}
+.row{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);column-gap:30px;margin-top:36px;align-items:start}
+.gap+.row{margin-top:22px}
+.row:has(.branch){margin-top:46px}
+.pair{grid-column:2;display:flex;border:1.5px solid color-mix(in srgb,var(--ink) 45%,var(--bg));border-radius:999px;background:var(--bg);overflow:hidden;transition:border-color .3s}
+.node{line-height:1.2;color:var(--ink);transition:background .3s,color .3s,opacity .3s}
+.main{padding:11px 18px;font-family:Sora,sans-serif;font-weight:600;font-size:16px;background:var(--btn-bg);color:var(--btn-ink)}
+.wife{padding:11px 14px;font-size:16px;border-inline-start:1px solid var(--line)}
+.goal{border:0;background:var(--g);box-shadow:0 0 44px color-mix(in srgb,var(--cs) 55%,transparent)}
+.goal .main{padding:16px 38px;font-size:24px;background:none;color:#06121f}
+.side{display:flex;flex-direction:column;gap:14px;padding-top:6px}
+.side.a{grid-column:1;align-items:flex-end}.side.b{grid-column:3;align-items:flex-start}
+.bx{padding:8px 13px;font-size:15px;border:1px solid color-mix(in srgb,var(--c) 45%,var(--bg));border-radius:6px;background:color-mix(in srgb,var(--c) 9%,var(--bg))}
+.branch{position:relative;min-width:0}
+.desc{padding-inline-start:18px;margin-top:4px}.desc.in{margin-top:0}
+.leaf{display:block;padding:7px 5px;font-size:15px;border-radius:4px}
+.bx:hover{background:color-mix(in srgb,var(--c) 24%,var(--bg))}.leaf:hover{color:var(--accent)}.wife:hover{background:var(--panel-2)}
+.picked .node:not(.lit):not(.main){color:var(--muted)}.picked .main:not(.lit){background:color-mix(in srgb,var(--btn-bg) 45%,var(--bg))}.picked .goal .main{background:none}
+.bx.lit{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 18%,var(--bg))}.leaf.lit{color:var(--accent)}
+.wife.lit{color:var(--accent)}.pair:has(.lit){border-color:var(--accent)}
+.node[aria-current]{box-shadow:inset 0 0 0 2.5px var(--accent)}
+[lang="ar"] .node,[lang="ar"] #q{font-family:Cairo,sans-serif}[lang="ar"] .main{font-weight:700}[lang="ar"] .node{line-height:1.45}
+:focus-visible.node{outline-offset:-3px}
+
+.why{margin:14px 0 0;font-size:18px;line-height:1.5}
+.says{margin:0 0 10px;color:var(--sub)}
+.chips.line{gap:5px;margin-bottom:12px}.line .chip{padding:3px 8px;font-size:13px}
+/* the card keeps one height, so the arrows stay in place while stepping from person to person */
+.card{display:flex;flex-direction:column;height:min(680px,calc(100vh - 96px));padding:0;overflow:hidden}
+.card .in{flex:1;overflow:auto;padding:20px}
+.card .ctl{position:static;margin:0;padding:10px 20px 14px;background:none;border-top:1px solid var(--line)}
+#talk{margin-top:72px}#talk h2{font-size:28px}
+.ask{margin:6px 0 0;font-size:18px;line-height:1.5;color:var(--sub)}
+
+@media (max-width:1100px){.card,.card.start{height:46vh;padding:0}.card .in{padding:14px 20px}.card h2{display:inline-block;margin-inline-end:10px;font-size:22px}.card .other{display:inline}.why{margin-top:8px;font-size:17px}.card h3{margin:12px 0 4px}.card .ctl{padding:8px 20px calc(10px + env(safe-area-inset-bottom))}}
+@media (max-width:600px){
+  .search{flex-basis:100%}
+  .row{column-gap:24px}
+  .main{padding:10px 13px;font-size:15px}.wife{padding:10px;font-size:15px}
+  .bx{padding:8px 10px}.leaf{padding:7px 3px 7px 3px}.desc{padding-inline-start:14px}
+}
+@media (max-width:360px){
+  .wrap{padding-inline:12px}.row{column-gap:20px}
+  .main{padding:9px 9px;font-size:13px}.wife{padding:9px 7px;font-size:13px}.bx{padding:7px 7px;font-size:13px}.leaf{font-size:13px}.desc{padding-inline-start:11px}.desc.in{padding-inline-start:6px}
+}
