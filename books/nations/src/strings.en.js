@@ -2,9 +2,9 @@
 const EN={
  docTitle:"From Adam to the Nations: Genesis 4, 5 and 10",brand:"← All studies",eyebrow:"Bible study · Genesis 4, 5 and 10",
  h1:"From Adam to the <span class=\"grad\">Nations</span>",
- lead:"Ten generations from Adam to Noah, then the families of Shem, Ham and Japheth after the flood. Tap a name to open its branch, or walk through it all scene by scene.",
+ lead:"Ten generations from Adam to Noah, then the families of his three sons after the flood.",
  dark:"Dark",light:"Light",langBtn:"عربي",
- walk:"Walk the story",trunk:"Adam to Noah",gens:"generations",openAll:"Open all",closeAll:"Close all",names:"names",
+ walk:"Walk the story",hint:"Tap a name for its card.",hintOne:"Tap Japheth, Ham or Shem to open the family. Tap any other name for its card.",names:"names",
  prev:"Previous scene",next:"Next scene",play:"Play",pause:"Pause",close:"Close",
  scene:(i,n)=>`Scene ${i} of ${n}`,
  line:"Line from Adam",under:p=>`Named under ${p}`,people:"People",person:"Name",

@@ -7,6 +7,7 @@ Live at **https://bible.kamelnabil.com**
 | Study | Status | Folder |
 |---|---|---|
 | The Life of Daniel: a storyline timeline | Live at [/daniel](https://bible.kamelnabil.com/daniel/) | `books/daniel` |
+| Adam to Jesus: one family line with key people, for youth | Live at [/adam-to-jesus](https://bible.kamelnabil.com/adam-to-jesus/) | `books/adam-to-jesus` |
 | From Adam to the Nations: Genesis 4, 5 and 10 as a family tree | Live at [/nations](https://bible.kamelnabil.com/nations/) | `books/nations` |
 | Paul's Journeys: Acts and the letters on an animated map | Planning | see `ROADMAP.md` |
 | Jesus in the Four Gospels: animated map | Planning | see `ROADMAP.md` |

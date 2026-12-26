@@ -13,6 +13,7 @@
   "shell": "src/page.html",
   "css": [
    "../../shared/verses/style.css",
+   "../../shared/family/style.css",
    "src/style.css"
   ],
   "globals": {
