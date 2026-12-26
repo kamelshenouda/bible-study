@@ -8,6 +8,10 @@
 
 - All seven parts are written in English and Arabic (Damascus road to Rome, plus the later travels, labelled reconstructed), with the letters pinned where he wrote them and Wiersbe for every part. Went live on 9 Dec 2026. See `books/paul/NOTES.md`.
 
+## In review: Noah's Family Tree (`books/nations`), Genesis 10
+
+- An interactive family tree of the names in Genesis 10, in English and Arabic. Built and waiting for Kamel's look; set `"status": "live"` to list it on the hub. See `books/nations/NOTES.md`.
+
 ## Next: Jesus in the Gospels (animated map)
 
 Kamel's idea (9 Dec 2026), in his words:

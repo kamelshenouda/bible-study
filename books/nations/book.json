@@ -1,0 +1,30 @@
+{
+ "slug": "nations",
+ "status": "planning",
+ "order": 5,
+ "title": "Noah’s Family Tree",
+ "titleAr": "شجرة عيلة نوح",
+ "summary": "Genesis 10 as a living family tree: every name from Shem, Ham and Japheth, opened branch by branch or walked through scene by scene.",
+ "summaryAr": "تكوين 10 كشجرة عيلة بتتحرك: كل اسم من سام وحام ويافث، أفتحها فرع بفرع أو أمشي فيها مشهد بمشهد.",
+ "span": "Genesis 10",
+ "kind": "Family tree",
+ "kindAr": "شجرة عيلة",
+ "page": {
+  "shell": "src/page.html",
+  "css": [
+   "../../shared/verses/style.css",
+   "src/style.css"
+  ],
+  "globals": {
+   "PEOPLE": "data/people.json",
+   "SCENES": "data/scenes.json",
+   "VD": "data/avd-verses.json"
+  },
+  "scripts": [
+   "src/strings.en.js",
+   "src/strings.ar.js",
+   "../../shared/verses/verses.js"
+  ],
+  "app": "src/app.js"
+ }
+}

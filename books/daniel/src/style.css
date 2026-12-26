@@ -352,22 +352,8 @@ html.lock{overflow:hidden}
 .chg{margin-top:28px}
 .chh{font-family:Sora,sans-serif;font-weight:600;font-size:22px;margin:0 0 12px;display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
 .chh small{font-family:Montserrat,sans-serif;font-weight:400;font-size:12px;color:var(--muted)}
-.vpop{position:fixed;z-index:45;display:none;width:min(420px,calc(100vw - 16px));max-height:min(440px,70vh);flex-direction:column;background:var(--tipbg);border:1px solid var(--line);border-radius:6px;box-shadow:0 0 30px rgba(46,168,245,.2);opacity:0;transform:translateY(6px);transition:opacity .18s,transform .18s cubic-bezier(.22,1,.36,1)}
-.vpop[style*="block"]{display:flex!important}
-.vpop.in{opacity:1;transform:none}
-.vp-h{display:flex;justify-content:space-between;gap:12px;align-items:baseline;padding:12px 14px 8px;border-bottom:1px solid var(--line)}
-.vp-h b{font-family:Sora,sans-serif;font-weight:600;font-size:14px;color:var(--ink)}
-.vp-h>span{font-family:Montserrat,sans-serif;font-size:11px;color:var(--muted);white-space:nowrap}
-.vp-h b span{font:inherit;color:inherit}
-.vp-b{overflow-y:auto;padding:10px 14px;font-family:Cairo,sans-serif;font-size:16px;line-height:1.85;color:var(--ink);overscroll-behavior:contain}
-.vp-b p{margin:0 0 6px}
-.vp-b sup{font-family:Sora,sans-serif;font-weight:600;font-size:10px;color:var(--accent);margin-inline-end:2px}
-.vp-n{margin:0;padding:12px 14px 4px;font-size:14px;color:var(--sub)}
-.vp-f{padding:10px 14px 12px;border-top:1px solid var(--line);font-family:Montserrat,sans-serif;font-size:11.5px;color:var(--muted);line-height:1.5}
-.nlt .vp-f{border-top:0}
-.vp-f a{font-weight:600;white-space:nowrap}
-[lang="ar"] .vp-f,[lang="ar"] .vp-h>span,[lang="ar"] .vp-n,[lang="ar"] .tchip,[lang="ar"] .chh small,[lang="ar"] .chh{font-family:Cairo,sans-serif}
-[lang="ar"] .vp-h b,[lang="ar"] .chh{font-family:Cairo,sans-serif;font-weight:700}
+[lang="ar"] .tchip,[lang="ar"] .chh small,[lang="ar"] .chh{font-family:Cairo,sans-serif}
+[lang="ar"] .chh{font-family:Cairo,sans-serif;font-weight:700}
 @media (prefers-reduced-motion:no-preference){
   .thl{animation:dash 1.2s linear infinite}
   @keyframes dash{to{background-position:28px 0}}
