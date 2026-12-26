@@ -335,14 +335,14 @@
     const wait = vWait(i, card); if (wait) return wait;
     const x = vt(), j = vJobs.get(i), on = vRec && vRec.i === i, idle = !!(j && j.idle), busy = !!(j && !j.err && !idle), n = vnOf(i), raw = rawOf(i), stale = !!(n && raw && n.src !== vHash(raw));
     const msg = on ? vSay(x) : j ? x[j.err || j.st] : stale && card ? x.changed : "";
-    const b = (id, cls, inner, dis) => `<button type="button" class="${cls} vbtn" data-a="${id}" data-i="${i}"${dis ? " disabled" : ""}>${inner}</button>`;
+    const b = (id, cls, inner, dis, say) => `<button type="button" class="${cls} vbtn" data-a="${id}" data-i="${i}"${say ? ` aria-label="${esc(say)}" title="${esc(say)}"` : ""}${dis ? " disabled" : ""}>${inner}</button>`;
     // A recording made by mistake: nothing goes on before I say so.
     if (j && j.ask && !on) return `<p class="vask" role="status" dir="${lang === "ar" ? "rtl" : "ltr"}">${esc(j.ask.typed ? x.qText : j.ask.words === undefined ? x.qShort : x.qFew(j.ask.words))}</p><div class="vrow">${b("vYes", "solid", esc(x.yes))}${j.ask.typed ? b("vMore", "ghost", esc(x.more)) : b("vAgain", "ghost", esc(x.recAgain)) + b("vCancel", "ghost", esc(x.cancel))}</div>`;
     // A recording that stopped without me: what was said is safe, and I can go on or use it.
     if (j && j.kept && !on) return `<p class="vask" role="status" dir="${lang === "ar" ? "rtl" : "ltr"}">${esc((j.why === "back" ? x.kBack : x.kCut)(vClock(j.kept.secs)))}</p>${j.mic ? `<p class="small vmsg bad"><span>${esc(x.eMic)}</span></p>` : ""}<div class="vrow">${j.kept.secs < VMAX - 5 ? b("vGoOn", "solid", esc(x.goOn), !!vRec) : ""}${b("vUse", "ghost", esc(x.make))}${b("vCancel", "ghost", esc(x.cancel))}</div>`;
     const act = idle && card ? b("vCancel", "ghost", esc(x.cancel)) : on || busy || idle ? "" : j && j.err && (j.mp3 || raw) && j.err !== "eMic" ? b("vRetry", "solid", esc(x.retry)) : !card ? "" : raw && (!snOf(i) || stale) ? b("vMake", "solid", esc(n ? x.again : x.make)) : n && !n.study ? b("vStudy", "solid", esc(x.study)) : "";
     if (card && !act && !msg) return "";
-    const row = busy ? "" : card ? act : (on ? b("vStop", "solid vrec", `${VSTOP}<span>${esc(x.stop)}</span><span class="num" id="vTime" dir="ltr">${on ? vMin(vRec.secs()) : ""}</span>`) : recBtn(i, act || raw ? "ghost" : "solid", cls => b("vMic", cls, `${VMIC}<span>${esc(x.rec)}</span>`, !!vRec))) + act + (on ? b("vCancel", "ghost", esc(x.cancel)) : doneBtn(i, raw && !act));
+    const row = busy ? "" : card ? act : (on ? b("vCancel", "ghost", esc(x.cancel)) + b("vStop", "solid vrec", `${VSTOP}<span>${esc(x.stop)}</span><span class="num" id="vTime" dir="ltr">${on ? vMin(vRec.secs()) : ""}</span>`) : recBtn(i, "ghost", cls => b("vMic", cls + " ic", VMIC, !!vRec, x.rec))) + act + (on ? "" : doneBtn(i, raw && !act));
     return `${row ? `<div class="vrow">${row}</div>` : ""}
       <p class="small vmsg${j && j.err ? " bad" : ""}" role="status">${busy ? '<i class="vspin" aria-hidden="true"></i>' : ""}<span>${esc(msg)}</span></p>`;
   }
@@ -358,7 +358,7 @@
   document.addEventListener("click", e => document.querySelectorAll(".pop[open]").forEach(d => { if (!d.contains(e.target)) d.open = false; }));
   document.addEventListener("keydown", e => { const d = e.key === "Escape" && document.querySelector(".pop[open]"); if (d) { e.preventDefault(); d.open = false; d.querySelector("summary").focus(); } });
   // One step at a time (Kamel, 26 Dec 2026: Done beside "Make my notes" was confusing): Done keeps my words, then the card offers the Study Notes.
-  const doneBtn = (k, main) => look() || rawOf(k) || refs(dayOf(k)).some(q => q !== k) ? `<button type="button" class="${main ? "solid" : "ghost"} vbtn" data-a="vDone" data-i="${k}">${esc(vt().done)}</button>` : "";
+  const doneBtn = (k, main) => look() || rawOf(k) || refs(dayOf(k)).some(q => q !== k) ? `<button type="button" class="${main ? "solid" : "ghost"} vbtn ic" data-a="vDone" data-i="${k}" aria-label="${esc(vt().done)}" title="${esc(vt().done)}">${ICO("M5 12.5l4.5 4.5L19 7.5")}</button>` : "";
   const voiceHtml = i => `<div class="vx" id="vx" data-i="${i}">${GOOGLE_CLIENT_ID ? voiceBar(i) : `<div class="vrow">${doneBtn(i, !!rawOf(i))}</div>`}</div>`;
 
   // ---------- the day's reflections: finished ones as closed notes, one at a time in the writing box ----------
@@ -366,7 +366,7 @@
   const editKey = i => { if (edit.has(i)) return edit.get(i); const kp = [...vJobs].find(([k, j]) => j.kept && dayOf(k) === i); if (kp) return kp[0]; const r = refs(i); return r.some(k => noteOf(k).trim() || snOf(k)) ? null : r.length ? r[0] : i; };
   function reflList(i) {
     const ek = editKey(i), ks = refs(i); if (ek !== null && !ks.includes(ek)) ks.push(ek);
-    return ks.sort((a, b) => a - b).map(k => k === ek ? `<div class="redit">${editor(k, "todayNote")}${voiceHtml(k)}</div>` : cardHtml(k, "t")).join("")
+    return ks.sort((a, b) => a - b).map(k => k === ek ? editor(k, "todayNote", voiceHtml(k)) : cardHtml(k, "t")).join("")
       + (ek === null && ks.length < F.REFL_MAX ? `<button type="button" class="ghost radd" id="addRefl" data-i="${i}">+ ${esc(vt().add)}</button>` : "");
   }
   // Redraws only the closed notes, so a box someone is typing in is never touched.
