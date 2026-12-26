@@ -80,7 +80,7 @@ button.lkr{width:100%;border:0;background:none;font:inherit;padding:0;text-align
 [data-look] .trk{padding:0;border:0;background:none;overflow:visible;margin:0}
 [data-look] .trk :is(.chl,.thd,.trefl){padding-inline:0}[data-look] .cqbar,[data-look] .restcq{margin-inline:0}
 [data-look] .trefl{scroll-margin-top:16px}[data-look] .trefl .rfh .rsz,[data-look] .radd{display:none}
-[data-look] .rich{border-radius:0 0 var(--rc,6px) var(--rc,6px)}[data-look] .ph{border-radius:var(--ri,6px)}[data-look] .rt{border-radius:var(--rc,6px) var(--rc,6px) 0 0;width:100%;margin-top:0}[data-look] .rtb{min-width:44px;height:44px}
+[data-look] .ph{border-radius:var(--ri,6px)}
 [data-look] .strip{padding:0;gap:8px;scroll-snap-type:x mandatory;flex:none}[data-look] .sd{border:0}
 [data-look] .chr .label,.klink .label{display:block;margin:0;font:400 13px/1.5 Montserrat,sans-serif;letter-spacing:0;text-transform:none;color:var(--sub)}[lang="ar"][data-look] .chr .label,[lang="ar"] .klink .label{font:400 14px/1.5 Cairo,sans-serif}
 [data-look] .ck{border:1.5px solid var(--sub)}[data-look] .ck.on,[data-look] .chr.on .ck{border:0;background:linear-gradient(135deg,#7AF5E6,#2EA8F5,#3D6CF2);color:#0b0b0d}[data-look] .ck svg{width:20px;height:20px;stroke-width:1.5;margin:auto}[data-look] .ck.on{display:grid;place-items:center}

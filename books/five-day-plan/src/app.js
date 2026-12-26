@@ -595,11 +595,12 @@
   const photoBar = i => { const tx = t(), busy = phBusy.get(i) || 0, full = phOf(i).length + busy >= F.PHOTO_MAX; if (!photoAdd && !phOf(i).length && !busy) return "";
     return `<div class="phbar"><div class="phs">${thumbs(i, true)}${Array.from({ length: busy }, () => `<span class="ph busy" role="status" aria-label="${esc(tx.photoBusy)}"><i></i></span>`).join("")}</div>
       ${!photoAdd ? "" : full ? `<span class="small">${esc(tx.photoMax)}</span>` : `<button type="button" class="ghost addph" id="addPh" data-i="${i}">${CAM}<span>${esc(tx.addPhoto)}</span></button><input type="file" id="phIn" data-i="${i}" accept="image/*" multiple hidden>`}</div>`; };
-  // Reflection editor: a small toolbar over a writing box. What you write is kept as simple Markdown.
-  const editor = (i, id) => { const tx = t(), n = noteOf(i);
-    return `<div class="rt" role="toolbar" aria-label="${esc(tx.fmtBar)}" data-for="${id}">${[["bold", "<b>B</b>", tx.fmtB], ["italic", "<i>I</i>", tx.fmtI], ["insertUnorderedList", RT_UL, tx.fmtUl], ["insertOrderedList", RT_OL, tx.fmtOl], ["quote", RT_Q, tx.fmtQ]]
-      .map(([c, ic, l]) => `<button type="button" class="rtb" data-cmd="${c}" aria-label="${esc(l)}" title="${esc(l)}">${ic}</button>`).join("")}</div>
-      <div class="rich" id="${id}" data-i="${i}" contenteditable="true" role="textbox" aria-multiline="true" aria-label="${esc(tx.placeholder)}" data-ph="${esc(tx.placeholder)}" dir="${dirOf(n)}">${n.trim() ? F.mdToHtml(n) : ""}</div>`; };
+  // Reflection editor: the words on top, and one row under them inside the same box: formatting, then Record and Done
+  // (Kamel, 26 Dec 2026). What you write is kept as simple Markdown.
+  const editor = (i, id, buttons) => { const tx = t(), n = noteOf(i);
+    return `<div class="redit"><div class="rich" id="${id}" data-i="${i}" contenteditable="true" role="textbox" aria-multiline="true" aria-label="${esc(tx.placeholder)}" data-ph="${esc(tx.placeholder)}" dir="${dirOf(n)}">${n.trim() ? F.mdToHtml(n) : ""}</div>
+      <div class="wfoot"><div class="rt" role="toolbar" aria-label="${esc(tx.fmtBar)}" data-for="${id}">${[["bold", "<b>B</b>", tx.fmtB], ["italic", "<i>I</i>", tx.fmtI], ["insertUnorderedList", RT_UL, tx.fmtUl], ["insertOrderedList", RT_OL, tx.fmtOl], ["quote", RT_Q, tx.fmtQ]]
+      .map(([c, ic, l]) => `<button type="button" class="rtb" data-cmd="${c}" aria-label="${esc(l)}" title="${esc(l)}">${ic}</button>`).join("")}</div>${buttons}</div></div>`; };
   const RT_UL = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/><path d="M9 6h11M9 12h11M9 18h11"/></svg>`;
   const RT_OL = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M10 6h10M10 12h10M10 18h10"/><path d="M4 4v4M3 14h2l-2 3h2" stroke-width="1.6"/></svg>`;
   const RT_Q = `<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 7h4v4c0 3-1.5 5-4 6l-.6-1.2C8 15 8.6 13.8 8.7 12H7zm8 0h4v4c0 3-1.5 5-4 6l-.6-1.2c1.6-.8 2.2-2 2.3-3.8H15z"/></svg>`;
@@ -1182,7 +1183,7 @@
   $("jBtn").onclick = () => { jOpen = !jOpen; store.set("five-day-plan-journey", jOpen); entering = jOpen; render(); };
   $("jq").addEventListener("input", e => { jq = e.target.value; e.target.dir = dirOf(jq); renderJournal(); });
   // The writing box turns to the side of the language being written.
-  document.addEventListener("input", e => { const b = e.target.closest && e.target.closest(".rich"); if (b) { const d = dirOf(b.textContent); if (b.dir !== d) b.dir = d; } });
+  document.addEventListener("input", e => { const b = e.target.closest && e.target.closest(".rich"); if (b) { const d = dirOf(b.textContent); if (b.dir !== d) b.dir = d; if (b.scrollHeight - b.scrollTop - b.clientHeight < 44) b.scrollTop = b.scrollHeight; } }); // writing at the end: the last line stays clear of the fade
   $("jChips").addEventListener("click", e => { const b = e.target.closest("[data-f]"); if (!b) return; jf = b.dataset.f; renderJournal(); const f = $("jChips").querySelector(`[data-f="${jf}"]`); if (f) f.focus(); });
   $("journal").addEventListener("click", e => { if (e.target.closest(".phv, a, .rcard")) return; const a = e.target.closest("[data-r]"); if (a) openReader(+a.dataset.r); });
   let rFrom = null;

@@ -169,6 +169,10 @@ try {
   // Half-read days keep their tick when a reflection is written.
   await p.click("#today .chr[data-part=o]");
   await p.click("#todayNote"); await p.keyboard.type(SAID); await p.waitForSelector(DONEB + ".solid"); await shot(p, "1b-written");
+  { const s = await p.evaluate(() => { const r = e => document.querySelector(e).getBoundingClientRect(), B = r(".redit"), w = r("#todayNote"), m = r("#vx [data-a=vMic]"), d = r("#vx [data-a=vDone]"), f = r(".rt"); return { inside: [m, d, f].every(x => x.left >= B.left && x.right <= B.right && x.bottom <= B.bottom && x.top >= w.bottom), row: Math.abs(m.top - d.top) < 2 && Math.abs(f.top - d.top) < 6, end: document.documentElement.lang === "ar" ? d.right <= m.left && m.right <= f.left : f.right <= m.left && m.right <= d.left }; });
+    expect(s.inside && s.row && s.end, "formatting, Record and Done in one row inside the box: " + JSON.stringify(s));
+    const H = () => p.evaluate(() => { const e = document.getElementById("todayNote"); return [e.clientHeight, e.scrollHeight - e.scrollTop - e.clientHeight, e.scrollHeight]; }), h0 = await H(); for (let k = 0; k < 14; k++) await p.keyboard.press("Enter"); await p.keyboard.type("."); const h1 = await H(); await shot(p, "1c-long");
+    expect(h1[0] > h0[0] && h1[0] <= 250 && h1[2] > h1[0] && h1[1] < 3, "it grows, then scrolls with the last line in view: " + [h0, h1]); for (let k = 0; k < 15; k++) await p.keyboard.press("Backspace"); step("the writing box: one row of buttons inside, grows then scrolls"); }
   // The AI fails, more than once: it is tried again by itself, and nothing asks for a tap.
   failShape = 2; failStudy = 3; await makeNotes(p); await p.waitForSelector(CARD + " .prefl .vnote", { timeout: 20000 });
   expect(!(await p.$("#todayNote")) && await p.isVisible(CARD) && await p.isVisible(CARD + " .vpage") && !(await p.$(RETRY)), "the reflection is a note, not a box, while its Study Notes are made");

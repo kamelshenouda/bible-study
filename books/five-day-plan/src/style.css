@@ -501,12 +501,15 @@ button.dd:not([disabled]):hover{transform:scale(1.25)}
 .logmany{font-size:14px;text-align:start}
 
 /* Rich reflections: toolbar + writing box; the same look when reading them back */
-.rt{display:flex;gap:4px;margin-top:8px;padding:4px;background:var(--field);border-radius:8px 8px 0 0;border-bottom:1px solid var(--line);width:max-content;max-width:100%}
-.rtb{display:grid;place-items:center;min-width:34px;height:32px;padding:0 8px;border:0;border-radius:6px;background:transparent;color:var(--muted);font:600 15px Sora,sans-serif;cursor:pointer}
+.rt{display:flex;flex:1 1 0;min-width:0}
+.rtb{display:grid;place-items:center;flex:0 1 44px;min-width:30px;height:44px;padding:0;border:0;border-radius:6px;background:transparent;color:var(--muted);font:600 15px Sora,sans-serif;cursor:pointer}
 .rtb:hover{color:var(--ink);background:var(--now)}.rtb.on{color:var(--accent);background:var(--now)}
 .rtb:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
-.rich{min-height:110px;max-height:60vh;overflow-y:auto;font:inherit;font-size:max(16px,calc(17px*var(--rs,1)));color:var(--ink);background:var(--field);border-radius:0 8px 8px 8px;padding:12px 14px;outline:0;overflow-wrap:anywhere;cursor:text}
-.rich:focus-visible{box-shadow:0 0 0 2px var(--accent)}
+/* It grows with my words up to a limit, then they scroll inside it. */
+.rich{min-height:84px;max-height:min(42vh,250px);overflow-y:auto;overscroll-behavior:contain;scroll-padding:16px;font:inherit;font-size:max(16px,calc(17px*var(--rs,1)));color:var(--ink);padding:16px 18px 14px;-webkit-mask:linear-gradient(transparent,#000 14px,#000 calc(100% - 14px),transparent);mask:linear-gradient(transparent,#000 14px,#000 calc(100% - 14px),transparent);outline:0;overflow-wrap:anywhere;cursor:text}
+.redit{border:1px solid var(--line);border-radius:var(--rc,8px);background:var(--field);transition:border-color .25s}.redit:focus-within{border-color:color-mix(in srgb,var(--accent) 45%,transparent)}
+.wfoot{display:flex;flex-wrap:wrap;align-items:center;gap:0 6px;padding:4px 8px 8px}.wfoot>.vx{display:contents}.wfoot>.vx>*{flex:1 0 100%;order:-1;padding-inline:10px}.wfoot>.vx>.vrow{flex:0 1 auto;order:0;margin:0;margin-inline-start:auto;padding:0;justify-content:flex-end;gap:6px}.wfoot>.vx>.vmsg{margin:4px 0 8px}.wfoot>.vx>.vmsg:not(:has(i)):has(span:empty){display:none}
+.wfoot:has(.vask,.vrec,.vpage,[data-a=vRetry])>.rt{display:none}.wfoot .vrow .ic{width:44px;padding:0;justify-content:center;border-radius:50%}.wfoot .ghost.ic{border-color:transparent;background:color-mix(in srgb,var(--ink) 8%,transparent)}.wfoot .ghost[data-a=vDone]{color:var(--muted)}.wfoot .ic svg{width:22px;height:22px;margin:0}.wfoot .vsplit .popm{inset-inline:auto 0;min-width:190px}
 .rich:empty::before{content:attr(data-ph);color:var(--muted);pointer-events:none}
 .rich ul,.rich ol,.md ul,.md ol{margin:4px 0;padding-inline-start:22px}
 .rich blockquote,.md blockquote{margin:6px 0;padding:2px 0;padding-inline-start:12px;border-inline-start:3px solid var(--accent);color:var(--muted);font-style:italic}
@@ -790,7 +793,7 @@ dialog.reader #lbox{z-index:10}
 .vx{margin-top:12px}.vrow{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
 .vrow .vbtn,.vfile{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;font-size:14px;letter-spacing:0;text-transform:none;cursor:pointer}
 [lang="ar"] :is(.vrow .vbtn,.vfile){font-size:15px}.vrow .num{font-size:14px;font-variant-numeric:tabular-nums}
-@media (max-width:520px){.vrow{gap:8px}.vrow>.vbtn{padding-inline:14px}} /* Record, Make my notes and Done on one line */
+@media (max-width:520px){.vrow{gap:8px}.vrow>.vbtn{padding-inline:14px}}
 /* Record with its arrow, one button (Kamel, 26 Dec 2026); .pop is the small menu it opens */
 .vsplit{position:relative;display:inline-flex;align-items:stretch;padding:0;letter-spacing:0;text-transform:none}.solid.vsplit:active{transform:none}.vrow .vsplit>.vbtn{border:0;background:none;color:inherit;font:inherit;font-size:14px;padding:0;padding-inline:20px 10px}[lang="ar"] .vrow .vsplit>.vbtn{font-size:15px}.vsplit>.vbtn[disabled]{opacity:.4}
 .vsplit .pop{position:static}.vsplit .popm{inset-inline:0 auto;min-width:100%}.vsplit .pop>summary{width:44px;min-height:44px;padding-inline-end:4px;border-radius:999px}.vsplit .pop>summary::before{content:"";position:absolute;inset-inline-start:0;top:13px;bottom:13px;width:1px;background:currentColor;opacity:.22}.vsplit .pop .chev{width:18px;height:18px;margin:0;color:inherit}
