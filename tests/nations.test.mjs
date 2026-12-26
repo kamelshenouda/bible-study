@@ -1,4 +1,4 @@
-// From Adam to the Nations: the data matches the Van Dyke text of Genesis 4, 5 and 10 and hangs together.
+// The Nations of Genesis 10: the data matches the Van Dyke text of Genesis 4, 5 and 10 and hangs together.
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";

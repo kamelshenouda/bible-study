@@ -1,7 +1,7 @@
-/* English interface strings for From Adam to the Nations. Names, scenes and notes come from data/. */
+/* English interface strings for The Nations of Genesis 10. Names, scenes and notes come from data/. */
 const EN={
- docTitle:"From Adam to the Nations: Genesis 4, 5 and 10",brand:"← All studies",eyebrow:"Bible study · Genesis 4, 5 and 10",
- h1:"From Adam to the <span class=\"grad\">Nations</span>",
+ docTitle:"The Nations of Genesis 10",brand:"← All studies",eyebrow:"Bible study · Genesis 4, 5 and 10",
+ h1:"The <span class=\"grad\">Nations</span> of Genesis 10",
  lead:"Ten generations from Adam to Noah, then the families of his three sons after the flood.",
  dark:"Dark",light:"Light",langBtn:"عربي",
  walk:"Walk the story",hint:"Tap a name for its card.",hintOne:"Tap Japheth, Ham or Shem to open the family. Tap any other name for its card.",names:"names",

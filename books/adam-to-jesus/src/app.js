@@ -95,7 +95,7 @@ function card(){
    <h3>${U.how(esc(nm(sel)))}</h3><p class="says">${says(sel)}</p>
    ${r.length>1?`<div class="chips line">${r.map(id=>`<button class="chip${P[id].m?" on":""}" data-go="${id}">${esc(nm(id))}</button>`).join('<span aria-hidden="true">›</span>')}</div>`:""}
    ${p.r&&p.r!==p.v?`<div class="refs">${refChip(p.r)}</div>`:""}
-   <h3>${U.read}</h3><div class="refs">${[p.v,p.also].filter(Boolean).map(refChip).join("")}</div></div>
+   <h3>${U.read}</h3><div class="refs">${[p.v,p.also].filter(Boolean).map(refChip).join("")}</div>${p.more?`<p class="more"><a href="${p.more}?lang=${lang}">${U.nations}</a></p>`:""}</div>
    <div class="ctl"><button class="pill" data-step="-1" aria-label="${U.prev}" ${i?"":"disabled"}>${isAr()?"→":"←"}</button><button class="pill" data-step="1" aria-label="${U.next}" ${i<PEOPLE.length-1?"":"disabled"}>${isAr()?"←":"→"}</button><div class="prog"><i style="width:${(i+1)/PEOPLE.length*100}%"></i></div></div>`;
 }
 function choose(id){

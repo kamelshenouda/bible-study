@@ -1,5 +1,6 @@
-# From Adam to the Nations (Genesis 4, 5 and 10): decisions
+# The Nations of Genesis 10 (Genesis 4, 5 and 10): decisions
 
+- **Name (26 Dec 2026):** first "From Adam to the Nations"; renamed so it does not look like Adam to Jesus on the home page. Same address, `/nations/`. Noah's card in Adam to Jesus links here.
 - **Asked for (26 Dec 2026):** "an interactive visual hierarchy for Genesis 10". Built as a family tree at `/nations/`. Kamel asked to publish it the same day.
 - **Adam to Noah (asked for 26 Dec 2026):** the ten generations of Genesis 5 are the trunk, always open, one under the other. Cain (with his line, Genesis 4:17-22) and Abel branch off Adam in a quiet grey. Lifespans on the cards are the numbers in Genesis 5. Wives (Eve, Adah, Zillah) are named in cards and scenes, not drawn. Enoch and Lamech each appear in both lines, so their cards point to each other.
 - **NLT:** the request came with the NLT text pasted in. It is copyrighted, so the page restates it in our own words and links to it. Only the Van Dyke text is shown.
