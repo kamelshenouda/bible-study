@@ -1,0 +1,788 @@
+[
+ {
+  "id": "wine",
+  "kind": "nature",
+  "t": "Water into wine",
+  "tAr": "المية بقت خمر",
+  "at": "Cana in Galilee",
+  "atAr": "قانا الجليل",
+  "r": [
+   "JHN 2:1-11"
+  ],
+  "b": [
+   "The wine runs out at a wedding, and Jesus’ mother tells him.",
+   "He has the servants fill six stone jars with water and take some to the man in charge of the feast. It is now wine, better than what came before.",
+   "John calls it the first of Jesus’ signs. His disciples believe in him."
+  ],
+  "bAr": [
+   "الخمر خلص في فرح، وأم يسوع قالت له.",
+   "خلّى الخدّام يملوا ستة أجران حجر مية ويدّوا منها لرئيس المتّكأ. بقت خمر، وأحسن من اللي قبله.",
+   "يوحنا بيقول إنها أول آية عملها يسوع. وتلاميذه آمنوا بيه."
+  ]
+ },
+ {
+  "id": "official",
+  "kind": "healing",
+  "t": "The official’s son",
+  "tAr": "ابن خادم الملك",
+  "at": "Cana; the boy is in Capernaum",
+  "atAr": "قانا، والولد في كفرناحوم",
+  "r": [
+   "JHN 4:46-54"
+  ],
+  "b": [
+   "A royal official begs Jesus to come and heal his son, who is close to death.",
+   "Jesus tells him to go, his son lives. The man believes what Jesus said and leaves.",
+   "On the way his servants meet him: the fever left the boy at the very hour Jesus spoke."
+  ],
+  "bAr": [
+   "خادم للملك طلب من يسوع ييجي يشفي ابنه اللي كان قرّب يموت.",
+   "يسوع قال له روح، ابنك حي. الراجل صدّق كلام يسوع ومشي.",
+   "وهو في السكة قابله عبيده: الحمّى سابت الولد في نفس الساعة اللي يسوع اتكلم فيها."
+  ]
+ },
+ {
+  "id": "synagogue",
+  "kind": "demons",
+  "t": "The man in the synagogue",
+  "tAr": "الراجل اللي في المجمع",
+  "at": "Capernaum",
+  "atAr": "كفرناحوم",
+  "r": [
+   "MRK 1:21-28",
+   "LUK 4:31-37"
+  ],
+  "b": [
+   "On the Sabbath a man with an evil spirit cries out in the synagogue that Jesus is the Holy One of God.",
+   "Jesus orders the spirit to be quiet and come out, and it leaves him.",
+   "Everyone is amazed that even evil spirits obey him."
+  ],
+  "bAr": [
+   "يوم السبت، راجل فيه روح نجس صرخ في المجمع وقال إن يسوع هو قدوس الله.",
+   "يسوع أمر الروح يسكت ويخرج منه، فخرج.",
+   "الكل استغرب إن حتى الأرواح النجسة بتطيعه."
+  ]
+ },
+ {
+  "id": "mother-in-law",
+  "kind": "healing",
+  "t": "Peter’s mother-in-law",
+  "tAr": "حماة بطرس",
+  "at": "Peter’s house, Capernaum",
+  "atAr": "بيت بطرس، كفرناحوم",
+  "r": [
+   "MAT 8:14-15",
+   "MRK 1:29-31",
+   "LUK 4:38-39"
+  ],
+  "b": [
+   "Simon Peter’s mother-in-law is in bed with a fever.",
+   "Jesus comes to her and the fever leaves. She gets up and serves them."
+  ],
+  "bAr": [
+   "حماة سمعان بطرس كانت نايمة بحمّى.",
+   "يسوع جه لها والحمّى سابتها. قامت وخدمتهم."
+  ]
+ },
+ {
+  "id": "catch",
+  "kind": "nature",
+  "t": "The great catch of fish",
+  "tAr": "صيد السمك الكتير",
+  "at": "Lake of Galilee",
+  "atAr": "بحيرة الجليل",
+  "r": [
+   "LUK 5:1-11"
+  ],
+  "b": [
+   "Simon has fished all night and caught nothing. Because Jesus says so, he lets down the nets again.",
+   "The nets fill until they begin to tear, and two boats are so full they start to sink.",
+   "Simon falls at Jesus’ knees. Jesus tells him not to be afraid, from now on he will catch people. They leave everything and follow him."
+  ],
+  "bAr": [
+   "سمعان تعب طول الليل وما صادش حاجة. وعلى كلمة يسوع نزّل الشباك تاني.",
+   "الشباك اتملت لحد ما بدأت تتقطع، ومركبين اتملوا لحد ما قربوا يغرقوا.",
+   "سمعان وقع عند ركب يسوع. يسوع قال له ما تخافش، من دلوقتي هتصطاد ناس. سابوا كل حاجة ومشيوا وراه."
+  ]
+ },
+ {
+  "id": "leper",
+  "kind": "healing",
+  "t": "A man with leprosy",
+  "tAr": "راجل أبرص",
+  "at": "A town in Galilee",
+  "atAr": "مدينة في الجليل",
+  "r": [
+   "MAT 8:1-4",
+   "MRK 1:40-45",
+   "LUK 5:12-16"
+  ],
+  "b": [
+   "A man with leprosy kneels and says that Jesus can make him clean if he is willing.",
+   "Jesus reaches out, touches him and says he is willing. The leprosy is gone at once.",
+   "Jesus sends him to the priest and tells him not to talk about it."
+  ],
+  "bAr": [
+   "راجل أبرص سجد وقال إن يسوع يقدر يطهّره لو أراد.",
+   "يسوع مدّ إيده ولمسه وقال إنه عايز. والبرص راح في الحال.",
+   "يسوع بعته للكاهن وقال له ما يقولش لحد."
+  ]
+ },
+ {
+  "id": "paralysed",
+  "kind": "healing",
+  "t": "The man let down through the roof",
+  "tAr": "المفلوج اللي نزّلوه من السقف",
+  "at": "Capernaum",
+  "atAr": "كفرناحوم",
+  "r": [
+   "MAT 9:1-8",
+   "MRK 2:1-12",
+   "LUK 5:17-26"
+  ],
+  "b": [
+   "The house is so crowded that the men open the roof and lower a paralysed man down to Jesus.",
+   "Seeing their faith, Jesus first tells the man that his sins are forgiven. Some teachers of the law think this is blasphemy.",
+   "To show that he has authority to forgive sins, Jesus tells him to get up, take his mat and go home. He does."
+  ],
+  "bAr": [
+   "البيت كان زحمة لدرجة إنهم فتحوا السقف ونزّلوا راجل مفلوج قدام يسوع.",
+   "يسوع شاف إيمانهم، وقال للراجل الأول إن خطاياه مغفورة. شوية من الكتبة فكروا إن ده تجديف.",
+   "وعشان يبيّن إن له سلطان يغفر الخطايا، قال له قوم شيل سريرك وروح بيتك. فقام ومشي."
+  ],
+  "n": "Mark and Luke tell about the roof. Matthew says only that the man was brought on a mat.",
+  "nAr": "مرقس ولوقا حكوا عن السقف. متى قال بس إنهم جابوا الراجل على فراش."
+ },
+ {
+  "id": "bethesda",
+  "kind": "healing",
+  "t": "The man at the pool of Bethesda",
+  "tAr": "الراجل اللي عند بركة بيت حسدا",
+  "at": "Jerusalem",
+  "atAr": "أورشليم",
+  "r": [
+   "JHN 5:1-15"
+  ],
+  "b": [
+   "A man who has been ill for thirty-eight years lies by the pool. He has no one to help him into the water.",
+   "Jesus asks if he wants to get well, then tells him to stand up, take his mat and walk. At once he is healed.",
+   "It is the Sabbath, and the Jewish leaders object. Later Jesus finds him in the temple and tells him to stop sinning."
+  ],
+  "bAr": [
+   "راجل عيّان بقاله تمانية وتلاتين سنة نايم جنب البركة، ومالوش حد ينزّله المية.",
+   "يسوع سأله إن كان عايز يخف، وبعدين قال له قوم شيل سريرك وامشي. وفي الحال خف.",
+   "كان يوم سبت، واليهود اعترضوا. وبعدها يسوع لقاه في الهيكل وقال له ما يخطيش تاني."
+  ]
+ },
+ {
+  "id": "hand",
+  "kind": "healing",
+  "t": "The man with the withered hand",
+  "tAr": "الراجل اللي إيده يابسة",
+  "at": "A synagogue",
+  "atAr": "مجمع",
+  "r": [
+   "MAT 12:9-14",
+   "MRK 3:1-6",
+   "LUK 6:6-11"
+  ],
+  "b": [
+   "On the Sabbath, people watch to see if Jesus will heal a man’s withered hand, so they can accuse him.",
+   "Jesus asks whether the law allows doing good on the Sabbath. He tells the man to stretch out his hand, and it is restored.",
+   "The Pharisees leave and plot against him."
+  ],
+  "bAr": [
+   "يوم سبت، ناس كانوا بيراقبوا يسوع هيشفي راجل إيده يابسة ولا لأ، عشان يشتكوا عليه.",
+   "يسوع سأل إن كان يحلّ عمل الخير في السبت. وقال للراجل مدّ إيدك، فرجعت سليمة.",
+   "الفريسيين خرجوا وتآمروا عليه."
+  ]
+ },
+ {
+  "id": "centurion",
+  "kind": "healing",
+  "t": "The centurion’s servant",
+  "tAr": "عبد قائد المئة",
+  "at": "Capernaum",
+  "atAr": "كفرناحوم",
+  "r": [
+   "MAT 8:5-13",
+   "LUK 7:1-10"
+  ],
+  "b": [
+   "A Roman officer’s servant is very ill.",
+   "The officer says he is not worthy to have Jesus under his roof. Jesus only needs to say the word.",
+   "Jesus is amazed: he has not found faith like this in Israel. The servant is healed without Jesus entering the house."
+  ],
+  "bAr": [
+   "عبد عند قائد مئة كان عيّان جدًا.",
+   "القائد قال إنه مش مستحق إن يسوع يدخل تحت سقفه، كفاية يقول كلمة.",
+   "يسوع اتعجب وقال إنه ما لقاش إيمان زي ده في إسرائيل. والعبد خف من غير ما يسوع يدخل البيت."
+  ],
+  "n": "In Matthew the officer comes himself. In Luke he sends Jewish elders and then friends.",
+  "nAr": "في متى القائد جه بنفسه. وفي لوقا بعت شيوخ اليهود وبعدهم أصحابه."
+ },
+ {
+  "id": "nain",
+  "kind": "raising",
+  "t": "The widow’s son",
+  "tAr": "ابن الأرملة",
+  "at": "Nain",
+  "atAr": "نايين",
+  "r": [
+   "LUK 7:11-17"
+  ],
+  "b": [
+   "At the town gate Jesus meets a funeral. The dead man was his mother’s only son, and she is a widow.",
+   "Jesus has compassion on her and tells her not to cry. He touches the bier and tells the young man to get up.",
+   "The dead man sits up and begins to talk, and Jesus gives him back to his mother."
+  ],
+  "bAr": [
+   "عند باب المدينة يسوع قابل جنازة. الميت كان ابن وحيد لأمه، وهي أرملة.",
+   "يسوع اتحنن عليها وقال لها ما تبكيش. لمس النعش وقال للشاب قوم.",
+   "الميت قعد وبدأ يتكلم، ويسوع سلّمه لأمه."
+  ]
+ },
+ {
+  "id": "blind-mute",
+  "kind": "demons",
+  "t": "The man who could not see or speak",
+  "tAr": "الأعمى الأخرس",
+  "at": "Place not named",
+  "atAr": "المكان مش مذكور",
+  "r": [
+   "MAT 12:22-29",
+   "LUK 11:14-22"
+  ],
+  "b": [
+   "Jesus heals a man with a demon, and he can speak again.",
+   "Some say Jesus drives out demons by Beelzebul, their prince.",
+   "Jesus answers that a kingdom divided against itself cannot stand. If he drives out demons by God’s power, the kingdom of God has come to them."
+  ],
+  "bAr": [
+   "يسوع شفى راجل فيه شيطان، ورجع يتكلم.",
+   "ناس قالوا إنه بيخرّج الشياطين ببعلزبول رئيسهم.",
+   "يسوع رد إن أي مملكة منقسمة على نفسها ما تثبتش. ولو هو بيخرّج الشياطين بقوة الله، يبقى ملكوت الله جه عندهم."
+  ],
+  "n": "Matthew says the man was blind and mute; Luke says mute. The same answer follows in both, so this list counts them as one. Mark 3:22-27 has the answer but not the healing.",
+  "nAr": "متى قال إن الراجل كان أعمى وأخرس، ولوقا قال أخرس. ونفس الرد جه بعدها في الاتنين، فالقايمة دي عدّتهم معجزة واحدة. ومرقس 3:22-27 فيه الرد من غير الشفا."
+ },
+ {
+  "id": "storm",
+  "kind": "nature",
+  "t": "The storm is calmed",
+  "tAr": "العاصفة هديت",
+  "at": "Lake of Galilee",
+  "atAr": "بحيرة الجليل",
+  "r": [
+   "MAT 8:23-27",
+   "MRK 4:35-41",
+   "LUK 8:22-25"
+  ],
+  "b": [
+   "A great storm fills the boat with water while Jesus sleeps. The disciples wake him, afraid they will drown.",
+   "He rebukes the wind and the water, and it is calm.",
+   "He asks them about their faith. They ask each other who this is, that even wind and water obey him."
+  ],
+  "bAr": [
+   "عاصفة شديدة ملت المركب مية ويسوع نايم. التلاميذ صحّوه وهم خايفين يغرقوا.",
+   "انتهر الريح والمية، وبقى فيه هدوء.",
+   "سألهم عن إيمانهم. وهم سألوا بعض: مين ده، اللي حتى الريح والمية بيطيعوه؟"
+  ]
+ },
+ {
+  "id": "legion",
+  "kind": "demons",
+  "t": "Legion",
+  "tAr": "لجئون",
+  "at": "East side of the Lake of Galilee",
+  "atAr": "الناحية التانية من بحيرة الجليل",
+  "r": [
+   "MAT 8:28-34",
+   "MRK 5:1-20",
+   "LUK 8:26-39"
+  ],
+  "b": [
+   "A man living among the tombs, whom no chain can hold, runs to Jesus. The demons in him say their name is Legion.",
+   "Jesus lets them go into a herd of pigs, which rushes down into the lake and drowns.",
+   "People find the man dressed and in his right mind. Jesus sends him home to tell what God has done for him."
+  ],
+  "bAr": [
+   "راجل عايش في القبور، والسلاسل ما بتقدرش عليه، جري على يسوع. والشياطين اللي فيه قالوا إن اسمهم لجئون.",
+   "يسوع سمح لهم يدخلوا في قطيع خنازير، فجري القطيع على البحيرة وغرق.",
+   "الناس لقوا الراجل لابس وعاقل. ويسوع بعته بيته يحكي اللي الله عمله معاه."
+  ],
+  "n": "Matthew speaks of two men. Mark and Luke tell of one.",
+  "nAr": "متى بيتكلم عن اتنين. مرقس ولوقا حكوا عن واحد."
+ },
+ {
+  "id": "bleeding",
+  "kind": "healing",
+  "t": "The woman who touched his robe",
+  "tAr": "الست اللي لمست هدومه",
+  "at": "On the way to Jairus’s house",
+  "atAr": "في السكة لبيت يايرس",
+  "r": [
+   "MAT 9:20-22",
+   "MRK 5:25-34",
+   "LUK 8:43-48"
+  ],
+  "b": [
+   "A woman who has been bleeding for twelve years touches Jesus’ clothes from behind in the crowd.",
+   "Her bleeding stops. In Mark and Luke, Jesus knows that power has gone out of him and asks who touched him.",
+   "She comes forward trembling and tells everything. He calls her daughter and says her faith has made her well."
+  ],
+  "bAr": [
+   "ست عندها نزيف من اتناشر سنة لمست هدوم يسوع من وراه وسط الزحمة.",
+   "النزيف وقف. وفي مرقس ولوقا، يسوع عرف إن قوة خرجت منه وسأل مين لمسه.",
+   "جت وهي بترتعش وحكت كل حاجة. فقال لها يا ابنة، إيمانك شفاكي."
+  ]
+ },
+ {
+  "id": "jairus",
+  "kind": "raising",
+  "t": "Jairus’s daughter",
+  "tAr": "بنت يايرس",
+  "at": "Jairus’s house",
+  "atAr": "بيت يايرس",
+  "r": [
+   "MAT 9:18-26",
+   "MRK 5:22-43",
+   "LUK 8:41-56"
+  ],
+  "b": [
+   "Jairus, a leader of the synagogue, begs Jesus to come to his daughter.",
+   "At the house people are mourning and laugh when Jesus says that the girl is asleep.",
+   "He takes her by the hand, and she gets up. Mark and Luke say she was twelve and that Jesus told them to give her food."
+  ],
+  "bAr": [
+   "يايرس، رئيس المجمع، طلب من يسوع ييجي لبنته.",
+   "في البيت الناس كانوا بيبكوا، وضحكوا لما يسوع قال إن البنت نايمة.",
+   "مسك إيدها فقامت. ومرقس ولوقا قالوا إن عمرها اتناشر سنة وإن يسوع قال يدّوها تاكل."
+  ],
+  "n": "In Matthew the father says she has just died. In Mark and Luke she is dying, and the news of her death comes on the way. Matthew does not give his name.",
+  "nAr": "في متى الأب قال إنها ماتت دلوقتي. وفي مرقس ولوقا كانت بتموت، وخبر موتها جه في السكة. ومتى ما ذكرش اسم الأب."
+ },
+ {
+  "id": "two-blind",
+  "kind": "healing",
+  "t": "Two blind men",
+  "tAr": "اتنين عميان",
+  "at": "A house; the town is not named",
+  "atAr": "بيت، والبلد مش مذكورة",
+  "r": [
+   "MAT 9:27-31"
+  ],
+  "b": [
+   "Two blind men follow Jesus, calling him Son of David and asking for mercy.",
+   "He asks if they believe he can do this. They say yes.",
+   "He touches their eyes, and it happens according to their faith. He tells them to let no one know, but they spread the news."
+  ],
+  "bAr": [
+   "اتنين عميان مشيوا ورا يسوع بينادوا يا ابن داود ارحمنا.",
+   "سألهم إن كانوا مؤمنين إنه يقدر. قالوا أيوه.",
+   "لمس عينيهم، وحصل لهم على حسب إيمانهم. قال لهم ما تعرّفوش حد، لكن هم نشروا الخبر."
+  ]
+ },
+ {
+  "id": "mute",
+  "kind": "demons",
+  "t": "The man who could not speak",
+  "tAr": "الراجل الأخرس",
+  "at": "Place not named",
+  "atAr": "المكان مش مذكور",
+  "r": [
+   "MAT 9:32-34"
+  ],
+  "b": [
+   "As the two men leave, people bring a man who cannot speak because of a demon.",
+   "The demon is driven out and he speaks. The crowds say nothing like this was ever seen in Israel.",
+   "The Pharisees say he does it by the prince of demons."
+  ],
+  "bAr": [
+   "والاتنين خارجين، الناس جابوا راجل أخرس فيه شيطان.",
+   "الشيطان خرج والراجل اتكلم. والناس قالوا عمرنا ما شفنا كده في إسرائيل.",
+   "والفريسيين قالوا إنه بيعمل كده برئيس الشياطين."
+  ]
+ },
+ {
+  "id": "five-thousand",
+  "kind": "nature",
+  "t": "Five thousand fed",
+  "tAr": "إشباع الخمسة آلاف",
+  "at": "A remote place near Bethsaida",
+  "atAr": "مكان خلاء جنب بيت صيدا",
+  "r": [
+   "MAT 14:13-21",
+   "MRK 6:30-44",
+   "LUK 9:10-17",
+   "JHN 6:1-14"
+  ],
+  "b": [
+   "Evening is coming and the crowd has nothing to eat. There are only five loaves and two fish.",
+   "Jesus looks up to heaven, blesses the food and gives it to the disciples for the crowd.",
+   "Everyone eats and is full, and twelve baskets are left over. There were about five thousand men."
+  ],
+  "bAr": [
+   "الليل قرّب والناس معهمش أكل. مفيش غير خمس أرغفة وسمكتين.",
+   "يسوع بص للسما وبارك الأكل واتوزّع على الناس.",
+   "الكل أكل وشبع، وفضل اتناشر قفة. وكانوا حوالي خمسة آلاف راجل."
+  ],
+  "n": "The only miracle on this list told in all four Gospels. John adds that the food came from a boy.",
+  "nAr": "المعجزة الوحيدة في القايمة دي اللي حكوها الأربع أناجيل. ويوحنا زوّد إن الأكل كان مع ولد."
+ },
+ {
+  "id": "water",
+  "kind": "nature",
+  "t": "Walking on the water",
+  "tAr": "المشي على المية",
+  "at": "Lake of Galilee",
+  "atAr": "بحيرة الجليل",
+  "r": [
+   "MAT 14:22-33",
+   "MRK 6:45-52",
+   "JHN 6:16-21"
+  ],
+  "b": [
+   "At night the disciples are rowing against a strong wind when they see Jesus walking on the water, and they are terrified.",
+   "He tells them not to be afraid, it is he.",
+   "In Matthew, Peter walks to him, sees the wind and begins to sink, and Jesus catches him. When they are in the boat the wind stops."
+  ],
+  "bAr": [
+   "بالليل والتلاميذ بيجدّفوا ضد الريح، شافوا يسوع ماشي على المية وخافوا جدًا.",
+   "قال لهم أنا هو، ما تخافوش.",
+   "في متى، بطرس مشي ناحيته، وشاف الريح وبدأ يغرق، ويسوع مسكه. ولما ركبوا المركب الريح وقفت."
+  ],
+  "n": "Only Matthew tells about Peter. It is part of the same event, so it is not counted apart.",
+  "nAr": "متى بس اللي حكى عن بطرس. وده جزء من نفس الحدث، فمش معدود لوحده."
+ },
+ {
+  "id": "canaanite",
+  "kind": "demons",
+  "t": "The Gentile woman’s daughter",
+  "tAr": "بنت الست الكنعانية",
+  "at": "Region of Tyre and Sidon",
+  "atAr": "نواحي صور وصيدا",
+  "r": [
+   "MAT 15:21-28",
+   "MRK 7:24-30"
+  ],
+  "b": [
+   "A Gentile mother begs Jesus to free her daughter from a demon.",
+   "He says it is not right to take the children’s bread and give it to the dogs. She answers that even the dogs eat the crumbs under the table.",
+   "Jesus grants her request, and her daughter is healed though he never goes to her."
+  ],
+  "bAr": [
+   "أم من الأمم طلبت من يسوع يخرّج الشيطان من بنتها.",
+   "قال إنه مش كويس ناخد عيش الولاد ونديه للكلاب. فردّت إن حتى الكلاب بتاكل الفتافيت اللي تحت الترابيزة.",
+   "يسوع ادّاها طلبها، وبنتها خفّت من غير ما يروح لها."
+  ]
+ },
+ {
+  "id": "deaf",
+  "kind": "healing",
+  "t": "The deaf man",
+  "tAr": "الأصم",
+  "at": "Region of the Ten Towns",
+  "atAr": "حدود المدن العشر",
+  "r": [
+   "MRK 7:31-37"
+  ],
+  "b": [
+   "People bring a man who is deaf and can hardly speak. Jesus takes him away from the crowd.",
+   "He touches his ears and tongue, looks up to heaven, sighs and says Ephphatha, which means “be opened”.",
+   "The man hears and speaks plainly. People say that Jesus does everything well."
+  ],
+  "bAr": [
+   "الناس جابوا راجل أصم وبيتكلم بالعافية. يسوع خده بعيد عن الزحمة.",
+   "لمس ودانه ولسانه، وبص للسما وأنّ وقال إفثا، يعني «انفتح».",
+   "الراجل سمع واتكلم مظبوط. والناس قالوا إنه عمل كل حاجة حلوة."
+  ]
+ },
+ {
+  "id": "four-thousand",
+  "kind": "nature",
+  "t": "Four thousand fed",
+  "tAr": "إشباع الأربعة آلاف",
+  "at": "A remote place near the Lake of Galilee",
+  "atAr": "مكان خلاء جنب بحيرة الجليل",
+  "r": [
+   "MAT 15:32-39",
+   "MRK 8:1-10"
+  ],
+  "b": [
+   "The crowd has been with Jesus for three days with nothing to eat, and he has compassion on them.",
+   "He gives thanks for seven loaves and a few small fish, and the disciples hand them out.",
+   "Everyone eats and is full. Seven baskets are left over."
+  ],
+  "bAr": [
+   "الناس كانوا مع يسوع تلات أيام ومعهمش أكل، فأشفق عليهم.",
+   "شكر على سبع أرغفة وشوية سمك صغير، والتلاميذ وزّعوا.",
+   "الكل أكل وشبع. وفضل سبع سلال."
+  ],
+  "n": "This is a separate miracle from the five thousand: Jesus speaks of both in Mark 8:19-20 and Matthew 16:9-10.",
+  "nAr": "دي معجزة تانية غير الخمسة آلاف: يسوع نفسه اتكلم عن الاتنين في مرقس 8:19-20 ومتى 16:9-10."
+ },
+ {
+  "id": "bethsaida",
+  "kind": "healing",
+  "t": "The blind man of Bethsaida",
+  "tAr": "أعمى بيت صيدا",
+  "at": "Bethsaida",
+  "atAr": "بيت صيدا",
+  "r": [
+   "MRK 8:22-26"
+  ],
+  "b": [
+   "Jesus leads a blind man by the hand out of the village, puts spit on his eyes and lays hands on him.",
+   "The man sees people, but they look like trees walking.",
+   "Jesus puts his hands on his eyes again, and he sees everything clearly."
+  ],
+  "bAr": [
+   "يسوع مسك إيد راجل أعمى وخرّجه برّه القرية، وتفل في عينيه وحط إيديه عليه.",
+   "الراجل شاف الناس زي شجر بيمشي.",
+   "يسوع حط إيديه على عينيه تاني، فشاف كل حاجة واضحة."
+  ]
+ },
+ {
+  "id": "boy",
+  "kind": "demons",
+  "t": "The boy with a spirit",
+  "tAr": "الولد اللي فيه روح",
+  "at": "At the foot of the mountain",
+  "atAr": "تحت الجبل",
+  "r": [
+   "MAT 17:14-20",
+   "MRK 9:14-29",
+   "LUK 9:37-43"
+  ],
+  "b": [
+   "A father brings his son, who is seized and thrown down by a spirit. The disciples could not drive it out.",
+   "In Mark, Jesus says everything is possible for the one who believes. The father cries that he believes, and asks for help with his unbelief.",
+   "Jesus orders the spirit out, and the boy is healed."
+  ],
+  "bAr": [
+   "أب جاب ابنه اللي روح بتمسكه وترميه على الأرض. والتلاميذ ما قدروش يخرّجوها.",
+   "في مرقس، يسوع قال كل حاجة ممكنة للي بيآمن. والأب صرخ إنه مؤمن، وطلب يعين عدم إيمانه.",
+   "يسوع أمر الروح تخرج، والولد خف."
+  ]
+ },
+ {
+  "id": "coin",
+  "kind": "nature",
+  "t": "The coin in the fish’s mouth",
+  "tAr": "العملة في بق السمكة",
+  "at": "Capernaum",
+  "atAr": "كفرناحوم",
+  "r": [
+   "MAT 17:24-27"
+  ],
+  "b": [
+   "The temple tax collectors ask Peter if his teacher pays it.",
+   "So as not to offend them, Jesus sends Peter to the lake with a hook. The first fish will have a coin in its mouth, enough for both of them."
+  ],
+  "bAr": [
+   "اللي بياخدوا ضريبة الهيكل سألوا بطرس إن كان معلّمه بيدفعها.",
+   "عشان ما يعثروهمش، يسوع بعت بطرس البحر بصنارة. أول سمكة هيلاقي في بقها عملة تكفّي الاتنين."
+  ],
+  "n": "Matthew gives Jesus’ instruction. He does not go on to describe Peter catching the fish.",
+  "nAr": "متى حكى اللي يسوع قاله. وما وصفش بطرس وهو بيصطاد السمكة."
+ },
+ {
+  "id": "born-blind",
+  "kind": "healing",
+  "t": "The man born blind",
+  "tAr": "المولود أعمى",
+  "at": "Jerusalem, pool of Siloam",
+  "atAr": "أورشليم، بركة سلوام",
+  "r": [
+   "JHN 9:1-41"
+  ],
+  "b": [
+   "The disciples ask whose sin made this man blind. Jesus says neither his nor his parents’: God’s works will be seen in him.",
+   "Jesus puts mud on his eyes and sends him to wash in the pool of Siloam. He comes back seeing.",
+   "The Pharisees question him and throw him out. Jesus finds him, and he believes and worships."
+  ],
+  "bAr": [
+   "التلاميذ سألوا مين أخطأ عشان الراجل ده يتولد أعمى. يسوع قال لا هو ولا أهله، لكن عشان أعمال الله تظهر فيه.",
+   "يسوع حط طين على عينيه وبعته يغسل في بركة سلوام. فرجع شايف.",
+   "الفريسيين حققوا معاه وطردوه. يسوع لقاه، فآمن وسجد له."
+  ]
+ },
+ {
+  "id": "bent-woman",
+  "kind": "healing",
+  "t": "The woman bent double",
+  "tAr": "الست المنحنية",
+  "at": "A synagogue",
+  "atAr": "مجمع",
+  "r": [
+   "LUK 13:10-17"
+  ],
+  "b": [
+   "A woman has been bent double by a spirit for eighteen years and cannot stand straight.",
+   "On the Sabbath Jesus calls her, says she is set free and lays his hands on her. She straightens up and praises God.",
+   "The synagogue leader is angry. Jesus answers that people untie an ox or donkey on the Sabbath to give it water."
+  ],
+  "bAr": [
+   "ست كان فيها روح ضعف من تمنتاشر سنة، ومنحنية ما تقدرش تقف عدل.",
+   "يوم السبت يسوع نادى عليها وقال لها إنها اتحلّت وحط إيديه عليها. فاستقامت ومجّدت الله.",
+   "رئيس المجمع زعل. يسوع رد إنهم بيفكّوا التور أو الحمار يوم السبت عشان يشرب."
+  ]
+ },
+ {
+  "id": "swelling",
+  "kind": "healing",
+  "t": "The man with swelling",
+  "tAr": "الراجل المستسقي",
+  "at": "A Pharisee leader’s house",
+  "atAr": "بيت واحد من رؤساء الفريسيين",
+  "r": [
+   "LUK 14:1-6"
+  ],
+  "b": [
+   "Jesus is eating at a Pharisee leader’s house on the Sabbath, and a man whose body is swollen is there.",
+   "Jesus asks if the law allows healing on the Sabbath. They say nothing.",
+   "He heals the man and asks which of them would not pull a son or an ox out of a well on the Sabbath."
+  ],
+  "bAr": [
+   "يسوع كان بياكل في بيت واحد من رؤساء الفريسيين يوم سبت، وكان فيه راجل عنده استسقا.",
+   "يسوع سأل إن كان يحلّ الشفا في السبت. سكتوا.",
+   "شفى الراجل وسألهم مين فيهم لو حماره أو توره وقع في بير مش هيطلّعه يوم السبت."
+  ],
+  "n": "In verse 5 some Bibles read “son or ox” and the Van Dyke reads “donkey or ox”.",
+  "nAr": "في آية 5، فاندايك بتقول «حمار أو تور»، وترجمات تانية بتقول «ابن أو تور»."
+ },
+ {
+  "id": "ten-lepers",
+  "kind": "healing",
+  "t": "Ten men with leprosy",
+  "tAr": "عشرة برص",
+  "at": "A village between Samaria and Galilee",
+  "atAr": "قرية بين السامرة والجليل",
+  "r": [
+   "LUK 17:11-19"
+  ],
+  "b": [
+   "Ten men with leprosy call from a distance for mercy. Jesus tells them to go and show themselves to the priests.",
+   "As they go, they are made clean.",
+   "Only one comes back, praising God and thanking Jesus, and he is a Samaritan. Jesus asks where the other nine are."
+  ],
+  "bAr": [
+   "عشرة برص نادوا من بعيد يا يسوع ارحمنا. قال لهم روحوا ورّوا نفسكم للكهنة.",
+   "وهم ماشيين طهروا.",
+   "واحد بس رجع، بيمجّد الله ويشكر يسوع، وكان سامري. يسوع سأل فين التسعة."
+  ]
+ },
+ {
+  "id": "lazarus",
+  "kind": "raising",
+  "t": "Lazarus",
+  "tAr": "لعازر",
+  "at": "Bethany",
+  "atAr": "بيت عنيا",
+  "r": [
+   "JHN 11:1-44"
+  ],
+  "b": [
+   "Lazarus is ill, and his sisters Mary and Martha send for Jesus. When he arrives, Lazarus has been in the tomb four days.",
+   "Jesus tells Martha that he is the resurrection and the life. At the tomb, Jesus weeps.",
+   "He has the stone moved, prays, and calls Lazarus to come out. The dead man comes out, still wrapped in grave clothes."
+  ],
+  "bAr": [
+   "لعازر عيي، وأخواته مريم ومرثا بعتوا ليسوع. ولما وصل كان لعازر بقاله أربع أيام في القبر.",
+   "يسوع قال لمرثا إنه هو القيامة والحياة. ويسوع بكى.",
+   "خلّاهم يشيلوا الحجر، وصلّى، ونادى لعازر يخرج. فالميت خرج وهو لسه مربوط بالأكفان."
+  ]
+ },
+ {
+  "id": "bartimaeus",
+  "kind": "healing",
+  "t": "Blind Bartimaeus",
+  "tAr": "بارتيماوس الأعمى",
+  "at": "Jericho",
+  "atAr": "أريحا",
+  "r": [
+   "MAT 20:29-34",
+   "MRK 10:46-52",
+   "LUK 18:35-43"
+  ],
+  "b": [
+   "A blind beggar by the road hears that Jesus is passing and shouts to the Son of David for mercy. The crowd tells him to be quiet, and he shouts louder.",
+   "Jesus stops and asks what he wants. He wants to see.",
+   "He receives his sight at once and follows Jesus."
+  ],
+  "bAr": [
+   "شحات أعمى على السكة سمع إن يسوع معدّي، فصرخ يا ابن داود ارحمني. الناس قالوا له اسكت، فصرخ أكتر.",
+   "يسوع وقف وسأله عايز إيه. عايز يشوف.",
+   "في الحال شاف، ومشي ورا يسوع."
+  ],
+  "n": "Mark gives the name Bartimaeus. Matthew speaks of two blind men. In Luke it happens as Jesus comes near Jericho; in Matthew and Mark, as he leaves.",
+  "nAr": "مرقس ذكر اسم بارتيماوس. متى بيتكلم عن اتنين عميان. وفي لوقا حصلت ويسوع بيقرّب من أريحا، وفي متى ومرقس وهو خارج منها."
+ },
+ {
+  "id": "fig-tree",
+  "kind": "nature",
+  "t": "The fig tree withers",
+  "tAr": "التينة اللي يبست",
+  "at": "Between Bethany and Jerusalem",
+  "atAr": "بين بيت عنيا وأورشليم",
+  "r": [
+   "MAT 21:18-22",
+   "MRK 11:12-24"
+  ],
+  "b": [
+   "Jesus is hungry and finds a fig tree with leaves but no fruit. He says that it will never bear fruit again.",
+   "The tree withers.",
+   "When the disciples are amazed, he speaks to them about faith in God and prayer."
+  ],
+  "bAr": [
+   "يسوع جاع ولقى تينة فيها ورق ومن غير تمر. قال إنها مش هتجيب تمر تاني.",
+   "التينة يبست.",
+   "ولما التلاميذ استغربوا، كلّمهم عن الإيمان بالله والصلاة."
+  ],
+  "n": "In Matthew it withers at once. In Mark the disciples see it withered the next morning.",
+  "nAr": "في متى يبست في الحال. وفي مرقس التلاميذ شافوها يابسة تاني يوم الصبح."
+ },
+ {
+  "id": "ear",
+  "kind": "healing",
+  "t": "The servant’s ear",
+  "tAr": "ودن عبد رئيس الكهنة",
+  "at": "Mount of Olives",
+  "atAr": "جبل الزيتون",
+  "r": [
+   "LUK 22:49-51"
+  ],
+  "b": [
+   "When Jesus is about to be arrested, one of those with him cuts off the right ear of the high priest’s servant.",
+   "Jesus says no more of this, touches the ear and heals him."
+  ],
+  "bAr": [
+   "وهم جايين يقبضوا على يسوع، واحد من اللي معاه قطع ودن عبد رئيس الكهنة اليمين.",
+   "يسوع وقّفهم، ولمس ودنه وشفاه."
+  ],
+  "n": "All four Gospels tell of the cut ear, but only Luke tells of the healing. John names them: Peter and Malchus (John 18:10).",
+  "nAr": "الأربع أناجيل حكوا عن قطع الودن، لكن لوقا بس اللي حكى الشفا. ويوحنا ذكر الأسامي: بطرس وملخس (يوحنا 18:10)."
+ },
+ {
+  "id": "second-catch",
+  "kind": "nature",
+  "t": "153 fish",
+  "tAr": "153 سمكة",
+  "at": "Lake of Galilee, after the resurrection",
+  "atAr": "بحيرة الجليل، بعد القيامة",
+  "r": [
+   "JHN 21:1-14"
+  ],
+  "b": [
+   "Seven disciples fish all night and catch nothing. At dawn someone on the shore tells them to cast the net on the right side.",
+   "They cannot pull it in for the number of fish. The disciple Jesus loved tells Peter that it is the Lord.",
+   "The net holds 153 large fish and does not tear. Jesus gives them bread and fish on the shore."
+  ],
+  "bAr": [
+   "سبع تلاميذ اصطادوا طول الليل وما مسكوش حاجة. والصبح واحد على الشط قال لهم ارموا الشبكة على اليمين.",
+   "ما قدروش يشدوها من كتر السمك. والتلميذ اللي يسوع كان بيحبه قال لبطرس ده الرب.",
+   "الشبكة كان فيها 153 سمكة كبيرة وما اتقطعتش. ويسوع ادّاهم عيش وسمك على الشط."
+  ]
+ }
+]
