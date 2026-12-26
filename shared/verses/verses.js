@@ -1,4 +1,4 @@
-/* Verse links and the verse popover, shared by Daniel and Noah's Family Tree.
+/* Verse links and the verse popover, shared by Daniel and From Adam to the Nations.
    The page provides: U (strings, with U.books), VD (from tools/verses.mjs), esc().
    Optional: onVerse(open), called when the popover opens and closes, so a playing page can wait. */
 function ref(code){

@@ -1,6 +1,7 @@
-# Noah's Family Tree (Genesis 10): decisions
+# From Adam to the Nations (Genesis 4, 5 and 10): decisions
 
-- **Asked for (26 Dec 2026):** "an interactive visual hierarchy for Genesis 10". Built as a family tree at `/nations/`. Status stays `planning` until it is approved.
+- **Asked for (26 Dec 2026):** "an interactive visual hierarchy for Genesis 10". Built as a family tree at `/nations/`. Kamel asked to publish it the same day.
+- **Adam to Noah (asked for 26 Dec 2026):** the ten generations of Genesis 5 are the trunk, always open, one under the other. Cain (with his line, Genesis 4:17-22) and Abel branch off Adam in a quiet grey. Lifespans on the cards are the numbers in Genesis 5. Wives (Eve, Adah, Zillah) are named in cards and scenes, not drawn. Enoch and Lamech each appear in both lines, so their cards point to each other.
 - **NLT:** the request came with the NLT text pasted in. It is copyrighted, so the page restates it in our own words and links to it. Only the Van Dyke text is shown.
 - **The tree follows the NLT.** Where the Van Dyke reads differently, the name's card says so: Rodanim / Dodanim (10:4), Nimrod or Asshur building Nineveh (10:11), the Philistines from the Caphtorites or the Casluhites (10:14), and 1 Chronicles 1:17 (Aram's sons, Mash / Meshech).
 - **Lines mean "came from"**, not always "son of". Peoples (names in "-ites", and the Philistines) are drawn as rings (`clan` in `data/people.json`).

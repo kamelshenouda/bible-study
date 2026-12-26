@@ -1,4 +1,5 @@
-/* Noah's Family Tree: Genesis 10 as a tree that opens branch by branch.
+/* From Adam to the Nations: Genesis 4, 5 and 10 as a tree that opens branch by branch.
+   Adam to Noah is the trunk: one name under the other, always open. Every other branch grows sideways from it.
    One set of positioned buttons plus SVG lines. Wide screens get a sideways tree, narrow ones an indented list. */
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");
@@ -15,12 +16,17 @@ for(const p of PEOPLE)p.kids=PEOPLE.filter(q=>q.p===p.id).map(q=>q.id);
 const lineOf=id=>{const l=[];for(let k=id;k;k=P[k].p)l.unshift(k);return l;};
 const below=id=>P[id].kids.reduce((n,k)=>n+1+below(k),0);
 const SONS=P.noah.kids;
-for(const p of PEOPLE){const l=lineOf(p.id);p.depth=l.length-1;p.son=l[1]||"noah";p.count=below(p.id);}
+const TRUNK=lineOf("noah"),BIG=["adam","noah",...SONS];
+for(const p of PEOPLE){
+  const l=lineOf(p.id);p.trunk=TRUNK.includes(p.id);p.count=below(p.id);
+  p.depth=l.filter(k=>!TRUNK.includes(k)).length; /* steps away from the trunk */
+  p.son=p.trunk?"noah":SONS.find(s=>l.includes(s))||"cain"; /* the branch, for its colour */
+}
 const nm=id=>isAr()?P[id].ar:P[id].en;
 const PARENTS=PEOPLE.filter(p=>p.kids.length).map(p=>p.id);
 
 /* ---------- state ---------- */
-const START=["noah",...SONS];
+const START=[...TRUNK,...SONS];
 let open=new Set(START),sel=null,scene=-1,playing=false,timer=0;
 const walking=()=>scene>=0;
 /* names lit on the tree: this scene's names, or the line from Noah to the chosen name */
@@ -31,32 +37,42 @@ const nodesEl=$("#nodes"),links=$("#links"),treeEl=$("#tree");
 const EL={},PATH={},POS={};
 for(const p of PEOPLE){
   const b=document.createElement("button");
-  b.className=`node s-${p.son}${p.clan?" clan":""}${p.depth<2?" big":""}`;b.dataset.id=p.id;b.type="button";
+  b.className=`node s-${p.son}${p.clan?" clan":""}${BIG.includes(p.id)?" big":""}`;b.dataset.id=p.id;b.type="button";
   if(p.kids.length)b.setAttribute("aria-expanded","false");
   b.innerHTML=`<i></i><span class="nm"></span>${p.kids.length?'<small dir="ltr"></small>':""}`;
   EL[p.id]=b;
   if(p.p){const l=document.createElementNS("http://www.w3.org/2000/svg","path");l.setAttribute("class",`link s-${p.son}`);links.appendChild(l);PATH[p.id]=l;}
 }
 nodesEl.append(...PEOPLE.map(p=>EL[p.id]));
-function visible(){const out=[];(function add(id){out.push(id);if(open.has(id))P[id].kids.forEach(add);})("noah");return out;}
+function visible(){const out=[];(function add(id){out.push(id);if(open.has(id))P[id].kids.forEach(add);})("adam");return out;}
 const ROW=42,INDENT=20;
-let raf=0,compact=false;
+let raf=0,compact=false,edge=0; /* edge: where the trunk's column ends */
 function plan(vis){
   const W=treeEl.clientWidth,to={},w=id=>EL[id].offsetWidth;
-  const col=[];vis.forEach(id=>{const d=P[id].depth;col[d]=Math.max(col[d]||0,w(id));});
-  const sum=col.reduce((a,b)=>a+b,0),gap=Math.min(120,(W-sum)/Math.max(1,col.length-1));
-  compact=W<620||gap<26;
+  /* columns: Cain's line sits above Noah's families, so each side gets its own widths; they share the trunk's */
+  const side=id=>P[id].son==="cain"?1:0,cols=[[0],[0]];
+  vis.forEach(id=>{for(const s of P[id].trunk?[0,1]:[side(id)]){const d=P[id].depth;cols[s][d]=Math.max(cols[s][d]||0,w(id));}});
+  const gap=Math.min(120,...cols.map(c=>(W-c.reduce((a,b)=>a+b,0))/Math.max(1,c.length-1)));
+  compact=W<620||gap<22;
   if(compact){vis.forEach((id,i)=>to[id]={x:P[id].depth*INDENT,y:i*ROW+ROW/2,w:w(id),o:1});return {to,W,H:vis.length*ROW};}
-  const x=[0];col.forEach((c,d)=>x[d+1]=x[d]+c+gap);
+  const xs=cols.map(c=>{const x=[0];c.forEach((v,d)=>x[d+1]=x[d]+v+gap);return x;}),at=id=>xs[side(id)][P[id].depth];
   const leaves=vis.filter(id=>!open.has(id)||!P[id].kids.length).length,rh=Math.max(31,Math.min(48,560/leaves));
-  let y=0,last=null;
-  (function put(id){
+  const TR=36;let y=0,last=null;edge=cols[0][0];
+  const put=id=>{
     const ks=open.has(id)?P[id].kids:[];
-    if(!ks.length){if(last&&last!==P[id].p)y+=rh*.35;last=P[id].p;y+=rh;to[id]={x:x[P[id].depth],y:y-rh/2,w:w(id),o:1};return;}
+    if(!ks.length){if(last&&last!==P[id].p)y+=rh*.35;last=P[id].p;y+=rh;to[id]={x:at(id),y:y-rh/2,w:w(id),o:1};return;}
     ks.forEach(put);
-    to[id]={x:x[P[id].depth],y:(to[ks[0]].y+to[ks[ks.length-1]].y)/2,w:w(id),o:1};
-  })("noah");
-  return {to,W,H:Math.max(y,120)};
+    to[id]={x:at(id),y:(to[ks[0]].y+to[ks[ks.length-1]].y)/2,w:w(id),o:1};
+  };
+  /* the trunk: Adam beside his other children, then down to Noah, who sits beside his own */
+  const others=(open.has("adam")?P.adam.kids:[]).filter(k=>!P[k].trunk);others.forEach(put);
+  const a=others.length?(to[others[0]].y+to[others[others.length-1]].y)/2:TR/2,n=a+TR*(TRUNK.length-1);
+  y+=rh*.6;last=null;
+  SONS.forEach(put);
+  const mid=(to[SONS[0]].y+to[SONS[2]].y)/2,down=Math.max(0,n-mid),noah=mid+down;
+  if(down)vis.forEach(id=>{if(to[id]&&P[id].son!=="cain")to[id].y+=down;});
+  TRUNK.forEach((id,i)=>to[id]={x:0,y:a+(noah-a)*i/(TRUNK.length-1),w:w(id),o:1});
+  return {to,W,H:Math.max(y+down,noah+TR/2)};
 }
 function draw(W){
   const X=v=>isAr()?W-v:v,f=n=>n.toFixed(1);
@@ -64,9 +80,10 @@ function draw(W){
     const a=POS[id],el=EL[id];
     el.style.transform=`translate(${f(isAr()?-a.x:a.x)}px,${f(a.y)}px) translateY(-50%)`;el.style.opacity=a.o;
     const l=PATH[id],q=l&&POS[P[id].p];if(!q)continue;
-    if(compact){const px=q.x+9,cx=a.x+3,r=Math.min(9,Math.max(0,a.y-q.y-14)),top=Math.min(q.y+12,a.y);
+    if(P[id].trunk){const t=X(a.x+9);l.setAttribute("d",`M${f(t)} ${f(q.y+9)}V${f(Math.max(q.y+9,a.y-9))}`);}
+    else if(compact){const px=q.x+9,cx=a.x+3,r=Math.min(9,Math.max(0,a.y-q.y-14)),top=Math.min(q.y+12,a.y);
       l.setAttribute("d",`M${f(X(px))} ${f(top)}V${f(Math.max(top,a.y-r))}Q${f(X(px))} ${f(a.y)} ${f(X(px+r))} ${f(a.y)}H${f(X(Math.max(cx,px+r)))}`);}
-    else{const sx=q.x+q.w+4,ex=a.x+2,m=(sx+ex)/2;l.setAttribute("d",`M${f(X(sx))} ${f(q.y)}C${f(X(m))} ${f(q.y)} ${f(X(m))} ${f(a.y)} ${f(X(ex))} ${f(a.y)}`);}
+    else{const s0=q.x+q.w+4,sx=P[P[id].p].trunk?Math.max(s0,edge):s0,ex=a.x+2,m=(sx+ex)/2;l.setAttribute("d",`M${f(X(s0))} ${f(q.y)}H${f(X(sx))}C${f(X(m))} ${f(q.y)} ${f(X(m))} ${f(a.y)} ${f(X(ex))} ${f(a.y)}`);}
     l.style.opacity=a.o;
   }
 }
@@ -76,7 +93,7 @@ function layout(animate,done){
   for(const id of vis){EL[id].hidden=false;if(PATH[id])PATH[id].style.display="";}
   paint();
   const {to,W,H}=plan(vis),from={};
-  const near=(id,map)=>{for(let k=P[id].p;k;k=P[k].p)if(map[k])return map[k];return to.noah;};
+  const near=(id,map)=>{for(let k=P[id].p;k;k=P[k].p)if(map[k])return map[k];return to.adam;};
   const old={...POS};
   for(const id of vis)from[id]=old[id]||{...near(id,old),w:to[id].w,o:0};
   for(const id in old)if(!shown.has(id)){from[id]=old[id];to[id]={...near(id,to),w:old[id].w,o:0};} /* folding back into its parent */
@@ -96,7 +113,7 @@ function layout(animate,done){
 }
 /* text, selection and lit names; no positions */
 function paint(){
-  const on=lit(),any=on.size>1||walking(); /* Noah alone does not dim the rest */
+  const on=lit(),any=on.size>1||walking(); /* Adam alone does not dim the rest */
   for(const p of PEOPLE){
     const el=EL[p.id],isOpen=open.has(p.id);
     el.querySelector(".nm").textContent=nm(p.id);
@@ -114,7 +131,7 @@ function follow(ids,to){
   const base=treeEl.getBoundingClientRect().top+scrollY,a=base+Math.min(...ys)-30,b=base+Math.max(...ys)+30;
   const top=70,free=innerHeight-top-(sheet()&&!$("#card").hidden?$("#card").offsetHeight:0)-10;
   if(a>=scrollY+top&&b<=scrollY+top+free)return;
-  scrollTo({top:b-a>free?a-top:(a+b)/2-top-free/2,behavior:RM?"auto":"smooth"});
+  scrollTo({top:Math.max(base-76,b-a>free?a-top:(a+b)/2-top-free/2),behavior:RM?"auto":"smooth"});
 }
 
 /* ---------- the card ---------- */
@@ -131,7 +148,7 @@ function personHTML(id){
    ${line.length>1?`<h3>${U.line}</h3><div class="chips line">${line.map(nameBtn).join('<span aria-hidden="true">›</span>')}</div>`:""}
    ${p.kids.length?`<h3>${U.under(esc(nm(id)))}</h3><div class="chips">${p.kids.map(nameBtn).join("")}</div>`:""}
    ${p.twin?`<p class="twin">${U.twin(nameBtn(P[p.twin].p))}</p>`:""}
-   ${p.again?`<h3>${U.again}</h3><div class="refs">${p.again.map(refChip).join("")}</div>${p.depth<2?"":`<p class="tiny">${U.againNote}</p>`}`:""}
+   ${p.again?`<h3>${U.again}</h3><div class="refs">${p.again.map(refChip).join("")}</div>${p.trunk||BIG.includes(id)?"":`<p class="tiny">${U.againNote}</p>`}`:""}
    ${si>=0?`<h3>${U.inScene}</h3><button class="linkish" data-scene="${si}">${si+1}. ${esc(sceneT(SCENES[si]))}</button>`:""}`;
 }
 function sceneHTML(i){
@@ -152,12 +169,12 @@ function choose(id,animate=true){
   card();layout(animate,to=>follow([id,...P[id].kids],to));
 }
 function tap(id){
-  if(!walking()&&sel===id&&open.has(id)&&id!=="noah"){open.delete(id);layout(true);return;} /* a second tap folds the branch */
+  if(!walking()&&sel===id&&open.has(id)&&!P[id].trunk){open.delete(id);layout(true);return;} /* a second tap folds the branch */
   choose(id);
 }
 function toScene(i){
   clearTimeout(timer);scene=i;sel=null;
-  open=new Set(["noah"]);for(const n of SCENES[i].names)lineOf(n).slice(0,-1).forEach(k=>open.add(k));
+  open=new Set(TRUNK);for(const n of SCENES[i].names)lineOf(n).slice(0,-1).forEach(k=>open.add(k));
   card();layout(true,to=>follow(SCENES[i].names,to));
   if(playing)wait();
 }
@@ -179,6 +196,7 @@ function text(){
   $("#brand").textContent=U.brand;$("#lang").textContent=U.langBtn;$("#theme").textContent=theme==="dark"?U.light:U.dark;
   $("#hero").innerHTML=`<div class="label">${U.eyebrow}</div><h1>${U.h1}</h1><p class="lead">${U.lead}</p>`;
   $("#tools").innerHTML=`<button class="pill solid" id="walk"><span aria-hidden="true">▶</span> ${U.walk}</button>
+   <button class="pill s-noah" data-son="noah"><i></i>${U.trunk} <span class="n"><span dir="ltr">${TRUNK.length}</span> ${U.gens}</span></button>
    ${SONS.map(id=>`<button class="pill s-${id}" data-son="${id}"><i></i>${esc(nm(id))} <span class="n"><span dir="ltr">${P[id].count}</span> ${U.names}</span></button>`).join("")}
    <span class="sp"></span><button class="ghost" id="all"></button>`;
   $("#story").innerHTML=`<h2>${U.story}</h2><p class="sub">${U.storySub}</p><ol class="scenes">${SCENES.map((s,i)=>`<li id="scene-${i+1}"><span class="num" aria-hidden="true">${i+1}</span><div><h3>${esc(sceneT(s))}</h3>${refsOf(s)}${bullets(sceneB(s))}<button class="linkish" data-show="${i}">${U.showTree}</button></div></li>`).join("")}</ol>`;
@@ -204,7 +222,7 @@ document.addEventListener("click",e=>{
 });
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!vFor&&!$("#card").hidden)closeCard();});
 $("#rib").innerHTML=[...Array(10)].map((_,i)=>`<path d="M${560+i*26},-60 C${380+i*30},${160+i*6} ${820-i*22},${300-i*8} ${600+i*40},600" stroke-width="${34-i*2}" opacity="${(.92-i*.06).toFixed(2)}"/>`).join("");
-if(!sheet())sel="noah";
+if(!sheet())sel="adam";
 render();
 /* the name widths change when the fonts arrive, and the tree follows the window */
 let lastW=treeEl.clientWidth;

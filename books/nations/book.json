@@ -1,12 +1,12 @@
 {
  "slug": "nations",
- "status": "planning",
+ "status": "live",
  "order": 5,
- "title": "Noah’s Family Tree",
- "titleAr": "شجرة عيلة نوح",
- "summary": "Genesis 10 as a living family tree: every name from Shem, Ham and Japheth, opened branch by branch or walked through scene by scene.",
- "summaryAr": "تكوين 10 كشجرة عيلة بتتحرك: كل اسم من سام وحام ويافث، أفتحها فرع بفرع أو أمشي فيها مشهد بمشهد.",
- "span": "Genesis 10",
+ "title": "From Adam to the Nations",
+ "titleAr": "من آدم للأمم",
+ "summary": "The families of Genesis 4, 5 and 10 as a living tree: ten generations from Adam to Noah, then every name from Shem, Ham and Japheth, opened branch by branch or walked through scene by scene.",
+ "summaryAr": "عيلات تكوين 4 و5 و10 كشجرة بتتحرك: عشر أجيال من آدم لنوح، وبعدهم كل اسم من سام وحام ويافث، أفتحها فرع بفرع أو أمشي فيها مشهد بمشهد.",
+ "span": "Genesis 4–10",
  "kind": "Family tree",
  "kindAr": "شجرة عيلة",
  "page": {
