@@ -1,7 +1,7 @@
-/* Arabic (simple Egyptian) interface strings for From Adam to the Nations. */
+/* Arabic (simple Egyptian) interface strings for The Nations of Genesis 10. */
 const AR={
- docTitle:"من آدم للأمم: تكوين 4 و5 و10",brand:"→ كل الدراسات",eyebrow:"دراسة كتابية · تكوين 4 و5 و10",
- h1:"من آدم <span class=\"grad\">للأمم</span>",
+ docTitle:"أمم تكوين 10",brand:"→ كل الدراسات",eyebrow:"دراسة كتابية · تكوين 4 و5 و10",
+ h1:"<span class=\"grad\">أمم</span> تكوين 10",
  lead:"عشر أجيال من آدم لنوح، وبعدهم عيلات ولاده التلاتة بعد الطوفان.",
  dark:"غامق",light:"فاتح",langBtn:"English",
  walk:"امشي في القصة",hint:"دوسة على أي اسم تفتح الكارت بتاعه.",hintOne:"دوسة على يافث أو حام أو سام تفتح العيلة. ودوسة على أي اسم تاني تفتح الكارت بتاعه.",names:"اسم",

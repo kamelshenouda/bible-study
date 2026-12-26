@@ -9,7 +9,7 @@ Live at **https://bible.kamelnabil.com**
 | The Life of Daniel: a storyline timeline | Live at [/daniel](https://bible.kamelnabil.com/daniel/) | `books/daniel` |
 | Adam to Jesus: one family line with key people, for youth | Live at [/adam-to-jesus](https://bible.kamelnabil.com/adam-to-jesus/) | `books/adam-to-jesus` |
 | The Miracles of Jesus: a record of all 35, with their Gospels | Live at [/miracles](https://bible.kamelnabil.com/miracles/) | `books/miracles` |
-| From Adam to the Nations: Genesis 4, 5 and 10 as a family tree | Live at [/nations](https://bible.kamelnabil.com/nations/) | `books/nations` |
+| The Nations of Genesis 10: Genesis 4, 5 and 10 as a family tree | Live at [/nations](https://bible.kamelnabil.com/nations/) | `books/nations` |
 | Paul's Journeys: Acts and the letters on an animated map | Planning | see `ROADMAP.md` |
 | Jesus in the Four Gospels: animated map | Planning | see `ROADMAP.md` |
 

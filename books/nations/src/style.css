@@ -1,4 +1,4 @@
-/* From Adam to the Nations: the tree itself. The rest of the page is in shared/family/style.css. */
+/* The Nations of Genesis 10: the tree itself. The rest of the page is in shared/family/style.css. */
 /* tree */
 .tree{position:relative;transition:height .5s cubic-bezier(.22,1,.36,1)}
 #inner{position:absolute;top:0;inset-inline-start:0;transform-origin:0 0}[dir="rtl"] #inner{transform-origin:100% 0}

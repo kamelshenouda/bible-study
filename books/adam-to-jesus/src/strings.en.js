@@ -17,6 +17,7 @@ const EN={
  far:{"grandson":p=>`${p}’s grandson`,"family of":p=>`From the family of ${p}`,"tribe of":p=>`From the tribe of ${p}`},
  also:"Also:",
  talk:"To talk about",talkSub:"One question for each part, for the group or on my own.",
+ nations:"See the nations that came from Noah’s sons →",
  know:"Good to know",
  notes:["This is not everyone in the Bible. It follows one family line and adds the people whose stories help it make sense. Tap “more names” on the line to see the names in between.",
   "A dashed line means the names in between are not shown. For some people, such as Paul, the Bible gives only the tribe.",
