@@ -387,6 +387,8 @@
   }
   // The check mark keeps my words, then asks by itself: make the Study Notes now, or continue editing (Kamel, 26 Dec 2026,
   // instead of a button waiting under the card). Closing the question is fine too: the card's three dots can still make them.
+  // The close icon while writing on a phone (Kamel, 26 Dec 2026): my words are kept, and nothing is asked.
+  function vShut(k) { edit.delete(dayOf(k)); renderToday(); }
   const vCanMake = k => { const raw = rawOf(k), j = vJobs.get(k); return !!GOOGLE_CLIENT_ID && !!raw && !vBusy(k) && !(j && j.idle) && (!snOf(k) || !!vnOf(k) && vnOf(k).src !== vHash(raw)); };
   const fewWords = k => rawOf(k).split(/\s+/).length < FEW;
   function vDone(k) { edit.delete(dayOf(k)); renderToday(); if (vCanMake(k)) vAskMake(k); }
@@ -639,6 +641,6 @@
   document.addEventListener("click", e => {
     const g = e.target.closest("[data-goday]"); if (g) { const r = $("reader"); if (r.open) r.close(); selDay = +g.dataset.goday; stripMove = "center"; go("today"); window.scrollTo({ top: 0 }); return; }
     const b = e.target.closest(".vbtn"); if (!b) return; const i = +b.dataset.i, a = document.activeElement; if (isNote(a)) a.blur();
-    ({ vMic: k => vStart(k), vStop, vGoOn, vUse, vCancel, vYes, vAgain, vMore, vMakeNow, vMake: k => vMake(k), vStudy: k => vStudy(k), vRetry, vDone })[b.dataset.a](i);
+    ({ vMic: k => vStart(k), vStop, vGoOn, vUse, vCancel, vYes, vAgain, vMore, vMakeNow, vMake: k => vMake(k), vStudy: k => vStudy(k), vRetry, vDone, vShut })[b.dataset.a](i);
   });
   document.addEventListener("change", e => { if (e.target.id !== "vFile" || !e.target.files.length) return; const f = e.target.files[0], i = +e.target.dataset.i; e.target.value = ""; vTake(i, f); });

@@ -42,19 +42,21 @@
   const fromIso = s => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || ""); if (!m) return null; const d = new Date(+m[1], +m[2] - 1, +m[3]); return iso(d) === s ? d : null; };
   const addDays = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
   const nextSunday = d => addDays(d, (7 - d.getDay()) % 7);
-  // lag = reading days the plan was shifted later ("keep going" after a break).
+  // Day 1 on any reading day: `start` stays the Sunday of that week, and `lag` counts the reading days of it before Day 1.
+  // Friday and Saturday are off, so a plan begun then starts on Sunday.
+  const startOn = d => { const w = d.getDay(); return w > 4 ? { start: iso(nextSunday(d)), lag: 0 } : { start: iso(addDays(d, -w)), lag: w }; };
+  // lag = reading days between that Sunday and Day 1.
   const dateOf = (start, i, lag) => { const j = i + (lag || 0); return addDays(fromIso(start), Math.floor(j / 5) * 7 + (j % 5)); };
   // Where today falls: before the plan, a reading day, a rest day (Fri/Sat, pointing at the next reading), or done.
   function position(start, today, lag) {
     const diff = Math.round((new Date(today.getFullYear(), today.getMonth(), today.getDate()) - fromIso(start)) / 86400000);
-    if (diff < 0) return { kind: "before", idx: 0, w: -1 };
-    const dow = diff % 7, cal = Math.floor(diff / 7) * 5 + Math.min(dow, 5);
-    const idx = Math.max(0, cal - (lag || 0)), kind = dow <= 4 && cal >= (lag || 0) ? "read" : "rest";
+    const dow = diff % 7, cal = Math.floor(diff / 7) * 5 + Math.min(dow, 5), idx = cal - (lag || 0), kind = dow <= 4 ? "read" : "rest";
+    if (diff < 0 || idx < 0) return { kind: "before", idx: 0, w: -1 };
     if (idx >= DAYS) return { kind: "complete", idx: DAYS, w: -1 };
-    return { kind, idx, w: Math.floor(Math.max(0, kind === "rest" ? idx - 1 : idx) / 5) };
+    return { kind, idx, w: Math.floor((Math.max(0, kind === "rest" ? idx - 1 : idx) + (lag || 0) % 5) / 5) };
   }
 
-  // state = { start: Sunday ISO, nt: 1|2|4, on: plan begun, lag: reading days shifted, mode: ""|"today"|"spread",
+  // state = { start: Sunday ISO, nt: 1|2|4, on: plan begun, lag: reading days from that Sunday to Day 1, mode: ""|"today"|"spread",
   //           ack: missed readings already answered, st: settings time, days: { "i": { done, note, t } } }
   const MODES = ["", "today", "spread"];
   const int = (v, max) => Number.isInteger(v) && v >= 0 ? Math.min(v, max) : 0;
@@ -188,5 +190,5 @@
   const formalAr = s => FORMAL.test(String(s).replace(/«[^»]*»/g, ""));
   // The language a note is in, by its words: Arabic with many English words in it ("slow down", "model") is still Arabic.
   const langOf = s => { const n = r => (String(s).match(r) || []).length, a = n(/[\u0600-\u06ff]+/g), e = n(/[a-z]+(?:['’-][a-z]+)*/gi); return a ? (a * 2 >= e ? "ar" : "en") : e ? "en" : "ar"; };
-  return { TOPICS, TAG_MAX, cleanTags, formalAr, langOf, lifetime, mdToHtml, mdPlain, journey, streak, OT, NT, DAYS, WEEKS, NT_OPTS, OT_OPTS, NOTE_MAX, PHOTO_MAX, REFL_MAX, keepMore, OT_CH, NT_CH, dayCh, readCh, otDay, ntDay, passage, iso, fromIso, addDays, nextSunday, dateOf, position, cleanState, mergeState };
+  return { TOPICS, TAG_MAX, cleanTags, formalAr, langOf, lifetime, mdToHtml, mdPlain, journey, streak, OT, NT, DAYS, WEEKS, NT_OPTS, OT_OPTS, NOTE_MAX, PHOTO_MAX, REFL_MAX, keepMore, OT_CH, NT_CH, dayCh, readCh, otDay, ntDay, passage, iso, fromIso, addDays, nextSunday, startOn, dateOf, position, cleanState, mergeState };
 });

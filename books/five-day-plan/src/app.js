@@ -14,7 +14,7 @@
     en: { back: "← All studies", eyebrow: "Bible studies · Sunday to Thursday",
       h1: (o, k) => o === 1 && k === 1 ? 'The whole Bible <span class="grad">in a year</span>.' : o >= k ? `The Old Testament <span class="grad">${enX[o]}</span>, the New Testament ${enX[k]}.` : `The Old Testament ${enX[o]}, the New Testament <span class="grad">${enX[k]}</span>.`,
       lede: (o, k) => `One year, five days a week. Each reading day has ${otRange(o)} Old Testament chapters and ${k} New Testament chapter${k > 1 ? "s" : ""}. Friday and Saturday stay free for rest or catching up.`,
-      startL: "Day 1 (always a Sunday)", ntL: "New Testament per year", ntOpt: { 1: "Once", 2: "Twice", 4: "4 times" }, otL: "Old Testament per year", otOpt: { 1: "Once", 2: "Twice" },
+      startL: "Day 1", ntL: "New Testament per year", ntOpt: { 1: "Once", 2: "Twice", 4: "4 times" }, otL: "Old Testament per year", otOpt: { 1: "Once", 2: "Twice" },
       kf: (o, k) => [["Reading days", "260", "52 weeks × 5 days"], ["Chapters a day", chRange(o, k), `${otRange(o)} OT + ${k} NT`], ["New Testament", `${52 / k} weeks`, k === 1 ? "for one full reading" : `per full reading, ${k} a year`], ["Time a day", `~${mins(o, k)} min`, "at about 4 min a chapter"]],
       todayL: "Today", weekL: "My week", yearL: "The year at a glance", planL: "Day-by-day plan", planH: "Every day, ready to tick", dbdShow: "Show every day", dbdHide: "Hide every day", logMany: "Open the full plan: tick many days at once", catchGo: "Tick them all", wkAll: "Tick all 5", bulkDone: n => n === 1 ? "1 day ticked." : `${n} days ticked.`, rowHint: "Tap any day to tick it. Tap again to untick.", wPrev: "Earlier weeks", wNext: "Later weeks", bkHint: "Tap a book to see when I'll read it.", bkInfo: (b, a, z, n, c, w) => `<b>${b}</b> ${a} – ${z} · ${n === 1 ? "1 reading day" : n + " reading days"} · ${c} chapters${w ? ` · alongside ${w}` : ""}`,
       lgOT: o => `Old Testament: ${otRange(o)} chapters`, lgNT: k => `New Testament: ${k} chapter${k > 1 ? "s" : ""}`,
@@ -28,7 +28,7 @@
       og: ["Law", "History", "Poetry & Wisdom", "Major Prophets", "Minor Prophets"], ogShort: ["Law", "History", "Poetry", "Major", "Minor"], ng: ["Gospels", "Acts", "Paul's letters", "Hebrews & general letters", "Revelation"],
       ngMid: ["Gospels", "Acts", "Paul", "Heb–Jude", "Rev"], ngShort: ["Gospels", "Acts", "Paul", "Letters", "Rev"], otTag: "OT", ntTag: "NT",
       snap: d => `Day 1 has to be a Sunday, so the start moved to ${d}.`,
-      calPrev: "Previous month", calNext: "Next month", calNote: "Day 1 is always a Sunday.",
+      calPrev: "Previous month", calNext: "Next month", calNote: "I read Sunday to Thursday. Friday and Saturday are off.",
       reflection: n => `Reflection · Day ${n}`, placeholder: "What stood out to me today?", addPhoto: "Add photo", photoMax: "Up to 6 photos a day.", photoErr: "A photo couldn't be saved. Please try again.", photoBusy: "Saving photo…", photoOpen: "Open photo", photoRm: "Remove photo", close: "Close", backToday: "Back to today", backNext: "Back to the next reading", readDone: "read", readHalf: "partly read", readNot: "not read yet", partTap: "Tap to tick", partOn: "Read ✓", bothHint: "Tick both readings to mark the day as read.", dayRead: "Both read. The day is marked as read.", fmtBar: "Formatting", fmtB: "Bold", fmtI: "Italic", fmtUl: "Bulleted list", fmtOl: "Numbered list", fmtQ: "Quote", addNote: "Add a reflection", editNote: "Edit reflection",
       journalL: "My reflections", journalH: n => n === 0 ? "No reflections yet" : n === 1 ? "1 reflection" : `${n} reflections`,
       journalEmpty: "Write one under today's reading. Each one becomes a card here.", zStatsH: "Every chapter counts", zStatsP: "My chapters and finished books start counting with my first reading.", zShelfH: "66 books, waiting on the shelf", zShelfP: "Each book fills in as I read it, from Genesis to Revelation.", zYearH: d => `My year begins ${d}`, zYearP: "A ring of 52 weeks. Each week I read grows taller.", zMomH: "Moments to celebrate", zMomP: "My first week, my first finished book, halfway… each one gets its own celebration.",
@@ -60,8 +60,8 @@
       exBtn: "Export", exH: "Export my reflections", exPdf: "PDF to keep or print", exPdfD: "A clean booklet with each reflection's date, readings and photos. Choose Print, then Save to Files or Save as PDF.", exTxt: "Text file (Markdown)", exTxtD: "All the words, ready for Notes, Notion or Word.",
       exAll: n => `All ${n}`, exMonth: "This month", exDates: "Choose dates", exFrom: "From", exTo: "To", exNone: "No reflections in those dates.", exGo: "Export", exTitle: "My reflections", exSub: "Five-Day Bible Plan", exBusy: "Preparing my booklet…", exPopup: "Please allow pop-ups to make the PDF.", exDone: "Text file saved.", exPhotos: n => n === 1 ? "1 photo" : `${n} photos`,
       jCh: n => `chapters read of ${n}`, jBk: "books finished of 66", shelfL: "My bookshelf", shelfN: (a, b) => `${a} of ${b} books`,
-      nowReading: (b, r, c) => `Now reading <b>${b}</b>: ${r} of ${c} chapters.`, yearRing: "My year", ringMid: w => `of 52 weeks · ${w} to go`,
-      ringBefore: "my year starts Sunday", ringDone: "all the way round", hereL: "I am here", tallerL: "Taller: more days read that week",
+      nowReading: (b, r, c) => `Now reading <b>${b}</b>: ${r} of ${c} chapters.`, yearRing: "My year", ringMid: (w, n) => `of ${n} weeks · ${w} to go`,
+      ringBefore: "my year starts soon", ringDone: "all the way round", hereL: "I am here", tallerL: "Taller: more days read that week",
       momentsH: "Moments", mBook: "Book finished", mBookD: n => `All ${n} chapters.`, mStreak: "In a row", mStreakT: n => `${n} days`, mStreakD: b => `My best is ${b}.`,
       mWeeks: "Full weeks", mWeeksT: n => n === 1 ? "1 week" : `${n} weeks`, mWeeksD: "Five readings out of five.", mHalf: "Halfway", mHalfD: "130 readings behind me.",
       mTest: "Testament finished", mAll: "Journey complete", mAllT: "The whole Bible", mAllD: "66 books in 52 weeks.", mNext: "Coming up",
@@ -100,7 +100,7 @@
       og: ["أسفار موسى", "الأسفار التاريخية", "الشعر والحكمة", "الأنبياء الكبار", "الأنبياء الصغار"], ogShort: ["موسى", "التاريخ", "الشعر", "الكبار", "الصغار"], ng: ["الأناجيل", "أعمال الرسل", "رسايل بولس", "العبرانيين والرسايل العامة", "الرؤيا"],
       ngMid: ["الأناجيل", "الأعمال", "بولس", "العبرانيين–يهوذا", "الرؤيا"], ngShort: ["الأناجيل", "أع", "بولس", "الرسايل", "رؤ"], otTag: "ق", ntTag: "ج",
       snap: d => `أول يوم لازم يكون حد، فالبداية اتنقلت لـ ${d}.`,
-      calPrev: "الشهر اللي فات", calNext: "الشهر الجاي", calNote: "أول يوم لازم يكون حد.",
+      calPrev: "الشهر اللي فات", calNext: "الشهر الجاي", calNote: "بقرا من الحد للخميس، والجمعة والسبت راحة.",
       reflection: n => `تأمل · يوم ${n}`, placeholder: "إيه اللي لمسني النهارده؟", addPhoto: "ضيف صورة", photoMax: "لحد 6 صور في اليوم.", photoErr: "في صورة ما اتحفظتش. جرّب تاني.", photoBusy: "بنحفظ الصورة…", photoOpen: "افتح الصورة", photoRm: "شيل الصورة", close: "اقفل", backToday: "ارجع للنهارده", backNext: "ارجع للقراية الجاية", readDone: "اتقرا", readHalf: "اتقرا جزء منه", readNot: "لسه ما اتقراش", partTap: "دوس علشان تعلّم", partOn: "اتقرا ✓", bothHint: "علّم على القرايتين علشان اليوم يتحسب مقروء.", dayRead: "القرايتين اتقروا، واليوم اتحسب مقروء.", fmtBar: "التنسيق", fmtB: "عريض", fmtI: "مائل", fmtUl: "قائمة نقط", fmtOl: "قائمة أرقام", fmtQ: "اقتباس", addNote: "اكتب تأمل", editNote: "عدّل التأمل",
       journalL: "تأملاتي", journalH: n => n === 0 ? "لسه مفيش تأملات" : n === 1 ? "تأمل واحد" : n === 2 ? "تأملين" : `${n} تأملات`,
       journalEmpty: "اكتب تأمل تحت قراءة النهارده. كل تأمل هيبقى كارت هنا.", zStatsH: "كل أصحاح بيتحسب", zStatsP: "الأصحاحات والأسفار اللي خلصتها بتبدأ تتعد من أول قراءة.", zShelfH: "66 سفر مستنيين على الرف", zShelfP: "كل سفر بيتملى وأنا بقراه، من التكوين للرؤيا.", zYearH: d => `سنتي تبدأ ${d}`, zYearP: "دايرة من 52 أسبوع. كل أسبوع أقرا فيه بيطول.", zMomH: "لحظات للاحتفال", zMomP: "أول أسبوع، أول سفر أخلصه، نص الطريق… كل واحدة ليها احتفالها.",
@@ -132,8 +132,8 @@
       exBtn: "تصدير", exH: "صدّر تأملاتي", exPdf: "PDF أحفظه أو أطبعه", exPdfD: "كتيّب مرتب فيه تاريخ كل تأمل وقرايته وصوره. اختار طباعة، وبعدين احفظه في الملفات أو كـ PDF.", exTxt: "ملف نصي (Markdown)", exTxtD: "كل الكلام، جاهز للـ Notes أو Notion أو Word.",
       exAll: n => `الكل (${n})`, exMonth: "الشهر ده", exDates: "اختار التواريخ", exFrom: "من", exTo: "لحد", exNone: "مفيش تأملات في التواريخ دي.", exGo: "صدّر", exTitle: "تأملاتي", exSub: "خطة الخمس أيام", exBusy: "بنجهّز الكتيّب…", exPopup: "اسمح بالنوافذ المنبثقة علشان نعمل الـ PDF.", exDone: "الملف النصي اتحفظ.", exPhotos: n => n === 1 ? "صورة واحدة" : n === 2 ? "صورتين" : `${n} صور`,
       jCh: n => `أصحاح قريته من ${n}`, jBk: "سفر خلّصته من 66", shelfL: "مكتبتي", shelfN: (a, b) => `${a} من ${b} سفر`,
-      nowReading: (b, r, c) => `بقرا <b>${b}</b> دلوقتي: ${r} من ${c} أصحاح.`, yearRing: "سنتي", ringMid: w => `من 52 أسبوع · فاضل ${w}`,
-      ringBefore: "سنتي تبدأ يوم الحد", ringDone: "اللفة كلها", hereL: "أنا هنا", tallerL: "كل ما أطول: قريت أيام أكتر في الأسبوع ده",
+      nowReading: (b, r, c) => `بقرا <b>${b}</b> دلوقتي: ${r} من ${c} أصحاح.`, yearRing: "سنتي", ringMid: (w, n) => `من ${n} أسبوع · فاضل ${w}`,
+      ringBefore: "سنتي هتبدأ قريب", ringDone: "اللفة كلها", hereL: "أنا هنا", tallerL: "كل ما أطول: قريت أيام أكتر في الأسبوع ده",
       momentsH: "لحظات", mBook: "خلّصت سفر", mBookD: n => `كل الـ ${n} أصحاح.`, mStreak: "ورا بعض", mStreakT: n => `${n} ${n <= 10 ? "أيام" : "يوم"}`, mStreakD: b => `أحسن رقم ليا ${b}.`,
       mWeeks: "أسابيع كاملة", mWeeksT: n => n === 1 ? "أسبوع" : n === 2 ? "أسبوعين" : `${n} ${n <= 10 ? "أسابيع" : "أسبوع"}`, mWeeksD: "خمس قراءات من خمسة.", mHalf: "نص الطريق", mHalfD: "130 قراءة ورايا.",
       mTest: "خلّصت عهد", mAll: "الرحلة كملت", mAllT: "الكتاب المقدس كله", mAllD: "66 سفر في 52 أسبوع.", mNext: "جاي",
@@ -174,7 +174,7 @@
   else if (matchMedia("(display-mode: standalone)").matches) try { const c = document.cookie.split("; ").find(x => x.startsWith(PC + "=")); if (c) JSON.parse(decodeURIComponent(c.slice(PC.length + 1))).forEach((v, i) => { if (v !== null && PREFS[i]) localStorage.setItem(PREFS[i], JSON.stringify(v)); }); } catch (e) {}
   const $ = id => document.getElementById(id);
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-  const fresh = () => F.cleanState({ start: F.iso(F.nextSunday(new Date())), nt: 1, on: false, st: 0, days: {} });
+  const fresh = () => F.cleanState({ ...F.startOn(new Date()), nt: 1, on: false, st: 0, days: {} });
   let state = F.cleanState(store.get(KEY)) || fresh();
   let lang = store.get("five-day-plan-lang") === "ar" ? "ar" : "en";
   let theme = store.get("five-day-plan-theme") === "light" ? "light" : "dark";
@@ -191,6 +191,13 @@
   const fmtShort = d => fmt(d, { day: "numeric", month: "short" });
   const dateOf = i => F.dateOf(state.start, i, state.lag);
   const pos = () => F.position(state.start, new Date(), state.lag);
+  // Weeks run Sunday to Thursday. A plan begun on a Tuesday has three days in its first week and two in a 53rd.
+  const wOff = () => state.lag % 5, WK = () => Math.ceil((DAYS + wOff()) / 5), weekOf = i => Math.floor((i + wOff()) / 5);
+  const wkDays = w => [0, 1, 2, 3, 4].map(d => w * 5 + d - wOff()).filter(i => i >= 0 && i < DAYS), wkDone = w => wkDays(w).filter(isDone).length;
+  // Not begun yet: a Day 1 that has passed, left from an earlier visit, becomes today.
+  let dayPicked = false;
+  const startNow = () => { if (!state.on && !dayPicked && F.iso(dateOf(0)) < F.iso(new Date())) Object.assign(state, F.startOn(new Date())); };
+  startNow();
   const dayName = i => t().days[dateOf(i).getDay()];
   // Readings before today that aren't ticked, oldest first. Today's reading is never "missed".
   const missed = () => { const p = pos(), due = p.kind === "before" ? 0 : Math.min(p.idx, DAYS), m = []; for (let i = 0; i < due; i++) if (!isDone(i)) m.push(i); return m; };
@@ -231,8 +238,8 @@
       const { state: cloud, looks } = await api("GET"), relook = looksAllowed(looks);
       const merged = F.mergeState(cloud, state);
       const changed = JSON.stringify(merged) !== JSON.stringify(state);
-      if (changed && JSON.stringify(merged.start + merged.nt + merged.ot) !== JSON.stringify(state.start + state.nt + state.ot)) bkSel = null;
-      state = merged; store.set(KEY, state);
+      if (changed && [merged.start, merged.lag, merged.nt, merged.ot].join() !== [state.start, state.lag, state.nt, state.ot].join()) bkSel = null;
+      state = merged; startNow(); store.set(KEY, state);
       if (JSON.stringify(merged) !== JSON.stringify(F.cleanState(cloud))) push();
       syncMsg = "syncIn";
       setTimeout(afterSignIn); loadNotes(allRefs()).finally(() => { trReady = true; vResume(); trSoon(); });
@@ -489,7 +496,7 @@
       : `<div class="wd"><span class="d">${d}</span><span class="bar" style="width:40%;background:var(--line)"></span><span class="s">${tx.rest}</span></div>`).join("");
     $("lgOT").textContent = tx.lgOT(o); $("lgNT").textContent = tx.lgNT(k);
     $("foot").textContent = tx.foot(o, k);
-    $("start").innerHTML = `<span class="grad">${esc(fmtStart(F.fromIso(state.start)))}</span>${CAL_ICON}`; $("start").setAttribute("aria-label", tx.startL + ": " + fmtStart(F.fromIso(state.start))); $("start").dataset.value = state.start;
+    $("start").innerHTML = `<span class="grad">${esc(fmtStart(dateOf(0)))}</span>${CAL_ICON}`; $("start").setAttribute("aria-label", tx.startL + ": " + fmtStart(dateOf(0))); $("start").dataset.value = F.iso(dateOf(0));
     if (!$("cal").hidden) renderCal();
     $("setupL").textContent = state.on ? tx.setupOn : tx.setupNew; $("setupP").textContent = state.on ? tx.setupOnP : tx.setupNewP;
     $("begin").hidden = state.on; $("begin").textContent = tx.beginGo;
@@ -598,7 +605,7 @@
   // Reflection editor: the words on top, and one row under them inside the same box: formatting, then Record and Done
   // (Kamel, 26 Dec 2026). What you write is kept as simple Markdown.
   const editor = (i, id, buttons) => { const tx = t(), n = noteOf(i);
-    return `<div class="redit"><div class="rich" id="${id}" data-i="${i}" contenteditable="true" role="textbox" aria-multiline="true" aria-label="${esc(tx.placeholder)}" data-ph="${esc(tx.placeholder)}" dir="${dirOf(n)}">${n.trim() ? F.mdToHtml(n) : ""}</div>
+    return `<div class="redit"><button type="button" class="vbtn wx" data-a="vShut" data-i="${i}" aria-label="${esc(tx.close)}" title="${esc(tx.close)}">${ICO("M6.5 6.5l11 11M17.5 6.5l-11 11")}</button><div class="rich" id="${id}" data-i="${i}" contenteditable="true" role="textbox" aria-multiline="true" aria-label="${esc(tx.placeholder)}" data-ph="${esc(tx.placeholder)}" dir="${dirOf(n)}">${n.trim() ? F.mdToHtml(n) : ""}</div>
       <div class="wfoot"><div class="rt" role="toolbar" aria-label="${esc(tx.fmtBar)}" data-for="${id}">${[["bold", "<b>B</b>", tx.fmtB], ["italic", "<i>I</i>", tx.fmtI], ["insertUnorderedList", RT_UL, tx.fmtUl], ["insertOrderedList", RT_OL, tx.fmtOl], ["quote", RT_Q, tx.fmtQ]]
       .map(([c, ic, l]) => `<button type="button" class="rtb" data-cmd="${c}" aria-label="${esc(l)}" title="${esc(l)}">${ic}</button>`).join("")}</div>${buttons}</div></div>`; };
   const RT_UL = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/><path d="M9 6h11M9 12h11M9 18h11"/></svg>`;
@@ -749,21 +756,21 @@
   }
   // 52 weeks round the year: lit in the colour of the week's Old Testament book, taller the more days read.
   function renderYearRing() {
-    const tx = t(), p = pos(), cx = 160, cy = 160, R = 104, N = 52, rtl = lang === "ar";
+    const tx = t(), p = pos(), cx = 160, cy = 160, R = 104, N = WK(), rtl = lang === "ar";
     const ang = f => (rtl ? -1 : 1) * f * 2 * Math.PI - Math.PI / 2, pt = (r, a) => `${(cx + r * Math.cos(a)).toFixed(1)},${(cy + r * Math.sin(a)).toFixed(1)}`;
     let s = "";
     for (let w = 0; w < N; w++) {
-      let n = 0; for (let d = 0; d < 5; d++) if (isDone(w * 5 + d)) n++;
+      const n = wkDone(w);
       const a0 = ang(w / N + .0025), a1 = ang((w + 1) / N - .0025), ro = R + 10 + n * 4, sw = rtl ? 0 : 1;
-      const l = F.otDay(w * 5, state.ot)[0][0];
+      const l = F.otDay(wkDays(w)[0], state.ot)[0][0];
       s += `<path d="M${pt(R, a0)} L${pt(ro, a0)} A${ro},${ro} 0 0 ${sw} ${pt(ro, a1)} L${pt(R, a1)} A${R},${R} 0 0 ${1 - sw} ${pt(R, a0)}Z" fill="${n ? bcol("o", l) : "var(--field)"}" opacity="${n ? (.4 + n * .12).toFixed(2) : 1}"/>`;
     }
     let lastM = -1, lastW = -9;
-    for (let w = 0; w < N; w++) { const d = dateOf(w * 5); if (d.getMonth() === lastM) continue; lastM = d.getMonth(); if (w - lastW < 3 || (lastW >= 0 && N - w < 3)) continue; lastW = w;
+    for (let w = 0; w < N; w++) { const d = dateOf(wkDays(w)[0]); if (d.getMonth() === lastM) continue; lastM = d.getMonth(); if (w - lastW < 3 || (lastW >= 0 && N - w < 3)) continue; lastW = w;
       s += `<text x="${(cx + 150 * Math.cos(ang((w + .5) / N))).toFixed(1)}" y="${(cy + 150 * Math.sin(ang((w + .5) / N)) + 3).toFixed(1)}" text-anchor="middle">${esc(fmt(d, { month: "short" }))}</text>`; }
-    const wk = p.kind === "complete" ? N : p.kind === "before" ? 0 : Math.min(N - 1, Math.floor(Math.min(p.idx, DAYS - 1) / 5));
+    const wk = p.kind === "complete" ? N : p.kind === "before" ? 0 : Math.min(N - 1, weekOf(Math.min(p.idx, DAYS - 1)));
     if (p.kind === "read" || p.kind === "rest") { const a = ang((wk + .5) / N), r = R - 11; s += `<circle cx="${(cx + r * Math.cos(a)).toFixed(1)}" cy="${(cy + r * Math.sin(a)).toFixed(1)}" r="5" fill="var(--accent)"/><circle cx="${(cx + r * Math.cos(a)).toFixed(1)}" cy="${(cy + r * Math.sin(a)).toFixed(1)}" r="10" fill="none" stroke="var(--accent)" opacity=".45"/>`; }
-    const big = p.kind === "complete" ? N : p.kind === "before" ? 0 : wk + 1, sm = p.kind === "complete" ? tx.ringDone : p.kind === "before" ? tx.ringBefore : tx.ringMid(N - wk - 1);
+    const big = p.kind === "complete" ? N : p.kind === "before" ? 0 : wk + 1, sm = p.kind === "complete" ? tx.ringDone : p.kind === "before" ? tx.ringBefore : tx.ringMid(N - wk - 1, N);
     s += `<text class="rc1" x="${cx}" y="${cy + 8}" text-anchor="middle">${big}</text><text class="rc2" x="${cx}" y="${cy + 30}" text-anchor="middle">${esc(sm)}</text>`;
     $("yearRing").innerHTML = `<span class="label">${tx.yearRing}</span><svg class="yring" viewBox="0 0 320 320" role="img" aria-label="${esc(tx.yearRing + ": " + big + " " + sm)}">${s}</svg>
       ${(() => { const k = (p.kind === "read" || p.kind === "rest" ? `<span><i class="kd"></i>${tx.hereL}</span>` : "") + (doneCount() ? `<span><i class="kb"></i>${tx.tallerL}</span>` : ""); return k ? `<div class="ringk small">${k}</div>` : ""; })()}`;
@@ -775,7 +782,7 @@
   const confetti = () => { let h = ""; for (let k = 0; k < 24; k++) h += `<i style="--x:${(rnd() * 100).toFixed(1)}%;--y:${(rnd() < .5 ? rnd() * 18 : 74 + rnd() * 22).toFixed(1)}%;--w:${4 + (rnd() * 5 | 0)}px;--hh:${7 + (rnd() * 8 | 0)}px;--r:${rnd() * 360 | 0}deg;--cc:${CF[k % CF.length]};--dl:${(rnd() * .6).toFixed(2)}s"></i>`; return `<span class="cf" aria-hidden="true">${h}</span>`; };
   function renderMoments() {
     const tx = t(), p = pos(), j = jny(), n = doneCount(), sk = F.streak(state.days, p), M = [], next = [];
-    let weeks = 0; for (let w = 0; w < 52; w++) { let k = 0; for (let d = 0; d < 5; d++) if (isDone(w * 5 + d)) k++; if (k === 5) weeks++; }
+    let weeks = 0; for (let w = 0; w < WK(); w++) if (wkDone(w) === 5) weeks++;
     const fins = []; ["o", "n"].forEach(l => j.fin[l].forEach((d, b) => { if (d >= 0) fins.push([d, l, b]); }));
     fins.sort((a, b) => b[0] - a[0] || (a[1] === "n" ? -1 : 1));
     if (n === DAYS) M.push([tx.mAll, tx.mAllT, tx.mAllD, "var(--s-law)", "var(--s-let)", 66]);
@@ -855,12 +862,11 @@
     const behind = [], due = p.kind === "before" ? 0 : Math.min(p.idx + (p.kind === "read" ? 1 : 0), DAYS); for (let j = 0; j < due; j++) if (!isDone(j)) behind.push(j);
     $("logBar").innerHTML = `<span class="small">${esc(tx.rowHint)}</span>${behind.length ? `<span class="lb-catch"><span>${esc(tx.catchN(behind.length))}</span><button type="button" class="solid" id="catchAll" data-js="${behind.join(",")}">${esc(tx.catchGo)} ✓</button></span>` : ""}`;
     let h = "";
-    for (let w = 0; w < 52; w++) {
-      let n = 0; for (let d = 0; d < 5; d++) if (isDone(w * 5 + d)) n++;
-      const b = F.otDay(w * 5, state.ot)[0][0];
-      h += `<div class="panel wk${w === p.w ? " cur" : ""}" id="wk-${w}"><div class="wk-h"><h3><span class="dot" style="background:${bcol("o", b)}"></span> ${tx.weekN(w + 1)}</h3><span class="small">${fmtShort(dateOf(w * 5))} – ${fmtShort(dateOf(w * 5 + 4))} · <span class="num">${n}/5</span></span></div>${n < 5 ? `<button type="button" class="link wkall" data-js="${[0,1,2,3,4].map(d => w * 5 + d).join(",")}">${esc(tx.wkAll)}</button>` : ""}`;
-      for (let d = 0; d < 5; d++) {
-        const i = w * 5 + d, dn = isDone(i), note = refs(i).map(noteOf).join("\n"), lbl = dayName(i) + " " + fmtShort(dateOf(i));
+    for (let w = 0; w < WK(); w++) {
+      const n = wkDone(w), wd = wkDays(w), b = F.otDay(wd[0], state.ot)[0][0];
+      h += `<div class="panel wk${w === p.w ? " cur" : ""}" id="wk-${w}"><div class="wk-h"><h3><span class="dot" style="background:${bcol("o", b)}"></span> ${tx.weekN(w + 1)}</h3><span class="small">${fmtShort(dateOf(wd[0]))} – ${fmtShort(dateOf(wd[wd.length - 1]))} · <span class="num">${n}/${wd.length}</span></span></div>${n < wd.length ? `<button type="button" class="link wkall" data-js="${wd.join(",")}">${esc(tx.wkAll)}</button>` : ""}`;
+      for (const i of wd) {
+        const dn = isDone(i), note = refs(i).map(noteOf).join("\n"), lbl = dayName(i) + " " + fmtShort(dateOf(i));
         h += `<div class="day${dn ? " done" : ""}${i === todayIdx ? " now" : ""}" id="row-${i}"><input type="checkbox" class="chk" id="d-${i}" data-i="${i}"${dn ? " checked" : ""} aria-label="${esc(lbl)}">
           <label class="dt" for="d-${i}"><b>${dayName(i)}</b>${fmtShort(dateOf(i))}</label>
           <div class="ps"><span class="pt"><span class="tag">${tx.otTag}</span>${esc(otP(i))}</span><span class="pt"><span class="tag">${tx.ntTag}</span>${esc(ntP(i))}</span>${note ? `<span class="prev" dir="${dirOf(F.mdPlain(note))}">${esc(F.mdPlain(note))}</span>` : ""}</div>
@@ -1015,8 +1021,7 @@
     clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
   }
   function celebrate(i, from) {
-    const tx = t(), w = Math.floor(i / 5); let wk = 0; for (let d = 0; d < 5; d++) if (isDone(w * 5 + d)) wk++;
-    const all = doneCount() === DAYS, full = wk === 5;
+    const tx = t(), all = doneCount() === DAYS, full = wkDone(weekOf(i)) === 5;
     const sk = F.streak(state.days, pos()).cur, mile = MILES.includes(sk);
     toast(all ? tx.cheerAll : full ? tx.cheerWeek : mile ? tx.cheerDay(i + 1) + " " + tx.streakMile(sk) : tx.cheerDay(i + 1) + " " + tx.cheer[doneCount() % tx.cheer.length]);
     const st = $("streak"); if (st && sk && !calm) { st.classList.remove("bump"); void st.offsetWidth; st.classList.add("bump"); }
@@ -1061,24 +1066,24 @@
     if (now) { document.querySelectorAll(`.chk[data-i="${i}"], .dd[data-j="${i}"]`).forEach(e => e.classList.add("new")); celebrate(i, rect); }
   };
   function noteCommit(i) { if (!(i in drafts)) return; const v = drafts[i]; delete drafts[i]; recSet(i, { note: v }); state = F.cleanState(state); save(); }
-  // Day-1 picker: weeks start on Sunday and only Sundays can be picked.
+  // Day-1 picker: any reading day, Sunday to Thursday (Kamel, 26 Dec 2026: "sometimes a person decides to start today").
   let calMonth = null;
   function renderCal() {
-    const tx = t(), m = calMonth, first = new Date(m.getFullYear(), m.getMonth(), 1), today = F.iso(new Date());
+    const tx = t(), m = calMonth, first = new Date(m.getFullYear(), m.getMonth(), 1), today = F.iso(new Date()), day1 = F.iso(dateOf(0));
     const cells = []; for (let i = 0; i < first.getDay(); i++) cells.push("<span></span>");
     for (let d = 1; d <= new Date(m.getFullYear(), m.getMonth() + 1, 0).getDate(); d++) {
-      const dt = new Date(m.getFullYear(), m.getMonth(), d), v = F.iso(dt), sun = dt.getDay() === 0;
-      cells.push(sun ? `<button type="button" class="cd${v === state.start ? " sel" : ""}${v === today ? " today" : ""}" data-d="${v}" aria-label="${esc(fmtLong(dt))}" aria-pressed="${v === state.start}">${d}</button>`
+      const dt = new Date(m.getFullYear(), m.getMonth(), d), v = F.iso(dt), reads = dt.getDay() < 5;
+      cells.push(reads ? `<button type="button" class="cd${v === day1 ? " sel" : ""}${v === today ? " today" : ""}" data-d="${v}" aria-label="${esc(fmtLong(dt))}" aria-pressed="${v === day1}">${d}</button>`
         : `<span class="cd off${v === today ? " today" : ""}" aria-hidden="true">${d}</span>`);
     }
     const prev = lang === "ar" ? "›" : "‹", next = lang === "ar" ? "‹" : "›";
     $("cal").innerHTML = `<div class="cal-h"><button type="button" class="cnav" data-m="-1" aria-label="${esc(tx.calPrev)}">${prev}</button><b>${fmt(first, { month: "long", year: "numeric" })}</b><button type="button" class="cnav" data-m="1" aria-label="${esc(tx.calNext)}">${next}</button></div>
-      <div class="cal-g">${[0, 1, 2, 3, 4, 5, 6].map(i => `<span class="cw${i === 0 ? " sun" : ""}">${fmt(new Date(2023, 0, 1 + i), { weekday: "narrow" })}</span>`).join("")}${cells.join("")}</div>
+      <div class="cal-g">${[0, 1, 2, 3, 4, 5, 6].map(i => `<span class="cw${i > 4 ? " off" : ""}">${fmt(new Date(2023, 0, 1 + i), { weekday: "narrow" })}</span>`).join("")}${cells.join("")}</div>
       <p class="cal-n">${esc(tx.calNote)}</p>`;
   }
   function openCal(on) {
     const c = $("cal"); c.hidden = !on; $("start").setAttribute("aria-expanded", on);
-    if (on) { const d = F.fromIso(state.start); calMonth = new Date(d.getFullYear(), d.getMonth(), 1); renderCal(); const b = c.querySelector(".sel") || c.querySelector(".cd:not(.off)"); if (b) b.focus(); }
+    if (on) { const d = dateOf(0); calMonth = new Date(d.getFullYear(), d.getMonth(), 1); renderCal(); const b = c.querySelector(".sel") || c.querySelector(".cd:not(.off)"); if (b) b.focus(); }
   }
   $("start").addEventListener("click", () => { const on = $("cal").hidden; menu("ot", false); menu("nt", false); openCal(on); });
   const acct = on => { $("acctPop").hidden = !on; $("acct").setAttribute("aria-expanded", on); if (on) { $("signin").dataset.lang = ""; renderSync(); } };
@@ -1091,7 +1096,7 @@
     const n = e.target.closest(".cnav"); if (n) { calMonth = new Date(calMonth.getFullYear(), calMonth.getMonth() + +n.dataset.m, 1); renderCal(); return; }
     const b = e.target.closest("[data-d]"); if (!b) return;
     openCal(false); $("start").focus();
-    if (b.dataset.d !== state.start) { bkSel = null; setSettings({ start: b.dataset.d, lag: 0, mode: "", ack: 0 }); render(); }
+    if (b.dataset.d !== F.iso(dateOf(0))) { bkSel = null; dayPicked = true; setSettings({ ...F.startOn(F.fromIso(b.dataset.d)), mode: "", ack: 0 }); render(); }
   });
   document.addEventListener("click", e => { if (!$("cal").hidden && !e.target.closest(".datepick")) openCal(false); });
   document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("cal").hidden) { openCal(false); $("start").focus(); } });

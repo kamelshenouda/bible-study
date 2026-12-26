@@ -116,18 +116,18 @@ try {
     await laptop.click("#setup"); expect(await laptop.isVisible("#v-plan"), "the pill opens it too");
   }
   step("first visit: the story as 12 cards with all of Kamel's text; next, back, arrow keys; How about me? opens the plan panel; Escape closes it; the pill opens it");
-  { // Day-1 picker: "Sun, 13 Dec, 2026" style; weeks start on Sunday; only Sundays can be picked
-    const nextSun = F.nextSunday(now), want = new Intl.DateTimeFormat("en-GB", { weekday: "short" }).format(nextSun) + ", " + new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short" }).format(nextSun) + ", " + nextSun.getFullYear();
+  { // Day-1 picker: "Sun, 13 Dec, 2026" style; weeks start on Sunday; any day from Sunday to Thursday can be picked
+    const so = F.startOn(now), nextSun = F.dateOf(so.start, 0, so.lag), want = new Intl.DateTimeFormat("en-GB", { weekday: "short" }).format(nextSun) + ", " + new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short" }).format(nextSun) + ", " + nextSun.getFullYear();
     expect((await txt(laptop, "start")) === want, "date shown as " + await txt(laptop, "start") + " want " + want);
     await laptop.click("#start");
-    const heads = await laptop.locator("#cal .cw").allInnerTexts(), mon = F.iso(F.addDays(nextSun, 1));
-    expect(heads[0] === "S" && heads[1] === "M" && await laptop.locator(`#cal [data-d="${mon}"]`).count() === 0 && await laptop.locator("#cal .cd.sel").count() === 1, "Sunday-first, Mondays not pickable " + heads);
+    const heads = await laptop.locator("#cal .cw").allInnerTexts(), c0 = F.fromIso(so.start), inMonth = d => d.getMonth() === nextSun.getMonth(), wk = [0, 1, 2, 3, 4, 5, 6].map(k => F.addDays(c0, k)).filter(inMonth), can = []; for (const d of wk) if (await laptop.locator(`#cal [data-d="${F.iso(d)}"]`).count()) can.push(d.getDay());
+    expect(heads[0] === "S" && heads[1] === "M" && can.join() === wk.map(d => d.getDay()).filter(d => d < 5).join() && await laptop.locator("#cal .cd.sel").count() === 1, "Sunday first; Friday and Saturday not pickable: " + heads + " / " + can);
     await laptop.screenshot({ path: shots + "/fd-picker.png", clip: { x: 0, y: 0, width: 1200, height: 560 } });
 
     await laptop.keyboard.press("Escape");
     expect(!(await laptop.isVisible("#cal")) && !(await laptop.isVisible("#gate")), "Escape closes, no sign-in");
   }
-  step("first visit: Plan with the intro and setup on top, no tabs; Day 1 reads like \"Sun, 13 Dec, 2026\" and the calendar starts on Sunday with only Sundays pickable");
+  step("first visit: Plan with the intro and setup on top, no tabs; Day 1 reads like \"Sun, 13 Dec, 2026\" and the calendar starts on Sunday, with Friday and Saturday off");
   await pick(laptop, sun);
   expect(await laptop.getAttribute("#start", "data-value") === sun, "picked " + sun);
   await laptop.click("#otPick"); expect(await laptop.isVisible("#otMenu") && (await laptop.getAttribute("#otPick", "aria-expanded")) === "true", "tapping 'once' in the title opens its menu");
