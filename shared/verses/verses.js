@@ -1,4 +1,4 @@
-/* Verse links and the verse popover, shared by Daniel and the family-tree studies.
+/* Verse links and the verse popover, shared by Daniel, the family-tree studies and the Miracles.
    The page provides: U (strings, with U.books), VD (from tools/verses.mjs), esc().
    Optional: onVerse(open), called when the popover opens and closes, so a playing page can wait. */
 function ref(code){
