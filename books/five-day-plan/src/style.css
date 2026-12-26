@@ -210,7 +210,7 @@ dialog#gate .sub{margin:8px 0 18px}
 .cal-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}.cal-h b{font:600 15px Montserrat,sans-serif}[lang="ar"] .cal-h b{font-family:Cairo,sans-serif}
 .cnav{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:20px;line-height:1;cursor:pointer}
 .cal-g{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
-.cw{font:600 11px Montserrat,sans-serif;color:var(--muted);padding:4px 0}.cw.sun{color:var(--accent)}
+.cw{font:600 11px Montserrat,sans-serif;color:var(--muted);padding:4px 0}.cw.off{opacity:.5}
 .cd{height:34px;display:grid;place-items:center;border-radius:50%;font:500 14px Montserrat,sans-serif;border:0;background:transparent;color:var(--ink);cursor:pointer}
 button.cd:hover{background:var(--now)}.cd.off{color:var(--muted);opacity:.35;cursor:default}
 .cd.sel{background:var(--accent);color:var(--bg);font-weight:700}.cd.today{box-shadow:inset 0 0 0 1px var(--line)}
@@ -503,13 +503,15 @@ button.dd:not([disabled]):hover{transform:scale(1.25)}
 /* Writing on a phone: my words fill the space above the keyboard, and everything else is away (see writing() in app.js) */
 .writing,.writing body{overflow:hidden}.writing body{visibility:hidden}
 .writing .redit:has(:focus){visibility:visible;position:fixed;z-index:90;inset:var(--wt,0) 0 auto;height:var(--wh,100dvh);display:flex;flex-direction:column;margin:0;padding-top:env(safe-area-inset-top);border:0;border-radius:0;background:linear-gradient(var(--bg),var(--barbg,var(--bg)));box-shadow:0 100vh 0 var(--barbg,var(--bg)),0 -100vh 0 var(--bg);animation:wrin .32s cubic-bezier(.22,1,.36,1)}
-.writing .redit:has(:focus) .rich{flex:1;min-height:0;max-height:none;padding:22px 22px 14px;font-size:max(19px,calc(19px*var(--rs,1)));line-height:1.6}[lang="ar"].writing .redit:has(:focus) .rich,.writing .redit:has(:focus) .rich[dir="rtl"]{line-height:1.85}
+.writing .redit:has(:focus) .rich{flex:1;min-height:0;max-height:none;padding:8px 22px 16px;font-size:max(19px,calc(19px*var(--rs,1)));line-height:1.6}[lang="ar"].writing .redit:has(:focus) .rich,.writing .redit:has(:focus) .rich[dir="rtl"]{line-height:1.85}
+/* a close icon in the corner, only while writing on a phone */
+.wx{display:none}.writing .redit:has(:focus) .wx{display:grid;place-items:center;flex:none;align-self:flex-end;width:44px;height:44px;margin:6px 8px -6px;padding:0;border:0;border-radius:50%;background:none;color:var(--sub);cursor:pointer}.wx svg{width:20px;height:20px}
 .writing .redit:has(:focus) .wfoot{padding:4px 14px 10px}
 /* P2, the floating box: the same words and buttons in a card above the keyboard, the page dimmed behind it */
 .writing[data-write="2"] body{visibility:visible}.writing[data-write="2"] #tabbar{visibility:hidden}
-.writing[data-write="2"] .redit:has(:focus){inset:calc(var(--wt,0px) + var(--wh,100dvh) - 10px) 12px auto;transform:translateY(-100%);height:auto;max-height:calc(var(--wh,100dvh) - 20px);padding-top:0;border:1px solid var(--gline,var(--line));border-radius:24px;background:#1b2338;box-shadow:0 0 0 200vmax rgba(6,9,18,.86)}[data-theme="light"].writing[data-write="2"] .redit:has(:focus){background:#fff;box-shadow:0 0 0 200vmax rgba(236,241,250,.9)}
+.writing[data-write="2"] .redit:has(:focus){inset:calc(var(--wt,0px) + var(--wh,100dvh) - 10px) 12px auto;transform:translateY(-100%);height:auto;max-height:calc(var(--wh,100dvh) - 20px);padding-top:0;border:1px solid var(--gline,var(--line));border-radius:24px;background:#1b2338;box-shadow:0 0 0 200vmax rgba(6,9,18,.95)}[data-theme="light"].writing[data-write="2"] .redit:has(:focus){background:#fff;box-shadow:0 0 0 200vmax rgba(236,241,250,.96)}
 [data-shape="square"].writing[data-write="2"] .redit:has(:focus){border-radius:6px}
-.writing[data-write="2"] .redit:has(:focus) .rich{padding:18px 20px 8px;font-size:max(17px,calc(17px*var(--rs,1)))}
+.writing[data-write="2"] .redit:has(:focus) .rich{padding:4px 20px 16px;font-size:max(17px,calc(17px*var(--rs,1)))}
 @keyframes wrin{from{opacity:0}}@media (prefers-reduced-motion:reduce){.writing .redit{animation:none!important}}
 
 /* Rich reflections: toolbar + writing box; the same look when reading them back */

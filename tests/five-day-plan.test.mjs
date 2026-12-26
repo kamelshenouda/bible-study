@@ -97,6 +97,18 @@ test("looks: only the accounts in REFLECTION_EMAILS, with an email Google verifi
   assert.equal(isOwner({ sub: "4", email: "" }, {}), false);
 });
 
+test("a plan can start on any day: a short first week, then Sunday to Thursday", () => {
+  const tue = new Date(2026, 11, 29), s = F.startOn(tue), at = d => F.position(s.start, F.addDays(tue, d), s.lag);
+  assert.deepEqual(s, { start: "2026-12-27", lag: 2 });
+  assert.deepEqual([0, 1, 2, 3, 4, 5].map(i => F.iso(F.dateOf(s.start, i, s.lag))), ["2026-12-29", "2026-12-30", "2026-12-31", "2027-01-03", "2027-01-04", "2027-01-05"]);
+  assert.deepEqual([-1, 0, 2, 3, 4, 5].map(d => { const p = at(d); return [p.kind, p.idx, p.w]; }), [["before", 0, -1], ["read", 0, 0], ["read", 2, 0], ["rest", 3, 0], ["rest", 3, 0], ["read", 3, 1]]);
+  for (let i = 0; i < F.DAYS; i++) assert.ok(F.dateOf(s.start, i, s.lag).getDay() < 5);
+  assert.deepEqual(F.startOn(new Date(2026, 11, 25)), { start: "2026-12-27", lag: 0 }); // Friday and Saturday: Sunday
+  assert.deepEqual(F.startOn(new Date(2026, 11, 26)), { start: "2026-12-27", lag: 0 });
+  assert.deepEqual(F.startOn(new Date(2026, 11, 27)), { start: "2026-12-27", lag: 0 });
+  const c = F.cleanState({ ...s, nt: 1, on: true, days: {} }); assert.deepEqual([c.start, c.lag], [s.start, 2]);
+});
+
 test("lag shifts the plan; new settings fields are cleaned and merged", () => {
   const start = "2026-01-04"; // a Sunday
   const wed3 = new Date(2026, 0, 21); // week 3, Wednesday → calendar day 13
