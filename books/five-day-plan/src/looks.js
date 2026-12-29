@@ -104,7 +104,7 @@
   // A reading just finished: its tick is seen first, then the other card comes forward.
   function cardDone(i, l) {
     if (look() !== 3) return; const held = kPick = { i, l };
-    setTimeout(() => { if (kPick !== held) return; kPick = null; if (partDone(i, "o") && partDone(i, "n")) kPick = { i, l }; if (cardDay() !== i || view !== "today" || frontOf(i) === l || isNote(document.activeElement)) return; cardShow(true); }, calm ? 0 : 650);
+    setTimeout(() => { if (kPick !== held) return; kPick = null; if (partDone(i, "o") && partDone(i, "n")) kPick = { i, l }; if (cardDay() !== i || view !== "today" || frontOf(i) === l || isNote(document.activeElement)) return; cardShow(true); }, calm ? 0 : 1100);
   }
   let kScroll = 0;
   document.addEventListener("scroll", e => { const bk = e.target; if (!bk.classList || !bk.classList.contains("kbooks")) return; clearTimeout(kScroll);
@@ -166,8 +166,8 @@
         const label = on || !begun(l) ? x.read : tx.readP(run(l).txt.replace(/^.*?(?=\u2066?\d+(–\d+)?\u2069?$)/, ""));
         return `<section class="ks" data-l="${l}"><div class="ksh"><h3>${esc(l === "o" ? tx.ot : tx.nt)}</h3>${k ? "" : good}</div>
           <div class="kb ${l}${on ? " on" : ""}"><b class="kname">${cs.map(c => esc(bname(l, c.b))).join(" · ")}</b><a class="kread" href="${href(q)}" target="_blank" rel="noopener" aria-label="${esc(tx.readP(run(l).txt) + " (" + tx.newTab + ")")}">${esc(label)} <span aria-hidden="true">${arr}</span></a>
-          ${one ? `<span class="kbar" aria-hidden="true"><i style="width:${(100 * (z.from - 1 + rd.length) / len).toFixed(1)}%"></i></span>` : ""}<span class="kfoot">${esc(one ? x.ch(z.from, z.to, len) : q[2])}</span>${tick(q, `<span class="kmark">${esc(on ? x.done : chs.length > 1 ? x.markAll : x.mark)}</span>`)}
-          <ul class="kchs${chs.length > 1 && (one || !long(l, chs)) ? " two" : ""}">${chs.map((c, m) => { const r = rd.includes(c); return `<li><button type="button" class="chn${r ? " on" : ""}" data-i="${i}" data-l="${l}" data-k="${m}" role="checkbox" aria-checked="${r}"><span class="ck${r ? " on" : ""}" aria-hidden="true">${r ? CHECK : ""}</span><span>${esc(one && long(l, chs) && chs.length > 1 ? x.chap : bname(l, c[0]))} <span class="num">${c[1]}</span></span></button></li>`; }).join("")}</ul></div></section>`; }).join("")}</div><div class="kdots" aria-hidden="true"><i class="${front === "o" ? "on" : ""}"></i><i class="${front === "n" ? "on" : ""}"></i></div>${box}`;
+          ${one ? `<span class="kbar" aria-hidden="true"><i style="width:${(100 * (z.from - 1 + rd.length) / len).toFixed(1)}%"></i></span>` : ""}<span class="kfoot">${esc(one ? x.ch(z.from, z.to, len) : q[2])}</span>${tick(q, on ? `<span class="kdone">${CHECK}</span>` : `<span class="kmark">${esc(chs.length > 1 ? x.markAll : x.mark)}</span>`)}
+          <ul${on ? " inert" : ""} class="kchs${chs.length > 1 && (one || !long(l, chs)) ? " two" : ""}">${chs.map((c, m) => { const r = rd.includes(c); return `<li><button type="button" class="chn${r ? " on" : ""}" data-i="${i}" data-l="${l}" data-k="${m}" role="checkbox" aria-checked="${r}"><span class="ck${r ? " on" : ""}" aria-hidden="true">${r ? CHECK : ""}</span><span>${esc(one && long(l, chs) && chs.length > 1 ? x.chap : bname(l, c[0]))} <span class="num">${c[1]}</span></span></button></li>`; }).join("")}</ul></div></section>`; }).join("")}</div><div class="kdots" aria-hidden="true"><i class="${front === "o" ? "on" : ""}"></i><i class="${front === "n" ? "on" : ""}"></i></div>${box}`;
   }
   document.addEventListener("click", e => {
     const pk = e.target.closest(".kbooks .ks"); if (pk && !e.target.closest("a,button") && pk.dataset.l !== frontOf(cardDay())) { kPick = { i: cardDay(), l: pk.dataset.l }; cardShow(true); return; } // a tap on the card that peeks in
@@ -282,6 +282,15 @@
       ${L === 2 ? `<nav class="tabbar ktabs">${$("tabbar").innerHTML}</nav>` : nav}`;
     d.scrollTop = 0; hydratePhotos();
   }
+  // "My reflections" at the end of a card: to the Journal, with that reflection open on my own points; back lands on it in the list.
+  function toRefl(k) {
+    if (view !== "journal") go("journal"); lkSeg = "refl";
+    if (look()) { rIds = lookKeys(); rAt = rIds.indexOf(k); if (!$("reader").open) $("reader").showModal(); renderReader(); const r = document.querySelector(`#journal [data-rk="${k}"]`); if (r) r.scrollIntoView({ block: "center" }); }
+    else openReader(dayOf(k));
+    const d = $("reader"), p = look() === 3 ? null : [...d.querySelectorAll(".prefl")][look() ? 0 : Math.max(0, refs(dayOf(k)).indexOf(k))]; if (p) d.scrollTop += p.getBoundingClientRect().top - d.getBoundingClientRect().top - 70;
+  }
+  document.addEventListener("click", e => { const b = e.target.closest("[data-torefl]"); if (b) toRefl(+b.dataset.torefl); });
+  $("reader").addEventListener("close", () => { lkSeg = "study"; });
   $("reader").addEventListener("click", e => {
     const v = e.target.closest(".ktabs [data-v]"); if (v) { $("reader").close(); document.querySelector(`#tabbar [data-v="${v.dataset.v}"]`).click(); return; }
     const s = e.target.closest("[data-kseg]"); if (s) { lkSeg = s.dataset.kseg; const y = $("reader").scrollTop; renderReader(); $("reader").scrollTop = y; document.querySelector(`[data-kseg="${lkSeg}"]`).focus({ preventScroll: true }); return; }
