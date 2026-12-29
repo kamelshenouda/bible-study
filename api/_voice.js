@@ -5,7 +5,7 @@ import Five from "../books/five-day-plan/src/fiveday.cjs";
 import { USFM, chapter } from "../tools/avd.mjs";
 
 const GATEWAY = "https://ai-gateway.vercel.sh";
-export const STT_MODEL = "microsoft/mai-transcribe-2.5", SHAPE_MODEL = "google/gemini-2.5-flash";
+export const STT_MODEL = "microsoft/mai-transcribe-2.5", SHAPE_MODEL = "google/gemini-2.5-flash", PHOTO_MODEL = "google/gemini-2.5-flash";
 const PRIVATE = { gateway: { disallowPromptTraining: true } };
 
 // Bible book names in both languages, so the transcriber recognises them when they're spoken.
@@ -218,8 +218,8 @@ export async function transcribe(audio, token, fetchImpl) {
 }
 
 // `effort` limits how long the model thinks first: "low" is enough for plain, mechanical steps.
-async function ask(rules, content, token, fetchImpl, effort) {
-  const j = await call("/v1/chat/completions", {}, { model: SHAPE_MODEL, max_tokens: 16000, temperature: 0.2, providerOptions: PRIVATE, ...(effort ? { reasoning: { effort } } : {}),
+async function ask(rules, content, token, fetchImpl, effort, model = SHAPE_MODEL) {
+  const j = await call("/v1/chat/completions", {}, { model, max_tokens: 16000, temperature: 0.2, providerOptions: PRIVATE, ...(effort ? { reasoning: { effort } } : {}),
     messages: [{ role: "system", content: rules }, { role: "user", content }] }, token, fetchImpl);
   const c = j.choices && j.choices[0], text = String((c && c.message && c.message.content) || "");
   if (c && c.finish_reason === "stop") try { return JSON.parse(text.slice(text.search(/[[{]/), Math.max(text.lastIndexOf("]"), text.lastIndexOf("}")) + 1)); } catch (e) {}
@@ -393,11 +393,11 @@ Read the photo again, word by word. Reply with one JSON array and nothing else, 
 Keep the marks as they are: **underlined words**, [**boxed words**], "- " points. If the copy is complete and right, reply [].`;
 const photoLine = s => typeof s === "string" ? s.replace(/\s+/g, " ").trim().replace(/^#+\s*/, "").replace(/^\*\s+/, "- ").replace(/^[-_*]{3,}$/, "---") : "";
 // → { text, unsure: [{ word, maybe }], checked }. `photo` is a data URL.
-export async function readPhoto(photo, token, fetchImpl) {
-  const image = { type: "image_url", image_url: { url: photo } }, see = (rules, text, effort) => ask(rules, [{ type: "text", text }, image], token, fetchImpl, effort);
+export async function readPhoto(photo, token, fetchImpl, model = PHOTO_MODEL, once = false) {
+  const image = { type: "image_url", image_url: { url: photo } }, see = (rules, text, effort) => ask(rules, [{ type: "text", text }, image], token, fetchImpl, effort, model);
   const j = await see(PHOTO_RULES, "Copy every word on this page."); let lines = (Array.isArray(j && j.lines) ? j.lines : []).map(photoLine);
   if (!lines.some(s => /[\p{L}\p{N}]/u.test(s))) return { text: "", unsure: [], checked: true };
-  const fixes = await see(PHOTO_CHECK_RULES, "<lines>\n" + numbered(lines) + "\n</lines>").catch(() => null), extra = new Map();
+  const fixes = once ? [] : await see(PHOTO_CHECK_RULES, "<lines>\n" + numbered(lines) + "\n</lines>").catch(() => null), extra = new Map();
   if (Array.isArray(fixes)) {
     const old = lines.slice();
     for (const f of fixes) {
