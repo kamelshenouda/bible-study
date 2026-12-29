@@ -273,6 +273,21 @@ test("a photo of a page: every line in order, the second look's corrections, wor
   const none = world(() => ({ lines: [], unsure: [] })); assert.equal((await none.run(none.h, "POST", "guest", { photo })).body.text, ""); assert.equal(none.asked.length, 1);
 });
 
+test("a photo is read as plain text, and one bad answer is never the end", async () => {
+  const photo = "data:image/jpeg;base64,/9j/4AAQ", go = async (...answers) => { const w = world(b => b.messages[0].content.startsWith("You compare") ? { text: 1, choices: [said('[{"unsure": "هادي", "maybe": "هدي"}, {"unsure": "gone", "maybe": "x"}]')] } : { text: 1, choices: [answers.shift()] });
+    const r = await w.run(w.h, "POST", "guest", { photo }); return { ...r, asked: w.asked }; };
+  const said = (content, finish_reason = "stop") => ({ finish_reason, message: { content } });
+  let r = await go(said('```\n29/12\n\nصباح [هادي] ....\nقال "تعالوا"\n```'));
+  assert.deepEqual([r.status, r.body.text, r.asked.length], [200, '29/12\n\nصباح [هادي] ....\nقال "تعالوا"', 2]);
+  assert.deepEqual(r.body.unsure, [{ word: "هادي", maybe: "هدي" }]);
+  assert.ok(!/JSON object|unsure/.test(r.asked[0].messages[0].content) && r.asked[0].messages[0].content.includes("plain text"));
+  r = await go(said("only the first li", "content_filter"), said('{"lines": ["**إناء**", "قال "تعالوا إليّ" يا رب", "a \\"b\\" c"], "unsure": [], "hand": true}')); // cut off, then bare quotation marks
+  assert.deepEqual([r.status, r.body.text, r.asked.length], [200, '**إناء**\nقال "تعالوا إليّ" يا رب\na "b" c', 3]);
+  r = await go(said("Title\n" + "same line\nother\n".repeat(400), "length")); assert.equal(r.body.text, "Title\nsame line\nother"); // caught in a loop
+  r = await go(said("NONE")); assert.deepEqual([r.status, r.body.text], [200, ""]);
+  r = await go(said("", "content_filter"), said("", "content_filter")); assert.equal(r.status, 502);
+});
+
 test("Claude reads only Arabic handwriting, and the free reading stands when it can't", async () => {
   const photo = "data:image/jpeg;base64,/9j/4AAQ", free = lines => b => b.messages[0].content.startsWith("You copy") ? { lines, unsure: [], hand: !lines[0].startsWith("Printed") } : [];
   const go = async (lines, answer, key = "k") => { const w = world(free(lines)), sent = [];
@@ -286,4 +301,20 @@ test("Claude reads only Arabic handwriting, and the free reading stands when it 
   r = await go(["Printed كلام"], say({})); assert.equal(r.sent.length, 0, "printed Arabic stays free");
   r = await go(["إناء"], say({}), ""); assert.deepEqual([r.text, r.sent.length], ["إناء", 0], "no key");
   for (const bad of [say({ lines: ["x"], unsure: [] }, "max_tokens"), say({ lines: [], unsure: [] }), { type: "error", error: { type: "invalid_request_error", message: "credit" } }]) { r = await go(["إناء"], bad); assert.deepEqual([r.text, r.free], ["إناء", 2]); }
+});
+
+test("a page that quotes the Bible: the second look gets the printed verses, everyday words get none", async () => {
+  const { quoted } = await import("../api/_quotes.js"), refs = l => quoted(l).map(v => v.ref);
+  assert.ok(refs(["فكسر الوعاء الذي كان يصفه من الطين بيد الفخاري"]).includes("إرميا 18:4"));
+  assert.ok(refs(["أنا في الكسر .... فقدت محبتك الأولى ...."]).includes("الرؤيا 2:5"), "and the verse after it");
+  assert.deepEqual(refs(["شربت القهوة وقعدت ساكت شوية", "زعلان من نفسي لأني زعقت في الولاد الصبح ومش عارف أعتذر", "Coffee with Sam"]), []);
+  const photo = "data:image/jpeg;base64,/9j/4AAQ", w = world(b => ({ text: 1, choices: [{ finish_reason: "stop", message: { content: b.messages[0].content.startsWith("You compare") ? '[{"line": 1, "text": "ففسد الوعاء الذي كان يصنعه"}]' : "فكسر الوعاء الذي كان يصنعه" } }] }));
+  const r = await w.run(w.h, "POST", "guest", { photo }); assert.equal(r.body.text, "ففسد الوعاء الذي كان يصنعه"); assert.match(w.asked[1].messages[1].content[0].text, /<verses>\nإرميا 18:4: ففسد/);
+});
+
+test("a photographed page is organized in its own wording: no Egyptian pass, no date in the title", async () => {
+  const w = world(b => b.messages[0].content.startsWith("You put") ? { title: "إناء مكسور 29/12/2026", parts: [{ heading: "صلاتي", blocks: [{ p: "اذكر أين سقطت وتب .... سوف أرجع" }] }] } : []);
+  const { tidy } = await import("../api/_voice.js"), n = await tidy("29/12/2026\nإناء مكسور\nاذكر أين سقطت وتب .... سوف أرجع", "t", w.f, true);
+  assert.deepEqual([n.title, n.parts[0].items[0].s, n.eg, w.asked.length], ["إناء مكسور", "اذكر أين سقطت وتب .... سوف أرجع", true, 2]);
+  assert.match(w.asked[0].messages[0].content, /exactly in their wording/);
 });
