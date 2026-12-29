@@ -5,8 +5,8 @@ import F from "../books/five-day-plan/src/fiveday.cjs";
 import { USFM, chapter } from "../tools/avd.mjs";
 
 const L = {
-  en: { own: "My own words", refl: "My reflections", sawIn: "What I saw in", saw: "What I saw", me: "For me", study: "Study Notes", principle: "Kingdom Principle", apply: "In my life", connect: "Connected to Day", live: "I need God's help to live this out", question: "A question to think about", mine: "My notes", day: "Day", none: "Reflection", entry: "Entry" },
-  ar: { own: "كلامي زي ما هو", refl: "تأملاتي", sawIn: "اللي شفته في", saw: "اللي شفته", me: "ليا أنا", study: "Study Notes", principle: "مبدأ الملكوت (Kingdom Principle)", apply: "تطبيقه على حياتي", connect: "مرتبط بتأمل يوم", live: "محتاج ربنا يساعدني أعيش الكلام ده", question: "سؤال أفكر فيه", mine: "ملاحظاتي", day: "يوم", none: "تأمل", entry: "يومياتي" },
+  en: { own: "My own words", refl: "My reflections", sawIn: "What I saw in", saw: "What I saw", me: "For me", study: "Study Notes", principle: "Kingdom Principle", apply: "In my life", connect: "Connected to Day", journal: "Connected to my personal journal", live: "I need God's help to live this out", question: "A question to think about", mine: "My notes", day: "Day", none: "Reflection", entry: "Entry" },
+  ar: { own: "كلامي زي ما هو", refl: "تأملاتي", sawIn: "اللي شفته في", saw: "اللي شفته", me: "ليا أنا", study: "Study Notes", principle: "مبدأ الملكوت (Kingdom Principle)", apply: "تطبيقه على حياتي", connect: "مرتبط بتأمل يوم", journal: "مرتبط بيومياتي الشخصية", live: "محتاج ربنا يساعدني أعيش الكلام ده", question: "سؤال أفكر فيه", mine: "ملاحظاتي", day: "يوم", none: "تأمل", entry: "يومياتي" },
 };
 const BOOKS = [...F.OT, ...F.NT];
 const plain = s => String(s || "").replace(/[\u2066-\u2069\u200e\u200f]/g, "").replace(/\s+/g, " ").trim();
@@ -44,6 +44,7 @@ function ownBack(lines, airy) {
   const blocks = []; let open = false;
   for (const raw of lines) {
     if (!raw.trim()) { open = false; continue; }
+    if (/^\s*(?:(?:[-*_]\s*){3,}|(?:\\[-*_]\s*){3,})$/.test(raw)) { blocks.push({ s: "---", li: false }); open = false; continue; } // a line drawn across
     const li = LIST.exec(raw), item = li ? (/\d/.test(li[1]) ? li[1].replace(/\D+$/, ".") : "-") + " " + raw.slice(li[0].length) : raw.trim(), q = /^>/.test(item);
     if (li || !open || q) blocks.push({ s: item.trim(), li: !!li }); else blocks[blocks.length - 1].s += " " + item;
     open = true;
@@ -85,7 +86,7 @@ export function render(it) {
       const z = s.lang === "ar" ? "ar" : "en", y = L[z];
       p(`## ${y.study}${plain(s.title) ? ": " + put(s.title) : ""}`); p("### " + y.principle); p(put(s.principle));
       arr(s.sections).forEach((o, k) => { p(`### ${k + 1}. ${put(o.heading)}${refText(o.verse, z)}`); if (plain(o.observation)) p(put(o.observation)); if (arr(o.points).length) p(...o.points.map(v => "- " + put(v))); if (plain(o.apply)) p(`**${y.apply}:** ${put(o.apply)}`); });
-      if (s.connect) { p(`### ${y.connect} ${s.connect.day}`); p(put(s.connect.text)); }
+      if (s.connect) { p("### " + (s.connect.at ? y.journal : `${y.connect} ${s.connect.day}`)); p(put(s.connect.text)); }
       if (arr(s.live).length) { p("### " + y.live); p(...s.live.map(v => `- ${plain(v.word) ? `**${put(v.word)}:** ` : ""}${put(v.text)}`)); }
       if (plain(s.question)) { p("### " + y.question); p(put(s.question)); }
     }
@@ -149,6 +150,7 @@ export function parse(md) {
       if (is(q.h, "principle")) { s.principle = [s.principle, text(q.l)].filter(Boolean).join(" "); continue; }
       if (is(q.h, "question")) { s.question = text(q.l); continue; }
       const day = /^\d+$/.exec(after(q.h, "connect") || ""); if (day) { s.connect = { day: +day[0], text: text(q.l) }; continue; }
+      if (is(q.h, "journal")) { s.connect = { mine: true, text: text(q.l) }; continue; }
       if (is(q.h, "live")) { s.live = blocksOf(q.l).map(b => { const m = /^\s*\*\*(.+?)\*\*\s*[:：]?\s*(.*)$/s.exec(b.s); return m ? { word: get(m[1]).replace(/\s*[:：]$/, ""), text: get(m[2]) } : { word: "", text: get(b.s) }; }).filter(o => o.word || o.text); continue; }
       const [heading, verse] = takeRef(get(q.h).replace(/^\d+[.)]\s*/, "")), o = { heading, verse, observation: "", points: [], apply: "" };
       let ap = false;
@@ -182,6 +184,8 @@ export function apply(it, md) {
       const order = r.groups.flatMap(g => g.saw).concat(r.groups.flatMap(g => g.me)); if (!order.length) n.groups = null;
     }
     if (!same(was.study, now.study)) set(n, "study", now.study ? { ...low.study, ...now.study, lang: (low.study || n).lang, eg: true, lv: 1 } : null);
+    const c = n.study && n.study.connect, o = low.study && low.study.connect; // the file doesn't show which personal entry it is
+    if (c && c.mine) n.study.connect = o && o.at ? { ...o, text: c.text } : null;
     if (ch && !n.study) n.stopped = true; // I took the Study Notes out, or there were none: the page must not write new ones over my changes
   }
   if (ch) { if (n.kind !== "mine" && !arr(n.saw).length && !arr(n.me).length && !n.study || n.kind === "mine" && !arr(n.parts).length) out.n = null; else { n.tr = null; n.eg = true; if (n.study) Object.assign(n.study, { eg: true, lv: 1 }); out.n = n; } /* eg, lv: my words are final, so the page must not rework them */ out.nChanged = true; }

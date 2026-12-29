@@ -104,6 +104,18 @@ test("a personal entry: its own folder, edits both ways, and aside when removed"
   w.edit("m:" + id, t => docs(t.replace("- Family", "- My family").replace("Grateful.", "Very grateful.")), w.now + 1); assert.equal((await w.sync()).changed, 1); const e = w.plan().mine[id]; assert.match(e.note, /Very grateful/); assert.equal(e.d, "2026-12-29"); assert.equal(w.note(e.sn).parts[0].items[2].s, "My family"); assert.equal(w.plan().days[0].note, "my words");
   const q = w.plan(); q.mine[id] = { d: e.d, note: "", t: e.t + 1 }; w.plan(q); await w.sync(); assert.match(w.where(f), /Removed from the app/); assert.equal((await w.sync()).changed, 0);
 });
+test("an entry changes its kind: its one file goes along, and a change waiting in Drive is kept", async () => {
+  const w = await on(), id = "1798502400000", p = w.plan(); p.mine = { [id]: { d: "2026-12-29", note: "A long day.\nGrateful.", t: 9 } }; w.plan(p); await w.sync(); const f = w.k("m:" + id), n = w.files.size;
+  let q = w.plan(); q.mine[id] = { d: "2026-12-29", note: "", t: 10 }; q.days[3] = { done: false, note: "A long day.\nGrateful.", t: 10 }; w.plan(q); await w.sync(); assert.equal(w.k("r:3").id, f.id); assert.equal(w.files.size, n); assert.match(w.where(f), /Bible journal\/2026-12-23 Day 4 - A long day/); assert.match(f.data.toString(), /Day 4/); const c = w.calls.length; assert.equal((await w.sync()).changed, 0); assert.ok(w.calls.slice(c).every(x => x.startsWith("GET")));
+  w.edit("r:3", t => t.replace("Grateful.", "Very grateful.")); q = w.plan(); q.days[3] = { done: false, note: "", t: 11 }; q.mine[id] = { d: "2026-12-29", note: "A long day.\nGrateful.", t: 11 }; w.plan(q); await w.sync(); assert.equal(w.k("m:" + id).id, f.id); assert.match(w.where(f), /Personal journal/); assert.ok(w.at(x => /from Drive/.test(x.name) && /Very grateful/.test(x.data)).length === 1); assert.ok(!w.at(x => x.data && /Removed/.test(w.where(x))).length);
+  q = w.plan(); q.mine[id] = { d: "2026-12-29", note: "", t: 12 }; w.plan(q); await w.sync(); await w.sync(); assert.match(w.where(f), /Removed from the app/); assert.equal(w.plan().mine[id].note, "");
+});
+test("a link to a personal entry, and a line drawn across", () => {
+  const at = 1798502400000, n = en(); n.study.connect = { day: 1003, at, text: "I felt this." }; const it = base(n), t = render(it); assert.match(t, /### Connected to my personal journal\n\nI felt this\./); assert.ok(!t.includes("1003")); assert.equal(apply(it, docs(t)).nChanged, false);
+  assert.deepEqual(apply(it, t.replace("I felt this.", "I lived this.")).n.study.connect, { day: 1003, at, text: "I lived this." }); assert.deepEqual(apply(it, t.replace("What am I rushing?", "Why?")).n.study.connect, n.study.connect);
+  const m = { ...mine(), n: null, note: "**Title**\none [**boxed**]\n---\ntwo" }; for (const f of [x => x, docs, x => x.replace("\n---\n", "\n* * *\n"), x => x.replace("\n---\n", "\n\\-\\-\\-\n")]) assert.equal(apply(m, f(render(m))).noteChanged, false, f(render(m)));
+  assert.equal(apply(m, render(m).replace("\ntwo", "\nthree")).note, "**Title**\none [**boxed**]\n---\nthree");
+});
 test("a run that breaks halfway goes on next time without doubles; a dead key asks to connect again", async () => {
   const w = await on(); w.breakAt = 5; assert.equal((await w.sync()).err, "later"); w.breakAt = 0; assert.equal((await w.sync()).err, ""); const ks = w.at(() => true).map(f => f.appProperties.k); assert.equal(new Set(ks).size, ks.length); assert.equal(w.at(f => /\.md$/.test(f.name)).length, 3);
   w.dead = true; assert.equal((await w.sync()).err, "reconnect"); w.dead = false; w.db.set(recKey("kamel") + ":busy", "x"); assert.equal((await w.sync()).busy, true);

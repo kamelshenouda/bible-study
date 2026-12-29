@@ -1,7 +1,7 @@
 // The Google Drive backup: signing in to Drive, and keeping the app and the person's own folder the same, both ways.
 // Permission is "drive.file": Google only lets this site see files it made itself, never the rest of the Drive.
 // What was the same last time is kept on the Drive files themselves (appProperties): h, a hash of what the app had, and
-// m, Google's checksum of the file. So a run can stop anywhere and the next one goes on, also after connecting again.
+// m, Google's checksum of the file (w, a hash of my own words, tells a moved entry from a removed one). So a run can stop anywhere and the next one goes on, also after connecting again.
 import { createCipheriv, createDecipheriv, createHash, hkdfSync, randomBytes } from "node:crypto";
 import F from "../books/five-day-plan/src/fiveday.cjs";
 import { redis } from "./_sync.js";
@@ -85,7 +85,7 @@ export async function gather(sub, fetchImpl) {
     add("r:" + i, { ...at, slot: 0, note: d.note, sn: d.sn }); for (const q of Object.keys(d.more || {})) add(`r:${i}.${q}`, { ...at, slot: +q, note: d.more[q].note, sn: d.more[q].sn });
     for (const id of d.ph || []) if (id[0] !== "l") photos.push(id);
   }
-  for (const id of Object.keys(s.mine || {})) { const e = s.mine[id]; add("m:" + id, { kind: "mine", id, date: e.d || new Date(+id).toISOString().slice(0, 10), t: e.t, note: e.note, sn: e.sn }); }
+  for (const id of Object.keys(s.mine || {})) { const e = s.mine[id]; add("m:" + id, { kind: "mine", id, date: e.d || new Date(+id).toISOString().slice(0, 10), t: e.t, note: e.note, sn: e.sn }); for (const p of e.ph || []) if (p[0] !== "l") photos.push(p); }
   const ids = [...items.values()].map(x => x.sn).filter(Boolean), notes = {};
   for (let a = 0; a < ids.length; a += 40) (await redis(["MGET", ...ids.slice(a, a + 40).map(id => noteKey(sub, id))], fetchImpl) || []).forEach((raw, q) => { const n = parseJson(raw); if (n && typeof n === "object") notes[ids[a + q]] = n; });
   for (const [k, it] of items) { it.n = notes[it.sn] || null; if (it.sn && !it.n) it.lost = true; if (!it.n && !String(it.note || "").trim()) items.delete(k); }
@@ -109,6 +109,8 @@ async function bring(sub, it, got, fetchImpl, now) {
   return true;
 }
 
+const words = it => { const s = String(it.note || "").trim(); return s ? hash(s) : null; };
+
 // ---------- one run ----------
 // → { changed: reflections changed here because of Drive, ... } and the saved record. One run at a time for each person.
 export async function sync(sub, fetchImpl = fetch, { now = Date.now(), limit = 240000 } = {}) {
@@ -124,16 +126,23 @@ export async function sync(sub, fetchImpl = fetch, { now = Date.now(), limit = 2
     folder = await dir("root");
     const data = await gather(sub, fetchImpl);
     if (data) {
+      // An entry that changed its kind (personal or Bible) has a new key and the same words: its file goes along with it.
+      const left = [...byK].filter(([k, f]) => /^[rm]:/.test(k) && !data.items.has(k) && f.appProperties.w), moved = new Set();
+      for (const [k, it] of data.items) { const w = !byK.has(k) && words(it), at = w ? left.findIndex(([, f]) => f.appProperties.w === w) : -1; if (at < 0) continue; const [[old, f]] = left.splice(at, 1); byK.delete(old); byK.set(k, f); moved.add(k); }
       const todo = [...data.items].map(([k, it]) => async () => {
         if (it.lost) return; // its Study Notes could not be read: leave the file as it is
-        const f = byK.get(k), text = render(it), h = hash(text), a = f ? f.appProperties : {}, name = nameOf(it), home = it.kind === "mine" ? "mine" : "bible", props = { k, h, m: md5(text) };
-        if (!f) return void await g.create(name, await dir(home), props, text, "text/markdown");
-        const inApp = a.h !== h, inDrive = a.m !== f.md5Checksum; if (!inApp && !inDrive) return;
+        const f = byK.get(k), text = render(it), h = hash(text), a = f ? f.appProperties : {}, name = nameOf(it), home = it.kind === "mine" ? "mine" : "bible", props = { k, h, m: md5(text), w: words(it) };
+        if (!f) { if (!props.w) delete props.w; return void await g.create(name, await dir(home), props, text, "text/markdown"); }
         const save = () => g.write(f.id, name, props, text, "text/markdown"), keep = (what, body) => dir("other").then(to => g.create(`${name.replace(/\.md$/, "")} (${what}, ${new Date(now).toISOString().slice(0, 16).replace("T", " ").replace(":", ".")}).md`, to, {}, body, "text/markdown"));
+        if (moved.has(k)) { // the page wrote it anew in its other kind; a change waiting in Drive is kept beside it
+          if (a.m !== f.md5Checksum) await keep("from Drive", await g.read(f.id));
+          await g.move(f, await dir(home), { k }); return void await save();
+        }
+        const inApp = a.h !== h, inDrive = a.m !== f.md5Checksum; if (!inApp && !inDrive) return;
         if (!inDrive) return void await save();
         const md = await g.read(f.id), got = apply(it, md);
         if (!got) { if (md.trim()) await keep("from Drive", md); return void await save(); } // emptied in Drive: the words come back
-        if (!got.noteChanged && !got.nChanged) return void (inApp ? await save() : await g.mark(f.id, { h, m: f.md5Checksum }));
+        if (!got.noteChanged && !got.nChanged) return void (inApp ? await save() : await g.mark(f.id, { h, m: f.md5Checksum, w: props.w }));
         if (inApp && a.h) { // changed in both places: the newer one stays, the other one is kept in its own folder
           if (it.t > Date.parse(f.modifiedTime)) { await keep("from Drive", md); return void await save(); }
           await keep("from the app", text);
@@ -144,9 +153,9 @@ export async function sync(sub, fetchImpl = fetch, { now = Date.now(), limit = 2
         again.push(k);
       }), again = [];
       await each(todo, 4);
-      if (again.length) { const after = await gather(sub, fetchImpl); await each(again.map(k => async () => { const it = after.items.get(k); if (it) await g.mark(byK.get(k).id, { h: hash(render(it)) }); }), 4); data.state = after.state; data.notes = after.notes; }
+      if (again.length) { const after = await gather(sub, fetchImpl); await each(again.map(k => async () => { const it = after.items.get(k); if (it) await g.mark(byK.get(k).id, { h: hash(render(it)), w: words(it) }); }), 4); data.state = after.state; data.notes = after.notes; }
       // Removed in the app (or started over): the file moves aside, it is never deleted.
-      const gone = [...byK].filter(([k]) => /^[rm]:/.test(k) && !data.items.has(k)); await each(gone.map(([, f]) => async () => { await g.move(f, await dir("removed"), { k: null, h: null, m: null }); }), 4);
+      const gone = [...byK].filter(([k]) => /^[rm]:/.test(k) && !data.items.has(k)); await each(gone.map(([, f]) => async () => { await g.move(f, await dir("removed"), { k: null, h: null, m: null, w: null }); }), 4);
       await each([...new Set(data.photos)].filter(id => !byK.has("p:" + id)).map(id => async () => {
         const m = /^data:(image\/(\w+));base64,(.+)$/.exec(await redis(["GET", `five-day-plan-photo:${sub}:${id}`], fetchImpl) || ""); if (m) await g.create(`${id}.${m[2] === "jpeg" ? "jpg" : m[2]}`, await dir("photos"), { k: "p:" + id }, Buffer.from(m[3], "base64"), m[1]);
       }), 4);
