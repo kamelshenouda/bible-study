@@ -3,7 +3,7 @@
 // Works only on Vercel preview deployments, which only Kamel's Vercel login can open. On the public site it answers 404.
 import { readBody } from "./_sync.js";
 import Five from "../books/five-day-plan/src/fiveday.cjs";
-import { transcribe, shape, study, live, translate, readPhoto, addedWords } from "./_voice.js";
+import { tidy as tidyMine, transcribe, shape, study, live, translate, readPhoto, addedWords } from "./_voice.js";
 
 const { formalWords } = Five, RUNS = new Map();
 export const config = { maxDuration: 300 };
@@ -72,6 +72,7 @@ export function makeHandler(fetchImpl = fetch, env = process.env) {
       if (typeof transcript === "string" && transcript.trim() && transcript.length <= MAX_TEXT) {
         return send(200, await tidy(transcript, token, fetchImpl));
       }
+      if (body && typeof body.mine === "string") return send(200, await tidyMine(body.mine, token, fetchImpl));
       const s = body && body.study;
       if (s && typeof s.transcript === "string" && s.transcript.trim() && JSON.stringify(s).length <= 2 * MAX_TEXT) return send(200, await study(s, token, fetchImpl, true));
       return send(400, { error: "send audio or a transcript" });

@@ -433,7 +433,7 @@
   function vShut(k) { vHeard(k); edit.delete(dayOf(k)); redrawBox(k); }
   const vCanMake = k => { const raw = rawOf(k), j = vJobs.get(k); return !!GOOGLE_CLIENT_ID && !!raw && !vBusy(k) && !(j && j.idle) && (!snOf(k) || !!vnOf(k) && vnOf(k).src !== vHash(raw)); };
   const fewWords = k => rawOf(k).split(/\s+/).length < FEW;
-  function vDone(k) { vHeard(k); edit.delete(dayOf(k)); redrawBox(k); if (vCanMake(k) && !(isMine(k) && (fewWords(k) || phOf(k).length))) vAskMake(k); } // a few personal words have nothing to organize, and a written page has its own order
+  function vDone(k) { vHeard(k); edit.delete(dayOf(k)); redrawBox(k); if (vCanMake(k) && !(isMine(k) && fewWords(k))) isMine(k) && phOf(k).length ? vMake(k, true) : vAskMake(k); } // a few personal words have nothing to organize; a photographed page is organized by itself, like a recording (Kamel, 29 Dec 2026)
   function vAskMake(k) {
     const d = $("askSheet"), x = vtOf(k), b = (id, cls, s) => `<button type="button" class="${cls} vbtn" data-a="${id}" data-i="${k}">${esc(s)}</button>`;
     d.innerHTML = `<h3 id="askH">${esc(x.askQ)}</h3>${fewWords(k) && !isMine(k) ? `<p>${esc(x.askFew)}</p>` : ""}${b("vMakeNow", "solid", x.askYes)}${b("vMore", "ghost", x.more)}`;
