@@ -1,5 +1,5 @@
   // ---------- the backup in my Google Drive (Kamel, 28 Dec 2026) ----------
-  // api/_drive.js does the work, on the server: once a night, when the plan is opened, and a minute after something changed.
+  // api/_drive.js does the work, on the server: once a night, when the plan is opened, and 15 seconds after something changed.
   // This is the row in the menu, and the page taking in what I changed in the files. Shown to Kamel's own accounts first.
   const GDT = {
     en: { l: "Google Drive backup", on: "Turn on", stop: "Turn off", again: "Connect again", busy: "Backing up…", first: "The first backup is on its way.", at: d => `Backed up ${d}.`, open: "Open my folder", now: "Back up now", ok: "Google Drive is connected", gone: "The backup is off. My files stay in my Drive.", other: "I need to choose the same Google account I’m signed in with here.", no: "Google Drive isn’t connected. On Google’s page I need to tick the box for Drive.", got: n => n === 1 ? "One change came in from my Drive" : `${n} changes came in from my Drive`,
@@ -24,7 +24,7 @@
     try { await queue; const r = await gdApi("POST", { sync: true }); if (tk !== token && !token) return; gdSet(r); if (r.changed) { await pull(); toast(GDT[lang].got(r.changed)); } } catch (e) { if (gd) gd = { ...gd, err: "later" }; }
     finally { gdBusy = false; gdDraw(); }
   }
-  const gdSoon = () => { if (!gd || !gdAllowed) return; clearTimeout(gdWait); gdWait = setTimeout(() => gdSync(true), 60000); };
+  const gdSoon = () => { if (!gd || !gdAllowed) return; clearTimeout(gdWait); gdWait = setTimeout(() => gdSync(true), 15000); };
   function gdAllow(on) { gdAllowed = on === true; if (!gdAllowed) clearTimeout(gdWait); gdDraw(); gdSync(); }
   $("gdr").addEventListener("click", async e => {
     if (e.target.closest("#gdNow")) return gdSync(true);

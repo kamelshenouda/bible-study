@@ -69,19 +69,11 @@ export function render(it) {
   const n = it.n, l = langOf(it), x = L[l], out = [], p = (...a) => out.push(...a, "");
   p("# " + (n && plain(n.title) ? put(n.title) : put(titleOf(it))));
   p(longDate(it.date, l) + (it.kind === "mine" ? "" : ` · ${x.day} ${it.day} · ${plain(it.reading[l])}`));
-  p("## " + x.own); if (String(it.note || "").trim()) p(...ownMd(it.note));
+  // In the order of the app: the Study Notes (or the organized words) first, then the reflections, and my own words at the end.
   if (n && n.kind === "mine") {
     p("## " + x.mine);
     for (const o of arr(n.parts)) { if (plain(o.h)) p("### " + put(o.h)); let bul = false; for (const i of arr(o.items)) { if (i.k === "b") { out.push("- " + put(i.s)); bul = true; } else { if (bul) out.push(""); bul = false; p(put(i.s)); } } if (bul) out.push(""); }
   } else if (n) {
-    if (arr(n.saw).length + arr(n.me).length) {
-      p("## " + x.refl); p("### " + (plain(n.passage) ? `${x.sawIn} ${put(n.passage)}` : x.saw));
-      for (const g of groupsOf(n)) {
-        const rows = [...g.saw.map(k => put(n.saw[k]) + refText(arr(n.verses)[k], l)), ...g.me.map(k => `**${x.me}:** ${put(n.me[k])}`)];
-        rows.forEach((r, k) => out.push((k ? "    - " : "- ") + r));
-      }
-      out.push("");
-    }
     const s = n.study; if (s) {
       const z = s.lang === "ar" ? "ar" : "en", y = L[z];
       p(`## ${y.study}${plain(s.title) ? ": " + put(s.title) : ""}`); p("### " + y.principle); p(put(s.principle));
@@ -90,7 +82,16 @@ export function render(it) {
       if (arr(s.live).length) { p("### " + y.live); p(...s.live.map(v => `- ${plain(v.word) ? `**${put(v.word)}:** ` : ""}${put(v.text)}`)); }
       if (plain(s.question)) { p("### " + y.question); p(put(s.question)); }
     }
+    if (arr(n.saw).length + arr(n.me).length) {
+      p("## " + x.refl); p("### " + (plain(n.passage) ? `${x.sawIn} ${put(n.passage)}` : x.saw));
+      for (const g of groupsOf(n)) {
+        const rows = [...g.saw.map(k => put(n.saw[k]) + refText(arr(n.verses)[k], l)), ...g.me.map(k => `**${x.me}:** ${put(n.me[k])}`)];
+        rows.forEach((r, k) => out.push((k ? "    - " : "- ") + r));
+      }
+      out.push("");
+    }
   }
+  p("## " + x.own); if (String(it.note || "").trim()) p(...ownMd(it.note));
   return out.join("\n").replace(/\n{3,}/g, "\n\n").trim() + "\n";
 }
 

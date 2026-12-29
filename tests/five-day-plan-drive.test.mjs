@@ -21,6 +21,10 @@ test("the file reads well: everything Kamel asked for is in it", () => {
   const t = render(base(en())); for (const s of ["# God is never in a hurry", "Thursday", "Day 1 · Genesis 1–3; Matthew 1", "## My own words", "## My reflections", "### What I saw in Genesis 1", "- He spoke, and there was light (Genesis 1:3)", "    - **For me:** I need to slow down", "## Study Notes: God prepares first", "### 1. Light comes first (Genesis 1:3)", "**In my life:** I wait before I act.", "### A question to think about"]) assert.ok(t.includes(s), s + "\n" + t);
   assert.equal(nameOf(base(en())), "2026-12-24 Day 1 - God is never in a hurry.md"); assert.equal(nameOf({ ...mine(), n: { ...mine().n, title: "a/b: c?" } }), "2026-12-29 - a b c.md"); assert.ok(render(base(ar())).includes("**ليا أنا:** محتاج slow down"));
 });
+test("a file has the app's order, and one in the older order reads the same", () => {
+  const order = t => t.match(/^## .*/gm).map(x => x.slice(3).split(":")[0]); assert.deepEqual(order(render(base(en()))), ["Study Notes", "My reflections", "My own words"]); assert.deepEqual(order(render(mine())), ["My notes", "My own words"]);
+  for (const it of [base(en()), base(ar()), mine()]) { const [top, ...parts] = render(it).split(/^(?=## )/m), got = apply(it, [top, ...parts.map(x => x.trimEnd() + "\n\n").reverse()].join("")); assert.deepEqual([got.noteChanged, got.nChanged], [false, false]); }
+});
 test("every kind of edit comes back, and what the file doesn't show stays", () => {
   const it = base(en()), t = render(it), ed = (a, b, f = x => x) => { assert.ok(t.includes(a), a); return apply(it, f(t.replace(a, b))); };
   for (const f of [x => x, docs]) {
@@ -32,8 +36,8 @@ test("every kind of edit comes back, and what the file doesn't show stays", () =
     g = ed("- He is not in a hurry", "- He is not in a hurry\n- A new point", f); assert.deepEqual(g.n.study.sections[0].points, ["He is not in a hurry", "A new point", "I don't lead Him"]);
     g = ed("What am I rushing?", "Where am I running?", f); assert.equal(g.n.study.question, "Where am I running?");
   }
-  let g = apply(it, t.slice(0, t.indexOf("## Study Notes"))); assert.equal(g.n.study, null); assert.equal(g.n.stopped, true); assert.ok(g.n.saw.length);
-  g = apply(it, t.slice(0, t.indexOf("## My reflections"))); assert.equal(g.n, null); assert.equal(g.note, it.note); assert.equal(apply(it, ""), null); assert.equal(apply(it, "# Title only"), null);
+  let g = apply(it, t.replace(/## Study Notes[^]*?(?=## My reflections)/, "")); assert.equal(g.n.study, null); assert.equal(g.n.stopped, true); assert.ok(g.n.saw.length);
+  g = apply(it, t.slice(t.indexOf("## My own words"))); assert.equal(g.n, null); assert.equal(g.note, it.note); assert.equal(apply(it, ""), null); assert.equal(apply(it, "# Title only"), null);
   g = apply(it, "Just new words, no headings at all"); assert.equal(g.note, "Just new words, no headings at all");
   g = ed("(Genesis 1:3)\n    -", "(Genesis 99:3)\n    -"); assert.equal(g.n.verses[0], null); assert.ok(g.n.saw[0].endsWith("(Genesis 99:3)"));
   const m = mine(); g = apply(m, render(m).replace("- Work", "- Work and rest").replace("### Thanks", "### Thank You, Lord")); assert.equal(g.n.parts[0].items[1].s, "Work and rest"); assert.equal(g.n.parts[1].h, "Thank You, Lord"); assert.equal(g.n.kind, "mine"); assert.equal(g.n.eg, true); assert.equal(g.n.tr, null);
