@@ -1,19 +1,19 @@
-// node --test tests/five-day-plan-reminder.test.mjs — WhatsApp reminders, with fakes for Google, Redis and OpenWA.
+// node --test tests/five-day-plan-whatsapp.test.mjs — WhatsApp reminders, with fakes for Google, Redis and OpenWA.
 import test from "node:test";
 import assert from "node:assert/strict";
 import { createHmac } from "node:crypto";
-import { makeHandler } from "../api/five-day-plan-reminder.js";
+import { make } from "../api/five-day-plan-whatsapp.js";
 import { makeHandler as makeSync } from "../api/five-day-plan.js";
-import { cairo, reminder, isDone } from "../api/_reminder.js";
+import { cairo, reminder, isDone } from "../api/_whatsapp.js";
 
 const ENV = { KV_REST_API_URL: "https://redis.test", KV_REST_API_TOKEN: "t", PUBLIC_GOOGLE_CLIENT_ID: "ours", OPENWA_URL: "https://wa.test/", OPENWA_API_KEY: "k", OPENWA_SESSION_ID: "s1",
-  OPENWA_WEBHOOK_SECRET: "a-long-webhook-secret", REMINDER_PHONE: "201000000000", REMINDER_EMAIL: "me@example.com", REMINDER_NAME: "Kamel", CRON_SECRET: "cron" };
+  OPENWA_WEBHOOK_SECRET: "a-long-webhook-secret", REMINDER_PHONE: "201000000000", REFLECTION_EMAILS: "me@example.com", REMINDER_NAME: "Kamel" };
 Object.assign(process.env, ENV);
 const PLAN = { start: "2027-01-03", nt: 1, on: true, st: 1, days: {} }; // Day 1 = Sunday 3 January 2027
 const KEY = "five-day-plan:111";
 
 function world(at, plan = PLAN) {
-  const w = { at: new Date(at), sent: [], down: false, asleep: 0, waits: 0, db: new Map([["five-day-plan-reminder:sub", "111"], [KEY, JSON.stringify(plan)]]) };
+  const w = { at: new Date(at), sent: [], down: false, asleep: 0, waits: 0, db: new Map([["five-day-plan-whatsapp:sub", "111"], [KEY, JSON.stringify(plan)]]) };
   const net = async (url, o = {}) => {
     if (url.startsWith("https://oauth2")) return { ok: true, json: async () => ({ aud: "ours", iss: "accounts.google.com", sub: url.endsWith("me") ? "111" : "222", email: url.endsWith("me") ? "Me@example.com" : "other@example.com", email_verified: "true", exp: String(Date.now() / 1000 + 999) }) };
     if (url.startsWith("https://wa.test")) {
@@ -29,11 +29,11 @@ function world(at, plan = PLAN) {
     else result = w.db.delete(k) ? 1 : 0;
     return { ok: true, json: async () => ({ result }) };
   };
-  const h = makeHandler(net, () => w.at, async () => { w.waits++; }), sync = makeSync(net);
-  w.cron = async (auth = "Bearer cron") => { const r = await h(new Request("https://x/api", { headers: { authorization: auth } })); return { status: r.status, ...(await r.json()) }; };
+  const h = make(net, () => w.at, async () => { w.waits++; }), sync = makeSync(net);
+  w.cron = () => h.remind();
   w.reply = async (data, { secret = ENV.OPENWA_WEBHOOK_SECRET, at: ts = w.at.toISOString() } = {}) => {
     const body = JSON.stringify({ event: "message.received", timestamp: ts, sessionId: "s1", data: { from: "201000000000@c.us", fromMe: false, isGroup: false, ...data } });
-    const r = await h(new Request("https://x/api", { method: "POST", body, headers: { "x-openwa-signature": "sha256=" + createHmac("sha256", secret).update(body).digest("hex") } }));
+    const r = await h.webhook(new Request("https://x/api", { method: "POST", body, headers: { "x-openwa-signature": "sha256=" + createHmac("sha256", secret).update(body).digest("hex") } }));
     return { status: r.status, ...(await r.json()) };
   };
   w.sync = async (method, who, body) => { const res = { setHeader() {}, end(s) { this.body = s && JSON.parse(s); } }; await sync({ method, headers: { authorization: "Bearer " + who }, body }, res); return res; };
@@ -50,7 +50,7 @@ test("Cairo's clock, in winter and summer time", () => {
 
 test("morning reminder once, evening nudge while the day is open", async () => {
   const w = world(MORN);
-  assert.deepEqual(await w.cron(), { status: 200, sent: true, slot: "morning", day: 1 });
+  assert.deepEqual(await w.cron(), { sent: true, slot: "morning", day: 1 });
   assert.equal(w.sent[0].chatId, "201000000000@c.us");
   assert.equal(w.sent[0].text, "☀️ *Good morning, Kamel*\nDay 1 of 260\n\n📖 *Read*\nGenesis 1–3\nMatthew 1\n\n✍️ *Reflect*\nWhat stood out to you today?\nbible.kamelnabil.com/five-day-plan\n\nReply *done* when you finish.");
   assert.equal((await w.cron()).why, "already sent");
@@ -62,6 +62,7 @@ test("no nudge once the day is read; a half-read day names only what's left", as
   const done = world(EVE, { ...PLAN, days: { 0: { done: true, t: 1 } } });
   assert.equal((await done.cron()).why, "nothing due"); assert.equal(done.sent.length, 0);
   const half = world(EVE, { ...PLAN, days: { 0: { o: true, t: 1 } } });
+  const some = world(EVE, { ...PLAN, days: { 0: { c: { o: [0, 1] }, t: 1 } } }); await some.cron(); assert.match(some.sent[0].text, /\nGenesis 3\nMatthew 1\n/, "only the chapters left");
   await half.cron(); assert.ok(!half.sent[0].text.includes("Genesis")); assert.ok(half.sent[0].text.includes("Matthew 1"));
 });
 
@@ -103,21 +104,20 @@ test("only Kamel's own signed, fresh, whole-word reply counts", async () => {
   assert.ok(isDone("✅") && isDone(" DONE ") && !isDone("") && !isDone("I'm done with this"));
 });
 
-test("schedule secret, gateway down (tries again), and off until set up", async () => {
+test("gateway down (tries again), and off until set up", async () => {
   const w = world(MORN);
-  assert.equal((await w.cron("Bearer no")).status, 401);
-  w.down = true; assert.equal((await w.cron()).status, 502);
+  w.down = true; await assert.rejects(w.cron(), /answered 409/);
   w.down = false; assert.equal((await w.cron()).sent, true);
   const z = world(MORN); z.asleep = 3; assert.equal((await z.cron()).sent, true); assert.deepEqual([z.waits, z.sent.length], [3, 1], "wakes a sleeping gateway, sends once");
-  const gone = world(MORN); gone.asleep = 99; assert.equal((await gone.cron()).status, 502); assert.equal(gone.sent.length, 0);
+  const gone = world(MORN); gone.asleep = 99; await assert.rejects(gone.cron(), /not ready/); assert.equal(gone.sent.length, 0);
   const key = process.env.OPENWA_API_KEY; delete process.env.OPENWA_API_KEY;
   assert.equal((await world(MORN).cron()).why, "reminders are not set up"); process.env.OPENWA_API_KEY = key;
 });
 
 test("sync: links the reminder to its owner only, and an older open page can't undo a WhatsApp tick", async () => {
-  const w = world(MORN); w.db.delete("five-day-plan-reminder:sub");
-  await w.sync("GET", "other"); assert.equal(w.db.has("five-day-plan-reminder:sub"), false);
-  await w.sync("GET", "me"); assert.equal(w.db.get("five-day-plan-reminder:sub"), "111");
+  const w = world(MORN); w.db.delete("five-day-plan-whatsapp:sub");
+  await w.sync("GET", "other"); assert.equal(w.db.has("five-day-plan-whatsapp:sub"), false);
+  await w.sync("GET", "me"); assert.equal(w.db.get("five-day-plan-whatsapp:sub"), "111");
   await w.cron(); await w.reply({ body: "done" });
   await w.sync("PUT", "me", { ...PLAN, days: { 1: { done: true, note: "", t: 5 } } });
   assert.ok(w.day(0).done && w.day(1).done);

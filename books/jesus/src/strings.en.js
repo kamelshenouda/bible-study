@@ -7,7 +7,7 @@ const EN={
  byLand:"By land",bySea:"By boat",via:"passing through",ctx:"for context",
  story:"The story, stop by stop",storySub:"Every point restates what the text says. The badges show which Gospels tell each stop; tap one to follow that Gospel.",
  showMap:"Show on the map ↑",
- wb:"Warren Wiersbe’s teaching",wbHis:"His view",wbLife:"For your life",wbNote:(src)=>`Summarised in our own words from ${src}, with one short quote. His headings are his own.`,
+ wb:"Warren Wiersbe’s teaching",wbHis:"His view",wbLife:"For my life",wbNote:(src)=>`Summarised in our own words from ${src}, with one short quote. His headings are his own.`,
  dateNote:"Dates are approximate and come from outside the Scripture text.",
  avdHead:"Van Dyke (AVD)",avdFoot:"Click AVD to read this passage on Bible.com.",readOn:"Read on Bible.com ↗",
  nltHead:"New Living Translation (NLT)",nltBody:"The NLT text is copyrighted, so it isn’t shown inside this page.",nltFoot:"Click NLT to read this passage on Bible.com.",

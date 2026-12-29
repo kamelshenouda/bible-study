@@ -1,5 +1,6 @@
 // node --test tests/five-day-plan.test.mjs — Five-Day plan logic, merge rules and its sync API (fakes for Google/Redis).
 import test from "node:test";
+import { isOwner } from "../api/_sync.js";
 import assert from "node:assert/strict";
 import F from "../books/five-day-plan/src/fiveday.cjs";
 import { makeHandler } from "../api/five-day-plan.js";
@@ -36,7 +37,7 @@ test("cleanState: drops bad input, keeps only valid days", () => {
   assert.equal(F.cleanState({ start: "2026-12-14", nt: 4, days: {} }), null, "Monday start");
   assert.equal(F.cleanState({ start: "2026-12-13", nt: 3, days: {} }), null);
   assert.equal(F.cleanState({ start: "2026-02-30", nt: 1 }), null);
-  const s = F.cleanState({ start: "2026-12-13", nt: 2, st: 5, days: { 0: { done: true, note: "x", t: 1 }, 260: { done: true }, "-1": { done: true }, "01": { done: true }, 3: { done: "yes", note: 7 }, 4: { note: "y".repeat(5000), t: 2 } } });
+  const s = F.cleanState({ start: "2026-12-13", nt: 2, st: 5, days: { 0: { done: true, note: "x", t: 1 }, 260: { done: true }, "-1": { done: true }, "01": { done: true }, 3: { done: "yes", note: 7 }, 4: { note: "y".repeat(F.NOTE_MAX + 1000), t: 2 } } });
   assert.deepEqual(Object.keys(s.days), ["0", "4"]);
   assert.equal(s.days[4].note.length, F.NOTE_MAX);
 });
@@ -86,6 +87,26 @@ test("API: own key, cleaned, refuses other apps, deletes", async () => {
   assert.equal((await call(handler, "PUT", "alice", { start: "2026-12-14", nt: 4 })).statusCode, 400);
   assert.equal((await call(handler, "DELETE", "alice")).statusCode, 204);
   assert.equal(db.size, 0);
+});
+
+test("looks: only the accounts in REFLECTION_EMAILS, with an email Google verified, may switch", () => {
+  const e = { REFLECTION_EMAILS: "one@example.com, Two@example.com" };
+  assert.equal(isOwner({ sub: "1", email: "two@example.com" }, e), true);
+  assert.equal(isOwner({ sub: "2", email: "guest@example.com" }, e), false);
+  assert.equal(isOwner({ sub: "3", email: "" }, e), false);
+  assert.equal(isOwner({ sub: "4", email: "" }, {}), false);
+});
+
+test("a plan can start on any day: a short first week, then Sunday to Thursday", () => {
+  const tue = new Date(2026, 11, 29), s = F.startOn(tue), at = d => F.position(s.start, F.addDays(tue, d), s.lag);
+  assert.deepEqual(s, { start: "2026-12-27", lag: 2 });
+  assert.deepEqual([0, 1, 2, 3, 4, 5].map(i => F.iso(F.dateOf(s.start, i, s.lag))), ["2026-12-29", "2026-12-30", "2026-12-31", "2027-01-03", "2027-01-04", "2027-01-05"]);
+  assert.deepEqual([-1, 0, 2, 3, 4, 5].map(d => { const p = at(d); return [p.kind, p.idx, p.w]; }), [["before", 0, -1], ["read", 0, 0], ["read", 2, 0], ["rest", 3, 0], ["rest", 3, 0], ["read", 3, 1]]);
+  for (let i = 0; i < F.DAYS; i++) assert.ok(F.dateOf(s.start, i, s.lag).getDay() < 5);
+  assert.deepEqual(F.startOn(new Date(2026, 11, 25)), { start: "2026-12-27", lag: 0 }); // Friday and Saturday: Sunday
+  assert.deepEqual(F.startOn(new Date(2026, 11, 26)), { start: "2026-12-27", lag: 0 });
+  assert.deepEqual(F.startOn(new Date(2026, 11, 27)), { start: "2026-12-27", lag: 0 });
+  const c = F.cleanState({ ...s, nt: 1, on: true, days: {} }); assert.deepEqual([c.start, c.lag], [s.start, 2]);
 });
 
 test("lag shifts the plan; new settings fields are cleaned and merged", () => {
@@ -178,7 +199,16 @@ test("photos API: signed in only, small images only, own keys, delete one or all
   assert.equal((await get("../x")).statusCode, 400);
   assert.equal((await get(null, { id: a })).statusCode, 204);
   assert.equal((await get(a)).statusCode, 404);
+  const m = (await call(handler, "POST", "alice", { data: photo, mine: true })).body.id;
   assert.equal((await get(null, { all: "1" })).statusCode, 204);
+  assert.equal(db.size, 1); assert.equal((await get(m)).body.data, photo); // the personal journal's photos stay when the plan starts over
+  // an entry changed its kind: its photo leaves the personal journal, or joins it; only my own photos move
+  const move = (who, ids, mine) => call(handler, "POST", who, { move: ids, mine });
+  assert.equal((await move("alice", [m, "../x"], false)).statusCode, 204);
+  assert.equal((await get(null, { all: "1" })).statusCode, 204); assert.equal((await get(m)).statusCode, 404);
+  const own = (await call(handler, "POST", "alice", { data: photo })).body.id;
+  await move("alice", [own], true); await get(null, { all: "1" }); assert.equal((await get(own)).body.data, photo);
+  assert.equal((await get(null, { all: "1", mine: "1" })).statusCode, 204); assert.equal((await get(own)).statusCode, 404);
   assert.equal(db.size, 0);
 });
 
@@ -193,4 +223,48 @@ test("lifetime: years left until 80 or 90, times through each Testament; past it
   assert.equal(bad.by, undefined); assert.equal(bad.to, undefined);
   const m = F.mergeState({ start: "2026-12-27", nt: 1, st: 1, days: {} }, { start: "2026-12-27", nt: 1, st: 2, by: 1980, to: 90, days: {} });
   assert.equal(m.by, 1980); assert.equal(m.to, 90);
+});
+test("mergeState: a begun plan is never replaced by a copy that wasn't begun", () => {
+  const mine = { start: "2026-11-29", nt: 2, on: true, st: 5, days: { 0: { t: 4, done: true } } };
+  const phone = { start: "2026-12-27", nt: 1, on: false, st: 99, by: 1986, days: {} }; // a new phone: only the birth year was typed
+  for (const m of [F.mergeState(mine, phone), F.mergeState(phone, mine)]) {
+    assert.equal(m.on, true); assert.equal(m.start, "2026-11-29"); assert.equal(m.nt, 2); assert.equal(m.by, 1986); assert.ok(m.days[0].done);
+  }
+});
+test("the birth year: kept when newer settings have none, the newest one wins, emptying the box clears it everywhere", () => {
+  const s = { start: "2026-12-27", nt: 1, on: true, days: {} };
+  assert.equal(F.mergeState({ ...s, st: 1, by: 1986 }, { ...s, st: 9 }).by, 1986);
+  assert.equal(F.mergeState({ ...s, st: 1, by: 1986 }, { ...s, st: 9, by: 1987 }).by, 1987);
+  assert.equal(F.mergeState({ ...s, st: 1, by: 1986 }, { ...s, st: 9, by: 0 }).by, 0);
+  assert.equal(F.lifetime(0, 80, 1, 1, 2026), null);
+});
+
+test("chapters ticked one by one: kept, merged, counted, and a full reading when the last one is ticked", () => {
+  const S = days => F.cleanState({ start: "2026-12-27", nt: 1, days }), one = c => S({ 0: { t: 5, c } }).days[0];
+  assert.deepEqual(one({ o: [1, 0, 1, -2, "x", 5000] }).c, { o: [0, 1] }); assert.equal(one({ o: ["x"] }).c, undefined);
+  const all = one({ o: [0, 1, 2] }); assert.deepEqual([all.o, all.c, all.done], [true, undefined, false]);
+  assert.equal(one({ o: [0, 1, 2], n: [0] }).done, true); assert.equal(S({ 0: { t: 1, done: true, c: { o: [1] } } }).days[0].c, undefined);
+  const d = one({ o: [0, 2] }), day1 = F.otDay(0, 1); assert.deepEqual(F.readCh(d, "o", day1).map(x => x[1]), [1, 3]); assert.deepEqual(F.readCh(undefined, "o", day1), []); assert.equal(F.readCh(all, "o", day1).length, 3);
+  const j = F.journey({ 0: d, 1: { n: true } }, 1, 1); assert.deepEqual([j.ch, j.read.o[0], j.read.n[0]], [3, 2, 1]);
+  assert.deepEqual(F.mergeState(S({ 0: { t: 5, c: { o: [0] } } }), S({ 0: { t: 6, c: { o: [0, 1] } } })).days[0].c, { o: [0, 1] });
+  // A page still open from before chapters doesn't wipe them.
+  const old = S({ 0: { t: 5, c: { o: [0] } } }), sent = () => S({ 0: { t: 7, note: "new" } });
+  assert.deepEqual(F.keepMore(old, { v: 2 }, sent()).days[0].c, { o: [0] }); assert.equal(F.keepMore(old, { v: 3 }, sent()).days[0].c, undefined); assert.equal(F.keepMore(old, { v: 2 }, S({ 0: { t: 7, o: true } })).days[0].c, undefined);
+});
+
+test("personal journal: cleaned, merged entry by entry, and safe from pages that don't know it", () => {
+  const A = 1798500000000, B = A + 1, S = mine => F.cleanState({ start: "2026-12-27", nt: 1, days: {}, mine });
+  assert.equal(S({}).mine, undefined); assert.equal(F.isMine(A), true); assert.equal(F.isMine(259.5), false);
+  const s = S({ [A]: { d: "2026-12-29", note: "hi", t: 5, sn: "x", other: 1 }, 12: { note: "a day's" }, [B]: "x" }); assert.deepEqual(s.mine, { [A]: { d: "2026-12-29", note: "hi", t: 5 } });
+  const m = F.mergeState(S({ [A]: { d: "2026-12-29", note: "old", t: 5 }, [B]: { d: "2026-12-29", note: "kept", t: 1 } }), S({ [A]: { d: "2026-12-29", note: "", t: 6 } })); assert.deepEqual([m.mine[A].note, m.mine[B].note], ["", "kept"]);
+  for (const v of [2, 3]) assert.equal(F.keepMore(s, { v }, S()).mine[A].note, "hi"); assert.equal(F.keepMore(s, { v: 5 }, S()).mine, undefined);
+  // A page from before photos sends its entries without them: they stay, unless it removed the entry.
+  const P = "ab".repeat(12), old = S({ [A]: { note: "hi", t: 5, ph: [P, P, "bad"] }, [B]: { note: "", t: 5, ph: [P] } }); assert.deepEqual([old.mine[A].ph, old.mine[B].ph], [[P], [P]]);
+  assert.deepEqual(F.keepMore(old, { v: 4 }, S({ [A]: { note: "hi!", t: 6 } })).mine[A].ph, [P]); assert.equal(F.keepMore(old, { v: 4 }, S({ [A]: { note: "", t: 6 } })).mine[A].ph, undefined);
+  assert.equal(F.keepMore(old, { v: 5 }, S({ [A]: { note: "hi!", t: 6 } })).mine[A].ph, undefined);
+});
+
+test("a photographed page: a drawn line, and each line reading its own way", () => {
+  assert.equal(F.mdToHtml("إناء **مكسور** جديد\n---\nTo Your word"), '<div>إناء <b>مكسور</b> جديد</div><hr><div dir="ltr">To Your word</div>');
+  assert.equal(F.mdPlain("a\n---\nb"), "a\n\nb");
 });

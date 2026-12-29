@@ -1,0 +1,31 @@
+{
+ "slug": "nations",
+ "status": "live",
+ "order": 5,
+ "title": "The Nations of Genesis 10",
+ "titleAr": "أمم تكوين 10",
+ "summary": "Where the nations came from after the flood: every name in Genesis 10 from Shem, Ham and Japheth, with the ten generations from Adam to Noah that lead up to them.",
+ "summaryAr": "الأمم جت منين بعد الطوفان: كل اسم في تكوين 10 من سام وحام ويافث، وقبلهم العشر أجيال من آدم لنوح.",
+ "span": "Genesis 4–10",
+ "kind": "Family tree",
+ "kindAr": "شجرة عيلة",
+ "page": {
+  "shell": "src/page.html",
+  "css": [
+   "../../shared/verses/style.css",
+   "../../shared/family/style.css",
+   "src/style.css"
+  ],
+  "globals": {
+   "PEOPLE": "data/people.json",
+   "SCENES": "data/scenes.json",
+   "VD": "data/avd-verses.json"
+  },
+  "scripts": [
+   "src/strings.en.js",
+   "src/strings.ar.js",
+   "../../shared/verses/verses.js"
+  ],
+  "app": "src/app.js"
+ }
+}

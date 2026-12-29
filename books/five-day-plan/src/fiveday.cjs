@@ -15,12 +15,17 @@
     ["Romans","رومية",16,2],["1 Corinthians","كورنثوس الأولى",16,2],["2 Corinthians","كورنثوس الثانية",13,2],["Galatians","غلاطية",6,2],["Ephesians","أفسس",6,2],["Philippians","فيلبي",4,2],["Colossians","كولوسي",4,2],["1 Thessalonians","تسالونيكي الأولى",5,2],["2 Thessalonians","تسالونيكي الثانية",3,2],["1 Timothy","تيموثاوس الأولى",6,2],["2 Timothy","تيموثاوس الثانية",4,2],["Titus","تيطس",3,2],["Philemon","فليمون",1,2],
     ["Hebrews","العبرانيين",13,3],["James","يعقوب",5,3],["1 Peter","بطرس الأولى",5,3],["2 Peter","بطرس الثانية",3,3],["1 John","يوحنا الأولى",5,3],["2 John","يوحنا الثانية",1,3],["3 John","يوحنا الثالثة",1,3],["Jude","يهوذا",1,3],
     ["Revelation","الرؤيا",22,4]];
-  const DAYS = 260, WEEKS = 52, NT_OPTS = [1, 2, 4], OT_OPTS = [1, 2], NOTE_MAX = 4000, PHOTO_MAX = 6;
+  const DAYS = 260, WEEKS = 52, NT_OPTS = [1, 2, 4], OT_OPTS = [1, 2], NOTE_MAX = 12000, PHOTO_MAX = 6, REFL_MAX = 6;
   const expand = books => { const a = []; books.forEach((b, i) => { for (let c = 1; c <= b[2]; c++) a.push([i, c]); }); return a; };
   const OT_CH = expand(OT), NT_CH = expand(NT);
   // OT once (o = 1) or twice (o = 2) a year, spread evenly over each pass.
   const otDay = (i, o) => { const per = DAYS / (o || 1), j = i % per; return OT_CH.slice(Math.floor(OT_CH.length * j / per), Math.floor(OT_CH.length * (j + 1) / per)); };
   const ntDay = (i, k) => { const per = DAYS / k, s = (i % per) * k; return NT_CH.slice(s, s + k); };
+
+  // One day's reading of one Testament, and which of its chapters are read: { c: { o: [0, 1] } } on a day holds the places
+  // in the whole Testament's list of the chapters ticked so far. A reading with all of them ticked is simply ticked (o / n).
+  const CH = { o: OT_CH, n: NT_CH }, dayCh = (i, l, s) => l === "o" ? otDay(i, s.ot) : ntDay(i, s.nt);
+  const readCh = (d, l, chs) => !d ? [] : d.done || d[l] ? chs : d.c && d.c[l] ? chs.filter(x => d.c[l].includes(CH[l].indexOf(x))) : [];
 
   // "Genesis 1–4" / "التكوين \u20661–4\u2069". Arabic numbers sit in LRI…PDI isolates so a range never displays reversed.
   function passage(chs, books, lang) {
@@ -37,22 +42,42 @@
   const fromIso = s => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || ""); if (!m) return null; const d = new Date(+m[1], +m[2] - 1, +m[3]); return iso(d) === s ? d : null; };
   const addDays = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
   const nextSunday = d => addDays(d, (7 - d.getDay()) % 7);
-  // lag = reading days the plan was shifted later ("keep going" after a break).
+  // Day 1 on any reading day: `start` stays the Sunday of that week, and `lag` counts the reading days of it before Day 1.
+  // Friday and Saturday are off, so a plan begun then starts on Sunday.
+  const startOn = d => { const w = d.getDay(); return w > 4 ? { start: iso(nextSunday(d)), lag: 0 } : { start: iso(addDays(d, -w)), lag: w }; };
+  // lag = reading days between that Sunday and Day 1.
   const dateOf = (start, i, lag) => { const j = i + (lag || 0); return addDays(fromIso(start), Math.floor(j / 5) * 7 + (j % 5)); };
   // Where today falls: before the plan, a reading day, a rest day (Fri/Sat, pointing at the next reading), or done.
   function position(start, today, lag) {
     const diff = Math.round((new Date(today.getFullYear(), today.getMonth(), today.getDate()) - fromIso(start)) / 86400000);
-    if (diff < 0) return { kind: "before", idx: 0, w: -1 };
-    const dow = diff % 7, cal = Math.floor(diff / 7) * 5 + Math.min(dow, 5);
-    const idx = Math.max(0, cal - (lag || 0)), kind = dow <= 4 && cal >= (lag || 0) ? "read" : "rest";
+    const dow = diff % 7, cal = Math.floor(diff / 7) * 5 + Math.min(dow, 5), idx = cal - (lag || 0), kind = dow <= 4 ? "read" : "rest";
+    if (diff < 0 || idx < 0) return { kind: "before", idx: 0, w: -1 };
     if (idx >= DAYS) return { kind: "complete", idx: DAYS, w: -1 };
-    return { kind, idx, w: Math.floor(Math.max(0, kind === "rest" ? idx - 1 : idx) / 5) };
+    return { kind, idx, w: Math.floor((Math.max(0, kind === "rest" ? idx - 1 : idx) + (lag || 0) % 5) / 5) };
   }
 
-  // state = { start: Sunday ISO, nt: 1|2|4, on: plan begun, lag: reading days shifted, mode: ""|"today"|"spread",
+  // state = { start: Sunday ISO, nt: 1|2|4, on: plan begun, lag: reading days from that Sunday to Day 1, mode: ""|"today"|"spread",
   //           ack: missed readings already answered, st: settings time, days: { "i": { done, note, t } } }
   const MODES = ["", "today", "spread"];
   const int = (v, max) => Number.isInteger(v) && v >= 0 ? Math.min(v, max) : 0;
+  // The topics a reflection can be tagged with. One fixed list in both languages, so the same lesson always gets the same
+  // word and reflections really meet. A tag someone writes themselves is kept as "~their word".
+  const TOPICS = {
+    voice: ["God's voice", "صوت ربنا"], word: ["God's word", "كلمة ربنا"], presence: ["God's presence", "حضور ربنا"], love: ["God's love", "محبة ربنا"], power: ["God's power", "قوة ربنا"],
+    promise: ["God's promises", "وعود ربنا"], plan: ["God's plan", "خطة ربنا"], timing: ["God's timing", "توقيت ربنا"], provision: ["God's provision", "تدبير ربنا"], creation: ["Creation", "الخليقة"],
+    holiness: ["Holiness", "القداسة"], grace: ["Grace", "النعمة"], mercy: ["Mercy", "الرحمة"], justice: ["Justice", "العدل"], salvation: ["Salvation", "الخلاص"],
+    kingdom: ["God's kingdom", "ملكوت ربنا"], jesus: ["Who Jesus is", "يسوع مين"], cross: ["The cross", "الصليب"], resurrection: ["Resurrection", "القيامة"], spirit: ["Holy Spirit", "الروح القدس"],
+    covenant: ["Covenant", "العهد"], trust: ["Trust", "الثقة في ربنا"], obedience: ["Obedience", "الطاعة"], prayer: ["Prayer", "الصلاة"], worship: ["Worship", "العبادة"],
+    thanks: ["Thankfulness", "الشكر"], repentance: ["Repentance", "التوبة"], sin: ["Sin and temptation", "الخطية والتجربة"], battle: ["Spiritual battle", "الحرب الروحية"], forgiveness: ["Forgiveness", "الغفران"],
+    humility: ["Humility", "التواضع"], courage: ["Courage", "الشجاعة"], peace: ["Peace", "السلام"], patience: ["Patience", "الصبر"], hope: ["Hope", "الرجاء"],
+    joy: ["Joy", "الفرح"], rest: ["Rest", "الراحة"], wisdom: ["Wisdom", "الحكمة"], choices: ["Choices", "القرارات"], discipline: ["Discipline", "الالتزام"],
+    identity: ["Who I am", "أنا مين"], calling: ["Calling", "الدعوة"], serving: ["Serving", "الخدمة"], work: ["Work", "الشغل"], money: ["Money and giving", "الفلوس والعطاء"],
+    speech: ["My words", "لساني وكلامي"], heart: ["The heart", "القلب"], suffering: ["Suffering", "الألم"], faithfulness: ["Faithfulness", "الأمانة"], leadership: ["Leadership", "القيادة"],
+    marriage: ["Marriage", "الجواز"], family: ["Family", "العيلة"], friendship: ["Friendship", "الصحبة"], others: ["Loving others", "محبة الناس"], church: ["The church", "الكنيسة"],
+    witness: ["Telling others", "الشهادة للناس"], freedom: ["Freedom", "الحرية"], healing: ["Healing", "الشفا"], blessing: ["Blessing", "البركة"], beginnings: ["New beginnings", "بداية جديدة"] };
+  const MINE_KEY = /^[1-9]\d{12}$/, isMine = k => k >= 1e12; // a personal entry's key, told apart from a reading day (0 to 259)
+  const TAG_MAX = 8, cleanTags = l => Array.isArray(l) ? [...new Set(l.filter(x => typeof x === "string" && (Object.hasOwn(TOPICS, x) || /^~\S.{0,29}$/u.test(x))))].slice(0, TAG_MAX) : null;
+  const photoIds = x => Array.isArray(x) ? [...new Set(x.filter(p => typeof p === "string" && /^l?[a-f0-9]{24}$/.test(p)))].slice(0, PHOTO_MAX) : [];
   function cleanState(s) {
     if (!s || typeof s !== "object") return null;
     const d = fromIso(s.start);
@@ -62,26 +87,68 @@
       const i = Number(k), v = s.days[k];
       if (!Number.isInteger(i) || i < 0 || i >= DAYS || String(i) !== k || !v || typeof v !== "object") continue;
       // o / n: only the Old or only the New Testament reading ticked so far; both together make the day done.
-      const note = typeof v.note === "string" ? v.note.slice(0, NOTE_MAX) : "", done = v.done === true || (v.o === true && v.n === true);
-      const t = Number.isFinite(v.t) && v.t >= 0 ? v.t : 0, o = !done && v.o === true, n = !done && v.n === true;
+      const note = typeof v.note === "string" ? v.note.slice(0, NOTE_MAX) : "", c = {}, full = {};
+      for (const l of ["o", "n"]) {
+        const a = v.c && Array.isArray(v.c[l]) ? [...new Set(v.c[l].filter(x => Number.isInteger(x) && x >= 0 && x < CH[l].length))].sort((x, y) => x - y).slice(0, 20) : [];
+        full[l] = v[l] === true || a.length > 0 && dayCh(i, l, s).every(x => a.includes(CH[l].indexOf(x))); if (a.length && !full[l]) c[l] = a;
+      }
+      const done = v.done === true || (full.o && full.n), hasCh = !done && Object.keys(c).length > 0;
+      const t = Number.isFinite(v.t) && v.t >= 0 ? v.t : 0, o = !done && full.o, n = !done && full.n;
       // ph: ids of photos attached to the day's reflection (synced ids, or "l…" ids kept on this device only).
-      const ph = Array.isArray(v.ph) ? [...new Set(v.ph.filter(x => typeof x === "string" && /^l?[a-f0-9]{24}$/.test(x)))].slice(0, PHOTO_MAX) : [];
-      if (done || note || t || o || n || ph.length) days[i] = { done, note, t, ...(o ? { o } : {}), ...(n ? { n } : {}), ...(ph.length ? { ph } : {}) };
+      const ph = photoIds(v.ph);
+      // sn: id of the notes made from the day's reflection (tidied reflection + Study Notes), kept by /api/five-day-plan-voice.
+      const sn = typeof v.sn === "string" && /^[a-f0-9]{24}$/.test(v.sn) ? v.sn : "";
+      // more: the day's other reflections (say, one for each Testament's reading), { slot 1–5: { note, sn } }. The first stays in note / sn.
+      const more = {};
+      if (v.more && typeof v.more === "object") for (let k = 1; k < REFL_MAX; k++) {
+        const m = v.more[k]; if (!m || typeof m !== "object") continue;
+        const mn = typeof m.note === "string" ? m.note.slice(0, NOTE_MAX) : "", ms = typeof m.sn === "string" && /^[a-f0-9]{24}$/.test(m.sn) ? m.sn : "";
+        if (mn || ms) more[k] = { note: mn, ...(ms ? { sn: ms } : {}) };
+      }
+      const hasMore = Object.keys(more).length > 0;
+      if (done || note || t || o || n || ph.length || sn || hasMore || hasCh) days[i] = { done, note, t, ...(o ? { o } : {}), ...(n ? { n } : {}), ...(hasCh ? { c } : {}), ...(ph.length ? { ph } : {}), ...(sn ? { sn } : {}), ...(hasMore ? { more } : {}) };
+    }
+    // mine: the personal journal, { "<moment it was begun, in ms>": { d: its date, note, sn, ph, t } }. It belongs to no reading day. A removed
+    // entry stays, empty, with its time stamp, so another device can't bring it back.
+    const mine = {};
+    if (s.mine && typeof s.mine === "object") for (const k of Object.keys(s.mine)) {
+      const v = s.mine[k]; if (!MINE_KEY.test(k) || !v || typeof v !== "object") continue;
+      const note = typeof v.note === "string" ? v.note.slice(0, NOTE_MAX) : "", sn = typeof v.sn === "string" && /^[a-f0-9]{24}$/.test(v.sn) ? v.sn : "", t = Number.isFinite(v.t) && v.t >= 0 ? v.t : 0, ph = photoIds(v.ph);
+      if (note || sn || t || ph.length) mine[k] = { d: fromIso(v.d) ? v.d : iso(new Date(+k)), note, ...(sn ? { sn } : {}), ...(ph.length ? { ph } : {}), t };
     }
     const on = s.on === true || (s.on === undefined && Object.keys(days).length > 0);
     return { start: s.start, nt: s.nt, ot: OT_OPTS.includes(s.ot) ? s.ot : 1, on, lag: int(s.lag, 5000), mode: MODES.includes(s.mode) ? s.mode : "", ack: int(s.ack, DAYS),
       st: Number.isFinite(s.st) && s.st >= 0 ? s.st : 0, days,
-      // by: birth year (for "how many times until 80 or 90"); to: 80 (default) or 90.
-      ...(Number.isInteger(s.by) && s.by >= 1900 && s.by <= 2100 ? { by: s.by } : {}), ...(s.to === 90 ? { to: 90 } : {}) };
+      // by: birth year, or 0 once it was cleared (for "how many times until 80 or 90"); to: 80 (default) or 90.
+      ...(Object.keys(mine).length ? { mine } : {}),
+      ...(Number.isInteger(s.by) && (s.by === 0 || (s.by >= 1900 && s.by <= 2100)) ? { by: s.by } : {}), ...(s.to === 90 ? { to: 90 } : {}) };
   }
-  // Two copies of one person's plan: newer settings win; each day keeps whichever side changed it last.
+  // Two copies of one person's plan: newer settings win, but a plan that was begun is never replaced by one that wasn't
+  // (a new phone where only a birth year was typed). The birth year is the newest one given. Each day keeps whichever side changed it last.
   // An untick or a deleted note keeps its time stamp (empty entry), so it isn't undone by the other device.
   function mergeState(a, b) {
     a = cleanState(a); b = cleanState(b);
     if (!a || !b) return a || b;
-    const s = b.st > a.st ? b : a, days = { ...a.days };
+    const late = b.st > a.st ? b : a, first = late === a ? b : a, s = !late.on && first.on ? first : late, days = { ...a.days };
     for (const k of Object.keys(b.days)) if (!days[k] || b.days[k].t > days[k].t) days[k] = b.days[k];
-    return cleanState({ start: s.start, nt: s.nt, ot: s.ot, on: s.on, lag: s.lag, mode: s.mode, ack: s.ack, st: s.st, by: s.by, to: s.to, days });
+    const mine = { ...a.mine };
+    for (const k of Object.keys(b.mine || {})) if (!mine[k] || b.mine[k].t > mine[k].t) mine[k] = b.mine[k];
+    return cleanState({ start: s.start, nt: s.nt, ot: s.ot, on: s.on, lag: s.lag, mode: s.mode, ack: s.ack, st: s.st, by: late.by !== undefined ? late.by : first.by, to: s.to, days, mine });
+  }
+
+  // A page opened before days could hold several reflections doesn't know `more` and would send the days back without it.
+  // Such a page doesn't mark what it sends with v: 2, so the server puts back what it already has.
+  function keepMore(old, sent, next) {
+    const v = sent && sent.v; if (!old || v === 5) return next;
+    // A page from before photos in the personal journal sends its entries without them.
+    if (v === 4) { for (const k in old.mine) { const e = (next.mine || {})[k]; if (old.mine[k].ph && e && !e.ph && (e.note || e.sn)) e.ph = old.mine[k].ph; } return next; }
+    if (old.mine) next.mine = old.mine; // a page from before the personal journal doesn't know it
+    if (v === 3) return next;
+    // Chapters ticked one by one: put back unless that page changed the day's ticks itself.
+    for (const k of Object.keys(old.days)) { const c = old.days[k].c, d = next.days[k]; if (c && !d) next.days[k] = old.days[k]; else if (c && !d.done && !d.o && !d.n) d.c = c; }
+    if (v === 2) return next;
+    for (const k of Object.keys(old.days)) { const more = old.days[k].more; if (more) next.days[k] = next.days[k] ? { ...next.days[k], more } : old.days[k]; }
+    return next;
   }
 
   // Reading days in a row that are ticked. Rest days never break it; today's reading doesn't until the day is over.
@@ -99,21 +166,23 @@
   function journey(days, o, k) {
     const seen = { o: OT.map(() => new Set()), n: NT.map(() => new Set()) }, fin = { o: OT.map(() => -1), n: NT.map(() => -1) };
     let ch = 0;
-    const ids = Object.keys(days).map(Number).filter(i => i >= 0 && i < DAYS && days[i] && days[i].done).sort((a, b) => a - b);
+    const ids = Object.keys(days).map(Number).filter(i => i >= 0 && i < DAYS && days[i]).sort((a, b) => a - b);
     for (const i of ids) {
       const add = (l, chs, books) => chs.forEach(([b, c]) => { seen[l][b].add(c); if (fin[l][b] < 0 && seen[l][b].size === books[b][2]) fin[l][b] = i; });
-      const oc = otDay(i, o), nc = ntDay(i, k); ch += oc.length + nc.length;
+      const oc = readCh(days[i], "o", otDay(i, o)), nc = readCh(days[i], "n", ntDay(i, k)); ch += oc.length + nc.length;
       add("o", oc, OT); add("n", nc, NT);
     }
     return { ch, total: OT_CH.length * (o || 1) + NT_CH.length * k, read: { o: seen.o.map(s => s.size), n: seen.n.map(s => s.size) }, fin,
       books: fin.o.filter(x => x >= 0).length + fin.n.filter(x => x >= 0).length };
   }
 
-  // Reflections keep a small Markdown subset: **bold**, *italic*, "- " bullets, "1. " numbers, "> " quotes.
+  // Reflections keep a small Markdown subset: **bold**, *italic*, "- " bullets, "1. " numbers, "> " quotes, "---" for a line across.
+  // A line in the other language reads its own way: English under Arabic starts on the left.
   const escH = x => String(x).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const inline = x => escH(x).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\*(.+?)\*/g, "<i>$1</i>");
+  const way = s => { const n = r => (String(s).match(r) || []).length, a = n(/[\u0600-\u06ff]/g), e = n(/[a-z]/gi); return a || e ? (a * 2 >= e ? "rtl" : "ltr") : ""; };
   function mdToHtml(src) {
-    const out = []; let list = null;
+    const out = []; let list = null; const all = way(src), dir = l => { const w = way(l); return w && w !== all ? ` dir="${w}"` : ""; };
     const close = () => { if (list) { out.push(`</${list}>`); list = null; } };
     for (const line of String(src || "").split("\n")) {
       let m;
@@ -121,19 +190,28 @@
       if ((m = /^\s*\d+[.)]\s+(.*)$/.exec(line))) { if (list !== "ol") { close(); out.push("<ol>"); list = "ol"; } out.push(`<li>${inline(m[1])}</li>`); continue; }
       close();
       if ((m = /^>\s?(.*)$/.exec(line))) out.push(`<blockquote>${inline(m[1]) || "<br>"}</blockquote>`);
-      else out.push(`<div>${inline(line) || "<br>"}</div>`);
+      else if (/^-{3,}$/.test(line)) out.push("<hr>");
+      else out.push(`<div${dir(line)}>${inline(line) || "<br>"}</div>`);
     }
     close();
     return out.join("");
   }
-  const mdPlain = src => String(src || "").split("\n").map(l => l.replace(/^\s*([-•]|\d+[.)]|>)\s?/, "")).join("\n").replace(/\*\*(.+?)\*\*/g, "$1").replace(/\*(.+?)\*/g, "$1");
+  const mdPlain = src => String(src || "").split("\n").map(l => /^-{3,}$/.test(l) ? "" : l.replace(/^\s*([-•]|\d+[.)]|>)\s?/, "")).join("\n").replace(/\*\*(.+?)\*\*/g, "$1").replace(/\*(.+?)\*/g, "$1");
 
   // Until 80 (or 90): years left from this year's age, and times through each Testament at ot / nt a year.
   // Past that age: the next 10 years.
   function lifetime(by, to, ot, nt, year) {
-    if (!Number.isInteger(by) || by > year) return null;
+    if (!by || !Number.isInteger(by) || by > year) return null;
     const age = year - by, past = age >= to, years = past ? 10 : to - age;
     return { age, past, years, ot: years * ot, nt: years * nt };
   }
-  return { lifetime, mdToHtml, mdPlain, journey, streak, OT, NT, DAYS, WEEKS, NT_OPTS, OT_OPTS, NOTE_MAX, PHOTO_MAX, OT_CH, NT_CH, otDay, ntDay, passage, iso, fromIso, addDays, nextSunday, dateOf, position, cleanState, mergeState };
+  // Words that only formal Arabic has: a note that shows one is put into simple Egyptian. Spelling counts: "أن", "أنت" and
+  // "أنني" are formal where an Egyptian writes "إن", "إنت" and "إني". Then لـ before a verb ("لأثبت"), and "لا" before one.
+  const FORMAL = new RegExp("(^|[^\\u0600-\\u06ff])([وف]?(?:" + ["ليس|ليست|لست|الذي|التي|الذين|هذا|هذه|ذلك|تلك|هؤلاء|عندما|حينما|لكي|كي|لأجل|سوف|يجب|ينبغي|كيف|ماذا|أين|الآن|أيضا|فقط|لن|لم|لقد|هل|إذا|ثم|إلى|حيث|أمام|تجاه|لديه|لدي|لديها|لديك|بينما|نحو|شيئا|نحن|أنت|أنتم",
+    "أن|أنني|أنه|أنها|أنك|أنهم|أننا|لأنني|إنني|لأنك|إليك|إليه|إليها|إلي|إلينا|إليهم", "[أيتن]ريد|[أيتن]ريد(?:ني|ه|ها|ك|نا|هم)|أرغب|[أيتن]ستطيع|[أيتن]رى|[أيتن]راه|يراها|رأى|رأيت|أظل|يظل|تظل|يتغذى|مثله|مثلها|ليكون|لتكون|لنكون",
+    "لأ(?!ن|ول|ي(?![\\u0600-\\u06ff])|هل|خ|حد|ب|م|د|ر)[\\u0621-\\u064a]{3,}", "سأ(?!ل)[\\u0621-\\u064a]{3,}", "لا [أيتن][\\u0621-\\u064a]{3,}"].join("|") + "))(?![\\u0600-\\u06ff])", "g");
+  const formalWords = s => [...String(s).replace(/«[^»]*»/g, "").replace(/[\u064b-\u065f\u0670]/g, "").matchAll(FORMAL)].map(m => m[2]), formalAr = s => formalWords(s).length > 0;
+  // The language a note is in, by its words: Arabic with many English words in it ("slow down", "model") is still Arabic.
+  const langOf = s => { const n = r => (String(s).match(r) || []).length, a = n(/[\u0600-\u06ff]+/g), e = n(/[a-z]+(?:['’-][a-z]+)*/gi); return a ? (a * 2 >= e ? "ar" : "en") : e ? "en" : "ar"; };
+  return { isMine, TOPICS, TAG_MAX, cleanTags, formalAr, formalWords, langOf, lifetime, mdToHtml, mdPlain, journey, streak, OT, NT, DAYS, WEEKS, NT_OPTS, OT_OPTS, NOTE_MAX, PHOTO_MAX, REFL_MAX, keepMore, OT_CH, NT_CH, dayCh, readCh, otDay, ntDay, passage, iso, fromIso, addDays, nextSunday, startOn, dateOf, position, cleanState, mergeState };
 });

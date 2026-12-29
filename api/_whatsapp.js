@@ -36,7 +36,8 @@ export function reminder(state, iso, slot, lang, who) {
   const s = F.cleanState(state);
   if (!s || !s.on) return null;
   const p = F.position(s.start, F.fromIso(iso), s.lag), day = i => s.days[i] || {}, t = text(lang);
-  const left = i => [day(i).o ? "" : F.passage(F.otDay(i, s.ot), F.OT, lang), day(i).n ? "" : F.passage(F.ntDay(i, s.nt), F.NT, lang)].filter(Boolean).join("\n");
+  // Only the chapters not ticked yet, one line for each Testament.
+  const left = i => ["o", "n"].map(l => { const all = F.dayCh(i, l, s), read = F.readCh(day(i), l, all); return F.passage(all.filter(c => !read.includes(c)), l === "o" ? F.OT : F.NT, lang); }).filter(Boolean).join("\n");
   const say = (i, head) => ({ idx: i, text: head + "\n\n" + t.foot });
   if (p.kind === "read") return day(p.idx).done ? null : say(p.idx, t[slot](p.idx + 1, left(p.idx), who));
   // Friday and Saturday: one morning invitation to catch up, only when something was missed.

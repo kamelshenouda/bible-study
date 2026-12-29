@@ -1,0 +1,32 @@
+/* The Nations of Genesis 10: the tree itself. The rest of the page is in shared/family/style.css. */
+/* tree */
+.tree{position:relative;transition:height .5s cubic-bezier(.22,1,.36,1)}
+#inner{position:absolute;top:0;inset-inline-start:0;transform-origin:0 0}[dir="rtl"] #inner{transform-origin:100% 0}
+#links{position:absolute;top:0;left:0;overflow:visible;pointer-events:none}
+.link{--l:color-mix(in srgb,var(--c) 42%,var(--bg));fill:none;stroke:var(--l);stroke-width:1.5;stroke-linecap:round;transition:stroke .3s,stroke-width .3s}
+.link.thick{stroke-width:3}
+.link.lit{stroke:var(--c);stroke-width:2.6}.link.thick.lit{stroke-width:4}
+[data-theme="dark"] .link.lit{filter:drop-shadow(0 0 5px var(--c))}
+.node{position:absolute;top:0;inset-inline-start:0;display:inline-flex;align-items:center;white-space:nowrap;line-height:1;color:var(--ink)}
+.bx{--b:color-mix(in srgb,var(--c) 45%,var(--bg));height:30px;padding:0 12px;font-size:15px;border:1px solid var(--b);border-radius:6px;background:color-mix(in srgb,var(--c) 9%,var(--bg));transition:background .3s,box-shadow .3s}
+.bx i{display:none}
+.bx small{font-family:Montserrat,sans-serif;font-size:11px;margin-inline-start:6px;color:var(--c)}
+.big{height:40px;padding:0 18px;font-family:Sora,sans-serif;font-weight:600;font-size:17px;border-radius:999px}
+.big.trunk{background:var(--btn-bg);color:var(--btn-ink)}
+.big.s-japheth,.big.s-ham,.big.s-shem{flex-direction:column;justify-content:center;gap:5px;height:52px;padding:0 20px;border:1.5px solid var(--c);border-radius:6px;background:color-mix(in srgb,var(--c) 16%,var(--bg))}
+.big small{margin:0;font-weight:400}
+.leaf{gap:7px;height:26px;padding-inline-end:4px;font-size:15px}
+.leaf i{flex:none;width:7px;height:7px;border-radius:50%;background:var(--c);border:1.4px solid var(--c)}
+.leaf.clan i{background:var(--bg)}
+[lang="ar"] .node{font-family:Cairo,sans-serif;font-size:16px}[lang="ar"] .node.big{font-weight:700;font-size:18px}[lang="ar"] .node small{font-family:Cairo,sans-serif;font-size:12px}
+.nm{transition:color .3s}
+.leaf:hover .nm{color:var(--c)}.bx:hover{background:color-mix(in srgb,var(--c) 24%,var(--bg))}.big.trunk:hover{background:var(--btn-bg)}
+.dim:not(.big) .nm{color:var(--muted)}
+.bx.lit{border-color:var(--c);background:color-mix(in srgb,var(--c) 26%,var(--bg))}.big.trunk.lit{background:var(--btn-bg)}
+.leaf.lit .nm{color:var(--c)}.leaf.lit i{box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 25%,transparent)}
+.node[aria-current]{box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 40%,transparent)}.leaf[aria-current]{border-radius:4px}
+
+@media (max-width:1100px){
+  .node{font-size:14px}.leaf{height:32px;gap:6px}.bx:not(.big){padding:0 10px}
+  .big.s-japheth,.big.s-ham,.big.s-shem{padding:0 14px}
+}

@@ -1,12 +1,10 @@
 // Five-Day Bible Plan sync: GET / PUT / DELETE one person's settings, ticks and reflections.
 import Five from "../books/five-day-plan/src/fiveday.cjs";
-import { makeSyncHandler, redis } from "./_sync.js";
+import { ready } from "./_drive.js";
+import { makeSyncHandler, isOwner, redis } from "./_sync.js";
 
-// WhatsApp reminders need to know whose plan to read: remember the account id behind REMINDER_EMAIL.
-const onUser = async (who, fetchImpl) => {
-  const email = (process.env.REMINDER_EMAIL || "").toLowerCase();
-  if (email && String(who.email_verified) === "true" && String(who.email || "").toLowerCase() === email) await redis(["SET", "five-day-plan-reminder:sub", who.sub], fetchImpl);
-};
-// Merging on save keeps a day ticked from WhatsApp when an open page saves an older copy.
-export const makeHandler = fetchImpl => makeSyncHandler({ prefix: "five-day-plan", clean: Five.cleanState, maxBytes: 400000, merge: Five.mergeState, onUser }, fetchImpl);
+// The WhatsApp reminders follow the plan Kamel opened last (his accounts are in REFLECTION_EMAILS).
+const seen = async (who, state, fetchImpl) => { if (process.env.OPENWA_URL && state && state.on && isOwner(who)) await redis(["SET", "five-day-plan-whatsapp:sub", who.sub], fetchImpl).catch(() => {}); };
+// looks: only Kamel's own accounts can switch between the three new designs while he is choosing one.
+export const makeHandler = fetchImpl => makeSyncHandler({ prefix: "five-day-plan", clean: Five.cleanState, keep: Five.keepMore, merge: Five.mergeState, seen, extra: who => isOwner(who) ? { looks: true, ...(ready() ? { drive: true } : {}) } : {}, maxBytes: 3500000 }, fetchImpl);
 export default makeHandler();

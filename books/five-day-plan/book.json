@@ -4,15 +4,37 @@
  "order": 4,
  "title": "Five-Day Bible Plan",
  "titleAr": "خطة الخمس أيام",
- "summary": "A year of reading, Sunday to Thursday: the Old Testament once and the New Testament once, twice or four times, with a place for your reflections.",
- "summaryAr": "سنة قراءة من الحد للخميس: العهد القديم مرة، والعهد الجديد مرة أو مرتين أو 4 مرات، ومكان تكتب فيه تأملاتك.",
+ "summary": "A year of reading, Sunday to Thursday: the Old Testament once and the New Testament once, twice or four times, with a place for my reflections.",
+ "summaryAr": "سنة قراءة من الحد للخميس: العهد القديم مرة، والعهد الجديد مرة أو مرتين أو 4 مرات، ومكان أكتب فيه تأملاتي.",
  "span": "52 weeks · 260 days",
  "kind": "Reading plan",
  "kindAr": "خطة قراءة",
  "page": {
   "shell": "src/page.html",
-  "css": ["src/style.css"],
+  "css": ["src/style.css", "src/looks.css"],
   "scripts": ["src/fiveday.cjs"],
-  "app": "src/app.js"
+  "app": "src/app.js",
+  "inline": { "/*@homeapp*/": "src/homeapp.js", "/*@drive*/": "src/drive.js", "/*@keep*/": "src/keep.js", "/*@voice*/": "src/voice.js", "/*@looks*/": "src/looks.js", "/*@mine*/": "src/mine.js", "/*@cards*/": "src/cards.js", "/*@topics*/": "src/topics.js", "/*@story*/": "src/story.js" },
+  "assets": {
+   "voice-lame.js": "src/lame.js",
+   "manifest.webmanifest": "app/manifest.webmanifest",
+   "sw.js": "app/sw.js",
+   "icon-180.png": "app/icon-180.png",
+   "icon-192.png": "app/icon-192.png",
+   "icon-512.png": "app/icon-512.png",
+   "icon-maskable.png": "app/icon-maskable.png",
+   "launch-375-3x.png": "app/launch-375-3x.png",
+   "launch-375-2x.png": "app/launch-375-2x.png",
+   "launch-390-3x.png": "app/launch-390-3x.png",
+   "launch-393-3x.png": "app/launch-393-3x.png",
+   "launch-402-3x.png": "app/launch-402-3x.png",
+   "launch-414-2x.png": "app/launch-414-2x.png",
+   "launch-414-3x.png": "app/launch-414-3x.png",
+   "launch-420-3x.png": "app/launch-420-3x.png",
+   "launch-428-3x.png": "app/launch-428-3x.png",
+   "launch-430-3x.png": "app/launch-430-3x.png",
+   "launch-440-3x.png": "app/launch-440-3x.png"
+  },
+  "previewAssets": { "voice-trial.html": "trial/voice.html" }
  }
 }

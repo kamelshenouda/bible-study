@@ -27,7 +27,8 @@ h1{font:600 clamp(34px,6vw,52px)/1.08 Sora,sans-serif;margin:10px 0 0;letter-spa
 h2{font:600 22px/1.25 Sora,sans-serif;margin:0 0 6px}
 [lang="ar"] h2{font-family:Cairo,sans-serif;font-weight:700;line-height:1.5}
 .sub{color:var(--sub);margin:0 0 18px}
-.panel{border:1px solid var(--line);border-radius:6px;background:var(--panel);backdrop-filter:blur(8px);padding:20px;margin-bottom:12px}
+/* No backdrop blur here: dozens of panels over a fixed background would be blurred again on every scrolled frame. */
+.panel{border:1px solid var(--line);border-radius:6px;background:var(--panel);padding:20px;margin-bottom:12px}
 .wrap{max-width:1040px}
 .lede{color:var(--sub);font-size:18px;max-width:62ch;margin:14px 0 0}
 [lang="ar"] .lede{font-size:20px}
@@ -114,7 +115,6 @@ textarea:focus-visible,.tab:focus-visible,.seg button:focus-visible,.chk:focus-v
 .chk:checked::after{content:"";width:10px;height:6px;border:2px solid #0b0b0d;border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-1px)}
 .nbtn{width:32px;height:32px;display:grid;place-items:center;border-radius:8px;border:0;background:transparent;color:var(--muted);cursor:pointer}
 .nbtn.has,.nbtn[aria-expanded="true"]{color:var(--accent)}.nbtn[aria-expanded="true"]{background:var(--now)}
-.journal{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px;margin-top:12px}
 .jr{margin:0;display:flex;flex-direction:column;gap:8px}
 .jr .jh{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .jt{white-space:pre-wrap;overflow-wrap:anywhere;margin:0}
@@ -155,7 +155,7 @@ dialog#gate .sub{margin:8px 0 18px}
 [lang="ar"] .tabbar button{font-family:Cairo,sans-serif;font-weight:700;font-size:15px}
 .tabbar button[aria-current="page"]{background:var(--now);color:var(--accent)}
 .tabbar button:focus-visible,.choice:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-@media (max-width:640px){.tabbar{position:fixed;top:auto;bottom:12px;left:16px;right:16px;margin:0}.wrap{padding-bottom:96px}}
+@media (max-width:640px){.tabbar{position:fixed;top:auto;bottom:max(12px,env(safe-area-inset-bottom));left:16px;right:16px;margin:0}.wrap{padding-bottom:96px}}
 .panel.settings.setup{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;column-gap:40px;gap:16px;align-items:end;justify-items:start;margin:8px 0 28px}
 .setup .setup-h,.setup .note,.setup #begin{grid-column:1/-1}.setup #begin{justify-self:start}
 @media (max-width:640px){.panel.settings.setup{grid-template-columns:1fr}}
@@ -174,7 +174,7 @@ dialog#gate .sub{margin:8px 0 18px}
 /* motion: celebrates progress, calm otherwise */
 .ring circle[stroke^="url"]{transition:stroke-dashoffset 1s cubic-bezier(.22,1,.36,1)}
 .spark{position:fixed;width:8px;height:8px;border-radius:2px;pointer-events:none;z-index:50}
-.toast{position:fixed;left:50%;top:18px;z-index:60;transform:translate(-50%,-140%);opacity:0;padding:12px 20px;border-radius:999px;background:var(--btn);color:var(--btn-ink);font:600 14px/1.3 Montserrat,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.25);transition:transform .45s cubic-bezier(.22,1,.36,1),opacity .3s;max-width:calc(100vw - 32px);text-align:center}
+.toast{position:fixed;left:50%;top:max(18px,env(safe-area-inset-top));z-index:60;transform:translate(-50%,-140%);opacity:0;padding:12px 20px;border-radius:999px;background:var(--btn);color:var(--btn-ink);font:600 14px/1.3 Montserrat,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.25);transition:transform .45s cubic-bezier(.22,1,.36,1),opacity .3s;max-width:calc(100vw - 32px);text-align:center}
 [lang="ar"] .toast{font-family:Cairo,sans-serif;font-weight:700;font-size:15px}
 .toast.show{transform:translate(-50%,0);opacity:1}
 .tabbar button{position:relative;z-index:1}.tabbar button[aria-current="page"]{background:transparent}
@@ -210,7 +210,7 @@ dialog#gate .sub{margin:8px 0 18px}
 .cal-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}.cal-h b{font:600 15px Montserrat,sans-serif}[lang="ar"] .cal-h b{font-family:Cairo,sans-serif}
 .cnav{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:20px;line-height:1;cursor:pointer}
 .cal-g{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
-.cw{font:600 11px Montserrat,sans-serif;color:var(--muted);padding:4px 0}.cw.sun{color:var(--accent)}
+.cw{font:600 11px Montserrat,sans-serif;color:var(--muted);padding:4px 0}.cw.off{opacity:.5}
 .cd{height:34px;display:grid;place-items:center;border-radius:50%;font:500 14px Montserrat,sans-serif;border:0;background:transparent;color:var(--ink);cursor:pointer}
 button.cd:hover{background:var(--now)}.cd.off{color:var(--muted);opacity:.35;cursor:default}
 .cd.sel{background:var(--accent);color:var(--bg);font-weight:700}.cd.today{box-shadow:inset 0 0 0 1px var(--line)}
@@ -328,7 +328,7 @@ h2.sect{font:600 22px/1.2 Sora,sans-serif;margin:0 0 12px}[lang="ar"] h2.sect{fo
 .adot{width:8px;height:8px;border-radius:50%;background:var(--muted)}.adot.on{background:#5BD68A;box-shadow:0 0 0 3px color-mix(in srgb,#5BD68A 25%,transparent)}
 #acctPop{position:absolute;top:calc(100% + 8px);inset-inline-end:0;z-index:40;margin:0;width:min(320px,calc(100vw - 32px));display:flex;flex-direction:column;align-items:stretch;gap:12px;box-shadow:0 18px 50px rgba(0,0,0,.35)}
 #acctPop[hidden]{display:none}
-#acctPop{height:auto;min-height:0}
+#acctPop{height:auto;min-height:0;background:linear-gradient(var(--panel),var(--panel)),var(--bg)}
 #signin[hidden],#signout[hidden]{display:none}
 @media (max-width:560px){#acctPop{position:fixed;top:72px;inset-inline:16px;width:auto}}
 #acctPop>div:first-child{flex:none}
@@ -438,9 +438,9 @@ h2.sect{font:600 22px/1.2 Sora,sans-serif;margin:0 0 12px}[lang="ar"] h2.sect{fo
 .ill svg{width:96px;height:64px;margin-bottom:4px}
 .ill b{font:700 17px/1.3 Sora,sans-serif}[lang="ar"] .ill b{font:900 17px/1.5 Cairo,sans-serif}
 .ill .small{max-width:300px}
-#v-today.zero .stats{grid-template-columns:1fr}
+.zero .stats{grid-template-columns:1fr}
 .zcard{background:radial-gradient(80% 120% at 50% 0%,color-mix(in srgb,#7AF5E6 10%,transparent),transparent 70%)}
-#v-today.zero .moments{display:block}
+.zero .moments{display:block}
 @media (prefers-reduced-motion:no-preference){
   .ill-l{stroke-dasharray:14;animation:write 3.2s ease-in-out 3}
   .ill-s{animation:float 3.6s ease-in-out 3;animation-delay:calc(var(--k) * .18s)}
@@ -500,13 +500,30 @@ button.dd:not([disabled]):hover{transform:scale(1.25)}
 .mt-row{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
 .logmany{font-size:14px;text-align:start}
 
+/* Writing on a phone: my words fill the space above the keyboard, and everything else is away (see writing() in app.js) */
+.writing,.writing body{overflow:hidden}.writing body{visibility:hidden}
+.writing .redit:has(:focus){visibility:visible;position:fixed;z-index:90;inset:var(--wt,0) 0 auto;height:var(--wh,100dvh);display:flex;flex-direction:column;margin:0;padding-top:env(safe-area-inset-top);border:0;border-radius:0;background:linear-gradient(var(--bg),var(--barbg,var(--bg)));box-shadow:0 100vh 0 var(--barbg,var(--bg)),0 -100vh 0 var(--bg);animation:wrin .32s cubic-bezier(.22,1,.36,1)}
+.writing .redit:has(:focus) .rich{flex:1;min-height:0;max-height:none;padding:8px 22px 16px;font-size:max(19px,calc(19px*var(--rs,1)));line-height:1.6}[lang="ar"].writing .redit:has(:focus) .rich,.writing .redit:has(:focus) .rich[dir="rtl"]{line-height:1.85}
+/* a close icon in the corner, only while writing on a phone */
+.wx{display:none}.writing .redit:has(:focus) .wx{display:grid;place-items:center;flex:none;align-self:flex-end;width:44px;height:44px;margin:6px 8px -6px;padding:0;border:0;border-radius:50%;background:none;color:var(--sub);cursor:pointer}.wx svg{width:20px;height:20px}
+.writing .redit:has(:focus) .wfoot{padding:4px 14px 10px}
+/* P2, the floating box: the same words and buttons in a card above the keyboard, the page dimmed behind it */
+.writing[data-write="2"] body{visibility:visible}.writing[data-write="2"] #tabbar{visibility:hidden}
+.writing[data-write="2"] .redit:has(:focus){inset:calc(var(--wt,0px) + var(--wh,100dvh) - 10px) 12px auto;transform:translateY(-100%);height:auto;max-height:calc(var(--wh,100dvh) - 20px);padding-top:0;border:1px solid var(--gline,var(--line));border-radius:24px;background:#1b2338;box-shadow:0 0 0 200vmax rgba(6,9,18,.95)}[data-theme="light"].writing[data-write="2"] .redit:has(:focus){background:#fff;box-shadow:0 0 0 200vmax rgba(236,241,250,.96)}
+[data-shape="square"].writing[data-write="2"] .redit:has(:focus){border-radius:6px}
+.writing[data-write="2"] .redit:has(:focus) .rich{padding:4px 20px 16px;font-size:max(17px,calc(17px*var(--rs,1)))}
+@keyframes wrin{from{opacity:0}}@media (prefers-reduced-motion:reduce){.writing .redit{animation:none!important}}
+
 /* Rich reflections: toolbar + writing box; the same look when reading them back */
-.rt{display:flex;gap:4px;margin-top:8px;padding:4px;background:var(--field);border-radius:8px 8px 0 0;border-bottom:1px solid var(--line);width:max-content;max-width:100%}
-.rtb{display:grid;place-items:center;min-width:34px;height:32px;padding:0 8px;border:0;border-radius:6px;background:transparent;color:var(--muted);font:600 15px Sora,sans-serif;cursor:pointer}
+.rt{display:flex;flex:1 1 0;min-width:0}
+.rtb{display:grid;place-items:center;flex:0 1 44px;min-width:30px;height:44px;padding:0;border:0;border-radius:6px;background:transparent;color:var(--muted);font:600 15px Sora,sans-serif;cursor:pointer}
 .rtb:hover{color:var(--ink);background:var(--now)}.rtb.on{color:var(--accent);background:var(--now)}
 .rtb:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
-.rich{min-height:110px;max-height:60vh;overflow-y:auto;font:inherit;color:var(--ink);background:var(--field);border-radius:0 8px 8px 8px;padding:12px 14px;outline:0;overflow-wrap:anywhere;cursor:text}
-.rich:focus-visible{box-shadow:0 0 0 2px var(--accent)}
+/* It grows with my words up to a limit, then they scroll inside it. */
+.rich{min-height:84px;max-height:min(42vh,250px);overflow-y:auto;overscroll-behavior:contain;scroll-padding:16px;font:inherit;font-size:max(16px,calc(17px*var(--rs,1)));color:var(--ink);padding:16px 18px 14px;-webkit-mask:linear-gradient(transparent,#000 14px,#000 calc(100% - 14px),transparent);mask:linear-gradient(transparent,#000 14px,#000 calc(100% - 14px),transparent);outline:0;overflow-wrap:anywhere;cursor:text}
+.redit{border:1px solid var(--line);border-radius:var(--rc,8px);background:var(--field);transition:border-color .25s}.redit:focus-within{border-color:color-mix(in srgb,var(--accent) 45%,transparent)}
+.wfoot{display:flex;flex-wrap:wrap;align-items:center;gap:0 6px;padding:4px 8px 8px}.wfoot>.vx{display:contents}.wfoot>.vx>*{flex:1 0 100%;order:-1;padding-inline:10px}.wfoot>.vx>.vrow{flex:0 1 auto;order:0;margin:0;margin-inline-start:auto;padding:0;justify-content:flex-end;gap:6px}.wfoot>.vx>.vmsg{margin:4px 0 8px}.wfoot>.vx>.vmsg:not(:has(i)):has(span:empty){display:none}
+.wfoot:has(.vask,.vrec,.vpage,[data-a=vRetry])>.rt{display:none}.wfoot .vrow .ic{width:44px;padding:0;justify-content:center;border-radius:50%}.wfoot .ghost.ic{border-color:transparent;background:color-mix(in srgb,var(--ink) 8%,transparent)}.wfoot .ghost[data-a=vDone]{color:var(--muted)}.wfoot .ic svg{width:22px;height:22px;margin:0}.wfoot .vsplit .popm{inset-inline:auto 0;min-width:190px}
 .rich:empty::before{content:attr(data-ph);color:var(--muted);pointer-events:none}
 .rich ul,.rich ol,.md ul,.md ol{margin:4px 0;padding-inline-start:22px}
 .rich blockquote,.md blockquote{margin:6px 0;padding:2px 0;padding-inline-start:12px;border-inline-start:3px solid var(--accent);color:var(--muted);font-style:italic}
@@ -544,6 +561,7 @@ button.dd:not([disabled]):hover{transform:scale(1.25)}
 .ph.busy i{width:22px;height:22px;border-radius:50%;border:2.5px solid var(--line);border-top-color:var(--accent);animation:spin .8s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 .ph.more{display:grid;place-items:center;font:600 15px Sora,sans-serif;color:var(--muted)}
+.phbar .phs:empty{display:none}
 .addph{display:inline-flex;align-items:center;gap:8px}
 .jph{margin-top:10px}.jph .ph{width:64px;height:64px}
 #lbox{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.88);display:grid;place-items:center;padding:24px;cursor:zoom-out}
@@ -588,6 +606,11 @@ button.dd:not([disabled]):hover{transform:scale(1.25)}
 .ck svg{width:18px;height:18px}
 .chr.on .ck,.ck.on{border-color:transparent;background:linear-gradient(135deg,#7AF5E6,#2EA8F5,#3D6CF2)}
 .chr.on .cn{color:var(--sub)}
+/* a circle for each chapter of a reading */
+.chs{display:flex;flex-wrap:wrap;gap:10px;padding-inline-start:46px;margin:2px 0 8px}
+.chn{position:relative;min-width:36px;height:36px;padding:0;border:1.5px solid var(--sub);border-radius:999px;background:none;color:var(--ink);font:600 14px/1 Montserrat,sans-serif;cursor:pointer;transition:background .2s,border-color .2s}[lang="ar"] .chn{font-family:Cairo,sans-serif;font-weight:700}
+.chn .num{font-size:15px}.chn.nm{padding:0 14px}.chn::after{content:"";position:absolute;inset:-5.5px}
+.chn.on{border-color:transparent;background:linear-gradient(135deg,#7AF5E6,#2EA8F5,#3D6CF2) border-box;color:#0b0b0d}.chn.new{animation:pop .45s cubic-bezier(.3,1.6,.5,1)}.chn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .chr.new .ck{animation:pop .45s cubic-bezier(.3,1.6,.5,1)}
 @keyframes pop{0%{transform:scale(.6)}100%{transform:scale(1)}}
 .chr:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
@@ -626,7 +649,7 @@ dialog.sheet[open]{animation:sheetIn .4s cubic-bezier(.22,1,.36,1)}
 .shmore{padding:18px 22px 0}
 .grad-b{background:linear-gradient(90deg,#7AF5E6,#2EA8F5,#3D6CF2);color:#0b0b0d}
 dialog.sheet .toast{position:fixed}
-@media (prefers-reduced-motion:reduce){dialog.sheet[open],.chr.new .ck{animation:none}}
+@media (prefers-reduced-motion:reduce){dialog.sheet[open],.chr.new .ck,.chn.new{animation:none}}
 .chr .cn{display:flex;flex-direction:column;gap:2px}
 .chr .cn .label{font-size:10px}
 .cqbar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:16px 22px 0;padding:10px 14px;border-radius:999px;background:var(--now);border:1px solid var(--accent);font:400 13px/1.3 Montserrat,sans-serif;color:var(--ink)}
@@ -651,6 +674,7 @@ nav{position:relative;z-index:70}
 .pbar{position:sticky;top:0;z-index:40;display:flex;align-items:center;justify-content:space-between;max-width:1040px;margin:0 auto;padding:16px 0 10px;background:linear-gradient(var(--bg) 70%,transparent)}
 .pbar .x{width:44px;height:44px;padding:0;font-size:22px;letter-spacing:0;display:grid;place-items:center}
 body:has(.planp:not([hidden])){overflow:hidden}
+body:has(.planp:not([hidden])) .wrap>nav:not(.tabbar){background:var(--bg);box-shadow:0 0 0 20px var(--bg)}
 /* The story: one card at a time, like stories */
 .story{position:relative;height:calc(100svh - 96px);min-height:520px;margin:0 0 8px;user-select:none;-webkit-user-select:none}
 .sbars{position:absolute;top:0;inset-inline:0;display:flex;gap:4px;z-index:3}
@@ -699,10 +723,10 @@ body:has(.planp:not([hidden])){overflow:hidden}
 .chip{padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--sub);font:600 12px Montserrat,sans-serif;cursor:pointer}
 [lang="ar"] .chip{font-family:Cairo,sans-serif;font-size:13px}
 .chip[aria-pressed="true"]{background:var(--btn);color:var(--btn-ink);border-color:transparent}
-.journal{max-width:720px}
+.journal{max-width:720px;margin-top:12px}
 .journal .mon{font:600 11px/1.4 Montserrat,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:28px 0 4px}
 [lang="ar"] .journal .mon{font-family:Cairo,sans-serif;letter-spacing:0;font-size:14px}
-.ent{padding:18px 0;border-top:1px solid var(--line);cursor:pointer}
+.ent{content-visibility:auto;contain-intrinsic-size:auto 170px;padding:18px 0;border-top:1px solid var(--line);cursor:pointer}
 .ent .eh{display:flex;justify-content:space-between;align-items:baseline;width:100%;padding:0;border:0;background:none;color:var(--ink);cursor:pointer;text-align:start}
 .ent .eh b{font:600 16px Sora,sans-serif}[lang="ar"] .ent .eh b{font-family:Cairo,sans-serif;font-weight:700}
 .ent .ep{display:block;color:var(--accent);font-size:13px;margin:2px 0 10px}
@@ -720,8 +744,7 @@ dialog.reader[open]{animation:fadeIn .3s ease}
 .rbody{max-width:680px;margin:0 auto;padding:28px 24px 120px}
 .rbody h2{font:600 clamp(22px,4vw,28px)/1.3 Sora,sans-serif;margin:8px 0 24px}
 [lang="ar"] .rbody h2{font-family:Cairo,sans-serif;font-weight:700}
-.rtext{font-size:20px;line-height:1.8}
-[lang="ar"] .rtext{font-size:21px}
+.rtext{font-size:calc(18px*var(--rs,1));line-height:1.75}
 .rph{margin-top:18px}
 .rnav{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:space-between;max-width:680px;margin:0 auto;padding:14px 20px max(18px,env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 40%)}
 .rnav .ghost[disabled]{opacity:.3;cursor:default}
@@ -780,3 +803,182 @@ dialog.reader #lbox{z-index:10}
 .scard.on .areas li{animation:rise .5s cubic-bezier(.22,1,.36,1) both;animation-delay:calc(.35s + var(--d) * .12s)}
 [lang="ar"] .scard .hq{font-family:Cairo,sans-serif;font-weight:700;line-height:1.5}
 [lang="ar"] .scard .cite,[lang="ar"] .scard .areas li{font-family:Cairo,sans-serif;font-size:14px}
+/* ---------- Speak or write a reflection → notes ---------- */
+.vx{margin-top:12px}.vrow{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.vrow .vbtn,.vfile{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;font-size:14px;letter-spacing:0;text-transform:none;cursor:pointer}
+[lang="ar"] :is(.vrow .vbtn,.vfile){font-size:15px}.vrow .num{font-size:14px;font-variant-numeric:tabular-nums}
+@media (max-width:520px){.vrow{gap:8px}.vrow>.vbtn{padding-inline:14px}}
+/* Record with its arrow, one button (Kamel, 26 Dec 2026); .pop is the small menu it opens */
+.vsplit{position:relative;display:inline-flex;align-items:stretch;padding:0;letter-spacing:0;text-transform:none}.solid.vsplit:active{transform:none}.vrow .vsplit>.vbtn{border:0;background:none;color:inherit;font:inherit;font-size:14px;padding:0;padding-inline:20px 10px}[lang="ar"] .vrow .vsplit>.vbtn{font-size:15px}.vsplit>.vbtn[disabled]{opacity:.4}
+.vsplit .pop{position:static}.vsplit .popm{inset-inline:0 auto;min-width:100%}.vsplit .pop>summary{width:44px;min-height:44px;padding-inline-end:4px;border-radius:999px}.vsplit .pop>summary::before{content:"";position:absolute;inset-inline-start:0;top:13px;bottom:13px;width:1px;background:currentColor;opacity:.22}.vsplit .pop .chev{width:18px;height:18px;margin:0;color:inherit}
+.pop{position:relative}.pop>summary{position:relative;display:grid;place-items:center;list-style:none;cursor:pointer}.pop>summary::-webkit-details-marker{display:none}.pop>summary:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}.pop[open]>summary .chev{transform:rotate(180deg)}
+.popm{position:absolute;z-index:4;top:calc(100% + 8px);inset-inline-end:0;min-width:190px;padding:6px;border:1px solid var(--line);border-radius:var(--ri,8px);background:var(--pop);box-shadow:0 16px 40px rgba(0,0,0,.35);animation:popin .22s cubic-bezier(.22,1,.36,1)}:root{--pop:#16233f}[data-theme="light"]{--pop:#fff}[data-theme="light"] .popm{box-shadow:0 16px 40px rgba(16,35,74,.18)}
+.popm>*{display:flex;align-items:center;gap:12px;width:100%;min-height:46px;padding:0 12px;border:0;border-radius:calc(var(--ri,8px) - 5px);background:none;color:var(--ink);font:400 15px/1.4 Montserrat,sans-serif;letter-spacing:0;text-transform:none;text-align:start;white-space:nowrap;cursor:pointer}[lang="ar"] .popm>*{font:400 16px/1.5 Cairo,sans-serif}.popm svg{flex:none;width:20px;height:20px;margin:0;color:var(--sub)}
+@keyframes popin{from{opacity:0;transform:translateY(-6px)}}@media (prefers-reduced-motion:reduce){.popm{animation:none}}
+/* the iPhone left the page pushed up after the keyboard closed: what is fixed to the screen comes back down (see vvSeat) */
+.vvoff :is(.tabbar,.rib-wrap,.toast,.rnav){translate:0 var(--vvo)}.vvoff dialog[open]{top:var(--vvo);bottom:calc(-1*var(--vvo))}
+/* my voice while recording: bars that move with it, dots when I'm quiet */
+.vwave{display:block;width:100%;height:64px;margin:2px 0 14px}.redit:has(.vwave) .rich:empty{display:none}.redit:has(.vwave) .wfoot{padding-top:18px}.redit:has(.vwave) .rt{display:none}
+/* what to copy */
+.sheet.ask .cpw{display:block;margin:0;padding:0;list-style:none}.sheet.ask .cpb{display:flex;align-items:center;width:100%;cursor:pointer;justify-content:flex-start;padding:0 4px;min-height:54px;border:0;border-top:1px solid var(--line);border-radius:0;background:none;color:var(--ink);font:400 17px/1.4 Montserrat,sans-serif;text-align:start}.sheet.ask .cpb:first-child{border-top:0}[lang="ar"] .sheet.ask .cpb{font:400 18px/1.5 Cairo,sans-serif}.sheet.ask .cpb.all{font-weight:600}[lang="ar"] .sheet.ask .cpb.all{font-weight:700}
+.vrec svg{color:var(--down)}[data-theme="dark"] .vrec svg{color:#d6363c}
+.vfile input{position:absolute;opacity:0;width:1px;height:1px}.vfile:focus-within,.vbtn:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.sheet.ask{padding:26px 22px max(22px,env(safe-area-inset-bottom));text-align:center}.sheet.ask h3{margin:0 0 20px;font:600 20px/1.35 Sora,sans-serif}[lang="ar"] .sheet.ask h3{font:700 21px/1.5 Cairo,sans-serif}.sheet.ask p{margin:-10px 0 20px;color:var(--sub);font:300 17px/1.5 Outfit,sans-serif}[lang="ar"] .sheet.ask p{font:400 17px/1.7 Cairo,sans-serif}.sheet.ask:focus{outline:0}.sheet.ask .vbtn{display:flex;align-items:center;justify-content:center;width:100%;min-height:50px;font:600 15px/1 Montserrat,sans-serif;letter-spacing:0;text-transform:none}[lang="ar"] .sheet.ask .vbtn{font:700 16px/1 Cairo,sans-serif}.sheet.ask .ghost{margin-top:8px;border-color:transparent}
+.vno{margin-top:14px}.vask{margin:0 0 14px;font:300 17px/1.5 Outfit,Cairo,sans-serif}[lang="ar"] .vask{font:400 17px/1.7 Cairo,sans-serif}
+.vmsg{display:flex;align-items:center;gap:10px;margin:10px 0 0}.vmsg span:empty{display:none}.vmsg.bad{color:var(--down)}
+.vmsg:not(:has(i)):has(span:empty){margin:0} /* nothing to say: no space either */
+.privl{align-self:start;color:var(--sub)}#lkSheet .privl{display:none} /* in the looks' menu, Privacy is a row */
+.vspin{width:16px;height:16px;flex:none;border-radius:50%;border:2px solid var(--line);border-top-color:var(--accent);animation:spin .8s linear infinite}
+.vpanel{margin-top:16px;padding:18px;border:1px solid var(--line);border-radius:6px;background:var(--panel);animation:vin .42s cubic-bezier(.22,1,.36,1) both}
+@keyframes vin{from{opacity:0;transform:translateY(14px)}}
+.trefl .vpanel .label,.vpanel .label{margin-bottom:12px}.vfoot{margin:16px 0 0;padding-top:12px;border-top:1px solid var(--line)}
+.vnote{font:300 calc(17px*var(--rs,1))/1.6 Outfit,sans-serif;overflow-wrap:anywhere}.vnote[lang="ar"]{font:400 calc(18px*var(--rs,1))/1.8 Cairo,sans-serif}
+.vnote p{margin:6px 0 0}.vnote ul{margin:4px 0 0;padding-inline-start:20px}.vnote li{margin-top:8px}.vnote li::marker{color:var(--accent)}
+.vnote h3{font:600 calc(22px*var(--rs,1))/1.3 Sora,sans-serif;margin:0 0 14px}.vnote[lang="ar"] h3{font:700 calc(24px*var(--rs,1))/1.45 Cairo,sans-serif}
+.vnote h4{font:600 max(10px,calc(13px*var(--rs,1)))/1.5 Montserrat,sans-serif;margin:18px 0 0;color:var(--muted)}.vnote h4.me{color:var(--accent)}.vnote[lang="ar"] h4{font:700 max(10px,calc(15px*var(--rs,1)))/1.6 Cairo,sans-serif}
+.vnote h5{font:600 calc(17px*var(--rs,1))/1.35 Sora,sans-serif;margin:0 0 4px}.vnote[lang="ar"] h5{font:700 calc(18px*var(--rs,1))/1.55 Cairo,sans-serif}
+.vnote section{margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.vnote b{font-weight:600;font-family:Montserrat,sans-serif;font-size:.92em}.vnote[lang="ar"] b{font:inherit;font-weight:700}
+.principle{border:1px solid var(--line);border-inline-start:2px solid var(--accent);border-radius:6px;padding:12px 16px}.principle h4{margin:0}.principle p{margin-top:4px}.et .principle{margin-top:14px}
+.vref{display:flex;width:max-content;max-width:100%;gap:5px;align-items:center;min-height:32px;margin-top:6px;padding:2px 10px;border:1px solid var(--line);border-radius:4px;background:none;color:var(--accent);text-decoration:none;font:600 max(10px,calc(12px*var(--rs,1)))/1.6 Montserrat,sans-serif;cursor:pointer;list-style:none}
+.vref[lang="ar"],.vnote[lang="ar"] .vref:not([lang]){font:700 max(10px,calc(13px*var(--rs,1)))/1.7 Cairo,sans-serif}.vref::-webkit-details-marker{display:none}.vref bdi{font-family:Sora,sans-serif;font-weight:600;font-size:max(10px,calc(12px*var(--rs,1)))}
+.vref:focus-visible,.vraw summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.verse p{color:var(--sub);font-size:calc(16px*var(--rs,1))}.verse a{color:var(--accent);white-space:nowrap}
+/* while the notes are being made: the parts of the Study Notes being written */
+.vwrite b{font:600 17px/1.4 Sora,Cairo,sans-serif}[lang="ar"] .vwrite b{font:700 18px/1.6 Cairo,sans-serif}.vwrite .small{margin:2px 0 14px}
+.vpage{display:grid;gap:18px;padding:22px 20px;border-radius:var(--rc,6px);background:#050810;animation:vin .6s cubic-bezier(.22,1,.36,1) both}[data-theme="light"] .vpage{background:#e6eefb}.vpage+.vtop{margin-top:14px}.vpage span{font:600 13px/1.5 Montserrat,sans-serif;color:var(--sub);animation:vtone 10s infinite;animation-delay:calc(var(--t) + var(--i)*2.3s)}[lang="ar"] .vpage span{font:700 14px/1.6 Cairo,sans-serif}
+@keyframes vtone{0%,22%{color:var(--accent)}30%,100%{color:var(--sub)}}
+.vpage u{display:block;height:8px;margin-top:8px;border-radius:8px;background:var(--line);overflow:hidden;text-decoration:none}.vpage u::after{content:"";display:block;height:100%;border-radius:8px;background:linear-gradient(90deg,#7AF5E6,#2EA8F5,#3D6CF2);transform:scaleX(0);transform-origin:left;animation:vpen 10s cubic-bezier(.4,0,.3,1) infinite;animation-delay:calc(var(--t) + var(--i)*2.3s)}.vpage u+u::after{animation-delay:calc(var(--t) + var(--i)*2.3s + 1.1s)}[dir="rtl"] .vpage u::after{transform-origin:right}
+@keyframes vpen{12%{transform:scaleX(1);opacity:1}70%{transform:scaleX(1);opacity:.45}100%{transform:scaleX(1);opacity:0}}
+.vtop{display:flex;gap:12px;margin:0 0 14px;font:300 16px/1.5 Outfit,Cairo,sans-serif}[lang="ar"] .vtop{font:400 16px/1.7 Cairo,sans-serif}.vtop i{flex:none;width:8px;height:8px;margin-top:8px;border-radius:50%;background:var(--accent);animation:vbeat 2.4s ease-in-out infinite}@keyframes vbeat{50%{transform:scale(1.7);opacity:.45}}
+/* swiping to another day: it comes in from the side I'm going to */
+@keyframes dayin{from{opacity:0;transform:translateX(var(--dx))}}
+#today.dayin>:not(.ktop,.stripw){animation:dayin .36s cubic-bezier(.22,1,.36,1) both}@media (prefers-reduced-motion:reduce){#today.dayin>*{animation:none!important}}
+/* Study Notes that are ready and not opened yet */
+.part.vnew{position:relative;border-color:transparent;margin:4px -12px 12px;padding:0 12px;animation:vin .7s cubic-bezier(.22,1,.36,1) both}.part.vnew::before{content:"";position:absolute;inset:0;border-radius:var(--ri,6px);padding:1.5px;background:linear-gradient(100deg,#7AF5E6,#2EA8F5,#3D6CF2);-webkit-mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);pointer-events:none}
+.part.vnew .label{color:var(--ink)}.vtag{margin-inline-start:auto;font:600 13px/1.5 Montserrat,sans-serif;color:var(--accent)}[lang="ar"] .vtag{font:700 14px/1.6 Cairo,sans-serif}.small .vnew{color:var(--accent);font-weight:600}
+@media (prefers-reduced-motion:reduce){.vpage,.vpage *,.vpage u::after,.vtop i,.part.vnew{animation:none}.vpage u::after{transform:none;opacity:.5}}
+@media (prefers-reduced-motion:reduce){.fold.op[open]>.fb.fb,.vspin{animation:none}.chev{transition:none}}
+/* ---------- Reflections as notes that open and close ---------- */
+.rfh{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px}.trefl .rfh .label{margin:0}
+.rsz{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.rsz button{min-width:44px;height:40px;padding:0;border:0;background:none;color:var(--ink);font:600 13px/1 Sora,sans-serif;cursor:pointer}.rsz .b{font-size:19px;border-inline-start:1px solid var(--line)}
+.rsz button:disabled{opacity:.3;cursor:default}.rsz button:focus-visible{outline:2px solid var(--accent);outline-offset:-3px;border-radius:999px}
+.jtools,.rtr{display:flex;align-items:center;gap:10px}
+.fold>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;cursor:pointer;list-style:none}.fold>summary::-webkit-details-marker{display:none}
+.fold>summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+.chev{flex:none;color:var(--muted);transition:transform .25s cubic-bezier(.22,1,.36,1)}.fold[open]>summary>.chev{transform:rotate(180deg)}
+/* only what I open myself rises in: a redraw (new topics, the notes arriving) never moves the words */
+.fold.op[open]>.fb{animation:vin .32s cubic-bezier(.22,1,.36,1) both}
+.rcard{margin-top:10px}.ent .rcard{cursor:auto}.rcard>.vx{margin:10px 0 18px}.rcard>.vx:empty{display:none}
+.card{border:1px solid var(--line);border-radius:var(--rc,6px);background:var(--panel)}.card>summary{padding:14px 16px}.card>.fb{padding:0 16px 16px}
+.ch{min-width:0}.ch b{display:block;font:600 calc(16px*var(--rs,1))/1.4 Sora,Cairo,sans-serif;overflow-wrap:anywhere}.ch .pl{font:300 calc(17px*var(--rs,1))/1.6 Outfit,Cairo,sans-serif;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.ch .small{display:block;margin-top:2px}.card[open]>summary .pl{-webkit-line-clamp:1;color:var(--muted)}
+.part{border-top:1px solid var(--line)}.part>summary{min-height:52px}.trefl .part .label,.part .label{margin:0}.part>.fb{padding-bottom:18px}
+.vnote .pt{border-top:1px solid var(--line)}.vnote .pt>summary{padding:10px 0}.vnote .pt h5{margin:0}.vnote .pt>.fb{padding-bottom:16px}
+/* inside a reflection's card, Study Notes and Reflections are cards of their own; E2 Light: a soft light from the corner (Kamel, 25 Dec 2026) */
+.card,.reader{--gl:rgba(46,168,245,.2);--ga:rgba(122,245,230,.2);--gb:rgba(61,108,242,.2);--gline:rgba(122,214,255,.18)}[data-theme="light"] :is(.card,.reader){--gl:rgba(46,168,245,.2);--ga:rgba(122,245,230,.24);--gline:rgba(46,168,245,.22)}
+.card[open]{border-color:color-mix(in srgb,#2EA8F5 30%,var(--line));background:radial-gradient(120% 220px at 0 0,var(--gl),transparent 70%),var(--panel)}[dir="rtl"] .card[open]{background:radial-gradient(120% 220px at 100% 0,var(--gl),transparent 70%),var(--panel)}
+.card .part{border:1px solid var(--gline);border-radius:var(--ri,6px);margin:0 0 10px;padding:2px 16px}.card .prefl{background:linear-gradient(180deg,rgba(122,214,255,.1),rgba(61,108,242,.04) 60%)}.card .pstudy{background:linear-gradient(110deg,var(--ga),rgba(46,168,245,.12) 50%,var(--gb))}.card .pstudy:is([open],div){background:linear-gradient(170deg,var(--ga),rgba(46,168,245,.08) 180px,rgba(61,108,242,.06))}
+.card .part.vnew{border-color:transparent;margin:0 0 10px;padding:2px 16px}.card .part>.fb{padding-bottom:6px}.card .part>summary .chev,.card .vraw>summary .chev{width:18px;height:18px}
+.card .part .label{font:600 14px/1.5 Montserrat,sans-serif;letter-spacing:0;text-transform:none;color:var(--ink)}[lang="ar"] .card .part .label{font:700 16px/1.6 Cairo,sans-serif}
+.card .part .vfoot{padding-bottom:10px}.card .principle{border-width:0;border-inline-start:2px solid var(--accent);border-radius:0;padding:0;padding-inline-start:14px}.card .vraw{margin-top:0;border-top-color:var(--gline)}
+/* N1: the notes lie on the card itself, my reflections are one quiet line under them */
+.card .pstudy.sn1.sn1{background:none;outline:0}.rf1{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;padding:0;border:0;border-top:1px solid var(--gline);background:none;color:var(--sub);font:400 15px/1.5 Montserrat,sans-serif;text-align:start;cursor:pointer}[lang="ar"] .rf1{font:400 16px/1.6 Cairo,sans-serif}.rf1 svg{flex:none;width:18px;height:18px}.rf1 span{flex:1}@media (max-width:520px){.card>.fb>.rf1{width:calc(100% - 10px)}}
+.card .vnote .pt{border-top-color:var(--gline)}.card .vnote .pt>summary{padding:12px 0;align-items:flex-start}.card .vnote h5{font-size:calc(16px*var(--rs,1));line-height:1.45}.card .vnote[lang="ar"] h5{font-size:calc(17px*var(--rs,1))}.card .vnote h3{font-size:calc(19px*var(--rs,1))}
+.card .vnote .pt>summary .chev{box-sizing:border-box;width:26px;height:26px;margin:0;padding:5px;border-radius:50%;background:color-mix(in srgb,#2EA8F5 18%,transparent);color:var(--accent)}
+.card .vnote .forme{border:0;border-radius:var(--ri,6px);padding:12px 14px;background:linear-gradient(110deg,rgba(122,245,230,.13),rgba(61,108,242,.1))}.card .vnote .forme ul{list-style:none;padding:0}
+
+/* a reflection opened from the Journal: the same light on the whole page, so its card has no frame of its own */
+.card.lit{border:0;border-radius:0;background:none}
+/* the copy icon: at the foot of an open card beside the three dots, or at the top of a reflection that fills the page */
+.rcard,.rone{position:relative}.cpy{position:relative;flex:none;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;background:none;color:var(--sub);cursor:pointer}.cfoot .cpy{margin-inline:auto -4px}.cfoot .cpy>span{top:auto;bottom:100%;margin:0 0 -4px}.rone>.cpy.cpy{position:absolute;top:-10px;inset-inline-end:0}.rone>.rtt{padding-inline-end:44px}
+[data-copy].ok{color:var(--accent)}[data-copy]>span{position:absolute;top:100%;margin-top:-6px;padding:4px 10px;border-radius:999px;background:var(--btn);color:var(--btn-ink);font:600 12px/1.5 Montserrat,Cairo,sans-serif;white-space:nowrap;z-index:5;pointer-events:none}.kico[data-copy]{position:relative}.cpy:focus-visible{outline:2px solid var(--accent);outline-offset:-4px;border-radius:12px}
+.vhead{margin:-8px 0 2px;display:flex;align-items:center;justify-content:space-between;gap:12px}.vnote .vhead h4{margin:0}.vhead .vall.link{flex:none;margin:0;margin-inline-start:auto}.card .vall.link{font:400 13px/1.5 Montserrat,sans-serif;color:var(--muted);text-decoration:none}[lang="ar"] .card .vall.link{font:400 14px/1.6 Cairo,sans-serif}
+.card .ctools{flex-wrap:wrap;align-items:center;gap:0 22px;border-top:0;padding-top:0}.card .ctools .trbar{padding:0}.card .ctools .ghost{border:0;background:none;padding:0;color:var(--muted);font:400 14px/1.5 Montserrat,sans-serif;letter-spacing:0;text-transform:none}[lang="ar"] .card .ctools .ghost{font:400 15px/1.6 Cairo,sans-serif}.card .trbar .ghost svg{width:15px;height:15px;margin-inline-end:6px}
+/* the foot of a reflection's card: one line of topics that slides, and three dots */
+.cfoot{display:flex;align-items:center;gap:4px;min-height:44px}.card .cfoot .tags{flex:1;min-width:0;border:0;padding:0}.card .cfoot .tags:not(.on){flex-wrap:nowrap;overflow-x:auto;padding-block:6px;padding-inline-end:28px;scrollbar-width:none;-webkit-mask:linear-gradient(90deg,#000 calc(100% - 32px),transparent);mask:linear-gradient(90deg,#000 calc(100% - 32px),transparent)}.card .cfoot .tags[dir="rtl"]:not(.on){-webkit-mask:linear-gradient(270deg,#000 calc(100% - 32px),transparent);mask:linear-gradient(270deg,#000 calc(100% - 32px),transparent)}.cfoot .tags::-webkit-scrollbar{display:none}.cfoot .tags:not(.on) .tw{flex:none}
+.cmore{flex:none;margin-inline:0 -10px}.cmore>summary{width:44px;height:44px;border-radius:50%;color:var(--sub)}.cmore .popm{top:auto;bottom:calc(100% + 4px);inset-inline-end:6px}.popm [data-rm],.popm [data-rm] svg{color:var(--down)}.card .trn{margin-block:4px 8px}.trn.bad{color:var(--down)}
+@media (max-width:520px){.card>.fb{padding:0 11px 10px}.card>.fb>:not(.part){margin-inline:5px}}
+.vall.link{display:block;min-height:44px;padding:0;margin-top:8px}
+.ctools{display:flex;gap:10px;padding-top:14px;border-top:1px solid var(--line)}.ctools .ghost,.radd{min-height:44px}
+.radd{margin-top:14px;letter-spacing:0;text-transform:none;font-size:14px}[lang="ar"] .radd{font-size:15px}
+.redit{margin-top:12px}.rone+.rone{margin-top:36px}.rtt{font:600 calc(22px*var(--rs,1))/1.35 Sora,Cairo,sans-serif;margin:0 0 12px}
+@media (max-width:520px){.jhead{flex-wrap:wrap}}
+.trbar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;padding-bottom:12px}.trbar .ghost{min-height:44px;letter-spacing:0;text-transform:none;font-size:14px}[lang="ar"] .trbar .ghost{font-size:15px}
+.trbar .ghost svg{margin-inline-end:8px;vertical-align:-3px}.trbar .bad{color:var(--down)}
+
+/* one idea: what I saw, then what it means for me, joined by a line at its side */
+.vnote .idea>summary{align-items:flex-start}.vnote .idea>summary .chev{margin-top:2px}.vnote .idea.one{padding:12px 0}.vnote .idea>.fb:empty{display:none}.vnote .more{font:300 calc(17px*var(--rs,1))/1.6 Outfit,sans-serif}.vnote[lang="ar"] .more{font:400 calc(18px*var(--rs,1))/1.8 Cairo,sans-serif}.idea:not([open])>summary .more{display:none}.idea:not([open])>summary .cut::after{content:"…"}.pme{display:block;font:600 max(10px,calc(13px*var(--rs,1)))/1.5 Montserrat,sans-serif;color:var(--accent)}[lang="ar"] .pme{font:700 max(10px,calc(15px*var(--rs,1)))/1.6 Cairo,sans-serif}.vnote .forme{margin-top:12px;border-inline-start:2px solid var(--accent);padding-inline-start:14px}.vnote .forme h4.me{margin:0!important}
+/* my own words: a section like the others, at the foot of the reflections */
+.fold.vraw{margin-top:16px;border-top:1px solid var(--line)}.vraw>summary{min-height:52px}.vraw>.fb{padding-bottom:18px}.prefl>.fb:has(>.vraw){padding-bottom:0}
+/* A text's own direction also decides the side it starts from. Without this, Safari pins what sits inside a list item to the list's side. */
+:where([dir]:not(button)){text-align:start}
+/* topics: plain words, a hairline and small dots (nothing bulky) */
+.jseg{display:flex;gap:24px;max-width:720px;margin:0 0 12px;border-bottom:1px solid var(--line)}.jseg[hidden]{display:none}
+.jseg button{min-height:44px;padding:0;margin-bottom:-1px;border:0;border-bottom:1px solid transparent;background:none;color:var(--sub);font:400 14px Montserrat,sans-serif;cursor:pointer}.jseg [aria-pressed="true"]{color:var(--ink);font-weight:600;border-color:var(--accent)}
+.tw{min-height:40px;padding:0;border:0;background:none;color:var(--sub);font:400 14px/1.4 Montserrat,sans-serif;white-space:nowrap;cursor:pointer}.tw .num{font-size:12px;opacity:.75}.tw[aria-pressed="true"]{color:var(--accent);font-weight:600}
+[lang="ar"] :is(.jseg button,.tw,.tgi){font-family:Cairo,sans-serif;font-size:15px}[lang="ar"] :is(.jseg button,.tw)[aria-pressed="true"]{font-weight:700}
+:is(.jseg button,.tw,.thr button):focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+.twr{display:flex;gap:8px;max-width:720px;overflow-x:auto;margin-inline:-20px;padding:6px 20px;scrollbar-width:none}.twr::-webkit-scrollbar{display:none}.twr .tw{flex:none}
+.tws,.tags{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+/* topics look like tags (Kamel, 25 Dec 2026): small, thin, the same corners as the cards; a finger has more room than the eye sees */
+.tw:not(.tge){position:relative;min-height:32px;padding:0 11px;border:1px solid transparent;border-radius:var(--rt,6px);background:color-mix(in srgb,#2EA8F5 14%,transparent);color:var(--ink);font-size:13px}[lang="ar"] .tw:not(.tge){font-size:14px}.tw:not(.tge)::after{content:"";position:absolute;inset:-6px -4px}.tw:not(.tge)[aria-pressed="true"]{border-color:var(--accent)}
+.journal .thh{font:600 20px/1.4 Sora,sans-serif;margin:14px 0 0;color:var(--ink)}[lang="ar"] .journal .thh{font:700 21px/1.6 Cairo,sans-serif}.thn{margin:0 0 18px;color:var(--sub)}
+.thr{list-style:none;margin:0;padding:0;max-width:640px}.thr li{position:relative;padding-inline-start:22px;padding-bottom:18px;animation:thrise .5s cubic-bezier(.22,1,.36,1) both;animation-delay:calc(var(--i)*90ms)}
+.thr li::before{content:"";position:absolute;inset-inline-start:3px;top:12px;bottom:-6px;width:1px;background:linear-gradient(180deg,#2EA8F5,#3D6CF2);opacity:.55}.thr li:last-child::before{display:none}
+.thr li::after{content:"";position:absolute;inset-inline-start:0;top:6px;width:7px;height:7px;border-radius:50%;background:var(--accent)}
+.thr button{display:block;width:100%;padding:0;border:0;background:none;color:var(--ink);text-align:start;cursor:pointer}.thr small{display:block;color:var(--sub);font:400 13px/1.5 Montserrat,sans-serif}
+.thr b{display:block;font:600 16px/1.45 Sora,sans-serif;margin:1px 0}.thr span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;color:var(--sub);font:300 15px/1.5 Outfit,Cairo,sans-serif}
+.thr [dir="rtl"] small{font:400 14px/1.6 Cairo,sans-serif}.thr [dir="rtl"] b{font:700 17px/1.6 Cairo,sans-serif}.thr [dir="rtl"] span{font:400 15px/1.65 Cairo,sans-serif}
+.tha{margin-top:4px;padding-top:12px;border-top:1px solid var(--line);max-width:640px}.tha p{margin:0;color:var(--sub)}
+@keyframes thrise{from{opacity:0;transform:translateY(10px)}}@media (prefers-reduced-motion:reduce){.thr li{animation:none}}
+.tags{margin-top:0;padding-block:16px;border-top:1px solid var(--line)}.tags .tge{margin-inline-start:auto;font-size:13px}.tags.on [data-tgx]{color:var(--ink)}
+.tgi{flex:1 1 100%;min-height:44px;margin:4px 0;padding:0;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;color:var(--ink);font:300 16px Outfit,sans-serif;outline:none}[lang="ar"] .tgi{font-size:16px}.tgi:focus{border-color:var(--accent)}.tgs{flex:1 1 100%;margin-top:8px}.tgs .own{color:var(--accent)}
+
+/* ---------- the Home Screen app: the opening moment and the reminder ---------- */
+.openm{display:none}
+@media (display-mode:standalone){.openm{position:fixed;inset:0;z-index:200;display:grid;place-items:center;pointer-events:none;background:linear-gradient(180deg,#0a0a0b,#0b1222 50%,#10234a);animation:omout .3s ease .7s forwards}}
+.openm svg{transform:translateY(var(--omy,0px))}.omd path{stroke-dasharray:1 2;stroke-dashoffset:1;animation:omdraw .6s cubic-bezier(.3,.6,.3,1) .05s forwards}
+@keyframes omdraw{to{stroke-dashoffset:0}}@keyframes omout{to{opacity:0;visibility:hidden}}
+@media (prefers-reduced-motion:reduce){.openm{display:none}} /* every animation is off then, so it would never leave */
+.rmd{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px;border-top:1px solid var(--line);color:var(--ink)}.rmd .rc{display:flex;align-items:center;gap:8px}
+.rmd input{min-height:44px;padding:0 12px;border:0;border-radius:8px;background:var(--field);color:var(--ink);font:600 16px Sora,sans-serif;color-scheme:dark}[data-theme="light"] .rmd input{color-scheme:light}
+.rmd button{white-space:nowrap;min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:999px;background:none;color:var(--ink);font:600 13px Montserrat,sans-serif;cursor:pointer}[lang="ar"] .rmd button{font-family:Cairo,sans-serif;font-size:15px}.rmd button.go{background:var(--btn);color:var(--btn-ink);border-color:transparent}.rmd :disabled{opacity:.5}
+#acctPop .rmd{flex-wrap:wrap;padding:8px 0}
+.rmdn{margin:0 0 12px;color:var(--sub);font-size:14px}.gdl{display:flex;flex-wrap:wrap;gap:4px 20px;margin-top:-8px}.gdl .link{display:inline-flex;align-items:center;min-height:44px;font-size:14px;text-decoration:none}
+/* The Journal's two folders: a plus for a personal entry, then the folder's name in ink and the others quiet */
+.jfold{display:flex;align-items:center;gap:18px;max-width:720px;margin:0 0 14px}
+.jplus{display:grid;place-items:center;flex:none;width:44px;height:44px;padding:0;border:0;border-radius:var(--rc,50%);background:var(--btn);color:var(--btn-ink);cursor:pointer}
+.jfs{display:flex;gap:4px;min-width:0}.jfs button{min-height:44px;padding:0 10px;border:0;background:none;color:var(--sub);font:400 15px Montserrat,sans-serif;white-space:nowrap;cursor:pointer}.jfs [aria-pressed="true"]{color:var(--ink);font-weight:600}
+[lang="ar"] .jfs button{font-family:Cairo,sans-serif;font-size:16px}[lang="ar"] .jfs [aria-pressed="true"]{font-weight:700}
+:is(.jplus,.jfs button):focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:var(--rc,8px)}
+.wph{padding:0 18px 10px}.wph .ph{width:56px;height:56px;border-radius:var(--rc,8px)}.writing .redit:has(:focus) .wph{flex:none;padding-inline:22px}
+.rich hr,.md hr{width:40%;margin:14px auto;border:0;border-top:1px solid var(--line)}
+#jNew:not(:empty){max-width:720px;margin:0 0 22px}
+.mempty{max-width:720px;padding:36px 0 12px}.mempty h3{font:600 22px/1.35 Sora,sans-serif;margin:0 0 18px}[lang="ar"] .mempty h3{font:700 24px/1.5 Cairo,sans-serif}
+/* An organized entry: paragraphs with air between them, points close together */
+.mnote p{margin:14px 0 0}.mnote ul{margin:10px 0 0}.mnote p+ul{margin-top:6px}.mnote section{margin:0;padding:0;border:0}.mnote section+section{margin-top:26px}
+.mnote.mnote.mnote.mnote h4{font:600 calc(17px*var(--rs,1))/1.4 Sora,sans-serif;color:var(--ink);margin:0}.mnote.mnote.mnote.mnote[lang="ar"] h4{font:700 calc(18px*var(--rs,1))/1.55 Cairo,sans-serif}.mnote.mnote.mnote h4+p{margin-top:6px}
+.mread{margin-top:6px}.mread .vraw{margin-top:26px}.mfoot{justify-content:flex-end}
+
+/* The Journal as cards (Kamel, 29 Dec 2026): each entry in its own, at most this high, the words fading where they go on */
+.jcs{display:grid;gap:14px;margin-top:4px}
+.jc{position:relative;border:1px solid var(--line);border-radius:var(--rc,14px);padding:12px 20px 20px;background:radial-gradient(120% 200px at 0 0,rgba(46,168,245,.13),transparent 70%),var(--panel);cursor:pointer;transition:border-color .25s,transform .25s cubic-bezier(.22,1,.36,1)}[dir="rtl"] .jc{background:radial-gradient(120% 200px at 100% 0,rgba(46,168,245,.13),transparent 70%),var(--panel)}
+.jc.my{background:radial-gradient(120% 200px at 0 0,rgba(164,127,255,.16),transparent 70%),var(--panel)}[dir="rtl"] .jc.my{background:radial-gradient(120% 200px at 100% 0,rgba(164,127,255,.16),transparent 70%),var(--panel)}
+@media (hover:hover){.jc:hover{border-color:color-mix(in srgb,var(--accent) 40%,var(--line))}}.jc:has(.jo:active){transform:scale(.985)}
+.jo{position:absolute;inset:0;z-index:1;width:100%;border:0;border-radius:inherit;background:none;cursor:pointer}.jo:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.jh{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px}.jw{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;font:600 13px/1.5 Montserrat,sans-serif;color:var(--accent)}.jw small{font:400 13px/1.5 Montserrat,sans-serif;color:var(--sub)}.jw i{font-style:normal;color:#C3A9FF}[data-theme="light"] .jw i{color:#6A3FD6}[lang="ar"] .jw{font:700 15px/1.6 Cairo,sans-serif}[lang="ar"] .jw small{font:400 14px/1.6 Cairo,sans-serif}
+.jc .cmore{z-index:2}.jc .cmore[open]{z-index:6}.jc:has(.cmore[open]){z-index:5}.jc .cmore .popm{top:calc(100% + 2px);bottom:auto;inset-inline-end:8px}.jc .jv{position:relative;z-index:2}.jc .jv:empty{display:none}
+.jb{max-height:210px;overflow:hidden}.jb.cut{-webkit-mask:linear-gradient(#000 45%,transparent);mask:linear-gradient(#000 45%,transparent)}
+.jb h3{font:600 calc(20px*var(--rs,1))/1.35 Sora,sans-serif;margin:2px 0 8px;overflow-wrap:anywhere}.jb h3[dir="rtl"]{font:700 calc(21px*var(--rs,1))/1.5 Cairo,sans-serif}
+.jb .vnote,.jb .rtext{font-size:calc(16px*var(--rs,1));line-height:1.6;color:var(--sub)}.jb .vnote[lang="ar"],.jb .rtext[dir="rtl"]{font-family:Cairo,sans-serif;font-weight:400;font-size:calc(17px*var(--rs,1));line-height:1.75}.jb .vnote p{margin:8px 0 0}.jb .vnote p:first-child{margin-top:0}.jb .jkey{color:var(--ink)}.jb .mnote section+section{margin-top:16px}.jb .mnote.mnote.mnote.mnote h4{font-size:calc(16px*var(--rs,1))}
+.jc .jph{margin-top:14px}
+/* a card that becomes the page: cards.js moves these */
+.jdim{position:fixed;inset:0;z-index:90;background:var(--bg);opacity:0;pointer-events:none}dialog.reader{overscroll-behavior:contain}dialog.reader.zoom::backdrop{background:transparent}dialog.reader.zoom[open]{animation:none}dialog.reader.moving{will-change:clip-path}dialog.reader.moving .rbody{will-change:transform,opacity;pointer-events:none}
+.jghost{position:fixed;z-index:5;margin:0;transform-origin:0 0;pointer-events:none;transition:none;will-change:transform,opacity}[data-theme="light"] .jghost{background-color:transparent}
+.wkind{display:flex;align-items:center;gap:4px;width:max-content;min-height:44px;margin:6px 0 -6px;padding:0 18px;border:0;background:none;color:var(--sub);font:600 13px Montserrat,sans-serif;cursor:pointer}[lang="ar"] .wkind{font:700 15px Cairo,sans-serif}.wkind .chev{width:16px;height:16px;margin:0}.wkind:focus-visible{outline:2px solid var(--accent);outline-offset:-4px}.writing .redit:has(:focus) .wkind{align-self:flex-start;flex:none;margin-bottom:-44px;padding-inline:22px}
+.popm [data-copy]>span{position:static;margin:0;padding:0;border-radius:0;background:none;color:inherit;font:inherit}
+.exq{margin:0 0 8px;font:600 15px/1.4 Montserrat,sans-serif}[lang="ar"] .exq{font:700 16px/1.5 Cairo,sans-serif}.exw{margin-bottom:16px}
+.ask select{width:100%;min-height:48px;margin:0 0 14px;padding:0 14px;border:1px solid var(--line);border-radius:var(--ri,8px);background:var(--field);color:var(--ink);font:400 16px Outfit,Cairo,sans-serif}.ask select option{background:var(--bg);color:var(--ink)}
+@media (prefers-reduced-motion:reduce){.jc{transition:none}.jc:has(.jo:active){transform:none}}
