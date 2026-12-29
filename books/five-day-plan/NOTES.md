@@ -215,3 +215,14 @@ He sent iPhone's Add to Home Screen sheet (a plain "F", a long name) and said "L
 - 13:58 (26 Dec): a wave of my voice while recording (`vWave`): the real level from the microphone, dots in silence or when the phone turned the microphone off. It only listens beside the recorder.
 - 27 Dec, 10:02 screenshot: the bottom bar and the background stood 297pt too high in the Home Screen app. Measured on the screenshot: the fixed layer is moved up whole, not made smaller, by about the keyboard's height. That is iOS 26 leaving `visualViewport.offsetTop` above 0 after the keyboard closes (Apple forum 800154, WebKit 297779). `vvSeat` nudges the page, and takes back what stays (`html.vvoff`). Can't be reproduced here: the test fakes the offset.
 - 27 Dec, 10:04: the copy icon asks: My Study Notes, My reflections, My own words, or all (`copyAsk`). With only my own words it copies at once.
+
+## Personal journal (28 Dec 2026)
+
+Kamel: "a plus button before everything that will allow me to add a personal journal note", two kinds of journal in different folders, "and I can switch between both, or have one view that has everything". When finished: not Study Notes, but "organizing everything I have said in points and paragraphs with title in case needed".
+
+- **Where:** Journal tab, `src/mine.js`. The row on top is the plus, then All · Bible · Personal (`#jFold`). It opens on Bible until I choose; the last choice is remembered on the device. The writing box is in `#jNew`: the same editor, recording, full page and floating box as a reflection.
+- **Data:** `state.mine = { "<ms it was begun>": { d, note, sn?, t } }`. A removed entry stays with an empty note and its `t`, so no device brings it back. Entries merge one by one by `t`. Pages send `v: 4`; `keepMore` protects entries from older pages. The key works like a day's key everywhere (`isMine(k)`, `dateOf`, `noteOf`, `recSet`, `vnOf`).
+- **Organized note:** saved like a reflection's, `{ kind: "mine", lang, title, parts: [{ h, items: [{ k: "p"|"b", s }] }], checked, tr }`, made by `tidy()` in `api/_voice.js` (`make` with `mine: true`). Everything said stays, only in order; nothing is added. Headings only for several subjects, no title for a sentence or two.
+- **Kept apart:** personal entries never go into Study Notes, topics or other reflections' sources. "Start over" keeps them (page and server). Export follows the folder.
+- **Ours, not Kamel's words** (told to Kamel, may change): the row's design, Bible as the first view, organizing by itself after a recording but asking after typing, "My own words" closed at the foot.
+- Test: `tests/five-day-plan-mine.e2e.mjs`.

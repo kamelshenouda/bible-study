@@ -69,7 +69,7 @@ export function makeSyncHandler({ prefix, clean, keep, extra, maxBytes = 20000 }
       let body; try { body = await readBody(req, maxBytes); } catch (e) { return send(e.status || 400, { error: "bad body" }); }
       let ok = clean(body);
       if (!ok) return send(400, { error: "invalid plan" });
-      if (keep && body.v !== 2) { let old = null; try { old = clean(JSON.parse(await redis(["GET", key], fetchImpl))); } catch (e) { if (e.status) throw e; } ok = keep(old, body, ok); }
+      if (keep) { let old = null; try { old = clean(JSON.parse(await redis(["GET", key], fetchImpl))); } catch (e) { if (e.status) throw e; } ok = keep(old, body, ok); }
       await redis(["SET", key, JSON.stringify(ok)], fetchImpl);
       return send(200, { state: ok });
     } catch (e) {

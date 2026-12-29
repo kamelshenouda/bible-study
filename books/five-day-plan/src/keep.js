@@ -34,6 +34,7 @@
       const left = navigator.locks ? await navigator.locks.request(RDB, { ifAvailable: true }, l => l ? recLeft() : []) : await recLeft();
       const back = left.filter(k => !vRec && !vJobs.has(k.i)); if (!back.length) return; rHold();
       for (const k of back) vJobs.set(k.i, { kept: k, why: "back", idle: true });
+      if (isMine(back[0].i)) return mineOpen(back[0].i, true);
       const d = dayOf(back[0].i); selDay = d === Math.min(pos().idx, DAYS - 1) ? null : d; stripMove = "center"; render();
     } catch (e) {} // no storage here
   }
