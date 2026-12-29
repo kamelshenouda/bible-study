@@ -238,7 +238,7 @@
     if (!token) return;
     syncMsg = "syncBusy"; renderSync();
     try {
-      const { state: cloud, looks } = await api("GET"), relook = looksAllowed(looks);
+      const { state: cloud, looks, drive } = await api("GET"), relook = looksAllowed(looks);
       const merged = F.mergeState(cloud, state);
       const changed = JSON.stringify(merged) !== JSON.stringify(state);
       if (changed && [merged.start, merged.lag, merged.nt, merged.ot].join() !== [state.start, state.lag, state.nt, state.ot].join()) bkSel = null;
@@ -246,7 +246,7 @@
       if (JSON.stringify(merged) !== JSON.stringify(F.cleanState(cloud))) push();
       syncMsg = "syncIn";
       setTimeout(afterSignIn); loadNotes(allRefs()).finally(() => { trReady = true; vResume(); trSoon(); });
-      changed || relook ? scheduleRender() : renderSync();
+      changed || relook ? scheduleRender() : renderSync(); gdAllow(drive);
     } catch (e) { if (syncMsg !== "syncAgain") syncMsg = "syncErr"; renderSync(); }
   }
   // Staying signed in on this device: api/five-day-plan-session.js swaps Google's one-hour token for a session kept in a
@@ -308,7 +308,7 @@
   function renderSync() {
     const m = t()[syncMsg];
     $("sync").textContent = typeof m === "function" ? m(who || "Google") : m;
-    $("signout").hidden = !token; renderAcct(); rmDraw(); rmCheck();
+    $("signout").hidden = !token; renderAcct(); rmDraw(); rmCheck(); gdDraw();
     if (look()) { lookMe(); lifeFill(); } // "Saved in your account" or "on this device"
     const box = $("signin");
     box.hidden = !GOOGLE_CLIENT_ID || !!token;
@@ -347,6 +347,7 @@
     store.set(KEY, state);
     clearTimeout(pushTimer);
     if (soon) pushTimer = setTimeout(() => push(), 900); else push();
+    gdSoon();
   }
   // Tick one Testament's reading; both ticked makes the day read.
   const chsOf = (i, l) => F.dayCh(i, l, state), chRead = (i, l) => F.readCh(state.days[i], l, chsOf(i, l)), CHS = { o: F.OT_CH, n: F.NT_CH };
@@ -1320,6 +1321,7 @@
   function closePhoto() { const lb = $("lbox"); if (!lb || lb.hidden) return; lb.hidden = true; lb.innerHTML = ""; if (lbFrom && lbFrom.isConnected) lbFrom.focus(); }
   document.addEventListener("keydown", e => { if (e.key === "Escape") closePhoto(); });
 /*@homeapp*/
+/*@drive*/
   let armed = null;
   $("reset").onclick = () => { // two taps, no browser dialog
     const b = $("reset");
@@ -1349,7 +1351,7 @@
     const was = token; rmOff().finally(() => { if (was === "session") session("DELETE", "session").catch(() => {}); }); // the reminder first: it needs the sign-in
     if (window.caches) caches.delete("five-day-plan-photos").catch(() => {}); forgetMe(); token = null; who = whoName = whoFull = whoPic = ""; syncMsg = "syncOut";
     try { google.accounts.id.disableAutoSelect(); } catch (e) {}
-    looksAllowed(false); if ($("lkSheet").open) $("lkSheet").close();
+    gdSet(null); gdAllow(false); looksAllowed(false); if ($("lkSheet").open) $("lkSheet").close();
     renderSync(); render();
   };
   $("lang").onclick = () => { lang = lang === "en" ? "ar" : "en"; store.set("five-day-plan-lang", lang); trPick.clear(); $("snap").hidden = true; render(); };

@@ -8,6 +8,13 @@
     "api/five-day-plan-remind.js": {
       "experimentalTriggers": [{ "type": "schedule/v1beta" }]
     },
+    "api/five-day-plan-drive-daily.js": {
+      "experimentalTriggers": [{ "type": "schedule/v1beta" }],
+      "includeFiles": "shared/bible/ar_svd.json"
+    },
+    "api/five-day-plan-drive.js": {
+      "includeFiles": "shared/bible/ar_svd.json"
+    },
     "api/five-day-plan-voice.js": {
       "includeFiles": "shared/bible/ar_svd.json"
     },
@@ -19,6 +26,10 @@
     "five-day-plan-remind": {
       "schedule": "*/15 * * * *",
       "function": "api/five-day-plan-remind"
+    },
+    "five-day-plan-drive-daily": {
+      "schedule": "0 1 * * *",
+      "function": "api/five-day-plan-drive-daily"
     }
   },
   "redirects": [

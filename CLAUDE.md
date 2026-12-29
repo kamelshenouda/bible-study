@@ -69,10 +69,12 @@ NODE_PATH=$(npm root -g) node tests/five-day-plan-photo.e2e.mjs             # sa
 NODE_PATH=$(npm root -g) node tests/five-day-plan-cards.e2e.mjs - phone     # same build: the Journal as cards; also run with: phone-ar, desktop, look1-ar
 NODE_PATH=$(npm root -g) node tests/five-day-plan-looks.e2e.mjs             # same build: the three looks
 NODE_PATH=$(npm root -g) node tests/five-day-plan-app.e2e.mjs               # same build: the Home Screen app, offline and the reminder
+NODE_PATH=$(npm root -g) node tests/five-day-plan-drive.e2e.mjs             # same build: the Google Drive backup
 ```
 
 - Pages can read public build-time settings: `"%ENV:PUBLIC_NAME%"` in a page becomes that env var as a JSON string. Only `PUBLIC_*` names, never secrets.
 - Making notes from a reflection (/five-day-plan/) is open to everyone who signs in, with limits (`api/five-day-plan-voice.js`). `REFLECTION_EMAILS` in Vercel lists Kamel's own Google emails: no limits, and Study Notes in "man of God" wording.
+- The Google Drive backup (/five-day-plan/, Kamel's accounts) needs `GOOGLE_CLIENT_SECRET` in Vercel; without it the row in the menu is hidden.
 - /reading-plan/ was retired; it redirects to /five-day-plan/ (vercel.json).
 - The Five-Day plan's sync (/five-day-plan/) needs Vercel env vars `PUBLIC_GOOGLE_CLIENT_ID` and Upstash Redis (`KV_REST_API_URL`, `KV_REST_API_TOKEN`); without them the page works on each device only. See `books/five-day-plan/NOTES.md`. `ANTHROPIC_API_KEY` (optional, paid) lets Claude read photos of Arabic handwriting.
 
