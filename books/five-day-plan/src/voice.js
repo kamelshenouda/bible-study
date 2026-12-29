@@ -43,7 +43,7 @@
   const vnOf = i => { const id = snOf(i); if (!id) return null; if (!vnCache.has(id)) { const n = vnClean(store.get(vnKey(id))); if (n) vnCache.set(id, n); } return vnCache.get(id) || null; };
   // What is on the screen follows the page's language: English page, English reflection; Arabic page, Arabic reflection.
   // trPick holds what they chose for one reflection with the globe (true: the other language), until the page's language changes.
-  const trPick = new Map(), asWritten = k => isMine(k) && phOf(k).length && !vnOf(k), /* a photographed page is shown as it was written, until I tap the globe */ trOn = k => trPick.has(k) ? trPick.get(k) : !asWritten(k) && trLang(k) !== lang, nOf = k => { const n = vnOf(k); return n && n.tr && trOn(k) ? n.tr : n; };
+  const trPick = new Map(), asWritten = k => isMine(k) && phOf(k).length, /* a photographed page is shown as it was written, until I tap the globe */ trOn = k => trPick.has(k) ? trPick.get(k) : !asWritten(k) && trLang(k) !== lang, nOf = k => { const n = vnOf(k); return n && n.tr && trOn(k) ? n.tr : n; };
   const vnKeep = (id, n) => { vnCache.set(id, vnClean(n)); store.set(vnKey(id), n); };
   const vnDrop = id => { vnCache.delete(id); try { localStorage.removeItem(vnKey(id)); } catch (e) {} };
   const rawOf = i => F.mdPlain(noteOf(i)).trim();
