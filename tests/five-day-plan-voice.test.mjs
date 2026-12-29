@@ -260,3 +260,18 @@ test("a photo of a page: every line in order, the second look's corrections, wor
   assert.equal((await w.run(w.h, "POST", "guest", { photo: "https://example.com/a.jpg" })).status, 400);
   const none = world(() => ({ lines: [], unsure: [] })); assert.equal((await none.run(none.h, "POST", "guest", { photo })).body.text, ""); assert.equal(none.asked.length, 1);
 });
+
+test("Claude reads only Arabic handwriting, and the free reading stands when it can't", async () => {
+  const photo = "data:image/jpeg;base64,/9j/4AAQ", free = lines => b => b.messages[0].content.startsWith("You copy") ? { lines, unsure: [], hand: !lines[0].startsWith("Printed") } : [];
+  const go = async (lines, answer, key = "k") => { const w = world(free(lines)), sent = [];
+    const f = async (url, o) => { if (!String(url).includes("api.anthropic.com")) return w.f(url, o); sent.push(JSON.parse(o.body)); return new Response(JSON.stringify(answer), { status: answer.type === "error" ? 400 : 200, headers: { "content-type": "application/json" } }); };
+    const r = await w.run(makeHandler(f, { ANTHROPIC_API_KEY: key }), "POST", "guest", { photo }); assert.equal(r.status, 200); return { ...r.body, sent, free: w.asked.length }; };
+  const say = (o, stop_reason = "end_turn") => ({ type: "message", role: "assistant", model: "m", stop_reason, usage: {}, content: [{ type: "thinking", thinking: "", signature: "x" }, { type: "text", text: JSON.stringify(o) }] });
+  let r = await go(["إناء مكسور"], say({ lines: ["**إناء فخاري**", "", "ربنا بيشكّل"], unsure: [{ word: "بيشكّل", maybe: "بيشيل" }] }));
+  assert.deepEqual([r.text, r.unsure.length, r.sent.length, r.free], ["**إناء فخاري**\n\nربنا بيشكّل", 1, 1, 1]);
+  assert.deepEqual(r.sent[0].messages[0].content[0].source, { type: "base64", media_type: "image/jpeg", data: "/9j/4AAQ" });
+  r = await go(["My own words"], say({})); assert.deepEqual([r.text, r.sent.length], ["My own words", 0], "English handwriting stays free");
+  r = await go(["Printed كلام"], say({})); assert.equal(r.sent.length, 0, "printed Arabic stays free");
+  r = await go(["إناء"], say({}), ""); assert.deepEqual([r.text, r.sent.length], ["إناء", 0], "no key");
+  for (const bad of [say({ lines: ["x"], unsure: [] }, "max_tokens"), say({ lines: [], unsure: [] }), { type: "error", error: { type: "invalid_request_error", message: "credit" } }]) { r = await go(["إناء"], bad); assert.deepEqual([r.text, r.free], ["إناء", 2]); }
+});

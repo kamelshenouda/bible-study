@@ -132,7 +132,7 @@ export function makeHandler(fetchImpl = fetch, env = process.env, rand = () => r
       if (typeof photo === "string") {
         if (photo.length > MAX_AUDIO) return send(413, { error: "too big" });
         if (!/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/]+={0,2}$/.test(photo)) return send(400, { error: "bad photo" });
-        await spend("photo"); return send(200, await readPhoto(photo, token, fetchImpl));
+        await spend("photo"); return send(200, await readPhoto(photo, token, fetchImpl, undefined, env.ANTHROPIC_API_KEY));
       }
       if (typeof transcript === "string" && transcript.trim() && transcript.length <= MAX_TEXT) {
         await spend("shape");
