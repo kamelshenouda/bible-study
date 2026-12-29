@@ -60,7 +60,9 @@ export function makeHandler(fetchImpl = fetch, env = process.env) {
       if (!token) return send(503, { error: "AI Gateway sign-in is not available" });
       let body; try { body = await readBody(req, MAX_AUDIO + 1000); } catch (e) { return send(e.status || 400, { error: "bad body" }); }
       const { audio, transcript, photo } = body || {};
-      if (typeof photo === "string") { const t0 = Date.now(), r = await readPhoto(photo, token, fetchImpl, undefined, process.env.ANTHROPIC_API_KEY); return send(200, { ...r, ms: Date.now() - t0 }); }
+      // {photo, bad: true}: the first answer is played as cut off, to see the second way of reading on the real reader.
+      let bad = body && body.bad === true; const see = (...a) => bad ? (bad = false, Promise.resolve(new Response(JSON.stringify({ choices: [{ finish_reason: "length", message: { content: "{" } }] })))) : fetchImpl(...a);
+      if (typeof photo === "string") { const t0 = Date.now(), r = await readPhoto(photo, token, see, undefined, process.env.ANTHROPIC_API_KEY); return send(200, { ...r, ms: Date.now() - t0 }); }
       if (typeof audio === "string") {
         if (audio.length > MAX_AUDIO) return send(413, { error: "too long" });
         if (!audio || !/^[A-Za-z0-9+/]+={0,2}$/.test(audio)) return send(400, { error: "bad audio" });
