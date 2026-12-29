@@ -189,6 +189,17 @@ try {
     await p.reload(); await p.waitForSelector("#today h2"); expect(await p.evaluate(() => document.documentElement.dataset.write) === String(way), "remembered"); await p.context().close();
   }
   step("writing on a phone: the full page and the floating box");
+  // The plus in the Journal when the iPhone doesn't bring its keyboard (Kamel, 30 Dec 2026): the page is never left held still.
+  for (const way of [1, 2]) {
+    db.set("five-day-plan:owner", plan); const p = await open("owner", devices["iPhone 13"]); await p.waitForSelector("#lkBtn"); await p.waitForSelector("#today h2"); await pick(p, 3); await p.evaluate(w => localStorage.setItem("five-day-plan-write", w), String(way)); await p.reload(); await p.waitForSelector("#today h2"); const size = p.viewportSize();
+    await p.click("#tabbar [data-v=journal]"); const on = () => p.evaluate(() => document.documentElement.classList.contains("writing")), here = () => p.evaluate(() => document.activeElement.id === "mineNote");
+    const free = () => p.evaluate(() => { const e = new Event("touchmove", { bubbles: true, cancelable: true }); e.touches = [0]; document.getElementById("journal").dispatchEvent(e); return !e.defaultPrevented && getComputedStyle(document.documentElement).overflowY !== "hidden" && getComputedStyle(document.body).visibility === "visible"; });
+    await p.click(".jplus"); expect(await on() && await here() && !(await free()), "the plus opens the writing at once"); await p.waitForTimeout(1200); expect(!(await on()) && await here() && await free() && await p.isVisible("#tabbar"), "no keyboard: the page is let go");
+    await p.evaluate(() => { window.fc = 0; document.addEventListener("focusin", e => { if (e.target.id === "mineNote") window.fc++; }); }); await p.click(".jplus"); expect(await p.evaluate(() => window.fc) === 1 && await on(), "the plus again asks for the keyboard again");
+    await p.waitForTimeout(1200); await p.setViewportSize({ width: size.width, height: 370 }); await p.waitForTimeout(200); expect(await on() && await here(), "a keyboard that comes later brings the writing back"); await p.waitForTimeout(1200); expect(await on(), "and it stays while the keyboard is up");
+    await p.evaluate(() => { document.getElementById("jNew").innerHTML = ""; }); expect(await free(), "a box that is gone holds nothing"); await p.context().close();
+  }
+  step("the plus without a keyboard: the page is never left locked");
   // By book: the week's days as rings or squares. The day fills with each chapter read, then becomes a tick.
   for (const lang of ["en", "ar"]) {
     db.set("five-day-plan:owner", plan); const p = await open("owner", devices["iPhone 13"]); await p.waitForSelector("#lkBtn"); await p.waitForSelector("#today h2"); await pick(p, 3);
