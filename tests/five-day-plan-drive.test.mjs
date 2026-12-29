@@ -36,7 +36,8 @@ test("every kind of edit comes back, and what the file doesn't show stays", () =
   g = apply(it, t.slice(0, t.indexOf("## My reflections"))); assert.equal(g.n, null); assert.equal(g.note, it.note); assert.equal(apply(it, ""), null); assert.equal(apply(it, "# Title only"), null);
   g = apply(it, "Just new words, no headings at all"); assert.equal(g.note, "Just new words, no headings at all");
   g = ed("(Genesis 1:3)\n    -", "(Genesis 99:3)\n    -"); assert.equal(g.n.verses[0], null); assert.ok(g.n.saw[0].endsWith("(Genesis 99:3)"));
-  const m = mine(); g = apply(m, render(m).replace("- Work", "- Work and rest").replace("### Thanks", "### Thank You, Lord")); assert.equal(g.n.parts[0].items[1].s, "Work and rest"); assert.equal(g.n.parts[1].h, "Thank You, Lord"); assert.equal(g.n.kind, "mine");
+  const m = mine(); g = apply(m, render(m).replace("- Work", "- Work and rest").replace("### Thanks", "### Thank You, Lord")); assert.equal(g.n.parts[0].items[1].s, "Work and rest"); assert.equal(g.n.parts[1].h, "Thank You, Lord"); assert.equal(g.n.kind, "mine"); assert.equal(g.n.eg, true); assert.equal(g.n.tr, null);
+  const a = ar(); a.study.live[0].from = [1]; g = apply(base(a), render(base(a)).replace("ربنا بيتكلم.", "ربنا اتكلم.")); assert.deepEqual([g.n.eg, g.n.study.eg, g.n.study.lv], [true, true, 1], "the page leaves edited words alone");
 });
 
 // ---- a small Google Drive and Redis ----
@@ -97,6 +98,11 @@ test("nothing is ever lost: emptied, deleted, removed in the app, too long, or n
   const p = w.plan(); delete p.days[0].more; p.days[0].t = w.now; w.plan(p); await w.sync(); const f = w.at(x => /a second one/.test(x.name))[0]; assert.match(w.where(f), /Removed from the app/); assert.equal(f.appProperties.k, undefined);
   w.db.delete("five-day-plan:kamel"); const n = w.files.size; await w.sync(); assert.equal(w.files.size, n); assert.ok(/Bible journal/.test(w.where(w.k("r:0"))));
   w.plan(plan()); w.db.delete("five-day-plan-note:kamel:" + S1); const was = w.k("r:0").data; await w.sync(); assert.equal(w.k("r:0").data, was, "notes that can't be read never empty the file");
+});
+test("a personal entry: its own folder, edits both ways, and aside when removed", async () => {
+  const w = await on(), id = "1798502400000", p = w.plan(); p.mine = { [id]: { d: "2026-12-29", note: "A long day.\nGrateful.", sn: "c".repeat(24), t: 9 } }; w.plan(p); w.note("c".repeat(24), mine().n); await w.sync(); const f = w.k("m:" + id); assert.equal(w.where(f), "/Five-Day Bible Plan/Personal journal/2026-12-29 - A long day.md");
+  w.edit("m:" + id, t => docs(t.replace("- Family", "- My family").replace("Grateful.", "Very grateful.")), w.now + 1); assert.equal((await w.sync()).changed, 1); const e = w.plan().mine[id]; assert.match(e.note, /Very grateful/); assert.equal(e.d, "2026-12-29"); assert.equal(w.note(e.sn).parts[0].items[2].s, "My family"); assert.equal(w.plan().days[0].note, "my words");
+  const q = w.plan(); q.mine[id] = { d: e.d, note: "", t: e.t + 1 }; w.plan(q); await w.sync(); assert.match(w.where(f), /Removed from the app/); assert.equal((await w.sync()).changed, 0);
 });
 test("a run that breaks halfway goes on next time without doubles; a dead key asks to connect again", async () => {
   const w = await on(); w.breakAt = 5; assert.equal((await w.sync()).err, "later"); w.breakAt = 0; assert.equal((await w.sync()).err, ""); const ks = w.at(() => true).map(f => f.appProperties.k); assert.equal(new Set(ks).size, ks.length); assert.equal(w.at(f => /\.md$/.test(f.name)).length, 3);

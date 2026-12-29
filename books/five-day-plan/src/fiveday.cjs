@@ -75,6 +75,7 @@
     speech: ["My words", "لساني وكلامي"], heart: ["The heart", "القلب"], suffering: ["Suffering", "الألم"], faithfulness: ["Faithfulness", "الأمانة"], leadership: ["Leadership", "القيادة"],
     marriage: ["Marriage", "الجواز"], family: ["Family", "العيلة"], friendship: ["Friendship", "الصحبة"], others: ["Loving others", "محبة الناس"], church: ["The church", "الكنيسة"],
     witness: ["Telling others", "الشهادة للناس"], freedom: ["Freedom", "الحرية"], healing: ["Healing", "الشفا"], blessing: ["Blessing", "البركة"], beginnings: ["New beginnings", "بداية جديدة"] };
+  const MINE_KEY = /^[1-9]\d{12}$/, isMine = k => k >= 1e12; // a personal entry's key, told apart from a reading day (0 to 259)
   const TAG_MAX = 8, cleanTags = l => Array.isArray(l) ? [...new Set(l.filter(x => typeof x === "string" && (Object.hasOwn(TOPICS, x) || /^~\S.{0,29}$/u.test(x))))].slice(0, TAG_MAX) : null;
   function cleanState(s) {
     if (!s || typeof s !== "object") return null;
@@ -106,10 +107,19 @@
       const hasMore = Object.keys(more).length > 0;
       if (done || note || t || o || n || ph.length || sn || hasMore || hasCh) days[i] = { done, note, t, ...(o ? { o } : {}), ...(n ? { n } : {}), ...(hasCh ? { c } : {}), ...(ph.length ? { ph } : {}), ...(sn ? { sn } : {}), ...(hasMore ? { more } : {}) };
     }
+    // mine: the personal journal, { "<moment it was begun, in ms>": { d: its date, note, sn, t } }. It belongs to no reading day. A removed
+    // entry stays, empty, with its time stamp, so another device can't bring it back.
+    const mine = {};
+    if (s.mine && typeof s.mine === "object") for (const k of Object.keys(s.mine)) {
+      const v = s.mine[k]; if (!MINE_KEY.test(k) || !v || typeof v !== "object") continue;
+      const note = typeof v.note === "string" ? v.note.slice(0, NOTE_MAX) : "", sn = typeof v.sn === "string" && /^[a-f0-9]{24}$/.test(v.sn) ? v.sn : "", t = Number.isFinite(v.t) && v.t >= 0 ? v.t : 0;
+      if (note || sn || t) mine[k] = { d: fromIso(v.d) ? v.d : iso(new Date(+k)), note, ...(sn ? { sn } : {}), t };
+    }
     const on = s.on === true || (s.on === undefined && Object.keys(days).length > 0);
     return { start: s.start, nt: s.nt, ot: OT_OPTS.includes(s.ot) ? s.ot : 1, on, lag: int(s.lag, 5000), mode: MODES.includes(s.mode) ? s.mode : "", ack: int(s.ack, DAYS),
       st: Number.isFinite(s.st) && s.st >= 0 ? s.st : 0, days,
       // by: birth year, or 0 once it was cleared (for "how many times until 80 or 90"); to: 80 (default) or 90.
+      ...(Object.keys(mine).length ? { mine } : {}),
       ...(Number.isInteger(s.by) && (s.by === 0 || (s.by >= 1900 && s.by <= 2100)) ? { by: s.by } : {}), ...(s.to === 90 ? { to: 90 } : {}) };
   }
   // Two copies of one person's plan: newer settings win, but a plan that was begun is never replaced by one that wasn't
@@ -120,13 +130,17 @@
     if (!a || !b) return a || b;
     const late = b.st > a.st ? b : a, first = late === a ? b : a, s = !late.on && first.on ? first : late, days = { ...a.days };
     for (const k of Object.keys(b.days)) if (!days[k] || b.days[k].t > days[k].t) days[k] = b.days[k];
-    return cleanState({ start: s.start, nt: s.nt, ot: s.ot, on: s.on, lag: s.lag, mode: s.mode, ack: s.ack, st: s.st, by: late.by !== undefined ? late.by : first.by, to: s.to, days });
+    const mine = { ...a.mine };
+    for (const k of Object.keys(b.mine || {})) if (!mine[k] || b.mine[k].t > mine[k].t) mine[k] = b.mine[k];
+    return cleanState({ start: s.start, nt: s.nt, ot: s.ot, on: s.on, lag: s.lag, mode: s.mode, ack: s.ack, st: s.st, by: late.by !== undefined ? late.by : first.by, to: s.to, days, mine });
   }
 
   // A page opened before days could hold several reflections doesn't know `more` and would send the days back without it.
   // Such a page doesn't mark what it sends with v: 2, so the server puts back what it already has.
   function keepMore(old, sent, next) {
-    const v = sent && sent.v; if (!old || v === 3) return next;
+    const v = sent && sent.v; if (!old || v === 4) return next;
+    if (old.mine) next.mine = old.mine; // a page from before the personal journal doesn't know it
+    if (v === 3) return next;
     // Chapters ticked one by one: put back unless that page changed the day's ticks itself.
     for (const k of Object.keys(old.days)) { const c = old.days[k].c, d = next.days[k]; if (c && !d) next.days[k] = old.days[k]; else if (c && !d.done && !d.o && !d.n) d.c = c; }
     if (v === 2) return next;
@@ -185,10 +199,13 @@
     const age = year - by, past = age >= to, years = past ? 10 : to - age;
     return { age, past, years, ot: years * ot, nt: years * nt };
   }
-  // Words that only formal Arabic has: a note that shows one is put into simple Egyptian.
-  const FORMAL = /(^|[^\u0600-\u06ff])[وف]?(ليس|ليست|لست|الذي|التي|الذين|هذا|هذه|ذلك|تلك|عندما|حينما|لكي|لأجل|سوف|يجب|كيف|ماذا|أين|الآن|أيضا|أيضًا|أيضاً|فقط|لن|لديه|لدي|لديها|بينما|يرى|يراه|يراها|رأى|رأيت|مثله|مثلها|يستطيع|أستطيع|لأكون|ليكون|لأنني|إنني|نحو|شيئا|شيئاً|شيئًا)(?![\u0600-\u06ff\u064b-\u065f])/;
-  const formalAr = s => FORMAL.test(String(s).replace(/«[^»]*»/g, ""));
+  // Words that only formal Arabic has: a note that shows one is put into simple Egyptian. Spelling counts: "أن", "أنت" and
+  // "أنني" are formal where an Egyptian writes "إن", "إنت" and "إني". Then لـ before a verb ("لأثبت"), and "لا" before one.
+  const FORMAL = new RegExp("(^|[^\\u0600-\\u06ff])([وف]?(?:" + ["ليس|ليست|لست|الذي|التي|الذين|هذا|هذه|ذلك|تلك|هؤلاء|عندما|حينما|لكي|كي|لأجل|سوف|يجب|ينبغي|كيف|ماذا|أين|الآن|أيضا|فقط|لن|لم|لقد|هل|إذا|ثم|إلى|حيث|أمام|تجاه|لديه|لدي|لديها|لديك|بينما|نحو|شيئا|نحن|أنت|أنتم",
+    "أن|أنني|أنه|أنها|أنك|أنهم|أننا|لأنني|إنني|لأنك|إليك|إليه|إليها|إلي|إلينا|إليهم", "[أيتن]ريد|[أيتن]ريد(?:ني|ه|ها|ك|نا|هم)|أرغب|[أيتن]ستطيع|[أيتن]رى|[أيتن]راه|يراها|رأى|رأيت|أظل|يظل|تظل|يتغذى|مثله|مثلها|ليكون|لتكون|لنكون",
+    "لأ(?!ن|ول|ي(?![\\u0600-\\u06ff])|هل|خ|حد|ب|م|د|ر)[\\u0621-\\u064a]{3,}", "سأ(?!ل)[\\u0621-\\u064a]{3,}", "لا [أيتن][\\u0621-\\u064a]{3,}"].join("|") + "))(?![\\u0600-\\u06ff])", "g");
+  const formalWords = s => [...String(s).replace(/«[^»]*»/g, "").replace(/[\u064b-\u065f\u0670]/g, "").matchAll(FORMAL)].map(m => m[2]), formalAr = s => formalWords(s).length > 0;
   // The language a note is in, by its words: Arabic with many English words in it ("slow down", "model") is still Arabic.
   const langOf = s => { const n = r => (String(s).match(r) || []).length, a = n(/[\u0600-\u06ff]+/g), e = n(/[a-z]+(?:['’-][a-z]+)*/gi); return a ? (a * 2 >= e ? "ar" : "en") : e ? "en" : "ar"; };
-  return { TOPICS, TAG_MAX, cleanTags, formalAr, langOf, lifetime, mdToHtml, mdPlain, journey, streak, OT, NT, DAYS, WEEKS, NT_OPTS, OT_OPTS, NOTE_MAX, PHOTO_MAX, REFL_MAX, keepMore, OT_CH, NT_CH, dayCh, readCh, otDay, ntDay, passage, iso, fromIso, addDays, nextSunday, startOn, dateOf, position, cleanState, mergeState };
+  return { isMine, TOPICS, TAG_MAX, cleanTags, formalAr, formalWords, langOf, lifetime, mdToHtml, mdPlain, journey, streak, OT, NT, DAYS, WEEKS, NT_OPTS, OT_OPTS, NOTE_MAX, PHOTO_MAX, REFL_MAX, keepMore, OT_CH, NT_CH, dayCh, readCh, otDay, ntDay, passage, iso, fromIso, addDays, nextSunday, startOn, dateOf, position, cleanState, mergeState };
 });

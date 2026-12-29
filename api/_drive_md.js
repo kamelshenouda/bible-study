@@ -157,7 +157,8 @@ export function parse(md) {
     }
     if (!s.principle && !s.sections.length && !s.live.length && !s.question) out.study = null;
   }
-  if (parts.length) { out.parts = parts.map(q => ({ h: get(q.h), items: blocksOf(q.l).map(b => ({ k: b.p ? "p" : "b", s: get(b.s) })).filter(i => i.s) })).filter(o => o.h || o.items.length); if (!out.parts.length) out.parts = null; }
+  if (parts.length) { out.parts = parts.map(q => ({ h: get(q.h), items: blocksOf(q.l).map(b => ({ k: b.p ? "p" : "b", s: get(b.s) })).filter(i => i.s) })).map(o => o.items.length || !o.h ? o : { h: "", items: [{ k: "p", s: o.h }] }).filter(o => o.items.length); // the page shows no heading without words under it
+    if (!out.parts.length) out.parts = null; }
   return out;
 }
 
@@ -180,9 +181,9 @@ export function apply(it, md) {
       if ((was.refl || {}).passage !== r.passage) set(n, "passage", r.passage);
       const order = r.groups.flatMap(g => g.saw).concat(r.groups.flatMap(g => g.me)); if (!order.length) n.groups = null;
     }
-    if (!same(was.study, now.study)) set(n, "study", now.study ? { ...low.study, ...now.study, lang: (low.study || n).lang } : null);
+    if (!same(was.study, now.study)) set(n, "study", now.study ? { ...low.study, ...now.study, lang: (low.study || n).lang, eg: true, lv: 1 } : null);
     if (ch && !n.study) n.stopped = true; // I took the Study Notes out, or there were none: the page must not write new ones over my changes
   }
-  if (ch) { if (n.kind !== "mine" && !arr(n.saw).length && !arr(n.me).length && !n.study || n.kind === "mine" && !arr(n.parts).length) out.n = null; else { n.tr = null; out.n = n; } out.nChanged = true; }
+  if (ch) { if (n.kind !== "mine" && !arr(n.saw).length && !arr(n.me).length && !n.study || n.kind === "mine" && !arr(n.parts).length) out.n = null; else { n.tr = null; n.eg = true; if (n.study) Object.assign(n.study, { eg: true, lv: 1 }); out.n = n; } /* eg, lv: my words are final, so the page must not rework them */ out.nChanged = true; }
   return out;
 }

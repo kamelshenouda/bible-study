@@ -19,8 +19,8 @@
   const topicWord = (x, n, at) => `<button type="button" class="tw" data-${at}="${esc(x)}"${at === "jt" ? ` aria-pressed="${jt === x}"` : ""} dir="${dirOf(tagName(x))}">${esc(tagName(x))}${n ? ` <span class="num">${n}</span>` : ""}</button>`;
   // Under the Journal's title: the list, or the topics. Topics take the list's place, with the thread of the chosen one.
   function drawTopics() {
-    const all = tagCount(allRefs()), seg = $("jSeg"), x = tp(); seg.hidden = !all.length; if (!all.length) jTop = false;
-    seg.innerHTML = all.length ? [["", x.list], ["1", x.top]].map(([v, l]) => `<button type="button" data-jtop="${v}" aria-pressed="${jTop === !!v}">${esc(l)}</button>`).join("") : "";
+    const all = tagCount(allRefs()), seg = $("jSeg"), x = tp(); seg.hidden = !all.length || jFold !== "bible"; if (seg.hidden) jTop = false; // topics join Bible reflections
+    seg.innerHTML = !seg.hidden ? [["", x.list], ["1", x.top]].map(([v, l]) => `<button type="button" data-jtop="${v}" aria-pressed="${jTop === !!v}">${esc(l)}</button>`).join("") : "";
     if (!jTop) return;
     $("jFind").hidden = true; if (look()) $("jSz").innerHTML = "";
     if (!all.some(([k]) => k === jt)) jt = all[0][0];
@@ -64,7 +64,7 @@
       if (await vnSave(k, { ...n, tags: F.cleanTags(tags) || [], mine: false }, gen)) { trShow(k); if (view === "journal" && !$("reader").open) renderJournal(); }
     } catch (e) { return e.say || "eNet"; }
   }
-  const openTopic = x => { const r = $("reader"); if (r.open) r.close(); tagEdit = null; jTop = true; jt = x; go("journal"); window.scrollTo(0, 0); };
+  const openTopic = x => { const r = $("reader"); if (r.open) r.close(); tagEdit = null; foldSet("bible"); jTop = true; jt = x; go("journal"); window.scrollTo(0, 0); };
   document.addEventListener("click", e => {
     const b = e.target.closest("[data-jtop],[data-jt],[data-jt2],[data-th],[data-tg],[data-tge],[data-tgx],[data-tga]"); if (!b) return; const d = b.dataset, box = b.closest(".tags"), k = box ? +box.dataset.k : +d.tge;
     const back = s => { const n = (box && box.closest("#reader") || document).querySelector(`.tags[data-k="${k}"] ${s}`); if (n) n.focus({ preventScroll: true }); };

@@ -242,3 +242,11 @@ test("chapters ticked one by one: kept, merged, counted, and a full reading when
   const old = S({ 0: { t: 5, c: { o: [0] } } }), sent = () => S({ 0: { t: 7, note: "new" } });
   assert.deepEqual(F.keepMore(old, { v: 2 }, sent()).days[0].c, { o: [0] }); assert.equal(F.keepMore(old, { v: 3 }, sent()).days[0].c, undefined); assert.equal(F.keepMore(old, { v: 2 }, S({ 0: { t: 7, o: true } })).days[0].c, undefined);
 });
+
+test("personal journal: cleaned, merged entry by entry, and safe from pages that don't know it", () => {
+  const A = 1798500000000, B = A + 1, S = mine => F.cleanState({ start: "2026-12-27", nt: 1, days: {}, mine });
+  assert.equal(S({}).mine, undefined); assert.equal(F.isMine(A), true); assert.equal(F.isMine(259.5), false);
+  const s = S({ [A]: { d: "2026-12-29", note: "hi", t: 5, sn: "x", other: 1 }, 12: { note: "a day's" }, [B]: "x" }); assert.deepEqual(s.mine, { [A]: { d: "2026-12-29", note: "hi", t: 5 } });
+  const m = F.mergeState(S({ [A]: { d: "2026-12-29", note: "old", t: 5 }, [B]: { d: "2026-12-29", note: "kept", t: 1 } }), S({ [A]: { d: "2026-12-29", note: "", t: 6 } })); assert.deepEqual([m.mine[A].note, m.mine[B].note], ["", "kept"]);
+  for (const v of [2, 3]) assert.equal(F.keepMore(s, { v }, S()).mine[A].note, "hi"); assert.equal(F.keepMore(s, { v: 4 }, S()).mine, undefined);
+});

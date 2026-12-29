@@ -2,8 +2,10 @@
 // then POST {study: {transcript, saw, chapters}} → the Study Notes.
 // Works only on Vercel preview deployments, which only Kamel's Vercel login can open. On the public site it answers 404.
 import { readBody } from "./_sync.js";
-import { transcribe, shape, study, translate, addedWords } from "./_voice.js";
+import Five from "../books/five-day-plan/src/fiveday.cjs";
+import { transcribe, shape, study, live, translate, addedWords } from "./_voice.js";
 
+const { formalWords } = Five, RUNS = new Map();
 export const config = { maxDuration: 300 };
 const MAX_AUDIO = 4000000, MAX_TEXT = 40000; // Vercel accepts bodies up to 4.5 MB: about 12 minutes of 32 kbps MP3
 
@@ -12,6 +14,12 @@ const MAX_AUDIO = 4000000, MAX_TEXT = 40000; // Vercel accepts bodies up to 4.5 
 const TALK = {
   ar: "النهارده قريت نحميا 1. اللي لفت نظري إن نحميا لما سمع إن السور مهدوم قعد وبكى وصام وصلى قبل ما يعمل أي حاجة. يعني هو ماجريش على الحل. وكمان بدأ صلاته إنه بيعترف بخطيته هو وشعبه، ماقالش هم اللي غلطوا بس. وبعدين فكّر ربنا بوعده لموسى. أنا بجري على الحل على طول وبعدين أصلي. محتاج أقف قدام ربنا الأول. ويمكن كمان أعترف بغلطي قبل ما ألوم اللي حواليا.",
   en: "I read Nehemiah 1 today. What struck me is that when Nehemiah heard the wall was broken down he sat and wept and fasted and prayed before he did anything. He didn't run to the fix. He also confessed his own sin with his people, he didn't only say they were wrong. Then he reminded God of His promise to Moses. I run to the fix and only then I pray. I need to stand before God first. Maybe I should also confess my own part before I blame the people around me.",
+};
+// Made-up prayers in the mixed wording people pray in: formal Arabic, spoken Egyptian and English together.
+const PRAY = {
+  jonah: "من يونان 1، ربنا يريدني أن أسمع كلامه من أول مرة. يونان هرب من وجه الرب ونزل في السفينة، وربنا أرسل ريح شديدة لكي يرجعه. اللي لفت نظري إن البحارة كانوا يصلون ويونان كان نايم. أصلي أن يكون عندي طاعة سريعة، ولا أؤجل ما تطلبه مني. أريد أن أبقى قريباً منك عندما يكون الموضوع صعب، أنا بتكل على رحمتك مش على شطارتي. وأريد أن أكون صاحي للناس اللي حواليا، مش نايم زي يونان وهم محتاجينك. يا رب ساعدني ما أهربش من المكالمة اللي لازم أعملها. وعلمني أنني لا أستطيع أن أختبئ منك، وده يطمني مش يخوفني. وعايز أ-slow down وأسمعك.",
+  luke: "قريت لوقا 15. الابن الضال رجع والأب ركض إليه وهو لم يزل بعيداً. عندما أخطئ أنا أختبئ من الله، ولكن الأب كان ينتظره. الابن الأكبر كان في البيت لكن قلبه بعيد. أريد أن أرجع إليك بسرعة ولا أبقى بعيداً. ساعدني لأفرح بالناس الراجعة ليك ومش أبقى زي الابن الكبير. أصلي أن تعطيني قلباً مثل قلبك في التعامل مع أولادي. وأشكرك لأنك تقبلني كما أنا.",
+  en: "I read Daniel 1. Daniel purposed in his heart not to defile himself, and he asked politely, he did not fight. God gave them knowledge. Lord, I want to decide before the pressure comes, not in the middle of it. I need Your grace to be polite with my manager even when I say no. I pray that my friends and I stand together like the four of them. And I want to give You the credit when something goes well, not only ask when it's hard.",
 };
 const LINES = {
   ar: ["نحميا قعد وصلى الأول", "نحميا 1", "نحميا لما سمع إن السور مهدوم قعد وبكى وصام وصلى قبل ما يعمل أي حاجة.", "هو ماقالش هم اللي غلطوا بس، اعترف بخطيته هو كمان.", "محتاج أقف قدام ربنا الأول، ويمكن كمان أعترف بغلطي قبل ما ألوم اللي حواليا.", "كرجل لله، أقف قدام ربنا بالصلاة قبل ما أجري على الحل، وبعدها أتحرك بأمانة في اللي ائتمنني عليه.", "الصلاة أول خطوة، مش آخر حل", "أثق إن ربنا كان بيجهّز قلب الملك في الوقت ده.", "أصلي الأول", "إيه الخبر اللي جريت أحله النهارده من غير ما أقعد مع ربنا الأول؟"],
@@ -24,7 +32,7 @@ async function tidy(transcript, token, fetchImpl) {
 }
 async function selfCheck(token, fetchImpl) {
   const heard = await transcribe(SAMPLE, token, fetchImpl), notes = await tidy(heard.text, token, fetchImpl);
-  return { heard, ...notes, study: await study({ transcript: heard.text, saw: notes.saw, chapters: notes.chapters }, token, fetchImpl) }; // the wording for everyone
+  return { heard, ...notes, study: await study({ transcript: heard.text, saw: notes.saw, me: notes.me, chapters: notes.chapters }, token, fetchImpl) }; // the wording for everyone
 }
 
 export function makeHandler(fetchImpl = fetch, env = process.env) {
@@ -37,6 +45,12 @@ export function makeHandler(fetchImpl = fetch, env = process.env) {
       const step = req.method === "GET" && new URL(req.url || "/", "http://x").searchParams;
       if (step && step.get("step")) {
         const token = req.headers["x-vercel-oidc-token"], t0 = Date.now(), ar = step.get("to") !== "ar";
+        const said = PRAY[step.get("of")] || PRAY.jonah;
+        if (step.get("step") === "notes") { const note = await shape(said, token, fetchImpl); return send(200, { ms: Date.now() - t0, note, formal: [note.title, ...note.saw, ...note.me].flatMap(formalWords) }); }
+        if (step.get("step") === "live") { const me = JSON.parse(step.get("me") || "[]"); return send(200, { live: await live({ transcript: said, saw: [], me }, token, fetchImpl), ms: Date.now() - t0 }); }
+        // Slower than a visit may take: asking again for the same address collects the run that is already going.
+        const once = async make => { if (!RUNS.has(req.url)) { const p = make(); RUNS.set(req.url, p); p.catch(() => RUNS.delete(req.url)); } return RUNS.get(req.url); };
+        if (step.get("step") === "study") return send(200, await once(async () => { const s = await study({ transcript: said, saw: JSON.parse(step.get("saw") || "[]"), me: JSON.parse(step.get("me") || "[]"), chapters: [step.get("ch") || "JON 1"] }, token, fetchImpl, true); return { ms: Date.now() - t0, study: s, formal: formalWords(JSON.stringify({ ...s, sections: s.sections.map(({ verse, ...o }) => o) })) }; }));
         const out = step.get("step") === "translate" ? await translate(ar ? LINES.ar : LINES.en, ar ? "en" : "ar", token, fetchImpl) : await shape(ar ? TALK.ar : TALK.en, token, fetchImpl, "", step.get("think") ? "" : "low");
         return send(200, { ms: Date.now() - t0, out });
       }

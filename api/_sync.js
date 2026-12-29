@@ -70,7 +70,7 @@ export function makeSyncHandler({ prefix, clean, keep, merge, extra, maxBytes = 
       let ok = clean(body);
       if (!ok) return send(400, { error: "invalid plan" });
       let old = null; if (keep || merge) try { old = clean(JSON.parse(await redis(["GET", key], fetchImpl))); } catch (e) { if (e.status) throw e; }
-      if (keep && body.v !== 2) ok = keep(old, body, ok);
+      if (keep) ok = keep(old, body, ok);
       if (merge) ok = merge(old, ok); // the server changes the plan too (the Drive backup), so an open page never writes over what is newer
       await redis(["SET", key, JSON.stringify(ok)], fetchImpl);
       return send(200, { state: ok });
