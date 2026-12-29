@@ -2,14 +2,14 @@
   // The writing box keeps the raw words (typed, or written down from the recording). What is made from them is one
   // saved note per day: state.days[i].sn is its id. Open to everyone; making notes asks for sign-in first.
   const VT = {
-    en: { rec: "Record", stop: "Stop", file: "Voice memo", other: "Another way to add my voice", edWords: "Edit my words", more2: "More for this reflection", make: "Make my Study Notes", again: "Make my Study Notes again", edit: "Edit", done: "Done", rm: "Remove", rm2: "Tap again to remove", add: "Add another reflection", nth: n => `Reflection ${n}`, fresh: "New reflection", openAll: "Open all", closeAll: "Close all", size: "Text size", smaller: "Smaller text", bigger: "Bigger text", copy: "Copy this reflection", copied: "Copied", noCopy: "Couldn't copy", toAr: "Translate to Arabic", toEn: "Translate to English", orig: "View original", trans: "View translation", trBusy: "Translating…", retry: "Try again", study: "Write Study Notes", cancel: "Cancel", yes: "Yes, go on", recAgain: "Record again", qShort: "That recording was very short. Should I use it?", qFew: w => `Only a few words were heard: “${w}” Should I make notes from them?`, askQ: "Make my Study Notes now?", askFew: "That’s only a few words. A full sentence gives better notes.", askYes: "Yes, make them", more: "Continue editing",
+    en: { rec: "Record", stop: "Stop", file: "Voice memo", other: "Another way to add my voice", edWords: "Edit my words", more2: "More for this reflection", make: "Make my Study Notes", again: "Make my Study Notes again", edit: "Edit", done: "Done", rm: "Remove", rm2: "Tap again to remove", add: "Add another reflection", nth: n => `Reflection ${n}`, fresh: "New reflection", openAll: "Open all", closeAll: "Close all", size: "Text size", smaller: "Smaller text", bigger: "Bigger text", copy: "Copy this reflection", copied: "Copied", cpQ: "What do I want to copy?", cpStudy: "My Study Notes", cpAll: "All of them", noCopy: "Couldn't copy", toAr: "Translate to Arabic", toEn: "Translate to English", orig: "View original", trans: "View translation", trBusy: "Translating…", retry: "Try again", study: "Write Study Notes", cancel: "Cancel", yes: "Yes, go on", recAgain: "Record again", qShort: "That recording was very short. Should I use it?", qFew: w => `Only a few words were heard: “${w}” Should I make notes from them?`, askQ: "Make my Study Notes now?", askFew: "That’s only a few words. A full sentence gives better notes.", askYes: "Yes, make them", more: "Continue editing",
       recOn: "Listening. Tap Stop to finish.", recOnI: "Listening. I can open my Bible app and come back. Tap Stop to finish.", recOnA: "Listening. This phone may turn the microphone off when I leave this page. Tap Stop to finish.",
       kBack: c => `My recording of ${c} is still here. Its words aren't written down yet.`, kCut: c => `The phone turned the microphone off. My ${c} so far is saved.`, goOn: "Continue recording", muted: "The phone paused the microphone. What I say now isn't recorded.", gap: c => `The microphone was off for ${c} while I was away. If I said something then, I need to say it again.`, prep: "Preparing my recording…", hear: "Writing down what I said…", shape: "Gathering my words into clear points. I can also close the page.", studying: "Writing my Study Notes, then checking them. A few minutes. I can close this page…",
       raw: "My own words", refl: "Reflections", myRefl: "My reflections", notes: "Study Notes", unchecked: "The second check didn't run this time, so it needs one careful read.", foot: "Study Notes open up my ideas, so not every word here is mine. Weigh them against Scripture.", changed: "I changed my words after these notes were made.", day: n => `Open Day ${n}`,
       eMic: "The microphone is blocked. Allow it in the browser settings, or write instead.", eNone: "No speech was heard in that recording.", eLong: "That recording is longer than 10 minutes. Please try a shorter one.", eRead: "This audio file couldn't be opened.", ePay: "This month's free AI credit has run out. My words are saved, so I can make the notes later.", eBusy: "Many people are making notes right now. My words are saved. Try again in a minute.", eLimit: "That's today's limit for making notes. My words are saved, so I can go on tomorrow.", eFull: "This day's box is full, so the end of the recording didn't fit.", eNet: "That didn't go through. My words are still here.", eStudy: "The Study Notes didn't come through. My reflection is saved.",
       sReady: "My reflections are ready. I can read them while my Study Notes are being written.", sWrite: "Writing my Study Notes", sTime: "A few minutes. I can also close the page.", nNew: "Ready", parts: ["Kingdom Principle", "What the passage says", "In my life", "A question to think about"],
       wait: "This is taking longer than usual. It goes on by itself, now or when I come back.", off: "I'm offline. My words are saved, and my notes go on by themselves when I'm back online.", wHear: "The connection is slow. Still trying by itself. Keep this page open…", wPay: "This month's free AI credit has run out. My words are saved, and the notes will be made by themselves when it's back.", wLimit: "That's today's limit for making notes. My words are saved, and the notes will be made by themselves tomorrow." },
-    ar: { rec: "سجّل", stop: "وقّف", file: "تسجيل من عندي", other: "طريقة تانية أضيف بيها صوتي", edWords: "عدّل كلامي", more2: "حاجات تانية للتأمل ده", make: "اعمل الـ Study Notes", again: "اعمل الـ Study Notes تاني", edit: "عدّل", done: "تمام", rm: "امسح", rm2: "دوس تاني علشان تمسح", add: "ضيف تأمل تاني", nth: n => `تأمل ${n}`, fresh: "تأمل جديد", openAll: "افتح الكل", closeAll: "اقفل الكل", size: "حجم الخط", smaller: "صغّر الخط", bigger: "كبّر الخط", copy: "انسخ التأمل", copied: "اتنسخ", noCopy: "ماعرفتش أنسخ", toAr: "ترجم للعربي", toEn: "ترجم للإنجليزي", orig: "شوف الأصل", trans: "شوف الترجمة", trBusy: "بنترجم…", retry: "جرّب تاني", study: "اكتب الـ Study Notes", cancel: "إلغاء", yes: "أيوه، كمّل", recAgain: "سجّل تاني", qShort: "التسجيل ده قصير أوي. أستخدمه؟", qFew: w => `اتسمع كلام قليل بس: «${w}» أعمل منه ملاحظات؟`, askQ: "أعمل الـ Study Notes دلوقتي؟", askFew: "دول كام كلمة بس. جملة كاملة هتطلّع ملاحظات أحسن.", askYes: "أيوه، اعملها", more: "أكمّل كتابة",
+    ar: { rec: "سجّل", stop: "وقّف", file: "تسجيل من عندي", other: "طريقة تانية أضيف بيها صوتي", edWords: "عدّل كلامي", more2: "حاجات تانية للتأمل ده", make: "اعمل الـ Study Notes", again: "اعمل الـ Study Notes تاني", edit: "عدّل", done: "تمام", rm: "امسح", rm2: "دوس تاني علشان تمسح", add: "ضيف تأمل تاني", nth: n => `تأمل ${n}`, fresh: "تأمل جديد", openAll: "افتح الكل", closeAll: "اقفل الكل", size: "حجم الخط", smaller: "صغّر الخط", bigger: "كبّر الخط", copy: "انسخ التأمل", copied: "اتنسخ", cpQ: "عايز أنسخ إيه؟", cpStudy: "الـ Study Notes بتاعتي", cpAll: "كله", noCopy: "ماعرفتش أنسخ", toAr: "ترجم للعربي", toEn: "ترجم للإنجليزي", orig: "شوف الأصل", trans: "شوف الترجمة", trBusy: "بنترجم…", retry: "جرّب تاني", study: "اكتب الـ Study Notes", cancel: "إلغاء", yes: "أيوه، كمّل", recAgain: "سجّل تاني", qShort: "التسجيل ده قصير أوي. أستخدمه؟", qFew: w => `اتسمع كلام قليل بس: «${w}» أعمل منه ملاحظات؟`, askQ: "أعمل الـ Study Notes دلوقتي؟", askFew: "دول كام كلمة بس. جملة كاملة هتطلّع ملاحظات أحسن.", askYes: "أيوه، اعملها", more: "أكمّل كتابة",
       recOn: "التسجيل شغال. دوس وقّف علشان تخلّص.", recOnI: "التسجيل شغال. أقدر أفتح تطبيق الكتاب المقدس وأرجع. دوس وقّف علشان تخلّص.", recOnA: "التسجيل شغال. التليفون ده ممكن يقفل المايك لو سبت الصفحة. دوس وقّف علشان تخلّص.",
       kBack: c => `تسجيلي (${c}) لسه هنا، وكلامه لسه ما اتكتبش.`, kCut: c => `التليفون قفل المايك. اللي سجّلته (${c}) محفوظ.`, goOn: "كمّل التسجيل", muted: "التليفون وقّف المايك. اللي بقوله دلوقتي مش بيتسجّل.", gap: c => `المايك كان مقفول ${c} وأنا برّه الصفحة. لو قلت حاجة ساعتها، محتاج أقولها تاني.`, prep: "بنجهّز التسجيل…", hear: "بنكتب اللي قلته…", shape: "بنجمّع كلامي في نقط واضحة. وممكن أقفل الصفحة كمان.", studying: "بنكتب الـ Study Notes ونراجعها. كام دقيقة، وممكن أقفل الصفحة…",
       raw: "كلامي زي ما هو", refl: "التأملات", myRefl: "تأملاتي", notes: "Study Notes", unchecked: "المراجعة التانية ما اشتغلتش المرة دي، فمحتاج يتقرا مرة بتركيز.", foot: "الـ Study Notes بتوسّع أفكاري، فمش كل كلمة هنا كلامي. راجعها على الكتاب المقدس.", changed: "غيّرت كلامي بعد ما الملاحظات دي اتعملت.", day: n => `افتح يوم ${n}`,
@@ -143,10 +143,11 @@
   function partsHtml(k, fid, studyOpen, foot) { // foot: the translate button is at the foot of the card instead
    
     const n = nOf(k), x = vt(), raw = noteOf(k).trim(), fresh = !studyOpen && vIsNew(k), lab = h => `<span class="label">${esc(h)}</span>`; bar = foot ? "" : trBar(k); if (!n) return raw ? bar + rawHtml(k) : "";
-    // In a card an opened reflection is its Study Notes, straight away; the reflections are one quiet line at the end (N1, Kamel, 26 Dec 2026).
+    // In a card an opened reflection is its Study Notes, straight away; the reflections are one quiet line at the end
+    // that opens them in the Journal (N1, Kamel, 26 Dec 2026).
     // Notes that arrive while I read stay one marked line until I open them, so my place never moves.
     if (foot && n.study && !fresh) return `<div class="pstudy sn1" tabindex="-1">${studyHtml(n.study, false, fid + "|study", true)}${n.study.checked ? "" : `<p class="small vfoot">${esc(x.unchecked)}</p>`}</div>`
-      + fold(fid + "|refl", /^j/.test(fid) && !!jq.trim(), "prefl rf1", `<span class="rl">${PENCIL}${esc(x.myRefl)}</span>`, reflPart(n, fid) + ownWords(k, fid));
+      + `<button type="button" class="rf1" data-torefl="${k}">${PENCIL}<span>${esc(x.myRefl)}</span>${fwdIc(true)}</button>`;
     return bar + (n.study ? fold(fid + "|study", !!studyOpen, "part pstudy" + (fresh ? " vnew" : ""), lab(x.notes) + (fresh ? `<span class="vtag">${esc(x.nNew)}</span>` : ""), studyPart(n, fid)) : "")
       + fold(fid + "|refl", true, "part prefl", lab(x.refl), reflPart(n, fid) + ownWords(k, fid)) + (foot ? "" : tagBar(k));
   }
@@ -311,21 +312,34 @@
       if (s.question) out.push(`**${M.question}**`, "", s.question, ""); }
     return out;
   }
-  // The copy icon (Kamel, 25 Dec 2026): the whole reflection as it is shown, in plain text for a message or a note. Without notes, my own words.
-  function copyText(k) {
-    const n = nOf(k); if (!n) return F.mdPlain(noteNow(k)).trim();
-    return bare(vnMd(k, n).join("\n")).replace(/^### /gm, "").replace(/\*\*(.+?)\*\*/g, "$1").replace(/^- /gm, "• ").replace(/^(?!• )(.+)\n{2,}(?=• )/gm, "$1\n").replace(/\n{3,}/g, "\n\n").trim();
+  // The copy icon asks what to copy (Kamel, 27 Dec 2026): my Study Notes, my reflections, my own words, or all. Plain text, as it is shown.
+  const copyParts = k => { const n = nOf(k); return [n && n.study && "study", n && "refl", F.mdPlain(noteNow(k)).trim() && "raw"].filter(Boolean); };
+  function copyText(k, what) {
+    const n = nOf(k), x = vt(), own = F.mdPlain(noteNow(k)).trim(); if (!n || what === "raw") return own;
+    const refl = vnMd(k, { ...n, study: null }), study = n.study ? vnMd(k, n).slice(refl.length) : [];
+    if (what === "all") return [plainMd(study), plainMd([`### ${x.myRefl}: ${n.title || ""}`.replace(/: $/, ""), ...refl.slice(1)]), own && x.raw + "\n\n" + own].filter(Boolean).join("\n\n\n");
+    return plainMd(what === "study" ? study : refl);
+  }
+  function plainMd(l) {
+    return bare(l.join("\n")).replace(/^### /gm, "").replace(/\*\*(.+?)\*\*/g, "$1").replace(/^- /gm, "• ").replace(/^(?!• )(.+)\n{2,}(?=• )/gm, "$1\n").replace(/\n{3,}/g, "\n\n").trim();
   }
   const ic = d => `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
   const COPY = ic('<rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M15 9V6.5A2.5 2.5 0 0 0 12.5 4h-6A2.5 2.5 0 0 0 4 6.5v6A2.5 2.5 0 0 0 6.5 15H9"/>'), TICK = ic('<path d="M5 12.5l4.5 4.5L19 7.5"/>');
   const copyBtn = (k, cls, dir) => `<button type="button" class="${cls}"${dir ? ` dir="${dir}"` : ""} data-copy="${k}" aria-label="${esc(vt().copy)}" title="${esc(vt().copy)}">${COPY}</button>`;
-  async function copyIt(b) {
-    const s = copyText(+b.dataset.copy); let ok = true;
+  let copyFrom = null; // the icon that asked
+  function copyAsk(b) {
+    const k = +b.dataset.copy, l = copyParts(k), x = vt(); if (l.length < 2) return copyIt(b, l[0]);
+    const d = $("askSheet"), name = { study: x.cpStudy, refl: x.myRefl, raw: x.raw, all: x.cpAll }; copyFrom = b;
+    d.innerHTML = `<h3 id="askH">${esc(x.cpQ)}</h3><div class="cpw">${[...l, "all"].map(w => `<button type="button" class="cpb ${w}" data-cp="${w}">${esc(name[w])}</button>`).join("")}</div>`; if (!d.open) d.showModal(); d.focus();
+  }
+  document.addEventListener("click", e => { const c = e.target.closest("[data-cp]"); if (!c || !copyFrom) return; const b = copyFrom; copyFrom = null; $("askSheet").close(); copyIt(b, c.dataset.cp); });
+  async function copyIt(b, what) {
+    const s = copyText(+b.dataset.copy, what); let ok = true;
     try { await navigator.clipboard.writeText(s); } catch { // an older browser: copy from a hidden box
       const a = document.createElement("textarea"); a.value = s; a.style.cssText = "position:fixed;top:0;opacity:0"; (b.closest("dialog") || document.body).append(a); a.select(); ok = document.execCommand("copy"); a.remove(); }
     b.classList.toggle("ok", ok); b.innerHTML = (ok ? TICK : COPY) + `<span role="status">${esc(ok ? vt().copied : vt().noCopy)}</span>`; clearTimeout(b._t); b._t = setTimeout(() => { b.classList.remove("ok"); b.innerHTML = COPY; }, 1800);
   }
-  document.addEventListener("click", e => { const b = e.target.closest("[data-copy]"); if (b) copyIt(b); });
+  document.addEventListener("click", e => { const b = e.target.closest("[data-copy]"); if (b) copyAsk(b); });
   const vnPrint = i => { const n = vnOf(i); return n ? reflHtml(n, true) + (n.study ? `<p class="r sn">STUDY NOTES</p>` + studyHtml(n.study, true) : "") : ""; };
   const VPRINT = ".vnote h3{font-size:18px;margin:14px 0 6px}.vnote h4{font-size:13px;margin:10px 0 2px;color:#666}.vnote h5{font-size:15px;margin:14px 0 2px}.vnote p{margin:4px 0}.vnote ul{margin:4px 0;padding-inline-start:22px}.vref{color:#0978be;font-size:13px}.principle{border-inline-start:3px solid #2EA8F5;padding-inline-start:12px;margin:8px 0}.sn{margin-top:18px}.idea+.idea{margin-top:12px;padding-top:10px;border-top:1px solid #ddd}.forme{border-inline-start:2px solid #2EA8F5;padding-inline-start:12px;margin:6px 0}";
 
@@ -366,7 +380,7 @@
     const act = idle && card ? b("vCancel", "ghost", esc(x.cancel)) : on || busy || idle ? "" : j && j.err && (j.mp3 || raw) && j.err !== "eMic" ? b("vRetry", "solid", esc(x.retry)) : !card ? "" : !stale && n && !n.study ? b("vStudy", "solid", esc(x.study)) : "";
     if (card && !act && !msg) return "";
     const row = busy ? "" : card ? act : (on ? b("vCancel", "ghost", esc(x.cancel)) + b("vStop", "solid vrec", `${VSTOP}<span>${esc(x.stop)}</span><span class="num" id="vTime" dir="ltr">${on ? vMin(vRec.secs()) : ""}</span>`) : recBtn(i, "ghost", cls => b("vMic", cls + " ic", VMIC, !!vRec, x.rec))) + act + (on ? "" : doneBtn(i, raw && !act));
-    return `${row ? `<div class="vrow">${row}</div>` : ""}
+    return `${on && !card && vRec.wave ? `<canvas class="vwave" id="vWave" aria-hidden="true"></canvas>` : ""}${row ? `<div class="vrow">${row}</div>` : ""}
       <p class="small vmsg${j && j.err ? " bad" : ""}" role="status">${busy ? '<i class="vspin" aria-hidden="true"></i>' : ""}<span>${esc(msg)}</span></p>`;
   }
   // Record, with a small arrow inside the same button for the second way: a voice memo I already have.
@@ -441,7 +455,8 @@
   async function vStart(i, kept) {
     if (vRec || needSignIn(() => vStart(i, kept))) return;
     const me = vRec = { i, secs: () => kept ? kept.secs : 0 }; if (!kept) recDrop(i); vJobs.delete(i); edit.set(dayOf(i), i); renderVoice();
-    const stopAll = [];
+    const stopAll = []; let sound = null; try { sound = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {} // made during the tap, or the iPhone keeps it silent
+    if (sound) stopAll.push(() => { sound.close().catch(() => {}); });
     try {
       const stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } });
       stopAll.push(() => stream.getTracks().forEach(x => x.stop()));
@@ -466,8 +481,29 @@
         if (ANDROID && away >= 5) { mr.requestData(); await new Promise(ok => setTimeout(ok, 300)); const s = await vQuiet(part(), from, own()); if (vRec === me && s >= 4) { me.gap = Math.min(s, away); renderVoice(); } }
       };
       document.addEventListener("visibilitychange", seen); stopAll.push(() => document.removeEventListener("visibilitychange", seen));
-      awake(); me.mr = mr; mr.start(1000); renderVoice();
+      awake(); me.mr = mr; mr.start(1000); if (sound) try { vWave(me, sound, stream); } catch (e) {} renderVoice();
     } catch (e) { stopAll.forEach(f => f()); vRec = null; job(i, kept ? { kept, why: "back", mic: true, idle: true } : { err: "eMic" }); }
+  }
+  // The wave of my voice while recording (Kamel, 26 Dec 2026): one bar for each moment, the newest at the end of the line.
+  // It shows the real sound: when I'm quiet, or the phone has turned the microphone off, there are only dots. It only
+  // listens; the recording itself doesn't pass through it.
+  function vWave(me, sound, stream) {
+    const an = sound.createAnalyser(); an.fftSize = 1024; sound.createMediaStreamSource(stream).connect(an); if (sound.state !== "running") sound.resume().catch(() => {});
+    const d = new Uint8Array(an.fftSize), STEP = calm ? 200 : 70, W = 3, GAP = 3; let last = performance.now(), peak = 0; me.wave = [];
+    const back = () => { if (!document.hidden && sound.state !== "running") sound.resume().catch(() => {}); }; document.addEventListener("visibilitychange", back);
+    const draw = now => {
+      if (vRec !== me) { document.removeEventListener("visibilitychange", back); return; } requestAnimationFrame(draw);
+      an.getByteTimeDomainData(d); let sum = 0; for (const v of d) sum += (v - 128) * (v - 128); const db = 20 * Math.log10(Math.sqrt(sum / d.length) / 128 + 1e-6);
+      peak = Math.max(peak, me.muted || sound.state !== "running" ? 0 : Math.min(1, Math.max(0, (db + 48) / 34)));
+      if (now - last >= STEP) { me.wave.push(peak); if (me.wave.length > 400) me.wave.splice(0, 200); peak = 0; last = now - last > STEP * 3 ? now : last + STEP; }
+      const c = $("vWave"); if (!c) return; const r = Math.min(3, devicePixelRatio || 1), w = c.clientWidth, h = c.clientHeight, g = c.getContext("2d");
+      if (c.width !== Math.round(w * r) || c.height !== Math.round(h * r)) { c.width = Math.round(w * r); c.height = Math.round(h * r); }
+      g.setTransform(r, 0, 0, r, 0, 0); g.clearRect(0, 0, w, h); if (lang === "ar") { g.translate(w, 0); g.scale(-1, 1); }
+      const ink = g.createLinearGradient(0, 0, w, 0), light = theme === "light"; ink.addColorStop(0, light ? "rgba(25,207,196,.15)" : "rgba(122,245,230,.12)"); ink.addColorStop(.35, light ? "#19CFC4" : "#7AF5E6"); ink.addColorStop(.7, "#2EA8F5"); ink.addColorStop(1, "#3D6CF2"); g.fillStyle = ink;
+      const n = me.wave.length, move = calm ? 0 : (now - last) / STEP * (W + GAP);
+      for (let k = 0, x = w - W - move; x > -W; k++, x -= W + GAP) { const v = k < n ? me.wave[n - 1 - k] : 0, tall = Math.max(W, v * (h - 4)); g.beginPath(); if (g.roundRect) g.roundRect(x, (h - tall) / 2, W, tall, W / 2); else g.rect(x, (h - tall) / 2, W, tall); g.fill(); }
+    };
+    requestAnimationFrame(draw);
   }
   // How long the page got nothing at all from the microphone since `from`: the longest run without any sound, and what is
   // missing from the recording. A quiet room is not silence: it always has a little noise.
