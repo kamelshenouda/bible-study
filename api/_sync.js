@@ -51,7 +51,7 @@ export async function readBody(req, maxBytes) {
 }
 
 // extra(who): more fields for the GET answer, about the person who asks.
-export function makeSyncHandler({ prefix, clean, keep, extra, maxBytes = 20000 }, fetchImpl = fetch) {
+export function makeSyncHandler({ prefix, clean, keep, merge, extra, maxBytes = 20000 }, fetchImpl = fetch) {
   return async function handler(req, res) {
     res.setHeader("Cache-Control", "no-store");
     const send = (status, obj) => { res.statusCode = status; if (obj === undefined) return res.end(); res.setHeader("Content-Type", "application/json"); res.end(JSON.stringify(obj)); };
@@ -69,7 +69,9 @@ export function makeSyncHandler({ prefix, clean, keep, extra, maxBytes = 20000 }
       let body; try { body = await readBody(req, maxBytes); } catch (e) { return send(e.status || 400, { error: "bad body" }); }
       let ok = clean(body);
       if (!ok) return send(400, { error: "invalid plan" });
-      if (keep && body.v !== 2) { let old = null; try { old = clean(JSON.parse(await redis(["GET", key], fetchImpl))); } catch (e) { if (e.status) throw e; } ok = keep(old, body, ok); }
+      let old = null; if (keep || merge) try { old = clean(JSON.parse(await redis(["GET", key], fetchImpl))); } catch (e) { if (e.status) throw e; }
+      if (keep && body.v !== 2) ok = keep(old, body, ok);
+      if (merge) ok = merge(old, ok); // the server changes the plan too (the Drive backup), so an open page never writes over what is newer
       await redis(["SET", key, JSON.stringify(ok)], fetchImpl);
       return send(200, { state: ok });
     } catch (e) {

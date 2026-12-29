@@ -940,4 +940,4 @@ dialog.reader #lbox{z-index:10}
 .rmd input{min-height:44px;padding:0 12px;border:0;border-radius:8px;background:var(--field);color:var(--ink);font:600 16px Sora,sans-serif;color-scheme:dark}[data-theme="light"] .rmd input{color-scheme:light}
 .rmd button{white-space:nowrap;min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:999px;background:none;color:var(--ink);font:600 13px Montserrat,sans-serif;cursor:pointer}[lang="ar"] .rmd button{font-family:Cairo,sans-serif;font-size:15px}.rmd button.go{background:var(--btn);color:var(--btn-ink);border-color:transparent}.rmd :disabled{opacity:.5}
 #acctPop .rmd{flex-wrap:wrap;padding:8px 0}
-.rmdn{margin:0 0 12px;color:var(--sub);font-size:14px}
+.rmdn{margin:0 0 12px;color:var(--sub);font-size:14px}.gdl{display:flex;flex-wrap:wrap;gap:4px 20px;margin-top:-8px}.gdl .link{display:inline-flex;align-items:center;min-height:44px;font-size:14px;text-decoration:none}
