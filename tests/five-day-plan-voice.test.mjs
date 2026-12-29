@@ -311,3 +311,10 @@ test("a page that quotes the Bible: the second look gets the printed verses, eve
   const photo = "data:image/jpeg;base64,/9j/4AAQ", w = world(b => ({ text: 1, choices: [{ finish_reason: "stop", message: { content: b.messages[0].content.startsWith("You compare") ? '[{"line": 1, "text": "ففسد الوعاء الذي كان يصنعه"}]' : "فكسر الوعاء الذي كان يصنعه" } }] }));
   const r = await w.run(w.h, "POST", "guest", { photo }); assert.equal(r.body.text, "ففسد الوعاء الذي كان يصنعه"); assert.match(w.asked[1].messages[1].content[0].text, /<verses>\nإرميا 18:4: ففسد/);
 });
+
+test("a photographed page is organized in its own wording: no Egyptian pass, no date in the title", async () => {
+  const w = world(b => b.messages[0].content.startsWith("You put") ? { title: "إناء مكسور 29/12/2026", parts: [{ heading: "صلاتي", blocks: [{ p: "اذكر أين سقطت وتب .... سوف أرجع" }] }] } : []);
+  const { tidy } = await import("../api/_voice.js"), n = await tidy("29/12/2026\nإناء مكسور\nاذكر أين سقطت وتب .... سوف أرجع", "t", w.f, true);
+  assert.deepEqual([n.title, n.parts[0].items[0].s, n.eg, w.asked.length], ["إناء مكسور", "اذكر أين سقطت وتب .... سوف أرجع", true, 2]);
+  assert.match(w.asked[0].messages[0].content, /exactly in their wording/);
+});

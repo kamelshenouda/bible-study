@@ -72,7 +72,7 @@ export function makeHandler(fetchImpl = fetch, env = process.env) {
       if (typeof transcript === "string" && transcript.trim() && transcript.length <= MAX_TEXT) {
         return send(200, await tidy(transcript, token, fetchImpl));
       }
-      if (body && typeof body.mine === "string") return send(200, await tidyMine(body.mine, token, fetchImpl));
+      if (body && typeof body.mine === "string") return send(200, await tidyMine(body.mine, token, fetchImpl, true));
       const s = body && body.study;
       if (s && typeof s.transcript === "string" && s.transcript.trim() && JSON.stringify(s).length <= 2 * MAX_TEXT) return send(200, await study(s, token, fetchImpl, true));
       return send(400, { error: "send audio or a transcript" });

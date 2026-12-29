@@ -668,7 +668,7 @@
     job(i, { st: p.study || p.noted ? "studying" : "shape" });
     // Other days' reflections, newest first: a second source, used only where two lessons truly meet.
     const M = isMine(i), mineToo = M ? [] : mineIds().filter(k => rawOf(k)).slice(0, 6).map(k => { const o = vnOf(k); return { at: k, text: (o && o.parts ? [o.title, ...o.parts.flatMap(q => q.items.map(y => y.s))].join(" ") : rawOf(k)).slice(0, 800) }; }), others = M ? [] : jIds().filter(d => d !== dayOf(i)).flatMap(refs).filter(k => rawOf(k)).slice(0, 12).map(k => { const o = vnOf(k), d = dayOf(k); return { day: d + 1, passage: bare((o && o.passage) || otP(d) + " · " + ntP(d)), text: (o ? [...o.saw, ...o.me].join(" ") : rawOf(k)).slice(0, 800) }; });
-    const make = M ? { transcript: rawOf(i), mine: true } : { transcript: rawOf(i), reading: bare(otP(dayOf(i)) + " · " + ntP(dayOf(i))), others: [...others, ...mineToo], have: (p.study || p.noted) && n0 && n0.src === p.src ? { saw: n0.saw, me: n0.me, chapters: n0.chapters } : null };
+    const make = M ? { transcript: rawOf(i), mine: true, ...(phOf(i).length ? { page: true } : {}) } : { transcript: rawOf(i), reading: bare(otP(dayOf(i)) + " · " + ntP(dayOf(i))), others: [...others, ...mineToo], have: (p.study || p.noted) && n0 && n0.src === p.src ? { saw: n0.saw, me: n0.me, chapters: n0.chapters } : null };
     // The request may take minutes and the phone may drop it, so meanwhile the page also asks how far it is.
     let end = null, none = 0, lost = 0; vFetch("POST", null, { make, job: p.job }).then(r => { end = { rec: r.job }; }, e => { end = { e }; }).then(() => woke && woke()); let woke = null;
     for (;;) {
