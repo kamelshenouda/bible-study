@@ -458,7 +458,7 @@ Reply with one JSON array and nothing else: [{"line": 3, "ref": "PSA 23:1"}]. re
 const PHOTO_AGAIN = `
 
 The page echoes some Bible verses, copied, shortened, or turned into the writer's own prayer. <verses> has them from the writer's printed Bible. This hand often leaves out dots and joins letters, so where a line echoes a verse, use the verse to recognise its words: when the strokes can be the verse's word, it is that word.
-What is clearly written wins over the verse: the writer often makes it personal (لي for لكم, "يا حبيبي" for a name) or goes on in spoken Egyptian. Never add words of a verse that are not on the page.
+What is clearly written wins over the verse: the writer often makes it personal (لي for لكم, a loving word in place of a name) or goes on in spoken Egyptian. Never add words of a verse that are not on the page.
 The page is one thought. A word from one line often comes back in another, in another form, so a word that makes no sense where it stands was misread: look at its strokes again with the title and the other lines in mind.`;
 const photoLine = s => typeof s === "string" ? s.replace(/\s+/g, " ").trim().replace(/^#+\s*/, "").replace(/^\*\s+/, "- ").replace(/^[-_*]{3,}$/, "---").replace(/^""$/, "") : "";
 // An answer that ended well but isn't valid JSON (a quotation mark of the page left bare inside a line): its lines, or null.
