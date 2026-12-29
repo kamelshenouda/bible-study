@@ -108,7 +108,7 @@ export function makeHandler(fetchImpl = fetch, env = process.env, rand = () => r
         const step = async (name, make) => { if (await redis(["GET", k + ":stop"], fetchImpl)) throw Object.assign(new Error("cancelled"), { status: 409, stop: true }); if (!rec.paid.includes(name)) { await spend(name); rec.paid.push(name); } for (let n = 0; ; n++) try { return await make(); } catch (e) { if (n || [402, 429].includes(e.status)) throw e; console.error("five-day-plan-voice", name, e.status || 500, e.message); } };
         await put({ tries: rec.tries + 1, until: Date.now() + config.maxDuration * 1000 + 5000, err: 0, why: "" });
         try {
-          if (mk.mine === true) { await put({ note: await step("shape", () => tidy(mk.transcript, token, fetchImpl)), until: 0 }); return send(200, { job: tell(rec) }); }
+          if (mk.mine === true) { await put({ note: await step("shape", () => tidy(mk.transcript, token, fetchImpl, mk.page === true)), until: 0 }); return send(200, { job: tell(rec) }); }
           const have = mk.have && typeof mk.have === "object" ? mk.have : null;
           if (!have && !rec.note) { const n = await step("shape", () => shape(mk.transcript, token, fetchImpl, typeof mk.reading === "string" ? mk.reading : "")); await put({ note: { ...n, added: addedWords(mk.transcript, [n.title, n.passage, ...n.saw, ...n.me].join("\n")) } }); }
           const from = rec.note || have;
