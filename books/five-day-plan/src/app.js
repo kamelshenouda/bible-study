@@ -1227,6 +1227,20 @@
     else { wrBox = null; root.classList.remove("writing"); window.scrollTo({ top: wrY, behavior: "instant" }); }
   }
   if (vv) ["resize", "scroll"].forEach(n => vv.addEventListener(n, wrFit));
+  // iOS 26 (Kamel's screenshot, 27 Dec 2026): after the keyboard closes, the iPhone can leave the page pushed up by the
+  // keyboard's height (visualViewport.offsetTop stays above 0), so the bar at the bottom and the background float mid-screen.
+  // First a tiny scroll, which can make it measure again; whatever stays is taken back in CSS (html.vvoff, --vvo).
+  const typing = () => { const e = document.activeElement; return !!e && (e.isContentEditable || e.matches('textarea,input:not([type="checkbox"],[type="radio"],[type="range"],[type="file"],[type="button"])')); };
+  function vvSeat(nudge) {
+    const off = () => !typing() && Math.abs(vv.scale - 1) < .02 && vv.offsetTop > 2 ? Math.round(vv.offsetTop) : 0;
+    if (nudge && off()) { const y = scrollY; window.scrollTo({ top: y ? y - 1 : 1, behavior: "instant" }); window.scrollTo({ top: y, behavior: "instant" }); }
+    const o = off(), root = document.documentElement; root.classList.toggle("vvoff", o > 0); if (o) root.style.setProperty("--vvo", o + "px"); else root.style.removeProperty("--vvo");
+  }
+  if (vv) {
+    const later = () => [60, 350, 800, 1500].forEach(ms => setTimeout(() => vvSeat(true), ms));
+    vv.addEventListener("resize", () => vvSeat(true)); vv.addEventListener("scroll", () => vvSeat()); document.addEventListener("focusin", () => vvSeat());
+    document.addEventListener("focusout", later); addEventListener("pageshow", later); document.addEventListener("visibilitychange", () => { if (!document.hidden) later(); });
+  }
   document.addEventListener("touchmove", e => { if (wrBox && !(wrBox.contains(e.target) && wrBox.scrollHeight > wrBox.clientHeight)) e.preventDefault(); }, { passive: false });
   // Writing a reflection waits for sign-in too; afterwards the same box is focused again.
   document.addEventListener("focusin", e => {
