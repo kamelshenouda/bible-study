@@ -5,6 +5,9 @@
   // cards; Bible keeps its own list.
   const cardPrev = k => { const n = nOf(k); if (!n) { const s = noteNow(k); return `<div class="rtext md" dir="${dirOf(s)}">${F.mdToHtml(s)}</div>`; }
     if (n.parts) return mineHtml(n); const s = n.study, l = [...n.saw, ...n.me].slice(0, 8); return `<div class="vnote" ${vDir(n.lang)}>${s ? `<p class="jkey">${esc(s.principle)}</p>` : ""}${l.map(x => `<p>${esc(x)}</p>`).join("")}</div>`; };
+  // The card's few lines: the words alone, without their headings and marks, so the title stands out.
+  const cardSum = k => { const n = nOf(k); if (!n) return cardPrev(k); const s = n.study, l = n.parts ? n.parts.flatMap(o => o.items.map(x => x.s)) : [...(s ? [s.principle] : []), ...n.saw, ...n.me];
+    return `<div class="vnote jsum" ${vDir(n.lang)}>${l.slice(0, 7).map(x => `<p${wayOf(x, n)}>${mineLine(x)}</p>`).join("")}</div>`; };
   function cardMenu(k) {
     const x = vtOf(k), tr = trNow(k), busy = vBusy(k), item = (a, ic, s) => `<button type="button" ${a}="${k}">${ic}<span>${esc(s)}</span></button>`;
     return (copyParts(k).length ? item("data-copy", COPY, x.copy) : "") + (!busy && vCanMake(k) && !(vJobs.get(k) || {}).err ? item("data-mk", PAGEIC, makeWord(k)) : "") + (tr.word ? item("data-tr", GLOBE, tr.word) : "")
@@ -13,10 +16,10 @@
   function cardOne(k) {
     const i = dayOf(k), n = nOf(k), d = dateOf(i), M = isMine(k), title = n && n.title, pics = refs(i)[0] === k || !refs(i).length ? phOf(i).length : 0, id = "c" + k, x = vtOf(k), items = cardMenu(k);
     const where = n && n.passage || otP(i) + " · " + ntP(i), name = title || F.mdPlain(noteNow(k)).trim().replace(/\s+/g, " ").slice(0, 90) || x.fresh;
-    return `<article class="jc${M ? " my" : ""}" data-ck="${k}"><button type="button" class="jo" data-co="${k}" aria-label="${esc(t().rOpen + ": " + name)}"></button>
+    return `<article class="jc${M ? " my" : ""}${pics ? " pic" : ""}" data-ck="${k}">${pics ? `<div class="jcov" inert><img data-pid="${phOf(i)[0]}" alt="">${pics > 1 ? `<span>${pics}</span>` : ""}</div>` : ""}<button type="button" class="jo" data-co="${k}" aria-label="${esc(t().rOpen + ": " + name)}"></button>
       <div class="jh"><span class="jw">${M ? `<i>${esc(mt().name)}</i>` : `<bdi>${esc(where)}</bdi>`}<small>${esc(fmt(d, { weekday: "short", day: "numeric", month: "long", ...(d.getFullYear() === new Date().getFullYear() ? {} : { year: "numeric" }) }))}</small></span>
       <details class="pop cmore" data-dots="${id}"${dots === id ? " open" : ""}><summary aria-label="${esc(x.more2)}" title="${esc(x.more2)}">${DOTS}</summary><div class="popm">${items}</div></details></div>
-      <div class="jb" inert>${title ? `<h3 dir="${dirOf(title)}">${esc(title)}</h3>` : ""}${cardPrev(k)}</div>${pics ? `<div class="phs jph" inert>${phOf(i).slice(0, 4).map(p => `<span class="ph"><img data-pid="${p}" alt=""></span>`).join("")}</div>` : ""}<div class="vx jv" data-i="${k}">${GOOGLE_CLIENT_ID && vJobs.has(k) ? voiceBar(k, true) : ""}</div></article>`;
+      <div class="jb" inert>${title ? `<h3 dir="${dirOf(title)}">${esc(title)}</h3>` : ""}${cardSum(k)}</div><div class="vx jv" data-i="${k}">${GOOGLE_CLIENT_ID && vJobs.has(k) ? voiceBar(k, true) : ""}</div></article>`;
   }
   function drawCards(keys) {
     lkList = keys; $("journal").innerHTML = keys.length ? `<div class="jcs">${keys.map(cardOne).join("")}</div>` : `<p class="sub jnone">${esc(t().jNone)}</p>`;

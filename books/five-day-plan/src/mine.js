@@ -118,7 +118,8 @@
   const mineRuns = o => o.items.reduce((a, x) => { const l = a[a.length - 1]; if (x.k === "b" && l && l.k === "b") l.s.push(x.s); else a.push({ k: x.k, s: [x.s] }); return a; }, []);
   // On a photographed page, what I underlined is bold and what I drew a box around has one here too.
   const mineLine = s => esc(s).replace(/\[\*\*(.+?)\*\*\]/g, "<mark>$1</mark>").replace(/\*\*(.+?)\*\*/g, "<b>$1</b>"), unmark = s => F.mdPlain(s.replace(/\[(\*\*.+?\*\*)\]/g, "$1"));
-  const mineHtml = n => `<div class="vnote mnote" ${vDir(n.lang)}>${n.parts.map(o => `<section>${o.h ? `<h4>${esc(o.h)}</h4>` : ""}${mineRuns(o).map(r => r.k === "b" ? `<ul>${r.s.map(s => `<li>${mineLine(s)}</li>`).join("")}</ul>` : `<p>${mineLine(r.s[0])}</p>`).join("")}</section>`).join("")}</div>`;
+  const wayOf = (s, n) => { const w = dirOf(s), own = n.lang === "ar" ? "rtl" : "ltr"; return w && w !== own ? ` dir="${w}"` : ""; }; // an English line on an Arabic page reads from the left
+  const mineHtml = n => `<div class="vnote mnote" ${vDir(n.lang)}>${n.parts.map(o => `<section>${o.h ? `<h4${wayOf(o.h, n)}>${esc(o.h)}</h4>` : ""}${mineRuns(o).map(r => r.k === "b" ? `<ul${wayOf(r.s.join(" "), n)}>${r.s.map(s => `<li>${mineLine(s)}</li>`).join("")}</ul>` : `<p${wayOf(r.s[0], n)}>${mineLine(r.s[0])}</p>`).join("")}</section>`).join("")}</div>`;
   const mineMd = n => [...(n.title ? [`### ${n.title}`, ""] : []), ...n.parts.flatMap(o => [...(o.h ? [`**${o.h}**`, ""] : []), ...mineRuns(o).flatMap(r => [...r.s.map(s => r.k === "b" ? `- ${s}` : s), ""])])];
   function mineItem(k) { // one line of the list
     const n = nOf(k), all = F.mdPlain(noteNow(k)).trim(), raw = all.replace(/\s+/g, " "), title = n && n.title, first = phOf(k).length && all.split("\n").find(l => /\p{L}/u.test(l)); // a photographed page: its own title, not its date

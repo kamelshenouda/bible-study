@@ -398,6 +398,7 @@ export async function layPage(text, token, fetchImpl) {
   rows.forEach((r, i) => { if (i + 1 === own) return; const w = at.get(i + 1);
     if (!parts.length || w && w.part > part) { part = w ? w.part : 0; parts.push({ h: unmark(clean((j.parts[part] || {}).heading)), items: [] }); last = null; }
     const items = parts[parts.length - 1].items; if (w && w.id === last && w.k === "p") items[items.length - 1].s += " " + r.s; else items.push({ k: r.b || w && w.k === "b" ? "b" : "p", s: r.s }); last = w ? w.id : null; });
+  for (const o of parts) { const i = o.items.findIndex(x => unmark(x.s) === o.h); if (i >= 0 && o.items.length > 1) o.items.splice(i, 1); } // a whole line that became the heading stands there only
   const title = own ? unmark(rows[own - 1].s) : unmark(clean(j.title)) || unmark(rows[0].s).split(" ").slice(0, 6).join(" ");
   return { kind: "mine", lang: langOf(rows.map(r => r.s).join(" ")), eg: true, title, parts, checked: true };
 }

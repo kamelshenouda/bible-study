@@ -556,7 +556,7 @@
   const phKeep = (id, d) => { phCache.set(id, d); (async () => (await phBox()).put(phKey(id), new Response(d)))().catch(() => {}); };
   const phDrop = id => { phCache.delete(id); try { localStorage.removeItem(phKey(id)); } catch (e) {} (async () => (await phBox()).delete(phKey(id)))().catch(() => {}); };
   function hydratePhotos() {
-    document.querySelectorAll("img[data-pid]:not([src])").forEach(async im => { const d = await getPhoto(im.dataset.pid); if (d) im.src = d; else im.closest(".ph").classList.add("gone"); });
+    document.querySelectorAll("img[data-pid]:not([src])").forEach(async im => { const d = await getPhoto(im.dataset.pid); if (d) im.src = d; else im.closest(".ph,.jcov").classList.add("gone"); });
   }
   // Shrink a picked photo to a JPEG of at most `max` characters (~400 KB; longest side 1600px, then smaller if needed).
   async function shrink(file, side = 1600, max = 400000) {
