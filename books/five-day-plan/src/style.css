@@ -961,3 +961,24 @@ dialog.reader #lbox{z-index:10}
 .mnote p{margin:14px 0 0}.mnote ul{margin:10px 0 0}.mnote p+ul{margin-top:6px}.mnote section{margin:0;padding:0;border:0}.mnote section+section{margin-top:26px}
 .mnote.mnote.mnote.mnote h4{font:600 calc(17px*var(--rs,1))/1.4 Sora,sans-serif;color:var(--ink);margin:0}.mnote.mnote.mnote.mnote[lang="ar"] h4{font:700 calc(18px*var(--rs,1))/1.55 Cairo,sans-serif}.mnote.mnote.mnote h4+p{margin-top:6px}
 .mread{margin-top:6px}.mread .vraw{margin-top:26px}.mfoot{justify-content:flex-end}
+
+/* The Journal as cards (Kamel, 29 Dec 2026): each entry in its own, at most this high, the words fading where they go on */
+.jcs{display:grid;gap:14px;margin-top:4px}
+.jc{position:relative;border:1px solid var(--line);border-radius:var(--rc,14px);padding:12px 20px 20px;background:radial-gradient(120% 200px at 0 0,rgba(46,168,245,.13),transparent 70%),var(--panel);cursor:pointer;transition:border-color .25s,transform .25s cubic-bezier(.22,1,.36,1)}[dir="rtl"] .jc{background:radial-gradient(120% 200px at 100% 0,rgba(46,168,245,.13),transparent 70%),var(--panel)}
+.jc.my{background:radial-gradient(120% 200px at 0 0,rgba(164,127,255,.16),transparent 70%),var(--panel)}[dir="rtl"] .jc.my{background:radial-gradient(120% 200px at 100% 0,rgba(164,127,255,.16),transparent 70%),var(--panel)}
+@media (hover:hover){.jc:hover{border-color:color-mix(in srgb,var(--accent) 40%,var(--line))}}.jc:has(.jo:active){transform:scale(.985)}
+.jo{position:absolute;inset:0;z-index:1;width:100%;border:0;border-radius:inherit;background:none;cursor:pointer}.jo:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.jh{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px}.jw{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;font:600 13px/1.5 Montserrat,sans-serif;color:var(--accent)}.jw small{font:400 13px/1.5 Montserrat,sans-serif;color:var(--sub)}.jw i{font-style:normal;color:#C3A9FF}[data-theme="light"] .jw i{color:#6A3FD6}[lang="ar"] .jw{font:700 15px/1.6 Cairo,sans-serif}[lang="ar"] .jw small{font:400 14px/1.6 Cairo,sans-serif}
+.jc .cmore{z-index:2}.jc .cmore[open]{z-index:6}.jc:has(.cmore[open]){z-index:5}.jc .cmore .popm{top:calc(100% + 2px);bottom:auto;inset-inline-end:8px}.jc .jv{position:relative;z-index:2}.jc .jv:empty{display:none}
+.jb{max-height:210px;overflow:hidden}.jb.cut{-webkit-mask:linear-gradient(#000 45%,transparent);mask:linear-gradient(#000 45%,transparent)}
+.jb h3{font:600 calc(20px*var(--rs,1))/1.35 Sora,sans-serif;margin:2px 0 8px;overflow-wrap:anywhere}.jb h3[dir="rtl"]{font:700 calc(21px*var(--rs,1))/1.5 Cairo,sans-serif}
+.jb .vnote,.jb .rtext{font-size:calc(16px*var(--rs,1));line-height:1.6;color:var(--sub)}.jb .vnote[lang="ar"],.jb .rtext[dir="rtl"]{font-family:Cairo,sans-serif;font-weight:400;font-size:calc(17px*var(--rs,1));line-height:1.75}.jb .vnote p{margin:8px 0 0}.jb .vnote p:first-child{margin-top:0}.jb .jkey{color:var(--ink)}.jb .mnote section+section{margin-top:16px}.jb .mnote.mnote.mnote.mnote h4{font-size:calc(16px*var(--rs,1))}
+.jc .jph{margin-top:14px}
+/* a card that becomes the page: cards.js moves these */
+.jdim{position:fixed;inset:0;z-index:90;background:var(--bg);opacity:0;pointer-events:none}dialog.reader{overscroll-behavior:contain}dialog.reader.zoom::backdrop{background:transparent}dialog.reader.zoom[open]{animation:none}dialog.reader.moving{will-change:clip-path}dialog.reader.moving .rbody{will-change:transform,opacity;pointer-events:none}
+.jghost{position:fixed;z-index:5;margin:0;transform-origin:0 0;pointer-events:none;transition:none;will-change:transform,opacity}[data-theme="light"] .jghost{background-color:transparent}
+.wkind{display:flex;align-items:center;gap:4px;width:max-content;min-height:44px;margin:6px 0 -6px;padding:0 18px;border:0;background:none;color:var(--sub);font:600 13px Montserrat,sans-serif;cursor:pointer}[lang="ar"] .wkind{font:700 15px Cairo,sans-serif}.wkind .chev{width:16px;height:16px;margin:0}.wkind:focus-visible{outline:2px solid var(--accent);outline-offset:-4px}.writing .redit:has(:focus) .wkind{align-self:flex-start;flex:none;margin-bottom:-44px;padding-inline:22px}
+.popm [data-copy]>span{position:static;margin:0;padding:0;border-radius:0;background:none;color:inherit;font:inherit}
+.exq{margin:0 0 8px;font:600 15px/1.4 Montserrat,sans-serif}[lang="ar"] .exq{font:700 16px/1.5 Cairo,sans-serif}.exw{margin-bottom:16px}
+.ask select{width:100%;min-height:48px;margin:0 0 14px;padding:0 14px;border:1px solid var(--line);border-radius:var(--ri,8px);background:var(--field);color:var(--ink);font:400 16px Outfit,Cairo,sans-serif}.ask select option{background:var(--bg);color:var(--ink)}
+@media (prefers-reduced-motion:reduce){.jc{transition:none}.jc:has(.jo:active){transform:none}}

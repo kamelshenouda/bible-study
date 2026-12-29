@@ -232,15 +232,27 @@ test("personal entry: only organized, everything in order, no Study Notes; a rep
   const w = world(b => b.messages[0].content.startsWith("You put") ? { title: "The talk with Sam", parts: [{ heading: "Sam", blocks: [{ p: "I talked with Sam today." }, { points: ["Call him Friday.", "", "Bring the book."] }] }] } : []);
   const job = "ab".repeat(12), body = { make: { transcript: "um I talked with Sam today. Call him Friday, bring the book.", mine: true }, job };
   const r = await w.run(w.h, "POST", "guest", body); assert.equal(r.status, 200); const n = r.body.job.note;
-  assert.deepEqual([n.kind, n.lang, n.title, n.parts], ["mine", "en", "The talk with Sam", [{ h: "", items: [{ k: "p", s: "I talked with Sam today." }, { k: "b", s: "Call him Friday." }, { k: "b", s: "Bring the book." }] }]]);
+  assert.deepEqual([n.kind, n.lang, n.title, n.parts], ["mine", "en", "The talk with Sam", [{ h: "Sam", items: [{ k: "p", s: "I talked with Sam today." }, { k: "b", s: "Call him Friday." }, { k: "b", s: "Bring the book." }] }]]);
   assert.equal(r.body.job.study, undefined); assert.ok(!w.asked.some(b => /^You (turn|write)/.test(b.messages[0].content)));
   const cost = w.asked.length; assert.deepEqual((await w.run(w.h, "POST", "guest", body)).body.job.note, n); assert.equal(w.asked.length, cost);
+});
+
+test("personal entry: always a title and headings; asked once more when one is missing", async () => {
+  let n = 0; const part = heading => [{ heading, blocks: [{ p: "I talked with Sam." }] }], w = world(b => b.messages[0].content.startsWith("You put") ? n++ ? { title: "The talk with Sam", parts: part("Sam") } : { title: "", parts: part("") } : []);
+  const r = await w.run(w.h, "POST", "guest", { make: { transcript: "I talked with Sam.", mine: true }, job: "ac".repeat(12) }); assert.deepEqual([r.body.job.note.title, r.body.job.note.parts[0].h, n], ["The talk with Sam", "Sam", 2]);
+});
+
+test("Study Notes may connect to a personal entry, by the moment it was begun", async () => {
+  const at = 1798000000000, w = world(b => b.messages[0].content.startsWith("You write") ? { ...STUDY, connect: { day: 1002, text: "In my journal I was afraid too." } } : []);
+  const r = await w.run(w.h, "POST", "kamel", { study: { transcript: "Peter was asleep", saw: ["Peter was asleep."], chapters: ["ACT 12"], others: [{ day: 3, passage: "Genesis 5", text: "Noah" }, { at, text: "I was afraid" }] } });
+  assert.deepEqual(r.body.connect, { day: 1002, text: "In my journal I was afraid too.", at }); assert.match(w.asked[0].messages[1].content, /Personal journal 1002: I was afraid/);
 });
 
 test("starting the plan over deletes its notes and keeps the personal journal's", async () => {
   const w = world(() => []), add = async note => (await w.run(w.h, "POST", "guest", { note })).body.id, a = await add({ title: "Bible" }), b = await add({ kind: "mine", title: "Personal" });
   assert.equal((await w.run(w.h, "DELETE", "guest", null, { all: "1" })).status, 204);
   assert.ok(![...w.db.keys()].some(k => k.endsWith(a)) && [...w.db.keys()].some(k => k.endsWith(b)));
+  assert.equal((await w.run(w.h, "DELETE", "guest", null, { all: "1", mine: "1" })).status, 204); assert.ok(![...w.db.keys()].some(k => k.endsWith(b)), "or those too, when asked");
 });
 
 test("personal entry in Arabic: every line is read once more for simple Egyptian; when that fails the page is told", async () => {

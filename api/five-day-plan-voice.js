@@ -17,7 +17,7 @@
 //     `mine: true` in make: a personal journal entry. Its words are only organized (kind "mine"), and there are no Study Notes.
 //   POST {note}        → {id}                  (keeps what was made)
 //   DELETE ?job=…      → 204                  (cancelled: a {make} job stops before its next step)
-//   DELETE ?id=… or ?all=1 → 204          (all: every reflection's notes; the personal journal's stay)
+//   DELETE ?id=… or ?all=1 → 204          (all: every reflection's notes; the personal journal's stay, or go too with &mine=1)
 // Open to everyone who signs in. The Google accounts in REFLECTION_EMAILS (comma separated) are Kamel's own: their
 // Study Notes speak to a "man of God" and they have no limits. The free AI credit ($5 every 30 days, about 125
 // reflections at $0.04) is shared, so everyone else has a daily limit each and one monthly limit together.
@@ -52,7 +52,7 @@ export function makeHandler(fetchImpl = fetch, env = process.env, rand = () => r
           const ids = ((await redis(["SMEMBERS", set], fetchImpl)) || []).filter(i => ID_RE.test(i));
           for (let k = 0; k < ids.length; k += 40) {
             const some = ids.slice(k, k + 40), raws = (await redis(["MGET", ...some.map(key)], fetchImpl)) || [];
-            const gone = some.filter((_, n) => { try { return JSON.parse(raws[n]).kind !== "mine"; } catch (e) { return true; } });
+            const gone = some.filter((_, n) => { try { return q.mine === "1" || JSON.parse(raws[n]).kind !== "mine"; } catch (e) { return true; } });
             if (gone.length) { await redis(["DEL", ...gone.map(key)], fetchImpl); await redis(["SREM", set, ...gone], fetchImpl); }
           }
           return send(204);

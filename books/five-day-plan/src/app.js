@@ -612,7 +612,7 @@
   // Reflection editor: the words on top, and one row under them inside the same box: formatting, then Record and Done
   // (Kamel, 26 Dec 2026). What you write is kept as simple Markdown.
   const editor = (i, id, buttons) => { const tx = t(), n = noteOf(i), ph = isMine(i) ? mt().ph : tx.placeholder;
-    return `<div class="redit"><button type="button" class="vbtn wx" data-a="vShut" data-i="${i}" aria-label="${esc(tx.close)}" title="${esc(tx.close)}">${ICO("M6.5 6.5l11 11M17.5 6.5l-11 11")}</button><div class="rich" id="${id}" data-i="${i}" contenteditable="true" role="textbox" aria-multiline="true" aria-label="${esc(ph)}" data-ph="${esc(ph)}" dir="${dirOf(n)}">${n.trim() ? F.mdToHtml(n) : ""}</div>${isMine(i) && phOf(i).length ? `<div class="phs wph">${thumbs(i, !vBusy(i))}</div>` : ""}
+    return `<div class="redit">${isMine(i) ? `<button type="button" class="wkind" data-kind="${i}" aria-label="${esc(mt().toBible)}" title="${esc(mt().toBible)}"><span>${esc(mt().name)}</span>${CHEV}</button>` : ""}<button type="button" class="vbtn wx" data-a="vShut" data-i="${i}" aria-label="${esc(tx.close)}" title="${esc(tx.close)}">${ICO("M6.5 6.5l11 11M17.5 6.5l-11 11")}</button><div class="rich" id="${id}" data-i="${i}" contenteditable="true" role="textbox" aria-multiline="true" aria-label="${esc(ph)}" data-ph="${esc(ph)}" dir="${dirOf(n)}">${n.trim() ? F.mdToHtml(n) : ""}</div>${isMine(i) && phOf(i).length ? `<div class="phs wph">${thumbs(i, !vBusy(i))}</div>` : ""}
       <div class="wfoot"><div class="rt" role="toolbar" aria-label="${esc(tx.fmtBar)}" data-for="${id}">${[["bold", "<b>B</b>", tx.fmtB], ["italic", "<i>I</i>", tx.fmtI], ["insertUnorderedList", RT_UL, tx.fmtUl], ["insertOrderedList", RT_OL, tx.fmtOl], ["quote", RT_Q, tx.fmtQ]]
       .map(([c, ic, l]) => `<button type="button" class="rtb" data-cmd="${c}" aria-label="${esc(l)}" title="${esc(l)}">${ic}</button>`).join("")}</div>${buttons}</div></div>`; };
   const RT_UL = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/><path d="M9 6h11M9 12h11M9 18h11"/></svg>`;
@@ -668,6 +668,7 @@
 /*@voice*/
 /*@looks*/
 /*@mine*/
+/*@cards*/
 /*@topics*/
 /*@story*/
   let selDay = null, stripMove = "center";
@@ -904,6 +905,7 @@
     $("journalH").textContent = jFold === "bible" ? tx.journalL : tx.vJournal; $("journalN").textContent = all.length ? countOf(all) : "";
     $("expBtn").innerHTML = DL + `<span>${esc(tx.exBtn)}</span>`; $("expBtn").hidden = !all.length; $("jFind").hidden = !all.length; $("jSz").innerHTML = all.length ? sizer() : "";
     const q = $("jq"); q.placeholder = jFold === "bible" ? tx.jSearch : mt().find; q.setAttribute("aria-label", q.placeholder);
+    if (all.length && jFold !== "bible") { $("jChips").innerHTML = ""; return drawCards(lookKeys(jFold).filter(lookMatch)); }
     const cnt = new Map(); all.forEach(i => jBooks(i).forEach(k => cnt.set(k, (cnt.get(k) || 0) + 1)));
     const top = [...cnt].sort((a, b) => b[1] - a[1]).slice(0, 6).map(x => x[0]); if (jf.includes(":") && !top.includes(jf)) top.push(jf);
     const chip = (k, label) => `<button type="button" class="chip" data-f="${k}" aria-pressed="${jf === k}">${esc(label)}</button>`;
@@ -942,8 +944,8 @@
   const rStep = k => { const n = rAt + k; if (n < 0 || n >= rIds.length) return; rAt = n; renderReader(); const b = $(k > 0 ? "rPrev" : "rNext"); if (b && !b.disabled) b.focus(); };
   // Export: a PDF booklet (print → Save as PDF) or a Markdown text file; all, this month, or chosen dates.
   let exFmt = "pdf", exRange = "all", exFrom = "", exTo = "";
-  let exWhat = "all"; // which of the two journals
-  const exAll = () => journalDays(exWhat);
+  let exWhat = "all"; // which of the two journals; "" until it is chosen: with both kinds it asks every time (Kamel, 29 Dec 2026)
+  const exAll = () => exWhat ? journalDays(exWhat) : [];
   const exIds = () => { const all = exAll().slice().reverse(), now = new Date();
     if (exRange === "month") return all.filter(i => { const d = dateOf(i); return d.getFullYear() === now.getFullYear() && d.getMonth() === now.getMonth(); });
     if (exRange === "dates") return all.filter(i => { const v = F.iso(dateOf(i)); return (!exFrom || v >= exFrom) && (!exTo || v <= exTo); });
@@ -954,12 +956,11 @@
     const opt = (k, ic, h, p) => `<button type="button" class="exopt" role="radio" aria-checked="${exFmt === k}" data-x="${k}"><span class="ic" aria-hidden="true">${ic}</span><span><b>${esc(h)}</b><span class="small">${esc(p)}</span></span></button>`;
     const rg = (k, l) => `<button type="button" class="chip" data-g="${k}" aria-pressed="${exRange === k}">${esc(l)}</button>`;
     d.innerHTML = `<div class="sh-top"><button type="button" class="shx" id="exX" aria-label="${esc(tx.close)}">✕</button><h2 id="exH">${esc(exWhat === "bible" || !mineIds().length ? tx.exH : mt().exH)}</h2><span class="shx-sp"></span></div>
-      <div class="expad"><div role="radiogroup" aria-labelledby="exH">${opt("pdf", "PDF", tx.exPdf, tx.exPdfD)}${opt("txt", "TXT", tx.exTxt, tx.exTxtD)}</div>
-      ${jIds().length && mineIds().length ? `<div class="chips exr" role="group" aria-label="${esc(tx.vJournal)}">${FOLDS.map(f => `<button type="button" class="chip" data-w="${f}" aria-pressed="${exWhat === f}">${esc(mt().folds[f])}</button>`).join("")}</div>` : ""}
-      <div class="chips exr" role="group">${rg("all", tx.exAll(all))}${rg("month", tx.exMonth)}${rg("dates", tx.exDates)}</div>
+      <div class="expad">${jIds().length && mineIds().length ? `<p class="exq" id="exQ">${esc(mt().exPick)}</p><div class="chips exr exw" role="group" aria-labelledby="exQ">${FOLDS.map(f => `<button type="button" class="chip" data-w="${f}" aria-pressed="${exWhat === f}">${esc(mt().folds[f])}</button>`).join("")}</div>` : ""}<div role="radiogroup" aria-labelledby="exH"${exWhat ? "" : " hidden"}>${opt("pdf", "PDF", tx.exPdf, tx.exPdfD)}${opt("txt", "TXT", tx.exTxt, tx.exTxtD)}</div>
+      <div${exWhat ? "" : " hidden"}><div class="chips exr" role="group">${rg("all", tx.exAll(all))}${rg("month", tx.exMonth)}${rg("dates", tx.exDates)}</div>
       ${exRange === "dates" ? `<div class="exd"><label><span class="small">${esc(tx.exFrom)}</span><input type="date" id="exFrom" value="${exFrom}"></label><label><span class="small">${esc(tx.exTo)}</span><input type="date" id="exTo" value="${exTo}"></label></div>` : ""}
       <p class="small exn" role="status">${n ? esc(countOf(exIds())) : esc(tx.exNone)}</p>
-      <button type="button" class="solid wide" id="exGo"${n ? "" : " disabled"}>${esc(tx.exGo)}</button></div>`;
+      <button type="button" class="solid wide" id="exGo"${n ? "" : " disabled"}>${esc(tx.exGo)}</button></div></div>`;
   }
   const fileDate = () => F.iso(new Date());
   function exportText(ids) {
@@ -1151,7 +1152,7 @@
     if (e.target.closest("#sGo")) { if (state.on) go("today"); else openPlan(); return; }
     if (e.target.closest("#sIn")) { if (look()) lookMenu(); else $("acct").click(); }
   });
-  $("tabbar").addEventListener("click", e => { const b = e.target.closest("button[data-v]"); if (!b) return; const v = b.dataset.v; if (v === "plan") openPlan(); else if (planOpen) closePlan(() => go(v)); else go(v); });
+  $("tabbar").addEventListener("click", e => { const b = e.target.closest("button[data-v]"); if (!b) return; const v = b.dataset.v; if (v === "journal") foldSet("all"); if (v === "plan") openPlan(); else if (planOpen) closePlan(() => go(v)); else go(v); });
   document.addEventListener("click", e => { const b = e.target.closest("[data-view]"); if (b) go(b.dataset.view); });
   $("begin").onclick = () => { setSettings({ on: true }); closePlan(() => go("today")); };
   $("later").addEventListener("change", e => { if (e.target.matches(".chk")) toggle(+e.target.dataset.i); });
@@ -1206,15 +1207,15 @@
   $("journal").addEventListener("click", e => { if (e.target.closest(".phv, a, .rcard")) return; const a = e.target.closest("[data-r]"); if (a) openReader(+a.dataset.r); });
   let rFrom = null;
   $("reader").addEventListener("click", e => {
-    if (e.target === $("reader") || e.target.closest("#rX")) { $("reader").close(); return; }
+    if (e.target === $("reader") || e.target.closest("#rX")) { readBack(); return; }
     if (e.target.closest("#rPrev")) { rStep(1); return; } if (e.target.closest("#rNext")) { rStep(-1); return; }
   });
   $("reader").addEventListener("keydown", e => { if (e.key !== "ArrowLeft" && e.key !== "ArrowRight" || e.target.matches("input")) return; const earlier = (e.key === "ArrowLeft") !== (lang === "ar"); rStep(earlier ? 1 : -1); });
-  $("reader").addEventListener("cancel", e => { const lb = $("lbox"); if (lb && !lb.hidden) { e.preventDefault(); closePhoto(); } });
+  $("reader").addEventListener("cancel", e => { const lb = $("lbox"); if (lb && !lb.hidden) { e.preventDefault(); closePhoto(); } else if (cardOf(readNow())) { e.preventDefault(); readBack(); } });
   { let x0 = null; $("reader").addEventListener("touchstart", e => { x0 = e.touches[0].clientX; }, { passive: true });
-    $("reader").addEventListener("touchend", e => { if (x0 === null || $("lbox") && !$("lbox").hidden) return; const dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) < 60) return; rStep((dx > 0) !== (lang === "ar") ? 1 : -1); }); }
-  $("reader").addEventListener("close", () => { if (view === "journal") renderJournal();  const lb = $("lbox"); if (lb) { lb.hidden = true; document.body.appendChild(lb); } const a = document.querySelector(`#journal .eh[data-r="${rIds[rAt]}"]`); if (a) a.focus(); });
-  $("expBtn").onclick = () => { exWhat = view === "journal" ? jFold : "all"; const d = $("expSheet"); d.showModal(); renderExp(); const x = $("exX"); if (x) x.focus(); };
+    $("reader").addEventListener("touchend", e => { if (zHeld || x0 === null || $("lbox") && !$("lbox").hidden) return; const dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) < 60) return; rStep((dx > 0) !== (lang === "ar") ? 1 : -1); }); }
+  $("reader").addEventListener("close", () => { if (view === "journal") renderJournal();  const lb = $("lbox"); if (lb) { lb.hidden = true; document.body.appendChild(lb); } const a = document.querySelector(`#journal .eh[data-r="${rIds[rAt]}"]`) || document.querySelector(`#journal [data-co="${readNow()}"]`); if (a) a.focus({ preventScroll: true }); });
+  $("expBtn").onclick = () => { exWhat = jIds().length && mineIds().length ? "" : "all"; const d = $("expSheet"); d.showModal(); renderExp(); const x = $("exX"); if (x) x.focus(); };
   $("expSheet").addEventListener("click", e => {
     const d = $("expSheet");
     if (e.target === d || e.target.closest("#exX")) { d.close(); return; }
@@ -1329,16 +1330,20 @@
     }
     clearTimeout(armed); armed = null; b.classList.remove("armed"); b.textContent = t().reset; startOver();
   };
-  function startOver() {
+  // The personal journal isn't part of the plan, so what happens to it is asked every time (Kamel, 29 Dec 2026). Closing the question changes nothing.
+  function startOver(mineToo) {
+    if (mineToo === undefined && mineIds().length) { const x = mt(), d = $("askSheet"); d.innerHTML = `<h3 id="askH">${esc(x.soH)}</h3><button type="button" class="solid vbtn" data-so="keep">${esc(x.soKeep)}</button><button type="button" class="ghost vbtn" data-so="del">${esc(x.soDel)}</button>`; if ($("sheet").open) closeSheet(); if (!d.open) d.showModal(); d.focus(); return; }
+    const own = state.mine; if (mineToo) { Object.keys(own).forEach(k => { phOf(+k).forEach(phDrop); if (snOf(+k)) vnDrop(snOf(+k)); }); } // an entry leaves its empty place behind, so another device can't bring it back
     rmOff();
     Object.values(state.days).forEach(d => (d.ph || []).forEach(phDrop));
-    if (token) phApi("DELETE", { all: "1" }).catch(() => {});
-    voiceReset();
-    state = F.cleanState({ ...fresh(), by: state.by, mine: state.mine }); // the personal journal isn't part of the plan: it stays. And the birth year is about the person, not the plan: it stays
+    if (token) phApi("DELETE", { all: "1", ...(mineToo ? { mine: "1" } : {}) }).catch(() => {});
+    voiceReset(mineToo);
+    state = F.cleanState({ ...fresh(), by: state.by, mine: mineToo ? Object.fromEntries(Object.entries(own).map(([k, v]) => [k, { d: v.d, note: "", t: Date.now() }])) : own }); // the personal journal isn't part of the plan: it stays. And the birth year is about the person, not the plan: it stays
     bkSel = null; view = "today"; planOpen = false; sIdx = 0; sLang = ""; history.replaceState(null, "", location.pathname); Object.keys(drafts).forEach(k => delete drafts[k]);
     cq = null; selDay = null; edit.clear(); folds.clear();
     store.set(KEY, state); push(true); if (state.by || state.mine) push(); render(); renderJournal(); // also deletes the synced copy; the hidden Journal is emptied too
   }
+  $("askSheet").addEventListener("click", e => { const b = e.target.closest("[data-so]"); if (b) { $("askSheet").close(); startOver(b.dataset.so === "del"); } });
   $("signout").onclick = () => {
     vGen++; if (vRec) vRec.drop = true; vStop(); recDropAll(); vJobs.clear(); [...naps].forEach(f => f());
     const was = token; rmOff().finally(() => { if (was === "session") session("DELETE", "session").catch(() => {}); }); // the reminder first: it needs the sign-in

@@ -38,7 +38,7 @@
       tr: !deep && n.tr ? vnClean({ ...n.tr, verses: n.verses, groups: n.groups }, true) : null, // the same note in the other language
       study: s && S(s.principle) ? { lang: s.lang === "ar" ? "ar" : "en", title: S(s.title), principle: S(s.principle), question: S(s.question), checked: s.checked === true, eg: s.eg === true, lv: s.lv === 1 ? 1 : 0,
         sections: (Array.isArray(s.sections) ? s.sections : []).filter(Boolean).map(o => ({ heading: S(o.heading), verse: ver(o.verse), observation: S(o.observation), points: strs(o.points), apply: S(o.apply) })),
-        live: (Array.isArray(s.live) ? s.live : []).filter(Boolean).map(o => ({ word: S(o.word).replace(/[\s.:،,؛]+$/, ""), text: S(o.text) })), connect: s.connect && Number.isInteger(s.connect.day) && S(s.connect.text) ? { day: s.connect.day, text: s.connect.text } : null } : null };
+        live: (Array.isArray(s.live) ? s.live : []).filter(Boolean).map(o => ({ word: S(o.word).replace(/[\s.:،,؛]+$/, ""), text: S(o.text) })), connect: s.connect && Number.isInteger(s.connect.day) && S(s.connect.text) ? { day: s.connect.day, text: s.connect.text, ...(F.isMine(s.connect.at) ? { at: s.connect.at } : {}) } : null } : null };
   }
   const vnOf = i => { const id = snOf(i); if (!id) return null; if (!vnCache.has(id)) { const n = vnClean(store.get(vnKey(id))); if (n) vnCache.set(id, n); } return vnCache.get(id) || null; };
   // What is on the screen follows the page's language: English page, English reflection; Arabic page, Arabic reflection.
@@ -127,7 +127,7 @@
     return `<div class="vnote study" ${vDir(s.lang)}>${s.title && !bare ? `<h3>${esc(s.title)}</h3>` : ""}<div class="principle"><h4 class="me">${esc(L.principle)}</h4><p>${esc(s.principle)}</p></div>
       ${print ? "" : `<button type="button" class="link vall" data-all="${esc(fid)}" ${vDir(lang)}>${esc(vt().openAll)}</button>`}
       ${s.sections.map((o, k) => pt(`${k + 1}. ${esc(o.heading)}`, `${o.verse ? verseHtml(o.verse, ar, print) : ""}${o.observation ? `<p>${esc(o.observation)}</p>` : ""}${o.points.length ? `<ul>${o.points.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}${o.apply ? `<p><b>${esc(L.apply)}</b> ${esc(o.apply)}</p>` : ""}`)).join("")}
-      ${s.connect ? pt(esc(L.connect(s.connect.day)), `<p>${esc(s.connect.text)}</p>${print ? "" : `<button type="button" class="vref" data-goday="${s.connect.day - 1}" ${vDir(lang)}>${esc(vt().day(s.connect.day))}</button>`}`) : ""}
+      ${s.connect ? pt(esc(s.connect.at ? MT[s.lang].kConnect : L.connect(s.connect.day)), `<p>${esc(s.connect.text)}</p>${print ? "" : s.connect.at ? noteOf(s.connect.at).trim() ? `<button type="button" class="vref" data-gomine="${s.connect.at}" ${vDir(lang)}>${esc(mt().kOpen)}</button>` : "" : `<button type="button" class="vref" data-goday="${s.connect.day - 1}" ${vDir(lang)}>${esc(vt().day(s.connect.day))}</button>`}`) : ""}
       ${s.live.length ? pt(esc(L.live), `<ul>${s.live.map(x => `<li>${x.word ? `<b>${esc(x.word)}:</b> ` : ""}${esc(x.text)}</li>`).join("")}</ul>`) : ""}
       ${s.question ? pt(esc(L.question), `<p>${esc(s.question)}</p>`) : ""}</div>`;
   }
@@ -162,7 +162,7 @@
     // One quiet line: the topics, copy, and three dots with everything else (K2, Kamel, 26 Dec 2026). Copy is only in the
     // open card: on every closed one it "looked noisy".
     const x = vtOf(k), tg = tagWord(k), top = at === "r", /* the full-screen entry has the globe and the pencil on top */ t0 = (at === "t" || isMine(k)) && !vBusy(k), tr = trNow(k), item = (attr, ic, s) => `<button type="button" ${attr}="${k}">${ic}<span>${esc(s)}</span></button>`;
-    const items = (t0 && vCanMake(k) && !(vJobs.get(k) || {}).err ? item("data-mk", PAGEIC, makeWord(k)) : "") + (tr.word && !top ? item("data-tr", GLOBE, tr.word) : "") + (t0 && !top ? item("data-edit", PENCIL, x.edWords) : "") + (tg ? item("data-tge", TAGIC, tg) : "") + (t0 ? item("data-rm", BIN, rmArm === k ? x.rm2 : x.rm) : "");
+    const items = (t0 && vCanMake(k) && !(vJobs.get(k) || {}).err ? item("data-mk", PAGEIC, makeWord(k)) : "") + (tr.word && !top ? item("data-tr", GLOBE, tr.word) : "") + (t0 && !top ? item("data-edit", PENCIL, x.edWords) : "") + (tg ? item("data-tge", TAGIC, tg) : "") + (t0 ? item("data-kind", SWAP, isMine(k) ? mt().toBible : mt().toMine) : "") + (t0 ? item("data-rm", BIN, rmArm === k ? x.rm2 : x.rm) : "");
     if (top) return (tr.note.includes("bad") ? tr.note : "") + (items && `<div class="cfoot mfoot"><details class="pop cmore" data-dots="r${k}"${dots === "r" + k ? " open" : ""}><summary aria-label="${esc(x.more2)}" title="${esc(x.more2)}">${DOTS}</summary><div class="popm">${items}</div></details></div>`);
     const more = items && !(tagsOn(k) && tagEdit === k) ? `<details class="pop cmore" data-dots="${at + k}"${dots === at + k ? " open" : ""}><summary aria-label="${esc(x.more2)}" title="${esc(x.more2)}">${DOTS}</summary><div class="popm">${items}</div></details>` : "", foot = tagBar(k, true) + (tagsOn(k) && tagEdit === k ? "" : copyBtn(k, "cpy") + more);
     return (at === "t" ? vTop(k) : "") + partsHtml(k, at + k, false, true) + (foot ? `<div class="cfoot" dir="${lang === "ar" ? "rtl" : "ltr"}">${foot}</div>` : "") + tr.note;
@@ -309,7 +309,7 @@
     }
     if (s) { const M = NL[s.lang], ar = s.lang === "ar"; out.push(`### Study Notes: ${s.title}`, "", `**${M.principle}**`, "", s.principle, "");
       s.sections.forEach((o, k) => out.push(`**${k + 1}. ${o.heading}**${ref(o.verse, ar)}`, "", ...(o.observation ? [o.observation, ""] : []), ...o.points.map(x => "- " + x), "", ...(o.apply ? [`**${M.apply}** ${o.apply}`, ""] : [])));
-      if (s.connect) out.push(`**${M.connect(s.connect.day)}**`, "", s.connect.text, "");
+      if (s.connect) out.push(`**${s.connect.at ? MT[s.lang].kConnect : M.connect(s.connect.day)}**`, "", s.connect.text, "");
       if (s.live.length) out.push(`**${M.live}**`, "", ...s.live.map(x => `- ${x.word ? `**${x.word}:** ` : ""}${x.text}`), "");
       if (s.question) out.push(`**${M.question}**`, "", s.question, ""); }
     return out;
@@ -339,6 +339,7 @@
     const s = copyText(+b.dataset.copy, what); let ok = true;
     try { await navigator.clipboard.writeText(s); } catch { // an older browser: copy from a hidden box
       const a = document.createElement("textarea"); a.value = s; a.style.cssText = "position:fixed;top:0;opacity:0"; (b.closest("dialog") || document.body).append(a); a.select(); ok = document.execCommand("copy"); a.remove(); }
+    if (b.closest(".popm") || !b.isConnected) return toast(ok ? vt().copied : vt().noCopy); // from a card's three dots
     b.classList.toggle("ok", ok); b.innerHTML = (ok ? TICK : COPY) + `<span role="status">${esc(ok ? vt().copied : vt().noCopy)}</span>`; clearTimeout(b._t); b._t = setTimeout(() => { b.classList.remove("ok"); b.innerHTML = COPY; }, 1800);
   }
   document.addEventListener("click", e => { const b = e.target.closest("[data-copy]"); if (b) copyAsk(b); });
@@ -448,7 +449,7 @@
   document.addEventListener("click", e => {
     const ed = e.target.closest("[data-edit]"); if (ed) { openEdit(+ed.dataset.edit); return; }
     const ad = e.target.closest("#addRefl"); if (ad) { const i = +ad.dataset.i, used = refs(i), s = Array.from({ length: F.REFL_MAX }, (_, n) => keyOf(i, n)).find(k => !used.includes(k)); if (s !== undefined) openEdit(s); return; }
-    const rm = e.target.closest("[data-rm]"); if (!rm || !rm.closest(".rcard,.mfoot")) return; const k = +rm.dataset.rm; clearTimeout(rmT);
+    const rm = e.target.closest("[data-rm]"); if (!rm || !rm.closest(".rcard,.mfoot,.jc")) return; const k = +rm.dataset.rm; clearTimeout(rmT);
     if (rmArm === k) { rmArm = null; reflRemove(k); } else { const say = s => document.querySelectorAll(`[data-rm="${k}"]>span`).forEach(e => { e.textContent = s; }); rmArm = k; say(vt().rm2); rmT = setTimeout(() => { rmArm = null; say(vt().rm); }, 4000); } // the menu stays open
   });
 
@@ -666,8 +667,8 @@
     const n0 = vnOf(i); if (p.study && n0 && n0.study) return drop(); // another device was faster
     job(i, { st: p.study || p.noted ? "studying" : "shape" });
     // Other days' reflections, newest first: a second source, used only where two lessons truly meet.
-    const M = isMine(i), others = M ? [] : jIds().filter(d => d !== dayOf(i)).flatMap(refs).filter(k => rawOf(k)).slice(0, 12).map(k => { const o = vnOf(k), d = dayOf(k); return { day: d + 1, passage: bare((o && o.passage) || otP(d) + " · " + ntP(d)), text: (o ? [...o.saw, ...o.me].join(" ") : rawOf(k)).slice(0, 800) }; });
-    const make = M ? { transcript: rawOf(i), mine: true } : { transcript: rawOf(i), reading: bare(otP(dayOf(i)) + " · " + ntP(dayOf(i))), others, have: (p.study || p.noted) && n0 && n0.src === p.src ? { saw: n0.saw, me: n0.me, chapters: n0.chapters } : null };
+    const M = isMine(i), mineToo = M ? [] : mineIds().filter(k => rawOf(k)).slice(0, 6).map(k => { const o = vnOf(k); return { at: k, text: (o && o.parts ? [o.title, ...o.parts.flatMap(q => q.items.map(y => y.s))].join(" ") : rawOf(k)).slice(0, 800) }; }), others = M ? [] : jIds().filter(d => d !== dayOf(i)).flatMap(refs).filter(k => rawOf(k)).slice(0, 12).map(k => { const o = vnOf(k), d = dayOf(k); return { day: d + 1, passage: bare((o && o.passage) || otP(d) + " · " + ntP(d)), text: (o ? [...o.saw, ...o.me].join(" ") : rawOf(k)).slice(0, 800) }; });
+    const make = M ? { transcript: rawOf(i), mine: true } : { transcript: rawOf(i), reading: bare(otP(dayOf(i)) + " · " + ntP(dayOf(i))), others: [...others, ...mineToo], have: (p.study || p.noted) && n0 && n0.src === p.src ? { saw: n0.saw, me: n0.me, chapters: n0.chapters } : null };
     // The request may take minutes and the phone may drop it, so meanwhile the page also asks how far it is.
     let end = null, none = 0, lost = 0; vFetch("POST", null, { make, job: p.job }).then(r => { end = { rec: r.job }; }, e => { end = { e }; }).then(() => woke && woke()); let woke = null;
     for (;;) {
@@ -699,12 +700,12 @@
     const j = vJobs.get(i) || {}, n = vnOf(i);
     if (j.pics) vPhotos(i, j.pics); else if (j.mp3) vTake(i, j.mp3); else if (j.study && n && n.src === vHash(rawOf(i))) vStudy(i); else vMake(i, true);
   }
-  function voiceReset() { vGen++; store.set(VPK, {}); vNew.clear(); vNewSave(); [...naps].forEach(f => f()); trPick.clear(); trJobs.clear(); try { localStorage.removeItem(TRK); localStorage.removeItem(TRF); } catch (e) {} if (vRec) vRec.drop = true; vStop(); recDropAll(); allRefs().forEach(k => { if (snOf(k) && !isMine(k)) vnDrop(snOf(k)); }); vJobs.clear(); vnCache.clear(); vnTried.clear(); if (token) vApi("DELETE", { all: "1" }).catch(() => {}); }
+  function voiceReset(mineToo) { vGen++; store.set(VPK, {}); vNew.clear(); vNewSave(); [...naps].forEach(f => f()); trPick.clear(); trJobs.clear(); try { localStorage.removeItem(TRK); localStorage.removeItem(TRF); } catch (e) {} if (vRec) vRec.drop = true; vStop(); recDropAll(); allRefs().forEach(k => { if (snOf(k) && !isMine(k)) vnDrop(snOf(k)); }); vJobs.clear(); vnCache.clear(); vnTried.clear(); if (token) vApi("DELETE", { all: "1", ...(mineToo ? { mine: "1" } : {}) }).catch(() => {}); }
   // Pressing a button here must not take the focus out of the writing box first: that redraws the day and loses the press.
   document.addEventListener("mousedown", e => { if (e.target.closest(".vbtn,.pop>summary")) e.preventDefault(); });
   document.addEventListener("click", e => {
     const g = e.target.closest("[data-goday]"); if (g) { const r = $("reader"); if (r.open) r.close(); selDay = +g.dataset.goday; stripMove = "center"; go("today"); window.scrollTo({ top: 0 }); return; }
-    const b = e.target.closest(".vbtn"); if (!b) return; const i = +b.dataset.i, a = document.activeElement; if (isNote(a)) a.blur();
+    const b = e.target.closest(".vbtn[data-a]"); if (!b) return; const i = +b.dataset.i, a = document.activeElement; if (isNote(a)) a.blur();
     ({ vMic: k => vStart(k), vStop, vGoOn, vUse, vCancel, vYes, vAgain, vMore, vMakeNow, vMake: k => vMake(k), vStudy: k => vStudy(k), vRetry, vDone, vShut, vPic, vLook })[b.dataset.a](i);
   });
   document.addEventListener("change", e => { if (e.target.id !== "vFile" || !e.target.files.length) return; const f = e.target.files[0], i = +e.target.dataset.i; e.target.value = ""; vTake(i, f); });

@@ -23,7 +23,7 @@ const E = { REFLECTION_EMAILS: "kamel@example.com" }, H = { "/api/five-day-plan-
 const server = http.createServer((q, r) => { const p = q.url.split("?")[0]; if (H[p]) { q.headers["x-vercel-oidc-token"] = "t"; return H[p](q, r); } if (p.startsWith("/api/")) { r.statusCode = 503; return r.end("{}"); } r.setHeader("Content-Type", "text/html"); r.end(fs.readFileSync(path.join(OUT, "index.html"))); }).listen(0);
 const base = `http://127.0.0.1:${server.address().port}/five-day-plan/`, expect = (c, m) => { if (!c) throw new Error("FAILED: " + m); }, soon = async (f, m) => { for (let i = 0; i < 160; i++) { if (await f()) return; await new Promise(r => setTimeout(r, 50)); } throw new Error("FAILED: " + m); };
 const mine = () => Object.values(JSON.parse(db.get("five-day-plan:kamel")).mine || {}).filter(e => e.note || e.ph), kept = () => [...db.keys()].filter(k => k.startsWith("five-day-plan-photo:")).length;
-const browser = await chromium.launch(), errors = [], BOX = "#jNew .rich", PIC = "#jNew [data-a=vPic]", row = "#journal :is(.kr,.ke,.kq,.ent)";
+const browser = await chromium.launch(), errors = [], BOX = "#jNew .rich", PIC = "#jNew [data-a=vPic]", row = "#journal .jc.my";
 try {
   // A written page, drawn here, bigger than what is sent.
   const q = await browser.newPage({ viewport: { width: 1500, height: 2000 }, deviceScaleFactor: 2 }); await q.setContent(`<body style="margin:0;background:#4a3d33"><div dir="rtl" style="position:absolute;inset:90px;padding:80px;background:repeating-linear-gradient(#f3e7cf 0 88px,#cdbf9f 88px 90px);font:italic 56px/90px serif;color:#222">${F.mdToHtml(PAGE.lines.join("\n"))}</div>`); const file = await q.screenshot({ type: "jpeg", quality: 90 }); await q.close();
@@ -54,7 +54,7 @@ try {
     if (!(await p.isVisible(PIC))) await p.click("#jFold .jplus"); down = 1; await pick(); await p.waitForSelector("#jNew .vmsg.bad"); await shot("7-no-credit"); down = 0; await p.click("#jNew [data-a=vRetry]"); await p.waitForSelector(BOX + " hr"); expect(kept() === 2 && mine().length === 2, name + ": read again, not saved twice");
     await p.click("#jNew [data-a=vDone]"); await p.click("#jFold .jplus"); empty = true; await pick(2); await soon(async () => (await p.locator("#jNew .wph .ph").count()) === 2 && !(await p.isVisible("#jNew .vpage")), name + ": two photos without words"); await soon(() => mine().length === 3, name + ": photos alone are an entry"); empty = false;
     // After a reload the photo's words can still be read.
-    await p.reload(); await p.waitForSelector("#jFold .jplus"); expect(await p.locator(row).count() === 3, name + ": all still there");
+    await p.reload(); await p.waitForSelector("#jFold .jplus"); await soon(async () => (await p.locator(row).count()) === 3, name + ": all still there");
     await c.close(); console.log("✓", name);
   }
   expect(!errors.length, "page errors: " + errors.join(" | ")); console.log("all passed");

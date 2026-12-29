@@ -66,6 +66,7 @@ PUBLIC_GOOGLE_CLIENT_ID=ours.apps.googleusercontent.com node tools/build.mjs fiv
 NODE_PATH=$(npm root -g) node tests/five-day-plan-voice.e2e.mjs desktop   # same build; also run with: mobile, background, cancel, away, cancel
 NODE_PATH=$(npm root -g) node tests/five-day-plan-mine.e2e.mjs              # same build: the personal journal
 NODE_PATH=$(npm root -g) node tests/five-day-plan-photo.e2e.mjs             # same build: a photo of a written page
+NODE_PATH=$(npm root -g) node tests/five-day-plan-cards.e2e.mjs - phone     # same build: the Journal as cards; also run with: phone-ar, desktop, look1-ar
 NODE_PATH=$(npm root -g) node tests/five-day-plan-looks.e2e.mjs             # same build: the three looks
 NODE_PATH=$(npm root -g) node tests/five-day-plan-app.e2e.mjs               # same build: the Home Screen app, offline and the reminder
 ```
@@ -73,7 +74,7 @@ NODE_PATH=$(npm root -g) node tests/five-day-plan-app.e2e.mjs               # sa
 - Pages can read public build-time settings: `"%ENV:PUBLIC_NAME%"` in a page becomes that env var as a JSON string. Only `PUBLIC_*` names, never secrets.
 - Making notes from a reflection (/five-day-plan/) is open to everyone who signs in, with limits (`api/five-day-plan-voice.js`). `REFLECTION_EMAILS` in Vercel lists Kamel's own Google emails: no limits, and Study Notes in "man of God" wording.
 - /reading-plan/ was retired; it redirects to /five-day-plan/ (vercel.json).
-- The Five-Day plan's sync (/five-day-plan/) needs Vercel env vars `PUBLIC_GOOGLE_CLIENT_ID` and Upstash Redis (`KV_REST_API_URL`, `KV_REST_API_TOKEN`); without them the page works on each device only. See `books/five-day-plan/NOTES.md`.
+- The Five-Day plan's sync (/five-day-plan/) needs Vercel env vars `PUBLIC_GOOGLE_CLIENT_ID` and Upstash Redis (`KV_REST_API_URL`, `KV_REST_API_TOKEN`); without them the page works on each device only. See `books/five-day-plan/NOTES.md`. `ANTHROPIC_API_KEY` (optional, paid) lets Claude read photos of Arabic handwriting.
 
 - Open `dist/index.html` or `dist/<slug>/index.html` in a browser to look.
 - **Deploy = push to `main`.** Vercel (project "daniel", id prj_BiEIvP3TI6BA8y6Om46x2KWuChDu, team team_T63cKq45JhwnLLhimPJiA4Nf) runs `node tools/build.mjs` and serves `dist/`. Settings are in `vercel.json`. The old daniel.kamelnabil.com address is sent to /daniel/ by a redirect in `vercel.json` and, as a fallback, a one-line script at the top of `hub/index.html`.

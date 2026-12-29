@@ -1,7 +1,8 @@
 // Five-Day Bible Plan photos: small JPEG/PNG/WebP data URLs attached to reflections, one Redis key each.
 //   POST {data, mine}  → {id}     (signed in; at most MAX_PHOTOS per person; mine: a personal journal photo)
+//   POST {move: [ids], mine} → 204  (an entry changed its kind: its photos go to the personal journal, or leave it)
 //   GET ?id=…          → {data}
-//   DELETE ?id=…       → 204      DELETE ?all=1 → 204 (start over; the personal journal's photos stay)
+//   DELETE ?id=…       → 204      DELETE ?all=1 → 204 (start over; the personal journal's photos stay, or go too with &mine=1)
 import { randomBytes } from "node:crypto";
 import { verify, redis, readBody } from "./_sync.js";
 
@@ -21,6 +22,11 @@ export function makeHandler(fetchImpl = fetch, rand = () => randomBytes(12)) {
       const set = "five-day-plan-photos:" + sub, mine = "five-day-plan-photos-mine:" + sub, key = id => "five-day-plan-photo:" + sub + ":" + id;
       if (req.method === "POST") {
         let body; try { body = await readBody(req, MAX_BYTES + 200); } catch (e) { return send(e.status || 400, { error: "bad body" }); }
+        if (body && Array.isArray(body.move)) {
+          const ids = body.move.slice(0, 20).filter(i => typeof i === "string" && ID_RE.test(i)), has = (await redis(["SMEMBERS", set], fetchImpl)) || [];
+          for (const i of ids) if (has.includes(i)) await redis([body.mine === true ? "SADD" : "SREM", mine, i], fetchImpl);
+          return send(204);
+        }
         const data = body && body.data;
         if (typeof data !== "string" || data.length > MAX_BYTES || !DATA_RE.test(data)) return send(400, { error: "not a small photo" });
         if (Number(await redis(["SCARD", set], fetchImpl)) >= MAX_PHOTOS) return send(409, { error: "photo limit reached" });
@@ -31,8 +37,9 @@ export function makeHandler(fetchImpl = fetch, rand = () => randomBytes(12)) {
         return send(200, { id });
       }
       if (req.method === "DELETE" && q.all === "1") {
-        const own = (await redis(["SMEMBERS", mine], fetchImpl)) || [], ids = ((await redis(["SMEMBERS", set], fetchImpl)) || []).filter(i => !own.includes(i));
+        const own = q.mine === "1" ? [] : (await redis(["SMEMBERS", mine], fetchImpl)) || [], ids = ((await redis(["SMEMBERS", set], fetchImpl)) || []).filter(i => !own.includes(i));
         if (ids.length) { await redis(["DEL", ...ids.filter(i => ID_RE.test(i)).map(key)], fetchImpl); await redis(["SREM", set, ...ids], fetchImpl); }
+        if (q.mine === "1") await redis(["DEL", mine], fetchImpl);
         return send(204);
       }
       const id = String(q.id || "");

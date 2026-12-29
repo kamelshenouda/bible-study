@@ -202,7 +202,14 @@ test("photos API: signed in only, small images only, own keys, delete one or all
   const m = (await call(handler, "POST", "alice", { data: photo, mine: true })).body.id;
   assert.equal((await get(null, { all: "1" })).statusCode, 204);
   assert.equal(db.size, 1); assert.equal((await get(m)).body.data, photo); // the personal journal's photos stay when the plan starts over
-  await get(null, { id: m }); assert.equal(db.size, 0);
+  // an entry changed its kind: its photo leaves the personal journal, or joins it; only my own photos move
+  const move = (who, ids, mine) => call(handler, "POST", who, { move: ids, mine });
+  assert.equal((await move("alice", [m, "../x"], false)).statusCode, 204);
+  assert.equal((await get(null, { all: "1" })).statusCode, 204); assert.equal((await get(m)).statusCode, 404);
+  const own = (await call(handler, "POST", "alice", { data: photo })).body.id;
+  await move("alice", [own], true); await get(null, { all: "1" }); assert.equal((await get(own)).body.data, photo);
+  assert.equal((await get(null, { all: "1", mine: "1" })).statusCode, 204); assert.equal((await get(own)).statusCode, 404);
+  assert.equal(db.size, 0);
 });
 
 test("lifetime: years left until 80 or 90, times through each Testament; past it, the next 10 years", () => {

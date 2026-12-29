@@ -213,12 +213,13 @@
   function lookJournal() {
     const L = look(), tx = t(), x = lk(), all = lookKeys(jFold), bible = jFold === "bible", q = $("jq"), find = $("jFind").classList.contains("on"), ico = (id, n, l, on) => `<button type="button" class="kico" id="${id}" aria-label="${esc(l)}"${on === undefined ? "" : ` aria-pressed="${on}"`}>${li(n)}</button>`;
     $("journalH").textContent = tx.vJournal; $("journalN").textContent = all.length ? countOf(all) : "";
-    $("jSz").innerHTML = all.length ? ico("kFind", "search", x.search, find) + (L === 1 ? ico("kCal", "cal", x.cal, calOn) : "") : "";
+    $("jSz").innerHTML = all.length ? ico("kFind", "search", x.search, find) + (L === 1 && bible ? ico("kCal", "cal", x.cal, calOn) : "") : "";
     $("expBtn").innerHTML = li("out"); $("expBtn").setAttribute("aria-label", tx.exBtn); $("expBtn").hidden = !all.length; $("jFind").hidden = !all.length || !find;
     q.placeholder = jFold === "bible" ? tx.jSearch : mt().find; q.setAttribute("aria-label", q.placeholder);
     if (!all.length && jFold === "mine") { $("journal").innerHTML = mineEmpty(); return; }
     if (!all.length) { // the same invitation as in the current design
       const p = lookPick; lookPick = 0; drawJournal(); lookPick = p; $("journalH").textContent = tx.vJournal; $("jSz").innerHTML = ""; return; }
+    if (!bible) { $("jChips").innerHTML = ""; return drawCards(all.filter(lookMatch)); }
     const cnt = new Map(); all.forEach(k => reflBooks(k).forEach(b => cnt.set(b, (cnt.get(b) || 0) + 1)));
     if (jf.includes(":") && !cnt.has(jf)) jf = "all";
     if (L === 3 && !bible) jf = "all"; else if (L === 3 && jf === "all" && !jAll) { const cur = ["o", "n"].map(l => l + ":" + curBook(l)).find(k => cnt.has(k)); jf = cur || [...cnt.keys()][0] || "all"; } // opens on the book you are in
@@ -288,8 +289,8 @@
   }
   // "My reflections" at the end of a card: to the Journal, with that reflection open on my own points; back lands on it in the list.
   function toRefl(k) {
-    if (view !== "journal") go("journal"); lkSeg = "refl";
-    if (look()) { rIds = lookKeys(); rAt = rIds.indexOf(k); if (!$("reader").open) $("reader").showModal(); renderReader(); const r = document.querySelector(`#journal [data-rk="${k}"]`); if (r) r.scrollIntoView({ block: "center" }); }
+    foldSet("all"); if (view !== "journal") go("journal"); else renderJournal(); lkSeg = "refl"; zFrom = k;
+    if (look()) { rIds = lookKeys(); rAt = rIds.indexOf(k); if (!$("reader").open) $("reader").showModal(); renderReader(); const r = cardOf(k); if (r) r.scrollIntoView({ block: "center" }); }
     else openReader(dayOf(k));
     const d = $("reader"), p = look() === 3 ? null : [...d.querySelectorAll(".prefl")][look() ? 0 : Math.max(0, refs(dayOf(k)).indexOf(k))]; if (p) d.scrollTop += p.getBoundingClientRect().top - d.getBoundingClientRect().top - 70;
   }
