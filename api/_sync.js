@@ -50,8 +50,8 @@ export async function readBody(req, maxBytes) {
   return JSON.parse(raw || "null");
 }
 
-// extra(who): more fields for the GET answer, about the person who asks.
-export function makeSyncHandler({ prefix, clean, keep, merge, extra, maxBytes = 20000 }, fetchImpl = fetch) {
+// extra(who): more fields for the GET answer, about the person who asks. seen(who, state): runs after each GET.
+export function makeSyncHandler({ prefix, clean, keep, merge, extra, seen, maxBytes = 20000 }, fetchImpl = fetch) {
   return async function handler(req, res) {
     res.setHeader("Cache-Control", "no-store");
     const send = (status, obj) => { res.statusCode = status; if (obj === undefined) return res.end(); res.setHeader("Content-Type", "application/json"); res.end(JSON.stringify(obj)); };
@@ -63,6 +63,7 @@ export function makeSyncHandler({ prefix, clean, keep, merge, extra, maxBytes = 
       if (req.method === "GET") {
         const raw = await redis(["GET", key], fetchImpl);
         let saved = null; try { saved = clean(JSON.parse(raw)); } catch (e) {}
+        if (seen) await seen(who, saved, fetchImpl);
         return send(200, { state: saved, ...(extra ? extra(who) : {}) });
       }
       if (req.method === "DELETE") { await redis(["DEL", key], fetchImpl); return send(204); }

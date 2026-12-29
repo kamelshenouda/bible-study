@@ -8,6 +8,9 @@
     "api/five-day-plan-remind.js": {
       "experimentalTriggers": [{ "type": "schedule/v1beta" }]
     },
+    "api/five-day-plan-whatsapp-daily.js": {
+      "experimentalTriggers": [{ "type": "schedule/v1beta" }]
+    },
     "api/five-day-plan-drive-daily.js": {
       "experimentalTriggers": [{ "type": "schedule/v1beta" }],
       "includeFiles": "shared/bible/ar_svd.json"
@@ -26,6 +29,16 @@
     "five-day-plan-remind": {
       "schedule": "*/15 * * * *",
       "function": "api/five-day-plan-remind"
+    },
+    "five-day-plan-whatsapp-morning": {
+      "schedule": "0 7 * * *",
+      "timezone": "Africa/Cairo",
+      "function": "api/five-day-plan-whatsapp-daily"
+    },
+    "five-day-plan-whatsapp-evening": {
+      "schedule": "0 21 * * *",
+      "timezone": "Africa/Cairo",
+      "function": "api/five-day-plan-whatsapp-daily"
     },
     "five-day-plan-drive-daily": {
       "schedule": "0 1 * * *",
