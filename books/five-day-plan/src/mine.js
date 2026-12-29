@@ -78,8 +78,8 @@
 
   // ---------- a photo of a written page ----------
   // Kamel (29 Dec 2026): "allow adding a photo, and read this photo … transform all its text into text". The photo stays with the
-  // entry, and its words go into the writing box, line by line as on the page, to check and change. They are not organized by
-  // themselves. pics: the photos of one go, { file, id (once it is saved), done (once it is read) }.
+  // entry, and its words are organized by themselves as soon as they are read (Kamel, the same evening: "I had to generate the notes
+  // my self"). "Edit my words" opens them line by line as on the page. pics: the photos of one go, { file, id (once it is saved), done (once it is read) }.
   function vPic(k) {
     if (needSignIn(() => {})) return; const x = document.createElement("input"); x.type = "file"; x.accept = "image/*"; x.multiple = true; x.hidden = true; x.id = "minePic"; const old = $("minePic"); if (old) old.remove();
     x.onchange = () => { const fs = [...x.files]; x.remove(); if (fs.length) vPhotos(k, fs.map(file => ({ file }))); }; document.body.append(x); x.click();
@@ -101,7 +101,7 @@
         const r = await sent(() => vApi("POST", null, { photo })); if (gone()) return; p.done = true;
         if (r.text) { words = true; const old = noteOf(k).trim(), all = (old ? old + "\n\n" : "") + r.text; delete drafts[k]; vPatch(k, { note: all.slice(0, F.NOTE_MAX) }); if (all.length > F.NOTE_MAX) toast(vt().eFull); unsure.push(...r.unsure); mineDraw(k); }
       }
-      vTakes.delete(k); const x = mt(), say = !words ? x.phNone : unsure.length ? x.phCheck(unsure.map(u => x.phOr(u.word, u.maybe)).join(lang === "ar" ? "، " : ", ")) : ""; job(k, say ? { idle: true, say } : null);
+      vTakes.delete(k); const x = mt(), say = !words ? x.phNone : unsure.length ? x.phCheck(unsure.map(u => x.phOr(u.word, u.maybe)).join(lang === "ar" ? "، " : ", ")) : ""; job(k); if (words && vCanMake(k) && !fewWords(k)) vMake(k, true); else if (say) job(k, { idle: true, say });
     } catch (e) { if (gone()) return; const say = { ePay: "ePhPay", eLimit: "ePhLimit", ePhoto: "ePhoto", eLong: "ePhoto" }[e.say] || "ePhNet", left = pics.filter(p => !p.done); vTakes.delete(k); job(k, { err: say, pics: say === "ePhoto" ? null : left }); }
   }
   // Cancelled while reading: the photos that were just added go too.
@@ -116,10 +116,13 @@
   const mineSlots = n => (n.parts || []).flatMap(o => [[o, "h"], ...o.items.map(x => [x, "s"])]);
   // Points that follow each other are one list.
   const mineRuns = o => o.items.reduce((a, x) => { const l = a[a.length - 1]; if (x.k === "b" && l && l.k === "b") l.s.push(x.s); else a.push({ k: x.k, s: [x.s] }); return a; }, []);
-  const mineHtml = n => `<div class="vnote mnote" ${vDir(n.lang)}>${n.parts.map(o => `<section>${o.h ? `<h4>${esc(o.h)}</h4>` : ""}${mineRuns(o).map(r => r.k === "b" ? `<ul>${r.s.map(s => `<li>${esc(s)}</li>`).join("")}</ul>` : `<p>${esc(r.s[0])}</p>`).join("")}</section>`).join("")}</div>`;
+  // On a photographed page, what I underlined is bold and what I drew a box around has one here too.
+  const mineLine = s => esc(s).replace(/\[\*\*(.+?)\*\*\]/g, "<mark>$1</mark>").replace(/\*\*(.+?)\*\*/g, "<b>$1</b>"), unmark = s => F.mdPlain(s.replace(/\[(\*\*.+?\*\*)\]/g, "$1"));
+  const wayOf = (s, n) => { const w = dirOf(s), own = n.lang === "ar" ? "rtl" : "ltr"; return w && w !== own ? ` dir="${w}"` : ""; }; // an English line on an Arabic page reads from the left
+  const mineHtml = n => `<div class="vnote mnote" ${vDir(n.lang)}>${n.parts.map(o => `<section>${o.h ? `<h4${wayOf(o.h, n)}>${esc(o.h)}</h4>` : ""}${mineRuns(o).map(r => r.k === "b" ? `<ul${wayOf(r.s.join(" "), n)}>${r.s.map(s => `<li>${mineLine(s)}</li>`).join("")}</ul>` : `<p${wayOf(r.s[0], n)}>${mineLine(r.s[0])}</p>`).join("")}</section>`).join("")}</div>`;
   const mineMd = n => [...(n.title ? [`### ${n.title}`, ""] : []), ...n.parts.flatMap(o => [...(o.h ? [`**${o.h}**`, ""] : []), ...mineRuns(o).flatMap(r => [...r.s.map(s => r.k === "b" ? `- ${s}` : s), ""])])];
   function mineItem(k) { // one line of the list
     const n = nOf(k), all = F.mdPlain(noteNow(k)).trim(), raw = all.replace(/\s+/g, " "), title = n && n.title, first = phOf(k).length && all.split("\n").find(l => /\p{L}/u.test(l)); // a photographed page: its own title, not its date
-    const body = n && n.parts.length ? n.parts[0].items[0].s : first || raw || (phOf(k).length ? mt().phOnly : "");
+    const body = n && n.parts.length ? unmark(n.parts[0].items[0].s) : first || raw || (phOf(k).length ? mt().phOnly : "");
     return { k, i: k, line: title && look() !== 1 ? body : "", title: title || body.slice(0, 200) || mt().fresh, own: !title, where: jFold === "mine" ? mineWhen(k) : mt().name, d: dateOf(k) };
   }

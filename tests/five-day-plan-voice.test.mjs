@@ -274,15 +274,15 @@ test("a photo of a page: every line in order, the second look's corrections, wor
 });
 
 test("a photo is read as plain text, and one bad answer is never the end", async () => {
-  const photo = "data:image/jpeg;base64,/9j/4AAQ", go = async (...answers) => { const w = world(b => b.messages[0].content.startsWith("You compare") ? { text: 1, choices: [said('[{"unsure": "هادي", "maybe": "هدي"}, {"unsure": "gone", "maybe": "x"}]')] } : { text: 1, choices: [answers.shift()] });
+  const photo = "data:image/jpeg;base64,/9j/4AAQ", go = async (...answers) => { const w = world(b => b.messages[0].content.startsWith("You read a page") ? [] : b.messages[0].content.startsWith("You compare") ? { text: 1, choices: [said('[{"unsure": "هادي", "maybe": "هدي"}, {"unsure": "gone", "maybe": "x"}]')] } : { text: 1, choices: [answers.shift()] });
     const r = await w.run(w.h, "POST", "guest", { photo }); return { ...r, asked: w.asked }; };
   const said = (content, finish_reason = "stop") => ({ finish_reason, message: { content } });
   let r = await go(said('```\n29/12\n\nصباح [هادي] ....\nقال "تعالوا"\n```'));
-  assert.deepEqual([r.status, r.body.text, r.asked.length], [200, '29/12\n\nصباح [هادي] ....\nقال "تعالوا"', 2]);
+  assert.deepEqual([r.status, r.body.text, r.asked.length], [200, '29/12\n\nصباح [هادي] ....\nقال "تعالوا"', 3]); // read, its verses, the second look
   assert.deepEqual(r.body.unsure, [{ word: "هادي", maybe: "هدي" }]);
   assert.ok(!/JSON object|unsure/.test(r.asked[0].messages[0].content) && r.asked[0].messages[0].content.includes("plain text"));
   r = await go(said("only the first li", "content_filter"), said('{"lines": ["**يوم**", "قال "تعالوا إليّ" يا رب", "a \\"b\\" c"], "unsure": [], "hand": true}')); // cut off, then bare quotation marks
-  assert.deepEqual([r.status, r.body.text, r.asked.length], [200, '**يوم**\nقال "تعالوا إليّ" يا رب\na "b" c', 3]);
+  assert.deepEqual([r.status, r.body.text, r.asked.length], [200, '**يوم**\nقال "تعالوا إليّ" يا رب\na "b" c', 4]);
   r = await go(said("Title\n" + "same line\nother\n".repeat(400), "length")); assert.equal(r.body.text, "Title\nsame line\nother"); // caught in a loop
   r = await go(said("NONE")); assert.deepEqual([r.status, r.body.text], [200, ""]);
   r = await go(said("", "content_filter"), said("", "content_filter")); assert.equal(r.status, 502);
@@ -300,7 +300,7 @@ test("Claude reads only Arabic handwriting, and the free reading stands when it 
   r = await go(["My own words"], say({})); assert.deepEqual([r.text, r.sent.length], ["My own words", 0], "English handwriting stays free");
   r = await go(["Printed كلام"], say({})); assert.equal(r.sent.length, 0, "printed Arabic stays free");
   r = await go(["يوم"], say({}), ""); assert.deepEqual([r.text, r.sent.length], ["يوم", 0], "no key");
-  for (const bad of [say({ lines: ["x"], unsure: [] }, "max_tokens"), say({ lines: [], unsure: [] }), { type: "error", error: { type: "invalid_request_error", message: "credit" } }]) { r = await go(["يوم"], bad); assert.deepEqual([r.text, r.free], ["يوم", 2]); }
+  for (const bad of [say({ lines: ["x"], unsure: [] }, "max_tokens"), say({ lines: [], unsure: [] }), { type: "error", error: { type: "invalid_request_error", message: "credit" } }]) { r = await go(["يوم"], bad); assert.deepEqual([r.text, r.free], ["يوم", 3]); }
 });
 
 test("a page that quotes the Bible: the second look gets the printed verses, everyday words get none", async () => {
@@ -311,13 +311,25 @@ test("a page that quotes the Bible: the second look gets the printed verses, eve
   const mend = l => mendQuotes(l, quoted(l));
   assert.deepEqual(mend(["**في مراع خضر** يربصني إلى مياه الراحه", "وقعدت مع أخويا نتكلم"]), ["**في مراع خضر** يربضني إلى مياه الراحه", "وقعدت مع أخويا نتكلم"], "a misread word of a verse");
   assert.deepEqual(mend(["في مراع خضر يربض صديقي إلى مياه الراحة"]), ["في مراع خضر يربض صديقي إلى مياه الراحة"], "a real word I chose stays");
-  const photo = "data:image/jpeg;base64,/9j/4AAQ", w = world(b => ({ text: 1, choices: [{ finish_reason: "stop", message: { content: b.messages[0].content.startsWith("You compare") ? '[{"line": 1, "text": "في مراع خضر يربضني الى مياه الراحة"}]' : "في مراغ خضر يربطني الى مياه الراحة" } }] }));
-  const r = await w.run(w.h, "POST", "guest", { photo }); assert.equal(r.body.text, "في مراع خضر يربضني الى مياه الراحة"); assert.match(w.asked[1].messages[1].content[0].text, /<verses>\nالمزامير 23:2: .?في مراع/);
+  assert.deepEqual(mend(["لانههكذا احب الله العالم حتى بذل ابنه"]), ["لانه هكذا احب الله العالم حتى بذل ابنه"], "two words read as one");
+  const photo = "data:image/jpeg;base64,/9j/4AAQ", w = world(b => ({ text: 1, choices: [{ finish_reason: "stop", message: { content: b.messages[0].content.includes("<verses> has them") ? "في مراع خضر يربضني الى مياه الراحة" : "في مراغ خضر يربطني الى مياه الراحة" } }] }));
+  const r = await w.run(w.h, "POST", "guest", { photo }); assert.equal(r.body.text, "في مراع خضر يربضني الى مياه الراحة"); assert.match(w.asked[2].messages[1].content[0].text, /<verses>\nالمزامير 23:2: .?في مراع/);
 });
 
-test("a photographed page is organized in its own wording: no Egyptian pass, no date in the title", async () => {
-  const w = world(b => b.messages[0].content.startsWith("You put") ? { title: "يوم جميل 29/12/2026", parts: [{ heading: "صلاتي", blocks: [{ p: "مشيت على البحر .... سوف أرجع غداً" }] }] } : []);
-  const { tidy } = await import("../api/_voice.js"), n = await tidy("29/12/2026\nيوم جميل\nمشيت على البحر .... سوف أرجع غداً", "t", w.f, true);
-  assert.deepEqual([n.title, n.parts[0].items[0].s, n.eg, w.asked.length], ["يوم جميل", "مشيت على البحر .... سوف أرجع غداً", true, 2]);
-  assert.match(w.asked[0].messages[0].content, /exactly in their wording/);
+test("the verses a page echoes are named first, then the page is read again with them", async () => {
+  const photo = "data:image/jpeg;base64,/9j/4AAQ", plain = content => ({ text: 1, choices: [{ finish_reason: "stop", message: { content } }] });
+  const go = async second => { const w = world(b => { const c = b.messages[0].content; return c.startsWith("You read a page") ? [{ line: 2, ref: "PSA 23:2" }, { line: 2, ref: "XXX 1:1" }] : c.startsWith("You compare") ? [] : c.includes("<verses> has them") ? plain(second) : plain("هدوء\nفي مواعيد خضر يريحني يا رب"); }); return { r: (await w.run(w.h, "POST", "guest", { photo })).body, asked: w.asked }; };
+  let x = await go('هدوء\nفي مراع خضر يربضني و يهديني يا رب ""'); assert.equal(x.r.text, "هدوء\nفي مراع خضر يربضني ويهديني يا رب"); assert.equal(x.asked.length, 3);
+  assert.match(x.asked[2].messages[1].content[0].text, /<verses>\nالمزامير 23:2: /); assert.ok(!x.asked[2].messages[1].content[0].text.includes("XXX"));
+  x = await go("هدوء"); assert.equal(x.r.text, "هدوء\nفي مواعيد خضر يريحني يا رب", "a second reading with a part missing is not used"); assert.equal(x.asked.length, 4);
+});
+
+test("a photographed page keeps every line as it stands: the AI only says which lines belong together", async () => {
+  const { tidy } = await import("../api/_voice.js"), page = "29/12/2026\n**يوم جميل**\nمشيت على **البحر** .... وسوف\nأرجع غداً\n---\n[**أشكرك**] يا رب\nBread\nWater\nLight", go = async a => { const w = world(() => a); return { n: await tidy(page, "t", w.f, true), w }; };
+  let { n, w } = await go({ title_line: 1, title: "", parts: [{ heading: "على البحر", blocks: [{ p: [2, 3] }] }, { heading: "شكر", blocks: [{ p: [4] }, { points: [5, 7] }] }] }); // line 6 was forgotten
+  assert.deepEqual([n.title, n.eg, n.lang, w.asked.length], ["يوم جميل", true, "ar", 1]); assert.match(w.asked[0].messages[1].content, /3\. أرجع غداً\n---\n4\. /);
+  assert.deepEqual(n.parts, [{ h: "على البحر", items: [{ k: "p", s: "مشيت على **البحر** .... وسوف أرجع غداً" }] }, { h: "شكر", items: [{ k: "p", s: "[**أشكرك**] يا رب" }, { k: "b", s: "Bread" }, { k: "p", s: "Water" }, { k: "b", s: "Light" }] }]);
+  ({ n } = await go({ title_line: 0, title: "البحر", parts: [{ heading: "ب", blocks: [{ p: [7, 1] }] }, { heading: "أ", blocks: [{ p: [2] }] }] })); // out of order
+  assert.equal(n.title, "البحر"); assert.deepEqual(n.parts.flatMap(o => o.items.map(i => i.s)).join(" "), page.split("\n").filter(l => l !== "---").slice(1).join(" "));
+  const long = world(b => b.messages[0].content.startsWith("You put") ? { title: "يوم", parts: [{ heading: "صلاتي", blocks: [{ p: "مشيت" }] }] } : []); await tidy("كلمة ".repeat(100), "t", long.f, true); assert.match(long.asked[0].messages[0].content, /exactly in their wording/);
 });

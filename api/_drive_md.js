@@ -11,6 +11,7 @@ const L = {
 const BOOKS = [...F.OT, ...F.NT];
 const plain = s => String(s || "").replace(/[\u2066-\u2069\u200e\u200f]/g, "").replace(/\s+/g, " ").trim();
 const put = s => plain(s).replace(/[\\*_]/g, "\\$&").replace(/^(#|[-+>]\s|\d+[.)]\s)/, "\\$1");
+const bold = s => put(s).replace(/\\\*\\\*(.+?)\\\*\\\*/g, "**$1**"); // words underlined on a photographed page
 const get = s => plain(String(s).replace(/&nbsp;/g, " ").replace(/\\([\\`*_{}[\]()#+\-.!>~|<&])/g, "\u0001$1").replace(/(^|[^\u0001])\*{1,3}/g, "$1").replace(/\u0001/g, ""));
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 const label = s => get(s).replace(/[:：]\s*$/, "").toLowerCase();
@@ -72,7 +73,7 @@ export function render(it) {
   // In the order of the app: the Study Notes (or the organized words) first, then the reflections, and my own words at the end.
   if (n && n.kind === "mine") {
     p("## " + x.mine);
-    for (const o of arr(n.parts)) { if (plain(o.h)) p("### " + put(o.h)); let bul = false; for (const i of arr(o.items)) { if (i.k === "b") { out.push("- " + put(i.s)); bul = true; } else { if (bul) out.push(""); bul = false; p(put(i.s)); } } if (bul) out.push(""); }
+    for (const o of arr(n.parts)) { if (plain(o.h)) p("### " + put(o.h)); let bul = false; for (const i of arr(o.items)) { if (i.k === "b") { out.push("- " + bold(i.s)); bul = true; } else { if (bul) out.push(""); bul = false; p(bold(i.s)); } } if (bul) out.push(""); }
   } else if (n) {
     const s = n.study; if (s) {
       const z = s.lang === "ar" ? "ar" : "en", y = L[z];

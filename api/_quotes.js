@@ -47,6 +47,10 @@ export function mendQuotes(lines, verses) {
       flat.some((v, q) => v.some((x, k) => { if (x === w || !near(w, x)) return false;
         const side = d => n + d >= 0 && n + d < at.length && v[k + d] !== undefined && v[k + d].length > 1 && near(is(at[n + d]), v[k + d]); if (!side(-1) && !side(1)) return false;
         const alone = n && bits[at[n - 1]] === "و"; out[i] = alone ? printed[q][k].replace(/^و/, "") : printed[q][k]; return true; })); });
+    // Two words of the verse written close together are easily read as one: only when the verse's next two words follow.
+    at.forEach((i, n) => { const w = is(i), n1 = n + 1 < at.length && is(at[n + 1]), n2 = n + 2 < at.length && is(at[n + 2]); if (!n1 || !n2 || w.length < 4) return;
+      flat.some((v, q) => v.some((x, k) => { if (v[k + 2] !== n1 || v[k + 3] !== n2 || x === w || v[k + 1] === w) return false; const cut = /^[وف]/.test(x) && x[0] !== w[0] ? 1 : 0, a = x.slice(cut);
+        if (!w.startsWith(a) || a.length < 3 || w.length <= a.length || apart(w, a + v[k + 1]) > 2) return false; out[i] = printed[q][k].slice(cut) + " " + printed[q][k + 1]; return true; })); });
     return out.join("");
   });
 }

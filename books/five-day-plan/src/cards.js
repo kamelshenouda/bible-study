@@ -5,24 +5,34 @@
   // cards; Bible keeps its own list.
   const cardPrev = k => { const n = nOf(k); if (!n) { const s = noteNow(k); return `<div class="rtext md" dir="${dirOf(s)}">${F.mdToHtml(s)}</div>`; }
     if (n.parts) return mineHtml(n); const s = n.study, l = [...n.saw, ...n.me].slice(0, 8); return `<div class="vnote" ${vDir(n.lang)}>${s ? `<p class="jkey">${esc(s.principle)}</p>` : ""}${l.map(x => `<p>${esc(x)}</p>`).join("")}</div>`; };
+  // The card's few lines: the words alone, without their headings and marks, so the title stands out.
+  const cardSum = k => { const n = nOf(k); if (!n) { const s = F.mdPlain(noteNow(k)).trim(); return s ? `<div class="vnote jsum" ${vDir(dirOf(s) === "rtl" ? "ar" : "en")}><p>${esc(s)}</p></div>` : ""; }
+    const s = n.study, l = n.parts ? n.parts.flatMap(o => o.items.map((x, q) => (x.k === "b" && q && o.items[q - 1].k === "b" ? "· " : "") + x.s)) : [...(s ? [keyLine(n)] : []), ...n.saw, ...n.me];
+    return `<div class="vnote jsum" ${vDir(n.lang)}>${l.slice(0, 7).map(x => `<p${wayOf(x, n)}>${mineLine(x)}</p>`).join(" ")}</div>`; };
+  // Framed like Apple Journal (Kamel, 29 Dec 2026, "Let's try r1"): the entry's photos stand in a frame at the top of its card. Only
+  // photos: a banner with the chapters and the principle meant two titles, "a banner inside banner" (the same evening).
+  const cardTop = pics => pics.length ? `<div class="jcov n${Math.min(3, pics.length)}" inert>${pics.slice(0, 3).map(x => `<img data-pid="${x}" alt="">`).join("")}${pics.length > 3 ? `<span>+${pics.length - 3}</span>` : ""}</div>` : "";
+  const BOOKIC = ICO("M12 6.5C10 5 7 4.5 3.5 4.7v13.6c3.5-.2 6.5.3 8.5 1.8 2-1.5 5-2 8.5-1.8V4.7C17 4.5 14 5 12 6.5zM12 6.5V20");
   function cardMenu(k) {
     const x = vtOf(k), tr = trNow(k), busy = vBusy(k), item = (a, ic, s) => `<button type="button" ${a}="${k}">${ic}<span>${esc(s)}</span></button>`;
     return (copyParts(k).length ? item("data-copy", COPY, x.copy) : "") + (!busy && vCanMake(k) && !(vJobs.get(k) || {}).err ? item("data-mk", PAGEIC, makeWord(k)) : "") + (tr.word ? item("data-tr", GLOBE, tr.word) : "")
       + (busy ? "" : item("data-edit", PENCIL, x.edWords) + item("data-kind", SWAP, isMine(k) ? mt().toBible : mt().toMine) + (GOOGLE_CLIENT_ID ? item("data-rm", BIN, rmArm === k ? x.rm2 : x.rm) : ""));
   }
   function cardOne(k) {
-    const i = dayOf(k), n = nOf(k), d = dateOf(i), M = isMine(k), title = n && n.title, pics = refs(i)[0] === k || !refs(i).length ? phOf(i).length : 0, id = "c" + k, x = vtOf(k), items = cardMenu(k);
+    const i = dayOf(k), n = nOf(k), d = dateOf(i), M = isMine(k), title = n && n.title, pics = refs(i)[0] === k || !refs(i).length ? phOf(i) : [], id = "c" + k, x = vtOf(k), items = cardMenu(k);
     const where = n && n.passage || otP(i) + " · " + ntP(i), name = title || F.mdPlain(noteNow(k)).trim().replace(/\s+/g, " ").slice(0, 90) || x.fresh;
-    return `<article class="jc${M ? " my" : ""}" data-ck="${k}"><button type="button" class="jo" data-co="${k}" aria-label="${esc(t().rOpen + ": " + name)}"></button>
-      <div class="jh"><span class="jw">${M ? `<i>${esc(mt().name)}</i>` : `<bdi>${esc(where)}</bdi>`}<small>${esc(fmt(d, { weekday: "short", day: "numeric", month: "long", ...(d.getFullYear() === new Date().getFullYear() ? {} : { year: "numeric" }) }))}</small></span>
-      <details class="pop cmore" data-dots="${id}"${dots === id ? " open" : ""}><summary aria-label="${esc(x.more2)}" title="${esc(x.more2)}">${DOTS}</summary><div class="popm">${items}</div></details></div>
-      <div class="jb" inert>${title ? `<h3 dir="${dirOf(title)}">${esc(title)}</h3>` : ""}${cardPrev(k)}</div>${pics ? `<div class="phs jph" inert>${phOf(i).slice(0, 4).map(p => `<span class="ph"><img data-pid="${p}" alt=""></span>`).join("")}</div>` : ""}<div class="vx jv" data-i="${k}">${GOOGLE_CLIENT_ID && vJobs.has(k) ? voiceBar(k, true) : ""}</div></article>`;
+    return `<article class="jc${M ? " my" : ""}${pics.length ? " pic" : ""}" data-ck="${k}">${cardTop(pics)}<button type="button" class="jo" data-co="${k}" aria-label="${esc(t().rOpen + ": " + name)}"></button>
+      <div class="jb" inert>${title ? `<h3 dir="${dirOf(title)}">${esc(title)}</h3>` : ""}${cardSum(k)}</div><div class="vx jv" data-i="${k}">${GOOGLE_CLIENT_ID && vJobs.has(k) ? voiceBar(k, true) : ""}</div>
+      <div class="jh"><span class="jw">${M ? PENCIL : BOOKIC}${M ? `<i>${esc(mt().name)}</i>` : `<bdi>${esc(where)}</bdi>`}<small>${esc(fmt(d, { ...(M ? { weekday: "short" } : {}), day: "numeric", month: M ? "long" : "short", ...(d.getFullYear() === new Date().getFullYear() ? {} : { year: "numeric" }) }))}</small></span>
+      <details class="pop cmore" data-dots="${id}"${dots === id ? " open" : ""}><summary aria-label="${esc(x.more2)}" title="${esc(x.more2)}">${DOTS}</summary><div class="popm">${items}</div></details></div></article>`;
   }
   function drawCards(keys) {
     lkList = keys; $("journal").innerHTML = keys.length ? `<div class="jcs">${keys.map(cardOne).join("")}</div>` : `<p class="sub jnone">${esc(t().jNone)}</p>`;
-    document.querySelectorAll("#journal .jb").forEach(b => b.classList.toggle("cut", b.scrollHeight > b.clientHeight + 2)); // only what goes on is faded
     hydratePhotos();
   }
+  // The three dots stand at the card's foot: their menu opens upwards, or down where only that has room; never past the screen's top.
+  $("journal").addEventListener("toggle", e => { const d = e.target; if (!d.open || !d.matches(".jc .cmore")) return; const r = d.getBoundingClientRect(), m = d.querySelector(".popm"), h = m.offsetHeight + 12, dn = r.top < h && innerHeight - ($("tabbar").offsetHeight || 0) - r.bottom > h;
+    d.classList.toggle("dn", dn); m.style.marginBottom = dn ? "" : Math.min(0, r.top - h) + "px"; }, true);
   const cardOf = k => document.querySelector(`#journal .jc[data-ck="${k}"]`);
   const readNow = () => { const k = rIds[rAt]; return !look() && dayOf(zFrom) === k ? zFrom : k; }; // the entry on the page
   function readKey(k) { const d = $("reader"); zFrom = k; if (!look()) return openReader(dayOf(k)); rIds = lkList.includes(k) ? lkList.slice() : lookKeys(); rAt = rIds.indexOf(k); if (!d.open) d.showModal(); renderReader(); }
