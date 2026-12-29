@@ -25,7 +25,7 @@ self.addEventListener("fetch", e => {
 
 self.addEventListener("push", e => {
   let m = {}; try { m = e.data.json(); } catch (x) {}
-  e.waitUntil(self.registration.showNotification(m.title || "Five-Day", { body: m.body || "", lang: m.lang || "en", dir: m.lang === "ar" ? "rtl" : "ltr", tag: "five-day-plan", icon: HOME + "icon-192.png?v=2" }));
+  e.waitUntil(self.registration.showNotification(m.title || "Five-Day", { body: m.body || "", lang: m.lang || "en", dir: m.lang === "ar" ? "rtl" : "ltr", tag: "five-day-plan", icon: HOME + "icon-192.png?v=3" }));
 });
 // An open app is only brought forward, never reloaded: a recording may be running in it.
 self.addEventListener("notificationclick", e => {
