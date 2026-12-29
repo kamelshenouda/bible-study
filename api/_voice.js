@@ -393,11 +393,11 @@ Read the photo again, word by word. Reply with one JSON array and nothing else, 
 Keep the marks as they are: **underlined words**, [**boxed words**], "- " points. If the copy is complete and right, reply [].`;
 const photoLine = s => typeof s === "string" ? s.replace(/\s+/g, " ").trim().replace(/^#+\s*/, "").replace(/^\*\s+/, "- ").replace(/^[-_*]{3,}$/, "---") : "";
 // → { text, unsure: [{ word, maybe }], checked }. `photo` is a data URL.
-export async function readPhoto(photo, token, fetchImpl, model = PHOTO_MODEL, once = false, rules = PHOTO_RULES, effort) {
-  const images = [photo].flat().map(url => ({ type: "image_url", image_url: { url } })), see = (rules, text, effort) => ask(rules, [{ type: "text", text }, ...images], token, fetchImpl, effort, model);
-  const j = await see(rules, "Copy every word on this page." + (images.length > 1 ? " The first picture is the whole page. The others are the same page closer, from top to bottom, and they overlap: use them to read each word, and copy it once." : ""), effort); let lines = (Array.isArray(j && j.lines) ? j.lines : []).map(photoLine);
+export async function readPhoto(photo, token, fetchImpl, model = PHOTO_MODEL) {
+  const see = (rules, text) => ask(rules, [{ type: "text", text }, { type: "image_url", image_url: { url: photo } }], token, fetchImpl, undefined, model);
+  const j = await see(PHOTO_RULES, "Copy every word on this page."); let lines = (Array.isArray(j && j.lines) ? j.lines : []).map(photoLine);
   if (!lines.some(s => /[\p{L}\p{N}]/u.test(s))) return { text: "", unsure: [], checked: true };
-  const fixes = once ? [] : await see(PHOTO_CHECK_RULES, "<lines>\n" + numbered(lines) + "\n</lines>").catch(() => null), extra = new Map();
+  const fixes = await see(PHOTO_CHECK_RULES, "<lines>\n" + numbered(lines) + "\n</lines>").catch(() => null), extra = new Map();
   if (Array.isArray(fixes)) {
     const old = lines.slice();
     for (const f of fixes) {

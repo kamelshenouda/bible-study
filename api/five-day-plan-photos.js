@@ -1,7 +1,7 @@
 // Five-Day Bible Plan photos: small JPEG/PNG/WebP data URLs attached to reflections, one Redis key each.
-//   POST {data}        → {id}     (signed in; at most MAX_PHOTOS per person)
+//   POST {data, mine}  → {id}     (signed in; at most MAX_PHOTOS per person; mine: a personal journal photo)
 //   GET ?id=…          → {data}
-//   DELETE ?id=…       → 204      DELETE ?all=1 → 204 (start over)
+//   DELETE ?id=…       → 204      DELETE ?all=1 → 204 (start over; the personal journal's photos stay)
 import { randomBytes } from "node:crypto";
 import { verify, redis, readBody } from "./_sync.js";
 
@@ -18,7 +18,7 @@ export function makeHandler(fetchImpl = fetch, rand = () => randomBytes(12)) {
       const sub = await verify(req, fetchImpl);
       if (!sub) return send(401, { error: "sign in required" });
       const q = req.query || Object.fromEntries(new URL(req.url || "/", "http://x").searchParams);
-      const set = "five-day-plan-photos:" + sub, key = id => "five-day-plan-photo:" + sub + ":" + id;
+      const set = "five-day-plan-photos:" + sub, mine = "five-day-plan-photos-mine:" + sub, key = id => "five-day-plan-photo:" + sub + ":" + id;
       if (req.method === "POST") {
         let body; try { body = await readBody(req, MAX_BYTES + 200); } catch (e) { return send(e.status || 400, { error: "bad body" }); }
         const data = body && body.data;
@@ -27,12 +27,12 @@ export function makeHandler(fetchImpl = fetch, rand = () => randomBytes(12)) {
         const id = [...rand()].map(b => b.toString(16).padStart(2, "0")).join("");
         await redis(["SET", key(id), data], fetchImpl);
         await redis(["SADD", set, id], fetchImpl);
+        if (body.mine === true) await redis(["SADD", mine, id], fetchImpl);
         return send(200, { id });
       }
       if (req.method === "DELETE" && q.all === "1") {
-        const ids = (await redis(["SMEMBERS", set], fetchImpl)) || [];
-        if (ids.length) await redis(["DEL", ...ids.filter(i => ID_RE.test(i)).map(key)], fetchImpl);
-        await redis(["DEL", set], fetchImpl);
+        const own = (await redis(["SMEMBERS", mine], fetchImpl)) || [], ids = ((await redis(["SMEMBERS", set], fetchImpl)) || []).filter(i => !own.includes(i));
+        if (ids.length) { await redis(["DEL", ...ids.filter(i => ID_RE.test(i)).map(key)], fetchImpl); await redis(["SREM", set, ...ids], fetchImpl); }
         return send(204);
       }
       const id = String(q.id || "");
@@ -41,7 +41,7 @@ export function makeHandler(fetchImpl = fetch, rand = () => randomBytes(12)) {
         const data = await redis(["GET", key(id)], fetchImpl);
         return data ? send(200, { data }) : send(404, { error: "not found" });
       }
-      await redis(["DEL", key(id)], fetchImpl); await redis(["SREM", set, id], fetchImpl);
+      await redis(["DEL", key(id)], fetchImpl); await redis(["SREM", set, id], fetchImpl); await redis(["SREM", mine, id], fetchImpl);
       return send(204);
     } catch (e) {
       return send(e.status || 500, { error: e.status ? e.message : "server error" });

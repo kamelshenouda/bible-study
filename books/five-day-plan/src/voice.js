@@ -43,7 +43,7 @@
   const vnOf = i => { const id = snOf(i); if (!id) return null; if (!vnCache.has(id)) { const n = vnClean(store.get(vnKey(id))); if (n) vnCache.set(id, n); } return vnCache.get(id) || null; };
   // What is on the screen follows the page's language: English page, English reflection; Arabic page, Arabic reflection.
   // trPick holds what they chose for one reflection with the globe (true: the other language), until the page's language changes.
-  const trPick = new Map(), trOn = k => trPick.has(k) ? trPick.get(k) : trLang(k) !== lang, nOf = k => { const n = vnOf(k); return n && n.tr && trOn(k) ? n.tr : n; };
+  const trPick = new Map(), asWritten = k => isMine(k) && phOf(k).length && !vnOf(k), /* a photographed page is shown as it was written, until I tap the globe */ trOn = k => trPick.has(k) ? trPick.get(k) : !asWritten(k) && trLang(k) !== lang, nOf = k => { const n = vnOf(k); return n && n.tr && trOn(k) ? n.tr : n; };
   const vnKeep = (id, n) => { vnCache.set(id, vnClean(n)); store.set(vnKey(id), n); };
   const vnDrop = id => { vnCache.delete(id); try { localStorage.removeItem(vnKey(id)); } catch (e) {} };
   const rawOf = i => F.mdPlain(noteOf(i)).trim();
@@ -218,7 +218,7 @@
         slots.forEach(([o, f], q) => { o[f] = lines[q]; });
         const { tr, verses, groups, ...rest } = copy; rest.lang = to; rest.added = []; rest.checked = true; rest.eg = true; if (rest.study) { rest.study.lang = to; rest.study.checked = true; rest.study.eg = true; }
         if (!await vnSave(k, { ...n, tr: rest }, gen)) return;
-      } else store.set(TRK, { ...trAll(), [vHash(raw)]: lines.join("\n") });
+      } else store.set(TRK, { ...trAll(), [vHash(raw)]: lines.map((l, q) => /^-{3,}$/.test(src[q]) ? src[q] : l).join("\n") });
       if (!auto) trPick.set(k, true); trJobs.delete(k);
     } catch (e) {
       if (gen !== vGen) return; const err = ["ePay", "eLimit", "eBusy"].includes(e.say) ? e.say : "eNet";
@@ -231,7 +231,7 @@
   // Starts after the first sync, so another device's translation is used instead of paying for a new one.
   const TRF = "five-day-plan-trf", trId = k => snOf(k) || vHash(noteOf(k)), trFails = k => (store.get(TRF) || {})[trId(k)] || 0;
   let trReady = false, trRun = false, trStop = false, trWait = null, trBusyN = 0;
-  const trNeeds = k => trLang(k) !== lang && !(vnOf(k) ? vnOf(k).tr : trRaw(k)) && !(snOf(k) && !vnOf(k)) && !vBusy(k) && !trJobs.has(k) && !(k in drafts) && edit.get(dayOf(k)) !== k && /[a-z\u0600-\u06ff]/i.test(noteOf(k)) && trFails(k) < 6;
+  const trNeeds = k => !asWritten(k) && trLang(k) !== lang && !(vnOf(k) ? vnOf(k).tr : trRaw(k)) && !(snOf(k) && !vnOf(k)) && !vBusy(k) && !trJobs.has(k) && !(k in drafts) && edit.get(dayOf(k)) !== k && /[a-z\u0600-\u06ff]/i.test(noteOf(k)) && trFails(k) < 6;
   // Arabic notes from before 29 Dec 2026 (or whose last step failed) are put into simple Egyptian once, by themselves: the
   // reflection, the Study Notes and a translation. Kamel (26 Dec 2026) still found formal lines in "My reflections".
   const egOf = n => n && (n.lang === "ar" ? n : n.tr), egId = k => "eg-" + snOf(k), egNeeds = k => { const a = egOf(vnOf(k)); return !!(a && (!a.eg || a.study && !a.study.eg)) && !vBusy(k) && !trJobs.has(k) && !(k in drafts) && edit.get(dayOf(k)) !== k && ((store.get(TRF) || {})[egId(k)] || 0) < 2; };
@@ -357,7 +357,7 @@
   const vPage = (ms, n) => `<div class="vpage" style="--t:-${ms / 1000}s" aria-hidden="true">${(n < 0 ? Array(-n).fill("") : n ? vt().parts.slice(0, n) : [""]).map((h, k) => `<div style="--i:${k}">${h ? `<span>${esc(h)}</span>` : ""}<u></u>${n === 2 ? "" : `<u style="width:${84 - k * 9}%"></u>`}</div>`).join("")}</div>`;
   const vMaking = i => { const j = vJobs.get(i), p = pend()[i]; return j && !j.err && !j.idle && p ? p.study || p.noted ? "study" : "shape" : ""; };
   function vWait(i, card) {
-    const x = vtOf(i), j = vJobs.get(i), st = card ? vMaking(i) : j && ["prep", "hear", "wHear"].includes(j.st) ? "hear" : "";
+    const x = vtOf(i), j = vJobs.get(i), st = card ? vMaking(i) : j && ["prep", "hear", "wHear", "read"].includes(j.st) ? "hear" : "";
     if (!st) { vSince.delete(i); return ""; }
     if ((vSince.get(i) || {}).st !== st) vSince.set(i, { st, t: Date.now() });
     const ms = Date.now() - vSince.get(i).t, line = t => `<p class="vtop" role="status"><i aria-hidden="true"></i><span>${esc(t)}</span></p>`;
@@ -374,15 +374,15 @@
   function voiceBar(i, card) {
     const wait = vWait(i, card); if (wait) return wait;
     const x = vtOf(i), j = vJobs.get(i), on = vRec && vRec.i === i, idle = !!(j && j.idle), busy = !!(j && !j.err && !idle), n = vnOf(i), raw = rawOf(i), stale = !!(n && raw && n.src !== vHash(raw));
-    const msg = on ? vSay(x) : j ? x[j.err || j.st] : stale && card ? x.changed : "";
+    const msg = on ? vSay(x) : j ? j.say || x[j.err || j.st] : stale && card ? x.changed : "";
     const b = (id, cls, inner, dis, say) => `<button type="button" class="${cls} vbtn" data-a="${id}" data-i="${i}"${say ? ` aria-label="${esc(say)}" title="${esc(say)}"` : ""}${dis ? " disabled" : ""}>${inner}</button>`;
     // A recording made by mistake: nothing goes on before I say so.
     if (j && j.ask && !on) return `<p class="vask" role="status" dir="${lang === "ar" ? "rtl" : "ltr"}">${esc(j.ask.words === undefined ? x.qShort : x.qFew(j.ask.words))}</p><div class="vrow">${b("vYes", "solid", esc(x.yes))}${b("vAgain", "ghost", esc(x.recAgain))}${b("vCancel", "ghost", esc(x.cancel))}</div>`;
     // A recording that stopped without me: what was said is safe, and I can go on or use it.
     if (j && j.kept && !on) return `<p class="vask" role="status" dir="${lang === "ar" ? "rtl" : "ltr"}">${esc((j.why === "back" ? x.kBack : x.kCut)(vClock(j.kept.secs)))}</p>${j.mic ? `<p class="small vmsg bad"><span>${esc(x.eMic)}</span></p>` : ""}<div class="vrow">${j.kept.secs < VMAX - 5 ? b("vGoOn", "solid", esc(x.goOn), !!vRec) : ""}${b("vUse", "ghost", esc(x.make))}${b("vCancel", "ghost", esc(x.cancel))}</div>`;
-    const act = idle && card ? b("vCancel", "ghost", esc(x.cancel)) : on || busy || idle ? "" : j && j.err && (j.mp3 || raw) && j.err !== "eMic" ? b("vRetry", "solid", esc(x.retry)) : !card ? "" : !stale && n && !n.study && !n.parts ? b("vStudy", "solid", esc(x.study)) : "";
+    const act = idle && card ? b("vCancel", "ghost", esc(x.cancel)) : on || busy || idle ? "" : j && j.err && (j.mp3 || j.pics || raw) && j.err !== "eMic" ? b("vRetry", "solid", esc(x.retry)) : !card ? (isMine(i) && !raw && !j && phOf(i).length ? b("vLook", "solid", esc(x.phRead)) : "") : !stale && n && !n.study && !n.parts ? b("vStudy", "solid", esc(x.study)) : "";
     if (card && !act && !msg) return "";
-    const row = busy ? "" : card ? act : (on ? b("vCancel", "ghost", esc(x.cancel)) + b("vStop", "solid vrec", `${VSTOP}<span>${esc(x.stop)}</span><span class="num" id="vTime" dir="ltr">${on ? vMin(vRec.secs()) : ""}</span>`) : recBtn(i, "ghost", cls => b("vMic", cls + " ic", VMIC, !!vRec, x.rec))) + act + (on ? "" : doneBtn(i, raw && !act));
+    const row = busy ? "" : card ? act : (on ? b("vCancel", "ghost", esc(x.cancel)) + b("vStop", "solid vrec", `${VSTOP}<span>${esc(x.stop)}</span><span class="num" id="vTime" dir="ltr">${on ? vMin(vRec.secs()) : ""}</span>`) : (isMine(i) ? b("vPic", "ghost ic", ICO("M4 8h3l2-3h6l2 3h3v11H4zM12 9.5a3.5 3.5 0 1 0 0 7a3.5 3.5 0 1 0 0-7z"), !!vRec || phOf(i).length >= F.PHOTO_MAX, x.phAdd) : "") + recBtn(i, "ghost", cls => b("vMic", cls + " ic", VMIC, !!vRec, x.rec))) + act + (on ? "" : doneBtn(i, raw && !act));
     return `${on && !card && vRec.wave ? `<canvas class="vwave" id="vWave" aria-hidden="true"></canvas>` : ""}${row ? `<div class="vrow">${row}</div>` : ""}
       <p class="small vmsg${j && j.err ? " bad" : ""}" role="status">${busy ? '<i class="vspin" aria-hidden="true"></i>' : ""}<span>${esc(msg)}</span></p>`;
   }
@@ -428,10 +428,11 @@
   // instead of a button waiting under the card). Closing the question is fine too: the card's three dots can still make them.
   // The close icon while writing on a phone (Kamel, 26 Dec 2026): my words are kept, and nothing is asked.
   const redrawBox = k => isMine(k) ? mineDraw(k) : renderToday();
-  function vShut(k) { edit.delete(dayOf(k)); redrawBox(k); }
+  const vHeard = k => { if ((vJobs.get(k) || {}).say) vJobs.delete(k); }; // what was said after reading a photo is over once the box closes
+  function vShut(k) { vHeard(k); edit.delete(dayOf(k)); redrawBox(k); }
   const vCanMake = k => { const raw = rawOf(k), j = vJobs.get(k); return !!GOOGLE_CLIENT_ID && !!raw && !vBusy(k) && !(j && j.idle) && (!snOf(k) || !!vnOf(k) && vnOf(k).src !== vHash(raw)); };
   const fewWords = k => rawOf(k).split(/\s+/).length < FEW;
-  function vDone(k) { edit.delete(dayOf(k)); redrawBox(k); if (vCanMake(k) && !(isMine(k) && fewWords(k))) vAskMake(k); } // a few personal words have nothing to organize
+  function vDone(k) { vHeard(k); edit.delete(dayOf(k)); redrawBox(k); if (vCanMake(k) && !(isMine(k) && (fewWords(k) || phOf(k).length))) vAskMake(k); } // a few personal words have nothing to organize, and a written page has its own order
   function vAskMake(k) {
     const d = $("askSheet"), x = vtOf(k), b = (id, cls, s) => `<button type="button" class="${cls} vbtn" data-a="${id}" data-i="${k}">${esc(s)}</button>`;
     d.innerHTML = `<h3 id="askH">${esc(x.askQ)}</h3>${fewWords(k) && !isMine(k) ? `<p>${esc(x.askFew)}</p>` : ""}${b("vMakeNow", "solid", x.askYes)}${b("vMore", "ghost", x.more)}`;
@@ -442,7 +443,7 @@
   function reflRemove(k) {
     if (needSignIn(() => {})) return;
     const old = snOf(k); if (old) { vnDrop(old); vApi("DELETE", { id: old }).catch(() => {}); }
-    pendSet(k); vJobs.delete(k); delete drafts[k]; edit.delete(dayOf(k)); if (isMine(k) && $("reader").open) $("reader").close(); recSet(k, { note: "", sn: "" }); state = F.cleanState(state); save(); render();
+    pendSet(k); vJobs.delete(k); delete drafts[k]; edit.delete(dayOf(k)); if (isMine(k)) { if ($("reader").open) $("reader").close(); phOf(k).forEach(id => { phDrop(id); if (id[0] !== "l") phApi("DELETE", { id }).catch(() => {}); }); } recSet(k, { note: "", sn: "", ...(isMine(k) ? { ph: [] } : {}) }); state = F.cleanState(state); save(); render();
   }
   document.addEventListener("click", e => {
     const ed = e.target.closest("[data-edit]"); if (ed) { openEdit(+ed.dataset.edit); return; }
@@ -528,7 +529,7 @@
   // The one place where a recording is thrown away.
   const vDropRec = i => { vTakes.delete(i); vJobs.delete(i); recDrop(i); };
   // Back to how it was before the recording: an empty box closes, words that were already there stay.
-  function vForget(i) { vDropRec(i); if (!rawOf(i) && !(drafts[i] || "").trim()) { delete drafts[i]; edit.delete(dayOf(i)); } job(i); }
+  function vForget(i) { phUndo(i); vDropRec(i); if (!rawOf(i) && !(drafts[i] || "").trim() && !(isMine(i) && phOf(i).length)) { delete drafts[i]; edit.delete(dayOf(i)); } job(i); }
   // Recording or writing down: it is dropped. Making the notes: that stops, here and on the server, and my words stay as a
   // note I can edit, remove or make notes from later. A reflection already made stays too, without its Study Notes.
   function vCancel(i) {
@@ -696,7 +697,7 @@
   const vnShow = k => { trSoon(); redrawDay(dayOf(k)); if (view === "journal") renderJournal(); };
   function vRetry(i) {
     const j = vJobs.get(i) || {}, n = vnOf(i);
-    if (j.mp3) vTake(i, j.mp3); else if (j.study && n && n.src === vHash(rawOf(i))) vStudy(i); else vMake(i, true);
+    if (j.pics) vPhotos(i, j.pics); else if (j.mp3) vTake(i, j.mp3); else if (j.study && n && n.src === vHash(rawOf(i))) vStudy(i); else vMake(i, true);
   }
   function voiceReset() { vGen++; store.set(VPK, {}); vNew.clear(); vNewSave(); [...naps].forEach(f => f()); trPick.clear(); trJobs.clear(); try { localStorage.removeItem(TRK); localStorage.removeItem(TRF); } catch (e) {} if (vRec) vRec.drop = true; vStop(); recDropAll(); allRefs().forEach(k => { if (snOf(k) && !isMine(k)) vnDrop(snOf(k)); }); vJobs.clear(); vnCache.clear(); vnTried.clear(); if (token) vApi("DELETE", { all: "1" }).catch(() => {}); }
   // Pressing a button here must not take the focus out of the writing box first: that redraws the day and loses the press.
@@ -704,6 +705,6 @@
   document.addEventListener("click", e => {
     const g = e.target.closest("[data-goday]"); if (g) { const r = $("reader"); if (r.open) r.close(); selDay = +g.dataset.goday; stripMove = "center"; go("today"); window.scrollTo({ top: 0 }); return; }
     const b = e.target.closest(".vbtn"); if (!b) return; const i = +b.dataset.i, a = document.activeElement; if (isNote(a)) a.blur();
-    ({ vMic: k => vStart(k), vStop, vGoOn, vUse, vCancel, vYes, vAgain, vMore, vMakeNow, vMake: k => vMake(k), vStudy: k => vStudy(k), vRetry, vDone, vShut })[b.dataset.a](i);
+    ({ vMic: k => vStart(k), vStop, vGoOn, vUse, vCancel, vYes, vAgain, vMore, vMakeNow, vMake: k => vMake(k), vStudy: k => vStudy(k), vRetry, vDone, vShut, vPic, vLook })[b.dataset.a](i);
   });
   document.addEventListener("change", e => { if (e.target.id !== "vFile" || !e.target.files.length) return; const f = e.target.files[0], i = +e.target.dataset.i; e.target.value = ""; vTake(i, f); });

@@ -226,3 +226,10 @@ Kamel: "a plus button before everything that will allow me to add a personal jou
 - **Kept apart:** personal entries never go into Study Notes, topics or other reflections' sources. "Start over" keeps them (page and server). Export follows the folder.
 - **Ours, not Kamel's words** (told to Kamel, may change): the row's design, Bible as the first view, organizing by itself after a recording but asking after typing, "My own words" closed at the foot.
 - Test: `tests/five-day-plan-mine.e2e.mjs`.
+
+**A photo of a written page** (Kamel, 29 Dec 2026: "allow adding a photo, and read this photo … transform all its text into text").
+- The camera beside Record, only in the personal box. The photo stays with the entry (`state.mine[k].ph`, up to 6; pages send `v: 5`), and its words go into the box line by line to check: underlined is bold, boxed is `[**…**]`, a drawn line is `---` (`<hr>`), each line in its own direction. Words the AI wasn't sure of are named under them.
+- `POST {photo}` → `readPhoto()` in `api/_voice.js`: one reading, then a second look that may only correct or add lines. The sent picture (2200px) isn't kept; the saved copy is 1400px, at most 260 KB. Upstash's free 256 MB holds about 1,000 for the whole site.
+- **Ours, not Kamel's words:** a photographed page isn't organized or translated by itself (the three dots and the globe still do it), and Done asks nothing. Start over keeps these photos.
+- Reader: on Kamel's own page (Arabic handwriting) Gemini 2.5 Flash got words wrong in every try, also with closer pictures of parts of the page (worse). The newer models are closed to the free credit.
+- Test: `tests/five-day-plan-photo.e2e.mjs`.

@@ -250,3 +250,13 @@ test("personal entry in Arabic: every line is read once more for simple Egyptian
   let n = await go("cd".repeat(12)); assert.deepEqual([n.eg, n.parts[0].items[0].s], [true, "عايز أكلم أمي."]);
   down = true; n = await go("ef".repeat(12)); assert.deepEqual([n.eg, n.title], [false, "أمي"]);
 });
+
+test("a photo of a page: every line in order, the second look's corrections, words to check; bad pictures are refused", async () => {
+  const w = world(b => b.messages[0].content.startsWith("You copy") ? { lines: ["29/12/2026", "**A broken jar**", "", "", "", "Feeding in Your word", "* bread", "----"], unsure: [{ word: "in", maybe: "on" }, { word: "not there", maybe: "x" }] }
+    : [{ line: 2, text: "**A broken vessel**" }, { after: 6, text: "Silent ...." }, { after: 6, text: "29/12/2026" }, { line: 99, text: "no" }]);
+  const photo = "data:image/jpeg;base64,/9j/4AAQ", r = await w.run(w.h, "POST", "guest", { photo }); assert.equal(r.status, 200);
+  assert.deepEqual(r.body, { text: "29/12/2026\n**A broken vessel**\n\nFeeding in Your word\nSilent ....\n- bread\n---", unsure: [{ word: "in", maybe: "on" }], checked: true });
+  assert.equal(w.asked[0].messages[1].content[1].image_url.url, photo); assert.ok(![...w.db.values()].some(v => String(v).includes("/9j/")), "the picture isn't kept here");
+  assert.equal((await w.run(w.h, "POST", "guest", { photo: "https://example.com/a.jpg" })).status, 400);
+  const none = world(() => ({ lines: [], unsure: [] })); assert.equal((await none.run(none.h, "POST", "guest", { photo })).body.text, ""); assert.equal(none.asked.length, 1);
+});

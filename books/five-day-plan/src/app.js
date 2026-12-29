@@ -211,7 +211,7 @@
     const i = dayOf(k), s = slotOf(k), d = { done: false, note: "", ...state.days[i] };
     state.days[i] = { ...d, ...(s ? { more: { ...d.more, [s]: { note: "", ...(d.more || {})[s], ...p } } } : p), t: Date.now() }; };
   const noteOf = k => (k in drafts) ? drafts[k] : recOf(k).note || "";
-  const refs = i => (isMine(i) ? [i] : Array.from({ length: F.REFL_MAX }, (_, s) => keyOf(i, s))).filter(k => noteOf(k).trim() || recOf(k).sn || vJobs.has(k));
+  const refs = i => (isMine(i) ? [i] : Array.from({ length: F.REFL_MAX }, (_, s) => keyOf(i, s))).filter(k => noteOf(k).trim() || recOf(k).sn || vJobs.has(k) || isMine(k) && phOf(k).length);
   const mineIds = () => Object.keys(state.mine || {}).map(Number).filter(k => refs(k).length).sort((a, b) => b - a);
   const allRefs = () => [...Object.keys(state.days).map(Number).flatMap(refs), ...mineIds()];
   const doneCount = () => Object.keys(state.days).filter(i => state.days[i].done).length;
@@ -229,7 +229,7 @@
   });
   function push(wipe) {
     if (!token) return;
-    const body = wipe ? null : { ...state, v: 4 }; // v: this page knows days with several reflections (2), single chapters (3) and the personal journal (4)
+    const body = wipe ? null : { ...state, v: 5 }; // v: this page knows days with several reflections (2), single chapters (3), the personal journal (4) and its photos (5)
     queue = queue.then(() => body ? api("PUT", body) : api("DELETE"))
       .then(() => { syncMsg = "syncIn"; }, () => { if (syncMsg !== "syncAgain") syncMsg = "syncErr"; })
       .then(renderSync);
@@ -537,7 +537,7 @@
     p.animate([{ clipPath: "inset(0px 0px 0px 0px round 0px)" }, { clipPath: pillClip() }], { duration: 420, easing: "cubic-bezier(.4,0,.2,1)", fill: "forwards" }).onfinish = a => { done(); p.getAnimations().forEach(x => x.cancel()); };
   }
   // ---------- photos on reflections (small JPEGs; synced through /api/five-day-plan-photos, or kept on this device) ----------
-  const phOf = i => (state.days[i] && state.days[i].ph) || [];
+  const phOf = i => recOf(i).ph || [];
   const phCache = new Map(), phBusy = new Map(); // id → data URL; day → number of photos still saving
   const phKey = id => "five-day-plan-ph-" + id;
   const phApi = (method, q, body) => fetch("/api/five-day-plan-photos" + (q ? "?" + new URLSearchParams(q) : ""), {
@@ -545,33 +545,37 @@
   }).then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.status === 204 ? null : r.json(); });
   async function getPhoto(id) {
     if (phCache.has(id)) return phCache.get(id);
-    let d = null; try { d = localStorage.getItem(phKey(id)); } catch (e) {}
-    if (!d && id[0] !== "l" && token) { try { d = (await phApi("GET", { id })).data; try { localStorage.setItem(phKey(id), d); } catch (e) {} } catch (e) {} }
+    let d = null; try { d = localStorage.getItem(phKey(id)) || await (await (await phBox()).match(phKey(id))).text(); } catch (e) {}
+    if (!d && id[0] !== "l" && token) { try { d = (await phApi("GET", { id })).data; phKeep(id, d); } catch (e) {} }
     if (d) phCache.set(id, d);
     return d;
   }
+  // This device's copies are in the browser's cache, not beside the plan: a few photos would fill the space the words need.
+  const phBox = () => caches.open("five-day-plan-photos");
+  const phKeep = (id, d) => { phCache.set(id, d); (async () => (await phBox()).put(phKey(id), new Response(d)))().catch(() => {}); };
+  const phDrop = id => { phCache.delete(id); try { localStorage.removeItem(phKey(id)); } catch (e) {} (async () => (await phBox()).delete(phKey(id)))().catch(() => {}); };
   function hydratePhotos() {
     document.querySelectorAll("img[data-pid]:not([src])").forEach(async im => { const d = await getPhoto(im.dataset.pid); if (d) im.src = d; else im.closest(".ph").classList.add("gone"); });
   }
-  // Shrink a picked photo to a JPEG of at most ~400 KB (longest side 1600px, then smaller if needed).
-  async function shrink(file) {
+  // Shrink a picked photo to a JPEG of at most `max` characters (~400 KB; longest side 1600px, then smaller if needed).
+  async function shrink(file, side = 1600, max = 400000) {
     const url = URL.createObjectURL(file);
     try {
       const img = await new Promise((ok, no) => { const im = new Image(); im.onload = () => ok(im); im.onerror = no; im.src = url; });
-      let side = 1600, q = .82, out = "";
+      let q = .82, out = "";
       for (let k = 0; k < 8; k++) {
         const sc = Math.min(1, side / Math.max(img.naturalWidth, img.naturalHeight)), c = document.createElement("canvas");
         c.width = Math.max(1, Math.round(img.naturalWidth * sc)); c.height = Math.max(1, Math.round(img.naturalHeight * sc));
         const g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height); g.drawImage(img, 0, 0, c.width, c.height);
         out = c.toDataURL("image/jpeg", q);
-        if (out.length <= 400000) return out;
+        if (out.length <= max) return out;
         side = Math.round(side * .8); q = Math.max(.6, q - .05);
       }
-      return out.length <= 400000 ? out : null;
+      return out.length <= max ? out : null;
     } finally { URL.revokeObjectURL(url); }
   }
   const newLocalId = () => "l" + [...crypto.getRandomValues(new Uint8Array(12))].map(b => b.toString(16).padStart(2, "0")).join("");
-  function setPhotos(i, ph) { const d = state.days[i] || { done: false, note: "" }; state.days[i] = { ...d, ph, t: Date.now() }; state = F.cleanState(state); save(); }
+  function setPhotos(i, ph) { if (isMine(i)) return vPatch(i, { ph }); const d = state.days[i] || { done: false, note: "" }; state.days[i] = { ...d, ph, t: Date.now() }; state = F.cleanState(state); save(); }
   async function addPhotos(i, files) {
     if (needSignIn(() => $("phIn") && $("phIn").click())) { render(); return; }
     const room = F.PHOTO_MAX - phOf(i).length - (phBusy.get(i) || 0), list = [...files].filter(f => /^image\//.test(f.type)).slice(0, Math.max(0, room));
@@ -592,7 +596,7 @@
   }
   function removePhoto(i, id) {
     setPhotos(i, phOf(i).filter(x => x !== id)); render();
-    phCache.delete(id); try { localStorage.removeItem(phKey(id)); } catch (e) {}
+    phDrop(id);
     if (id[0] !== "l" && token) phApi("DELETE", { id }).catch(() => {});
   }
   const thumbs = (i, edit, max) => { const ids = phOf(i), shown = max ? ids.slice(0, max) : ids, tx = t();
@@ -608,7 +612,7 @@
   // Reflection editor: the words on top, and one row under them inside the same box: formatting, then Record and Done
   // (Kamel, 26 Dec 2026). What you write is kept as simple Markdown.
   const editor = (i, id, buttons) => { const tx = t(), n = noteOf(i), ph = isMine(i) ? mt().ph : tx.placeholder;
-    return `<div class="redit"><button type="button" class="vbtn wx" data-a="vShut" data-i="${i}" aria-label="${esc(tx.close)}" title="${esc(tx.close)}">${ICO("M6.5 6.5l11 11M17.5 6.5l-11 11")}</button><div class="rich" id="${id}" data-i="${i}" contenteditable="true" role="textbox" aria-multiline="true" aria-label="${esc(ph)}" data-ph="${esc(ph)}" dir="${dirOf(n)}">${n.trim() ? F.mdToHtml(n) : ""}</div>
+    return `<div class="redit"><button type="button" class="vbtn wx" data-a="vShut" data-i="${i}" aria-label="${esc(tx.close)}" title="${esc(tx.close)}">${ICO("M6.5 6.5l11 11M17.5 6.5l-11 11")}</button><div class="rich" id="${id}" data-i="${i}" contenteditable="true" role="textbox" aria-multiline="true" aria-label="${esc(ph)}" data-ph="${esc(ph)}" dir="${dirOf(n)}">${n.trim() ? F.mdToHtml(n) : ""}</div>${isMine(i) && phOf(i).length ? `<div class="phs wph">${thumbs(i, !vBusy(i))}</div>` : ""}
       <div class="wfoot"><div class="rt" role="toolbar" aria-label="${esc(tx.fmtBar)}" data-for="${id}">${[["bold", "<b>B</b>", tx.fmtB], ["italic", "<i>I</i>", tx.fmtI], ["insertUnorderedList", RT_UL, tx.fmtUl], ["insertOrderedList", RT_OL, tx.fmtOl], ["quote", RT_Q, tx.fmtQ]]
       .map(([c, ic, l]) => `<button type="button" class="rtb" data-cmd="${c}" aria-label="${esc(l)}" title="${esc(l)}">${ic}</button>`).join("")}</div>${buttons}</div></div>`; };
   const RT_UL = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/><path d="M9 6h11M9 12h11M9 18h11"/></svg>`;
@@ -632,6 +636,7 @@
       for (const c of n.childNodes) {
         const tg = c.nodeName;
         if (tg === "UL" || tg === "OL") { end(); let k = 1; for (const li of c.children) out.push((tg === "UL" ? "- " : (k++) + ". ") + inl(li).replace(/\n+/g, " ").trim()); }
+        else if (tg === "HR") { end(); out.push("---"); }
         else if (tg === "BLOCKQUOTE") { end(); blocks(c).forEach(l => out.push("> " + l)); }
         else if (tg === "DIV" || tg === "P" || /^H\d$/.test(tg)) { end(); const b = blocks(c); out.push(...(b.length ? b : [""])); }
         else cur = (cur || "") + inl(c);
@@ -1326,7 +1331,7 @@
   };
   function startOver() {
     rmOff();
-    Object.values(state.days).forEach(d => (d.ph || []).forEach(id => { phCache.delete(id); try { localStorage.removeItem(phKey(id)); } catch (e) {} }));
+    Object.values(state.days).forEach(d => (d.ph || []).forEach(phDrop));
     if (token) phApi("DELETE", { all: "1" }).catch(() => {});
     voiceReset();
     state = F.cleanState({ ...fresh(), by: state.by, mine: state.mine }); // the personal journal isn't part of the plan: it stays. And the birth year is about the person, not the plan: it stays
@@ -1337,7 +1342,7 @@
   $("signout").onclick = () => {
     vGen++; if (vRec) vRec.drop = true; vStop(); recDropAll(); vJobs.clear(); [...naps].forEach(f => f());
     const was = token; rmOff().finally(() => { if (was === "session") session("DELETE", "session").catch(() => {}); }); // the reminder first: it needs the sign-in
-    forgetMe(); token = null; who = whoName = whoFull = whoPic = ""; syncMsg = "syncOut";
+    if (window.caches) caches.delete("five-day-plan-photos").catch(() => {}); forgetMe(); token = null; who = whoName = whoFull = whoPic = ""; syncMsg = "syncOut";
     try { google.accounts.id.disableAutoSelect(); } catch (e) {}
     looksAllowed(false); if ($("lkSheet").open) $("lkSheet").close();
     renderSync(); render();

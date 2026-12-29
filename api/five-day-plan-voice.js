@@ -1,6 +1,7 @@
 // Five-Day Bible Plan: a day's reflection, spoken or typed, becomes a tidied reflection and Study Notes.
 //   GET ?ids=a,b,…     → {notes: {id: note}}   (at most 40)
 //   POST {audio}       → {transcript}          (base64 MP3; never stored)
+//   POST {photo}       → {text, unsure}      (a data URL of a written page; its words, line by line, in simple Markdown; the picture isn't kept here)
 //   POST {transcript, reading} → the tidied reflection
 //   POST {study: {transcript, saw, chapters, others}} → the Study Notes
 //   POST {translate: {lines, to: "ar" | "en"}} → {lines}  (the same lines in the other language)
@@ -22,7 +23,7 @@
 // reflections at $0.04) is shared, so everyone else has a daily limit each and one monthly limit together.
 import { createHash, randomBytes } from "node:crypto";
 import { verifyPerson, isOwner, redis, readBody } from "./_sync.js";
-import { transcribe, tidy, shape, study, live, translate, egyptian, group, tags, addedWords } from "./_voice.js";
+import { transcribe, tidy, shape, study, live, translate, egyptian, group, tags, readPhoto, addedWords } from "./_voice.js";
 
 export const config = { maxDuration: 300 };
 const MAX_AUDIO = 4000000, MAX_TEXT = 40000, MAX_NOTE = 160000, MAX_NOTES = 6000; // Vercel accepts bodies up to 4.5 MB
@@ -86,7 +87,7 @@ export function makeHandler(fetchImpl = fetch, env = process.env, rand = () => r
       }
 
       let body; try { body = await readBody(req, MAX_AUDIO + 1000); } catch (e) { return send(e.status || 400, { error: "bad body" }); }
-      const { audio, transcript, reading, study: s, translate: tr, egyptian: eg, live: lv, group: gr, tags: tg, make: mk, note } = body || {};
+      const { audio, photo, transcript, reading, study: s, translate: tr, egyptian: eg, live: lv, group: gr, tags: tg, make: mk, note } = body || {};
       if (note !== undefined) {
         const raw = note && typeof note === "object" && !Array.isArray(note) ? JSON.stringify(note) : "";
         if (!raw || raw.length > MAX_NOTE) return send(400, { error: "bad note" });
@@ -127,6 +128,11 @@ export function makeHandler(fetchImpl = fetch, env = process.env, rand = () => r
         await spend("hear");
         const t = await transcribe(audio, token, fetchImpl);
         return t.text ? send(200, { transcript: t.text }) : send(422, { error: "no speech" });
+      }
+      if (typeof photo === "string") {
+        if (photo.length > MAX_AUDIO) return send(413, { error: "too big" });
+        if (!/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/]+={0,2}$/.test(photo)) return send(400, { error: "bad photo" });
+        await spend("photo"); return send(200, await readPhoto(photo, token, fetchImpl));
       }
       if (typeof transcript === "string" && transcript.trim() && transcript.length <= MAX_TEXT) {
         await spend("shape");
