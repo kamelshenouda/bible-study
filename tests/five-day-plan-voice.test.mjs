@@ -273,17 +273,18 @@ test("a photo of a page: every line in order, the second look's corrections, wor
   const none = world(() => ({ lines: [], unsure: [] })); assert.equal((await none.run(none.h, "POST", "guest", { photo })).body.text, ""); assert.equal(none.asked.length, 1);
 });
 
-test("a photo whose first answer can't be used: mended, or read again as plain text; never lost at once", async () => {
-  const photo = "data:image/jpeg;base64,/9j/4AAQ", go = async (...answers) => { const w = world(b => b.messages[0].content.startsWith("You compare") ? [] : { text: 1, choices: [answers.shift()] });
+test("a photo is read as plain text, and one bad answer is never the end", async () => {
+  const photo = "data:image/jpeg;base64,/9j/4AAQ", go = async (...answers) => { const w = world(b => b.messages[0].content.startsWith("You compare") ? { text: 1, choices: [said('[{"unsure": "هادي", "maybe": "هدي"}, {"unsure": "gone", "maybe": "x"}]')] } : { text: 1, choices: [answers.shift()] });
     const r = await w.run(w.h, "POST", "guest", { photo }); return { ...r, asked: w.asked }; };
   const said = (content, finish_reason = "stop") => ({ finish_reason, message: { content } });
-  let r = await go(said('{"lines": ["**إناء**", "قال "تعالوا إليّ" يا رب", "a \\"b\\" c"], "unsure": [], "hand": true}'));
-  assert.deepEqual([r.status, r.body.text, r.asked.length], [200, '**إناء**\nقال "تعالوا إليّ" يا رب\na "b" c', 2]);
-  r = await go(said('{"lines": ["one", "one", ', "length"), said("```\n29/12\n\nصباح [هادي] ....\nQuiet\n```")); // cut off
-  assert.deepEqual([r.status, r.body.text, r.asked.length], [200, "29/12\n\nصباح [هادي] ....\nQuiet", 3]);
-  assert.ok(!/JSON object|unsure/.test(r.asked[1].messages[0].content) && r.asked[1].messages[0].content.includes("plain text"));
-  r = await go(said("", "content_filter"), said("Title\n" + "same line\nother\n".repeat(400), "length")); assert.equal(r.body.text, "Title\nsame line\nother"); // caught in a loop
-  r = await go(said("oops"), said("NONE")); assert.deepEqual([r.status, r.body.text], [200, ""]);
+  let r = await go(said('```\n29/12\n\nصباح [هادي] ....\nقال "تعالوا"\n```'));
+  assert.deepEqual([r.status, r.body.text, r.asked.length], [200, '29/12\n\nصباح [هادي] ....\nقال "تعالوا"', 2]);
+  assert.deepEqual(r.body.unsure, [{ word: "هادي", maybe: "هدي" }]);
+  assert.ok(!/JSON object|unsure/.test(r.asked[0].messages[0].content) && r.asked[0].messages[0].content.includes("plain text"));
+  r = await go(said("only the first li", "content_filter"), said('{"lines": ["**إناء**", "قال "تعالوا إليّ" يا رب", "a \\"b\\" c"], "unsure": [], "hand": true}')); // cut off, then bare quotation marks
+  assert.deepEqual([r.status, r.body.text, r.asked.length], [200, '**إناء**\nقال "تعالوا إليّ" يا رب\na "b" c', 3]);
+  r = await go(said("Title\n" + "same line\nother\n".repeat(400), "length")); assert.equal(r.body.text, "Title\nsame line\nother"); // caught in a loop
+  r = await go(said("NONE")); assert.deepEqual([r.status, r.body.text], [200, ""]);
   r = await go(said("", "content_filter"), said("", "content_filter")); assert.equal(r.status, 502);
 });
 
