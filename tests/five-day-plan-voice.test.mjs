@@ -304,10 +304,13 @@ test("Claude reads only Arabic handwriting, and the free reading stands when it 
 });
 
 test("a page that quotes the Bible: the second look gets the printed verses, everyday words get none", async () => {
-  const { quoted } = await import("../api/_quotes.js"), refs = l => quoted(l).map(v => v.ref);
+  const { quoted, mendQuotes } = await import("../api/_quotes.js"), refs = l => quoted(l).map(v => v.ref);
   assert.ok(refs(["في مراغ خضر يربطني إلى مياه الراحة يوردني"]).includes("المزامير 23:2"));
   assert.ok(refs(["كلمني عن حبة خردل .... صغيرة"]).includes("متى 13:32"), "and the verse after it");
   assert.deepEqual(refs(["شربت القهوة وقعدت ساكت شوية", "زعلان من نفسي لأني زعقت في الولاد الصبح ومش عارف أعتذر", "Coffee with Sam"]), []);
+  const mend = l => mendQuotes(l, quoted(l));
+  assert.deepEqual(mend(["**في مراع خضر** يربصني إلى مياه الراحه", "وقعدت مع أخويا نتكلم"]), ["**في مراع خضر** يربضني إلى مياه الراحه", "وقعدت مع أخويا نتكلم"], "a misread word of a verse");
+  assert.deepEqual(mend(["في مراع خضر يربض صديقي إلى مياه الراحة"]), ["في مراع خضر يربض صديقي إلى مياه الراحة"], "a real word I chose stays");
   const photo = "data:image/jpeg;base64,/9j/4AAQ", w = world(b => ({ text: 1, choices: [{ finish_reason: "stop", message: { content: b.messages[0].content.startsWith("You compare") ? '[{"line": 1, "text": "في مراع خضر يربضني الى مياه الراحة"}]' : "في مراغ خضر يربطني الى مياه الراحة" } }] }));
   const r = await w.run(w.h, "POST", "guest", { photo }); assert.equal(r.body.text, "في مراع خضر يربضني الى مياه الراحة"); assert.match(w.asked[1].messages[1].content[0].text, /<verses>\nالمزامير 23:2: .?في مراع/);
 });

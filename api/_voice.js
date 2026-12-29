@@ -4,7 +4,7 @@
 import { claudeReads } from "./_claude.js";
 import Five from "../books/five-day-plan/src/fiveday.cjs";
 import { USFM, chapter } from "../tools/avd.mjs";
-import { quoted } from "./_quotes.js";
+import { quoted, mendQuotes } from "./_quotes.js";
 
 const GATEWAY = "https://ai-gateway.vercel.sh";
 export const STT_MODEL = "microsoft/mai-transcribe-2.5", SHAPE_MODEL = "google/gemini-2.5-flash", PHOTO_MODEL = "google/gemini-2.5-flash";
@@ -455,7 +455,8 @@ export async function readPhoto(photo, token, fetchImpl, model = PHOTO_MODEL, ke
     best = await claudeReads(CLAUDE_RULES, photo, key, fetchImpl).catch(e => { console.error("five-day-plan-voice claude", e.status || 500, e.message); return null; });
     if (any(linesOf(best))) { j = best; lines = linesOf(best); } else best = null;
   }
-  const verses = best ? [] : quoted(lines), fixes = best ? [] : await see(PHOTO_CHECK_RULES, "<lines>\n" + numbered(lines) + "\n</lines>" + (verses.length ? "\n<verses>\n" + verses.map(v => `${v.ref}: ${v.text}`).join("\n") + "\n</verses>" : "")).catch(() => null), extra = new Map();
+  const verses = best ? [] : quoted(lines); lines = mendQuotes(lines, verses);
+  const fixes = best ? [] : await see(PHOTO_CHECK_RULES, "<lines>\n" + numbered(lines) + "\n</lines>" + (verses.length ? "\n<verses>\n" + verses.map(v => `${v.ref}: ${v.text}`).join("\n") + "\n</verses>" : "")).catch(() => null), extra = new Map();
   if (Array.isArray(fixes)) {
     const old = lines.slice();
     for (const f of fixes) {
@@ -465,6 +466,7 @@ export async function readPhoto(photo, token, fetchImpl, model = PHOTO_MODEL, ke
     }
     lines = [...(extra.get(0) || []), ...lines.flatMap((s, i) => [s, ...(extra.get(i + 1) || [])])];
   }
+  lines = mendQuotes(lines, verses);
   const text = lines.join("\n").replace(/\n{3,}/g, "\n\n").trim(), plain = text.replace(/\*/g, "");
   const unsure = [...(Array.isArray(j.unsure) ? j.unsure : []), ...(Array.isArray(fixes) ? fixes : []).filter(f => f && f.unsure).map(f => ({ word: f.unsure, maybe: f.maybe }))].map(u => ({ word: clean(u && u.word).replace(/\*/g, ""), maybe: clean(u && u.maybe).replace(/\*/g, "") })).filter(u => u.word && plain.includes(u.word) && u.word !== u.maybe).slice(0, 5);
   return { text, unsure, checked: Array.isArray(fixes) };
