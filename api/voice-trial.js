@@ -5,7 +5,7 @@ import { readBody } from "./_sync.js";
 import Five from "../books/five-day-plan/src/fiveday.cjs";
 import { transcribe, shape, study, live, translate, addedWords } from "./_voice.js";
 
-const { formalWords } = Five;
+const { formalWords } = Five, RUNS = new Map();
 export const config = { maxDuration: 300 };
 const MAX_AUDIO = 4000000, MAX_TEXT = 40000; // Vercel accepts bodies up to 4.5 MB: about 12 minutes of 32 kbps MP3
 
@@ -48,7 +48,9 @@ export function makeHandler(fetchImpl = fetch, env = process.env) {
         const said = PRAY[step.get("of")] || PRAY.jonah;
         if (step.get("step") === "notes") { const note = await shape(said, token, fetchImpl); return send(200, { ms: Date.now() - t0, note, formal: [note.title, ...note.saw, ...note.me].flatMap(formalWords) }); }
         if (step.get("step") === "live") { const me = JSON.parse(step.get("me") || "[]"); return send(200, { live: await live({ transcript: said, saw: [], me }, token, fetchImpl), ms: Date.now() - t0 }); }
-        if (step.get("step") === "study") { const s = await study({ transcript: said, saw: JSON.parse(step.get("saw") || "[]"), me: JSON.parse(step.get("me") || "[]"), chapters: [step.get("ch") || "JON 1"] }, token, fetchImpl, true); return send(200, { ms: Date.now() - t0, study: s, formal: formalWords(JSON.stringify({ ...s, sections: s.sections.map(({ verse, ...o }) => o) })) }); }
+        // Slower than a visit may take: asking again for the same address collects the run that is already going.
+        const once = async make => { if (!RUNS.has(req.url)) { const p = make(); RUNS.set(req.url, p); p.catch(() => RUNS.delete(req.url)); } return RUNS.get(req.url); };
+        if (step.get("step") === "study") return send(200, await once(async () => { const s = await study({ transcript: said, saw: JSON.parse(step.get("saw") || "[]"), me: JSON.parse(step.get("me") || "[]"), chapters: [step.get("ch") || "JON 1"] }, token, fetchImpl, true); return { ms: Date.now() - t0, study: s, formal: formalWords(JSON.stringify({ ...s, sections: s.sections.map(({ verse, ...o }) => o) })) }; }));
         const out = step.get("step") === "translate" ? await translate(ar ? LINES.ar : LINES.en, ar ? "en" : "ar", token, fetchImpl) : await shape(ar ? TALK.ar : TALK.en, token, fetchImpl, "", step.get("think") ? "" : "low");
         return send(200, { ms: Date.now() - t0, out });
       }
