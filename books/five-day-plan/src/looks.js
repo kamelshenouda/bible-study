@@ -2,9 +2,9 @@
   // Same plan, ticks and reflections in every look; only how they are drawn changes. 0 is the design everyone else sees.
   // The sync API says who may switch (Kamel's own accounts). Once he chooses, keep that look and remove the others.
   const LK = {
-    en: { menu: "Menu", look: "Look", names: ["Current", "Big and quiet", "Timeline", "By book"], lang: "Language", theme: "Theme", studies: "All studies", priv: "Privacy", plan: "My plan", search: "Search", cal: "Calendar", back: "Back", mic: "Record a reflection", reflect: "Reflect", read: "Read", 
+    en: { menu: "Menu", acct: "My account", lookH: "Look and layout", look: "Look", names: ["Current", "Big and quiet", "Timeline", "By book"], lang: "Language", theme: "Theme", studies: "All studies", priv: "Privacy", plan: "My plan", search: "Search", cal: "Calendar", back: "Back", mic: "Record a reflection", reflect: "Reflect", read: "Read", 
       ch: (a, b, n) => a === b ? `Chapter ${a} of ${n}` : `Chapters ${a}–${b} of ${n}`, folds: { books: "Books and moments", life: "Until I'm 80", week: "My week", year: "The year at a glance", days: "Day by day" }, photos: "Photos", me: { ok: "Signed in and synced", out: "Sign in to keep my plan", keep: "My ticks and reflections are saved", all: "They follow me to any device", mine: "Only I can see them" }, life: { age: "My age now", left: n => `Years until ${n}`, past: n => `Past ${n}: the next`, ten: "10 years", plan: n => `By ${n}, with the Five-Day Bible Plan:`, next: "10 more years of the Five-Day Bible Plan:", year: { 1: "once a year", 2: "twice a year", 4: "4 times a year" }, ot: "Old Testament", nt: "New Testament", ask: "How many times could I read it all?", acct: "Saved in my account", dev: "Saved on this device" }, say: "What stood out to me?", write: "Write a reflection", mark: "Mark as read", markAll: "Mark all read", chap: "Chapter", days: "Days", day2: ["Rings", "Squares"], write: "Writing", write2: ["Full page", "Floating"], done: "Read ✓", sayDay: "What stood out today?", onTrack: "On track!", missH: n => n === 1 ? "1 day behind" : `${n} days behind`, missP: rest => rest ? "Today is free. A good day to catch up." : "Now, or on Friday and Saturday.", catchUp: "Catch up", all: "All reflections", h1b: "the New Testament", h1c: "starting", wd: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"], inBook: (n, b) => `${n === 1 ? "1 reflection" : n + " reflections"} in ${b}`, none: "No reflections this month.", full: "This day already has 6 reflections.", letters: ["S", "M", "T", "W", "T", "F", "S"] },
-    ar: { menu: "القايمة", look: "الشكل", names: ["الحالي", "كبير وهادي", "خط زمني", "بالسفر"], lang: "اللغة", theme: "الألوان", studies: "كل الدراسات", priv: "الخصوصية", plan: "خطتي", search: "دوّر", cal: "التقويم", back: "ارجع", mic: "سجّل تأمل", reflect: "تأمل", read: "اقرا", 
+    ar: { menu: "القايمة", acct: "حسابي", lookH: "التصميم والشكل", look: "الشكل", names: ["الحالي", "كبير وهادي", "خط زمني", "بالسفر"], lang: "اللغة", theme: "الألوان", studies: "كل الدراسات", priv: "الخصوصية", plan: "خطتي", search: "دوّر", cal: "التقويم", back: "ارجع", mic: "سجّل تأمل", reflect: "تأمل", read: "اقرا", 
       ch: (a, b, n) => a === b ? `أصحاح ${a} من ${n}` : `أصحاحات ${a}–${b} من ${n}`, folds: { books: "الأسفار واللحظات", life: "لحد ما أبقى 80 سنة", week: "أسبوعي", year: "السنة كلها في نظرة", days: "يوم بيوم" }, photos: "صور", me: { ok: "داخل بحسابي وكله متزامن", out: "ادخل علشان أحفظ خطتي", keep: "علاماتي وتأملاتي محفوظة", all: "معايا على أي جهاز", mine: "محدش غيري يشوفها" }, life: { age: "سني دلوقتي", left: n => `سنين لحد الـ${n}`, past: n => `عدّيت الـ${n}، اللي جاي`, ten: "10 سنين", plan: n => `لحد الـ${n}، بخطة الخمس أيام:`, next: "عشر سنين كمان بخطة الخمس أيام:", year: { 1: "مرة في السنة", 2: "مرتين في السنة", 4: "4 مرات في السنة" }, ot: "العهد القديم", nt: "العهد الجديد", ask: "ممكن أقراه كله كام مرة؟", acct: "محفوظة في حسابي", dev: "محفوظة على الجهاز ده" }, say: "إيه اللي لمسني؟", write: "اكتب تأمل", mark: "قريته", markAll: "قريتهم كلهم", chap: "أصحاح", days: "الأيام", day2: ["دواير", "مربعات"], write: "الكتابة", write2: ["صفحة كاملة", "مربع عايم"], done: "اتقرا ✓", sayDay: "إيه اللي لمسني النهارده؟", onTrack: "ماشي تمام!", missH: n => n === 1 ? "متأخر يوم واحد" : n === 2 ? "متأخر يومين" : n <= 10 ? `متأخر ${n} أيام` : `متأخر ${n} يوم`, missP: rest => rest ? "النهارده فاضي، فرصة أعوّض." : "دلوقتي، أو الجمعة والسبت.", catchUp: "أعوّض", all: "كل التأملات", h1b: "والعهد الجديد", h1c: "نبدأ", wd: ["ح", "ن", "ت", "ر", "خ", "ج", "س"], inBook: (n, b) => `${n === 1 ? "تأمل واحد" : n === 2 ? "تأملين" : n <= 10 ? n + " تأملات" : n + " تأمل"} في ${b}`, none: "مفيش تأملات في الشهر ده.", full: "اليوم ده فيه 6 تأملات خلاص.", letters: ["ح", "ن", "ت", "ر", "خ", "ج", "س"] },
   };
   const lk = () => LK[lang], LOOK = "five-day-plan-look", LOOKS = "five-day-plan-looks";
@@ -13,7 +13,8 @@
   const look = () => looksOn ? lookPick : 0;
   // Remembered on the device, so the page opens in the right look before the quiet sign-in finishes. → did it change?
   function looksAllowed(on) { on = on === true; if (on === looksOn) return false; looksOn = on; store.set(LOOKS, on); return true; }
-  const LI = { tick: '<path d="M5 12.5l4.5 4.500L19 7.500"/>', save: '<path d="M7 4h10v16l-5-4-5 4z"/>', sync: '<path d="M19 8a8 8 0 0 0-14 1M5 16a8 8 0 0 0 14-1M19 4v4h-4M5 20v-4h4"/>', lock: '<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>', menu: '<path d="M4 8h16M4 16h10"/>', today: '<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.600L7 7M17 17l1.4 1.400M5.6 18.400L7 17M17 7l1.4-1.4"/>', journal: '<path d="M12 6c-2-1.6-5-2-8-1.500V18c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.500V4.500C17 4 14 4.4 12 6zM12 6v13.5"/>', plan: '<path d="M5 20V10M12 20V4M19 20v-7"/>', search: '<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>', out: '<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>', cal: '<rect x="4" y="5.5" width="16" height="14.5" rx="2"/><path d="M4 10h16M8.5 3v4M15.5 3v4"/>', prev: '<path d="M14.5 5l-7 7 7 7"/>', next: '<path d="M9.5 5l7 7-7 7"/>' };
+  const LI = { tick: '<path d="M5 12.5l4.5 4.500L19 7.500"/>', save: '<path d="M7 4h10v16l-5-4-5 4z"/>', sync: '<path d="M19 8a8 8 0 0 0-14 1M5 16a8 8 0 0 0 14-1M19 4v4h-4M5 20v-4h4"/>', lock: '<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>', menu: '<path d="M4 8h16M4 16h10"/>', today: '<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.600L7 7M17 17l1.4 1.400M5.6 18.400L7 17M17 7l1.4-1.4"/>', journal: '<path d="M12 6c-2-1.6-5-2-8-1.500V18c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.500V4.500C17 4 14 4.4 12 6zM12 6v13.5"/>', plan: '<path d="M5 20V10M12 20V4M19 20v-7"/>', search: '<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>', out: '<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>', cal: '<rect x="4" y="5.5" width="16" height="14.5" rx="2"/><path d="M4 10h16M8.5 3v4M15.5 3v4"/>', prev: '<path d="M14.5 5l-7 7 7 7"/>', next: '<path d="M9.5 5l7 7-7 7"/>',
+    bell: '<path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20.5a2 2 0 0 0 4 0"/>', cloud: '<path d="M7 18.5a4.5 4.5 0 0 1-.5-9A6 6 0 0 1 18 11a3.8 3.8 0 0 1-.5 7.500zM12 16v-5M9.800 13l2.200-2.200 2.200 2.200"/>', cols: '<rect x="4" y="5" width="7" height="14" rx="1.5"/><rect x="13" y="5" width="7" height="14" rx="1.5"/>', globe: '<circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4c5 5 5 11 0 16M12 4c-5 5-5 11 0 16"/>', moon: '<path d="M19 14.500A7.500 7.500 0 0 1 9.500 5a7.500 7.500 0 1 0 9.500 9.500z"/>', size: '<path d="M3.500 18L8 7l4.500 11M5 14.500h6M15 18l2.700-6.500L20.500 18M16 15.800h3.500"/>', book: '<path d="M12 7c-2-1.500-5-2-8-1.500v12c3-.5 6 0 8 1.500 2-1.500 5-2 8-1.500v-12c-3-.5-6 0-8 1.500zM12 7v12"/>', days: '<circle cx="6" cy="12" r="2.500"/><circle cx="18" cy="12" r="2.500"/><path d="M8.500 12h7"/>', pen: '<path d="M5 19l1-4L16 5l3 3L9 18z"/>', open: '<path d="M12 4a8 8 0 1 0 8 8M12 12l7-7M14.500 4.500h5v5"/>', time: '<circle cx="12" cy="12" r="8"/><path d="M12 7.500V12l3 2"/>' };
   const li = (n, s = 24) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${LI[n]}</svg>`;
   const fwdIc = on => li((lang === "ar") !== on ? "next" : "prev"); // on: forward in reading order
 
@@ -51,39 +52,66 @@
   // ---------- the menu ----------
   // How my words are used is said on the privacy page only, one tap from the menu (Kamel, 26 Dec 2026: no grey text under the box).
   const privAt = () => `/privacy/?plan${lang === "ar" ? "=ar" : ""}`;
+  // G2 (Kamel, 29 Dec 2026): a short menu; my account, the reminder, the backup and the look each open their own page inside it.
+  let lkPg = ""; // "" is the menu itself; "me", "rmd", "gdr" and "look" are its pages
+  const lkIn = pg => $("lkSheet").open && lkPg === pg;
   function lookMenu() {
-    const d = $("lkSheet"), a = $("acctPop"); if (!d.open) d.showModal();
+    const d = $("lkSheet"), a = $("acctPop"); lkPg = ""; if (!d.open) d.showModal();
     lookMenuDraw(); $("lkAcct").append(a); a.hidden = false; $("signin").dataset.lang = ""; renderSync(); d.focus({ preventScroll: true }); d.scrollTop = 0;
   }
-  const lookPicks = () => `<div class="lkp" role="group" aria-label="${esc(lk().look)}">${[1, 2, 3, 0].map(n => `<button type="button" data-look="${n}" aria-pressed="${n === look()}">${n ? `<b>D${n}</b>` : ""}<span>${esc(lk().names[n])}</span></button>`).join("")}</div>`;
-  function lookMenuDraw() {
-    const d = $("lkSheet"), x = lk(), tx = t(); if (!d.open) return;
-    const seg = (k, l, os) => `<div class="lkr"><span>${esc(l)}</span><span class="lks" role="group" aria-label="${esc(l)}">${os.map(([v, n, on]) => `<button type="button" data-${k}="${v}" aria-pressed="${on}">${esc(n)}</button>`).join("")}</span></div>`;
-    $("lkTop").innerHTML = `<div class="sh-top"><button type="button" class="shx" id="lkX" aria-label="${esc(tx.close)}">✕</button><h2 id="lkH">${esc(x.menu)}</h2><span class="shx-sp"></span></div><div class="expad">
-      <span class="label">${esc(x.look)}</span>${lookPicks()}${look() === 3 ? seg("lkd", x.days, x.day2.map((n, k) => [k + 1, n, dayWay === k + 1])) : ""}
-      ${look() && phone.matches ? seg("lkw", x.write, x.write2.map((n, k) => [k + 1, n, wrWay === k + 1])) : ""}${seg("lkl", x.lang, [["en", "English", lang === "en"], ["ar", "عربي", lang === "ar"]])}${seg("lkt", x.theme, [["dark", tx.dark, theme === "dark"], ["light", tx.light, theme === "light"]])}
-      <div class="lkr"><span>${esc(vt().size)}</span>${sizer()}</div>${state.on && journalDays("all").length ? `<button type="button" class="lkr" id="lkExp"><span>${esc(tx.exBtn)}</span>${li("out")}</button>` : ""}<a class="lkr" href="/"><span>${esc(x.studies)}</span>${fwdIc(true)}</a><a class="lkr" href="${privAt()}"><span>${esc(x.priv)}</span>${fwdIc(true)}</a></div>`;
+  function lkGo(pg) {
+    const d = $("lkSheet"), from = lkPg; lkPg = pg; lookMenuDraw(); lookMe(); rmDraw(); gdDraw(); d.scrollTop = 0;
+    const f = pg ? $("lkBk") : d.querySelector(`button[data-pg="${from}"]`); if (f) f.focus({ preventScroll: true });
+    d.classList.remove("go"); void d.offsetWidth; d.classList.add("go");
   }
-  // Who is signed in, and what that gives them. Signed out: the same promise, above Google's own button.
+  const lookPicks = () => `<div class="lkp" role="group" aria-label="${esc(lk().look)}">${[1, 2, 3, 0].map(n => `<button type="button" data-look="${n}" aria-pressed="${n === look()}">${n ? `<b>D${n}</b>` : ""}<span>${esc(lk().names[n])}</span></button>`).join("")}</div>`;
+  const lkChev = () => `<i class="lkc">${li(lang === "ar" ? "prev" : "next", 18)}</i>`;
+  const lkRow = (ic, l, end, sub) => `${li(ic, 22)}<span class="lkt">${esc(l)}${sub ? `<small>${esc(sub)}</small>` : ""}</span>${end}`;
+  const lkTo = (pg, ic, l, v, on, sub) => `<button type="button" class="lkr" data-pg="${pg}">${lkRow(ic, l, `<span class="lkv${on ? " on" : ""}">${esc(v)}</span>${lkChev()}`, sub)}</button>`;
+  // The top of a page in the menu: a ring with its picture, one line, and one quieter line under it.
+  const lkHero = (ic, h, p, on) => `<div class="lkh${on ? " on" : ""}" role="status"><span class="lko">${li(ic, 38)}</span><b>${esc(h)}</b>${p ? `<small>${esc(p)}</small>` : ""}</div>`;
+  // The reminder and the backup, each with how it stands now. Drawn again whenever one of them changes.
+  function lkDayDraw() {
+    const b = $("lkDay"); if (!b || !$("lkSheet").open) return;
+    const h = [rmRow(), gdRow()].filter(Boolean).join(""); if (b.dataset.h === h) return; b.dataset.h = h; b.innerHTML = h; b.hidden = !h;
+  }
+  function lookMenuDraw() {
+    const d = $("lkSheet"), x = lk(), tx = t(); if (!d.open) return; if (lkPg && !token) lkPg = "";
+    d.dataset.pg = lkPg; d.dataset.in = token ? "1" : "";
+    const seg = (k, ic, l, os) => `<div class="lkr">${lkRow(ic, l, `<span class="lks" role="group" aria-label="${esc(l)}">${os.map(([v, n, on]) => `<button type="button" data-${k}="${v}" aria-pressed="${on}">${esc(n)}</button>`).join("")}</span>`)}</div>`;
+    const title = { me: x.acct, rmd: RMT[lang].l, gdr: GDT[lang].l, look: x.lookH }[lkPg] || x.menu;
+    const top = `<div class="sh-top">${lkPg ? `<button type="button" class="shx" id="lkBk" aria-label="${esc(x.back)}">${li(lang === "ar" ? "next" : "prev", 20)}</button>` : `<button type="button" class="shx" id="lkX" aria-label="${esc(tx.close)}">✕</button>`}<h2 id="lkH">${esc(title)}</h2><span class="shx-sp"></span></div>`;
+    const days = look() === 3 ? seg("lkd", "days", x.days, x.day2.map((n, k) => [k + 1, n, dayWay === k + 1])) : "", wr = look() && phone.matches ? seg("lkw", "pen", x.write, x.write2.map((n, k) => [k + 1, n, wrWay === k + 1])) : "";
+    $("lkTop").innerHTML = top + (lkPg === "look" ? `<div class="lkgs">${lookPicks()}${days || wr ? `<div class="lkg">${days}${wr}</div>` : ""}</div>` : lkPg ? "" : `<div class="lkgs"><div class="lkg" id="lkDay" hidden></div>
+      <div class="lkg">${lkTo("look", "cols", x.lookH, x.names[look()])}${seg("lkl", "globe", x.lang, [["en", "English", lang === "en"], ["ar", "عربي", lang === "ar"]])}${seg("lkt", "moon", x.theme, [["dark", tx.dark, theme === "dark"], ["light", tx.light, theme === "light"]])}<div class="lkr">${lkRow("size", vt().size, sizer())}</div></div>
+      <div class="lkg">${state.on && journalDays("all").length ? `<button type="button" class="lkr" id="lkExp">${lkRow("out", tx.exBtn, lkChev())}</button>` : ""}<a class="lkr" href="/">${lkRow("book", x.studies, lkChev())}</a><a class="lkr" href="${privAt()}">${lkRow("lock", x.priv, lkChev())}</a></div></div>`);
+    lkDayDraw();
+  }
+  // Who is signed in; what that gives them and Sign out are on its own page. Signed out: the same promise, above Google's own button.
   function lookMe() {
     if (!$("lkSheet").open) return;
-    const x = lk().me, tx = t(), bad = syncMsg === "syncErr" || syncMsg === "syncAgain", nm = whoFull || who.split("@")[0];
+    const x = lk().me, tx = t(), bad = syncMsg === "syncErr" || syncMsg === "syncAgain", nm = whoFull || who.split("@")[0], full = lkPg === "me";
     const why = `<ul>${[["save", x.keep], ["sync", x.all], ["lock", x.mine]].map(([i, l]) => `<li>${li(i, 20)}<span>${esc(l)}</span></li>`).join("")}</ul>`;
     const pic = whoPic ? `<img src="${esc(whoPic)}" alt="" referrerpolicy="no-referrer">` : `<span class="ini">${esc((nm[0] || "?").toUpperCase())}</span>`;
-    $("lkMe").innerHTML = !GOOGLE_CLIENT_ID ? "" : token ? `<div class="meh"><span class="mep">${pic}<i>${li("tick", 14)}</i></span><div><b dir="auto">${esc(nm)}</b><bdi>${esc(who)}</bdi><span class="mes${bad ? " bad" : ""}" role="status">${esc(bad ? tx.syncErr : syncMsg === "syncBusy" ? tx.syncBusy : x.ok)}</span></div></div>${why}<button type="button" class="ghost" id="lkOut">${esc(tx.signout)}</button>`
-      : `<b class="meq">${esc(x.out)}</b>${syncMsg === "syncAgain" ? `<p class="mes bad">${esc(tx.syncAgain)}</p>` : ""}${why}`;
+    const card = `<span class="mep">${pic}<i>${li("tick", 14)}</i></span><span class="mex"><b dir="auto">${esc(nm)}</b><bdi>${esc(who)}</bdi><span class="mes${bad ? " bad" : ""}" role="status">${esc(bad ? tx.syncErr : syncMsg === "syncBusy" ? tx.syncBusy : x.ok)}</span></span>`;
+    const h = !GOOGLE_CLIENT_ID ? "" : !token ? `<b class="meq">${esc(x.out)}</b>${syncMsg === "syncAgain" ? `<p class="mes bad">${esc(tx.syncAgain)}</p>` : ""}${why}`
+      : full ? `<div class="meh">${card}</div>${why}<button type="button" class="ghost" id="lkOut">${esc(tx.signout)}</button>` : `<button type="button" class="meh" data-pg="me">${card}${lkChev()}</button>`;
+    const b = $("lkMe"); if (b.innerHTML !== h && b.dataset.h !== h) { b.dataset.h = h; b.innerHTML = h; }
   }
   $("lkMe").addEventListener("click", e => { if (e.target.closest("#lkOut")) $("signout").click(); });
   function lookSet(n) { lookPick = n; jf = "all"; jAll = false; store.set(LOOK, n); stripMove = "center"; entering = true; render(); window.scrollTo(0, 0); toast((n ? "D" + n + " · " : "") + lk().names[n]); }
   $("lkBtn").onclick = e => { if (look()) return lookMenu(); e.stopPropagation(); acct($("acctPop").hidden); };
   $("lkBack").addEventListener("click", e => { const p = e.target.closest("button[data-look]"); if (p) { acct(false); lookSet(+p.dataset.look); } });
-  $("lkSheet").addEventListener("close", () => { $("acctPop").hidden = true; document.querySelector(".acct").append($("acctPop")); });
+  $("lkSheet").addEventListener("close", () => { lkPg = ""; $("acctPop").hidden = true; document.querySelector(".acct").append($("acctPop")); rmDraw(); gdDraw(); });
+  $("lkSheet").addEventListener("cancel", e => { if (e.target === $("lkSheet") && lkPg) { e.preventDefault(); lkGo(""); } }); // back on Android
+  $("lkSheet").addEventListener("keydown", e => { if (e.key === "Escape" && lkPg) { e.preventDefault(); e.stopPropagation(); lkGo(""); } }); // Escape goes back one step
   $("lkSheet").addEventListener("click", e => {
     const d = $("lkSheet"); if (e.target === d || e.target.closest("#lkX")) { d.close(); return; }
+    if (e.target.closest("#lkBk")) return lkGo(""); const to = e.target.closest("button[data-pg]"); if (to) return lkGo(to.dataset.pg);
     if (e.target.closest("#lkExp")) { d.close(); $("expBtn").click(); return; }
     const p = e.target.closest("button[data-look]"); if (p) { d.close(); lookSet(+p.dataset.look); return; }
     const dw = e.target.closest("[data-lkd]"); if (dw) { dayWay = +dw.dataset.lkd; store.set(DAYWAY, dayWay); cardShape(); d.close(); render(); window.scrollTo(0, 0); return; }
-    const ww = e.target.closest("[data-lkw]"); if (ww) { wrWay = +ww.dataset.lkw; store.set(WRWAY, wrWay); wrShape(); lookMenu(); return; }
+    const ww = e.target.closest("[data-lkw]"); if (ww) { wrWay = +ww.dataset.lkw; store.set(WRWAY, wrWay); wrShape(); lookMenuDraw(); return; }
     const l = e.target.closest("[data-lkl]"); if (l && l.dataset.lkl !== lang) { $("lang").click(); return; }
     const h = e.target.closest("[data-lkt]"); if (h && h.dataset.lkt !== theme) $("theme").click();
   });
