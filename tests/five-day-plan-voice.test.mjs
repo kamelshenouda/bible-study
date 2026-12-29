@@ -149,10 +149,29 @@ test("Arabic notes end in simple Egyptian; Scripture and the principle's opening
   let ok = true; const k = world(b => eg(b) ? (ok ? rows(b).map(r => ({ ...r, text: fix(r.text) })) : []) : b.messages[0].content.startsWith("You write") ? AR : []);
   const s = (await k.run(k.h, "POST", "kamel", { study })).body; assert.deepEqual([s.title, s.sections[0].points[0], s.eg], ["دعوة عشان أكون زيه", "عشان أكون زيه أنام في سلام.", true]);
   ok = false; const s2 = (await k.run(k.h, "POST", "kamel", { study })).body; assert.deepEqual([s2.title, s2.eg], [AR.title, false], "a failed last step keeps the notes, to be put right later");
-  // The reflection itself is the person's own words: only a line with a formal word goes through.
+  // Every line of the reflection goes through too, and what still has a formal word goes once more.
   const o = world(b => eg(b) ? rows(b).map(r => ({ ...r, text: fix(r.text) })) : b.messages[0].content.startsWith("You turn") ? { title: "ربنا صاحي", saw: ["بطرس كان نايم.", "عايز لأكون مثله."], me: [] } : []);
-  assert.deepEqual((await o.run(o.h, "POST", "kamel", { transcript: "بطرس كان نايم" })).body.saw, ["بطرس كان نايم.", "عايز عشان أكون زيه."]); assert.ok(!o.asked.find(eg).messages[1].content.includes("نايم"));
+  assert.deepEqual((await o.run(o.h, "POST", "kamel", { transcript: "بطرس كان نايم" })).body.saw, ["بطرس كان نايم.", "عايز عشان أكون زيه."]); assert.ok(o.asked.find(eg).messages[1].content.includes("نايم")); assert.equal(o.asked.filter(eg).length, 1);
+  let turn = 0; const again = world(b => rows(b).map(r => ({ ...r, text: turn++ ? r.text.replace("أريد أن أتكلم إليك", "عايز أكلمك") : r.text })));
+  assert.deepEqual((await again.run(again.h, "POST", "kamel", { egyptian: { lines: ["أريد أن أتكلم إليك"] } })).body.lines, ["عايز أكلمك"]); assert.match(again.asked[1].messages[0].content, /أريد، أن، إليك/);
+  const down = world(b => eg(b) ? [] : b.messages[0].content.startsWith("You turn") ? { title: "ربنا صاحي", saw: ["بطرس كان نايم."], me: [] } : []), d = (await down.run(down.h, "POST", "kamel", { transcript: "بطرس كان نايم" })).body; assert.deepEqual([d.saw, d.eg], [["بطرس كان نايم."], false], "it couldn't run: the notes stay, and the page asks again later");
   assert.ok(F.formalAr("قصته اللي يراها حسنة") && !F.formalAr("ربنا قال «ليس جيدا» وأنا بثق فيه"));
+  for (const s of ["ربنا يريدني أسمع", "أصلي أن يكون عندي صبر", "لأسمع أولادي", "عرفت أنني مستعجل", "أتكلم إليك", "تكون أنت معايا", "لا أستسلم"]) assert.ok(F.formalAr(s), s);
+  for (const s of ["على قد ما أقدر", "عايز أفضل قريب منك", "لأن ربنا أمين", "لأول مرة", "سألته", "إني أسمعك وإنت معايا", "ماستسلمش", "هو لأهل بيته", "بفرح بكلامك"]) assert.ok(!F.formalAr(s), s);
+});
+
+test("God's help: every point of mine is listed, asked for again when missing, never removed, and stands in my own words in the end", async () => {
+  const live = [{ from: [1], word: "Patient.:", text: "I ask You for patience at home." }, { from: [9], word: "x", text: "" }], me = ["I want patience at home.", "I want to pray daily.", "I need to call him."];
+  const study = { transcript: "Peter", saw: ["Peter slept."], me, chapters: ["ACT 12"] }, says = b => b.messages[0].content;
+  const go = async (more, check = []) => { const w = world(b => says(b).startsWith("You write") ? { ...STUDY, live } : says(b).startsWith("You list") ? more : says(b).startsWith("You are the careful") ? check : []); return { w, s: (await w.run(w.h, "POST", "kamel", { study })).body }; };
+  const { w, s } = await go({ live: [{ from: [2], word: "Daily", text: "I pray every day." }] }, Array.from({ length: 12 }, (_, i) => ({ line: i + 1, text: "" })));
+  assert.deepEqual(s.live, [{ word: "Patient", text: live[0].text }, { word: "Daily", text: "I pray every day." }, { word: "", text: me[2] }]); assert.equal(s.lv, 1);
+  assert.match(w.asked[0].messages[1].content, /<me>\n1\. I want patience/); assert.match(w.asked.find(b => says(b).startsWith("You list")).messages[1].content, /<asked>2, 3<\/asked>/);
+  assert.equal((await go("sorry")).s.live.length, 3);
+  const old = world(() => ({ live: [{ from: [1, 2], word: "Honest", text: "Both." }] })), ask = (b, who = "guest") => old.run(old.h, "POST", who, { live: b });
+  assert.deepEqual((await ask({ transcript: "Peter", saw: [], me })).body, { live: [{ word: "Honest", text: "Both." }, { word: "", text: me[2] }] });
+  for (const bad of [{}, { transcript: "x", saw: "x", me: [] }, { transcript: "x", saw: [], me: [1] }]) assert.equal((await ask(bad)).status, 400);
+  const off = world(() => ({ status: 500 })); assert.equal((await off.run(off.h, "POST", "guest", { live: { transcript: "x", saw: [], me } })).status, 502, "saved notes keep what they had");
 });
 
 test("several reflections a day: cleaned, merged with the day, and safe from pages that don't know them", async () => {

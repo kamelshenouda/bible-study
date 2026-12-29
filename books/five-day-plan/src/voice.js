@@ -33,11 +33,11 @@
     if (!n || typeof n !== "object") return null;
     const S = x => typeof x === "string" ? x : "", ver = v => v && typeof v === "object" && /^[1-3]?[A-Z]{2,3}$/.test(v.code) && Number.isInteger(v.ch) ? { code: v.code, ch: v.ch, from: v.from | 0, to: v.to | 0, en: S(v.en), ar: S(v.ar), text: S(v.text) } : null;
     const s = n.study && typeof n.study === "object" ? n.study : null, saw = strs(n.saw), me = strs(n.me);
-    return { ...(!deep && F.cleanTags(n.tags) ? { tags: F.cleanTags(n.tags), mine: n.mine === true } : {}), src: S(n.src), making: /^[a-f0-9]{24}$/.test(n.making) ? n.making : "", ...(n.stopped === true ? { stopped: true } : {}), lang: n.lang === "ar" ? "ar" : "en", title: S(n.title), passage: S(n.passage), saw, me, groups: groupsOf(n.groups, saw, me), verses: saw.map((_, k) => ver((n.verses || [])[k])), added: strs(n.added), chapters: strs(n.chapters), checked: n.checked === true,
+    return { ...(!deep && F.cleanTags(n.tags) ? { tags: F.cleanTags(n.tags), mine: n.mine === true } : {}), src: S(n.src), making: /^[a-f0-9]{24}$/.test(n.making) ? n.making : "", ...(n.stopped === true ? { stopped: true } : {}), lang: n.lang === "ar" ? "ar" : "en", title: S(n.title), passage: S(n.passage), saw, me, groups: groupsOf(n.groups, saw, me), verses: saw.map((_, k) => ver((n.verses || [])[k])), added: strs(n.added), eg: n.eg === true, chapters: strs(n.chapters), checked: n.checked === true,
       tr: !deep && n.tr ? vnClean({ ...n.tr, verses: n.verses, groups: n.groups }, true) : null, // the same note in the other language
-      study: s && S(s.principle) ? { lang: s.lang === "ar" ? "ar" : "en", title: S(s.title), principle: S(s.principle), question: S(s.question), checked: s.checked === true, eg: s.eg === true,
+      study: s && S(s.principle) ? { lang: s.lang === "ar" ? "ar" : "en", title: S(s.title), principle: S(s.principle), question: S(s.question), checked: s.checked === true, eg: s.eg === true, lv: s.lv === 1 ? 1 : 0,
         sections: (Array.isArray(s.sections) ? s.sections : []).filter(Boolean).map(o => ({ heading: S(o.heading), verse: ver(o.verse), observation: S(o.observation), points: strs(o.points), apply: S(o.apply) })),
-        live: (Array.isArray(s.live) ? s.live : []).filter(Boolean).map(o => ({ word: S(o.word), text: S(o.text) })), connect: s.connect && Number.isInteger(s.connect.day) && S(s.connect.text) ? { day: s.connect.day, text: s.connect.text } : null } : null };
+        live: (Array.isArray(s.live) ? s.live : []).filter(Boolean).map(o => ({ word: S(o.word).replace(/[\s.:،,؛]+$/, ""), text: S(o.text) })), connect: s.connect && Number.isInteger(s.connect.day) && S(s.connect.text) ? { day: s.connect.day, text: s.connect.text } : null } : null };
   }
   const vnOf = i => { const id = snOf(i); if (!id) return null; if (!vnCache.has(id)) { const n = vnClean(store.get(vnKey(id))); if (n) vnCache.set(id, n); } return vnCache.get(id) || null; };
   // What is on the screen follows the page's language: English page, English reflection; Arabic page, Arabic reflection.
@@ -213,7 +213,7 @@
       if (n ? vnOf(k) !== n : noteOf(k) !== raw) { trJobs.delete(k); return trShow(k); }
       if (n) {
         slots.forEach(([o, f], q) => { o[f] = lines[q]; });
-        const { tr, verses, groups, ...rest } = copy; rest.lang = to; rest.added = []; rest.checked = true; if (rest.study) { rest.study.lang = to; rest.study.checked = true; rest.study.eg = true; }
+        const { tr, verses, groups, ...rest } = copy; rest.lang = to; rest.added = []; rest.checked = true; rest.eg = true; if (rest.study) { rest.study.lang = to; rest.study.checked = true; rest.study.eg = true; }
         if (!await vnSave(k, { ...n, tr: rest }, gen)) return;
       } else store.set(TRK, { ...trAll(), [vHash(raw)]: lines.join("\n") });
       if (!auto) trPick.set(k, true); trJobs.delete(k);
@@ -229,17 +229,28 @@
   const TRF = "five-day-plan-trf", trId = k => snOf(k) || vHash(noteOf(k)), trFails = k => (store.get(TRF) || {})[trId(k)] || 0;
   let trReady = false, trRun = false, trStop = false, trWait = null, trBusyN = 0;
   const trNeeds = k => trLang(k) !== lang && !(vnOf(k) ? vnOf(k).tr : trRaw(k)) && !(snOf(k) && !vnOf(k)) && !vBusy(k) && !trJobs.has(k) && !(k in drafts) && edit.get(dayOf(k)) !== k && /[a-z\u0600-\u06ff]/i.test(noteOf(k)) && trFails(k) < 6;
-  // Arabic Study Notes from before 24 Dec 2026 (or whose last step failed) are put into simple Egyptian once, by themselves:
-  // all of the Study Notes and of a translation, but in someone's own reflection only a line that shows a formal word.
-  const egOf = n => n && (n.lang === "ar" ? n : n.tr), egId = k => "eg-" + snOf(k), egNeeds = k => { const a = egOf(vnOf(k)); return !!(a && a.study && !a.study.eg) && !vBusy(k) && !trJobs.has(k) && !(k in drafts) && edit.get(dayOf(k)) !== k && ((store.get(TRF) || {})[egId(k)] || 0) < 2; };
+  // Arabic notes from before 29 Dec 2026 (or whose last step failed) are put into simple Egyptian once, by themselves: the
+  // reflection, the Study Notes and a translation. Kamel (26 Dec 2026) still found formal lines in "My reflections".
+  const egOf = n => n && (n.lang === "ar" ? n : n.tr), egId = k => "eg-" + snOf(k), egNeeds = k => { const a = egOf(vnOf(k)); return !!(a && (!a.eg || a.study && !a.study.eg)) && !vBusy(k) && !trJobs.has(k) && !(k in drafts) && edit.get(dayOf(k)) !== k && ((store.get(TRF) || {})[egId(k)] || 0) < 2; };
   let egStop = false;
   async function vEgyptian(k) {
-    const n = vnOf(k), gen = vGen, copy = JSON.parse(JSON.stringify(n)), a = egOf(copy), own = a === copy;
-    const slots = trSlots(a).filter(([o, f]) => f !== "passage" && (!own || ![a, a.saw, a.me].includes(o) || F.formalAr(o[f])));
+    const n = vnOf(k), gen = vGen, copy = JSON.parse(JSON.stringify(n)), a = egOf(copy);
+    const slots = trSlots(a).filter(([o, f]) => f !== "passage" && (o === a || o === a.saw || o === a.me ? !a.eg : !a.study.eg));
     try {
       const { lines } = await vApi("POST", null, { egyptian: { lines: slots.map(([o, f]) => o[f]) } }); if (gen !== vGen || vnOf(k) !== n) return;
-      slots.forEach(([o, f], q) => { o[f] = lines[q]; }); a.study.eg = true;
+      slots.forEach(([o, f], q) => { o[f] = lines[q]; }); a.eg = true; if (a.study) a.study.eg = true;
       if (await vnSave(k, copy, gen)) trShow(k);
+    } catch (e) { return e.say || "eNet"; }
+  }
+  // "I need God's help to live this out" from before it covered everything I said is made once more, from the same words.
+  const lvId = k => "lv-" + snOf(k), lvNeeds = k => { const n = vnOf(k); return !!(n && n.study && !n.study.lv && n.src === vHash(rawOf(k))) && !vBusy(k) && !trJobs.has(k) && !(k in drafts) && edit.get(dayOf(k)) !== k && ((store.get(TRF) || {})[lvId(k)] || 0) < 2; };
+  async function vLive(k) {
+    const n = vnOf(k), gen = vGen, flat = l => l.flatMap(o => [o.word, o.text]);
+    try {
+      const { live } = await vApi("POST", null, { live: { transcript: rawOf(k), saw: n.saw, me: n.me } }); if (gen !== vGen || vnOf(k) !== n) return;
+      let tr = n.tr;
+      if (tr && tr.study) { const { lines } = await vApi("POST", null, { translate: { lines: flat(live), to: tr.lang } }); if (gen !== vGen || vnOf(k) !== n) return; tr = { ...tr, study: { ...tr.study, live: live.map((_, q) => ({ word: lines[2 * q], text: lines[2 * q + 1] })) } }; }
+      if (await vnSave(k, { ...n, study: { ...n.study, live, lv: 1 }, tr }, gen)) trShow(k);
     } catch (e) { return e.say || "eNet"; }
   }
   // A reflection from before its points were sorted into ideas gets that once too, with a clear title. No point changes a word.
@@ -262,8 +273,8 @@
       if ([...vJobs.values()].some(j => !j.err && !j.idle)) { wait = 5000; break; }
       const k = allRefs().filter(trNeeds).sort((a, b) => b - a)[0];
       if (k === undefined) {
-        const g = egStop ? undefined : allRefs().filter(q => grNeeds(q) || egNeeds(q) || tgNeeds(q)).sort((a, b) => b - a)[0]; if (g === undefined) break;
-        const [idOf, make] = grNeeds(g) ? [grId, vGroup] : egNeeds(g) ? [egId, vEgyptian] : [tgId, vTag], id = idOf(g), err = await make(g);
+        const g = egStop ? undefined : allRefs().filter(q => grNeeds(q) || egNeeds(q) || lvNeeds(q) || tgNeeds(q)).sort((a, b) => b - a)[0]; if (g === undefined) break;
+        const [idOf, make] = grNeeds(g) ? [grId, vGroup] : egNeeds(g) ? [egId, vEgyptian] : lvNeeds(g) ? [lvId, vLive] : [tgId, vTag], id = idOf(g), err = await make(g);
         if (err === "eBusy" && trBusyN++ < 5) { wait = 60000; break; }
         if (err === "ePay" || err === "eLimit" || err === "eBusy") { egStop = true; break; }
         if (err) store.set(TRF, { ...store.get(TRF), [id]: ((store.get(TRF) || {})[id] || 0) + 1 });
@@ -613,7 +624,7 @@
     job(i, { st: p.study || p.noted ? "studying" : "shape" });
     // Other days' reflections, newest first: a second source, used only where two lessons truly meet.
     const others = jIds().filter(d => d !== dayOf(i)).flatMap(refs).filter(k => rawOf(k)).slice(0, 12).map(k => { const o = vnOf(k), d = dayOf(k); return { day: d + 1, passage: bare((o && o.passage) || otP(d) + " · " + ntP(d)), text: (o ? [...o.saw, ...o.me].join(" ") : rawOf(k)).slice(0, 800) }; });
-    const make = { transcript: rawOf(i), reading: bare(otP(dayOf(i)) + " · " + ntP(dayOf(i))), others, have: (p.study || p.noted) && n0 && n0.src === p.src ? { saw: n0.saw, chapters: n0.chapters } : null };
+    const make = { transcript: rawOf(i), reading: bare(otP(dayOf(i)) + " · " + ntP(dayOf(i))), others, have: (p.study || p.noted) && n0 && n0.src === p.src ? { saw: n0.saw, me: n0.me, chapters: n0.chapters } : null };
     // The request may take minutes and the phone may drop it, so meanwhile the page also asks how far it is.
     let end = null, none = 0, lost = 0; vFetch("POST", null, { make, job: p.job }).then(r => { end = { rec: r.job }; }, e => { end = { e }; }).then(() => woke && woke()); let woke = null;
     for (;;) {

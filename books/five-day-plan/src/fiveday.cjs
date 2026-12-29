@@ -185,10 +185,13 @@
     const age = year - by, past = age >= to, years = past ? 10 : to - age;
     return { age, past, years, ot: years * ot, nt: years * nt };
   }
-  // Words that only formal Arabic has: a note that shows one is put into simple Egyptian.
-  const FORMAL = /(^|[^\u0600-\u06ff])[وف]?(ليس|ليست|لست|الذي|التي|الذين|هذا|هذه|ذلك|تلك|عندما|حينما|لكي|لأجل|سوف|يجب|كيف|ماذا|أين|الآن|أيضا|أيضًا|أيضاً|فقط|لن|لديه|لدي|لديها|بينما|يرى|يراه|يراها|رأى|رأيت|مثله|مثلها|يستطيع|أستطيع|لأكون|ليكون|لأنني|إنني|نحو|شيئا|شيئاً|شيئًا)(?![\u0600-\u06ff\u064b-\u065f])/;
-  const formalAr = s => FORMAL.test(String(s).replace(/«[^»]*»/g, ""));
+  // Words that only formal Arabic has: a note that shows one is put into simple Egyptian. Spelling counts: "أن", "أنت" and
+  // "أنني" are formal where an Egyptian writes "إن", "إنت" and "إني". Then لـ before a verb ("لأثبت"), and "لا" before one.
+  const FORMAL = new RegExp("(^|[^\\u0600-\\u06ff])([وف]?(?:" + ["ليس|ليست|لست|الذي|التي|الذين|هذا|هذه|ذلك|تلك|هؤلاء|عندما|حينما|لكي|كي|لأجل|سوف|يجب|ينبغي|كيف|ماذا|أين|الآن|أيضا|فقط|لن|لم|لقد|هل|إذا|ثم|إلى|حيث|أمام|تجاه|لديه|لدي|لديها|لديك|بينما|نحو|شيئا|نحن|أنت|أنتم",
+    "أن|أنني|أنه|أنها|أنك|أنهم|أننا|لأنني|إنني|لأنك|إليك|إليه|إليها|إلي|إلينا|إليهم", "[أيتن]ريد|[أيتن]ريد(?:ني|ه|ها|ك|نا|هم)|أرغب|[أيتن]ستطيع|[أيتن]رى|[أيتن]راه|يراها|رأى|رأيت|أظل|يظل|تظل|يتغذى|مثله|مثلها|ليكون|لتكون|لنكون",
+    "لأ(?!ن|ول|ي(?![\\u0600-\\u06ff])|هل|خ|حد|ب|م|د|ر)[\\u0621-\\u064a]{3,}", "سأ(?!ل)[\\u0621-\\u064a]{3,}", "لا [أيتن][\\u0621-\\u064a]{3,}"].join("|") + "))(?![\\u0600-\\u06ff])", "g");
+  const formalWords = s => [...String(s).replace(/«[^»]*»/g, "").replace(/[\u064b-\u065f\u0670]/g, "").matchAll(FORMAL)].map(m => m[2]), formalAr = s => formalWords(s).length > 0;
   // The language a note is in, by its words: Arabic with many English words in it ("slow down", "model") is still Arabic.
   const langOf = s => { const n = r => (String(s).match(r) || []).length, a = n(/[\u0600-\u06ff]+/g), e = n(/[a-z]+(?:['’-][a-z]+)*/gi); return a ? (a * 2 >= e ? "ar" : "en") : e ? "en" : "ar"; };
-  return { TOPICS, TAG_MAX, cleanTags, formalAr, langOf, lifetime, mdToHtml, mdPlain, journey, streak, OT, NT, DAYS, WEEKS, NT_OPTS, OT_OPTS, NOTE_MAX, PHOTO_MAX, REFL_MAX, keepMore, OT_CH, NT_CH, dayCh, readCh, otDay, ntDay, passage, iso, fromIso, addDays, nextSunday, startOn, dateOf, position, cleanState, mergeState };
+  return { TOPICS, TAG_MAX, cleanTags, formalAr, formalWords, langOf, lifetime, mdToHtml, mdPlain, journey, streak, OT, NT, DAYS, WEEKS, NT_OPTS, OT_OPTS, NOTE_MAX, PHOTO_MAX, REFL_MAX, keepMore, OT_CH, NT_CH, dayCh, readCh, otDay, ntDay, passage, iso, fromIso, addDays, nextSunday, startOn, dateOf, position, cleanState, mergeState };
 });
