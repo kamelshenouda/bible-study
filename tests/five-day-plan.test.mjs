@@ -265,6 +265,6 @@ test("personal journal: cleaned, merged entry by entry, and safe from pages that
 });
 
 test("a photographed page: a drawn line, and each line reading its own way", () => {
-  assert.equal(F.mdToHtml("إناء **مكسور** جديد\n---\nTo Your word"), '<div>إناء <b>مكسور</b> جديد</div><hr><div dir="ltr">To Your word</div>');
+  assert.equal(F.mdToHtml("يوم **جميل** جديد\n---\nA quiet walk"), '<div>يوم <b>جميل</b> جديد</div><hr><div dir="ltr">A quiet walk</div>');
   assert.equal(F.mdPlain("a\n---\nb"), "a\n\nb");
 });
