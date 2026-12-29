@@ -6,13 +6,12 @@
   const cardPrev = k => { const n = nOf(k); if (!n) { const s = noteNow(k); return `<div class="rtext md" dir="${dirOf(s)}">${F.mdToHtml(s)}</div>`; }
     if (n.parts) return mineHtml(n); const s = n.study, l = [...n.saw, ...n.me].slice(0, 8); return `<div class="vnote" ${vDir(n.lang)}>${s ? `<p class="jkey">${esc(s.principle)}</p>` : ""}${l.map(x => `<p>${esc(x)}</p>`).join("")}</div>`; };
   // The card's few lines: the words alone, without their headings and marks, so the title stands out.
-  const cardSum = (k, panel) => { const n = nOf(k); if (!n) { const s = F.mdPlain(noteNow(k)).trim(); return s ? `<div class="vnote jsum" ${vDir(dirOf(s) === "rtl" ? "ar" : "en")}><p>${esc(s)}</p></div>` : ""; }
-    const s = n.study, l = n.parts ? n.parts.flatMap(o => o.items.map((x, q) => (x.k === "b" && q && o.items[q - 1].k === "b" ? "· " : "") + x.s)) : [...(s && !panel ? [s.principle] : []), ...n.saw, ...n.me];
+  const cardSum = k => { const n = nOf(k); if (!n) { const s = F.mdPlain(noteNow(k)).trim(); return s ? `<div class="vnote jsum" ${vDir(dirOf(s) === "rtl" ? "ar" : "en")}><p>${esc(s)}</p></div>` : ""; }
+    const s = n.study, l = n.parts ? n.parts.flatMap(o => o.items.map((x, q) => (x.k === "b" && q && o.items[q - 1].k === "b" ? "· " : "") + x.s)) : [...(s ? [keyLine(n)] : []), ...n.saw, ...n.me];
     return `<div class="vnote jsum" ${vDir(n.lang)}>${l.slice(0, 7).map(x => `<p${wayOf(x, n)}>${mineLine(x)}</p>`).join(" ")}</div>`; };
-  // Like Apple Journal (Kamel, 29 Dec 2026, "Let's try r1"): what the entry is about stands framed at the top of its card. Its photos,
-  // or for a Bible reflection the chapters and its principle; a personal entry without a photo is its words alone.
-  const cardTop = (k, pics, where) => { if (pics.length) return `<div class="jcov n${Math.min(3, pics.length)}" inert>${pics.slice(0, 3).map(x => `<img data-pid="${x}" alt="">`).join("")}${pics.length > 3 ? `<span>+${pics.length - 3}</span>` : ""}</div>`;
-    if (isMine(k)) return ""; const n = nOf(k), s = n && n.study; return `<div class="jkp${s ? "" : " one"}" inert><small><bdi>${esc(where)}</bdi></small>${s ? `<p ${vDir(s.lang || n.lang)}>${esc(keyLine(n))}</p>` : ""}</div>`; };
+  // Framed like Apple Journal (Kamel, 29 Dec 2026, "Let's try r1"): the entry's photos stand in a frame at the top of its card. Only
+  // photos: a banner with the chapters and the principle meant two titles, "a banner inside banner" (the same evening).
+  const cardTop = pics => pics.length ? `<div class="jcov n${Math.min(3, pics.length)}" inert>${pics.slice(0, 3).map(x => `<img data-pid="${x}" alt="">`).join("")}${pics.length > 3 ? `<span>+${pics.length - 3}</span>` : ""}</div>` : "";
   const BOOKIC = ICO("M12 6.5C10 5 7 4.5 3.5 4.7v13.6c3.5-.2 6.5.3 8.5 1.8 2-1.5 5-2 8.5-1.8V4.7C17 4.5 14 5 12 6.5zM12 6.5V20");
   function cardMenu(k) {
     const x = vtOf(k), tr = trNow(k), busy = vBusy(k), item = (a, ic, s) => `<button type="button" ${a}="${k}">${ic}<span>${esc(s)}</span></button>`;
@@ -22,9 +21,9 @@
   function cardOne(k) {
     const i = dayOf(k), n = nOf(k), d = dateOf(i), M = isMine(k), title = n && n.title, pics = refs(i)[0] === k || !refs(i).length ? phOf(i) : [], id = "c" + k, x = vtOf(k), items = cardMenu(k);
     const where = n && n.passage || otP(i) + " · " + ntP(i), name = title || F.mdPlain(noteNow(k)).trim().replace(/\s+/g, " ").slice(0, 90) || x.fresh;
-    return `<article class="jc${M ? " my" : ""}${pics.length ? " pic" : ""}" data-ck="${k}">${cardTop(k, pics, where)}<button type="button" class="jo" data-co="${k}" aria-label="${esc(t().rOpen + ": " + name)}"></button>
-      <div class="jb" inert>${title ? `<h3 dir="${dirOf(title)}">${esc(title)}</h3>` : ""}${cardSum(k, !M && !pics.length)}</div><div class="vx jv" data-i="${k}">${GOOGLE_CLIENT_ID && vJobs.has(k) ? voiceBar(k, true) : ""}</div>
-      <div class="jh"><span class="jw">${M ? PENCIL : BOOKIC}${M ? `<i>${esc(mt().name)}</i>` : pics.length ? `<bdi>${esc(where)}</bdi>` : ""}<small>${esc(fmt(d, { weekday: M || pics.length ? "short" : "long", day: "numeric", month: "long", ...(d.getFullYear() === new Date().getFullYear() ? {} : { year: "numeric" }) }))}</small></span>
+    return `<article class="jc${M ? " my" : ""}${pics.length ? " pic" : ""}" data-ck="${k}">${cardTop(pics)}<button type="button" class="jo" data-co="${k}" aria-label="${esc(t().rOpen + ": " + name)}"></button>
+      <div class="jb" inert>${title ? `<h3 dir="${dirOf(title)}">${esc(title)}</h3>` : ""}${cardSum(k)}</div><div class="vx jv" data-i="${k}">${GOOGLE_CLIENT_ID && vJobs.has(k) ? voiceBar(k, true) : ""}</div>
+      <div class="jh"><span class="jw">${M ? PENCIL : BOOKIC}${M ? `<i>${esc(mt().name)}</i>` : `<bdi>${esc(where)}</bdi>`}<small>${esc(fmt(d, { ...(M ? { weekday: "short" } : {}), day: "numeric", month: M ? "long" : "short", ...(d.getFullYear() === new Date().getFullYear() ? {} : { year: "numeric" }) }))}</small></span>
       <details class="pop cmore" data-dots="${id}"${dots === id ? " open" : ""}><summary aria-label="${esc(x.more2)}" title="${esc(x.more2)}">${DOTS}</summary><div class="popm">${items}</div></details></div></article>`;
   }
   function drawCards(keys) {
