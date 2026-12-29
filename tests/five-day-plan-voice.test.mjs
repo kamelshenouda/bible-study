@@ -302,3 +302,12 @@ test("Claude reads only Arabic handwriting, and the free reading stands when it 
   r = await go(["إناء"], say({}), ""); assert.deepEqual([r.text, r.sent.length], ["إناء", 0], "no key");
   for (const bad of [say({ lines: ["x"], unsure: [] }, "max_tokens"), say({ lines: [], unsure: [] }), { type: "error", error: { type: "invalid_request_error", message: "credit" } }]) { r = await go(["إناء"], bad); assert.deepEqual([r.text, r.free], ["إناء", 2]); }
 });
+
+test("a page that quotes the Bible: the second look gets the printed verses, everyday words get none", async () => {
+  const { quoted } = await import("../api/_quotes.js"), refs = l => quoted(l).map(v => v.ref);
+  assert.ok(refs(["فكسر الوعاء الذي كان يصفه من الطين بيد الفخاري"]).includes("إرميا 18:4"));
+  assert.ok(refs(["أنا في الكسر .... فقدت محبتك الأولى ...."]).includes("الرؤيا 2:5"), "and the verse after it");
+  assert.deepEqual(refs(["شربت القهوة وقعدت ساكت شوية", "زعلان من نفسي لأني زعقت في الولاد الصبح ومش عارف أعتذر", "Coffee with Sam"]), []);
+  const photo = "data:image/jpeg;base64,/9j/4AAQ", w = world(b => ({ text: 1, choices: [{ finish_reason: "stop", message: { content: b.messages[0].content.startsWith("You compare") ? '[{"line": 1, "text": "ففسد الوعاء الذي كان يصنعه"}]' : "فكسر الوعاء الذي كان يصنعه" } }] }));
+  const r = await w.run(w.h, "POST", "guest", { photo }); assert.equal(r.body.text, "ففسد الوعاء الذي كان يصنعه"); assert.match(w.asked[1].messages[1].content[0].text, /<verses>\nإرميا 18:4: ففسد/);
+});
