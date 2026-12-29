@@ -73,7 +73,7 @@
   // Like every saved note, only trusted to be text. The empty lists let the reflections' code read it too.
   function mineClean(n, S, deep) {
     const parts = (Array.isArray(n.parts) ? n.parts : []).filter(Boolean).map(o => ({ h: S(o.h), items: (Array.isArray(o.items) ? o.items : []).filter(x => x && S(x.s)).map(x => ({ k: x.k === "b" ? "b" : "p", s: x.s })) })).filter(o => o.items.length);
-    return { kind: "mine", src: S(n.src), making: "", ...(n.stopped === true ? { stopped: true } : {}), lang: n.lang === "ar" ? "ar" : "en", title: S(n.title), passage: "", saw: [], me: [], groups: null, verses: [], added: [], chapters: [], checked: n.checked === true, parts, tr: !deep && n.tr ? mineClean(n.tr, S, true) : null, study: null };
+    return { kind: "mine", src: S(n.src), making: "", ...(n.stopped === true ? { stopped: true } : {}), lang: n.lang === "ar" ? "ar" : "en", title: S(n.title), passage: "", saw: [], me: [], groups: null, verses: [], added: [], chapters: [], checked: n.checked === true, eg: n.eg === true, parts, tr: !deep && n.tr ? mineClean(n.tr, S, true) : null, study: null };
   }
   const mineSlots = n => (n.parts || []).flatMap(o => [[o, "h"], ...o.items.map(x => [x, "s"])]);
   // Points that follow each other are one list.
