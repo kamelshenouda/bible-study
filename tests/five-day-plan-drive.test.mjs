@@ -116,6 +116,10 @@ test("a link to a personal entry, and a line drawn across", () => {
   const m = { ...mine(), n: null, note: "**Title**\none [**boxed**]\n---\ntwo" }; for (const f of [x => x, docs, x => x.replace("\n---\n", "\n* * *\n"), x => x.replace("\n---\n", "\n\\-\\-\\-\n")]) assert.equal(apply(m, f(render(m))).noteChanged, false, f(render(m)));
   assert.equal(apply(m, render(m).replace("\ntwo", "\nthree")).note, "**Title**\none [**boxed**]\n---\nthree");
 });
+test("photos of a personal entry are backed up, and stay with it after an edit in Drive", async () => {
+  const w = await on(), id = "1798502400000", ph = "c".repeat(24); w.db.set("five-day-plan-photo:kamel:" + ph, "data:image/png;base64,QUJD"); const p = w.plan(); p.mine = { [id]: { d: "2026-12-29", note: "From my notebook.", ph: [ph], t: 9 } }; w.plan(p); await w.sync(); assert.match(w.where(w.k("p:" + ph)), /Photos/);
+  w.edit("m:" + id, t => t.replace(/notebook\.\n$/, "old notebook.\n")); await w.sync(); assert.deepEqual([w.plan().mine[id].note, w.plan().mine[id].ph], ["From my old notebook.", [ph]]);
+});
 test("a run that breaks halfway goes on next time without doubles; a dead key asks to connect again", async () => {
   const w = await on(); w.breakAt = 5; assert.equal((await w.sync()).err, "later"); w.breakAt = 0; assert.equal((await w.sync()).err, ""); const ks = w.at(() => true).map(f => f.appProperties.k); assert.equal(new Set(ks).size, ks.length); assert.equal(w.at(f => /\.md$/.test(f.name)).length, 3);
   w.dead = true; assert.equal((await w.sync()).err, "reconnect"); w.dead = false; w.db.set(recKey("kamel") + ":busy", "x"); assert.equal((await w.sync()).busy, true);

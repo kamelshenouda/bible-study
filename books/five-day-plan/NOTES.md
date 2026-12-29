@@ -220,12 +220,26 @@ He sent iPhone's Add to Home Screen sheet (a plain "F", a long name) and said "L
 
 Kamel: "a plus button before everything that will allow me to add a personal journal note", two kinds of journal in different folders, "and I can switch between both, or have one view that has everything". When finished: not Study Notes, but "organizing everything I have said in points and paragraphs with title in case needed".
 
-- **Where:** Journal tab, `src/mine.js`. The row on top is the plus, then All · Bible · Personal (`#jFold`). It opens on Bible until I choose; the last choice is remembered on the device. The writing box is in `#jNew`: the same editor, recording, full page and floating box as a reflection.
+- **Where:** Journal tab, `src/mine.js`. The row on top is the plus, then All · Bible · Personal (`#jFold`). It always opens on All. The writing box is in `#jNew`: the same editor, recording, full page and floating box as a reflection.
 - **Data:** `state.mine = { "<ms it was begun>": { d, note, sn?, t } }`. A removed entry stays with an empty note and its `t`, so no device brings it back. Entries merge one by one by `t`. Pages send `v: 4`; `keepMore` protects entries from older pages. The key works like a day's key everywhere (`isMine(k)`, `dateOf`, `noteOf`, `recSet`, `vnOf`).
-- **Organized note:** saved like a reflection's, `{ kind: "mine", lang, title, parts: [{ h, items: [{ k: "p"|"b", s }] }], checked, tr }`, made by `tidy()` in `api/_voice.js` (`make` with `mine: true`). Everything said stays, only in order; nothing is added. Headings only for several subjects, no title for a sentence or two.
-- **Kept apart:** personal entries never go into Study Notes, topics or other reflections' sources. "Start over" keeps them (page and server). Export follows the folder.
-- **Ours, not Kamel's words** (told to Kamel, may change): the row's design, Bible as the first view, organizing by itself after a recording but asking after typing, "My own words" closed at the foot.
+- **Organized note:** saved like a reflection's, `{ kind: "mine", lang, title, parts: [{ h, items: [{ k: "p"|"b", s }] }], checked, tr }`, made by `tidy()` in `api/_voice.js` (`make` with `mine: true`). Everything said stays, only in order; nothing is added. Always a title and a heading for each part (Kamel, 29 Dec).
+- **Connections:** the 6 latest personal entries go along as `others` when Study Notes are made, so a note may link to one (`connect.at`). Nothing is added to the personal entry. They have no topics.
+- **Start over and Export ask every time** (Kamel): keep or delete the personal journal; which journal to export.
+- **Ours, not Kamel's words** (told to Kamel, may change): the row's design, asking before organizing typed words, "My own words" closed at the foot.
 - Test: `tests/five-day-plan-mine.e2e.mjs`.
+
+**A photo of a written page** (Kamel, 29 Dec 2026: "allow adding a photo, and read this photo … transform all its text into text").
+- The camera beside Record, only in the personal box. The photo stays with the entry (`state.mine[k].ph`, up to 6; pages send `v: 5`), and its words go into the box line by line to check: underlined is bold, boxed is `[**…**]`, a drawn line is `---` (`<hr>`), each line in its own direction. Words the AI wasn't sure of are named under them.
+- `POST {photo}` → `readPhoto()` in `api/_voice.js`: one reading, then a second look that may only correct or add lines. The sent picture (2200px) isn't kept; the saved copy is 1400px, at most 260 KB. Upstash's free 256 MB holds about 1,000 for the whole site.
+- **Ours, not Kamel's words:** a photographed page isn't organized or translated by itself (the three dots and the globe still do it), and Done asks nothing. Start over keeps or deletes these photos with the entries.
+- Reader: on Kamel's own page (Arabic handwriting) Gemini 2.5 Flash got words wrong in every try, also with closer pictures of parts of the page (worse). The newer models are closed to the free credit. So (Kamel, 29 Dec) the free one reads first, and only a page with Arabic handwriting is read again by Claude (`api/_claude.js`, `ANTHROPIC_API_KEY` in Vercel, paid per page). Without the key, or when Claude fails, the free reading stays.
+- Test: `tests/five-day-plan-photo.e2e.mjs`.
+
+**All as cards** (Kamel, 29 Dec 2026: "each in a separate beautiful card … tap on any card to open in a full screen with a fluid smooth beautiful natural animation and scrolling down would turn it back in a card").
+- `src/cards.js`: All and Personal are cards, newest first; Bible keeps its own list and topics. A tapped card grows into the reader on a spring. It goes back with the back button, a pull down at the top, or scrolling on past the end (finger or wheel). Reduced motion: no zoom.
+- **Changing the kind:** three dots, or "Personal ⌄" in the writing box. To Bible asks which reading (the day of the entry's date is chosen); to personal asks first when Study Notes would be lost. Photos move with it (`POST {move}`).
+- A day holds one reflection per slot (`slotFree`), so a changed entry never replaces another.
+- Test: `tests/five-day-plan-cards.e2e.mjs`.
 
 ## Backup in Google Drive (Kamel, 28 Dec 2026)
 

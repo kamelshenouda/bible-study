@@ -199,7 +199,16 @@ test("photos API: signed in only, small images only, own keys, delete one or all
   assert.equal((await get("../x")).statusCode, 400);
   assert.equal((await get(null, { id: a })).statusCode, 204);
   assert.equal((await get(a)).statusCode, 404);
+  const m = (await call(handler, "POST", "alice", { data: photo, mine: true })).body.id;
   assert.equal((await get(null, { all: "1" })).statusCode, 204);
+  assert.equal(db.size, 1); assert.equal((await get(m)).body.data, photo); // the personal journal's photos stay when the plan starts over
+  // an entry changed its kind: its photo leaves the personal journal, or joins it; only my own photos move
+  const move = (who, ids, mine) => call(handler, "POST", who, { move: ids, mine });
+  assert.equal((await move("alice", [m, "../x"], false)).statusCode, 204);
+  assert.equal((await get(null, { all: "1" })).statusCode, 204); assert.equal((await get(m)).statusCode, 404);
+  const own = (await call(handler, "POST", "alice", { data: photo })).body.id;
+  await move("alice", [own], true); await get(null, { all: "1" }); assert.equal((await get(own)).body.data, photo);
+  assert.equal((await get(null, { all: "1", mine: "1" })).statusCode, 204); assert.equal((await get(own)).statusCode, 404);
   assert.equal(db.size, 0);
 });
 
@@ -248,5 +257,14 @@ test("personal journal: cleaned, merged entry by entry, and safe from pages that
   assert.equal(S({}).mine, undefined); assert.equal(F.isMine(A), true); assert.equal(F.isMine(259.5), false);
   const s = S({ [A]: { d: "2026-12-29", note: "hi", t: 5, sn: "x", other: 1 }, 12: { note: "a day's" }, [B]: "x" }); assert.deepEqual(s.mine, { [A]: { d: "2026-12-29", note: "hi", t: 5 } });
   const m = F.mergeState(S({ [A]: { d: "2026-12-29", note: "old", t: 5 }, [B]: { d: "2026-12-29", note: "kept", t: 1 } }), S({ [A]: { d: "2026-12-29", note: "", t: 6 } })); assert.deepEqual([m.mine[A].note, m.mine[B].note], ["", "kept"]);
-  for (const v of [2, 3]) assert.equal(F.keepMore(s, { v }, S()).mine[A].note, "hi"); assert.equal(F.keepMore(s, { v: 4 }, S()).mine, undefined);
+  for (const v of [2, 3]) assert.equal(F.keepMore(s, { v }, S()).mine[A].note, "hi"); assert.equal(F.keepMore(s, { v: 5 }, S()).mine, undefined);
+  // A page from before photos sends its entries without them: they stay, unless it removed the entry.
+  const P = "ab".repeat(12), old = S({ [A]: { note: "hi", t: 5, ph: [P, P, "bad"] }, [B]: { note: "", t: 5, ph: [P] } }); assert.deepEqual([old.mine[A].ph, old.mine[B].ph], [[P], [P]]);
+  assert.deepEqual(F.keepMore(old, { v: 4 }, S({ [A]: { note: "hi!", t: 6 } })).mine[A].ph, [P]); assert.equal(F.keepMore(old, { v: 4 }, S({ [A]: { note: "", t: 6 } })).mine[A].ph, undefined);
+  assert.equal(F.keepMore(old, { v: 5 }, S({ [A]: { note: "hi!", t: 6 } })).mine[A].ph, undefined);
+});
+
+test("a photographed page: a drawn line, and each line reading its own way", () => {
+  assert.equal(F.mdToHtml("إناء **مكسور** جديد\n---\nTo Your word"), '<div>إناء <b>مكسور</b> جديد</div><hr><div dir="ltr">To Your word</div>');
+  assert.equal(F.mdPlain("a\n---\nb"), "a\n\nb");
 });

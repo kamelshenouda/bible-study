@@ -1,6 +1,7 @@
 // Five-Day Bible Plan: a day's reflection, spoken or typed, becomes a tidied reflection and Study Notes.
 //   GET ?ids=a,b,…     → {notes: {id: note}}   (at most 40)
 //   POST {audio}       → {transcript}          (base64 MP3; never stored)
+//   POST {photo}       → {text, unsure}      (a data URL of a written page; its words, line by line, in simple Markdown; the picture isn't kept here)
 //   POST {transcript, reading} → the tidied reflection
 //   POST {study: {transcript, saw, chapters, others}} → the Study Notes
 //   POST {translate: {lines, to: "ar" | "en"}} → {lines}  (the same lines in the other language)
@@ -16,13 +17,13 @@
 //     `mine: true` in make: a personal journal entry. Its words are only organized (kind "mine"), and there are no Study Notes.
 //   POST {note}        → {id}                  (keeps what was made)
 //   DELETE ?job=…      → 204                  (cancelled: a {make} job stops before its next step)
-//   DELETE ?id=… or ?all=1 → 204          (all: every reflection's notes; the personal journal's stay)
+//   DELETE ?id=… or ?all=1 → 204          (all: every reflection's notes; the personal journal's stay, or go too with &mine=1)
 // Open to everyone who signs in. The Google accounts in REFLECTION_EMAILS (comma separated) are Kamel's own: their
 // Study Notes speak to a "man of God" and they have no limits. The free AI credit ($5 every 30 days, about 125
 // reflections at $0.04) is shared, so everyone else has a daily limit each and one monthly limit together.
 import { createHash, randomBytes } from "node:crypto";
 import { verifyPerson, isOwner, redis, readBody } from "./_sync.js";
-import { transcribe, tidy, shape, study, live, translate, egyptian, group, tags, addedWords } from "./_voice.js";
+import { transcribe, tidy, shape, study, live, translate, egyptian, group, tags, readPhoto, addedWords } from "./_voice.js";
 
 export const config = { maxDuration: 300 };
 const MAX_AUDIO = 4000000, MAX_TEXT = 40000, MAX_NOTE = 160000, MAX_NOTES = 6000; // Vercel accepts bodies up to 4.5 MB
@@ -51,7 +52,7 @@ export function makeHandler(fetchImpl = fetch, env = process.env, rand = () => r
           const ids = ((await redis(["SMEMBERS", set], fetchImpl)) || []).filter(i => ID_RE.test(i));
           for (let k = 0; k < ids.length; k += 40) {
             const some = ids.slice(k, k + 40), raws = (await redis(["MGET", ...some.map(key)], fetchImpl)) || [];
-            const gone = some.filter((_, n) => { try { return JSON.parse(raws[n]).kind !== "mine"; } catch (e) { return true; } });
+            const gone = some.filter((_, n) => { try { return q.mine === "1" || JSON.parse(raws[n]).kind !== "mine"; } catch (e) { return true; } });
             if (gone.length) { await redis(["DEL", ...gone.map(key)], fetchImpl); await redis(["SREM", set, ...gone], fetchImpl); }
           }
           return send(204);
@@ -86,7 +87,7 @@ export function makeHandler(fetchImpl = fetch, env = process.env, rand = () => r
       }
 
       let body; try { body = await readBody(req, MAX_AUDIO + 1000); } catch (e) { return send(e.status || 400, { error: "bad body" }); }
-      const { audio, transcript, reading, study: s, translate: tr, egyptian: eg, live: lv, group: gr, tags: tg, make: mk, note } = body || {};
+      const { audio, photo, transcript, reading, study: s, translate: tr, egyptian: eg, live: lv, group: gr, tags: tg, make: mk, note } = body || {};
       if (note !== undefined) {
         const raw = note && typeof note === "object" && !Array.isArray(note) ? JSON.stringify(note) : "";
         if (!raw || raw.length > MAX_NOTE) return send(400, { error: "bad note" });
@@ -127,6 +128,11 @@ export function makeHandler(fetchImpl = fetch, env = process.env, rand = () => r
         await spend("hear");
         const t = await transcribe(audio, token, fetchImpl);
         return t.text ? send(200, { transcript: t.text }) : send(422, { error: "no speech" });
+      }
+      if (typeof photo === "string") {
+        if (photo.length > MAX_AUDIO) return send(413, { error: "too big" });
+        if (!/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/]+={0,2}$/.test(photo)) return send(400, { error: "bad photo" });
+        await spend("photo"); return send(200, await readPhoto(photo, token, fetchImpl, undefined, env.ANTHROPIC_API_KEY));
       }
       if (typeof transcript === "string" && transcript.trim() && transcript.length <= MAX_TEXT) {
         await spend("shape");

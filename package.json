@@ -7,5 +7,8 @@
     "build": "node tools/build.mjs",
     "check": "node tools/check-quotes.mjs",
     "avd": "node tools/avd.mjs"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.25.0"
   }
 }

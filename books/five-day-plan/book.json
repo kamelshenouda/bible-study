@@ -14,7 +14,7 @@
   "css": ["src/style.css", "src/looks.css"],
   "scripts": ["src/fiveday.cjs"],
   "app": "src/app.js",
-  "inline": { "/*@homeapp*/": "src/homeapp.js", "/*@drive*/": "src/drive.js", "/*@keep*/": "src/keep.js", "/*@voice*/": "src/voice.js", "/*@looks*/": "src/looks.js", "/*@mine*/": "src/mine.js", "/*@topics*/": "src/topics.js", "/*@story*/": "src/story.js" },
+  "inline": { "/*@homeapp*/": "src/homeapp.js", "/*@drive*/": "src/drive.js", "/*@keep*/": "src/keep.js", "/*@voice*/": "src/voice.js", "/*@looks*/": "src/looks.js", "/*@mine*/": "src/mine.js", "/*@cards*/": "src/cards.js", "/*@topics*/": "src/topics.js", "/*@story*/": "src/story.js" },
   "assets": {
    "voice-lame.js": "src/lame.js",
    "manifest.webmanifest": "app/manifest.webmanifest",
