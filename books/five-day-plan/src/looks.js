@@ -62,7 +62,7 @@
     $("lkTop").innerHTML = `<div class="sh-top"><button type="button" class="shx" id="lkX" aria-label="${esc(tx.close)}">✕</button><h2 id="lkH">${esc(x.menu)}</h2><span class="shx-sp"></span></div><div class="expad">
       <span class="label">${esc(x.look)}</span>${lookPicks()}${look() === 3 ? seg("lkd", x.days, x.day2.map((n, k) => [k + 1, n, dayWay === k + 1])) : ""}
       ${look() && phone.matches ? seg("lkw", x.write, x.write2.map((n, k) => [k + 1, n, wrWay === k + 1])) : ""}${seg("lkl", x.lang, [["en", "English", lang === "en"], ["ar", "عربي", lang === "ar"]])}${seg("lkt", x.theme, [["dark", tx.dark, theme === "dark"], ["light", tx.light, theme === "light"]])}
-      <div class="lkr"><span>${esc(vt().size)}</span>${sizer()}</div>${state.on && jIds().length ? `<button type="button" class="lkr" id="lkExp"><span>${esc(tx.exBtn)}</span>${li("out")}</button>` : ""}<a class="lkr" href="/"><span>${esc(x.studies)}</span>${fwdIc(true)}</a><a class="lkr" href="${privAt()}"><span>${esc(x.priv)}</span>${fwdIc(true)}</a></div>`;
+      <div class="lkr"><span>${esc(vt().size)}</span>${sizer()}</div>${state.on && journalDays("all").length ? `<button type="button" class="lkr" id="lkExp"><span>${esc(tx.exBtn)}</span>${li("out")}</button>` : ""}<a class="lkr" href="/"><span>${esc(x.studies)}</span>${fwdIc(true)}</a><a class="lkr" href="${privAt()}"><span>${esc(x.priv)}</span>${fwdIc(true)}</a></div>`;
   }
   // Who is signed in, and what that gives them. Signed out: the same promise, above Google's own button.
   function lookMe() {
@@ -189,11 +189,13 @@
   const keyLine = n => { if (!n) return ""; const s = n.study ? n.study.principle.replace(/^(As an? [^,]{3,40} of God|كرجل لله|عشان أنا من أولاد الله)[,،]\s*/i, "") : n.me[0] || ""; return s.charAt(0).toUpperCase() + s.slice(1); };
   // The books a reflection is about: from its verses and chapters, or the day's readings when it has no notes.
   function reflBooks(k) {
+    if (isMine(k)) return [];
     const n = vnOf(k), codes = n ? [...n.verses.filter(Boolean).map(v => v.code), ...n.chapters.map(c => c.split(" ")[0])] : [];
     const bs = [...new Set(codes)].map(c => USFM.indexOf(c)).filter(q => q >= 0).map(q => q < 39 ? "o:" + q : "n:" + (q - 39)); return bs.length ? bs : jBooks(dayOf(k));
   }
-  const lookKeys = () => jIds().flatMap(i => refs(i).length ? refs(i) : [i]);
+  const lookKeys = (what = "all") => journalDays(what).flatMap(i => refs(i).length ? refs(i) : [i]);
   function lookItem(k) {
+    if (isMine(k)) return mineItem(k);
     const i = dayOf(k), n = nOf(k), raw = F.mdPlain(noteNow(k)).trim().replace(/\s+/g, " "), line = keyLine(n), title = n && n.title || raw.slice(0, 200) || (phOf(i).length && !refs(i).length ? lk().photos : vt().fresh);
     return { k, i, line, title, own: !(n && n.title), where: n && n.passage || `${otP(i)} · ${ntP(i)}`, d: dateOf(i) };
   }
@@ -209,25 +211,26 @@
   const lng = s => s.length > 130 ? " xl" : s.length > 80 ? " lng" : ""; // long lines are set smaller, so a page never holds only one
   let lkList = []; // the reflections on the screen, in order: what Earlier and Later walk through
   function lookJournal() {
-    const L = look(), tx = t(), x = lk(), all = lookKeys(), q = $("jq"), find = $("jFind").classList.contains("on"), ico = (id, n, l, on) => `<button type="button" class="kico" id="${id}" aria-label="${esc(l)}"${on === undefined ? "" : ` aria-pressed="${on}"`}>${li(n)}</button>`;
-    $("journalH").textContent = tx.vJournal; $("journalN").textContent = all.length ? tx.journalH(all.length) : "";
+    const L = look(), tx = t(), x = lk(), all = lookKeys(jFold), bible = jFold === "bible", q = $("jq"), find = $("jFind").classList.contains("on"), ico = (id, n, l, on) => `<button type="button" class="kico" id="${id}" aria-label="${esc(l)}"${on === undefined ? "" : ` aria-pressed="${on}"`}>${li(n)}</button>`;
+    $("journalH").textContent = tx.vJournal; $("journalN").textContent = all.length ? countOf(all) : "";
     $("jSz").innerHTML = all.length ? ico("kFind", "search", x.search, find) + (L === 1 ? ico("kCal", "cal", x.cal, calOn) : "") : "";
     $("expBtn").innerHTML = li("out"); $("expBtn").setAttribute("aria-label", tx.exBtn); $("expBtn").hidden = !all.length; $("jFind").hidden = !all.length || !find;
-    q.placeholder = tx.jSearch; q.setAttribute("aria-label", tx.jSearch);
+    q.placeholder = jFold === "bible" ? tx.jSearch : mt().find; q.setAttribute("aria-label", q.placeholder);
+    if (!all.length && jFold === "mine") { $("journal").innerHTML = mineEmpty(); return; }
     if (!all.length) { // the same invitation as in the current design
       const p = lookPick; lookPick = 0; drawJournal(); lookPick = p; $("journalH").textContent = tx.vJournal; $("jSz").innerHTML = ""; return; }
     const cnt = new Map(); all.forEach(k => reflBooks(k).forEach(b => cnt.set(b, (cnt.get(b) || 0) + 1)));
     if (jf.includes(":") && !cnt.has(jf)) jf = "all";
-    if (L === 3 && jf === "all" && !jAll) { const cur = ["o", "n"].map(l => l + ":" + curBook(l)).find(k => cnt.has(k)); jf = cur || [...cnt.keys()][0] || "all"; } // opens on the book you are in
+    if (L === 3 && !bible) jf = "all"; else if (L === 3 && jf === "all" && !jAll) { const cur = ["o", "n"].map(l => l + ":" + curBook(l)).find(k => cnt.has(k)); jf = cur || [...cnt.keys()][0] || "all"; } // opens on the book you are in
     const chip = (k, l) => `<button type="button" class="chip" data-f="${k}" aria-pressed="${jf === k}">${esc(l)}</button>`, ph = all.some(k => phOf(dayOf(k)).length);
     $("jChips").setAttribute("aria-label", tx.jFilter);
-    $("jChips").innerHTML = L === 3 ? "" : chip("all", tx.jAll) + [...cnt].sort((a, b) => b[1] - a[1]).slice(0, 8).map(([k]) => chip(k, bname(k[0], +k.slice(2)))).join("") + (ph ? chip("ph", tx.jPhotos) : "");
+    $("jChips").innerHTML = L === 3 || jFold === "mine" ? "" : chip("all", tx.jAll) + [...cnt].sort((a, b) => b[1] - a[1]).slice(0, 8).map(([k]) => chip(k, bname(k[0], +k.slice(2)))).join("") + (ph ? chip("ph", tx.jPhotos) : "");
     let keys = all.filter(lookMatch), h = "";
     const ms = all.map(k => ym(dateOf(dayOf(k)))), lo = Math.min(...ms), hi = Math.max(...ms), free = jf === "all" && !jq.trim();
     if (jMonth === "" || jMonth < lo || jMonth > hi) jMonth = hi;
     if (L === 2 && free) { h += lookCal(all, jMonth, lo, hi); keys = keys.filter(k => ym(dateOf(dayOf(k))) === jMonth); }
     if (L === 1 && calOn) h += lookCal(all, jMonth, lo, hi);
-    if (L === 3) { // the shelf: every book you've reflected on, in Bible order
+    if (L === 3 && bible) { // the shelf: every book you've reflected on, in Bible order
       const ord = [...cnt].sort((a, b) => (a[0][0] === b[0][0] ? a[0].slice(2) - b[0].slice(2) : a[0][0] === "o" ? -1 : 1)), tile = (k, l, n, c) => `<button type="button" class="ktile ${c}" data-jb="${k}" aria-pressed="${jf === k}" style="--n:${Math.max(...l.split(" ").map(w => w.length))}"><b lang="${lang}">${esc(l)}</b><strong class="num">${n}</strong></button>`;
       // The books you are reading now are in colour; the others are quiet. Tapping the chosen one again shows every book.
       h += `<div class="kshelf" id="kShelf">${ord.map(([k, n]) => tile(k, bname(k[0], +k.slice(2)), n, +k.slice(2) === curBook(k[0]) ? k[0] : "c")).join("")}${ph ? tile("ph", tx.jPhotos, all.filter(k => phOf(dayOf(k)).length).length, "c") : ""}</div>`;
@@ -238,7 +241,7 @@
     let mon = "";
     keys.forEach((k, n) => {
       const o = lookItem(k), m = ymName(ym(o.d)), pics = refs(o.i)[0] === k || !refs(o.i).length ? phOf(o.i).length : 0, day = shortDay(o.i);
-      if (m !== mon) { if (L !== 3 && !(L === 2 && free) && (mon || L !== 1)) h += `<h3 class="mon">${esc(m)}</h3>`; mon = m; }
+      if (m !== mon) { if ((L !== 3 || !bible) && !(L === 2 && free) && (mon || L !== 1)) h += `<h3 class="mon">${esc(m)}</h3>`; mon = m; }
       const pic = pics ? `<span class="phs jph">${phOf(o.i).slice(0, 3).map(id => `<span class="ph"><img data-pid="${id}" alt=""></span>`).join("")}</span>` : "", ttl = `dir="${dirOf(L === 1 && o.line || o.title)}" class="kt${o.own ? " own" : ""}${lng(L === 1 && o.line || o.title)}"`;
       h += L === 1 ? `<button type="button" class="kq${n ? "" : " first"}" data-rk="${k}"><span class="kl">${esc(day)} <span class="num">${o.d.getDate()}</span> · <bdi>${esc(o.where)}</bdi></span><b ${ttl}>${esc(o.line || o.title)}</b>${o.line ? `<span class="ks" dir="${dirOf(o.title)}">${esc(o.title)}</span>` : ""}${pic}</button>`
         : L === 2 ? `<button type="button" class="ke" data-rk="${k}"><span class="kd"><small>${esc(day)}</small><b class="num">${o.d.getDate()}</b></span><span class="kx"><span class="kl" dir="${dirOf(o.where)}">${esc(o.where)}</span><b ${ttl}>${esc(o.title)}</b>${o.line ? `<span class="ks" dir="${dirOf(o.line)}">${esc(o.line)}</span>` : ""}${pic}</span></button>`
@@ -265,20 +268,21 @@
     rIds = rIds.filter(k => full.includes(k)); if (!rIds.length) { d.close(); return; }
     rAt = rIds.includes(cur) ? rIds.indexOf(cur) : Math.min(rAt, rIds.length - 1);
     const k = rIds[rAt], i = dayOf(k), n = nOf(k), o = lookItem(k), raw = noteOf(k).trim(), has = refs(i).includes(k), v = vnOf(k), tr = v ? v.tr : trRaw(k), trName = tr && trOn(k) ? vt().orig : tr ? vt().trans : trLang(k) === "ar" ? vt().toEn : vt().toAr;
-    const day = `${esc(dayMonth(o.d))} · ${esc(tx.dayRow(i + 1))}`, h1 = n && n.title ? `<h2 dir="${dirOf(n.title)}" class="${lng(n.title)}">${esc(n.title)}</h2>` : "", pics = phOf(i).length ? `<div class="phs rph">${thumbs(i, false)}</div>` : "";
+    const day = `${esc(dayMonth(o.d))} · ${esc(isMine(k) ? mineWhen(k) : tx.dayRow(i + 1))}`, h1 = n && n.title ? `<h2 dir="${dirOf(n.title)}" class="${lng(n.title)}">${esc(n.title)}</h2>` : "", pics = phOf(i).length ? `<div class="phs rph">${thumbs(i, false)}</div>` : "";
     const bar = trBar(k), busy = trJobs.has(k), lab = l => `<span class="label">${esc(l)}</span>`, refl = n ? reflPart(n, "l" + k) + ownWords(k, "l" + k) : "", notes = n && n.study ? studyPart(n, "l" + k) : "";
     let body = n ? "" : raw ? rawHtml(k) : "";
-    if (n && L === 1) body = notes ? fold("l" + k + "|study", false, "part pstudy", lab(vt().notes), notes) + `<section class="part prefl">${lab(vt().refl)}${refl}</section>` : refl;
-    if (n && L === 2) body = (notes ? fold("l" + k + "|study", false, "part pstudy", `<span class="kpv">${lab(vt().notes)}<span class="kp1" ${vDir(n.study.lang)}>${esc(n.study.principle)}</span></span>`, notes) : "") + `<section class="part prefl">${lab(vt().refl)}${refl}</section>`;
-    if (n && L === 3) { // one part at a time, the Study Notes first
+    if (isMine(k)) body = `<div class="${n ? "mread" : ""}">${partsHtml(k, "l" + k, true, true)}</div>`;
+    else if (n && L === 1) body = notes ? fold("l" + k + "|study", false, "part pstudy", lab(vt().notes), notes) + `<section class="part prefl">${lab(vt().refl)}${refl}</section>` : refl;
+    if (n && L === 2 && !isMine(k)) body = (notes ? fold("l" + k + "|study", false, "part pstudy", `<span class="kpv">${lab(vt().notes)}<span class="kp1" ${vDir(n.study.lang)}>${esc(n.study.principle)}</span></span>`, notes) : "") + `<section class="part prefl">${lab(vt().refl)}${refl}</section>`;
+    if (n && L === 3 && !isMine(k)) { // one part at a time, the Study Notes first
       const segs = [notes && ["study", vt().notes], ["refl", vt().refl]].filter(Boolean), at = segs.some(s => s[0] === lkSeg) ? lkSeg : "refl"; if (at === "study") vSeen(k);
       body = `<div class="lks kseg" role="group">${segs.map(([s, l]) => `<button type="button" data-kseg="${s}" aria-pressed="${s === at}">${esc(l)}</button>`).join("")}</div><div class="part ${at === "study" ? "pstudy" : "prefl"}">${at === "study" ? notes : refl}</div>`;
-    } else if (L === 3 && body) body = `<div class="part prefl">${body}</div>`;
-    if (L === 3 && body) body = `<div class="card lit">${body}</div>`; // E2 Light, as on Today's cards
+    } else if (L === 3 && body && !isMine(k)) body = `<div class="part prefl">${body}</div>`;
+    if (L === 3 && body && !isMine(k)) body = `<div class="card lit">${body}</div>`; // E2 Light, as on Today's cards
     d.setAttribute("aria-label", tx.vJournal);
     const nav = `<div class="rnav"><button type="button" id="rPrev"${rAt >= rIds.length - 1 ? " disabled" : ""}>${fwdIc(false)}<span>${esc(tx.rEarlier)}</span></button><span class="small num" role="status" aria-label="${esc(tx.rOf(rAt + 1, rIds.length))}">${rAt + 1} / ${rIds.length}</span><button type="button" id="rNext"${rAt <= 0 ? " disabled" : ""}><span>${esc(tx.rLater)}</span>${fwdIc(true)}</button></div>`;
     d.innerHTML = `<div class="rtop"><button type="button" class="kico" id="rX" aria-label="${esc(x.back)}">${fwdIc(false)}</button><span class="rtr">${has && GOOGLE_CLIENT_ID ? `<button type="button" class="kico" data-tr="${k}" aria-label="${esc(trName)}" title="${esc(trName)}" aria-pressed="${!!tr && trOn(k)}">${GLOBE}</button>` : ""}${n || raw ? copyBtn(k, "kico") : ""}<button type="button" class="kico kaa" id="kAa" aria-label="${esc(vt().size)}" aria-expanded="${d.classList.contains("sz")}">Aa</button><button type="button" class="kico" data-edit="${k}" aria-label="${esc(tx.rEdit)}">${PENCIL}</button></span></div><div class="kszr">${sizer()}</div>
-      <article class="rbody">${L === 2 ? `<div class="ke khead"><span class="kd"><small>${esc(shortDay(i))}</small><b class="num">${o.d.getDate()}</b></span><div class="kx"><span class="kl">${esc(otP(i))} · ${esc(ntP(i))}</span>${h1}</div></div>` : `<span class="kl klab${L === 3 ? " ac" : ""}"><bdi>${L === 3 ? esc(o.where) : day}</bdi></span>${h1}`}${busy ? bar : ""}${body}${pics}${tagBar(k)}${busy ? "" : bar}${L === 1 ? "" : `<p class="ks kend">${day}</p>`}${L === 2 ? nav : ""}</article>
+      <article class="rbody">${L === 2 ? `<div class="ke khead"><span class="kd"><small>${esc(shortDay(i))}</small><b class="num">${o.d.getDate()}</b></span><div class="kx"><span class="kl">${isMine(k) ? esc(mt().name) : esc(otP(i)) + " · " + esc(ntP(i))}</span>${h1}</div></div>` : `<span class="kl klab${L === 3 ? " ac" : ""}"><bdi>${L === 3 ? esc(isMine(k) ? mt().name : o.where) : day}</bdi></span>${h1}`}${busy ? bar : ""}${body}${isMine(k) ? mineBar(k) : ""}${pics}${tagBar(k)}${busy || isMine(k) ? "" : bar}${isMine(k) ? cardBody(k, "r") : ""}${L === 1 ? "" : `<p class="ks kend">${day}</p>`}${L === 2 ? nav : ""}</article>
       ${L === 2 ? `<nav class="tabbar ktabs">${$("tabbar").innerHTML}</nav>` : nav}`;
     d.scrollTop = 0; hydratePhotos();
   }

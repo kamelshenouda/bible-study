@@ -16,7 +16,7 @@ function world(reply) {
     const b = JSON.parse(o.body);
     if (url.includes("ai-gateway")) { asked.push(b); const r = reply(b, url); return r.status ? { ok: false, status: r.status, json: async () => ({ error: { message: "no credit" } }) } : { ok: true, json: async () => r.text ? r : { choices: [{ finish_reason: "stop", message: { content: JSON.stringify(r) } }] } }; }
     const [c, k, ...v] = b, s = sets.get(k) || new Set();
-    const result = c === "INCR" ? (db.set(k, String(Number(db.get(k) || 0) + 1)), Number(db.get(k))) : c === "EXPIRE" ? 1 : c === "SET" ? (db.set(k, v[0]), "OK") : c === "GET" ? db.get(k) ?? null : c === "MGET" ? [k, ...v].map(x => db.get(x) ?? null) : c === "SADD" ? (sets.set(k, s.add(v[0])), 1) : c === "SREM" ? +s.delete(v[0]) : c === "SCARD" ? s.size : c === "SMEMBERS" ? [...s] : ([k, ...v].forEach(x => { db.delete(x); sets.delete(x); }), 1);
+    const result = c === "INCR" ? (db.set(k, String(Number(db.get(k) || 0) + 1)), Number(db.get(k))) : c === "EXPIRE" ? 1 : c === "SET" ? (db.set(k, v[0]), "OK") : c === "GET" ? db.get(k) ?? null : c === "MGET" ? [k, ...v].map(x => db.get(x) ?? null) : c === "SADD" ? (sets.set(k, s.add(v[0])), 1) : c === "SREM" ? ((n = v.filter(x => s.delete(x)).length) => (s.size || sets.delete(k), n))() : c === "SCARD" ? s.size : c === "SMEMBERS" ? [...s] : ([k, ...v].forEach(x => { db.delete(x); sets.delete(x); }), 1);
     return { ok: true, json: async () => ({ result }) };
   };
   const run = (h, method, who, body, query = {}) => new Promise(ok => { const res = { setHeader() {}, end(x) { ok({ status: res.statusCode, body: x ? JSON.parse(x) : null }); } }; h({ method, query, body, headers: { authorization: "Bearer " + who, "x-vercel-oidc-token": "oidc" } }, res); });
@@ -207,4 +207,19 @@ test("a cancelled job stops before its next step, and never starts again", async
   assert.deepEqual([a.running, a.over, a.study], [false, true, undefined]); assert.equal(w.asked.filter(b => b.messages[0].content.startsWith("You write")).length, 0);
   w = world(() => ({ title: "t", saw: ["x"], me: [] })); assert.equal((await stop()).status, 204); assert.equal((await make()).body.job.over, true); assert.equal(w.asked.length, 0, "cancelled before it arrived: nothing is spent");
   assert.equal((await w.run(w.h, "DELETE", "guest", null, { job: "x" })).status, 400);
+});
+
+test("personal entry: only organized, everything in order, no Study Notes; a repeat costs nothing", async () => {
+  const w = world(b => b.messages[0].content.startsWith("You put") ? { title: "The talk with Sam", parts: [{ heading: "Sam", blocks: [{ p: "I talked with Sam today." }, { points: ["Call him Friday.", "", "Bring the book."] }] }] } : []);
+  const job = "ab".repeat(12), body = { make: { transcript: "um I talked with Sam today. Call him Friday, bring the book.", mine: true }, job };
+  const r = await w.run(w.h, "POST", "guest", body); assert.equal(r.status, 200); const n = r.body.job.note;
+  assert.deepEqual([n.kind, n.lang, n.title, n.parts], ["mine", "en", "The talk with Sam", [{ h: "", items: [{ k: "p", s: "I talked with Sam today." }, { k: "b", s: "Call him Friday." }, { k: "b", s: "Bring the book." }] }]]);
+  assert.equal(r.body.job.study, undefined); assert.ok(!w.asked.some(b => /^You (turn|write)/.test(b.messages[0].content)));
+  const cost = w.asked.length; assert.deepEqual((await w.run(w.h, "POST", "guest", body)).body.job.note, n); assert.equal(w.asked.length, cost);
+});
+
+test("starting the plan over deletes its notes and keeps the personal journal's", async () => {
+  const w = world(() => []), add = async note => (await w.run(w.h, "POST", "guest", { note })).body.id, a = await add({ title: "Bible" }), b = await add({ kind: "mine", title: "Personal" });
+  assert.equal((await w.run(w.h, "DELETE", "guest", null, { all: "1" })).status, 204);
+  assert.ok(![...w.db.keys()].some(k => k.endsWith(a)) && [...w.db.keys()].some(k => k.endsWith(b)));
 });
