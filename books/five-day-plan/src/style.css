@@ -939,8 +939,8 @@ dialog.reader #lbox{z-index:10}
 /* ---------- the Home Screen app: the opening moment and the reminder ---------- */
 .openm{display:none}
 @media (display-mode:standalone){.openm{position:fixed;inset:0;z-index:200;display:grid;place-items:center;pointer-events:none;background:linear-gradient(180deg,#0a0a0b,#0b1222 50%,#10234a);animation:omout .3s ease .8s forwards}}
-.openm svg{transform:translateY(var(--omy,0px))}.omd path{transform-origin:512px 800px;transform:scaleX(0);opacity:0;animation:omleaf .4s cubic-bezier(.22,1,.36,1) .05s forwards}.omd path:nth-child(2n){animation-delay:.15s}.omd path:last-child{animation-delay:.3s}
-@keyframes omleaf{to{transform:none;opacity:1}}@keyframes omout{to{opacity:0;visibility:hidden}}
+.omb{position:relative;width:250px;height:250px;transform:translateY(var(--omy,0px))}.omb i{position:absolute;inset:0;background-size:100%;opacity:.16}.omb i+i{opacity:0;clip-path:inset(0 50%);animation:omopen .7s cubic-bezier(.4,0,.2,1) .05s forwards}
+@keyframes omopen{to{opacity:1;clip-path:inset(0 0)}}@keyframes omout{to{opacity:0;visibility:hidden}}
 @media (prefers-reduced-motion:reduce){.openm{display:none}} /* every animation is off then, so it would never leave */
 .rmd{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px;border-top:1px solid var(--line);color:var(--ink)}.rmd .rc{display:flex;align-items:center;gap:8px}
 .rmd input{min-height:44px;padding:0 12px;border:0;border-radius:8px;background:var(--field);color:var(--ink);font:600 16px Sora,sans-serif;color-scheme:dark}[data-theme="light"] .rmd input{color-scheme:light}
