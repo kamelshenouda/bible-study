@@ -60,7 +60,7 @@ export function makeHandler(fetchImpl = fetch, env = process.env) {
       if (!token) return send(503, { error: "AI Gateway sign-in is not available" });
       let body; try { body = await readBody(req, MAX_AUDIO + 1000); } catch (e) { return send(e.status || 400, { error: "bad body" }); }
       const { audio, transcript, photo } = body || {};
-      if (typeof photo === "string") { const t0 = Date.now(), r = await readPhoto(photo, token, fetchImpl, body.model, body.once); return send(200, { ...r, ms: Date.now() - t0 }); }
+      if (photo) { const t0 = Date.now(), r = await readPhoto(photo, token, fetchImpl, undefined, body.once, body.rules, body.effort); return send(200, { ...r, ms: Date.now() - t0 }); }
       if (typeof audio === "string") {
         if (audio.length > MAX_AUDIO) return send(413, { error: "too long" });
         if (!audio || !/^[A-Za-z0-9+/]+={0,2}$/.test(audio)) return send(400, { error: "bad audio" });
