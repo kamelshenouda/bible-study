@@ -29,7 +29,7 @@ test("every step asks for no training, and the second check fixes the notes", as
     if (url.includes("transcription")) return json({ text: ` ${said} `, durationInSeconds: 3 });
     return chat({ shape: { ...NOTES, chapters: ["GEN 1"] }, check: "```json\n" + JSON.stringify([{ find: "is faithful.", replace: "is only faithful." }]) + "\n```", verses: [], sort: { title: NOTES.title, ideas: [{ saw: [1], me: [1] }] } }[step(b)]); }, PREVIEW);
   assert.deepEqual((await run(h, { audio: "AAAA" })).body, { transcript: said, seconds: 3 });
-  assert.deepEqual((await run(h, { transcript: said })).body, { ...NOTES, saw: ["God is only faithful."], groups: [{ saw: [0], me: [0] }], checked: true, verses: [null], lang: "en", chapters: ["GEN 1"], added: [] });
+  assert.deepEqual((await run(h, { transcript: said })).body, { ...NOTES, saw: ["God is only faithful."], groups: [{ saw: [0], me: [0] }], checked: true, verses: [null], lang: "en", eg: true, chapters: ["GEN 1"], added: [] });
   assert.equal(calls.length, 5);
   for (const [, headers, b] of calls) { assert.equal(headers.Authorization, "Bearer tok"); assert.deepEqual(b.providerOptions.gateway, { disallowPromptTraining: true }); }
   assert.ok(calls[0][2].providerOptions.azure.phraseList.phrases.includes("Genesis") && calls[0][2].providerOptions.azure.phraseList.phrases.includes("التكوين"));
@@ -44,7 +44,7 @@ test("if the second check fails, the notes still arrive and say so", async () =>
 test("letters left hanging before English words go, and the chapter is a digit", async () => {
   const said = "في تكوين واحد أنا محتاج أ slow down و listen وربنا قادر", notes = { title: "محتاج أ slow down", passage: "تكوين واحد", saw: ["ربنا قادر"], me: ["أنا محتاج أ slow down و listen"] };
   const r = await run(makeHandler(gateway({ shape: notes, check: [] }), PREVIEW), { transcript: said });
-  assert.deepEqual(r.body, { title: "محتاج slow down", passage: "تكوين 1", saw: ["ربنا قادر"], me: ["أنا محتاج slow down و listen"], checked: true, verses: [null], lang: "ar", chapters: [], added: ["ربنا"] });
+  assert.deepEqual(r.body, { title: "محتاج slow down", passage: "تكوين 1", saw: ["ربنا قادر"], me: ["أنا محتاج slow down و listen"], checked: true, verses: [null], lang: "ar", eg: false, chapters: [], added: ["ربنا"] });
 });
 
 test("verses come only from the real chapters, and a bad pick is dropped", async () => {

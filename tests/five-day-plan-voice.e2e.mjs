@@ -26,6 +26,7 @@ const fake = async (url, o = {}) => {
     if (c.startsWith("You turn") && failShape && failShape-- || c.startsWith("You write") && failStudy && failStudy--) { return { ok: false, status: 500, json: async () => ({}) }; }
     if (c.startsWith("You are an Egyptian")) { const rows = [...b.messages[1].content.matchAll(/^(\d+)\. (.*)$/gm)].map(m => ({ line: +m[1], text: m[2].replace("لأكون مثله", "عشان أكون زيه") })); return { ok: true, json: async () => ({ choices: [{ finish_reason: "stop", message: { content: JSON.stringify(rows) } }] }) }; }
     if (c.startsWith("You sort")) { const m = b.messages[1].content, n = (m.split("<me>")[0].match(/^\d+\. /gm) || []).length; return { ok: true, json: async () => ({ choices: [{ finish_reason: "stop", message: { content: JSON.stringify({ title: sortTitle || /<title>(.*)<\/title>/.exec(m)[1], ideas: Array.from({ length: n }, (_, i) => ({ saw: [i + 1], me: [i + 1] })) }) } }] }) }; }
+    if (c.startsWith("You list")) return { ok: true, json: async () => ({ choices: [{ finish_reason: "stop", message: { content: JSON.stringify({ live: [{ from: [1], word: REFL.title + ".:", text: REFL.me[0] }] }) } }] }) };
     if (c.startsWith("You file")) return { ok: true, json: async () => ({ choices: [{ finish_reason: "stop", message: { content: JSON.stringify(["peace", "trust"]) } }] }) };
     // The fake translation: each line comes back marked, in the other alphabet.
     if (c.startsWith("You translate")) { const rows = [...b.messages[1].content.matchAll(/^(\d+)\. /gm)].map(m => ({ line: +m[1], text: (/EGYPTIAN/.test(c) ? "سطر بالعربي " : "English line ") + m[1] })); return { ok: true, json: async () => ({ choices: [{ finish_reason: "stop", message: { content: JSON.stringify(rows) } }] }) }; }
@@ -272,6 +273,12 @@ try {
     const z = await open("kamel"); await z.waitForSelector(CARD); for (let t = 0; t < 40 && !now().study.eg; t++) await z.waitForTimeout(250); await z.waitForTimeout(800);
     expect(now().study.title === "دعوة عشان أكون زيه" && JSON.stringify([now().title, now().saw, now().me]) === own && says() === n0 + 1, "an old note is put into simple Egyptian: " + now().study.title + " " + (says() - n0)); await z.reload(); await z.waitForSelector(CARD); await z.waitForTimeout(1500); expect(says() === n0 + 1, "only once"); await z.context().close();
     step("older Arabic Study Notes become simple Egyptian by themselves, once");
+    // "I need God's help to live this out" from before it listed everything: made again once, in both languages.
+    const rec = () => JSON.parse(db.get([...db.keys()].find(k => k.startsWith("five-day-plan-note:kamel") && k.endsWith(noteDay("kamel")[1].sn)))), lists = () => asked.filter(b => b.messages[0].content.startsWith("You list")).length, l0 = lists();
+    const was = rec(); delete was.study.lv; was.study.live = []; db.set([...db.keys()].find(k => k.startsWith("five-day-plan-note:kamel") && k.endsWith(noteDay("kamel")[1].sn)), JSON.stringify(was));
+    const y = await open("kamel"); await y.waitForSelector(CARD); expect(await soon(() => rec().study.lv === 1), "made again"); const nw = rec();
+    expect(nw.study.live[0].word === REFL.title && nw.study.live[0].text === REFL.me[0] && (!nw.tr || nw.tr.study.live.length === 1 && nw.tr.study.live[0].text !== REFL.me[0]), "listed, and translated: " + JSON.stringify([nw.study.live, nw.tr && nw.tr.study.live])); await y.reload(); await y.waitForSelector(CARD); await y.waitForTimeout(1500); expect(lists() === l0 + 1, "only once"); await y.context().close();
+    step("an older God's help part is made again by itself, once");
   }
 
   { // a reflection from before: similar points go together, each with what it means for me, and it gets a clear title, once

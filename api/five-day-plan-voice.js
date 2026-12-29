@@ -21,7 +21,7 @@
 // reflections at $0.04) is shared, so everyone else has a daily limit each and one monthly limit together.
 import { createHash, randomBytes } from "node:crypto";
 import { verifyPerson, isOwner, redis, readBody } from "./_sync.js";
-import { transcribe, shape, study, translate, egyptian, group, tags, addedWords } from "./_voice.js";
+import { transcribe, shape, study, live, translate, egyptian, group, tags, addedWords } from "./_voice.js";
 
 export const config = { maxDuration: 300 };
 const MAX_AUDIO = 4000000, MAX_TEXT = 40000, MAX_NOTE = 160000, MAX_NOTES = 1600; // Vercel accepts bodies up to 4.5 MB
@@ -82,7 +82,7 @@ export function makeHandler(fetchImpl = fetch, env = process.env, rand = () => r
       }
 
       let body; try { body = await readBody(req, MAX_AUDIO + 1000); } catch (e) { return send(e.status || 400, { error: "bad body" }); }
-      const { audio, transcript, reading, study: s, translate: tr, egyptian: eg, group: gr, tags: tg, make: mk, note } = body || {};
+      const { audio, transcript, reading, study: s, translate: tr, egyptian: eg, live: lv, group: gr, tags: tg, make: mk, note } = body || {};
       if (note !== undefined) {
         const raw = note && typeof note === "object" && !Array.isArray(note) ? JSON.stringify(note) : "";
         if (!raw || raw.length > MAX_NOTE) return send(400, { error: "bad note" });
@@ -106,7 +106,7 @@ export function makeHandler(fetchImpl = fetch, env = process.env, rand = () => r
           const have = mk.have && typeof mk.have === "object" ? mk.have : null;
           if (!have && !rec.note) { const n = await step("shape", () => shape(mk.transcript, token, fetchImpl, typeof mk.reading === "string" ? mk.reading : "")); await put({ note: { ...n, added: addedWords(mk.transcript, [n.title, n.passage, ...n.saw, ...n.me].join("\n")) } }); }
           const from = rec.note || have;
-          await put({ study: await step("study", () => study({ transcript: mk.transcript, saw: from.saw, chapters: from.chapters, others: mk.others }, token, fetchImpl, owner)), until: 0 });
+          await put({ study: await step("study", () => study({ transcript: mk.transcript, saw: from.saw, me: from.me, chapters: from.chapters, others: mk.others }, token, fetchImpl, owner)), until: 0 });
         } catch (e) {
           const err = e.status || 500, bad = rec.bad + ([402, 429].includes(err) ? 0 : 1);
           if (!e.stop) console.error("five-day-plan-voice make", err, e.message);
@@ -131,6 +131,7 @@ export function makeHandler(fetchImpl = fetch, env = process.env, rand = () => r
       if (s && typeof s.transcript === "string" && s.transcript.trim() && JSON.stringify(s).length <= 2 * MAX_TEXT) { await spend("study"); return send(200, await study(s, token, fetchImpl, owner)); }
       const good = l => Array.isArray(l) && l.length && l.length <= 400 && l.every(x => typeof x === "string") && l.some(x => x.trim()) && l.join("").length <= MAX_TEXT;
       if (eg && good(eg.lines)) { await spend("egyptian"); return send(200, { lines: await egyptian(eg.lines, token, fetchImpl) }); }
+      if (lv && typeof lv.transcript === "string" && Array.isArray(lv.saw) && Array.isArray(lv.me) && good([lv.transcript, ...lv.saw, ...lv.me])) { await spend("live"); return send(200, { live: await live(lv, token, fetchImpl) }); }
       if (tg && good(tg.lines)) { await spend("tags"); return send(200, { tags: await tags(tg.lines, token, fetchImpl) }); }
       if (gr && Array.isArray(gr.saw) && Array.isArray(gr.me) && good([...gr.saw, ...gr.me])) { await spend("group"); return send(200, await group(gr.saw, gr.me, typeof gr.title === "string" ? gr.title.slice(0, 300) : "", token, fetchImpl)); }
       if (tr && ["ar", "en"].includes(tr.to) && good(tr.lines)) {
