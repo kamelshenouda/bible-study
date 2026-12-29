@@ -60,7 +60,6 @@ export function makeHandler(fetchImpl = fetch, env = process.env) {
       if (!token) return send(503, { error: "AI Gateway sign-in is not available" });
       let body; try { body = await readBody(req, MAX_AUDIO + 1000); } catch (e) { return send(e.status || 400, { error: "bad body" }); }
       const { audio, transcript, photo } = body || {};
-      if (body && body.raw) { const b = body.raw, t0 = Date.now(), r = await fetchImpl("https://ai-gateway.vercel.sh/v1/chat/completions", { method: "POST", headers: { Authorization: "Bearer " + token, "Content-Type": "application/json" }, body: JSON.stringify(b) }); return send(200, { ms: Date.now() - t0, status: r.status, j: await r.json() }); }
       // {photo, bad: true}: the first answer is played as cut off, to see the second way of reading on the real reader.
       let bad = body && body.bad === true; const see = (...a) => bad ? (bad = false, Promise.resolve(new Response(JSON.stringify({ choices: [{ finish_reason: "length", message: { content: "{" } }] })))) : fetchImpl(...a);
       if (typeof photo === "string") { const t0 = Date.now(), r = await readPhoto(photo, token, see, undefined, process.env.ANTHROPIC_API_KEY); return send(200, { ...r, ms: Date.now() - t0 }); }
