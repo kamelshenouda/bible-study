@@ -35,7 +35,7 @@ button.lkr{width:100%;border:0;background:none;text-align:start;cursor:pointer}.
 .lks{display:inline-flex;padding:3px;border-radius:999px;background:var(--field)}.lks button{min-height:42px;padding:0 14px;border:0;border-radius:999px;background:none;color:var(--sub);font:600 13px Montserrat,sans-serif;cursor:pointer}.lks button[aria-pressed="true"]{background:var(--btn);color:var(--btn-ink)}
 [lang="ar"] :is(.lks,.lkp) button{font-family:Cairo,sans-serif;font-size:15px}
 [data-look] #lkSheet #acctPop{position:static;width:auto;box-shadow:none;border:0;border-top:1px solid var(--line);border-radius:0;background:none;padding:16px 0 0}
-:is(.lkm,.kico,.kstep,.kmic,.ktile,.kq,.ke,.kr,.lks button,.lkp button,.kread,.kopen,.lkr,.rnav button,.kgrid button,.lkf>summary):focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+:is(.lkm,.kico,.kstep,.kmic,.ktile,.kq,.ke,.lks button,.lkp button,.kread,.kopen,.lkr,.rnav button,.kgrid button,.lkf>summary):focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 /* the short menu (G2, Kamel, 29 Dec 2026): quiet groups, and a page for the account, the reminder, the backup and the look */
 .lkg{border:1px solid var(--line);border-radius:6px;background:var(--panel)}.lkg[hidden]{display:none}
 .lkr+.lkr::before{content:"";position:absolute;top:0;inset-inline:52px 0;height:1px;background:var(--line)}
@@ -87,7 +87,7 @@ button.lkr{width:100%;border:0;background:none;text-align:start;cursor:pointer}.
 .klab{font:600 12px/1.5 Montserrat,sans-serif;letter-spacing:.06em;color:var(--sub);margin:0}.klab.ac{color:var(--accent)}[lang="ar"] .klab{font:700 14px/1.5 Cairo,sans-serif;letter-spacing:0}
 .kmiss{min-height:44px;margin:-12px 0;padding:0;border:0;background:none;color:var(--accent);font:inherit;cursor:pointer}
 .ks{display:block;color:var(--sub);font:300 17px/1.45 Outfit,sans-serif;margin:0}[lang="ar"] .ks{font:400 17px/1.6 Cairo,sans-serif}.kt{display:block;font-family:Sora,Cairo,sans-serif;font-weight:600;overflow-wrap:anywhere}[lang="ar"] .kt{font-family:Cairo,sans-serif;font-weight:700}
-:is(.kt,.kx .ks,.kq .ks){display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden}:is(.ke,.kr) .kt{-webkit-line-clamp:3}.kx .ks,.kq .ks{-webkit-line-clamp:2}
+:is(.kt,.kx .ks,.kq .ks){display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden}.ke .kt{-webkit-line-clamp:3}.kx .ks,.kq .ks{-webkit-line-clamp:2}
 .klink{display:block;color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
 [data-look] .trk{padding:0;border:0;background:none;overflow:visible;margin:0}
 [data-look] .trk :is(.chl,.thd,.trefl){padding-inline:0}[data-look] .cqbar,[data-look] .restcq{margin-inline:0}
@@ -183,9 +183,8 @@ a.kread{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 18p
 .ktile b{max-width:100%;font:600 17px/1.5 Sora,sans-serif;overflow-wrap:anywhere}[lang="ar"] .ktile b{font:700 17px/1.5 Cairo,sans-serif}.ktile strong{font-size:40px;font-weight:600;line-height:1.3}
 .ktile.o{color:#0b0b0d;background:linear-gradient(120deg,#7AF5E6,#2EA8F5)}.ktile.n{color:#0b0b0d;background:linear-gradient(120deg,#8fb6ff,#3D6CF2)}.ktile[aria-pressed="true"]{outline:2px solid var(--ink);outline-offset:3px}
 @media (min-width:641px){.ktile{flex-basis:130px}}
-.kin{font:600 17px/1.5 Sora,sans-serif;margin:0 0 8px}[lang="ar"] .kin{font:700 18px/1.5 Cairo,sans-serif}
-.kr{display:block;width:100%;padding:18px 0;border:0;border-top:1px solid var(--line);background:none;color:var(--ink);font:inherit;text-align:start;cursor:pointer}.kr .kt{font-size:20px;line-height:1.35;margin:2px 0 4px}[lang="ar"] .kr .kt{line-height:1.55}.kr .ks{font:400 13px/1.5 Montserrat,sans-serif}[lang="ar"] .kr .ks{font:400 14px/1.5 Cairo,sans-serif}
-:is(.ke,.kr) .kt.own{font-weight:300;font-family:Outfit,Cairo,sans-serif}[lang="ar"] :is(.ke,.kr) .kt.own{font-family:Cairo,sans-serif;font-weight:400}
+.kin{font:600 17px/1.5 Sora,sans-serif;margin:0 0 14px}[lang="ar"] .kin{font:700 18px/1.5 Cairo,sans-serif}
+.ke .kt.own{font-weight:300;font-family:Outfit,Cairo,sans-serif}[lang="ar"] .ke .kt.own{font-family:Cairo,sans-serif;font-weight:400}
 /* the Journal's top */
 [data-look] .jhead{min-height:48px;margin:0 0 18px;padding-inline-end:44px;flex-wrap:nowrap}[data-look="1"] .jhead{padding-inline-end:0}[data-look] .jhead h2{font-size:34px;line-height:1.2}[lang="ar"][data-look] .jhead h2{line-height:1.4}[data-look] .jhead p{margin:0;font:400 13px/1.5 Montserrat,sans-serif;color:var(--sub)}[lang="ar"][data-look] .jhead p{font:400 14px/1.5 Cairo,sans-serif}
 [data-look] .jtools{gap:0;margin-inline-end:-10px}[data-look] #jSz{display:flex}[data-look] #expBtn{display:none}

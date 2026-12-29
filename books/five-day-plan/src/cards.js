@@ -8,7 +8,8 @@
   // The card's few lines: the words alone, without their headings and marks, so the title stands out.
   const cardSum = k => { const n = nOf(k); if (!n) { const s = F.mdPlain(noteNow(k)).trim(); return s ? `<div class="vnote jsum" ${vDir(dirOf(s) === "rtl" ? "ar" : "en")}><p>${esc(s)}</p></div>` : ""; }
     const s = n.study, l = n.parts ? n.parts.flatMap(o => o.items.map((x, q) => (x.k === "b" && q && o.items[q - 1].k === "b" ? "· " : "") + x.s)) : [...(s ? [keyLine(n)] : []), ...n.saw, ...n.me];
-    return `<div class="vnote jsum" ${vDir(n.lang)}>${l.slice(0, 7).map(x => `<p${wayOf(x, n)}>${mineLine(x)}</p>`).join(" ")}</div>`; };
+    // One running text on one side, the title's: lines in the other language wait for the open page.
+    const f = l.find(x => dirOf(x) === dirOf(n.title || "")) || l[0], w = f && dirOf(f); return f ? `<div class="vnote jsum" ${vDir(w === "rtl" ? "ar" : "en")}><p>${l.filter(x => (dirOf(x) || w) === w).slice(0, 7).map(mineLine).join(" ")}</p></div>` : ""; };
   // Framed like Apple Journal (Kamel, 29 Dec 2026, "Let's try r1"): the entry's photos stand in a frame at the top of its card. Only
   // photos: a banner with the chapters and the principle meant two titles, "a banner inside banner" (the same evening).
   const cardTop = pics => pics.length ? `<div class="jcov n${Math.min(3, pics.length)}" inert>${pics.slice(0, 3).map(x => `<img data-pid="${x}" alt="">`).join("")}${pics.length > 3 ? `<span>+${pics.length - 3}</span>` : ""}</div>` : "";

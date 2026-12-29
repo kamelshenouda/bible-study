@@ -267,14 +267,13 @@
     }
     lkList = keys;
     if (!keys.length) h += `<p class="sub jnone">${esc(free ? x.none : tx.jNone)}</p>`;
-    let mon = "";
-    keys.forEach((k, n) => {
+    let mon = ""; // By book: the same cards as under All and Personal (Kamel, 30 Dec 2026: "The new card layout needs to apply here also")
+    if (L === 3) h += keys.length ? `<div class="jcs">${keys.map(cardOne).join("")}</div>` : ""; else keys.forEach((k, n) => {
       const o = lookItem(k), m = ymName(ym(o.d)), pics = refs(o.i)[0] === k || !refs(o.i).length ? phOf(o.i).length : 0, day = shortDay(o.i);
-      if (m !== mon) { if ((L !== 3 || !bible) && !(L === 2 && free) && (mon || L !== 1)) h += `<h3 class="mon">${esc(m)}</h3>`; mon = m; }
+      if (m !== mon) { if (!(L === 2 && free) && (mon || L !== 1)) h += `<h3 class="mon">${esc(m)}</h3>`; mon = m; }
       const pic = pics ? `<span class="phs jph">${phOf(o.i).slice(0, 3).map(id => `<span class="ph"><img data-pid="${id}" alt=""></span>`).join("")}</span>` : "", ttl = `dir="${dirOf(L === 1 && o.line || o.title)}" class="kt${o.own ? " own" : ""}${lng(L === 1 && o.line || o.title)}"`;
       h += L === 1 ? `<button type="button" class="kq${n ? "" : " first"}" data-rk="${k}"><span class="kl">${esc(day)} <span class="num">${o.d.getDate()}</span> · <bdi>${esc(o.where)}</bdi></span><b ${ttl}>${esc(o.line || o.title)}</b>${o.line ? `<span class="ks" dir="${dirOf(o.title)}">${esc(o.title)}</span>` : ""}${pic}</button>`
-        : L === 2 ? `<button type="button" class="ke" data-rk="${k}"><span class="kd"><small>${esc(day)}</small><b class="num">${o.d.getDate()}</b></span><span class="kx"><span class="kl" dir="${dirOf(o.where)}">${esc(o.where)}</span><b ${ttl}>${esc(o.title)}</b>${o.line ? `<span class="ks" dir="${dirOf(o.line)}">${esc(o.line)}</span>` : ""}${pic}</span></button>`
-        : `<button type="button" class="kr" data-rk="${k}"><span class="kl" dir="${dirOf(o.where)}">${esc(o.where)}</span><b ${ttl}>${esc(o.title)}</b><span class="ks">${esc(day + " " + fmt(o.d, { day: "numeric", month: "long" }))}</span>${pic}</button>`;
+        : `<button type="button" class="ke" data-rk="${k}"><span class="kd"><small>${esc(day)}</small><b class="num">${o.d.getDate()}</b></span><span class="kx"><span class="kl" dir="${dirOf(o.where)}">${esc(o.where)}</span><b ${ttl}>${esc(o.title)}</b>${o.line ? `<span class="ks" dir="${dirOf(o.line)}">${esc(o.line)}</span>` : ""}${pic}</span></button>`;
     });
     if (L === 2 && free) { const older = Math.max(...ms.filter(m => m < jMonth)); if (older > 0) h += `<button type="button" class="ghost kolder" data-jm="${older}">${esc(ymName(older))}</button>`; }
     const sh = $("kShelf"), keep = sh ? sh.scrollLeft : 0; $("journal").innerHTML = h;
