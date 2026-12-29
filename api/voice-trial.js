@@ -3,7 +3,7 @@
 // Works only on Vercel preview deployments, which only Kamel's Vercel login can open. On the public site it answers 404.
 import { readBody } from "./_sync.js";
 import Five from "../books/five-day-plan/src/fiveday.cjs";
-import { transcribe, shape, study, live, translate, addedWords } from "./_voice.js";
+import { transcribe, shape, study, live, translate, readPhoto, addedWords } from "./_voice.js";
 
 const { formalWords } = Five, RUNS = new Map();
 export const config = { maxDuration: 300 };
@@ -59,7 +59,8 @@ export function makeHandler(fetchImpl = fetch, env = process.env) {
       const token = req.headers["x-vercel-oidc-token"];
       if (!token) return send(503, { error: "AI Gateway sign-in is not available" });
       let body; try { body = await readBody(req, MAX_AUDIO + 1000); } catch (e) { return send(e.status || 400, { error: "bad body" }); }
-      const { audio, transcript } = body || {};
+      const { audio, transcript, photo } = body || {};
+      if (typeof photo === "string") { const t0 = Date.now(), r = await readPhoto(photo, token, fetchImpl, undefined, process.env.ANTHROPIC_API_KEY); return send(200, { ...r, ms: Date.now() - t0 }); }
       if (typeof audio === "string") {
         if (audio.length > MAX_AUDIO) return send(413, { error: "too long" });
         if (!audio || !/^[A-Za-z0-9+/]+={0,2}$/.test(audio)) return send(400, { error: "bad audio" });

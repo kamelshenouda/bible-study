@@ -241,7 +241,7 @@ try {
   { const id = saved("kamel").days[day].sn; await act(p, CARD + " " + MAKE); for (let k = 0; k < 40 && (saved("kamel").days[day].sn === id || !(await p.$(CARD + " .study"))); k++) await p.waitForTimeout(150); expect(saved("kamel").days[day].sn !== id && !(await p.$(CARD + " " + MAKE)), "made again"); step("making the notes again replaces them"); }
   await p.waitForTimeout(500);
 
-  const q = await open("kamel"); await q.waitForSelector(CARD); await q.click('#tabbar [data-v="journal"]'); await q.waitForSelector("#journal .rcard"); expect(!(await q.$("#journal .principle")), "journal notes start closed"); await shot(q, "4-journal");
+  const q = await open("kamel"); await q.waitForSelector(CARD); await q.click('#tabbar [data-v="journal"]'); await q.click('#jFold [data-fd="bible"]'); await q.waitForSelector("#journal .rcard"); expect(!(await q.$("#journal .principle")), "journal notes start closed"); await shot(q, "4-journal");
   await q.click("#journal .card > summary"); await q.waitForSelector("#journal .pstudy .vnote"); expect(!(await q.evaluate(() => document.getElementById("reader").open)), "opening a note stays in the list"); expect(await q.isVisible("#journal .principle") && await q.isVisible("#journal [data-torefl]"), "it opens on its Study Notes");
   await q.click('#jSz [data-sz="1"]'); expect(await noScroll(q), "journal: no sideways scroll"); await shot(q, "4b-journal-open"); await q.click('#jSz [data-sz="-1"]');
   await q.fill("#jq", ar ? "يعقوب" : "James"); await q.waitForTimeout(200); expect((await q.$$("#journal .ent")).length === 3, "search reaches the notes"); await q.fill("#jq", "");
@@ -263,7 +263,7 @@ try {
     const before = await titles(q); await q.click("#lang"); await all(q); await q.waitForTimeout(800); const n0 = tr();
     await q.waitForTimeout(1200); expect(tr() === n0, "nothing is translated twice"); await shot(q, "6-other-language");
     await q.click("#lang"); await q.waitForTimeout(300); expect((await titles(q)).join() === before.join(), "back in the first language, the originals"); await q.click("#lang"); await q.waitForTimeout(900); expect(tr() === n0, "kept, not made again");
-    const z = await open("kamel"); await z.waitForSelector(CARD); const day1 = ar ? 1 : 0; await z.waitForTimeout(1500); const n1 = tr(); await z.click("#lang"); await z.click('#tabbar [data-v="journal"]'); await all(z); await z.waitForTimeout(900); expect(tr() - n1 <= 1 - day1, "a new device uses the saved translations: " + (tr() - n1)); await z.context().close();
+    const z = await open("kamel"); await z.waitForSelector(CARD); const day1 = ar ? 1 : 0; await z.waitForTimeout(1500); const n1 = tr(); await z.click("#lang"); await z.click('#tabbar [data-v="journal"]'); await z.click('#jFold [data-fd="bible"]'); await all(z); await z.waitForTimeout(900); expect(tr() - n1 <= 1 - day1, "a new device uses the saved translations: " + (tr() - n1)); await z.context().close();
     step("the page's language decides: every reflection changes with it, translated once and kept");
   }
   { // Arabic Study Notes from before the Egyptian step are put right once, by themselves, and saved for every device
@@ -287,7 +287,7 @@ try {
     sortTitle = old.lang === "ar" ? "ربنا صاحي وأنا نايم" : "God stays awake"; const n0 = sorts(), now = () => JSON.parse(db.get([...db.keys()].find(k => k.startsWith("five-day-plan-note:kamel") && k.endsWith(noteDay("kamel")[1].sn))));
     const z = await open("kamel"); await z.waitForSelector(CARD); for (let t = 0; t < 40 && !now().groups; t++) await z.waitForTimeout(250); await z.waitForTimeout(800); const n = now();
     expect(n.title === sortTitle && n.groups.length === 2 && JSON.stringify([n.saw, n.me]) === JSON.stringify([old.saw, old.me]) && sorts() === n0 + 1, "grouped once, words kept: " + n.title + " " + (sorts() - n0)); expect(!old.tr || n.tr.title !== old.tr.title || /1$/.test(n.tr.title), "the translation gets the new title");
-    await z.click('#tabbar [data-v="journal"]'); const lc = z.locator("#journal .rcard", { hasText: sortTitle }).first(); await lc.waitFor(); await lc.locator("summary").first().click(); await lc.locator("[data-torefl]").click(); const card = z.locator("#reader .rone", { hasText: sortTitle }).first(); await card.locator(".idea").first().waitFor(att);
+    await z.click('#tabbar [data-v="journal"]'); await z.click('#jFold [data-fd="bible"]'); const lc = z.locator("#journal .rcard", { hasText: sortTitle }).first(); await lc.waitFor(); await lc.locator("summary").first().click(); await lc.locator("[data-torefl]").click(); const card = z.locator("#reader .rone", { hasText: sortTitle }).first(); await card.locator(".idea").first().waitFor(att);
     const order = await card.locator(".vnote:not(.study) .idea").evaluateAll(e => e.map(x => [x.open, x.querySelectorAll("h5").length, x.querySelectorAll(".fb > .forme").length].join())); expect(order.join("|") === "false,1,1|false,1,1", "each idea is one closed line, with its own part inside: " + order.join("|"));
     await card.locator(".idea > summary").first().click(); expect(await card.locator(".idea .forme").first().isVisible() && !(await card.locator(".idea .forme").nth(1).isVisible()), "a point opens by itself"); await card.locator(".prefl .vall").click(); expect(await card.locator(".idea .forme").nth(1).isVisible(), "all points open together");
     await z.reload(); await z.waitForSelector(CARD, att); await z.waitForTimeout(1500); expect(sorts() === n0 + 1, "only once"); await z.context().close(); sortTitle = ""; step("older reflections: similar points together with what they mean for me, and a clear title, once");
@@ -297,7 +297,7 @@ try {
     const files = () => asked.filter(b => b.messages[0].content.startsWith("You file")).length, notes = () => Object.values(saved("kamel").days).filter(d => d.sn).map(d => JSON.parse(db.get([...db.keys()].find(k => k.startsWith("five-day-plan-note:kamel") && k.endsWith(d.sn))))), T = (en, a) => ar ? a : en;
     const z = await open("kamel"); await z.waitForSelector(CARD, att); for (let t = 0; t < 60 && !notes().every(n => n.tags); t++) await z.waitForTimeout(250);
     expect(notes().every(n => n.tags && n.tags.join() === "peace,trust"), "every reflection has its topics: " + JSON.stringify(notes().map(n => n.tags))); await z.waitForTimeout(500);
-    const n0 = files(), len = notes().length; await z.click('#tabbar [data-v="journal"]'); await z.click('[data-jtop="1"]');
+    const n0 = files(), len = notes().length; await z.click('#tabbar [data-v="journal"]'); await z.click('#jFold [data-fd="bible"]'); await z.click('[data-jtop="1"]');
     expect((await z.$$(".thr li")).length === len && !(await z.isVisible("#jFind")) && (await z.textContent(".thh")) === T("Trust", "الثقة في ربنا"), "the thread of the most used topic"); await z.waitForTimeout(900); await shot(z, "9-thread");
     await z.click("[data-jt2=peace]"); expect((await z.textContent(".thh")) === T("Peace", "السلام"), "a topic found together with it"); expect(await noScroll(z), "topics: no sideways scroll");
     await z.click(".thr button"); await z.waitForSelector("#reader .tags"); expect(await z.isDisabled("#rPrev") && !(await z.isDisabled("#rNext")), "the reader walks along the thread"); await z.click("#reader .tge"); await shot(z, "9b-edit");
@@ -306,7 +306,7 @@ try {
     expect(notes().filter(done).length === 1, "my changes are saved: " + JSON.stringify(notes().map(n => n.tags)));
     await z.click(`#reader [data-tg="${own}"]`); expect(!(await z.evaluate(() => document.getElementById("reader").open)) && (await z.textContent(".thh")) === own.slice(1) && (await z.$$(".thr li")).length === 1, "a topic opens its thread");
     await z.click('[data-jtop=""]'); expect(await z.isVisible("#journal .ent") && await z.isVisible("#jFind"), "back to the list");
-    await z.reload(); await z.waitForSelector("#journal .ent"); await z.waitForTimeout(1500); expect(files() === n0 && sets.get("five-day-plan-notes:kamel").size === len, "never made twice, and no copy left behind"); await z.context().close(); step("topics: by themselves, the thread, my own changes, once");
+    await z.reload(); await z.waitForSelector("#journal .jc"); await z.waitForTimeout(1500); expect(files() === n0 && sets.get("five-day-plan-notes:kamel").size === len, "never made twice, and no copy left behind"); await z.context().close(); step("topics: by themselves, the thread, my own changes, once");
   }
 
   await p.click("#planBtn"); await p.click("#shReset"); await p.click("#shReset"); await p.waitForTimeout(600);

@@ -232,15 +232,27 @@ test("personal entry: only organized, everything in order, no Study Notes; a rep
   const w = world(b => b.messages[0].content.startsWith("You put") ? { title: "The talk with Sam", parts: [{ heading: "Sam", blocks: [{ p: "I talked with Sam today." }, { points: ["Call him Friday.", "", "Bring the book."] }] }] } : []);
   const job = "ab".repeat(12), body = { make: { transcript: "um I talked with Sam today. Call him Friday, bring the book.", mine: true }, job };
   const r = await w.run(w.h, "POST", "guest", body); assert.equal(r.status, 200); const n = r.body.job.note;
-  assert.deepEqual([n.kind, n.lang, n.title, n.parts], ["mine", "en", "The talk with Sam", [{ h: "", items: [{ k: "p", s: "I talked with Sam today." }, { k: "b", s: "Call him Friday." }, { k: "b", s: "Bring the book." }] }]]);
+  assert.deepEqual([n.kind, n.lang, n.title, n.parts], ["mine", "en", "The talk with Sam", [{ h: "Sam", items: [{ k: "p", s: "I talked with Sam today." }, { k: "b", s: "Call him Friday." }, { k: "b", s: "Bring the book." }] }]]);
   assert.equal(r.body.job.study, undefined); assert.ok(!w.asked.some(b => /^You (turn|write)/.test(b.messages[0].content)));
   const cost = w.asked.length; assert.deepEqual((await w.run(w.h, "POST", "guest", body)).body.job.note, n); assert.equal(w.asked.length, cost);
+});
+
+test("personal entry: always a title and headings; asked once more when one is missing", async () => {
+  let n = 0; const part = heading => [{ heading, blocks: [{ p: "I talked with Sam." }] }], w = world(b => b.messages[0].content.startsWith("You put") ? n++ ? { title: "The talk with Sam", parts: part("Sam") } : { title: "", parts: part("") } : []);
+  const r = await w.run(w.h, "POST", "guest", { make: { transcript: "I talked with Sam.", mine: true }, job: "ac".repeat(12) }); assert.deepEqual([r.body.job.note.title, r.body.job.note.parts[0].h, n], ["The talk with Sam", "Sam", 2]);
+});
+
+test("Study Notes may connect to a personal entry, by the moment it was begun", async () => {
+  const at = 1798000000000, w = world(b => b.messages[0].content.startsWith("You write") ? { ...STUDY, connect: { day: 1002, text: "In my journal I was afraid too." } } : []);
+  const r = await w.run(w.h, "POST", "kamel", { study: { transcript: "Peter was asleep", saw: ["Peter was asleep."], chapters: ["ACT 12"], others: [{ day: 3, passage: "Genesis 5", text: "Noah" }, { at, text: "I was afraid" }] } });
+  assert.deepEqual(r.body.connect, { day: 1002, text: "In my journal I was afraid too.", at }); assert.match(w.asked[0].messages[1].content, /Personal journal 1002: I was afraid/);
 });
 
 test("starting the plan over deletes its notes and keeps the personal journal's", async () => {
   const w = world(() => []), add = async note => (await w.run(w.h, "POST", "guest", { note })).body.id, a = await add({ title: "Bible" }), b = await add({ kind: "mine", title: "Personal" });
   assert.equal((await w.run(w.h, "DELETE", "guest", null, { all: "1" })).status, 204);
   assert.ok(![...w.db.keys()].some(k => k.endsWith(a)) && [...w.db.keys()].some(k => k.endsWith(b)));
+  assert.equal((await w.run(w.h, "DELETE", "guest", null, { all: "1", mine: "1" })).status, 204); assert.ok(![...w.db.keys()].some(k => k.endsWith(b)), "or those too, when asked");
 });
 
 test("personal entry in Arabic: every line is read once more for simple Egyptian; when that fails the page is told", async () => {
@@ -249,4 +261,29 @@ test("personal entry in Arabic: every line is read once more for simple Egyptian
   const go = async job => (await w.run(w.h, "POST", "guest", { make: { transcript: "عايز أكلم أمي النهارده", mine: true }, job })).body.job.note;
   let n = await go("cd".repeat(12)); assert.deepEqual([n.eg, n.parts[0].items[0].s], [true, "عايز أكلم أمي."]);
   down = true; n = await go("ef".repeat(12)); assert.deepEqual([n.eg, n.title], [false, "أمي"]);
+});
+
+test("a photo of a page: every line in order, the second look's corrections, words to check; bad pictures are refused", async () => {
+  const w = world(b => b.messages[0].content.startsWith("You copy") ? { lines: ["29/12/2026", "**A broken jar**", "", "", "", "Feeding in Your word", "* bread", "----"], unsure: [{ word: "in", maybe: "on" }, { word: "not there", maybe: "x" }] }
+    : [{ line: 2, text: "**A broken vessel**" }, { after: 6, text: "Silent ...." }, { after: 6, text: "29/12/2026" }, { line: 99, text: "no" }]);
+  const photo = "data:image/jpeg;base64,/9j/4AAQ", r = await w.run(w.h, "POST", "guest", { photo }); assert.equal(r.status, 200);
+  assert.deepEqual(r.body, { text: "29/12/2026\n**A broken vessel**\n\nFeeding in Your word\nSilent ....\n- bread\n---", unsure: [{ word: "in", maybe: "on" }], checked: true });
+  assert.equal(w.asked[0].messages[1].content[1].image_url.url, photo); assert.ok(![...w.db.values()].some(v => String(v).includes("/9j/")), "the picture isn't kept here");
+  assert.equal((await w.run(w.h, "POST", "guest", { photo: "https://example.com/a.jpg" })).status, 400);
+  const none = world(() => ({ lines: [], unsure: [] })); assert.equal((await none.run(none.h, "POST", "guest", { photo })).body.text, ""); assert.equal(none.asked.length, 1);
+});
+
+test("Claude reads only Arabic handwriting, and the free reading stands when it can't", async () => {
+  const photo = "data:image/jpeg;base64,/9j/4AAQ", free = lines => b => b.messages[0].content.startsWith("You copy") ? { lines, unsure: [], hand: !lines[0].startsWith("Printed") } : [];
+  const go = async (lines, answer, key = "k") => { const w = world(free(lines)), sent = [];
+    const f = async (url, o) => { if (!String(url).includes("api.anthropic.com")) return w.f(url, o); sent.push(JSON.parse(o.body)); return new Response(JSON.stringify(answer), { status: answer.type === "error" ? 400 : 200, headers: { "content-type": "application/json" } }); };
+    const r = await w.run(makeHandler(f, { ANTHROPIC_API_KEY: key }), "POST", "guest", { photo }); assert.equal(r.status, 200); return { ...r.body, sent, free: w.asked.length }; };
+  const say = (o, stop_reason = "end_turn") => ({ type: "message", role: "assistant", model: "m", stop_reason, usage: {}, content: [{ type: "thinking", thinking: "", signature: "x" }, { type: "text", text: JSON.stringify(o) }] });
+  let r = await go(["إناء مكسور"], say({ lines: ["**إناء فخاري**", "", "ربنا بيشكّل"], unsure: [{ word: "بيشكّل", maybe: "بيشيل" }] }));
+  assert.deepEqual([r.text, r.unsure.length, r.sent.length, r.free], ["**إناء فخاري**\n\nربنا بيشكّل", 1, 1, 1]);
+  assert.deepEqual(r.sent[0].messages[0].content[0].source, { type: "base64", media_type: "image/jpeg", data: "/9j/4AAQ" });
+  r = await go(["My own words"], say({})); assert.deepEqual([r.text, r.sent.length], ["My own words", 0], "English handwriting stays free");
+  r = await go(["Printed كلام"], say({})); assert.equal(r.sent.length, 0, "printed Arabic stays free");
+  r = await go(["إناء"], say({}), ""); assert.deepEqual([r.text, r.sent.length], ["إناء", 0], "no key");
+  for (const bad of [say({ lines: ["x"], unsure: [] }, "max_tokens"), say({ lines: [], unsure: [] }), { type: "error", error: { type: "invalid_request_error", message: "credit" } }]) { r = await go(["إناء"], bad); assert.deepEqual([r.text, r.free], ["إناء", 2]); }
 });

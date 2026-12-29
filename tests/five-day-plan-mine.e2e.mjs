@@ -26,7 +26,7 @@ const server = http.createServer((q, r) => { const p = q.url.split("?")[0]; if (
 const base = `http://127.0.0.1:${server.address().port}/five-day-plan/`, expect = (c, m) => { if (!c) throw new Error("FAILED: " + m); }, soon = async (f, m) => { for (let i = 0; i < 160; i++) { if (await f()) return; await new Promise(r => setTimeout(r, 50)); } throw new Error("FAILED: " + m); };
 const start = F.iso(F.addDays(F.nextSunday(new Date()), -28)), saved = () => JSON.parse(db.get("five-day-plan:kamel")), mine = () => Object.values(saved().mine || {}).filter(e => e.note);
 const browser = await chromium.launch({ args: ["--use-fake-ui-for-media-stream", "--use-fake-device-for-media-stream"] }), errors = [];
-const PLUS = "#jFold .jplus", BOX = "#jNew .rich", fold = (p, f) => p.click(`[data-fd="${f}"]`), row = "#journal :is(.kr,.ke,.kq,.ent)", READ = "#reader[open] .mnote";
+const PLUS = "#jFold .jplus", BOX = "#jNew .rich", fold = (p, f) => p.click(`[data-fd="${f}"]`), row = "#journal :is(.kr,.ke,.kq,.ent,.jc)", READ = "#reader[open] .mnote";
 try {
   for (const [name, look, lang, theme, opts] of [["phone", 3, "en", "dark", devices["iPhone 13"]], ["phone-ar", 3, "ar", "light", devices["iPhone 13"]], ["float", 3, "en", "light", devices["iPhone 13"]], ["desktop", 0, "en", "dark", { viewport: { width: 1200, height: 900 } }], ["look1", 1, "en", "dark", devices["iPhone 13"]], ["look2-ar", 2, "ar", "dark", { viewport: { width: 1200, height: 900 } }]].filter(x => !only || x[0] === only)) {
     L = lang; slow = 0; asked = []; db.clear(); sets.clear();
@@ -39,21 +39,21 @@ try {
     const shot = async n => { if (shots) { await p.waitForTimeout(500); await p.screenshot({ path: path.join(shots, `${name}-${n}.png`) }); } }, fits = async m => expect(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), name + " fits: " + m);
     await p.goto(base); await p.waitForFunction(() => /kamel/i.test(document.getElementById("acct").textContent)); await p.click("#tabbar [data-v=journal]"); await p.waitForSelector(PLUS); if (look) await p.waitForSelector(`[data-look="${look}"]`, { state: "attached" });
     // The Bible folder is as it was, and personal starts empty.
-    expect(await p.getAttribute('[data-fd="bible"]', "aria-pressed") === "true" && await p.locator(row).count() >= 1, name + ": opens on the Bible journal"); await fits("bible"); await shot("1-bible");
+    expect(await p.getAttribute('[data-fd="all"]', "aria-pressed") === "true" && await p.locator(row).count() === 2, name + ": opens on All"); await fold(p, "bible"); expect(await p.locator(row).count() >= 1, name + ": the Bible journal"); await fits("bible"); await shot("1-bible");
     await fold(p, "mine"); expect(await p.isVisible(".mempty") && !(await p.locator(row).count()), name + ": no personal entry yet"); await fits("empty"); await shot("2-empty");
     // Written: the box opens in front of me, Done asks, and it opens organized.
-    await fold(p, "bible"); await p.click(PLUS); expect(await p.evaluate(() => document.activeElement.id) === "mineNote" && await p.getAttribute('[data-fd="mine"]', "aria-pressed") === "true", name + ": the plus opens the writing box"); await shot("3-write");
+    await fold(p, "bible"); await p.click(PLUS); expect(await p.evaluate(() => document.activeElement.id) === "mineNote" && await p.getAttribute('[data-fd="all"]', "aria-pressed") === "true", name + ": the plus opens the writing box"); await shot("3-write");
     await p.keyboard.insertText(T[L].said); await soon(() => mine().length === 1, name + ": saved while writing"); if (await p.isVisible("#jNew .wx")) await shot("4-words"); slow = 900;
     await p.click("#jNew [data-a=vDone]"); await p.click("#askSheet[open] [data-a=vMore]"); await p.waitForSelector(BOX); expect((await p.textContent(BOX)).includes(T[L].said.slice(0, 20)), name + ": continue editing");
     await p.click("#jNew [data-a=vDone]"); await p.waitForSelector("#askSheet[open]"); await shot("5-ask"); await p.click("#askSheet[open] [data-a=vMakeNow]"); await p.waitForSelector("#reader[open] .vpage"); await shot("6-organizing"); slow = 0;
     await p.waitForSelector(READ); expect(await p.locator(READ + " li").count() === 3 && await p.locator(READ + " h4").count() === 2 && await p.locator("#reader .vraw").count() === 1, name + ": paragraphs, points, headings and my own words"); await shot("7-organized");
     expect(!asked.some(a => /^You (turn|write|find|file|sort)/.test(a)) && !(await p.locator("#reader .study, #reader .tags").count()), name + ": no Study Notes, no topics");
-    await soon(() => mine()[0] && mine()[0].sn, name + ": saved with its note"); await fits("reader"); await p.click("#rX"); expect(await p.locator(row).count() === 1 && !(await p.locator(BOX).count()), name + ": one line in the list"); await shot("8-personal");
+    await soon(() => mine()[0] && mine()[0].sn, name + ": saved with its note"); await fits("reader"); await p.click("#rX"); await fold(p, "mine"); expect(await p.locator(row).count() === 1 && !(await p.locator(BOX).count()), name + ": one line in the list"); await shot("8-personal");
     // Recorded: organized by itself.
     await p.click(PLUS); await p.locator(BOX).blur(); await p.click("#jNew [data-a=vMic]"); await p.waitForSelector("#jNew [data-a=vStop]"); await p.waitForTimeout(3400); await shot("9-recording"); await p.click("#jNew [data-a=vStop]"); await p.waitForSelector(READ); await soon(() => mine().length === 2 && mine().every(e => e.sn), name + ": the recording is kept as words and organized"); await p.click("#rX"); expect(await p.locator(row).count() === 2, name + ": two entries");
-    // One view with everything, and it is remembered.
-    await fold(p, "all"); if (look !== 2) expect(await p.locator(row).count() === 4, name + ": everything in one view: " + await p.locator(row).count()); await fits("all"); await shot("10-all");
-    await p.reload(); await p.waitForSelector(PLUS); expect(await p.getAttribute('[data-fd="all"]', "aria-pressed") === "true", name + ": the folder is remembered");
+    // One view with everything, and the Journal opens on it.
+    await fold(p, "all"); expect(await p.locator(row).count() === 4, name + ": everything in one view: " + await p.locator(row).count()); await fits("all"); await shot("10-all");
+    await p.reload(); await p.waitForSelector(PLUS); expect(await p.getAttribute('[data-fd="all"]', "aria-pressed") === "true", name + ": always opens on All");
     await fold(p, "bible"); await p.click('[data-fd="mine"]'); expect(await p.locator(row).count() === 2, name + ": still there after a reload");
     // The other language, editing, and removing.
     if (look) {
@@ -61,10 +61,10 @@ try {
       await p.click("#reader [data-edit]"); await p.waitForSelector(BOX); await p.keyboard.insertText(" " + T[L].more); if (await p.isVisible("#jNew .wx")) await p.click("#jNew [data-a=vShut]"); else { await p.click("#jNew [data-a=vDone]"); await p.waitForSelector("#askSheet[open]"); await p.keyboard.press("Escape"); } await soon(() => mine().some(e => e.note.includes(T[L].more)), name + ": edited");
       await p.waitForTimeout(400); await p.locator(row).first().click(); await p.click("#reader .mfoot summary"); await shot("11-menu"); expect(await p.isVisible("#reader [data-mk]"), name + ": changed words can be organized again");
       await p.click("#reader [data-rm]"); await p.click("#reader [data-rm]");
-    } else { const card = p.locator(".rcard").first(); await card.locator("summary").first().click(); await card.locator(".cmore summary").click(); await shot("11-menu"); await card.locator("[data-rm]").click(); await card.locator("[data-rm]").click(); }
+    } else { const card = p.locator(".jc").first(); await card.locator(".cmore summary").click(); await shot("11-menu"); await card.locator("[data-rm]").click(); await card.locator("[data-rm]").click(); }
     await soon(() => mine().length === 1, name + ": removed"); expect(await p.locator(row).count() === 1 && !(await p.isVisible("#reader")), name + ": one left");
     // Exported with its folder, and kept when the plan starts over (the button itself is tested elsewhere: here the saved plan).
-    await p.evaluate(() => document.getElementById("expBtn").click()); await p.waitForSelector("#expSheet[open]"); await shot("12-export"); expect(await p.getAttribute('#expSheet [data-w="mine"]', "aria-pressed") === "true", name + ": export follows the folder");
+    await p.evaluate(() => document.getElementById("expBtn").click()); await p.waitForSelector("#expSheet[open]"); await shot("12-export"); expect(!(await p.locator('#expSheet .exw [aria-pressed="true"]').count()) && await p.isDisabled("#exGo"), name + ": export asks which journal"); await p.click('#expSheet [data-w="mine"]'); expect(await p.isEnabled("#exGo"), name + ": then it goes"); await p.keyboard.press("Escape");
     await c.close(); console.log("✓", name);
   }
   expect(!errors.length, "page errors: " + errors.join(" | ")); console.log("all passed");

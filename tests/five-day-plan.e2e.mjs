@@ -190,11 +190,11 @@ try {
   expect(!(await laptop.isVisible("#journey")) && (await laptop.textContent("#jBtn")).startsWith("My journey"), "My journey is folded under the day");
   await laptop.click("#jBtn");
   await tab(laptop, "journal");
-  expect(new URL(laptop.url()).hash === "#journal" && (await txt(laptop, "journalN")) === "1 reflection" && await laptop.isVisible("#journal .ent") && (await txt(laptop, "journal")).includes("Light in the beginning"), "Journal shows the reflection in full");
+  expect(new URL(laptop.url()).hash === "#journal" && (await txt(laptop, "journalN")) === "1 reflection" && await laptop.isVisible("#journal .jc") && (await txt(laptop, "journal")).includes("Light in the beginning"), "Journal shows the reflection in full");
   { // search, reader and the text export
-    await laptop.fill("#jq", "nothing like this"); expect(await laptop.locator("#journal .ent").count() === 0, "search filters"); await laptop.fill("#jq", "light");
-    expect(await laptop.locator("#journal .ent").count() === 1, "search finds it");
-    await laptop.click("#journal .ent .eh"); expect(await laptop.isVisible("#reader") && (await laptop.locator("#reader .rtext").innerText()).includes("Light in the beginning") && (await laptop.locator("#reader .rtop .small").innerText()) === "1 of 1", "reader opens it");
+    await laptop.fill("#jq", "nothing like this"); expect(await laptop.locator("#journal .jc").count() === 0, "search filters"); await laptop.fill("#jq", "light");
+    expect(await laptop.locator("#journal .jc").count() === 1, "search finds it");
+    await laptop.click("#journal .jc .jo"); expect(await laptop.isVisible("#reader") && (await laptop.locator("#reader .rtext").innerText()).includes("Light in the beginning") && (await laptop.locator("#reader .rtop .small").innerText()) === "1 of 1", "reader opens it");
     await laptop.keyboard.press("Escape"); expect(!(await laptop.isVisible("#reader")), "Escape closes the reader");
     await laptop.click("#expBtn"); await laptop.click('[data-x="txt"]');
     const [dl] = await Promise.all([laptop.waitForEvent("download"), laptop.click("#exGo")]);
