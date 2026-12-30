@@ -12,8 +12,8 @@ const $=s=>document.querySelector(s);
 const ENV=`<svg class="env" viewBox="0 0 14 10" aria-hidden="true"><rect x=".7" y=".7" width="12.6" height="8.6" rx="1.4"/><path d="M1.2 1.6 7 5.8l5.8-4.2"/></svg>`;
 const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");
 /* the page's own words, the same for every map */
-const PAGE={en:{brand:"Bible Maps",choose:"Choose a map",ot:"Old Testament",nt:"New Testament",home:"← All studies",failed:"The map could not load. Check the connection, then try again.",retry:"Try again",look:"Switch between terrain and clean",on:"On the map",others:"Other people",dirs:["North","East","South","West"]},
- ar:{brand:"خرايط الكتاب المقدس",choose:"اختار خريطة",ot:"العهد القديم",nt:"العهد الجديد",home:"→ كل الدراسات",failed:"الخريطة ما فتحتش. اتأكد من النت وجرّب تاني.",retry:"جرّب تاني",look:"بدّل بين التضاريس والبسيطة",on:"على الخريطة",others:"ناس تانية",dirs:["شمال","شرق","جنوب","غرب"]}};
+const PAGE={en:{brand:"Bible Maps",choose:"Choose a map",ot:"Old Testament",nt:"New Testament",home:"← All studies",failed:"The map could not load. Check the connection, then try again.",retry:"Try again",look:"Switch between terrain and clean",on:"On the map",others:"Other people",nextTrip:"Next trip",prevTrip:"Previous trip",dirs:["North","East","South","West"]},
+ ar:{brand:"خرايط الكتاب المقدس",choose:"اختار خريطة",ot:"العهد القديم",nt:"العهد الجديد",home:"→ كل الدراسات",failed:"الخريطة ما فتحتش. اتأكد من النت وجرّب تاني.",retry:"جرّب تاني",look:"بدّل بين التضاريس والبسيطة",on:"على الخريطة",others:"ناس تانية",nextTrip:"الرحلة الجاية",prevTrip:"الرحلة اللي فاتت",dirs:["شمال","شرق","جنوب","غرب"]}};
 const ls={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
 /* language, theme and terrain are shared by all the maps; the part and the Gospel being followed are kept for each map */
 const SHARED=["lang","theme","map"];
@@ -313,16 +313,28 @@ function toStory(i){
   el.scrollIntoView({behavior:RM?"auto":"smooth",block:"start"});
   el.classList.remove("flash");void el.offsetWidth;el.classList.add("flash");
 }
+/* the trip before or after this one (skipping any the followed Gospel does not tell): the arrows go on to it from the last or first stop */
+function trips(by){
+  for(let i=PARTS.indexOf(base)+by;PARTS[i];i+=by){const p=PARTS[i];if(!p.soon&&viewPart(p).stops)return p;}
+  return null;
+}
+function step(by){
+  stop();const i=cur+by;
+  if(i>=0&&i<part.stops.length){go(i,true);return;}
+  const p=trips(by);if(!p)return;
+  selectPart(p.id,by<0);
+}
 function ctrl(){
   if(!P.stops)return;
-  const n=P.stops.length;
-  $("#ctrl").innerHTML=`<button class="pill ic" id="prev" aria-label="${U.prev}" ${cur<=0?"disabled":""}>${isAr()?"→":"←"}</button>
+  const n=P.stops.length,np=cur>=n-1?trips(1):null,pp=cur<=0?trips(-1):null,T=PAGE[lang];
+  const tip=(p,w,own)=>p?`${w}: ${esc(partL(p).title)}`:own;
+  $("#ctrl").innerHTML=`<button class="pill ic" id="prev" aria-label="${tip(pp,T.prevTrip,U.prev)}" title="${tip(pp,T.prevTrip,U.prev)}" ${cur<=0&&!pp?"disabled":""}>${isAr()?"→":"←"}</button>
   <button class="pill solid" id="play">${playing?U.pause:(cur>=n-1?U.restart:(started&&cur>0?U.resume:U.play))}</button>
-  <button class="pill ic" id="next" aria-label="${U.next}" ${cur>=n-1?"disabled":""}>${isAr()?"←":"→"}</button>
+  <button class="pill ic" id="next" aria-label="${tip(np,T.nextTrip,U.next)}" title="${tip(np,T.nextTrip,U.next)}" ${cur>=n-1&&!np?"disabled":""}>${isAr()?"←":"→"}</button>
   <div class="dots">${P.stops.map((s,i)=>`<button class="${i<=cur?"on":""} ${i===cur?"now":""} ${s.via?"via":""}" data-i="${i}" aria-label="${esc(pname(s.p))}"></button>`).join("")}</div>
   <div class="key"><span><i></i>${U.byLand}</span>${PARTS.some(p=>(p.stops||[]).some(s=>s.by==="sea"))?`<span><i class="d"></i>${U.bySea}</span>`:""}${part.stops.some(s=>s.by==="unk")?`<span><i class="u"></i>${U.byUnk}</span>`:""}${part.stops.some(s=>(s.also||[]).some(x=>x.k==="move"))?`<span><i class="o"></i>${PAGE[lang].others}</span>`:""}</div>`;
-  $("#prev").onclick=()=>{stop();go(cur-1,true)};
-  $("#next").onclick=()=>{stop();go(cur+1,true)};
+  $("#prev").onclick=()=>step(-1);
+  $("#next").onclick=()=>step(1);
   $("#play").onclick=()=>playing?stop():play();
   $("#ctrl .dots").onclick=e=>{const b=e.target.closest("[data-i]");if(b){stop();go(+b.dataset.i,true);}};
 }
@@ -361,7 +373,7 @@ function parts(){
   $("#parts").innerHTML=PARTS.map(p=>{const l=partL(p),dim=GOS&&view!=="all"&&p.stops&&!p.stops.some(s=>tellsIn(s,view));return `<button role="tab" data-id="${p.id}" aria-selected="${p.id===base.id}" ${p.soon?"disabled":""} class="${dim?"dim":""}">${esc(l.title)}${p.soon?`<small>${U.soon}</small>`:""}</button>`;}).join("");
   $("#parts").onclick=e=>{const b=e.target.closest("button[data-id]");if(b&&!b.disabled)selectPart(b.dataset.id);};
 }
-function selectPart(id){stop();base=PARTS.find(p=>p.id===id);store.set("part",id);cur=0;relocal();render(true);}
+function selectPart(id,atEnd){stop();base=PARTS.find(p=>p.id===id);store.set("part",id);cur=0;relocal();if(atEnd)cur=part.stops.length-1;render(!atEnd);}
 function relocal(){part=viewPart(base);P=sceneView(partL(part));}
 function setView(g){if(g===view)return;stop();view=g;store.set("view",g);cur=0;relocal();render(true);}
 /* the four Gospel buttons, and which Gospels tell a stop (badges; a filled badge switches to that Gospel) */

@@ -7,3 +7,4 @@
 - **Adding a map:** make `books/<slug>/` like `books/paul/` (`data/`, `src/config.js`, `src/strings.en.js`, `src/strings.ar.js`, `assets/`), put `"in": "maps"` and `"map": {group: "ot" or "nt", sub, subAr}` in its `book.json`, make its small picture with `tools/map-thumb.py`, then add its slug to `maps` in `books/maps/book.json`. The list is in Bible order.
 - **Loading:** each map's data is its own file (`dist/maps/<slug>/data.js`), read only when that map is opened, so more maps do not make the page slower.
 - **Phone:** the bar holds the map's name, the language and the theme, so the terrain switch is a button on the map there.
+- **The arrows go on (Kamel, 30 Dec):** at the last stop, next opens the next trip instead of going dim; at the first stop, back opens the end of the trip before. They are dim only at the very start and end of the map. A trip the followed Gospel does not tell is skipped.
