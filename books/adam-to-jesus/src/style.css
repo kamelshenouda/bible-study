@@ -23,7 +23,29 @@
 .gap button::after{content:" +"}.gap button[aria-expanded="true"]::after{content:" −"}
 .gap button:hover{color:var(--ink);border-color:var(--muted)}
 .gap ol{list-style:none;margin:6px 0 0;padding:0 10px 4px}.gap li{margin:0;line-height:1.65}
-.fams{max-width:330px;padding:6px 10px 2px}.kin{margin:0 0 6px}.kin p{margin:0;font-size:15px;line-height:1.5}.kin b{font-weight:400;color:var(--muted)}.card .kin{margin-bottom:10px}
+.gap li+li{margin-top:4px}.kin{margin:0 0 10px}.kin p{margin:0;font-size:15px;line-height:1.5}.kin b{font-weight:400;color:var(--muted)}
+/* every name: quiet chips, with the people to know first standing out */
+.gap.fam{width:auto;max-width:680px;padding:0 4px;background:none}.fam .label{display:block;margin-bottom:8px}
+.names{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}.card .names{justify-content:flex-start}
+#tree .name,.card .name{min-height:34px;padding:5px 11px;font-size:15px;line-height:1.35;color:var(--sub);background:var(--bg);border:1px solid var(--line);border-radius:6px;transition:background .3s,border-color .3s}
+#tree .name::after{content:none}
+[dir="rtl"] .name small{margin:0 6px 0 0}
+.name small{margin-left:6px;font-family:Montserrat,sans-serif;font-size:11px;color:var(--muted)}
+#tree .name.key,.card .name.key{color:var(--ink);font-weight:400;border-color:var(--c);background:color-mix(in srgb,var(--c) 20%,var(--bg))}.name.key small{color:inherit;opacity:.75}
+#tree .name.line{color:var(--btn-ink);background:var(--btn-bg);border-color:var(--btn-bg);border-radius:999px;font-weight:400}
+#tree .name.open{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}#tree .name:hover,.card .name:hover{border-color:var(--accent)}
+#tree .name.lit:not(.line){border-color:var(--accent);color:var(--accent)}#tree .name[aria-current]{box-shadow:0 0 0 2.5px var(--accent)}
+.panel{margin-top:14px;padding:14px 12px 18px;border:1px solid var(--line);border-radius:6px;background:var(--bg);animation:rise .42s cubic-bezier(.22,1,.36,1) both}
+.panel .hint{margin:0 auto 6px;max-width:420px;font-size:14px;line-height:1.5;color:var(--muted)}
+#tree .panel .linkish{border:0;border-radius:0;padding:4px 0;font-size:14px;color:var(--accent)}#tree .panel .linkish::after{content:none}
+.level,.block{position:relative;margin-top:14px}.level+.level{margin-top:0;padding-top:34px}
+.level+.level::before{content:"";position:absolute;top:8px;left:50%;height:20px;border-left:2.5px solid var(--accent);border-radius:2px}
+.names+h3{margin-top:14px!important}.panel h3{margin:0 0 8px;font-size:14px;color:var(--sub)}.block{padding-top:14px;border-top:1px solid var(--line)}
+#hits{max-height:min(420px,60vh);overflow:auto}#hits .key{color:var(--accent)}
+[lang="ar"] .name{font-family:Cairo,sans-serif}
+@media (prefers-reduced-motion:reduce){.panel{animation:none}}
+/* leaves room for the card beside the tree, so it never covers a name */
+@media (min-width:1101px){.gap.fam{max-width:min(536px,calc(100vw - 752px))}}
 .row{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);column-gap:30px;margin-top:36px;align-items:start}
 .gap+.row{margin-top:22px}
 .row:has(.branch){margin-top:46px}

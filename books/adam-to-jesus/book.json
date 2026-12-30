@@ -4,15 +4,15 @@
  "order": 6,
  "title": "Adam to Jesus",
  "titleAr": "من آدم ليسوع",
- "summary": "One family line from Adam to Jesus, with 72 key people and their close families: why each one matters, what to read, and how they connect to Jesus.",
- "summaryAr": "نسل واحد من آدم ليسوع، وفيه 72 شخص مهم وعيلاتهم القريبة: كل واحد مهم ليه، وأقرا عنه فين، وإزاي بيوصل ليسوع.",
+ "summary": "One family line from Adam to Jesus, with the 72 people to know first and every name in their families: why they matter, what to read, and how they connect to Jesus.",
+ "summaryAr": "نسل واحد من آدم ليسوع، وفيه 72 شخص أعرفهم الأول وكل أسامي عيلاتهم: مهمين ليه، وأقرا عنه فين، وإزاي بيوصل ليسوع.",
  "span": "Genesis–Luke",
  "kind": "Family tree",
  "kindAr": "شجرة عيلة",
  "page": {
   "shell": "src/page.html",
   "css": ["../../shared/verses/style.css", "../../shared/family/style.css", "src/style.css"],
-  "globals": {"PEOPLE": "data/people.json", "FAMILY": "data/family.json", "CHAPTERS": "data/chapters.json", "VD": "data/avd-verses.json"},
+  "globals": {"PEOPLE": "data/people.json", "NAMES": "data/names.json", "NOTES": "data/notes.json", "FAMILY": "data/family.json", "CHAPTERS": "data/chapters.json", "VD": "data/avd-verses.json"},
   "scripts": ["src/strings.en.js", "src/strings.ar.js", "../../shared/verses/verses.js"],
   "app": "src/app.js"
  }
