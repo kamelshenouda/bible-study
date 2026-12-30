@@ -34,7 +34,7 @@ Reply with one JSON object and nothing else:
 - from: the number of the one passage of <pages> it stands in.
 - marks: where it stands: for each sentence of his that you use, its first 6 to 10 words, copied letter for letter. A plus uses other sentences than the points, from another part of his text.
 - say: one to three sentences with his thought, in your own words. Everything in it must stand in that passage. When he agrees with the person, completes them or sees it differently, show that plainly, without praising or correcting them.
-- quote: one short sentence or phrase of Wiersbe's own, 5 to 14 words, copied letter for letter from that passage, that carries the thought. Never a Bible verse, never the words of someone he quotes. "" when none fits.
+- quote: one short sentence or phrase of Wiersbe's own, 5 to 14 words, copied letter for letter from that passage, that carries the thought and is complete by itself: end it where he ends the sentence, or at his comma. Never a Bible verse, never the words of someone he quotes. "" when none fits.
 - mean: what the quote says, in the language of your answer. "" without a quote.
 - view: true when this is his position on something Christians and churches read differently: prophecy and the end times, Israel and the church, baptism, communion, Mary, the saints, church leadership, the gifts of the Spirit, whether salvation can be lost. Otherwise false.
 
@@ -68,6 +68,7 @@ export function exact(quote, text) {
   const q = flat(clean(quote)).replace(/^["'\s]+|["'\s]+$/g, "").replace(/[.,;:]+$/, ""), n = wordsOf(q).length, t = flat(text); if (n < 4 || n > 14) return "";
   for (let at = t.toLowerCase().indexOf(q.toLowerCase()); at >= 0; at = t.toLowerCase().indexOf(q.toLowerCase(), at + 1)) {
     const end = at + q.length; if (/[\p{L}\p{N}]/u.test(t[at - 1] || "") || /[\p{L}\p{N}]/u.test(t[end] || "")) continue;
+    if (/^ ?[\p{L}\p{N}]/u.test(t.slice(end))) continue; // cut off in the middle of what he was saying
     const src = String(text).replace(/\s+/g, " ").trim(), before = src.slice(0, at), opened = (before.match(/“/g) || []).length > (before.match(/”/g) || []).length;
     if (opened || t.slice(at, end).includes('"')) continue; // a verse, or someone else's words
     return t.slice(at, end) + (/[.?!]/.test(t[end] || "") ? t[end] : "");

@@ -24,7 +24,7 @@ test("a quote is his, word for word, or it isn't shown", () => {
   assert.equal(exact("doors move at a word, but feet must still be lifted.", TEXT), "Doors move at a word, but feet must still be lifted.");
   assert.equal(exact("Doors move at one word, but feet must still be lifted", TEXT), "");
   assert.equal(exact("Bread comes to those who bake it", TEXT), "", "someone else's words");
-  assert.equal(exact("had to walk", TEXT), "", "too short"); assert.equal(exact(TEXT, TEXT), "", "too long"); assert.equal(exact("oors move at a word, but feet", TEXT), "");
+  assert.equal(exact("had to walk", TEXT), "", "too short"); assert.equal(exact(TEXT, TEXT), "", "too long"); assert.equal(exact("Doors move at a word, but feet must", TEXT), "", "cut off halfway"); assert.equal(exact("oors move at a word, but feet", TEXT), "");
   assert.equal(copied("Perhaps he hummed a tune on the way home", TEXT), 8);
 });
 test("only what stands in his pages, read twice; what he doesn't speak of is left out", async () => {
