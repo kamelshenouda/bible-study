@@ -18,6 +18,7 @@ const fake = async (url, o = {}) => {
   if (url.includes("tokeninfo")) return { ok: true, json: async () => ({ aud: process.env.PUBLIC_GOOGLE_CLIENT_ID, iss: "accounts.google.com", sub: "kamel", email: "kamel@example.com", email_verified: "true", exp: Date.now() / 1000 + 3600 }) };
   const b = JSON.parse(o.body); if (url.includes("ai-gateway")) { const c = b.messages[0].content, t = T[L]; let out = [];
     if (c.startsWith("You help a person see") && b.messages[1].content.includes("proud") && nothing) { made++; out = { points: [], plus: [] }; } else if (c.startsWith("You help a person see")) { made++; await new Promise(r => setTimeout(r, 900)); out = { points: [{ point: 1, from: 1, say: t.say, quote: "Doors move at a word, but feet must still be lifted", mean: t.mean, view: false }], plus: [{ near: 1, from: 2, marks: ["The king was proud and the"], word: t.word, say: t.plus, quote: "", mean: "", view: true }] }; }
+    if (c.startsWith("A person thought")) out = [1, 2, 3].map(pair => ({ pair, belongs: true }));
     if (c.startsWith("You are an Egyptian")) out = [...b.messages[1].content.matchAll(/^(\d+)\. (.*)$/gm)].map(m => ({ line: +m[1], text: m[2] }));
     return { ok: true, json: async () => ({ choices: [{ finish_reason: "stop", message: { content: JSON.stringify(out) } }] }) }; }
   const [c, k, ...v] = b, s = sets.get(k) || new Set();
