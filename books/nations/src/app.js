@@ -1,4 +1,4 @@
-/* The Nations of Genesis 10: Genesis 4, 5 and 10 as a tree that grows from top to bottom.
+/* The Nations of Genesis 10: Genesis 4, 5, 10 and 11:1-9 as a tree that grows from top to bottom.
    Adam to Noah runs down the middle, with Cain's line on one side and Abel on the other. Below Noah each son's family
    hangs in columns. A wide screen shows every family at once; a narrow one opens one son's family at a time. */
 const $=s=>document.querySelector(s);
@@ -135,7 +135,7 @@ function layout(animate,done){
 }
 /* text, selection and lit names; no positions */
 function paint(){
-  const on=lit(),any=on.size>1||walking(); /* Adam alone does not dim the rest */
+  const on=lit(),any=on.size>1||(walking()&&on.size>0); /* Adam alone does not dim the rest, nor does a scene that names no one (Babel) */
   for(const p of PEOPLE){
     const el=EL[p.id],isOpen=open.has(p.id);
     el.querySelector(".nm").textContent=nm(p.id);
@@ -213,7 +213,7 @@ function toScene(i){
   clearTimeout(timer);scene=i;sel=null;
   const names=SCENES[i].names;
   if(!narrow())open=new Set(FOLD);else{open.clear();reveal(names);}
-  card();layout(true,to=>{dock(names,to);follow(names,to);});
+  card();layout(true,to=>{dock(names,to);follow(names.length?names:SONS,to);});
   if(playing)wait();
 }
 /* reading time for the scene, then on to the next; waits while a verse is open */

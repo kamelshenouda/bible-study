@@ -1,4 +1,4 @@
-# The Nations of Genesis 10 (Genesis 4, 5 and 10): decisions
+# The Nations of Genesis 10 (Genesis 4, 5, 10 and 11:1-9): decisions
 
 - **Name (26 Dec 2026):** first "From Adam to the Nations"; renamed so it does not look like Adam to Jesus on the home page. Same address, `/nations/`. Noah's card in Adam to Jesus links here.
 - **Asked for (26 Dec 2026):** "an interactive visual hierarchy for Genesis 10". Built as a family tree at `/nations/`. Kamel asked to publish it the same day.
@@ -12,4 +12,5 @@
 - **Nimrod's cities** are in his card and scene, not on the tree, because they are not descendants.
 - **Arabic names** are the Van Dyke forms, with vowel marks removed and the hamza written.
 - **Layout (Kamel, 26 Dec 2026: "not easy to grasp visually, can it be a tree from top to bottom"):** the first version grew sideways and became a long indented list on phones. Now Adam is at the top, the ten generations run down the middle to Noah, and the three sons stand side by side below. Cain's line runs beside Seth's, level by level. Families of single names hang as a list under their father. Wide screens show every family at once; at 1100px and below one son's family opens at a time and the tree shrinks to fit, so there is no sideways scrolling. `src/app.js` works out the positions itself.
+- **Tower of Babel (asked for 30 Dec 2026):** Genesis 11:1-9 is the closing scene. The passage names no one from the tree, so its `names` is empty: nothing is lit and nothing is dimmed. The rest of Genesis 11 (Shem to Abraham) is in Adam to Jesus.
 - **After changing references:** `node tools/verses.mjs nations`.

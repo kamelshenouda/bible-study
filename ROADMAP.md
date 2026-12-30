@@ -14,7 +14,7 @@
 
 ## Live: The Nations of Genesis 10 (`books/nations`), https://bible.kamelnabil.com/nations/
 
-- An interactive family tree of the names in Genesis 4, 5 and 10, in English and Arabic. Went live on 26 Dec 2026. See `books/nations/NOTES.md`.
+- An interactive family tree of the names in Genesis 4, 5 and 10, with the Tower of Babel (11:1-9) as its closing scene, in English and Arabic. Went live on 26 Dec 2026. See `books/nations/NOTES.md`.
 
 ## Live: The Miracles of Jesus (`books/miracles`), https://bible.kamelnabil.com/miracles/
 
