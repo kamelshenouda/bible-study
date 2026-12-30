@@ -60,6 +60,36 @@ const flow = {
     assert.equal(await p.locator('#gview [aria-pressed="true"]').getAttribute("data-g"), "LUK");
     assert.deepEqual(p.errs, []);
   },
+  async "other people's journeys, one by one"() {
+    for (const lang of ["en", "ar"]) {
+      const p = await open({ width: 1280, height: 860 }, { "maps-lang": lang }, "?map=abram");
+      const bad = await p.evaluate(() => {
+        const out = [];
+        for (const part of PARTS) { selectPart(part.id);
+          part.stops.forEach((s, i) => { go(i, false); const l = s.also || [];
+            const chips = document.querySelectorAll("#card [data-also]").length, names = document.querySelectorAll("#pins .xl.in").length;
+            const want = l.reduce((n, x) => n + (x.k === "mark" ? 0 : x.k === "look" ? 4 : 1), 0);
+            if (chips !== l.length || names !== want) out.push([s.id, chips, names]);
+            for (const x of l) { if (!x.who || !x.whoAr || !(x.s < s.scenes.length)) out.push([s.id, "words"]); for (const id of alsoIds(x)) if (!PLACES[id]) out.push([s.id, id]); }
+          }); }
+        return out;
+      });
+      assert.deepEqual(bad, []);
+      await p.evaluate(() => { selectPart("egypt"); go(3, false); });
+      assert.equal(await p.locator("#also .xa").count(), 5); // Lot's journey and the four directions
+      await p.click('#card [data-also="3:1"]');
+      assert.equal(await p.locator("#also .xa").count(), 1, "only Lot's journey");
+      await p.click("#next");
+      assert.equal(await p.locator("#also .xa").count(), 0);
+      assert.deepEqual(p.errs, []);
+    }
+    const p = await open({ width: 1280, height: 860 }, {}, "?map=abram"); // with motion: each is drawn after Abram's own route
+    await p.emulateMedia({ reducedMotion: "no-preference" }); await p.reload(); await p.waitForSelector("#mapbtn"); await p.waitForTimeout(900);
+    await p.evaluate(() => { selectPart("egypt"); }); await p.waitForTimeout(900); await p.evaluate(() => { go(2, false); go(3, true); });
+    assert.equal(await p.locator("#pins .xl.in").count(), 0);
+    await p.waitForFunction(() => document.querySelectorAll("#pins .xl.in").length === 6 && ALSO.every(a => a.paths.every(q => q.done)));
+    assert.deepEqual(p.errs, []);
+  },
   async "a map that does not load"() {
     const p = await open({ width: 1280, height: 860 }, {}, "?map=jesus");
     await p.route("**/paul/data.js*", r => r.abort()); // only in this test's own page

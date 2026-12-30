@@ -162,8 +162,8 @@
   "ar": "سدوم",
   "mod": "place debated",
   "modAr": "مكانها عليه خلاف",
-  "lon": 35.5,
-  "lat": 31.02,
+  "lon": 35.534,
+  "lat": 31.254,
   "pos": "r",
   "ctx": true,
   "near": 9
@@ -177,5 +177,167 @@
   "lat": 33.511,
   "pos": "r",
   "ctx": true
+ },
+ "can": {
+  "en": "Canaan",
+  "ar": "كنعان",
+  "mod": "the land; no borders given here",
+  "modAr": "الأرض؛ النص هنا ما بيقولش حدودها",
+  "lon": 35.0,
+  "lat": 31.95,
+  "pos": "l",
+  "region": true
+ },
+ "zoa": {
+  "en": "Zoar",
+  "ar": "صوغر",
+  "mod": "probably near Safi, Jordan",
+  "modAr": "غالبًا جنب الصافي، الأردن",
+  "lon": 35.466,
+  "lat": 31.035,
+  "pos": "l"
+ },
+ "cav": {
+  "en": "The mountains",
+  "ar": "الجبل",
+  "mod": "near Zoar; exact place not known",
+  "modAr": "قريب من صوغر؛ المكان بالظبط مش معروف",
+  "lon": 35.62,
+  "lat": 31.0,
+  "pos": "r",
+  "region": true
+ },
+ "ash": {
+  "en": "Ashteroth-karnaim",
+  "ar": "عشتاروث قرنايم",
+  "mod": "probably Tell Ashtara, Syria",
+  "modAr": "غالبًا تل عشترة، سوريا",
+  "lon": 36.015,
+  "lat": 32.805,
+  "pos": "r"
+ },
+ "ham": {
+  "en": "Ham",
+  "ar": "هام",
+  "mod": "probably Ham, near Irbid, Jordan",
+  "modAr": "غالبًا هام، جنب إربد، الأردن",
+  "lon": 35.83,
+  "lat": 32.49,
+  "pos": "r"
+ },
+ "kir": {
+  "en": "Shaveh-kiriathaim",
+  "ar": "شوى قريتايم",
+  "mod": "east of the Dead Sea, Jordan; not certain",
+  "modAr": "شرق البحر الميت، الأردن؛ مش مؤكد",
+  "lon": 35.7,
+  "lat": 31.5,
+  "pos": "r"
+ },
+ "elp": {
+  "en": "El-paran",
+  "ar": "بطمة فاران",
+  "mod": "perhaps near Eilat and Aqaba",
+  "modAr": "يمكن جنب إيلات والعقبة",
+  "lon": 34.97,
+  "lat": 29.55,
+  "pos": "r"
+ },
+ "kde": {
+  "en": "En-mishpat (Kadesh)",
+  "ar": "عين مشفاط (قادش)",
+  "mod": "usually Ein el-Qudeirat, Sinai, Egypt",
+  "modAr": "غالبًا عين القديرات، سينا، مصر",
+  "lon": 34.42,
+  "lat": 30.65,
+  "pos": "l"
+ },
+ "tam": {
+  "en": "Hazazon-tamar",
+  "ar": "حصون تامار",
+  "mod": "Ein Gedi (2 Chronicles 20:2)",
+  "modAr": "عين جدي (2 أخبار ⁦20:2⁩)",
+  "lon": 35.39,
+  "lat": 31.46,
+  "pos": "rb"
+ },
+ "sid": {
+  "en": "Valley of Siddim",
+  "ar": "عمق السديم",
+  "mod": "“the Salt Sea” (14:3), the Dead Sea",
+  "modAr": "«بحر الملح» (⁦14:3⁩)، البحر الميت",
+  "lon": 35.46,
+  "lat": 31.14,
+  "pos": "l",
+  "region": true
+ },
+ "lah": {
+  "en": "Beer-lahai-roi",
+  "ar": "بئر لحي رئي",
+  "mod": "between Kadesh and Bered; not certain",
+  "modAr": "بين قادش وبارد؛ مش مؤكد",
+  "lon": 34.2,
+  "lat": 30.8,
+  "pos": "l"
+ },
+ "bwi": {
+  "en": "Wilderness of Beersheba",
+  "ar": "برية بئر سبع",
+  "mod": "around Beersheba, Israel",
+  "modAr": "حوالين بئر السبع، إسرائيل",
+  "lon": 34.9,
+  "lat": 31.12,
+  "pos": "r",
+  "region": true
+ },
+ "par": {
+  "en": "Wilderness of Paran",
+  "ar": "برية فاران",
+  "mod": "north-east Sinai, Egypt; borders not certain",
+  "modAr": "شمال شرق سينا، مصر؛ الحدود مش مؤكدة",
+  "lon": 34.3,
+  "lat": 30.1,
+  "pos": "r",
+  "region": true
+ },
+ "nah": {
+  "en": "The town of Nahor",
+  "ar": "مدينة ناحور",
+  "mod": "in Aram-naharaim, near Haran; exact place not known",
+  "modAr": "في أرام النهرين، قريب من حاران؛ المكان بالظبط مش معروف",
+  "lon": 39.1,
+  "lat": 36.75,
+  "pos": "l",
+  "region": true
+ },
+ "eas": {
+  "en": "The land of the east",
+  "ar": "أرض المشرق",
+  "mod": "a wide area, east of the Jordan",
+  "modAr": "منطقة واسعة، شرق الأردن",
+  "lon": 37.4,
+  "lat": 31.4,
+  "pos": "r",
+  "region": true
+ },
+ "rve": {
+  "en": "River of Egypt",
+  "ar": "نهر مصر",
+  "mod": "debated: Wadi el-Arish or the Nile",
+  "modAr": "عليه خلاف: وادي العريش أو النيل",
+  "lon": 33.8,
+  "lat": 31.12,
+  "pos": "l",
+  "region": true
+ },
+ "eup": {
+  "en": "The Euphrates",
+  "ar": "نهر الفرات",
+  "mod": "Syria and Türkiye",
+  "modAr": "سوريا وتركيا",
+  "lon": 38.2,
+  "lat": 36.2,
+  "pos": "r",
+  "region": true
  }
 }
