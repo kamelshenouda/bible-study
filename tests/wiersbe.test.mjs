@@ -28,7 +28,7 @@ test("a quote is his, word for word, or it isn't shown", () => {
   assert.equal(copied("Perhaps he hummed a tune on the way home", TEXT), 8);
 });
 test("only what stands in his pages, read twice; what he doesn't speak of is left out", async () => {
-  const w = world([{ points: [P, { ...P, point: 2, from: 9 }, { ...P, point: 7 }], plus: [{ near: 9, from: 1, word: "Far", say: "Wiersbe says something else.", quote: "", mean: "", view: false }, { near: 1, from: 2, word: "The proud king.", say: "Wiersbe points at the king's pride.", quote: "not in the book at all", mean: "", view: true }] }, [{ line: 2, text: "Wiersbe names the king's pride." }]]);
+  const w = world([{ points: [P, { ...P, point: 2, from: 9 }, { ...P, point: 7 }], plus: [{ near: 9, from: 1, word: "Far", say: "Wiersbe says something else.", quote: "", mean: "", view: false }, { near: 1, from: 2, marks: ["The king was proud and"], word: "The proud king.", say: "Wiersbe points at the king's pride.", quote: "not in the book at all", mean: "", view: true }] }, [{ line: 2, text: "Wiersbe names the king's pride." }]]);
   const r = await wiersbe(ASK, "tok", w.f, env); assert.equal(w.asked.length, 2);
   assert.deepEqual([r.points[0].quote, r.points[0].mean, r.points[0].src.h, r.points[0].src.ref], ["Doors move at a word, but feet must still be lifted.", "Doors move at a word, but feet must still be lifted.", "God Opens Gates", "12:5–17"]);
   assert.equal(r.points.length, 1); assert.equal(r.plus.length, 1);
@@ -42,9 +42,14 @@ test("copied lines are sent back, and dropped when they stay copied; no second r
   assert.equal(await wiersbe({ ...ASK, chapters: ["ACT 13"] }, "tok", world([]).f, env), null);
 });
 test("he speaks of none of my points: nothing at all, not even what he adds", async () => {
-  const w = world([{ points: [], plus: [{ near: 1, from: 2, word: "The king", say: "Wiersbe names his pride.", quote: "", mean: "", view: false }] }]), r = await wiersbe(ASK, "tok", w.f, env);
+  const w = world([{ points: [], plus: [{ near: 1, from: 2, marks: ["The king was proud and"], word: "The king", say: "Wiersbe names his pride.", quote: "", mean: "", view: false }] }]), r = await wiersbe(ASK, "tok", w.f, env);
   assert.deepEqual([r.points, r.plus, w.asked.length], [[], [], 1]);
-  const v = world([{ points: [P], plus: [{ near: 1, from: 2, word: "The king", say: "Wiersbe names his pride.", quote: "", mean: "", view: false }] }, [{ line: 1, text: "" }]]), q = await wiersbe(ASK, "tok", v.f, env); assert.deepEqual([q.points, q.plus], [[], []], "the second reading took the only point out");
+  const v = world([{ points: [P], plus: [{ near: 1, from: 2, marks: ["The king was proud and"], word: "The king", say: "Wiersbe names his pride.", quote: "", mean: "", view: false }] }, [{ line: 1, text: "" }]]), q = await wiersbe(ASK, "tok", v.f, env); assert.deepEqual([q.points, q.plus], [[], []], "the second reading took the only point out");
+});
+test("what he adds stands in his text, away from what the points already tell", async () => {
+  const far = "Rain falls on the hills and rivers. ".repeat(30) + "Later the watchmen looked for him in every room."; DB["ACT.20"] = seal({ s: [{ t: "", h: "H", ref: "", text: TEXT + " " + far }] }, "ACT.20", KEY);
+  const plus = (word, ...marks) => ({ near: 1, from: 1, marks, word, say: "Wiersbe adds a thought.", quote: "", mean: "", view: false }), w = world([{ points: [{ ...P, marks: ["The gate opened by itself, yet"] }], plus: [plus("Same", "Perhaps he hummed a tune on"), plus("Nowhere", "These words are not there at all"), plus("None"), plus("New", "Later the watchmen looked for him"), plus("Again", "watchmen looked for him in every")] }, []]);
+  assert.deepEqual((await wiersbe({ ...ASK, chapters: ["ACT 20"] }, "tok", w.f, env)).plus.map(o => o.word), ["New"]);
 });
 test("Arabic: Egyptian summary, his quote stays English with its meaning", async () => {
   const w = world([{ points: [{ ...P, say: "ويرزبي بيقول إن ربنا بيفتح الباب، والمشي عليا أنا.", mean: "الباب بيتفتح بكلمة، بس الرجل لازم تتحرك." }], plus: [] }, [], [{ line: 1, text: "ويرزبي بيقول إن ربنا بيفتح الباب، وأنا اللي أمشي." }]]);
