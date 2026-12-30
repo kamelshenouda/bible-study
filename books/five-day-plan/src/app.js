@@ -1206,7 +1206,10 @@
   $("jBtn").onclick = () => { jOpen = !jOpen; store.set("five-day-plan-journey", jOpen); entering = jOpen; render(); };
   $("jq").addEventListener("input", e => { jq = e.target.value; e.target.dir = dirOf(jq); renderJournal(); });
   // The writing box turns to the side of the language being written.
-  document.addEventListener("input", e => { const b = e.target.closest && e.target.closest(".rich"); if (b) { const d = dirOf(b.textContent); if (b.dir !== d) b.dir = d; if (b.scrollHeight - b.scrollTop - b.clientHeight < 44) b.scrollTop = b.scrollHeight; } }); // writing at the end: the last line stays clear of the fade
+  // Every line in it too (Kamel, 30 Dec 2026): Enter copies the side of the line before, so an Arabic line made from an English one
+  // stayed on the left. An empty line keeps its side until its first letter; a list or a quote turns as a whole.
+  const lineDirs = b => b.querySelectorAll("div,p,ul,ol,blockquote").forEach(e => { const s = e.textContent, w = F.way(s); if (w) { if (e.dir !== w) e.dir = w; } else if (s.trim()) e.removeAttribute("dir"); });
+  document.addEventListener("input", e => { const b = e.target.closest && e.target.closest(".rich"); if (b) { const d = dirOf(b.textContent); if (b.dir !== d) b.dir = d; lineDirs(b); if (b.scrollHeight - b.scrollTop - b.clientHeight < 44) b.scrollTop = b.scrollHeight; } }); // writing at the end: the last line stays clear of the fade
   $("jChips").addEventListener("click", e => { const b = e.target.closest("[data-f]"); if (!b) return; jf = b.dataset.f; renderJournal(); const f = $("jChips").querySelector(`[data-f="${jf}"]`); if (f) f.focus(); });
   $("journal").addEventListener("click", e => { if (e.target.closest(".phv, a, .rcard")) return; const a = e.target.closest("[data-r]"); if (a) openReader(+a.dataset.r); });
   let rFrom = null;
