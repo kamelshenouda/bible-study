@@ -202,6 +202,16 @@ try {
     await p.click("#tabbar [data-v=today]"); await p.waitForTimeout(1300); await p.click(".kpen"); await front("todayNote", "today"); await p.context().close();
   }
   step("the writing box is in front of the cards and the menu icon");
+  // Each line turns to the side of its own language while it is written (Kamel's screenshot, 30 Dec 2026).
+  { const words = JSON.parse(plan), old = Date.now() - 864e5; words.mine = { [old]: { note: "شربت القهوة مع سامي النهارده الصبح\nA quiet walk\nضحكنا كتير على أيام المدرسة", t: old } };
+    db.set("five-day-plan:owner", JSON.stringify(words)); const p = await open("owner", devices["iPhone 13"]); await p.waitForSelector("#lkBtn"); await p.waitForSelector("#today h2"); await pick(p, 3); await p.click("#tabbar [data-v=journal]");
+    const card = p.locator("#journal .jc").first(); await card.locator("summary").first().click(); await card.locator("[data-edit]").first().click(); await p.waitForSelector("#mineNote");
+    const line = () => p.evaluate(() => { const n = getSelection().anchorNode, e = (n.nodeType === 1 ? n : n.parentElement).closest("li,div"); return [e.textContent, getComputedStyle(e).direction]; }), is = async (d, m) => { const l = await line(); expect(l[1] === d, m + ": " + l); };
+    await p.evaluate(() => { const e = [...document.querySelectorAll("#mineNote div")].find(x => x.textContent === "A quiet walk"); getSelection().selectAllChildren(e); getSelection().collapseToEnd(); }); await is("ltr", "the English line starts on the left");
+    await p.keyboard.press("Enter"); await p.keyboard.type("أنا فرحان"); await is("rtl", "an Arabic line after an English one starts on the right"); await p.keyboard.press("Enter"); await p.keyboard.type("Thank You"); await is("ltr", "and English after Arabic on the left");
+    await p.keyboard.press("Enter"); await p.keyboard.insertText("سطر ملصوق"); await is("rtl", "a pasted Arabic line too"); for (let k = 0; k < 9; k++) await p.keyboard.press("Backspace"); await p.keyboard.type("Now in English"); await is("ltr", "a line written over again turns");
+    await p.keyboard.press("Enter"); await p.click('[data-cmd="insertUnorderedList"]'); await p.keyboard.type("نقطة أولى"); await is("rtl", "an Arabic point starts on the right"); await p.context().close(); }
+  step("every line turns to its own side while writing");
   // The plus in the Journal when the iPhone doesn't bring its keyboard (Kamel, 30 Dec 2026): the page is never left held still.
   for (const way of [1, 2]) {
     db.set("five-day-plan:owner", plan); const p = await open("owner", devices["iPhone 13"]); await p.waitForSelector("#lkBtn"); await p.waitForSelector("#today h2"); await pick(p, 3); await p.evaluate(w => localStorage.setItem("five-day-plan-write", w), String(way)); await p.reload(); await p.waitForSelector("#today h2"); const size = p.viewportSize();

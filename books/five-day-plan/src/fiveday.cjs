@@ -183,13 +183,13 @@
   const way = s => { const n = r => (String(s).match(r) || []).length, a = n(/[\u0600-\u06ff]/g), e = n(/[a-z]/gi); return a || e ? (a * 2 >= e ? "rtl" : "ltr") : ""; };
   function mdToHtml(src) {
     const out = []; let list = null; const all = way(src), dir = l => { const w = way(l); return w && w !== all ? ` dir="${w}"` : ""; };
-    const close = () => { if (list) { out.push(`</${list}>`); list = null; } };
+    let at = 0, said = ""; const open = l => { if (list !== l) { close(); at = out.length; said = ""; out.push(""); list = l; } }, close = () => { if (list) { out[at] = `<${list}${dir(said)}>`; out.push(`</${list}>`); list = null; } }; // a list turns as a whole
     for (const line of String(src || "").split("\n")) {
       let m;
-      if ((m = /^\s*[-•]\s+(.*)$/.exec(line))) { if (list !== "ul") { close(); out.push("<ul>"); list = "ul"; } out.push(`<li>${inline(m[1])}</li>`); continue; }
-      if ((m = /^\s*\d+[.)]\s+(.*)$/.exec(line))) { if (list !== "ol") { close(); out.push("<ol>"); list = "ol"; } out.push(`<li>${inline(m[1])}</li>`); continue; }
+      if ((m = /^\s*[-•]\s+(.*)$/.exec(line))) { open("ul"); said += m[1] + " "; out.push(`<li>${inline(m[1])}</li>`); continue; }
+      if ((m = /^\s*\d+[.)]\s+(.*)$/.exec(line))) { open("ol"); said += m[1] + " "; out.push(`<li>${inline(m[1])}</li>`); continue; }
       close();
-      if ((m = /^>\s?(.*)$/.exec(line))) out.push(`<blockquote>${inline(m[1]) || "<br>"}</blockquote>`);
+      if ((m = /^>\s?(.*)$/.exec(line))) out.push(`<blockquote${dir(line)}>${inline(m[1]) || "<br>"}</blockquote>`);
       else if (/^-{3,}$/.test(line)) out.push("<hr>");
       else out.push(`<div${dir(line)}>${inline(line) || "<br>"}</div>`);
     }
@@ -213,5 +213,5 @@
   const formalWords = s => [...String(s).replace(/«[^»]*»/g, "").replace(/[\u064b-\u065f\u0670]/g, "").matchAll(FORMAL)].map(m => m[2]), formalAr = s => formalWords(s).length > 0;
   // The language a note is in, by its words: Arabic with many English words in it ("slow down", "model") is still Arabic.
   const langOf = s => { const n = r => (String(s).match(r) || []).length, a = n(/[\u0600-\u06ff]+/g), e = n(/[a-z]+(?:['’-][a-z]+)*/gi); return a ? (a * 2 >= e ? "ar" : "en") : e ? "en" : "ar"; };
-  return { isMine, TOPICS, TAG_MAX, cleanTags, formalAr, formalWords, langOf, lifetime, mdToHtml, mdPlain, journey, streak, OT, NT, DAYS, WEEKS, NT_OPTS, OT_OPTS, NOTE_MAX, PHOTO_MAX, REFL_MAX, keepMore, OT_CH, NT_CH, dayCh, readCh, otDay, ntDay, passage, iso, fromIso, addDays, nextSunday, startOn, dateOf, position, cleanState, mergeState };
+  return { isMine, way, TOPICS, TAG_MAX, cleanTags, formalAr, formalWords, langOf, lifetime, mdToHtml, mdPlain, journey, streak, OT, NT, DAYS, WEEKS, NT_OPTS, OT_OPTS, NOTE_MAX, PHOTO_MAX, REFL_MAX, keepMore, OT_CH, NT_CH, dayCh, readCh, otDay, ntDay, passage, iso, fromIso, addDays, nextSunday, startOn, dateOf, position, cleanState, mergeState };
 });
