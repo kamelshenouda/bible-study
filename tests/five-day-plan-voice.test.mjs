@@ -273,6 +273,11 @@ test("a photo of a page: every line in order, the second look's corrections, wor
   const none = world(() => ({ lines: [], unsure: [] })); assert.equal((await none.run(none.h, "POST", "guest", { photo })).body.text, ""); assert.equal(none.asked.length, 1);
 });
 
+test("a photo is only looked at first: is there writing in it", async () => {
+  const look = "data:image/jpeg;base64,/9j/4AAQ", go = async out => { const w = world(() => out), r = await w.run(w.h, "POST", "guest", { look }); return { ...r, asked: w.asked }; };
+  const r = await go({ text: false }); assert.deepEqual([r.status, r.body, r.asked.length], [200, { text: false }, 1]); assert.match(r.asked[0].messages[0].content, /^You look at a photo/);
+  assert.equal((await go({ text: 1, choices: [{ finish_reason: "stop", message: { content: '{"text": true}' } }] })).body.text, true); assert.equal((await go({})).body.text, true); const w = world(() => ({})); assert.equal((await w.run(w.h, "POST", "guest", { look: "https://example.com/a.jpg" })).status, 400); assert.equal(w.asked.length, 0);
+});
 test("a photo is read as plain text, and one bad answer is never the end", async () => {
   const photo = "data:image/jpeg;base64,/9j/4AAQ", go = async (...answers) => { const w = world(b => b.messages[0].content.startsWith("You read a page") ? [] : b.messages[0].content.startsWith("You compare") ? { text: 1, choices: [said('[{"unsure": "هادي", "maybe": "هدي"}, {"unsure": "gone", "maybe": "x"}]')] } : { text: 1, choices: [answers.shift()] });
     const r = await w.run(w.h, "POST", "guest", { photo }); return { ...r, asked: w.asked }; };

@@ -257,10 +257,13 @@ test("personal journal: cleaned, merged entry by entry, and safe from pages that
   assert.equal(S({}).mine, undefined); assert.equal(F.isMine(A), true); assert.equal(F.isMine(259.5), false);
   const s = S({ [A]: { d: "2026-12-29", note: "hi", t: 5, sn: "x", other: 1 }, 12: { note: "a day's" }, [B]: "x" }); assert.deepEqual(s.mine, { [A]: { d: "2026-12-29", note: "hi", t: 5 } });
   const m = F.mergeState(S({ [A]: { d: "2026-12-29", note: "old", t: 5 }, [B]: { d: "2026-12-29", note: "kept", t: 1 } }), S({ [A]: { d: "2026-12-29", note: "", t: 6 } })); assert.deepEqual([m.mine[A].note, m.mine[B].note], ["", "kept"]);
-  for (const v of [2, 3]) assert.equal(F.keepMore(s, { v }, S()).mine[A].note, "hi"); assert.equal(F.keepMore(s, { v: 5 }, S()).mine, undefined);
+  for (const v of [2, 3]) assert.equal(F.keepMore(s, { v }, S()).mine[A].note, "hi"); assert.equal(F.keepMore(s, { v: 6 }, S()).mine, undefined);
   // A page from before photos sends its entries without them: they stay, unless it removed the entry.
   const P = "ab".repeat(12), old = S({ [A]: { note: "hi", t: 5, ph: [P, P, "bad"] }, [B]: { note: "", t: 5, ph: [P] } }); assert.deepEqual([old.mine[A].ph, old.mine[B].ph], [[P], [P]]);
   assert.deepEqual(F.keepMore(old, { v: 4 }, S({ [A]: { note: "hi!", t: 6 } })).mine[A].ph, [P]); assert.equal(F.keepMore(old, { v: 4 }, S({ [A]: { note: "", t: 6 } })).mine[A].ph, undefined);
+  // Which photos are only kept, not read: cleaned, and put back when an older page leaves it out.
+  assert.equal(F.cleanState(S({ [A]: { note: "", t: 5, ph: [P], ax: [P, "f".repeat(24), 3] } })).mine[A].ax.join(), P); const kept = S({ [A]: { note: "hi", t: 5, ph: [P], ax: [P] } });
+  assert.deepEqual(F.keepMore(kept, { v: 5 }, S({ [A]: { note: "hi!", t: 6, ph: [P] } })).mine[A].ax, [P]); assert.equal(F.keepMore(kept, { v: 5 }, S({ [A]: { note: "hi!", t: 6 } })).mine[A].ax, undefined); assert.deepEqual(F.keepMore(kept, { v: 4 }, S({ [A]: { note: "hi!", t: 6 } })).mine[A].ax, [P]); assert.equal(F.keepMore(kept, { v: 6 }, S({ [A]: { note: "hi!", t: 6, ph: [P] } })).mine[A].ax, undefined);
   assert.equal(F.keepMore(old, { v: 5 }, S({ [A]: { note: "hi!", t: 6 } })).mine[A].ph, undefined);
 });
 

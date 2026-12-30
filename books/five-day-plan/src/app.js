@@ -229,7 +229,7 @@
   });
   function push(wipe) {
     if (!token) return;
-    const body = wipe ? null : { ...state, v: 5 }; // v: this page knows days with several reflections (2), single chapters (3), the personal journal (4) and its photos (5)
+    const body = wipe ? null : { ...state, v: 6 }; // v: this page knows days with several reflections (2), single chapters (3), the personal journal (4) its photos (5) and which of them are only kept (6)
     queue = queue.then(() => body ? api("PUT", body) : api("DELETE"))
       .then(() => { syncMsg = "syncIn"; }, () => { if (syncMsg !== "syncAgain") syncMsg = "syncErr"; })
       .then(renderSync);

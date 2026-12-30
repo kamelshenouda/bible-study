@@ -16,7 +16,7 @@
   const BOOKIC = ICO("M12 6.5C10 5 7 4.5 3.5 4.7v13.6c3.5-.2 6.5.3 8.5 1.8 2-1.5 5-2 8.5-1.8V4.7C17 4.5 14 5 12 6.5zM12 6.5V20");
   function cardMenu(k) {
     const x = vtOf(k), tr = trNow(k), busy = vBusy(k), item = (a, ic, s) => `<button type="button" ${a}="${k}">${ic}<span>${esc(s)}</span></button>`;
-    return (copyParts(k).length ? item("data-copy", COPY, x.copy) : "") + (!busy && vCanMake(k) && !(vJobs.get(k) || {}).err ? item("data-mk", PAGEIC, makeWord(k)) : "") + (tr.word ? item("data-tr", GLOBE, tr.word) : "")
+    return (copyParts(k).length ? item("data-copy", COPY, x.copy) : "") + (!busy && vCanMake(k) && !(vJobs.get(k) || {}).err ? item("data-mk", PAGEIC, makeWord(k)) : "") + (!busy && phLeft(k).length ? item("data-phr", PAGEIC, mt().phText) : "") + (tr.word ? item("data-tr", GLOBE, tr.word) : "")
       + (busy ? "" : item("data-edit", PENCIL, x.edWords) + item("data-kind", SWAP, isMine(k) ? mt().toBible : mt().toMine) + (GOOGLE_CLIENT_ID ? item("data-rm", BIN, rmArm === k ? x.rm2 : x.rm) : ""));
   }
   function cardOne(k) {
@@ -121,7 +121,7 @@
     if ($("reader").open) $("reader").close(); if (old) { vnDrop(old); vApi("DELETE", { id: old }).catch(() => {}); }
     pendSet(k); vJobs.delete(k); delete drafts[k]; edit.delete(dayOf(k)); trPick.delete(k);
     if (!M || (state.mine || {})[k]) recSet(k, { note: "", sn: "", ...(M ? { ph: [] } : {}) }); if (!M && pics.length) setPhotos(i, []);
-    if (note.trim() || !M) recSet(to, { note, ...(M ? {} : { d: F.iso(dateOf(i)), ph: pics }) }); if (M && pics.length) setPhotos(day, [...phOf(day), ...pics]);
+    if (note.trim() || !M) recSet(to, { note, ...(M ? {} : { d: F.iso(dateOf(i)), ph: pics, ax: pics }) }); if (M && pics.length) setPhotos(day, [...phOf(day), ...pics]);
     if (pics.length) phApi("POST", null, { move: pics, mine: !M }).catch(() => {}); state = F.cleanState(state); save();
     if (box) return openEdit(to); if (made && token) vMake(to, true); render(); toast(M ? mt().kDone(day + 1) : mt().kDoneMine);
   }

@@ -190,6 +190,6 @@ export function apply(it, md) {
     if (c && c.mine) n.study.connect = o && o.at ? { ...o, text: c.text } : null;
     if (ch && !n.study) n.stopped = true; // I took the Study Notes out, or there were none: the page must not write new ones over my changes
   }
-  if (ch) { if (n.kind !== "mine" && !arr(n.saw).length && !arr(n.me).length && !n.study || n.kind === "mine" && !arr(n.parts).length) out.n = null; else { n.tr = null; n.eg = true; if (n.study) Object.assign(n.study, { eg: true, lv: 1 }); out.n = n; } /* eg, lv: my words are final, so the page must not rework them */ out.nChanged = true; }
+  if (ch) { if (n.kind !== "mine" && !arr(n.saw).length && !arr(n.me).length && !n.study || n.kind === "mine" && !arr(n.parts).length) out.n = null; else { n.tr = null; n.eg = true; if (n.study) Object.assign(n.study, { eg: true, lv: 1 }); if (n.kind === "mine" && out.noteChanged) n.src = F.wordsId(F.mdPlain(out.note).trim()); /* I changed both myself, so they belong together */ out.n = n; } /* eg, lv: my words are final, so the page must not rework them */ out.nChanged = true; }
   return out;
 }
