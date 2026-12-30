@@ -20,8 +20,9 @@ def pages():
     yield "hub", "/"
     for d in sorted((ROOT / "books").iterdir()):
         cfg = d / "book.json"
-        if cfg.exists():  # every built study, live or still in planning
-            yield d.name, f"/{d.name}/"
+        if cfg.exists():  # every built study, live or still in planning; a map opens on the maps page
+            home = json.loads(cfg.read_text()).get("in")
+            yield d.name, f"/{home}/?map={d.name}" if home else f"/{d.name}/"
 
 async def main():
     if not (DIST / "index.html").exists(): sys.exit("Build first: node tools/build.mjs")

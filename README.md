@@ -10,8 +10,7 @@ Live at **https://bible.kamelnabil.com**
 | Adam to Jesus: one family line with key people, for youth | Live at [/adam-to-jesus](https://bible.kamelnabil.com/adam-to-jesus/) | `books/adam-to-jesus` |
 | The Miracles of Jesus: a record of all 35, with their Gospels | Live at [/miracles](https://bible.kamelnabil.com/miracles/) | `books/miracles` |
 | The Nations of Genesis 10: Genesis 4, 5 and 10 as a family tree, with the Tower of Babel | Live at [/nations](https://bible.kamelnabil.com/nations/) | `books/nations` |
-| Paul's Journeys: Acts and the letters on an animated map | Planning | see `ROADMAP.md` |
-| Jesus in the Four Gospels: animated map | Planning | see `ROADMAP.md` |
+| Bible Maps: Jesus' and Paul's journeys on one animated map | Live at [/maps](https://bible.kamelnabil.com/maps/) | `books/maps`, `books/jesus`, `books/paul` |
 
 - Story points restate the Scripture text; history and interpretation sit in labelled boxes.
 - Arabic verse tooltips use the Smith & Van Dyke text (public domain). NLT references link to Bible.com.

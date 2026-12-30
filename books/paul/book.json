@@ -1,6 +1,7 @@
 {
  "slug": "paul",
  "status": "live",
+ "in": "maps",
  "order": 2,
  "title": "Paul’s Journeys",
  "titleAr": "رحلات بولس",
@@ -9,11 +10,12 @@
  "span": "c. AD 34–67",
  "kind": "Animated map",
  "kindAr": "خريطة متحركة",
+ "map": {
+  "group": "nt",
+  "sub": "Acts and the letters",
+  "subAr": "الأعمال والرسايل"
+ },
  "page": {
-  "shell": "src/page.html",
-  "css": [
-   "../../shared/map/style.css"
-  ],
   "globals": {
    "PLACES": "data/places.json",
    "COUNTRIES": "data/countries.json",
@@ -25,18 +27,17 @@
   },
   "scripts": [
    "src/config.js",
+   "src/strings.en.js",
    "src/strings.ar.js"
   ],
   "assign": {
    "AR.parts": "data/ar-parts.json"
   },
-  "app": "../../shared/map/app.js",
-  "inline": {
-   "/*@strings*/": "src/strings.en.js"
-  },
   "assets": {
    "relief-dark.webp": "assets/relief-dark.webp",
-   "relief-light.webp": "assets/relief-light.webp"
+   "relief-light.webp": "assets/relief-light.webp",
+   "thumb-dark.webp": "assets/thumb-dark.webp",
+   "thumb-light.webp": "assets/thumb-light.webp"
   }
  },
  "commentary": [

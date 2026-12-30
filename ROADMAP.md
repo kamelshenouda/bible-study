@@ -4,7 +4,11 @@
 
 - **The Life of Daniel** (`books/daniel`): storyline timeline from Hezekiah to Daniel 12, with the map of reigns, River and Descent timelines, story mode and reading journey, Daniel's estimated age, Van Dyke verse tooltips, and Warren Wiersbe's teaching (collapsed sections, his readings of the visions, his closing review).
 
-## Live: Paul's journeys (`books/paul`), https://bible.kamelnabil.com/paul/
+## Live: Bible Maps (`books/maps`), https://bible.kamelnabil.com/maps/
+
+- Jesus' and Paul's journeys on one page with a selector at the top. Next: Abram, Genesis 11:27 to 25:11. See `books/maps/NOTES.md`.
+
+## Live: Paul's journeys (`books/paul`), on Bible Maps
 
 - All seven parts are written in English and Arabic (Damascus road to Rome, plus the later travels, labelled reconstructed), with the letters pinned where he wrote them and Wiersbe for every part. Went live on 9 Dec 2026. See `books/paul/NOTES.md`.
 

@@ -68,7 +68,7 @@ try{lang=localStorage.getItem("hub-lang")||"en";theme=localStorage.getItem("hub-
 const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");
 function card(b,live,i){const a=lang==="ar";const tag=live?"a":"div";
   return `<${tag} class="card rise ${live?"":"soon"}" style="animation-delay:${120+i*90}ms" ${live?`href="/${b.slug}/"`:""}>
-   <div class="meta"><span class="pill ${live?"live":""}">${esc(a?b.kindAr:b.kind)}</span>${b.span?`<span class="pill" dir="ltr">${esc(b.span)}</span>`:""}</div>
+   <div class="meta"><span class="pill ${live?"live":""}">${esc(a?b.kindAr:b.kind)}</span>${b.span?`<span class="pill" ${a&&b.spanAr?"":'dir="ltr"'}>${esc(a&&b.spanAr||b.span)}</span>`:""}</div>
    <h2>${esc(a?b.titleAr:b.title)}</h2><p>${esc(a?b.summaryAr:b.summary)}</p>
    <span class="go">${live?T[lang].open:T[lang].next}</span></${tag}>`;}
 function render(){const t=T[lang],a=lang==="ar";

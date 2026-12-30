@@ -1,0 +1,24 @@
+{
+ "slug": "maps",
+ "status": "live",
+ "order": 2,
+ "title": "Bible Maps",
+ "titleAr": "خرايط الكتاب المقدس",
+ "summary": "Journeys of the Bible on one animated map: choose Jesus through the four Gospels, or Paul through Acts and his letters, and follow them stop by stop.",
+ "summaryAr": "رحلات الكتاب المقدس على خريطة متحركة واحدة: اختار يسوع في الأناجيل الأربعة، أو بولس في سفر الأعمال ورسايله، وامشي معاهم محطة بمحطة.",
+ "span": "Jesus · Paul",
+ "spanAr": "يسوع · بولس",
+ "kind": "Animated maps",
+ "kindAr": "خرايط متحركة",
+ "maps": [
+  "jesus",
+  "paul"
+ ],
+ "page": {
+  "shell": "src/page.html",
+  "css": [
+   "../../shared/map/style.css"
+  ],
+  "app": "../../shared/map/app.js"
+ }
+}
