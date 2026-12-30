@@ -1,0 +1,43 @@
+{
+ "slug": "abram",
+ "status": "live",
+ "in": "maps",
+ "order": 1,
+ "title": "Abram’s Journeys",
+ "titleAr": "رحلات أبرام",
+ "map": {
+  "group": "ot",
+  "sub": "Genesis 11 to 25",
+  "subAr": "تكوين 11 لـ 25"
+ },
+ "page": {
+  "globals": {
+   "PLACES": "data/places.json",
+   "COUNTRIES": "data/countries.json",
+   "PARTS": "data/parts.json",
+   "BASE": "data/basemap.json",
+   "VD": "data/avd-verses.json",
+   "WB": "data/wiersbe.json"
+  },
+  "scripts": [
+   "src/config.js",
+   "src/strings.en.js",
+   "src/strings.ar.js"
+  ],
+  "assign": {
+   "AR.parts": "data/ar-parts.json"
+  },
+  "assets": {
+   "wide-dark.webp": "assets/wide-dark.webp",
+   "wide-light.webp": "assets/wide-light.webp",
+   "relief-dark.webp": "assets/relief-dark.webp",
+   "relief-light.webp": "assets/relief-light.webp",
+   "canaan-dark.webp": "assets/canaan-dark.webp",
+   "canaan-light.webp": "assets/canaan-light.webp",
+   "hills-dark.webp": "assets/hills-dark.webp",
+   "hills-light.webp": "assets/hills-light.webp",
+   "thumb-dark.webp": "assets/thumb-dark.webp",
+   "thumb-light.webp": "assets/thumb-light.webp"
+  }
+ }
+}

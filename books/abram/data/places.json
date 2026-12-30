@@ -1,0 +1,181 @@
+{
+ "ur": {
+  "en": "Ur of the Chaldeans",
+  "ar": "أور الكلدانيين",
+  "mod": "near Nasiriyah, Iraq",
+  "modAr": "جنب الناصرية، العراق",
+  "lon": 46.103,
+  "lat": 30.963,
+  "pos": "l"
+ },
+ "har": {
+  "en": "Haran",
+  "ar": "حاران",
+  "mod": "Harran, Türkiye",
+  "modAr": "حران، تركيا",
+  "lon": 39.031,
+  "lat": 36.865,
+  "pos": "r"
+ },
+ "she": {
+  "en": "Shechem",
+  "ar": "شكيم",
+  "mod": "Nablus, West Bank",
+  "modAr": "نابلس، الضفة الغربية",
+  "lon": 35.2818,
+  "lat": 32.2137,
+  "pos": "r"
+ },
+ "bet": {
+  "en": "Between Bethel and Ai",
+  "ar": "بين بيت إيل وعاي",
+  "mod": "near Beitin, West Bank",
+  "modAr": "جنب بيتين، الضفة الغربية",
+  "lon": 35.25,
+  "lat": 31.925,
+  "pos": "r",
+  "near": 12
+ },
+ "neg": {
+  "en": "The Negev",
+  "ar": "الجنوب (النقب)",
+  "mod": "Negev, southern Israel",
+  "modAr": "النقب، جنوب إسرائيل",
+  "lon": 34.75,
+  "lat": 31.0,
+  "pos": "r",
+  "region": true
+ },
+ "egy": {
+  "en": "Egypt",
+  "ar": "مصر",
+  "mod": "the text names no town",
+  "modAr": "النص ما بيذكرش مدينة",
+  "lon": 31.8,
+  "lat": 30.6,
+  "pos": "b",
+  "region": true
+ },
+ "mam": {
+  "en": "Mamre, at Hebron",
+  "ar": "ممرا، في حبرون",
+  "mod": "north of Hebron, West Bank (tradition)",
+  "modAr": "شمال الخليل، الضفة الغربية (تقليد)",
+  "lon": 35.105,
+  "lat": 31.5565,
+  "pos": "l"
+ },
+ "dan": {
+  "en": "Dan",
+  "ar": "دان",
+  "mod": "Tel Dan, Israel",
+  "modAr": "تل دان، إسرائيل",
+  "lon": 35.652,
+  "lat": 33.249,
+  "pos": "l"
+ },
+ "hob": {
+  "en": "Hobah",
+  "ar": "حوبة",
+  "mod": "north of Damascus, Syria; exact place not known",
+  "modAr": "شمال دمشق، سوريا؛ المكان بالظبط مش معروف",
+  "lon": 36.45,
+  "lat": 33.85,
+  "pos": "r",
+  "region": true
+ },
+ "sal": {
+  "en": "Salem",
+  "ar": "شاليم",
+  "mod": "Jerusalem",
+  "modAr": "القدس",
+  "lon": 35.2345,
+  "lat": 31.7767,
+  "pos": "r"
+ },
+ "ovl": {
+  "en": "Overlooking the plain",
+  "ar": "المكان المطل على الدايرة",
+  "mod": "hills east of Hebron (tradition)",
+  "modAr": "الجبال شرق الخليل (تقليد)",
+  "lon": 35.164,
+  "lat": 31.516,
+  "pos": "r"
+ },
+ "kad": {
+  "en": "Between Kadesh and Shur",
+  "ar": "بين قادش وشور",
+  "mod": "northern Sinai, Egypt",
+  "modAr": "شمال سينا، مصر",
+  "lon": 33.95,
+  "lat": 30.65,
+  "pos": "b",
+  "region": true
+ },
+ "ger": {
+  "en": "Gerar",
+  "ar": "جرار",
+  "mod": "probably Tel Haror, Israel",
+  "modAr": "غالبًا تل هرور، إسرائيل",
+  "lon": 34.607,
+  "lat": 31.381,
+  "pos": "l"
+ },
+ "bee": {
+  "en": "Beersheba",
+  "ar": "بئر سبع",
+  "mod": "Beersheba, Israel",
+  "modAr": "بئر السبع، إسرائيل",
+  "lon": 34.8408,
+  "lat": 31.2446,
+  "pos": "b"
+ },
+ "mor": {
+  "en": "Mount Moriah",
+  "ar": "جبل المريا",
+  "mod": "Jerusalem (2 Chronicles 3:1)",
+  "modAr": "القدس (2 أخبار ⁦3:1⁩)",
+  "lon": 35.2354,
+  "lat": 31.778,
+  "pos": "r"
+ },
+ "heb": {
+  "en": "Hebron",
+  "ar": "حبرون",
+  "mod": "Hebron, West Bank",
+  "modAr": "الخليل، الضفة الغربية",
+  "lon": 35.0998,
+  "lat": 31.5326,
+  "pos": "l"
+ },
+ "mac": {
+  "en": "Machpelah",
+  "ar": "المكفيلة",
+  "mod": "Hebron, West Bank (tradition)",
+  "modAr": "الخليل، الضفة الغربية (تقليد)",
+  "lon": 35.1107,
+  "lat": 31.5247,
+  "pos": "r"
+ },
+ "sod": {
+  "en": "Sodom",
+  "ar": "سدوم",
+  "mod": "place debated",
+  "modAr": "مكانها عليه خلاف",
+  "lon": 35.5,
+  "lat": 31.02,
+  "pos": "r",
+  "ctx": true,
+  "near": 9
+ },
+ "dam": {
+  "en": "Damascus",
+  "ar": "دمشق",
+  "mod": "Damascus, Syria",
+  "modAr": "دمشق، سوريا",
+  "lon": 36.292,
+  "lat": 33.511,
+  "pos": "r",
+  "ctx": true
+ }
+}

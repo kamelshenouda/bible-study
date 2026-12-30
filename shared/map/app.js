@@ -1,15 +1,25 @@
-/* Map study engine, shared by Paul's Journeys and Jesus' Journeys.
-   Data globals: CFG (src/config.js), PLACES, COUNTRIES, PARTS, BASE, VD, WB, AR (with AR.parts); optional LETTERS (Paul).
+/* The Bible Maps engine: one page (/maps/) for every map study, with a selector at the top.
+   Each map's data.js (built by tools/build.mjs from books/<slug>/) puts its data in MAPS[slug]; useMap() reads it into the variables below.
+   MAPLIST: what the selector shows (slug, title, titleAr, sub, subAr, group "ot"/"nt", v).
    CFG: key (storage prefix), minW [desktop, mobile] (smallest camera width in degrees), minZoom (smallest view width),
    gospels (Jesus: the four Gospel book codes, which turns on the harmony / one-Gospel switch and the badges),
-   hours (show short trips in hours). */
+   nearW (pins and country names with near:true show only when the view is narrower than this many degrees; near can also be its own number),
+   hours (show short trips in hours), pace [fast, slow] (km a day on foot; 30 to 20 if not set). LETTERS is Paul's only. */
+let CFG,PLACES,COUNTRIES,PARTS,LETTERS,BASE,VD,WB,EN,AR;
 const $=s=>document.querySelector(s);
 const ENV=`<svg class="env" viewBox="0 0 14 10" aria-hidden="true"><rect x=".7" y=".7" width="12.6" height="8.6" rx="1.4"/><path d="M1.2 1.6 7 5.8l5.8-4.2"/></svg>`;
 const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");
-/*@strings*/
-const store={get:k=>{try{return localStorage.getItem(CFG.key+"-"+k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(CFG.key+"-"+k,v)}catch(e){}}};
+/* the page's own words, the same for every map */
+const PAGE={en:{brand:"Bible Maps",choose:"Choose a map",ot:"Old Testament",nt:"New Testament",home:"← All studies",failed:"The map could not load. Check the connection, then try again.",retry:"Try again",look:"Switch between terrain and clean"},
+ ar:{brand:"خرايط الكتاب المقدس",choose:"اختار خريطة",ot:"العهد القديم",nt:"العهد الجديد",home:"→ كل الدراسات",failed:"الخريطة ما فتحتش. اتأكد من النت وجرّب تاني.",retry:"جرّب تاني",look:"بدّل بين التضاريس والبسيطة"}};
+const ls={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
+/* language, theme and terrain are shared by all the maps; the part and the Gospel being followed are kept for each map */
+const SHARED=["lang","theme","map"];
+const store={get:k=>SHARED.includes(k)?ls.get("maps-"+k)||MAPLIST.map(m=>ls.get(m.slug+"-"+k)).find(Boolean)||null:ls.get(CFG.key+"-"+k),
+  set:(k,v)=>ls.set((SHARED.includes(k)?"maps":CFG.key)+"-"+k,v)};
 let lang=store.get("lang")||"en",theme=store.get("theme")||"dark",look=store.get("map")||"terrain";
-let U=EN;
+let U,slug=null;
+const AT=location.protocol==="file:"?"":"/maps/"; /* also right when the address has no slash at the end */
 const isAr=()=>lang==="ar";
 const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const desk=()=>innerWidth>900;
@@ -42,8 +52,7 @@ function partL(p){
     stops:p.stops&&p.stops.map(s=>({...s,scenes:s.scenes&&s.scenes.map((sc,i)=>({r:sc.r,t:a.stops[s.id][i][0],b:a.stops[s.id][i][1]}))}))};
 }
 /* ---------- Gospels: harmony order, or one Gospel at a time in its own order ---------- */
-const GOS=CFG.gospels||null;
-let view=GOS&&GOS.includes(store.get("view"))?store.get("view"):"all";
+let GOS=null,view="all";
 const refsOf=sc=>[sc.r,...(sc.also||[])];
 const tellsIn=(s,g)=>(s.scenes||[]).some(sc=>refsOf(sc).some(r=>r.startsWith(g+" ")));
 const posIn=(s,g)=>{for(const sc of s.scenes||[])for(const r of refsOf(sc))if(r.startsWith(g+" ")){const m=r.match(/ (\d+)(?::(\d+))?/);return +m[1]*1000+(+m[2]||0);}return 1e9;};
@@ -60,19 +69,22 @@ const pname=id=>isAr()?PLACES[id].ar:PLACES[id].en;
 const pmod=id=>isAr()?PLACES[id].modAr:PLACES[id].mod;
 
 /* ---------- state ---------- */
-let base=PARTS.find(p=>p.id===store.get("part")&&!p.soon)||PARTS[0],part=viewPart(base),P=sceneView(partL(part)),cur=0,playing=false,timer=null,started=false;
+let base,part,P,cur=0,playing=false,timer=null,started=false;
 let vb={x:28,y:-42,w:10,h:6},anim=null;
 
 /* ---------- map ---------- */
 const svg=$("#map"),pinsEl=$("#pins"),box=$("#mapbox");
 /* relief: one image (Paul) or layers from coarse to fine (Jesus: the region, the hill country, Jerusalem) */
-const LAYERS=BASE.layers||[{name:"relief",...BASE.relief}],R=LAYERS[0];
+let LAYERS,R,W0,routesEl,land,lakesEl,riversEl;
+function drawBase(){
+LAYERS=BASE.layers||[{name:"relief",...BASE.relief}];R=LAYERS[0];W0=R.x1-R.x0;
 svg.innerHTML=`<defs><linearGradient id="rg" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#7AF5E6"/><stop offset=".5" stop-color="#2EA8F5"/><stop offset="1" stop-color="#3D6CF2"/></linearGradient></defs>
 <g id="relief">${LAYERS.map(L=>`<image data-n="${L.name}" x="${L.x0}" y="${L.y0}" width="${L.x1-L.x0}" height="${L.y1-L.y0}" preserveAspectRatio="none"/>`).join("")}</g>
 <path id="land" d="${BASE.countries.map(c=>c.d).join("")}"/>
 ${BASE.lakes?`<path id="lakes" d="${BASE.lakes}"/>`:""}${BASE.rivers?`<path id="rivers" d="${BASE.rivers}"/>`:""}
 <g id="routes"></g>`;
-const routesEl=$("#routes"),land=$("#land"),lakesEl=$("#lakes"),riversEl=$("#rivers");
+routesEl=$("#routes");land=$("#land");lakesEl=$("#lakes");riversEl=$("#rivers");
+}
 let LEGS=[];
 function legPath(a,b,flip){
   const [x1,y1]=XY(a),[x2,y2]=XY(b),dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy)||1;
@@ -117,7 +129,7 @@ function strokes(){
 let PINS=[];
 function buildPins(){
   pinsEl.innerHTML="";PINS=[];
-  for(const c of COUNTRIES){const d=document.createElement("div");d.className="cty"+(c.sea?" sea":"");d.textContent=isAr()?c.ar:c.en;pinsEl.appendChild(d);PINS.push({el:d,xy:[c.lon,my(c.lat)]});}
+  for(const c of COUNTRIES){const d=document.createElement("div");d.className="cty"+(c.sea?" sea":"")+(c.near?" near":"");d.textContent=isAr()?c.ar:c.en;pinsEl.appendChild(d);PINS.push({el:d,xy:[c.lon,my(c.lat)],near:c.near});}
   const ids=part.stops?[...new Set(part.stops.map(s=>s.p))]:[];
   const ctx=Object.keys(PLACES).filter(k=>PLACES[k].ctx&&!ids.includes(k));
   for(const id of [...ctx,...ids]){
@@ -132,8 +144,7 @@ function buildPins(){
 function place(){
   const W=box.clientWidth,H=box.clientHeight;
   svg.setAttribute("viewBox",`${vb.x} ${vb.y} ${vb.w} ${vb.h}`);
-  const close=vb.w<(CFG.nearW||0);
-  for(const p of PINS){if(p.near)p.el.classList.toggle("show",close);const x=(p.xy[0]-vb.x)/vb.w*W,y=(p.xy[1]-vb.y)/vb.h*H;p.el.style.transform=(p.el.classList.contains("cty")?`translate(${x}px,${y}px) translate(-50%,-50%)`:`translate(${x}px,${y}px)`);}
+  for(const p of PINS){if(p.near)p.el.classList.toggle("show",vb.w<(p.near===true?CFG.nearW||0:p.near));const x=(p.xy[0]-vb.x)/vb.w*W,y=(p.xy[1]-vb.y)/vb.h*H;p.el.style.transform=(p.el.classList.contains("cty")?`translate(${x}px,${y}px) translate(-50%,-50%)`:`translate(${x}px,${y}px)`);}
   strokes();
 }
 function pinState(){
@@ -188,7 +199,7 @@ function trip(a,b,by){
   if(CFG.hours&&km<=CFG.hours){ /* short trips in hours: 4-5 km an hour on foot, 4-8 by boat on the lake */
     const [f,sl]=by==="sea"?[8,4]:[5,4],lo=Math.max(1,Math.round(km/f)),hi=Math.max(lo,Math.ceil(km/sl));
     return {km:Math.max(1,Math.round(km)),hrs:lo===hi?`${lo}`:`${lo}–${hi}`,oneH:hi===1};}
-  const [fast,slow]=by==="sea"?[150,80]:[30,20];
+  const [fast,slow]=by==="sea"?[150,80]:CFG.pace||[30,20];
   const lo=Math.max(1,Math.round(km/fast)),hi=Math.max(lo,Math.ceil(km/slow));
   return {km:r10,days:lo===hi?`${lo}`:`${lo}–${hi}`,one:hi===1};
 }
@@ -210,7 +221,7 @@ function card(){
   if(part.recon)h+=`<p class="fade recon">${esc(U.recon)}</p>`;
   for(const sc of s.scenes||[])h+=`<div class="fade"><h3>${esc(sc.t)}</h3>${sceneRef(sc.r)}<ul>${sc.b.map(b=>`<li>${esc(b)}</li>`).join("")}</ul></div>`;
   if(s.letters)h+=`<div class="fade">${lettersHTML(s.letters)}</div>`;
-  if(s.diff||s.out)h+=`<div class="fade">${diffHTML(s)}</div>`;
+  if(s.diff||s.out||s.note)h+=`<div class="fade">${diffHTML(s)}</div>`;
   h+=`<div class="fade"><button class="pill det" id="det">${U.details}</button></div>`;
   $("#card").innerHTML=h;$("#card").scrollTop=0;
   $("#det").onclick=()=>toStory(artFor(cur));
@@ -220,11 +231,13 @@ function lettersHTML(ls){
   return `<div class="letters"><div class="label">${ls.length>1?U.lettersHere:U.letterHere}</div>${ls.map(b=>{const L=LETTERS[b],a=isAr();
     return `<div class="letter"><h4>${ENV}${esc(U.books[b])} <small>${esc(a?L.dateAr:L.date)}</small></h4>${sceneRef(L.r)}<p>${esc(a?L.whyAr:L.why)}</p>${L.other?`<p class="other"><span class="tag">${U.otherView}</span>${esc(a?L.otherAr:L.other)}</p>`:""}</div>`;}).join("")}<p class="wbnote">${esc(U.letterNote)}</p></div>`;
 }
-/* when: the text's own time words (with the verse), and an approximate year from outside the text */
+/* when: his age (Abram: from the text, or worked out from the ages it gives), the text's own time words (with the verse), and an approximate year from outside the text */
 function whenHTML(s){
   const w=s.when;if(!w)return "";
-  let h=`<div class="when"><span class="yr">${U.yr(w.y)}</span><span class="est" tabindex="0" title="${esc(U.yrNote)}">${U.est}</span>`;
-  if(w.t){const r=ref(w.r);h+=`<span class="tt"><span class="tag">${U.inText}</span>${esc(isAr()?w.tAr:w.t)} <span class="wr">${r.label} · <a href="${r.nlt}" target="_blank" rel="noopener" data-nlt="${w.r}">NLT</a> · <a href="${r.avd}" target="_blank" rel="noopener" data-avd="${w.r}">AVD</a></span></span>`;}
+  const links=c=>{const r=ref(c);return `<span class="wr">${r.label} · <a href="${r.nlt}" target="_blank" rel="noopener" data-nlt="${c}">NLT</a> · <a href="${r.avd}" target="_blank" rel="noopener" data-avd="${c}">AVD</a></span>`;};
+  let h=`<div class="when">`+(w.age?`<span class="yr">${U.age(w.age)}</span>${w.calc?`<span class="est" tabindex="0" title="${esc(U.ageNote)}">${U.worked}</span>`:links(w.ar)}`
+    :`<span class="yr">${U.yr(w.y)}</span><span class="est" tabindex="0" title="${esc(U.yrNote)}">${U.est}</span>`);
+  if(w.t)h+=`<span class="tt"><span class="tag">${U.inText}</span>${esc(isAr()?w.tAr:w.t)} ${links(w.r)}</span>`;
   return h+`</div>`;
 }
 function toStory(i){
@@ -240,7 +253,7 @@ function ctrl(){
   <button class="pill solid" id="play">${playing?U.pause:(cur>=n-1?U.restart:(started&&cur>0?U.resume:U.play))}</button>
   <button class="pill ic" id="next" aria-label="${U.next}" ${cur>=n-1?"disabled":""}>${isAr()?"←":"→"}</button>
   <div class="dots">${P.stops.map((s,i)=>`<button class="${i<=cur?"on":""} ${i===cur?"now":""} ${s.via?"via":""}" data-i="${i}" aria-label="${esc(pname(s.p))}"></button>`).join("")}</div>
-  <div class="key"><span><i></i>${U.byLand}</span><span><i class="d"></i>${U.bySea}</span>${part.stops.some(s=>s.by==="unk")?`<span><i class="u"></i>${U.byUnk}</span>`:""}</div>`;
+  <div class="key"><span><i></i>${U.byLand}</span>${PARTS.some(p=>(p.stops||[]).some(s=>s.by==="sea"))?`<span><i class="d"></i>${U.bySea}</span>`:""}${part.stops.some(s=>s.by==="unk")?`<span><i class="u"></i>${U.byUnk}</span>`:""}</div>`;
   $("#prev").onclick=()=>{stop();go(cur-1,true)};
   $("#next").onclick=()=>{stop();go(cur+1,true)};
   $("#play").onclick=()=>playing?stop():play();
@@ -286,7 +299,7 @@ function setView(g){if(g===view)return;stop();view=g;store.set("view",g);cur=0;r
 /* the four Gospel buttons, and which Gospels tell a stop (badges; a filled badge switches to that Gospel) */
 function gviewUI(){
   const el=$("#gview");if(!el)return;
-  if(!GOS){el.remove();return;}
+  el.style.display=GOS?"":"none";if(!GOS){el.innerHTML="";return;}
   el.innerHTML=`<span class="label">${U.follow}</span><div class="seg" role="group">${["all",...GOS].map(g=>`<button data-g="${g}" aria-pressed="${view===g}">${g==="all"?U.harmony:U.gName[g]}</button>`).join("")}</div>`;
   el.onclick=e=>{const b=e.target.closest("[data-g]");if(b)setView(b.dataset.g);};
 }
@@ -298,7 +311,8 @@ function badges(s){
 document.addEventListener("click",e=>{const b=e.target.closest(".gb.on[data-g]");if(b){setView(b.dataset.g===view?"all":b.dataset.g);}});
 /* where the Gospels differ: both accounts, with their references */
 function diffHTML(s){
-  const out=s.out?`<div class="diff out"><div class="label">${U.outside}</div><p>${esc(isAr()?s.out.tAr:s.out.t)}</p></div>`:"";
+  const box=(o,l)=>o?`<div class="diff out"><div class="label">${l}</div><p>${esc(isAr()?o.tAr:o.t)}</p></div>`:"";
+  const out=box(s.note,U.placeNote)+box(s.out,U.outside);
   if(!s.diff)return out;
   return out+s.diff.map(d=>`<div class="diff"><div class="label">${U.differ}</div><p>${esc(isAr()?d.tAr:d.t)}</p><p class="sref">${d.refs.map(c=>{const r=ref(c);return `<span class="nw">${r.label} · <a href="${r.nlt}" target="_blank" rel="noopener" data-nlt="${c}">NLT</a> · <a href="${r.avd}" target="_blank" rel="noopener" data-avd="${c}">AVD</a></span>`;}).join(" &nbsp;|&nbsp; ")}</p></div>`).join("");
 }
@@ -381,20 +395,22 @@ addEventListener("scroll",hidePop,{passive:true});
 function settings(){
   document.documentElement.lang=lang;document.documentElement.dir=isAr()?"rtl":"ltr";
   document.documentElement.dataset.theme=theme;document.documentElement.classList.toggle("modnow",!!CFG.modNow);document.documentElement.dataset.map=look;
-  document.querySelectorAll("#relief image").forEach(im=>im.setAttribute("href",`${im.dataset.n}-${theme}.webp`));
-  $("#brand").textContent=U.brand;$("#lang").textContent=U.langBtn;
+  document.querySelectorAll("#relief image").forEach(im=>im.setAttribute("href",`${AT}${slug}/${im.dataset.n}-${theme}.webp`));
+  $("#brand").textContent=PAGE[lang].brand;menuUI();$("#lang").textContent=U.langBtn;
   $("#theme").textContent=theme==="dark"?U.light:U.dark;
   $("#s-terrain").textContent=U.terrain;$("#s-clean").textContent=U.clean;
   $("#s-terrain").setAttribute("aria-pressed",look==="terrain");$("#s-clean").setAttribute("aria-pressed",look==="clean");
   zoomUI();$("#foot").innerHTML=`<p>${esc(U.foot)}</p><p>${esc(U.dateNote)}</p><p><a href="/">${U.home}</a></p>`;
   document.title=U.docTitle;
 }
-$("#lang").onclick=()=>{lang=isAr()?"en":"ar";U=isAr()?AR:EN;store.set("lang",lang);relocal();render(false);};
-$("#theme").onclick=()=>{theme=theme==="dark"?"light":"dark";store.set("theme",theme);settings();};
+$("#lang").onclick=()=>{if(!U)return;lang=isAr()?"en":"ar";U=isAr()?AR:EN;store.set("lang",lang);relocal();render(false);};
+$("#theme").onclick=()=>{theme=theme==="dark"?"light":"dark";store.set("theme",theme);if(U)settings();};
 $("#s-terrain").onclick=()=>{look="terrain";store.set("map",look);settings();};
 $("#s-clean").onclick=()=>{look="clean";store.set("map",look);settings();};
 
+let introT;
 function render(intro){
+  clearTimeout(introT);
   settings();buildRoutes();buildPins();head();parts();gviewUI();
   if(!part.stops){ /* this Gospel does not tell this part */
     $("#card").innerHTML=`<div class="fade"><div class="label">${U.gName[view]}</div><h2>${esc(P.title)}</h2>${noneHTML()}</div>`;
@@ -405,13 +421,12 @@ function render(intro){
   story();
   if(intro&&!RM){
     vb=overview();place();showLegs(0,false);pinState();card();ctrl();
-    setTimeout(()=>go(0,true),700);
+    introT=setTimeout(()=>go(0,true),700);
   }else{
     showLegs(cur,false);pinState();card();ctrl();fly(camFor(cur),0);
   }
 }
 /* ---------- free map: drag to pan, wheel or pinch to zoom, + / − / fit ---------- */
-const W0=R.x1-R.x0;
 function clampVB(){
   const ar=vb.h/vb.w,w=Math.min(Math.max(vb.w,CFG.minZoom||1.1),W0);const k=w/vb.w;
   const cx=vb.x+vb.w/2,cy=vb.y+vb.h/2;vb={w,h:w*ar,x:cx-w/2,y:cy-w*ar/2};
@@ -448,11 +463,78 @@ box.addEventListener("click",e=>{if(blockClick){e.stopPropagation();e.preventDef
 box.addEventListener("wheel",e=>{if(!onMap(e))return;e.preventDefault();user();const r=box.getBoundingClientRect();zoomAt(e.clientX-r.left,e.clientY-r.top,Math.exp(Math.max(-60,Math.min(60,e.deltaY))*.004));},{passive:false});
 box.addEventListener("dblclick",e=>{if(!onMap(e)||e.target.closest(".pin"))return;user();const r=box.getBoundingClientRect();zoomAt(e.clientX-r.left,e.clientY-r.top,.5);});
 const zoomEl=document.createElement("div");zoomEl.className="zoom";box.appendChild(zoomEl);
-function zoomUI(){zoomEl.innerHTML=`<button class="pill ic" data-z="in" aria-label="${U.zoomIn}">+</button><button class="pill ic" data-z="out" aria-label="${U.zoomOut}">−</button><button class="pill ic" data-z="fit" aria-label="${U.fit}" title="${U.fit}">⤢</button>`;}
+function zoomUI(){zoomEl.innerHTML=`<button class="pill ic" data-z="in" aria-label="${U.zoomIn}">+</button><button class="pill ic" data-z="out" aria-label="${U.zoomOut}">−</button><button class="pill ic" data-z="fit" aria-label="${U.fit}" title="${U.fit}">⤢</button><button class="pill ic lk" data-z="look" aria-label="${PAGE[lang].look}" title="${PAGE[lang].look}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4 3.5 8.5 12 13l8.5-4.5zM3.5 13 12 17.5 20.5 13"/></svg></button>`;}
 zoomEl.onclick=e=>{const b=e.target.closest("[data-z]");if(!b)return;const W=box.clientWidth,H=box.clientHeight;
+  if(b.dataset.z==="look"){$(look==="terrain"?"#s-clean":"#s-terrain").click();return;}
   if(b.dataset.z==="fit"){fly(camFor(cur),RM?0:700);return;}
   user();const t={...vb};const f=b.dataset.z==="in"?.6:1/.6;const ux=vb.x+vb.w/2,uy=vb.y+vb.h/2;
   const nv={x:ux-vb.w*f/2,y:uy-vb.h*f/2,w:vb.w*f,h:vb.h*f};vb=nv;clampVB();const tgt={...vb};vb=t;fly(tgt,RM?0:350);};
-let rz;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(()=>fly(camFor(cur),0),120);});
-U=isAr()?AR:EN;P=partL(part);
-render(true);
+let rz;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(()=>{if(part&&part.stops)fly(camFor(cur),0);},120);});
+
+/* ---------- the map selector ---------- */
+let menuOpen=false;
+const mapTitle=m=>esc(isAr()?m.titleAr:m.title);
+function menuUI(){
+  const T=PAGE[lang],now=MAPLIST.find(m=>m.slug===slug);
+  const item=m=>`<button role="menuitemradio" aria-checked="${m.slug===slug}" data-map="${m.slug}"><img src="${AT}${m.slug}/thumb-${theme}.webp" alt="" width="44" height="44"><span><b>${mapTitle(m)}</b><small>${esc(isAr()?m.subAr:m.sub)}</small></span></button>`;
+  const groups=["ot","nt"].map(g=>[g,MAPLIST.filter(m=>m.group===g)]).filter(([,l])=>l.length);
+  const had=document.activeElement===$("#mapbtn"); /* redrawing must not lose the keyboard's place */
+  $("#mapsel").innerHTML=`<button class="mapbtn" id="mapbtn" aria-haspopup="menu" aria-expanded="${menuOpen}" title="${T.choose}">${mapTitle(now)}<span class="chev" aria-hidden="true"></span></button>
+  <div class="mapmenu" id="mapmenu" role="menu" aria-label="${T.choose}" ${menuOpen?"":"hidden"}>${groups.map(([g,l])=>`<div class="label">${T[g]}</div>${l.map(item).join("")}`).join("")}<a class="allst" role="menuitem" href="/">${T.home}</a></div>`;
+  if(had)$("#mapbtn").focus();
+}
+function setMenu(open,focus){
+  menuOpen=open;const b=$("#mapbtn"),m=$("#mapmenu");if(!b)return;
+  b.setAttribute("aria-expanded",open);m.hidden=!open;
+  if(focus)(open?m.querySelector('[aria-checked="true"]'):b).focus();
+}
+$("#mapsel").addEventListener("click",e=>{
+  const m=e.target.closest("button[data-map]");
+  if(m){setMenu(false,true);openMap(m.dataset.map,true);}
+  else if(e.target.closest("#mapbtn"))setMenu(!menuOpen);
+});
+document.addEventListener("pointerdown",e=>{if(menuOpen&&!e.target.closest("#mapsel"))setMenu(false);});
+$("#mapsel").addEventListener("keydown",e=>{
+  if(e.key==="Escape"&&menuOpen){setMenu(false,true);return;}
+  if(e.key!=="ArrowDown"&&e.key!=="ArrowUp")return;
+  e.preventDefault();if(!menuOpen){setMenu(true,true);return;}
+  const it=[...document.querySelectorAll("#mapmenu button,#mapmenu a")],i=it.indexOf(document.activeElement);
+  it[(i+(e.key==="ArrowDown"?1:-1)+it.length)%it.length].focus();
+});
+
+/* ---------- opening a map ---------- */
+function loadMap(m){
+  if(MAPS[m.slug])return Promise.resolve();
+  return new Promise((ok,no)=>{const s=document.createElement("script");s.src=`${AT}${m.slug}/data.js?v=${m.v}`;s.onload=ok;s.onerror=()=>{s.remove();no(new Error("map not loaded"));};document.head.appendChild(s);});
+}
+function useMap(id){
+  if(slug)stop();
+  if(anim){cancelAnimationFrame(anim.raf);anim=null;}
+  ({CFG,PLACES,COUNTRIES,PARTS,LETTERS,BASE,VD,WB,EN,AR}=MAPS[id]);
+  slug=id;U=isAr()?AR:EN;closed.clear();hidePop();cur=0;started=false;
+  GOS=CFG.gospels||null;view=GOS&&GOS.includes(store.get("view"))?store.get("view"):"all";
+  base=PARTS.find(p=>p.id===store.get("part")&&!p.soon)||PARTS[0];
+  drawBase();relocal();render(true);
+}
+let wanted=null;
+async function openMap(id,push){
+  if(id===slug){wanted=id;return;}
+  wanted=id;
+  try{await loadMap(MAPLIST.find(m=>m.slug===id));}
+  catch(e){if(wanted===id)failed(id,push);return;}
+  if(wanted!==id)return; /* another map was chosen while this one loaded */
+  ls.set("maps-last",id);
+  if(push)history.pushState(null,"","?map="+id);
+  useMap(id);scrollTo(0,0);
+}
+function failed(id,push){
+  const T=PAGE[lang];if(slug)stop();
+  $("#card").innerHTML=`<p>${T.failed}</p><button class="pill" id="again">${T.retry}</button>`;
+  $("#again").onclick=()=>openMap(id,push);
+}
+const known=id=>MAPLIST.some(m=>m.slug===id)?id:null;
+const asked=()=>known(new URLSearchParams(location.search).get("map"));
+const firstMap=asked()||known(ls.get("maps-last"))||MAPLIST[0].slug;
+addEventListener("popstate",()=>openMap(asked()||firstMap,false));
+document.documentElement.lang=lang;document.documentElement.dir=isAr()?"rtl":"ltr";document.documentElement.dataset.theme=theme;document.documentElement.dataset.map=look;
+openMap(firstMap,false);

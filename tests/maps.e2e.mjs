@@ -1,0 +1,112 @@
+// Browser test for the Bible Maps page: opening, choosing a map, remembering it, Back, the old places kept, and a failed load.
+// Usage: node tools/build.mjs maps && NODE_PATH=$(npm root -g) node tests/maps.e2e.mjs [part of a test's name]
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import http from "node:http";
+import path from "node:path";
+import { createRequire } from "node:module";
+const { chromium } = createRequire(import.meta.url)("playwright");
+const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
+const DIST = path.join(ROOT, "dist"), OUT = path.join(ROOT, "tests", "out");
+const TYPE = { ".js": "text/javascript", ".webp": "image/webp", ".html": "text/html" };
+const srv = http.createServer((q, r) => {
+  let u = decodeURIComponent(q.url.split("?")[0]); if (u.endsWith("/")) u += "index.html";
+  const f = path.join(DIST, u);
+  if (!fs.existsSync(f) || fs.statSync(f).isDirectory()) { r.statusCode = 404; return r.end(); }
+  r.setHeader("content-type", TYPE[path.extname(f)] || "text/plain"); r.end(fs.readFileSync(f));
+}).listen(0);
+const base = `http://localhost:${srv.address().port}/maps/`;
+fs.mkdirSync(OUT, { recursive: true });
+const MAPS = JSON.parse(fs.readFileSync(path.join(ROOT, "books/maps/book.json"))).maps;
+const names = Object.fromEntries(MAPS.map(m => { const c = JSON.parse(fs.readFileSync(path.join(ROOT, "books", m, "book.json"))); return [m, { en: c.title, ar: c.titleAr }]; }));
+const b = await chromium.launch();
+
+async function open(size, saved = {}, q = "") {
+  const ctx = await b.newContext({ viewport: size, deviceScaleFactor: 2, reducedMotion: "reduce" });
+  await ctx.addInitScript(s => { if (!localStorage.getItem("seeded")) { localStorage.setItem("seeded", 1); for (const [k, v] of Object.entries(s)) localStorage.setItem(k, v); } }, saved);
+  ctx.setDefaultTimeout(6000);
+  const p = await ctx.newPage(); p.errs = [];
+  p.on("pageerror", e => p.errs.push(e.message));
+  await p.goto(base + q); await p.waitForSelector("#mapbtn");
+  return p;
+}
+const name = p => p.locator("#mapbtn").innerText();
+const pick = async (p, m) => { await p.click("#mapbtn"); await p.click(`[data-map=${m}]`); await p.waitForFunction(m => document.querySelector(`[data-map=${m}]`)?.getAttribute("aria-checked") === "true", m); };
+const flow = {
+  async "choosing, remembering and Back"() {
+    const p = await open({ width: 1280, height: 860 }, {}, "?map=jesus");
+    assert.equal(await name(p), names.jesus.en);
+    assert.ok(await p.locator("#gview").isVisible());
+    await p.click("#next"); await p.click("#next");
+    await pick(p, "paul");
+    assert.equal(await name(p), names.paul.en);
+    assert.match(p.url(), /map=paul/);
+    assert.equal(await p.locator("#gview").isVisible(), false);
+    assert.equal(await p.locator("#mapmenu").isVisible(), false);
+    assert.match(await p.locator("#card").innerText(), /Jerusalem/);
+    assert.match(await p.title(), /Paul/);
+    await p.goBack(); await p.waitForFunction(n => document.querySelector("#mapbtn").innerText === n, names.jesus.en);
+    assert.ok(await p.locator("#gview").isVisible());
+    await pick(p, "paul"); await p.goto(base); await p.waitForSelector("#mapbtn");
+    assert.equal(await name(p), names.paul.en, "opens on the last map used");
+    assert.deepEqual(p.errs, []);
+  },
+  async "the place kept from the old pages"() {
+    const p = await open({ width: 1280, height: 860 }, { "paul-part": "j3", "paul-lang": "ar", "paul-theme": "light", "jesus-view": "LUK" }, "?map=paul");
+    assert.equal(await name(p), names.paul.ar);
+    assert.equal(await p.locator('#parts [aria-selected="true"]').getAttribute("data-id"), "j3");
+    assert.equal(await p.evaluate(() => document.documentElement.dataset.theme + document.documentElement.dir), "lightrtl");
+    await pick(p, "jesus");
+    assert.equal(await p.locator('#gview [aria-pressed="true"]').getAttribute("data-g"), "LUK");
+    assert.deepEqual(p.errs, []);
+  },
+  async "a map that does not load"() {
+    const p = await open({ width: 1280, height: 860 }, {}, "?map=jesus");
+    await p.route("**/paul/data.js*", r => r.abort()); // only in this test's own page
+    await p.click("#mapbtn"); await p.click("[data-map=paul]"); await p.waitForSelector("#again");
+    assert.equal(await name(p), names.jesus.en);
+    await p.unroute("**/paul/data.js*"); await p.click("#again");
+    await p.waitForFunction(n => document.querySelector("#mapbtn").innerText === n, names.paul.en);
+    assert.deepEqual(p.errs, []);
+  },
+  async "keyboard, and an unknown map in the address"() {
+    const p = await open({ width: 1280, height: 860 }, {}, "?map=nobody");
+    assert.equal(await name(p), names[MAPS[0]].en);
+    await p.focus("#mapbtn"); await p.keyboard.press("ArrowDown"); await p.keyboard.press("ArrowDown"); await p.keyboard.press("Enter");
+    await p.waitForFunction(n => document.querySelector("#mapbtn").innerText === n, names[MAPS[1]].en);
+    assert.equal(await p.evaluate(() => document.activeElement.id), "mapbtn");
+    await p.keyboard.press("ArrowDown"); await p.keyboard.press("Escape");
+    assert.equal(await p.locator("#mapmenu").isVisible(), false);
+  },
+};
+// every stop of every part of every map, in both languages
+for (const l of ["en", "ar"]) for (const m of MAPS) flow[`walk: ${m} ${l}`] = async () => {
+  const p = await open({ width: 1280, height: 860 }, { "maps-lang": l }, `?map=${m}`);
+  assert.equal(await name(p), names[m][l]);
+  for (const id of await p.locator("#parts button").evaluateAll(x => x.map(e => e.dataset.id))) {
+    await p.click(`#parts [data-id=${id}]`);
+    assert.ok(await p.locator(".st").count(), id);
+    assert.ok(!/undefined|NaN/.test(await p.locator("main").innerText()), id);
+    for (let i = 0; i < 40 && await p.locator("#next").isEnabled(); i++) {
+      await p.click("#next");
+      assert.ok(!/undefined|NaN/.test(await p.locator("#card").innerText()), `${id} stop ${i + 2}`);
+    }
+  }
+  assert.deepEqual(p.errs, []);
+};
+for (const [n, size, l, t] of [["phone", { width: 390, height: 844 }, "en", "dark"], ["phone-ar", { width: 390, height: 844 }, "ar", "light"], ["narrow", { width: 320, height: 640 }, "en", "dark"], ["desktop", { width: 1280, height: 800 }, "en", "light"], ["desktop-ar", { width: 1280, height: 800 }, "ar", "dark"], ["tablet", { width: 768, height: 1000 }, "ar", "dark"]])
+  flow[`look: ${n}`] = async () => {
+    const p = await open(size, { "maps-lang": l, "maps-theme": t }, "?map=paul");
+    await p.waitForLoadState("networkidle"); await p.waitForTimeout(300);
+    assert.equal(await p.evaluate(() => document.documentElement.scrollWidth - innerWidth), 0, "nothing wider than the screen");
+    await p.screenshot({ path: path.join(OUT, `maps-${n}.png`) });
+    await p.click("#mapbtn"); await p.waitForTimeout(100);
+    const m = await p.locator("#mapmenu").boundingBox(); assert.ok(m.x >= 0 && m.x + m.width <= size.width, "menu inside the screen");
+    await p.screenshot({ path: path.join(OUT, `maps-${n}-menu.png`) });
+    if (size.width < 600) { await p.keyboard.press("Escape"); await p.mouse.click(size.width / 2, size.height * .45); await p.click("[data-z=look]"); assert.equal(await p.evaluate(() => document.documentElement.dataset.map), "clean"); }
+    assert.deepEqual(p.errs, []);
+  };
+let bad = 0;
+await Promise.all(Object.entries(flow).filter(([n]) => n.includes(process.argv[2] || "")).map(async ([n, f]) => { try { await f(); console.log("ok   " + n); } catch (e) { bad++; console.log("FAIL " + n + "\n     " + e.message); } }));
+await b.close(); srv.close();
+process.exit(bad ? 1 : 0);

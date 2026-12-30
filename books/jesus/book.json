@@ -1,6 +1,7 @@
 {
  "slug": "jesus",
  "status": "live",
+ "in": "maps",
  "order": 3,
  "title": "Jesus’ Journeys",
  "titleAr": "رحلات يسوع",
@@ -9,11 +10,12 @@
  "span": "c. 6 BC – AD 30",
  "kind": "Animated map",
  "kindAr": "خريطة متحركة",
+ "map": {
+  "group": "nt",
+  "sub": "The four Gospels",
+  "subAr": "الأناجيل الأربعة"
+ },
  "page": {
-  "shell": "src/page.html",
-  "css": [
-   "../../shared/map/style.css"
-  ],
   "globals": {
    "PLACES": "data/places.json",
    "COUNTRIES": "data/countries.json",
@@ -24,14 +26,11 @@
   },
   "scripts": [
    "src/config.js",
+   "src/strings.en.js",
    "src/strings.ar.js"
   ],
   "assign": {
    "AR.parts": "data/ar-parts.json"
-  },
-  "app": "../../shared/map/app.js",
-  "inline": {
-   "/*@strings*/": "src/strings.en.js"
   },
   "assets": {
    "relief-dark.webp": "assets/relief-dark.webp",
@@ -39,7 +38,9 @@
    "core-dark.webp": "assets/core-dark.webp",
    "core-light.webp": "assets/core-light.webp",
    "jerusalem-dark.webp": "assets/jerusalem-dark.webp",
-   "jerusalem-light.webp": "assets/jerusalem-light.webp"
+   "jerusalem-light.webp": "assets/jerusalem-light.webp",
+   "thumb-dark.webp": "assets/thumb-dark.webp",
+   "thumb-light.webp": "assets/thumb-light.webp"
   }
  },
  "commentary": [

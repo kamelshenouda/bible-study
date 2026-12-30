@@ -66,6 +66,26 @@
       "source": "/reading-plan/(.*)",
       "destination": "/five-day-plan/",
       "permanent": true
+    },
+    {
+      "source": "/paul",
+      "destination": "/maps/?map=paul",
+      "permanent": false
+    },
+    {
+      "source": "/paul/(.*)",
+      "destination": "/maps/?map=paul",
+      "permanent": false
+    },
+    {
+      "source": "/jesus",
+      "destination": "/maps/?map=jesus",
+      "permanent": false
+    },
+    {
+      "source": "/jesus/(.*)",
+      "destination": "/maps/?map=jesus",
+      "permanent": false
     }
   ]
 }

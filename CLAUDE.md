@@ -43,7 +43,7 @@ books/<slug>/          one folder per study
 api/                   Vercel functions: five-day-plan.js (Google sign-in + Upstash Redis sync), five-day-plan-session.js (staying signed in), five-day-plan-whatsapp*.js (WhatsApp reminders, off until set up); shared code in _sync.js
 hub/                   the home page (index.html) and upcoming.json (studies being planned)
 shared/bible/          the whole Smith & Van Dyke Arabic Bible (public domain)
-shared/map/            the animated-map engine (app.js, style.css) used by Paul and Jesus; each book's src/config.js sets it up
+shared/map/            the animated-map engine (app.js, style.css) behind Bible Maps (/maps/); each map's src/config.js sets it up
 shared/family/         the look shared by the family-tree studies (style.css), used by The Nations of Genesis 10 and Adam to Jesus
 shared/verses/         verse links and the Van Dyke popover (verses.js, style.css), used by Daniel, the family-tree studies and the Miracles
 tools/                 build.mjs, avd.mjs (verse lookup), verses.mjs (tooltip verses for a book), names.mjs (all the names of Adam to Jesus, checked against their verses), check-quotes.mjs, basemap.mjs + relief.py (map data for map studies)
@@ -52,7 +52,7 @@ commentary/            your copies of commentary books (gitignored, never commit
 dist/                  build output (gitignored; Vercel builds it)
 ```
 
-Each book can have its own kind of page (C2): Daniel is a timeline, `books/nations/` (Genesis 4, 5, 10 and 11:1-9) is a family tree, and Paul's and Jesus' journeys are animated maps on the shared engine in `shared/map/` (its images go in `books/paul/assets/` and are listed under `page.assets` in `book.json`, which the build copies next to the page). When a second book needs something Daniel already has (verse tooltips, the Arabic switch, the theme toggle, story mode), move that piece into `shared/` and have both books use it. Don't copy it. Pull it out when the second book actually needs it, not in advance.
+Each book can have its own kind of page (C2): Daniel is a timeline, `books/nations/` (Genesis 4, 5, 10 and 11:1-9) is a family tree, and Paul's and Jesus' journeys are animated maps on the shared engine in `shared/map/`, all shown on one page, `/maps/` (`books/maps/`), with a selector at the top. A map is a book with `"in": "maps"` in its `book.json`; list it in `books/maps/book.json` to add it. See `books/maps/NOTES.md` (each map's images go in `books/paul/assets/` and are listed under `page.assets` in `book.json`, which the build copies next to the page). When a second book needs something Daniel already has (verse tooltips, the Arabic switch, the theme toggle, story mode), move that piece into `shared/` and have both books use it. Don't copy it. Pull it out when the second book actually needs it, not in advance.
 
 ## Build, test, deploy
 
@@ -70,6 +70,7 @@ NODE_PATH=$(npm root -g) node tests/five-day-plan-cards.e2e.mjs - phone     # sa
 NODE_PATH=$(npm root -g) node tests/five-day-plan-looks.e2e.mjs             # same build: the three looks
 NODE_PATH=$(npm root -g) node tests/five-day-plan-app.e2e.mjs               # same build: the Home Screen app, offline and the reminder
 NODE_PATH=$(npm root -g) node tests/five-day-plan-drive.e2e.mjs             # same build: the Google Drive backup
+node tools/build.mjs maps && NODE_PATH=$(npm root -g) node tests/maps.e2e.mjs   # Bible Maps: the selector, every part of every map, the look
 ```
 
 - Pages can read public build-time settings: `"%ENV:PUBLIC_NAME%"` in a page becomes that env var as a JSON string. Only `PUBLIC_*` names, never secrets.

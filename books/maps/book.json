@@ -1,0 +1,25 @@
+{
+ "slug": "maps",
+ "status": "live",
+ "order": 2,
+ "title": "Bible Maps",
+ "titleAr": "خرايط الكتاب المقدس",
+ "summary": "Journeys of the Bible on one animated map: choose Abram, Jesus or Paul, and follow each one stop by stop.",
+ "summaryAr": "رحلات الكتاب المقدس على خريطة متحركة واحدة: اختار أبرام أو يسوع أو بولس، وامشي مع كل واحد محطة بمحطة.",
+ "span": "Abram · Jesus · Paul",
+ "spanAr": "أبرام · يسوع · بولس",
+ "kind": "Animated maps",
+ "kindAr": "خرايط متحركة",
+ "maps": [
+  "abram",
+  "jesus",
+  "paul"
+ ],
+ "page": {
+  "shell": "src/page.html",
+  "css": [
+   "../../shared/map/style.css"
+  ],
+  "app": "../../shared/map/app.js"
+ }
+}
