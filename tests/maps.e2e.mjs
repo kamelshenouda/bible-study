@@ -90,6 +90,26 @@ const flow = {
     await p.waitForFunction(() => document.querySelectorAll("#pins .xl.in").length === 6 && ALSO.every(a => a.paths.every(q => q.done)));
     assert.deepEqual(p.errs, []);
   },
+  async "the arrows go on to the next trip"() {
+    for (const m of MAPS) {
+      const p = await open({ width: 390, height: 844 }, {}, "?map=" + m);
+      const now = () => p.evaluate(() => [base.id, cur, part.stops.length]);
+      const ids = await p.evaluate(() => PARTS.filter(x => !x.soon).map(x => x.id));
+      assert.ok(await p.locator("#prev").isDisabled(), "nothing before the first trip");
+      for (let i = 0; i < ids.length; i++) {
+        assert.deepEqual((await now()).slice(0, 2), [ids[i], 0]);
+        await p.evaluate(() => go(part.stops.length - 1, false));
+        assert.equal(await p.locator("#next").isDisabled(), i === ids.length - 1);
+        if (i < ids.length - 1) await p.click("#next");
+      }
+      await p.evaluate(() => go(0, false)); await p.click("#prev");
+      const [id, c, n] = await now(); assert.deepEqual([id, c], [ids[ids.length - 2], n - 1], "back to the end of the trip before");
+      assert.deepEqual(p.errs, []);
+    }
+    const p = await open({ width: 390, height: 844 }, { "jesus-view": "MRK" }, "?map=jesus"); // a Gospel that skips some parts never lands on an empty one
+    for (let k = 0; k < 20 && await p.locator("#next").count(); k++) { await p.evaluate(() => go(part.stops.length - 1, false)); if (await p.locator("#next").isDisabled()) break; await p.click("#next"); assert.ok(await p.evaluate(() => !!part.stops)); }
+    assert.deepEqual(p.errs, []);
+  },
   async "a map that does not load"() {
     const p = await open({ width: 1280, height: 860 }, {}, "?map=jesus");
     await p.route("**/paul/data.js*", r => r.abort()); // only in this test's own page
@@ -117,7 +137,7 @@ for (const l of ["en", "ar"]) for (const m of MAPS) flow[`walk: ${m} ${l}`] = as
     await p.click(`#parts [data-id=${id}]`);
     assert.ok(await p.locator(".st").count(), id);
     assert.ok(!/undefined|NaN/.test(await p.locator("main").innerText()), id);
-    for (let i = 0; i < 40 && await p.locator("#next").isEnabled(); i++) {
+    for (let i = 0; i < 40 && await p.evaluate(() => cur < part.stops.length - 1); i++) {
       await p.click("#next");
       assert.ok(!/undefined|NaN/.test(await p.locator("#card").innerText()), `${id} stop ${i + 2}`);
     }
@@ -130,6 +150,13 @@ for (const [n, size, l, t] of [["phone", { width: 390, height: 844 }, "en", "dar
     await p.waitForLoadState("networkidle"); await p.waitForTimeout(300);
     assert.equal(await p.evaluate(() => document.documentElement.scrollWidth - innerWidth), 0, "nothing wider than the screen");
     await p.screenshot({ path: path.join(OUT, `maps-${n}.png`) });
+    for (const id of await p.locator("#parts button").evaluateAll(x => x.map(e => e.dataset.id))) { // the trips: above the map, one row, the chosen one in sight
+      await p.evaluate(id => selectPart(id), id);
+      const t = await p.locator(`#parts [data-id=${id}]`).boundingBox(), m = await p.locator("#mapbox").boundingBox();
+      assert.ok(t.x >= 0 && t.x + t.width <= size.width && t.y + t.height <= m.y, `${id} in sight above the map`);
+    }
+    await p.evaluate(() => scrollTo(0, 1500)); await p.locator("#parts button").last().click(); await p.locator("#parts button").first().click();
+    assert.equal(await p.evaluate(() => scrollY), 0, "a trip chosen while reading below opens at its map");
     await p.click("#mapbtn"); await p.waitForTimeout(100);
     const m = await p.locator("#mapmenu").boundingBox(); assert.ok(m.x >= 0 && m.x + m.width <= size.width, "menu inside the screen");
     await p.screenshot({ path: path.join(OUT, `maps-${n}-menu.png`) });
