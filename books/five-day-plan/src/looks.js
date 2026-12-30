@@ -199,12 +199,12 @@
   }
   document.addEventListener("click", e => {
     const pk = e.target.closest(".kbooks .ks"); if (pk && !e.target.closest("a,button") && pk.dataset.l !== frontOf(cardDay())) { kPick = { i: cardDay(), l: pk.dataset.l }; cardShow(true); return; } // a tap on the card that peeks in
-    const w = e.target.closest("[data-kpen]"); if (w) { const i = +w.dataset.kpen, ek = editKey(i), used = refs(i), k = ek !== null ? ek : Array.from({ length: F.REFL_MAX }, (_, n) => keyOf(i, n)).find(q => !used.includes(q)); if (k !== undefined) openEdit(k); return; }
+    const w = e.target.closest("[data-kpen]"); if (w) { const i = +w.dataset.kpen, ek = editKey(i), k = ek !== null ? ek : slotFree(i); if (k !== undefined) openEdit(k); return; }
     // The round microphone: starts a recording in the open box, or in a new one when the day's reflections are finished.
     const m = e.target.closest("[data-kmic]"); if (!m) return;
     const i = +m.dataset.kmic, show = () => { const r = $("refl"); if (r) r.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "start" }); };
     if (vRec) return show();
-    let k = editKey(i); if (k === null) { const used = refs(i); k = Array.from({ length: F.REFL_MAX }, (_, n) => keyOf(i, n)).find(q => !used.includes(q)); }
+    let k = editKey(i); if (k === null) k = slotFree(i);
     if (k === undefined) { toast(lk().full); return; }
     if (vBusy(k)) return show();
     if (needSignIn(() => { const b = document.querySelector("[data-kmic]"); if (b) b.click(); })) return;
@@ -221,7 +221,7 @@
     const n = vnOf(k), codes = n ? [...n.verses.filter(Boolean).map(v => v.code), ...n.chapters.map(c => c.split(" ")[0])] : [];
     const bs = [...new Set(codes)].map(c => USFM.indexOf(c)).filter(q => q >= 0).map(q => q < 39 ? "o:" + q : "n:" + (q - 39)); return bs.length ? bs : jBooks(dayOf(k));
   }
-  const lookKeys = (what = "all") => journalDays(what).flatMap(i => refs(i).length ? refs(i) : [i]);
+  const lookKeys = (what = "all") => journalDays(what).flatMap(i => refs(i).length ? refs(i).reverse() : [i]); // the latest one of a day first too (Kamel, 30 Dec 2026: "genesis 9 first then 8")
   function lookItem(k) {
     if (isMine(k)) return mineItem(k);
     const i = dayOf(k), n = nOf(k), raw = F.mdPlain(noteNow(k)).trim().replace(/\s+/g, " "), line = keyLine(n), title = n && n.title || raw.slice(0, 200) || (phOf(i).length && !refs(i).length ? lk().photos : vt().fresh);

@@ -174,7 +174,7 @@
   }
   const readHtml = i => refs(i).map((k, _, a) => { const n = nOf(k); vSeen(k); // the reader shows the Study Notes open
     return `<section class="rone card lit">${n || noteNow(k).trim() ? copyBtn(k, "cpy") : ""}${n && n.title ? `<h3 class="rtt" dir="${dirOf(n.title)}">${esc(n.title)}</h3>` : ""}${partsHtml(k, "r" + k, true)}${isMine(k) ? mineBar(k) : ""}${a.length > 1 ? `<div class="ctools"><button type="button" class="ghost" data-edit="${k}">${esc(vt().edit)}</button></div>` : ""}</section>`; }).join("");
-  const listHtml = i => refs(i).map(k => cardHtml(k, "j")).join("");
+  const listHtml = i => refs(i).reverse().map(k => cardHtml(k, "j")).join("");
   document.addEventListener("click", e => {
     const s = e.target.closest("[data-fold] > summary"); if (s) {
       const d = s.parentNode, b = d.querySelector(".fb"), c = d.closest(".rcard"), k = c && parseFloat(c.dataset.k), fresh = c && !d.open && vIsNew(k); /* a day's second reflection is 20.1 */
@@ -448,7 +448,7 @@
   }
   document.addEventListener("click", e => {
     const ed = e.target.closest("[data-edit]"); if (ed) { openEdit(+ed.dataset.edit); return; }
-    const ad = e.target.closest("#addRefl"); if (ad) { const i = +ad.dataset.i, used = refs(i), s = Array.from({ length: F.REFL_MAX }, (_, n) => keyOf(i, n)).find(k => !used.includes(k)); if (s !== undefined) openEdit(s); return; }
+    const ad = e.target.closest("#addRefl"); if (ad) { const i = +ad.dataset.i, s = slotFree(i); if (s !== undefined) openEdit(s); return; }
     const rm = e.target.closest("[data-rm]"); if (!rm || !rm.closest(".rcard,.mfoot,.jc")) return; const k = +rm.dataset.rm; clearTimeout(rmT);
     if (rmArm === k) { rmArm = null; reflRemove(k); } else { const say = s => document.querySelectorAll(`[data-rm="${k}"]>span`).forEach(e => { e.textContent = s; }); rmArm = k; say(vt().rm2); rmT = setTimeout(() => { rmArm = null; say(vt().rm); }, 4000); } // the menu stays open
   });

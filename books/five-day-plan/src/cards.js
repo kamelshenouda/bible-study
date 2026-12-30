@@ -107,7 +107,8 @@
   // Kamel (29 Dec 2026): "allow me to edit any reflection that was created before to change it to personal or vice versa". The words
   // move as they are. What had been made from them doesn't fit the other kind, so it is made again there.
   const SWAP = ICO("M7 4L3.5 7.5L7 11M3.5 7.5H17M17 13l3.5 3.5L17 20M20.5 16.5H7"), dayFor = k => { const d = F.iso(dateOf(k)); let i = 0; while (i < DAYS - 1 && F.iso(dateOf(i + 1)) <= d) i++; return i; };
-  const slotFree = i => { const u = refs(i); return Array.from({ length: F.REFL_MAX }, (_, n) => keyOf(i, n)).find(q => !u.includes(q)); };
+  // A new one goes after the last of its day, so the order stays the order of writing even when an earlier one was removed.
+  const slotFree = i => { const u = refs(i), all = Array.from({ length: F.REFL_MAX }, (_, n) => keyOf(i, n)), last = u.length ? all.indexOf(u.at(-1)) : -1; return [...all.slice(last + 1), ...all].find(q => !u.includes(q)); };
   function kindAsk(k, box) { // box: from the writing box
     if (vBusy(k)) return; const x = mt(), d = $("askSheet"), M = isMine(k), now = M ? dayFor(k) : 0, last = Math.max(now, Math.min(pos().idx, DAYS - 1)); if (!M && !snOf(k)) return kindMove(k);
     d.innerHTML = `<h3 id="askH">${esc(M ? x.kDay : x.kMine)}</h3>${M ? `<select id="kDay" aria-labelledby="askH">${Array.from({ length: last + 1 }, (_, n) => last - n).map(i => `<option value="${i}"${i === now ? " selected" : ""}>${esc(bare(`${t().dayRow(i + 1)}: ${otP(i)} · ${ntP(i)}`))}</option>`).join("")}</select>` : `<p>${esc(x.kLose)}</p>`}<button type="button" class="solid vbtn" data-kgo="${k}"${box ? " data-box" : ""}>${esc(M ? x.toBible : x.toMine)}</button><button type="button" class="ghost vbtn" data-kno>${esc(x.kNo)}</button>`;
