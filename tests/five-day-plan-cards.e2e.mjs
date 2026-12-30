@@ -29,7 +29,7 @@ const browser = await chromium.launch(), errors = [];
 try {
   for (const [name, look, lang, theme, opts] of [["phone", 3, "en", "dark", devices["iPhone 13"]], ["phone-ar", 3, "ar", "light", devices["iPhone 13"]], ["desktop", 0, "en", "light", { viewport: { width: 1200, height: 900 } }], ["look1-ar", 1, "ar", "dark", devices["iPhone 13"]]].filter(x => !only || x[0] === only)) {
     L = lang; db.clear(); sets.clear(); const t = T[lang], now = Date.now(), DAY = 864e5, k1 = now - 3600000, k2 = now - 3 * DAY, id = n => String(n).repeat(24);
-    const own = ([title, ...parts]) => ({ kind: "mine", lang, title, parts, checked: true, eg: true, src: "x" }), put = (n, o) => { db.set("five-day-plan-note:kamel:" + id(n), JSON.stringify(o)); (sets.get("five-day-plan-notes:kamel") || sets.set("five-day-plan-notes:kamel", new Set()).get("five-day-plan-notes:kamel")).add(id(n)); };
+    const own = ([title, ...parts]) => ({ src: F.wordsId(parts[0].items[0].s), kind: "mine", lang, title, parts, checked: true, eg: true }), put = (n, o) => { db.set("five-day-plan-note:kamel:" + id(n), JSON.stringify(o)); (sets.get("five-day-plan-notes:kamel") || sets.set("five-day-plan-notes:kamel", new Set()).get("five-day-plan-notes:kamel")).add(id(n)); };
     put(1, own(t.b)); put(2, own(t.c)); const days = {}; for (let i = 0; i < 9; i++) days[i] = { note: t.a, t: 1 };
     db.set("five-day-plan:kamel", JSON.stringify(F.cleanState({ start, nt: 1, on: true, st: 1, days, mine: { [k1]: { note: t.b[1].items[0].s, sn: id(1), t: k1 }, [k2]: { note: t.c[1].items[0].s, sn: id(2), t: k2 } } })));
     const { defaultBrowserType, ...o } = opts, c = await browser.newContext({ deviceScaleFactor: 2, ...o });

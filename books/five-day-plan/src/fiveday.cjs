@@ -108,13 +108,14 @@
       const hasMore = Object.keys(more).length > 0;
       if (done || note || t || o || n || ph.length || sn || hasMore || hasCh) days[i] = { done, note, t, ...(o ? { o } : {}), ...(n ? { n } : {}), ...(hasCh ? { c } : {}), ...(ph.length ? { ph } : {}), ...(sn ? { sn } : {}), ...(hasMore ? { more } : {}) };
     }
-    // mine: the personal journal, { "<moment it was begun, in ms>": { d: its date, note, sn, ph, t } }. It belongs to no reading day. A removed
+    // mine: the personal journal, { "<moment it was begun, in ms>": { d: its date, note, sn, ph, ax, t } }. ax: the photos that are only
+    // kept with the entry; the others were read into its words. It belongs to no reading day. A removed
     // entry stays, empty, with its time stamp, so another device can't bring it back.
     const mine = {};
     if (s.mine && typeof s.mine === "object") for (const k of Object.keys(s.mine)) {
       const v = s.mine[k]; if (!MINE_KEY.test(k) || !v || typeof v !== "object") continue;
-      const note = typeof v.note === "string" ? v.note.slice(0, NOTE_MAX) : "", sn = typeof v.sn === "string" && /^[a-f0-9]{24}$/.test(v.sn) ? v.sn : "", t = Number.isFinite(v.t) && v.t >= 0 ? v.t : 0, ph = photoIds(v.ph);
-      if (note || sn || t || ph.length) mine[k] = { d: fromIso(v.d) ? v.d : iso(new Date(+k)), note, ...(sn ? { sn } : {}), ...(ph.length ? { ph } : {}), t };
+      const note = typeof v.note === "string" ? v.note.slice(0, NOTE_MAX) : "", sn = typeof v.sn === "string" && /^[a-f0-9]{24}$/.test(v.sn) ? v.sn : "", t = Number.isFinite(v.t) && v.t >= 0 ? v.t : 0, ph = photoIds(v.ph), ax = photoIds(v.ax).filter(p => ph.includes(p));
+      if (note || sn || t || ph.length) mine[k] = { d: fromIso(v.d) ? v.d : iso(new Date(+k)), note, ...(sn ? { sn } : {}), ...(ph.length ? { ph } : {}), ...(ax.length ? { ax } : {}), t };
     }
     const on = s.on === true || (s.on === undefined && Object.keys(days).length > 0);
     return { start: s.start, nt: s.nt, ot: OT_OPTS.includes(s.ot) ? s.ot : 1, on, lag: int(s.lag, 5000), mode: MODES.includes(s.mode) ? s.mode : "", ack: int(s.ack, DAYS),
@@ -139,7 +140,10 @@
   // A page opened before days could hold several reflections doesn't know `more` and would send the days back without it.
   // Such a page doesn't mark what it sends with v: 2, so the server puts back what it already has.
   function keepMore(old, sent, next) {
-    const v = sent && sent.v; if (!old || v === 5) return next;
+    const v = sent && sent.v; if (!old || v === 6) return next;
+    // A page from before photos could be kept without being read doesn't know which ones are.
+    if (v === 5 || v === 4) for (const k in old.mine) { const e = (next.mine || {})[k], ph = e && (e.ph || v === 4 && (e.note || e.sn) && old.mine[k].ph) || [], ax = (old.mine[k].ax || []).filter(p => ph.includes(p)); if (ax.length) e.ax = ax; }
+    if (v === 5) return next;
     // A page from before photos in the personal journal sends its entries without them.
     if (v === 4) { for (const k in old.mine) { const e = (next.mine || {})[k]; if (old.mine[k].ph && e && !e.ph && (e.note || e.sn)) e.ph = old.mine[k].ph; } return next; }
     if (old.mine) next.mine = old.mine; // a page from before the personal journal doesn't know it
@@ -213,5 +217,7 @@
   const formalWords = s => [...String(s).replace(/«[^»]*»/g, "").replace(/[\u064b-\u065f\u0670]/g, "").matchAll(FORMAL)].map(m => m[2]), formalAr = s => formalWords(s).length > 0;
   // The language a note is in, by its words: Arabic with many English words in it ("slow down", "model") is still Arabic.
   const langOf = s => { const n = r => (String(s).match(r) || []).length, a = n(/[\u0600-\u06ff]+/g), e = n(/[a-z]+(?:['’-][a-z]+)*/gi); return a ? (a * 2 >= e ? "ar" : "en") : e ? "en" : "ar"; };
-  return { isMine, way, TOPICS, TAG_MAX, cleanTags, formalAr, formalWords, langOf, lifetime, mdToHtml, mdPlain, journey, streak, OT, NT, DAYS, WEEKS, NT_OPTS, OT_OPTS, NOTE_MAX, PHOTO_MAX, REFL_MAX, keepMore, OT_CH, NT_CH, dayCh, readCh, otDay, ntDay, passage, iso, fromIso, addDays, nextSunday, startOn, dateOf, position, cleanState, mergeState };
+  // Tells whether words are still the ones a saved note was made from.
+  const wordsId = s => { let h = 5381; for (const c of s) h = (h * 33 ^ c.codePointAt(0)) >>> 0; return h.toString(36) + "-" + s.length; };
+  return { wordsId, isMine, way, TOPICS, TAG_MAX, cleanTags, formalAr, formalWords, langOf, lifetime, mdToHtml, mdPlain, journey, streak, OT, NT, DAYS, WEEKS, NT_OPTS, OT_OPTS, NOTE_MAX, PHOTO_MAX, REFL_MAX, keepMore, OT_CH, NT_CH, dayCh, readCh, otDay, ntDay, passage, iso, fromIso, addDays, nextSunday, startOn, dateOf, position, cleanState, mergeState };
 });

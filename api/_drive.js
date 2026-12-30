@@ -88,7 +88,9 @@ export async function gather(sub, fetchImpl) {
   for (const id of Object.keys(s.mine || {})) { const e = s.mine[id]; add("m:" + id, { kind: "mine", id, date: e.d || new Date(+id).toISOString().slice(0, 10), t: e.t, note: e.note, sn: e.sn }); for (const p of e.ph || []) if (p[0] !== "l") photos.push(p); }
   const ids = [...items.values()].map(x => x.sn).filter(Boolean), notes = {};
   for (let a = 0; a < ids.length; a += 40) (await redis(["MGET", ...ids.slice(a, a + 40).map(id => noteKey(sub, id))], fetchImpl) || []).forEach((raw, q) => { const n = parseJson(raw); if (n && typeof n === "object") notes[ids[a + q]] = n; });
-  for (const [k, it] of items) { it.n = notes[it.sn] || null; if (it.sn && !it.n) it.lost = true; if (!it.n && !String(it.note || "").trim()) items.delete(k); }
+  for (const [k, it] of items) { it.n = notes[it.sn] || null; if (it.sn && !it.n) it.lost = true;
+    const own = it.kind === "mine" && it.n && F.mdPlain(it.note || "").trim(); if (own && it.n.src !== F.wordsId(own)) it.n = null; // changed since it was organized: the file has my words alone, like the app
+    if (!it.n && !String(it.note || "").trim()) items.delete(k); }
   return { state: s, items, notes, photos };
 }
 
