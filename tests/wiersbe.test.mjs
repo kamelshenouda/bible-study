@@ -57,9 +57,9 @@ test("a note that only shares a word with my thought is left out", async () => {
   assert.deepEqual((await run([{ pair: 2, belongs: true, quote: true }])).points.map(o => o.on), ["Summer rain"], "not judged: not shown");
   assert.equal((await run([{ pair: 1, belongs: true, quote: false }])).points[0].quote, "", "a quote that says nothing by itself"); assert.deepEqual((await run([])).points, []); await assert.rejects(run({ no: 1 }), /checked/);
 });
-test("Arabic: Egyptian summary, his quote stays English with its meaning", async () => {
-  const w = world([{ points: [{ ...P, say: "ويرزبي بيقول إن ربنا بيفتح الباب، والمشي عليا أنا.", mean: "الباب بيتفتح بكلمة، بس الرجل لازم تتحرك." }], plus: [] }, [], [{ line: 1, text: "ويرزبي بيقول إن ربنا بيفتح الباب، وأنا اللي أمشي." }]]);
-  const r = await wiersbe({ ...ASK, points: ["الباب اتفتح"], lang: "ar" }, "tok", w.f, env); assert.deepEqual([r.lang, r.eg, r.points[0].say, r.points[0].mean], ["ar", true, "ويرزبي بيقول إن ربنا بيفتح الباب، وأنا اللي أمشي.", "الباب بيتفتح بكلمة، بس الرجل لازم تتحرك."]); assert.match(r.points[0].quote, /^Doors/);
+test("Arabic: a summary in Arabic, his quote stays English with its meaning", async () => {
+  const w = world([{ points: [{ ...P, say: "ويرزبي بيقول إن ربنا بيفتح الباب، والمشي عليا أنا.", mean: "الباب بيتفتح بكلمة، بس الرجل لازم تتحرك." }], plus: [] }, [{ line: 1, text: "ويرزبي بيقول إن ربنا بيفتح الباب، وأنا اللي أمشي." }]]);
+  const r = await wiersbe({ ...ASK, points: ["الباب اتفتح"], lang: "ar" }, "tok", w.f, env); assert.deepEqual([r.lang, r.points[0].say, r.points[0].mean], ["ar", "ويرزبي بيقول إن ربنا بيفتح الباب، وأنا اللي أمشي.", "الباب بيتفتح بكلمة، بس الرجل لازم تتحرك."]); assert.match(r.points[0].quote, /^Doors/);
 });
 test("the backup file shows it, and what I change there comes back", () => {
   const src = { h: "God Opens Gates", ref: "12:5–17", code: "ACT", ch: 12, en: "Acts", ar: "أعمال" };

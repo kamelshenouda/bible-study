@@ -292,9 +292,13 @@
     try {
       const { wiersbe } = await vApi("POST", null, { wiersbe: { points: s.sections.map(o => o.heading), saw: n.saw, me: n.me, chapters: [...new Set([...often, ...n.chapters])], lang: s.lang } }); if (gen !== vGen) return;
       if (vnOf(k) !== n) { wwJobs.delete(k); return trShow(k); } // changed meanwhile: asked again for the new notes
-      const ww = wiersbe && wiersbe.points.length ? wiersbe : { none: true }; let tr = n.tr;
+      const ww = wiersbe && wiersbe.points.length ? { points: wiersbe.points, plus: wiersbe.plus } : { none: true }; let eg = true, tr = n.tr;
+      if (s.lang === "ar" && !ww.none) { // in simple Egyptian, like every Arabic line; my own headings already are
+        const at3 = wwLines(ww).filter(([o, f]) => f !== "on" && o[f]); await vApi("POST", null, { egyptian: { lines: at3.map(([o, f]) => o[f]) } }).then(({ lines }) => at3.forEach(([o, f], q) => { o[f] = lines[q]; }), () => { eg = false; });
+        if (gen !== vGen) return; if (vnOf(k) !== n) { wwJobs.delete(k); return trShow(k); }
+      }
       if (tr && tr.study) { const copy = JSON.parse(JSON.stringify(ww)), at2 = wwLines(copy).filter(([o, f]) => o[f]); if (at2.length) { const { lines } = await vApi("POST", null, { translate: { lines: at2.map(([o, f]) => o[f]), to: tr.lang } }); if (gen !== vGen) return; if (vnOf(k) !== n) { wwJobs.delete(k); return trShow(k); } at2.forEach(([o, f], q) => { o[f] = lines[q]; }); } tr = { ...tr, study: { ...tr.study, ww: copy } }; }
-      const ok = await vnSave(k, { ...n, study: { ...s, ww, ...(wiersbe && wiersbe.eg === false ? { eg: false } : {}) }, tr }, gen); if (ok && ww.none && asked) wwJobs.set(k, "none"); else wwJobs.delete(k); if (ok) trShow(k); // whoever pressed the button is told, once
+      const ok = await vnSave(k, { ...n, study: { ...s, ww, ...(eg ? {} : { eg: false }) }, tr }, gen); if (ok && ww.none && asked) wwJobs.set(k, "none"); else wwJobs.delete(k); if (ok) trShow(k); // whoever pressed the button is told, once
     } catch (e) { if (gen !== vGen) return; const err = e.say || "eNet"; wwJobs.set(k, err); trShow(k); return err; }
   }
   document.addEventListener("click", e => { const b = e.target.closest("[data-ww]"); if (b) vWiersbe(+b.dataset.ww, true); });

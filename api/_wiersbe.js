@@ -6,7 +6,7 @@ import { gzipSync, gunzipSync } from "node:zlib";
 import Five from "../books/five-day-plan/src/fiveday.cjs";
 import { USFM } from "../tools/avd.mjs";
 import { redis } from "./_sync.js";
-import { ask, egyptian, translate, clean, list, unhang, numbered, fail, ME } from "./_voice.js";
+import { ask, translate, clean, list, unhang, numbered, fail, ME } from "./_voice.js";
 
 export const STORE = "five-day-plan-wiersbe"; // one hash: "ACT.12" → his pages for that chapter, sealed
 const lock = secret => { if (!secret || secret.length < 32) throw fail(503, "the commentary is not set up"); return Buffer.from(hkdfSync("sha256", secret, "five-day-plan", "wiersbe", 32)); };
@@ -96,9 +96,10 @@ const COPY = 9, APART = 700; // what he adds stands at least this many letters a
 const tidyHead = h => { const s = clean(h); return s && s.length <= 70 && !/[a-z][A-Z]|[A-Z]{3}[a-z]|\d/.test(s) ? s : ""; };
 const source = p => { const b = bookOf(p.code); return { h: tidyHead(p.h), ref: /^[\d:;,–—a-f-]+$/.test(p.ref || "") && p.ref ? p.ref : "", code: p.code, ch: p.ch, en: b[0], ar: b[1] }; };
 
-// points: the lessons of the reflection (the Study Notes' headings) → { lang, eg, points: [{ on, say, quote, mean, view, src }], plus: [{ word, … }] }
+// points: the lessons of the reflection (the Study Notes' headings) → { lang, points: [{ on, say, quote, mean, view, src }], plus: [{ word, … }] }
 // Kamel, 30 Dec: what has nothing to do with my thoughts only confuses me. So a point he says nothing about is left out, what he adds must
-// carry one of the points further, and when he speaks of none of them both lists are empty. null: no pages of his for these chapters.
+// carry one of the points further, and when he speaks of none of them both lists are empty. Arabic lines get their Egyptian reading from
+// the page in a request of its own, because the free credit makes each reading wait and one request may take 5 minutes at most. null: no pages of his for these chapters.
 export async function wiersbe({ points, saw, me, chapters, lang }, token, fetchImpl, env = process.env, trace) {
   const on = list(points), book = await pages(chapters, fetchImpl, env); if (!book.length) return null; if (!on.length) throw fail(400, "no points");
   lang = lang === "ar" ? "ar" : "en";
@@ -126,9 +127,7 @@ export async function wiersbe({ points, saw, me, chapters, lang }, token, fetchI
     if (trace) trace({ left: left.map(o => ({ n: o.n, near: o.near, word: o.word, say: o.say, quote: o.quote })), fit });
     left.forEach((o, i) => { const f = fit.find(f => f && Number(f.pair) === i + 1); if (!f || f.belongs !== true) o.say = ""; else if (f.quote !== true) o.quote = o.mean = ""; });
   }
-  if (!got.some(o => o.say)) return { lang, eg: true, points: [], plus: [] };
-  let eg = true;
-  if (lang === "ar") { const at = all.filter(o => o.say).flatMap(o => [[o, "say"], ...(o.word ? [[o, "word"]] : []), ...(o.mean ? [[o, "mean"]] : [])]); await egyptian(at.map(([o, k]) => o[k]), token, fetchImpl).then(l => at.forEach(([o, k], i) => { o[k] = l[i]; }), () => { eg = false; }); }
+  if (!got.some(o => o.say)) return { lang, points: [], plus: [] };
   const out = ({ say, quote, mean, view, src }) => ({ say, quote, mean, view, src });
-  return { lang, eg, points: got.filter(o => o.say).sort((a, b) => a.n - b.n).map(o => ({ on: on[o.n - 1], ...out(o) })), plus: plus.filter(o => o.say).map(o => ({ word: o.word, ...out(o) })) };
+  return { lang, points: got.filter(o => o.say).sort((a, b) => a.n - b.n).map(o => ({ on: on[o.n - 1], ...out(o) })), plus: plus.filter(o => o.say).map(o => ({ word: o.word, ...out(o) })) };
 }
