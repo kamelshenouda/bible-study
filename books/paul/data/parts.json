@@ -3,6 +3,7 @@
   "id": "damascus",
   "title": "The Damascus road",
   "refs": [
+   "ACT 7:58-8:4",
    "ACT 9:1-31",
    "ACT 11:19-30",
    "GAL 1:13-24"
@@ -16,6 +17,15 @@
     "p": "jer",
     "scenes": [
      {
+      "t": "Before the road: Stephen and the scattering",
+      "r": "ACT 7:58-8:4",
+      "b": [
+       "Those who stone Stephen lay their coats at the feet of a young man named Saul. Saul agrees completely with the killing.",
+       "That day a great persecution breaks out against the church in Jerusalem, and all the believers except the apostles are scattered through Judea and Samaria.",
+       "Saul goes from house to house, drags out men and women and throws them into prison. Those who are scattered tell the good news about Jesus wherever they go."
+      ]
+     },
+     {
       "t": "Letters from the high priest",
       "r": "ACT 9:1-2",
       "b": [
@@ -26,6 +36,59 @@
     ],
     "when": {
      "y": "34"
+    },
+    "also": [
+     {
+      "s": 0,
+      "k": "area",
+      "who": "The believers scatter: Judea and Samaria",
+      "whoAr": "المؤمنين بيتشتتوا: اليهودية والسامرة",
+      "d": [
+       [
+        35.0,
+        32.5
+       ],
+       [
+        35.5,
+        32.45
+       ],
+       [
+        35.5,
+        31.85
+       ],
+       [
+        35.45,
+        31.35
+       ],
+       [
+        34.9,
+        31.2
+       ],
+       [
+        34.65,
+        31.6
+       ],
+       [
+        34.85,
+        32.1
+       ]
+      ],
+      "lab": [
+       34.75,
+       31.95
+      ]
+     },
+     {
+      "s": 1,
+      "k": "mark",
+      "who": "Where the letters are for",
+      "whoAr": "المكان اللي الرسايل رايحاله",
+      "at": "dam"
+     }
+    ],
+    "out": {
+     "t": "The coloured area is approximate: the text names the region, not its borders.",
+     "tAr": "المنطقة الملوّنة تقريبية: النص بيسمّي المنطقة، مش حدودها."
     }
    },
    {
@@ -174,6 +237,60 @@
     ],
     "when": {
      "y": "37"
+    },
+    "also": [
+     {
+      "s": 0,
+      "k": "area",
+      "who": "The church has peace: Judea, Galilee, Samaria",
+      "whoAr": "الكنيسة في سلام: اليهودية والجليل والسامرة",
+      "d": [
+       [
+        35.1,
+        33.1
+       ],
+       [
+        35.6,
+        33.1
+       ],
+       [
+        35.6,
+        32.5
+       ],
+       [
+        35.5,
+        31.8
+       ],
+       [
+        35.45,
+        31.35
+       ],
+       [
+        34.9,
+        31.2
+       ],
+       [
+        34.6,
+        31.6
+       ],
+       [
+        34.85,
+        32.2
+       ],
+       [
+        34.95,
+        32.75
+       ]
+      ],
+      "lab": [
+       35.9,
+       32.2
+      ]
+     }
+    ],
+    "out": {
+     "t": "The coloured area is approximate: the text names the region, not its borders.",
+     "tAr": "المنطقة الملوّنة تقريبية: النص بيسمّي المنطقة، مش حدودها."
     }
    },
    {
@@ -193,6 +310,71 @@
     ],
     "when": {
      "y": "37–45"
+    },
+    "also": [
+     {
+      "s": 0,
+      "k": "area",
+      "who": "Syria and Cilicia",
+      "whoAr": "سورية وكيليكية",
+      "d": [
+       [
+        33.9,
+        36.9
+       ],
+       [
+        34.7,
+        37.4
+       ],
+       [
+        36.2,
+        37.3
+       ],
+       [
+        37.6,
+        36.7
+       ],
+       [
+        37.4,
+        35.2
+       ],
+       [
+        36.9,
+        33.7
+       ],
+       [
+        36.1,
+        34.4
+       ],
+       [
+        35.9,
+        35.6
+       ],
+       [
+        36.0,
+        36.5
+       ],
+       [
+        35.2,
+        36.6
+       ]
+      ],
+      "lab": [
+       37.0,
+       35.8
+      ]
+     },
+     {
+      "s": 0,
+      "k": "mark",
+      "who": "The churches here only hear about him",
+      "whoAr": "الكنايس هنا بتسمع عنه بس",
+      "at": "jud"
+     }
+    ],
+    "out": {
+     "t": "The coloured area is approximate: the text names the region, not its borders.",
+     "tAr": "المنطقة الملوّنة تقريبية: النص بيسمّي المنطقة، مش حدودها."
     }
    },
    {
@@ -216,7 +398,70 @@
      "t": "a whole year",
      "tAr": "سنة كاملة",
      "r": "ACT 11:26"
-    }
+    },
+    "also": [
+     {
+      "s": 0,
+      "k": "move",
+      "who": "The scattered believers",
+      "whoAr": "المؤمنين اللي اتشتتوا",
+      "path": [
+       "jer",
+       "phn",
+       "ant"
+      ],
+      "lp": 0.3,
+      "off": [
+       24,
+       24
+      ]
+     },
+     {
+      "s": 0,
+      "k": "move",
+      "who": "Others, to Cyprus",
+      "whoAr": "ناس تانية، لقبرس",
+      "path": [
+       "jer",
+       "cyp"
+      ],
+      "flip": true,
+      "off": [
+       -44,
+       4
+      ],
+      "lp": 0.55
+     },
+     {
+      "s": 0,
+      "k": "move",
+      "who": "Men of Cyprus and Cyrene",
+      "whoAr": "رجالة من قبرس والقيروان",
+      "path": [
+       "cyr",
+       "cyp",
+       "ant"
+      ],
+      "lp": 0.4
+     },
+     {
+      "s": 0,
+      "k": "move",
+      "who": "Barnabas, looking for Saul",
+      "whoAr": "برنابا، بيدوّر على شاول",
+      "path": [
+       "jer",
+       "ant",
+       "tar"
+      ],
+      "flip": true,
+      "lp": 0.45,
+      "off": [
+       0,
+       -26
+      ]
+     }
+    ]
    },
    {
     "id": "jer3",
@@ -238,7 +483,27 @@
      "t": "in the reign of Claudius",
      "tAr": "أيام كلوديوس",
      "r": "ACT 11:28"
-    }
+    },
+    "also": [
+     {
+      "s": 0,
+      "k": "move",
+      "who": "Agabus and the prophets",
+      "whoAr": "أغابوس والأنبيا",
+      "path": [
+       "jer",
+       "ant"
+      ],
+      "bend": -0.3
+     },
+     {
+      "s": 0,
+      "k": "mark",
+      "who": "Help for the believers in Judea",
+      "whoAr": "مساعدة للمؤمنين في اليهودية",
+      "at": "jud"
+     }
+    ]
    },
    {
     "id": "ant00",
@@ -367,7 +632,20 @@
     ],
     "when": {
      "y": "47"
-    }
+    },
+    "also": [
+     {
+      "s": 0,
+      "k": "move",
+      "who": "John Mark goes home",
+      "whoAr": "يوحنا مرقس بيرجع",
+      "path": [
+       "per",
+       "jer"
+      ],
+      "lp": 0.55
+     }
+    ]
    },
    {
     "id": "pis1",
@@ -418,6 +696,44 @@
      "t": "the next Sabbath",
      "tAr": "السبت اللي بعده",
      "r": "ACT 13:44"
+    },
+    "also": [
+     {
+      "s": 2,
+      "k": "area",
+      "who": "The word spreads through the region",
+      "whoAr": "الكلمة بتنتشر في المنطقة",
+      "d": [
+       [
+        30.5,
+        38.5
+       ],
+       [
+        31.3,
+        38.8
+       ],
+       [
+        31.9,
+        38.3
+       ],
+       [
+        31.5,
+        37.8
+       ],
+       [
+        30.7,
+        37.8
+       ]
+      ],
+      "lab": [
+       30.4,
+       38.75
+      ]
+     }
+    ],
+    "out": {
+     "t": "The coloured area is approximate: the text names the region, not its borders.",
+     "tAr": "المنطقة الملوّنة تقريبية: النص بيسمّي المنطقة، مش حدودها."
     }
    },
    {
@@ -441,6 +757,48 @@
      "t": "a long time",
      "tAr": "مدة طويلة",
      "r": "ACT 14:3"
+    },
+    "also": [
+     {
+      "s": 0,
+      "k": "area",
+      "who": "Lycaonia, where they flee",
+      "whoAr": "ليكأونية، اللي هربوا ليها",
+      "d": [
+       [
+        32.1,
+        37.68
+       ],
+       [
+        32.9,
+        37.72
+       ],
+       [
+        33.8,
+        37.6
+       ],
+       [
+        33.9,
+        37.1
+       ],
+       [
+        33.0,
+        37.0
+       ],
+       [
+        32.2,
+        37.2
+       ]
+      ],
+      "lab": [
+       33.1,
+       37.05
+      ]
+     }
+    ],
+    "out": {
+     "t": "The coloured area is approximate: the text names the region, not its borders.",
+     "tAr": "المنطقة الملوّنة تقريبية: النص بيسمّي المنطقة، مش حدودها."
     }
    },
    {
@@ -479,7 +837,26 @@
     ],
     "when": {
      "y": "47–48"
-    }
+    },
+    "also": [
+     {
+      "s": 2,
+      "k": "move",
+      "who": "Men from Antioch and Iconium",
+      "whoAr": "ناس من أنطاكية وأيقونية",
+      "path": [
+       "pis",
+       "ico",
+       "lys"
+      ],
+      "bend": 0.3,
+      "lp": 0.35,
+      "off": [
+       0,
+       -24
+      ]
+     }
+    ]
    },
    {
     "id": "der",
@@ -626,7 +1003,19 @@
     ],
     "when": {
      "y": "48–49"
-    }
+    },
+    "also": [
+     {
+      "s": 0,
+      "k": "move",
+      "who": "The men from Judea",
+      "whoAr": "الناس اللي من اليهودية",
+      "path": [
+       "jud",
+       "ant"
+      ]
+     }
+    ]
    },
    {
     "id": "jer4",
@@ -685,7 +1074,34 @@
      "t": "after fourteen years",
      "tAr": "بعد أربعتاشر سنة",
      "r": "GAL 2:1"
-    }
+    },
+    "also": [
+     {
+      "s": 0,
+      "k": "mark",
+      "who": "They tell the news in Phoenicia",
+      "whoAr": "بيحكوا الأخبار في فينيقية",
+      "at": "phn"
+     },
+     {
+      "s": 0,
+      "k": "mark",
+      "who": "And in Samaria",
+      "whoAr": "وفي السامرة",
+      "at": "smr"
+     },
+     {
+      "s": 3,
+      "k": "move",
+      "who": "The letter, with Judas and Silas",
+      "whoAr": "الرسالة، مع يهوذا وسيلا",
+      "path": [
+       "jer",
+       "ant"
+      ],
+      "bend": -0.35
+     }
+    ]
    },
    {
     "id": "ant4",
@@ -716,7 +1132,31 @@
      "t": "some time",
      "tAr": "فترة",
      "r": "ACT 15:33"
-    }
+    },
+    "also": [
+     {
+      "s": 1,
+      "k": "move",
+      "who": "Peter",
+      "whoAr": "بطرس",
+      "path": [
+       "jer",
+       "ant"
+      ],
+      "bend": 0.35
+     },
+     {
+      "s": 1,
+      "k": "move",
+      "who": "The men from James",
+      "whoAr": "ناس من عند يعقوب",
+      "path": [
+       "jer",
+       "ant"
+      ],
+      "bend": -0.35
+     }
+    ]
    }
   ]
  },
@@ -750,6 +1190,74 @@
      "t": "some days later",
      "tAr": "بعد كام يوم",
      "r": "ACT 15:36"
+    },
+    "also": [
+     {
+      "s": 0,
+      "k": "move",
+      "who": "Barnabas and John Mark",
+      "whoAr": "برنابا ويوحنا مرقس",
+      "path": [
+       "ant",
+       "cyp"
+      ]
+     },
+     {
+      "s": 0,
+      "k": "area",
+      "who": "Syria and Cilicia, with Silas",
+      "whoAr": "سورية وكيليكية، مع سيلا",
+      "d": [
+       [
+        33.9,
+        36.9
+       ],
+       [
+        34.7,
+        37.4
+       ],
+       [
+        36.2,
+        37.3
+       ],
+       [
+        37.6,
+        36.7
+       ],
+       [
+        37.4,
+        35.2
+       ],
+       [
+        36.9,
+        33.7
+       ],
+       [
+        36.1,
+        34.4
+       ],
+       [
+        35.9,
+        35.6
+       ],
+       [
+        36.0,
+        36.5
+       ],
+       [
+        35.2,
+        36.6
+       ]
+      ],
+      "lab": [
+       37.0,
+       35.8
+      ]
+     }
+    ],
+    "out": {
+     "t": "The coloured area is approximate: the text names the region, not its borders.",
+     "tAr": "المنطقة الملوّنة تقريبية: النص بيسمّي المنطقة، مش حدودها."
     }
    },
    {
@@ -813,6 +1321,64 @@
     ],
     "when": {
      "y": "50"
+    },
+    "also": [
+     {
+      "s": 0,
+      "k": "area",
+      "who": "Asia: not now",
+      "whoAr": "آسيا: مش دلوقتي",
+      "d": [
+       [
+        26.6,
+        39.6
+       ],
+       [
+        28.2,
+        39.9
+       ],
+       [
+        29.9,
+        39.1
+       ],
+       [
+        30.0,
+        37.9
+       ],
+       [
+        29.0,
+        36.9
+       ],
+       [
+        27.6,
+        36.9
+       ],
+       [
+        27.0,
+        37.9
+       ],
+       [
+        26.7,
+        38.8
+       ]
+      ],
+      "tone": "burn",
+      "lab": [
+       28.4,
+       38.2
+      ]
+     },
+     {
+      "s": 0,
+      "k": "mark",
+      "who": "Not allowed to go in",
+      "whoAr": "ما اتسمحلهمش يدخلوا",
+      "at": "bit"
+     }
+    ],
+    "out": {
+     "t": "The coloured area is approximate: the text names the region, not its borders.",
+     "tAr": "المنطقة الملوّنة تقريبية: النص بيسمّي المنطقة، مش حدودها."
     }
    },
    {
@@ -831,7 +1397,16 @@
     ],
     "when": {
      "y": "50"
-    }
+    },
+    "also": [
+     {
+      "s": 0,
+      "k": "mark",
+      "who": "“Come over and help us”",
+      "whoAr": "«اعبر وأعنا»",
+      "at": "mac"
+     }
+    ]
    },
    {
     "id": "smt",
@@ -914,7 +1489,16 @@
      "t": "some days, then many days",
      "tAr": "كام يوم، وبعدين أيام كتير",
      "r": "ACT 16:12"
-    }
+    },
+    "also": [
+     {
+      "s": 0,
+      "k": "mark",
+      "who": "Lydia’s home town",
+      "whoAr": "بلد ليدية",
+      "at": "thy"
+     }
+    ]
    },
    {
     "id": "amp",
@@ -986,7 +1570,36 @@
     ],
     "when": {
      "y": "50"
-    }
+    },
+    "also": [
+     {
+      "s": 0,
+      "k": "move",
+      "who": "Troublemakers from Thessalonica",
+      "whoAr": "اللي هيّجوا الناس من تسالونيكي",
+      "path": [
+       "the",
+       "ber"
+      ],
+      "bend": 0.35,
+      "off": [
+       0,
+       18
+      ]
+     },
+     {
+      "s": 0,
+      "k": "move",
+      "who": "Paul’s escorts, back with his message",
+      "whoAr": "اللي وصّلوا بولس، راجعين برسالته",
+      "path": [
+       "ath",
+       "ber"
+      ],
+      "bend": 0.3,
+      "lp": 0.35
+     }
+    ]
    },
    {
     "id": "ath",
@@ -1078,7 +1691,29 @@
      "t": "a year and a half, while Gallio was governor of Achaia",
      "tAr": "سنة وستة شهور، وغاليون والي على أخائية",
      "r": "ACT 18:11"
-    }
+    },
+    "also": [
+     {
+      "s": 0,
+      "k": "move",
+      "who": "Aquila and Priscilla",
+      "whoAr": "أكيلا وبريسكلا",
+      "path": [
+       "rom",
+       "cor"
+      ]
+     },
+     {
+      "s": 1,
+      "k": "move",
+      "who": "Silas and Timothy",
+      "whoAr": "سيلا وتيموثاوس",
+      "path": [
+       "mac",
+       "cor"
+      ]
+     }
+    ]
    },
    {
     "id": "cen",
@@ -1291,6 +1926,85 @@
      "t": "three months, then two years; three years in all",
      "tAr": "تلات شهور، وبعدين سنتين؛ تلات سنين كلها",
      "r": "ACT 20:31"
+    },
+    "also": [
+     {
+      "s": 0,
+      "k": "move",
+      "who": "Apollos",
+      "whoAr": "أبلوس",
+      "path": [
+       "ale",
+       "eph",
+       "cor"
+      ],
+      "lp": 0.35
+     },
+     {
+      "s": 2,
+      "k": "area",
+      "who": "All Asia hears the word",
+      "whoAr": "كل آسيا بتسمع الكلمة",
+      "d": [
+       [
+        26.6,
+        39.6
+       ],
+       [
+        28.2,
+        39.9
+       ],
+       [
+        29.9,
+        39.1
+       ],
+       [
+        30.0,
+        37.9
+       ],
+       [
+        29.0,
+        36.9
+       ],
+       [
+        27.6,
+        36.9
+       ],
+       [
+        27.0,
+        37.9
+       ],
+       [
+        26.7,
+        38.8
+       ]
+      ],
+      "lab": [
+       29.0,
+       38.75
+      ]
+     },
+     {
+      "s": 5,
+      "k": "move",
+      "who": "Timothy and Erastus",
+      "whoAr": "تيموثاوس وأرسطوس",
+      "path": [
+       "eph",
+       "mac"
+      ]
+     },
+     {
+      "s": 5,
+      "k": "mark",
+      "who": "“I must also see Rome”",
+      "whoAr": "«لازم أشوف رومية كمان»",
+      "at": "rom"
+     }
+    ],
+    "out": {
+     "t": "The coloured area is approximate: it shows roughly the Roman province of Asia, around Ephesus.",
+     "tAr": "المنطقة الملوّنة تقريبية: بتوضّح ولاية آسيا الرومانية حوالين أفسس."
     }
    },
    {
@@ -1328,7 +2042,26 @@
     ],
     "when": {
      "y": "56"
-    }
+    },
+    "also": [
+     {
+      "s": 1,
+      "k": "mark",
+      "who": "He looks for Titus here",
+      "whoAr": "بيدوّر على تيطس هنا",
+      "at": "tro"
+     },
+     {
+      "s": 2,
+      "k": "move",
+      "who": "Titus, with news from Corinth",
+      "whoAr": "تيطس، بأخبار من كورنثوس",
+      "path": [
+       "cor",
+       "mac"
+      ]
+     }
+    ]
    },
    {
     "id": "cor2",
@@ -1361,6 +2094,36 @@
      "t": "three months",
      "tAr": "تلات شهور",
      "r": "ACT 20:3"
+    },
+    "also": [
+     {
+      "s": 1,
+      "k": "move",
+      "who": "The gift for Jerusalem",
+      "whoAr": "العطية لأورشليم",
+      "path": [
+       "mac",
+       "cor",
+       "jer"
+      ],
+      "lp": 0.6
+     },
+     {
+      "s": 1,
+      "k": "move",
+      "who": "His plan: Rome, then Spain",
+      "whoAr": "خطته: رومية، وبعدها إسبانيا",
+      "path": [
+       "cor",
+       "rom",
+       "spw"
+      ],
+      "lp": 0.35
+     }
+    ],
+    "out": {
+     "t": "Spain is west of this map, so the line only points that way. Acts does not say whether Paul ever went.",
+     "tAr": "إسبانيا غرب الخريطة دي، فالخط بيشاور بس على الاتجاه. سفر الأعمال ما بيقولش لو بولس راح هناك."
     }
    },
    {
@@ -1383,7 +2146,20 @@
      "t": "after the Festival of Unleavened Bread",
      "tAr": "بعد أيام الفطير",
      "r": "ACT 20:6"
-    }
+    },
+    "also": [
+     {
+      "s": 0,
+      "k": "move",
+      "who": "The companions go ahead",
+      "whoAr": "الرفقا بيسبقوا",
+      "path": [
+       "phi",
+       "tro"
+      ],
+      "bend": 0.3
+     }
+    ]
    },
    {
     "id": "tro2",
@@ -1425,7 +2201,28 @@
     ],
     "when": {
      "y": "57"
-    }
+    },
+    "also": [
+     {
+      "s": 0,
+      "k": "move",
+      "who": "The others, by ship",
+      "whoAr": "الباقيين، بالمركب",
+      "path": [
+       "tro",
+       "ass"
+      ],
+      "bend": 0.5,
+      "off": [
+       70,
+       0
+      ]
+     }
+    ],
+    "minW": [
+     3,
+     2
+    ]
    },
    {
     "id": "mty",
@@ -1519,7 +2316,28 @@
      "t": "hurrying to reach Jerusalem by Pentecost",
      "tAr": "مستعجل يوصل أورشليم يوم الخمسين",
      "r": "ACT 20:16"
-    }
+    },
+    "also": [
+     {
+      "s": 0,
+      "k": "move",
+      "who": "The elders of Ephesus",
+      "whoAr": "شيوخ أفسس",
+      "path": [
+       "eph",
+       "mil"
+      ],
+      "bend": 0.4,
+      "off": [
+       -80,
+       0
+      ]
+     }
+    ],
+    "minW": [
+     3,
+     2
+    ]
    },
    {
     "id": "cos",
@@ -1628,7 +2446,20 @@
      "t": "many days",
      "tAr": "أيام كتير",
      "r": "ACT 21:10"
-    }
+    },
+    "also": [
+     {
+      "s": 1,
+      "k": "move",
+      "who": "Agabus",
+      "whoAr": "أغابوس",
+      "path": [
+       "jud",
+       "cae"
+      ],
+      "bend": -0.3
+     }
+    ]
    },
    {
     "id": "jer6",
@@ -1746,7 +2577,19 @@
      "t": "near the end of the seven days",
      "tAr": "قرب آخر السبع أيام",
      "r": "ACT 21:27"
-    }
+    },
+    "also": [
+     {
+      "s": 1,
+      "k": "move",
+      "who": "Jews from Asia",
+      "whoAr": "يهود من آسيا",
+      "path": [
+       "asi",
+       "jer"
+      ]
+     }
+    ]
    },
    {
     "id": "atp",
@@ -1768,7 +2611,24 @@
      "t": "that night, at nine",
      "tAr": "الليلة دي، الساعة تسعة",
      "r": "ACT 23:23"
-    }
+    },
+    "also": [
+     {
+      "s": 0,
+      "k": "move",
+      "who": "The soldiers go back",
+      "whoAr": "العساكر بيرجعوا",
+      "path": [
+       "atp",
+       "jer"
+      ],
+      "bend": 0.35
+     }
+    ],
+    "minW": [
+     3,
+     2
+    ]
    },
    {
     "id": "cae4",
@@ -1859,7 +2719,45 @@
      "t": "two years",
      "tAr": "سنتين",
      "r": "ACT 24:27"
-    }
+    },
+    "also": [
+     {
+      "s": 1,
+      "k": "move",
+      "who": "Ananias and Tertullus",
+      "whoAr": "حنانيا وترتلس",
+      "path": [
+       "jer",
+       "cae"
+      ],
+      "bend": 0.35,
+      "off": [
+       -80,
+       8
+      ]
+     },
+     {
+      "s": 4,
+      "k": "move",
+      "who": "Festus, up and back",
+      "whoAr": "فستوس، رايح وراجع",
+      "path": [
+       "cae",
+       "jer",
+       "cae"
+      ],
+      "bend": 0.75,
+      "lp": 0.25,
+      "off": [
+       80,
+       0
+      ]
+     }
+    ],
+    "minW": [
+     3,
+     2
+    ]
    },
    {
     "id": "sid",
@@ -1881,7 +2779,16 @@
      "t": "the next day",
      "tAr": "تاني يوم",
      "r": "ACT 27:3"
-    }
+    },
+    "also": [
+     {
+      "s": 0,
+      "k": "mark",
+      "who": "The ship’s home port",
+      "whoAr": "المينا اللي المركب منها",
+      "at": "adr"
+     }
+    ]
    },
    {
     "id": "myr",
@@ -1900,7 +2807,19 @@
     ],
     "when": {
      "y": "59"
-    }
+    },
+    "also": [
+     {
+      "s": 0,
+      "k": "move",
+      "who": "The ship from Alexandria",
+      "whoAr": "المركب الإسكندرانية",
+      "path": [
+       "ale",
+       "myr"
+      ]
+     }
+    ]
    },
    {
     "id": "cni",
@@ -1935,7 +2854,16 @@
      "t": "the Fast was already over",
      "tAr": "الصوم كان عدّى",
      "r": "ACT 27:9"
-    }
+    },
+    "also": [
+     {
+      "s": 0,
+      "k": "mark",
+      "who": "Where they hope to spend the winter",
+      "whoAr": "المكان اللي عايزين يشتّوا فيه",
+      "at": "phx"
+     }
+    ]
    },
    {
     "id": "cau",
@@ -1969,7 +2897,16 @@
      "t": "many days without sun or stars",
      "tAr": "أيام كتير من غير شمس ولا نجوم",
      "r": "ACT 27:20"
-    }
+    },
+    "also": [
+     {
+      "s": 0,
+      "k": "mark",
+      "who": "What the sailors fear",
+      "whoAr": "اللي البحّارة خايفين منه",
+      "at": "sts"
+     }
+    ]
    },
    {
     "id": "mal",
@@ -2090,7 +3027,26 @@
     ],
     "when": {
      "y": "60"
-    }
+    },
+    "also": [
+     {
+      "s": 0,
+      "k": "move",
+      "who": "The believers from Rome",
+      "whoAr": "المؤمنين من رومية",
+      "path": [
+       "rom",
+       "ttv",
+       "foa"
+      ],
+      "bend": 0.25,
+      "lp": 0.35
+     }
+    ],
+    "minW": [
+     3,
+     2
+    ]
    },
    {
     "id": "rom",
@@ -2189,7 +3145,33 @@
     ],
     "when": {
      "y": "62"
-    }
+    },
+    "also": [
+     {
+      "s": 0,
+      "k": "mark",
+      "who": "He hopes to come to them again",
+      "whoAr": "بيرجو يجيلهم تاني",
+      "at": "phi"
+     },
+     {
+      "s": 1,
+      "k": "mark",
+      "who": "Philemon’s guest room",
+      "whoAr": "أوضة الضيوف عند فليمون",
+      "at": "col"
+     },
+     {
+      "s": 2,
+      "k": "move",
+      "who": "His hope: Spain",
+      "whoAr": "رجاؤه: إسبانيا",
+      "path": [
+       "rom",
+       "spw"
+      ]
+     }
+    ]
    },
    {
     "id": "cre",
@@ -2245,7 +3227,16 @@
     ],
     "when": {
      "y": "63–64"
-    }
+    },
+    "also": [
+     {
+      "s": 0,
+      "k": "mark",
+      "who": "Timothy is here",
+      "whoAr": "تيموثاوس هنا",
+      "at": "eph"
+     }
+    ]
    },
    {
     "id": "nic",
@@ -2269,7 +3260,19 @@
      "t": "for the winter",
      "tAr": "عشان الشتا",
      "r": "TIT 3:12"
-    }
+    },
+    "also": [
+     {
+      "s": 0,
+      "k": "move",
+      "who": "Titus is asked to come",
+      "whoAr": "تيطس مطلوب ييجي",
+      "path": [
+       "cre",
+       "nic"
+      ]
+     }
+    ]
    },
    {
     "id": "tro3",
@@ -2293,7 +3296,23 @@
     ],
     "when": {
      "y": "64–66"
-    }
+    },
+    "also": [
+     {
+      "s": 1,
+      "k": "mark",
+      "who": "Erastus stayed",
+      "whoAr": "أرسطوس فضل هنا",
+      "at": "cor"
+     },
+     {
+      "s": 1,
+      "k": "mark",
+      "who": "Trophimus, left sick",
+      "whoAr": "تروفيمس، سابه عيان",
+      "at": "mil"
+     }
+    ]
    },
    {
     "id": "rom2",
@@ -2344,7 +3363,61 @@
      "t": "come before winter",
      "tAr": "تعالى قبل الشتا",
      "r": "2TI 4:21"
-    }
+    },
+    "also": [
+     {
+      "s": 1,
+      "k": "move",
+      "who": "Demas",
+      "whoAr": "ديماس",
+      "path": [
+       "rom",
+       "the"
+      ],
+      "bend": 0.12,
+      "lp": 0.4
+     },
+     {
+      "s": 1,
+      "k": "move",
+      "who": "Crescens",
+      "whoAr": "كريسكيس",
+      "path": [
+       "rom",
+       "gal"
+      ],
+      "bend": 0.14,
+      "lp": 0.78,
+      "off": [
+       0,
+       -14
+      ]
+     },
+     {
+      "s": 1,
+      "k": "move",
+      "who": "Titus",
+      "whoAr": "تيطس",
+      "path": [
+       "rom",
+       "dal"
+      ],
+      "bend": -0.2,
+      "lp": 0.6
+     },
+     {
+      "s": 1,
+      "k": "move",
+      "who": "Tychicus",
+      "whoAr": "تيخيكس",
+      "path": [
+       "rom",
+       "eph"
+      ],
+      "bend": -0.34,
+      "lp": 0.5
+     }
+    ]
    }
   ]
  }

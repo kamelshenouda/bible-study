@@ -51,5 +51,21 @@
  "foa": {"en": "Forum of Appius", "ar": "فورن ابيوس", "mod": "near Latina, Italy", "modAr": "جنب لاتينا، إيطاليا", "lon": 13.14, "lat": 41.43, "pos": "r"},
  "rom": {"en": "Rome", "ar": "رومية", "mod": "Rome, Italy", "modAr": "روما، إيطاليا", "lon": 12.483, "lat": 41.893, "pos": "l"},
  "cre": {"en": "Crete", "ar": "كريت", "mod": "the island of Crete, Greece", "modAr": "جزيرة كريت، اليونان", "lon": 24.9, "lat": 35.25, "pos": "b", "region": true},
- "nic": {"en": "Nicopolis", "ar": "نيكوبوليس", "mod": "near Preveza, Greece", "modAr": "جنب بريفيزا، اليونان", "lon": 20.733, "lat": 39.01, "pos": "l"}
+ "nic": {"en": "Nicopolis", "ar": "نيكوبوليس", "mod": "near Preveza, Greece", "modAr": "جنب بريفيزا، اليونان", "lon": 20.733, "lat": 39.01, "pos": "l"},
+ "cyr": {"en": "Cyrene", "ar": "القيروان", "mod": "near Shahhat, Libya", "modAr": "جنب شحات، ليبيا", "lon": 21.86, "lat": 32.82, "pos": "r"},
+ "ale": {"en": "Alexandria", "ar": "الإسكندرية", "mod": "Alexandria, Egypt", "modAr": "الإسكندرية، مصر", "lon": 29.9, "lat": 31.2, "pos": "b"},
+ "phn": {"en": "Phoenicia", "ar": "فينيقية", "mod": "the coast of Lebanon", "modAr": "ساحل لبنان", "lon": 35.6, "lat": 33.9, "pos": "r", "region": true},
+ "cyp": {"en": "Cyprus", "ar": "قبرس", "mod": "the island of Cyprus", "modAr": "جزيرة قبرص", "lon": 33.2, "lat": 35.05, "pos": "b", "region": true},
+ "jud": {"en": "Judea", "ar": "اليهودية", "mod": "the country around Jerusalem", "modAr": "المنطقة حوالين القدس", "lon": 35.0, "lat": 31.5, "pos": "l", "region": true},
+ "smr": {"en": "Samaria", "ar": "السامرة", "mod": "the hills around Nablus", "modAr": "الجبال حوالين نابلس", "lon": 35.22, "lat": 32.25, "pos": "r", "region": true},
+ "bit": {"en": "Bithynia", "ar": "بيثينية", "mod": "north-west Türkiye", "modAr": "شمال غرب تركيا", "lon": 30.3, "lat": 40.5, "pos": "r", "region": true},
+ "asi": {"en": "The province of Asia", "ar": "ولاية آسيا", "mod": "western Türkiye", "modAr": "غرب تركيا", "lon": 28.3, "lat": 38.5, "pos": "r", "region": true},
+ "thy": {"en": "Thyatira", "ar": "ثياتيرا", "mod": "Akhisar, Türkiye", "modAr": "أكهيسار، تركيا", "lon": 27.84, "lat": 38.92, "pos": "r"},
+ "spw": {"en": "Towards Spain", "ar": "ناحية إسبانيا", "mod": "west, off this map", "modAr": "غربًا، بره الخريطة دي", "lon": 9.3, "lat": 41.3, "pos": "b", "region": true},
+ "adr": {"en": "Adramyttium", "ar": "أدراميتيوم", "mod": "near Edremit, Türkiye", "modAr": "جنب إدرميت، تركيا", "lon": 27.02, "lat": 39.55, "pos": "r"},
+ "phx": {"en": "Phoenix", "ar": "فينكس", "mod": "a harbour on the south-west coast of Crete", "modAr": "مينا على ساحل كريت الجنوبي الغربي", "lon": 24.07, "lat": 35.2, "pos": "t"},
+ "sts": {"en": "The Syrtis", "ar": "السيرتس", "mod": "the sandbanks off Libya", "modAr": "الرمال قدام ساحل ليبيا", "lon": 18.6, "lat": 31.3, "pos": "r", "region": true},
+ "ttv": {"en": "Three Taverns", "ar": "الثلاثة الحوانيت", "mod": "on the road to Rome, near Cisterna, Italy", "modAr": "على طريق روما، جنب تشيستيرنا، إيطاليا", "lon": 12.86, "lat": 41.6, "pos": "l"},
+ "dal": {"en": "Dalmatia", "ar": "دلماطية", "mod": "the coast of Croatia", "modAr": "ساحل كرواتيا", "lon": 16.9, "lat": 43.6, "pos": "r", "region": true},
+ "col": {"en": "Colossae", "ar": "كولوسي", "mod": "near Honaz, Türkiye", "modAr": "جنب هوناز، تركيا", "lon": 29.26, "lat": 37.79, "pos": "r"}
 }

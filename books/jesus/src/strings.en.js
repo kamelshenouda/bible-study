@@ -24,7 +24,7 @@ const EN={
  follow:"Follow",harmony:"All four (harmony)",gName:{MAT:"Matthew",MRK:"Mark",LUK:"Luke",JHN:"John"},gAbbr:{MAT:"Mt",MRK:"Mk",LUK:"Lk",JHN:"Jn"},
  notIn:g=>`${({MAT:"Matthew",MRK:"Mark",LUK:"Luke",JHN:"John"})[g]} does not tell this`,
  following:g=>`Following ${({MAT:"Matthew",MRK:"Mark",LUK:"Luke",JHN:"John"})[g]}, in his order`,
- differ:"Where the Gospels differ",outside:"Outside the Scripture text: tradition",
+ differ:"Where the Gospels differ",outside:"Outside the Scripture text",
  noneIn:g=>`${({MAT:"Matthew",MRK:"Mark",LUK:"Luke",JHN:"John"})[g]} does not tell this part of the story.`,showAll:"Show all four Gospels",
  books:{MAT:"Matthew",MRK:"Mark",LUK:"Luke",JHN:"John",ACT:"Acts"}
 };

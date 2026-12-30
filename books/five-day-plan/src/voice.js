@@ -406,13 +406,14 @@
   function vSeen(k) { if (!vNew.delete(k)) return; vNewSave(); document.querySelectorAll(`.rcard[data-k="${k}"] .vnew`).forEach(e => e.classList.remove("vnew")); document.querySelectorAll(`.rcard[data-k="${k}"] .vtag`).forEach(e => e.remove()); }
   const vPage = (ms, n) => `<div class="vpage" style="--t:-${ms / 1000}s" aria-hidden="true">${(n < 0 ? Array(-n).fill("") : n ? vt().parts.slice(0, n) : [""]).map((h, k) => `<div style="--i:${k}">${h ? `<span>${esc(h)}</span>` : ""}<u></u>${n === 2 ? "" : `<u style="width:${84 - k * 9}%"></u>`}</div>`).join("")}</div>`;
   const vMaking = i => { const j = vJobs.get(i), p = pend()[i]; return j && !j.err && !j.idle && p ? p.study || p.noted ? "study" : "shape" : ""; };
+  // What is going on is said first, and the lines being written stand under it (Kamel, 30 Dec 2026).
   function vWait(i, card) {
     const x = vtOf(i), j = vJobs.get(i), st = card ? vMaking(i) : j && ["prep", "hear", "wHear", "look", "read"].includes(j.st) ? "hear" : "";
     if (!st) { vSince.delete(i); return ""; }
     if ((vSince.get(i) || {}).st !== st) vSince.set(i, { st, t: Date.now() });
     const ms = Date.now() - vSince.get(i).t, line = t => `<p class="vtop" role="status"><i aria-hidden="true"></i><span>${esc(t)}</span></p>`;
-    if (isMine(i) && st === "shape") return vPage(ms, -3) + line(x[j.st]) + vNo(i);
-    return st === "study" ? `<div class="vwrite"><b>${esc(x.sWrite)}</b><p class="small" role="status">${esc(j.st === "wait" ? x.wait : x.sTime)}</p>${vPage(ms, 2)}</div>${vNo(i)}` : vPage(ms, st === "shape" ? 4 : 0) + line(x[j.st]) + vNo(i);
+    if (isMine(i) && st === "shape") return line(x[j.st]) + vPage(ms, -3) + vNo(i);
+    return st === "study" ? `<div class="vwrite"><b>${esc(x.sWrite)}</b><p class="small" role="status">${esc(j.st === "wait" ? x.wait : x.sTime)}</p>${vPage(ms, 2)}</div>${vNo(i)}` : line(x[j.st]) + vPage(ms, st === "shape" ? 4 : 0) + vNo(i);
   }
   // Above the reflection in the open card: what I can do meanwhile.
   const vTop = k => vMaking(k) === "study" ? `<p class="vtop"><i aria-hidden="true"></i><span>${esc(vt().sReady)}</span></p>` : "";
