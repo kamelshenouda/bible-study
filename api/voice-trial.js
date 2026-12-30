@@ -60,7 +60,7 @@ export function makeHandler(fetchImpl = fetch, env = process.env) {
         const once = async make => { if (!RUNS.has(req.url)) { const p = make(); RUNS.set(req.url, p); p.catch(() => RUNS.delete(req.url)); } return RUNS.get(req.url); };
         if (step.get("step") === "study") return send(200, await once(async () => { const s = await study({ transcript: said, saw: JSON.parse(step.get("saw") || "[]"), me: JSON.parse(step.get("me") || "[]"), chapters: [step.get("ch") || "JON 1"] }, token, fetchImpl, true); return { ms: Date.now() - t0, study: s, formal: formalWords(JSON.stringify({ ...s, sections: s.sections.map(({ verse, ...o }) => o) })) }; }));
         if (step.get("step") === "wiersbe") { const l = step.get("lang") === "ar" ? "ar" : "en", points = JSON.parse(step.get("points") || "null"), ch = [step.get("ch") || "ACT 12"];
-          return send(200, await once(async () => { const w = await wiersbe({ ...(points ? { points, saw: [], me: [] } : ASK[l]), chapters: ch, lang: l }, token, fetchImpl, env); return { ms: Date.now() - t0, passages: (await pages(ch, fetchImpl, env)).length, w }; })); }
+          return send(200, await once(async () => { const steps = [], w = await wiersbe({ ...(points ? { points, saw: [], me: [] } : ASK[l]), chapters: ch, lang: l }, token, fetchImpl, env, x => steps.push(x)); return { steps, ms: Date.now() - t0, passages: (await pages(ch, fetchImpl, env)).length, w }; })); }
         const out = step.get("step") === "translate" ? await translate(ar ? LINES.ar : LINES.en, ar ? "en" : "ar", token, fetchImpl) : await shape(ar ? TALK.ar : TALK.en, token, fetchImpl, "", step.get("think") ? "" : "low");
         return send(200, { ms: Date.now() - t0, out });
       }

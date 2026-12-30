@@ -11,7 +11,7 @@ const KEY = "k".repeat(40), env = { WIERSBE_KEY: KEY };
 const TEXT = "The gate opened by itself, yet the man had to walk through it. The old preacher said, “Bread comes to those who bake it.” Doors move at a word, but feet must still be lifted. Perhaps he hummed a tune on the way out into the cold street.";
 const DB = { "ACT.12": seal({ s: [{ t: "A TITLE", h: "God Opens Gates", ref: "12:5–17", text: TEXT }, { t: "A TITLE", h: "TENthe scrambled", ref: "12:18", text: "The king was proud and the crowd was loud." }] }, "ACT.12", KEY) };
 const world = (replies, fit) => { const asked = [], fitted = [], f = async (url, o) => { const b = JSON.parse(o.body); if (url.includes("redis")) { if (b[0] === "HSET") for (let i = 2; i < b.length; i += 2) DB[b[i]] = b[i + 1]; return { ok: true, json: async () => ({ result: b[0] === "HGET" ? (assert.equal(b[1], STORE), DB[b[2]] ?? null) : 1 }) }; }
-  const fits = b.messages[0].content.startsWith("A person thought"); if (fits) fitted.push(b); else asked.push(b); const r = fits ? (fit || [...b.messages[1].content.matchAll(/^(\d+)\. THOUGHT/gm)].map(m => ({ pair: +m[1], belongs: true }))) : replies[asked.length - 1]; return { ok: true, json: async () => ({ choices: [{ finish_reason: "stop", message: { content: JSON.stringify(r) } }] }) }; }; return { asked, fitted, f }; };
+  const fits = b.messages[0].content.startsWith("A person thought"); if (fits) fitted.push(b); else asked.push(b); const r = fits ? (fit || [...b.messages[1].content.matchAll(/^(\d+)\. THOUGHT/gm)].map(m => ({ pair: +m[1], belongs: true, quote: true }))) : replies[asked.length - 1]; return { ok: true, json: async () => ({ choices: [{ finish_reason: "stop", message: { content: JSON.stringify(r) } }] }) }; }; return { asked, fitted, f }; };
 const ASK = { points: ["The gate opened", "Summer rain"], saw: ["The gate opened."], me: [], chapters: ["ACT 12"], lang: "en" };
 const P = { point: 1, from: 1, say: "Wiersbe says God moves the door and leaves the walking to me.", quote: "Doors move at a word, but feet must still be lifted", mean: "x", view: false };
 
@@ -53,9 +53,9 @@ test("what he adds stands in his text, away from what the points already tell", 
 });
 test("a note that only shares a word with my thought is left out", async () => {
   const two = { ...P, point: 2, say: "Wiersbe tells of the street.", quote: "" }, run = fit => wiersbe(ASK, "tok", world([{ points: [P, two], plus: [] }, []], fit).f, env);
-  assert.deepEqual((await run([{ pair: 1, belongs: true }, { pair: 2, belongs: false }])).points.map(o => o.on), ["The gate opened"]);
-  assert.deepEqual((await run([{ pair: 2, belongs: true }])).points.map(o => o.on), ["Summer rain"], "not judged: not shown");
-  assert.deepEqual((await run([])).points, []); await assert.rejects(run({ no: 1 }), /checked/);
+  assert.deepEqual((await run([{ pair: 1, belongs: true, quote: true }, { pair: 2, belongs: false }])).points.map(o => o.on), ["The gate opened"]);
+  assert.deepEqual((await run([{ pair: 2, belongs: true, quote: true }])).points.map(o => o.on), ["Summer rain"], "not judged: not shown");
+  assert.equal((await run([{ pair: 1, belongs: true, quote: false }])).points[0].quote, "", "a quote that says nothing by itself"); assert.deepEqual((await run([])).points, []); await assert.rejects(run({ no: 1 }), /checked/);
 });
 test("Arabic: Egyptian summary, his quote stays English with its meaning", async () => {
   const w = world([{ points: [{ ...P, say: "ويرزبي بيقول إن ربنا بيفتح الباب، والمشي عليا أنا.", mean: "الباب بيتفتح بكلمة، بس الرجل لازم تتحرك." }], plus: [] }, [], [{ line: 1, text: "ويرزبي بيقول إن ربنا بيفتح الباب، وأنا اللي أمشي." }]]);
