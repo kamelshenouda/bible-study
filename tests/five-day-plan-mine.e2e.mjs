@@ -17,7 +17,7 @@ const fake = async (url, o = {}) => {
     const out = c.startsWith("You put") ? T[L].note : c.startsWith("You translate") ? [...b.messages[1].content.matchAll(/^(\d+)\. /gm)].map(m => ({ line: +m[1], text: (/EGYPTIAN/.test(c) ? "سطر بالعربي " : "English line ") + m[1] })) : [];
     return { ok: true, json: async () => ({ choices: [{ finish_reason: "stop", message: { content: JSON.stringify(out) } }] }) }; }
   const [c, k, ...v] = b, s = sets.get(k) || new Set();
-  const result = c === "INCR" ? (db.set(k, String(Number(db.get(k) || 0) + 1)), Number(db.get(k))) : c === "EXPIRE" ? 1 : c === "SET" ? (db.set(k, v[0]), "OK") : c === "GET" ? db.get(k) ?? null : c === "MGET" ? [k, ...v].map(x => db.get(x) ?? null) : c === "SADD" ? (sets.set(k, s.add(v[0])), 1) : c === "SREM" ? v.filter(x => s.delete(x)).length : c === "SCARD" ? s.size : c === "SMEMBERS" ? [...s] : ([k, ...v].forEach(x => { db.delete(x); sets.delete(x); }), 1);
+  const result = c === "HGET" ? null : c === "INCR" ? (db.set(k, String(Number(db.get(k) || 0) + 1)), Number(db.get(k))) : c === "EXPIRE" ? 1 : c === "SET" ? (db.set(k, v[0]), "OK") : c === "GET" ? db.get(k) ?? null : c === "MGET" ? [k, ...v].map(x => db.get(x) ?? null) : c === "SADD" ? (sets.set(k, s.add(v[0])), 1) : c === "SREM" ? v.filter(x => s.delete(x)).length : c === "SCARD" ? s.size : c === "SMEMBERS" ? [...s] : ([k, ...v].forEach(x => { db.delete(x); sets.delete(x); }), 1);
   return { ok: true, json: async () => ({ result }) };
 };
 const H = { "/api/five-day-plan-voice": voice(fake, { REFLECTION_EMAILS: "kamel@example.com" }), "/api/five-day-plan": sync(fake), "/api/five-day-plan-session": session(fake, { REFLECTION_EMAILS: "kamel@example.com" }) };

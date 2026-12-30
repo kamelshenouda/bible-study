@@ -17,7 +17,7 @@ const fake = async (url, o = {}) => {
   const b = JSON.parse(o.body); if (url.includes("ai-gateway")) { const c = b.messages[0].content, t = T[L]; const out = c.startsWith("You put") ? { title: t.b[0], parts: [{ heading: t.b[1].h, blocks: [{ p: t.b[1].items[0].s }] }] } : c.startsWith("You turn") ? { ...t.note, passage: "", chapters: ["GEN 1"] } : [];
     return { ok: true, json: async () => ({ choices: [{ finish_reason: "stop", message: { content: JSON.stringify(out) } }] }) }; }
   const [c, k, ...v] = b, s = sets.get(k) || new Set();
-  const result = c === "INCR" ? 1 : c === "EXPIRE" ? 1 : c === "SET" ? (db.set(k, v[0]), "OK") : c === "GET" ? db.get(k) ?? null : c === "MGET" ? [k, ...v].map(x => db.get(x) ?? null) : c === "SADD" ? (sets.set(k, s.add(v[0])), 1) : c === "SREM" ? v.filter(x => s.delete(x)).length : c === "SCARD" ? s.size : c === "SMEMBERS" ? [...s] : ([k, ...v].forEach(x => { db.delete(x); sets.delete(x); }), 1);
+  const result = c === "HGET" ? null : c === "INCR" ? 1 : c === "EXPIRE" ? 1 : c === "SET" ? (db.set(k, v[0]), "OK") : c === "GET" ? db.get(k) ?? null : c === "MGET" ? [k, ...v].map(x => db.get(x) ?? null) : c === "SADD" ? (sets.set(k, s.add(v[0])), 1) : c === "SREM" ? v.filter(x => s.delete(x)).length : c === "SCARD" ? s.size : c === "SMEMBERS" ? [...s] : ([k, ...v].forEach(x => { db.delete(x); sets.delete(x); }), 1);
   return { ok: true, json: async () => ({ result }) };
 };
 const H = { "/api/five-day-plan-voice": (await api("five-day-plan-voice"))(fake, env), "/api/five-day-plan": (await api("five-day-plan"))(fake), "/api/five-day-plan-session": (await api("five-day-plan-session"))(fake, env), "/api/five-day-plan-photos": (await api("five-day-plan-photos"))(fake) };
