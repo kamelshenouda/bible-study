@@ -1,8 +1,8 @@
 /* English interface strings for The Nations of Genesis 10. Names, scenes and notes come from data/. */
 const EN={
- docTitle:"The Nations of Genesis 10",brand:"← All studies",eyebrow:"Bible study · Genesis 4, 5 and 10",
+ docTitle:"The Nations of Genesis 10",brand:"← All studies",eyebrow:"Bible study · Genesis 4, 5, 10 and 11",
  h1:"The <span class=\"grad\">Nations</span> of Genesis 10",
- lead:"Ten generations from Adam to Noah, then the families of his three sons after the flood.",
+ lead:"Ten generations from Adam to Noah, then the families of his three sons after the flood, and the Tower of Babel.",
  dark:"Dark",light:"Light",langBtn:"عربي",
  walk:"Walk the story",hint:"Tap a name for its card.",hintOne:"Tap Japheth, Ham or Shem to open the family. Tap any other name for its card.",names:"names",
  prev:"Previous scene",next:"Next scene",play:"Play",pause:"Pause",close:"Close",

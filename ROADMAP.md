@@ -10,11 +10,11 @@
 
 ## Live: Adam to Jesus (`books/adam-to-jesus`), https://bible.kamelnabil.com/adam-to-jesus/
 
-- One family line with 59 key people, for youth in a study or on their own. Next: try it with 3 to 5 of them before adding names. See `books/adam-to-jesus/NOTES.md`.
+- One family line with 72 key people and their close families, for youth in a study or on their own. Next: try it with 3 to 5 of them. See `books/adam-to-jesus/NOTES.md`.
 
 ## Live: The Nations of Genesis 10 (`books/nations`), https://bible.kamelnabil.com/nations/
 
-- An interactive family tree of the names in Genesis 4, 5 and 10, in English and Arabic. Went live on 26 Dec 2026. See `books/nations/NOTES.md`.
+- An interactive family tree of the names in Genesis 4, 5 and 10, with the Tower of Babel (11:1-9) as its closing scene, in English and Arabic. Went live on 26 Dec 2026. See `books/nations/NOTES.md`.
 
 ## Live: The Miracles of Jesus (`books/miracles`), https://bible.kamelnabil.com/miracles/
 

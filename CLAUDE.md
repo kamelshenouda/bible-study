@@ -52,7 +52,7 @@ commentary/            your copies of commentary books (gitignored, never commit
 dist/                  build output (gitignored; Vercel builds it)
 ```
 
-Each book can have its own kind of page (C2): Daniel is a timeline, `books/nations/` (Genesis 4, 5 and 10) is a family tree, and Paul's and Jesus' journeys are animated maps on the shared engine in `shared/map/` (its images go in `books/paul/assets/` and are listed under `page.assets` in `book.json`, which the build copies next to the page). When a second book needs something Daniel already has (verse tooltips, the Arabic switch, the theme toggle, story mode), move that piece into `shared/` and have both books use it. Don't copy it. Pull it out when the second book actually needs it, not in advance.
+Each book can have its own kind of page (C2): Daniel is a timeline, `books/nations/` (Genesis 4, 5, 10 and 11:1-9) is a family tree, and Paul's and Jesus' journeys are animated maps on the shared engine in `shared/map/` (its images go in `books/paul/assets/` and are listed under `page.assets` in `book.json`, which the build copies next to the page). When a second book needs something Daniel already has (verse tooltips, the Arabic switch, the theme toggle, story mode), move that piece into `shared/` and have both books use it. Don't copy it. Pull it out when the second book actually needs it, not in advance.
 
 ## Build, test, deploy
 
