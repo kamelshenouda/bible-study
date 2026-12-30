@@ -1046,12 +1046,15 @@
   }
   // Only what is on the screen is drawn: the plan panel, the Journal and "my journey" are drawn when they are opened,
   // and opening any of them calls render().
+  // A finished entrance still keeps each part of the page in a layer of its own, and the writing box can't rise above the cards
+  // from inside one (Kamel's screenshots, 30 Dec 2026). So it is taken off once it is over, or as soon as the writing begins.
+  let enterT = 0; const settle = () => { clearTimeout(enterT); document.querySelectorAll(".view.enter,#today.dayin").forEach(v => v.classList.remove("enter", "dayin")); };
   function render() {
     renderStatic(); renderViews(); lifeFill(); renderToday(); renderSheet(); renderJourneyToggle(); renderReader(); renderExp(); renderEmpty();
     if (jOpen || look() && planOpen) { renderStats(); renderShelves(); renderYearRing(); renderMoments(); }
     if (planOpen) { renderWhy(); renderChart(); renderTabs(); if (lookOpen("days")) renderWeeks(); renderLater(); }
     if (view === "journal") renderJournal();
-    renderSync(); animateRing(); reveal(); $("momentsB").classList.toggle("fresh", entering); if (entering) { const v = document.querySelector(".view:not([hidden])"); if (v && !calm) { v.classList.remove("enter"); void v.offsetWidth; v.classList.add("enter"); } entering = false; } }
+    renderSync(); animateRing(); reveal(); $("momentsB").classList.toggle("fresh", entering); if (entering) { const v = document.querySelector(".view:not([hidden])"); if (v && !calm) { v.classList.remove("enter"); void v.offsetWidth; v.classList.add("enter"); clearTimeout(enterT); enterT = setTimeout(settle, 900); } entering = false; } }
 
   // ---------- events ----------
   const tickPart = (i, l, from, k) => { // k: one chapter of the reading; without it, all of them
@@ -1243,7 +1246,7 @@
     const root = document.documentElement; if (box ? wrBox === box || !vv || !look() || !phone.matches : !wrBox) return;
     // The box carries its own class: an iPhone can put the cursor in it and still not count it as :focus.
     clearTimeout(wrT); document.querySelectorAll(".redit.wr").forEach(e => e.classList.remove("wr"));
-    if (box) { if (!wrBox) wrY = scrollY; wrBox = box; root.classList.add("writing"); box.closest(".redit").classList.add("wr"); wrFit(); wrT = setTimeout(() => { if (!kbUp()) writing(null); }, 1000); }
+    if (box) { settle(); if (!wrBox) wrY = scrollY; wrBox = box; root.classList.add("writing"); box.closest(".redit").classList.add("wr"); wrFit(); wrT = setTimeout(() => { if (!kbUp()) writing(null); }, 1000); }
     else { wrBox = null; root.classList.remove("writing"); window.scrollTo({ top: wrY, behavior: "instant" }); }
   }
   if (vv) ["resize", "scroll"].forEach(n => vv.addEventListener(n, wrFit));
