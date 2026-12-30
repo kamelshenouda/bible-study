@@ -4,14 +4,16 @@
    CFG: key (storage prefix), minW [desktop, mobile] (smallest camera width in degrees), minZoom (smallest view width),
    gospels (Jesus: the four Gospel book codes, which turns on the harmony / one-Gospel switch and the badges),
    nearW (pins and country names with near:true show only when the view is narrower than this many degrees; near can also be its own number),
+   A stop can have "also": what else the text shows there, drawn after the traveller's own route and only at that stop. Each: s (scene number), k, who/whoAr, and
+   move: path [places] (someone else's journey) · span: path [a,b] (from here to there) · area: d [[lon,lat]...] (tone "burn" for destruction) · look: at (north, south, east, west) · mark: at. Labels: lab [lon,lat] (area), lp (how far along the line), off [x,y] pixels.
    hours (show short trips in hours), pace [fast, slow] (km a day on foot; 30 to 20 if not set). LETTERS is Paul's only. */
 let CFG,PLACES,COUNTRIES,PARTS,LETTERS,BASE,VD,WB,EN,AR;
 const $=s=>document.querySelector(s);
 const ENV=`<svg class="env" viewBox="0 0 14 10" aria-hidden="true"><rect x=".7" y=".7" width="12.6" height="8.6" rx="1.4"/><path d="M1.2 1.6 7 5.8l5.8-4.2"/></svg>`;
 const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");
 /* the page's own words, the same for every map */
-const PAGE={en:{brand:"Bible Maps",choose:"Choose a map",ot:"Old Testament",nt:"New Testament",home:"← All studies",failed:"The map could not load. Check the connection, then try again.",retry:"Try again",look:"Switch between terrain and clean"},
- ar:{brand:"خرايط الكتاب المقدس",choose:"اختار خريطة",ot:"العهد القديم",nt:"العهد الجديد",home:"→ كل الدراسات",failed:"الخريطة ما فتحتش. اتأكد من النت وجرّب تاني.",retry:"جرّب تاني",look:"بدّل بين التضاريس والبسيطة"}};
+const PAGE={en:{brand:"Bible Maps",choose:"Choose a map",ot:"Old Testament",nt:"New Testament",home:"← All studies",failed:"The map could not load. Check the connection, then try again.",retry:"Try again",look:"Switch between terrain and clean",on:"On the map",others:"Other people",dirs:["North","East","South","West"]},
+ ar:{brand:"خرايط الكتاب المقدس",choose:"اختار خريطة",ot:"العهد القديم",nt:"العهد الجديد",home:"→ كل الدراسات",failed:"الخريطة ما فتحتش. اتأكد من النت وجرّب تاني.",retry:"جرّب تاني",look:"بدّل بين التضاريس والبسيطة",on:"على الخريطة",others:"ناس تانية",dirs:["شمال","شرق","جنوب","غرب"]}};
 const ls={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
 /* language, theme and terrain are shared by all the maps; the part and the Gospel being followed are kept for each map */
 const SHARED=["lang","theme","map"];
@@ -82,7 +84,7 @@ svg.innerHTML=`<defs><linearGradient id="rg" gradientUnits="userSpaceOnUse"><sto
 <g id="relief">${LAYERS.map(L=>`<image data-n="${L.name}" x="${L.x0}" y="${L.y0}" width="${L.x1-L.x0}" height="${L.y1-L.y0}" preserveAspectRatio="none"/>`).join("")}</g>
 <path id="land" d="${BASE.countries.map(c=>c.d).join("")}"/>
 ${BASE.lakes?`<path id="lakes" d="${BASE.lakes}"/>`:""}${BASE.rivers?`<path id="rivers" d="${BASE.rivers}"/>`:""}
-<g id="routes"></g>`;
+<g id="areas"></g><g id="routes"></g><g id="also"></g>`;
 routesEl=$("#routes");land=$("#land");lakesEl=$("#lakes");riversEl=$("#rivers");
 }
 let LEGS=[];
@@ -122,13 +124,78 @@ function strokes(){
   for(let i=1;i<LEGS.length;i++){const l=LEGS[i];if(!l)continue;l.el.style.strokeWidth=(l.by==="land"?2.8:l.by==="unk"?3.2:2.2)*u+"px";
     if(!l.shown){l.el.style.strokeDasharray=l.L+"px "+l.L+"px";l.el.style.strokeDashoffset=l.L+"px";}
     else if(l.done){l.el.style.strokeDasharray=l.by==="sea"?`${7*u}px ${6*u}px`:l.by==="unk"?`${.01*u}px ${7*u}px`:"none";l.el.style.strokeDashoffset="0px";}}
+  alsoStrokes(u);
   land.style.strokeWidth=.8*u+"px";
   if(lakesEl)lakesEl.style.strokeWidth=.8*u+"px";if(riversEl)riversEl.style.strokeWidth=1.2*u+"px";
 }
+/* what else the text shows at a stop (see "also" at the top) */
+let ALSO=[];
+const NS="http://www.w3.org/2000/svg",LOOK=.24;
+const alsoIds=x=>x.path||(x.at?[x.at]:[]);
+const alsoPts=x=>x.d?x.d.map(([a,b])=>[a,my(b)]):x.k==="look"?[[0,-1],[1,0],[0,1],[-1,0]].map(([a,b])=>{const [X,Y]=XY(x.at);return [X+a*LOOK,Y+b*LOOK];}):alsoIds(x).map(XY);
+const alsoWho=x=>esc(isAr()?x.whoAr:x.who);
+function alsoPath(x){
+  const f=n=>n.toFixed(4);
+  if(x.k==="area"){const q=alsoPts(x),m=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2],s=m(q[q.length-1],q[0]);
+    return `M${s.map(f)}`+q.map((c,i)=>`Q${c.map(f)} ${m(c,q[(i+1)%q.length]).map(f)}`).join("")+"Z";}
+  const q=x.path.map(XY);let d=`M${q[0].map(f)}`;
+  for(let i=1;i<q.length;i++){const [a,b]=q[i-1],[c,e]=q[i],k=x.k==="span"?0:.14*(x.flip?-1:1);d+=`Q${f((a+c)/2+(e-b)*k)},${f((b+e)/2-(c-a)*k)} ${f(c)},${f(e)}`;}
+  return d;
+}
+function clearAlso(){for(const a of ALSO)clearTimeout(a.t);ALSO=[];const g=$("#also");if(g)g.innerHTML=$("#areas").innerHTML="";pinsEl.querySelectorAll(".xl,.pin.xp").forEach(e=>e.remove());PINS=PINS.filter(p=>!p.x);}
+function label(cls,html,xy,off){const el=document.createElement("div");el.className="xl "+cls;el.innerHTML=html;pinsEl.appendChild(el);PINS.push({el,xy,x:true,off});return el;}
+function drawAlso(wait,only){ /* only: one item by itself, after its chip is tapped */
+  clearAlso();const all=part.stops[cur].also||[],list=only===undefined?all:[all[only]];
+  pinsEl.classList.toggle("has-also",all.length>0);
+  for(const p of PINS)if(p.id)p.el.classList.toggle("lookat",list.some(x=>x.k==="look"&&x.at===p.id));
+  list.forEach((x,n)=>{
+    const at=wait===null?0:wait+n*1300,tone=x.k==="area"||x.k==="look"||x.k==="span"?(x.tone||"land"):"who",els=[],a={els,paths:[]};
+    for(const id of alsoIds(x)){
+      const has=PINS.find(p=>p.id===id);if(has){if(has.near)els.push(has.el);continue;}
+      const p=PLACES[id],el=document.createElement("div");el.className="pin xp"+(p.region?" region":"");el.dataset.p=id;
+      el.innerHTML=`<i></i><div class="pl ${p.pos||"r"}"><b>${esc(pname(id))}</b><span>${esc(pmod(id))}</span></div>`;pinsEl.appendChild(el);PINS.push({el,xy:XY(id),x:true});els.push(el);
+    }
+    const add=(d,cls,to)=>{const e=document.createElementNS(NS,"path");e.setAttribute("d",d);e.setAttribute("class",`xa ${tone} ${cls}`);$(to).appendChild(e);return e;};
+    if(x.k==="area"){els.push(add(alsoPath(x),"fill","#areas"));const q=alsoPts(x);
+      els.push(label(tone,alsoWho(x),x.lab?[x.lab[0],my(x.lab[1])]:[q.reduce((t,c)=>t+c[0],0)/q.length,q.reduce((t,c)=>t+c[1],0)/q.length]));}
+    else if(x.k==="look"){const [X,Y]=XY(x.at);alsoPts(x).forEach(([a1,b1],i)=>{a.paths.push(add(`M${X+(a1-X)*.22},${Y+(b1-Y)*.22}L${a1},${b1}`,"line","#also"));
+      els.push(label(tone+" dir",PAGE[lang].dirs[i],[X+(a1-X)*1.16,Y+(b1-Y)*1.16]));});}
+    else if(x.k!=="mark"){const e=add(alsoPath(x),"line"+(x.k==="span"?" span":""),"#also");a.paths.push(e);
+      const L=e.getTotalLength(),m=e.getPointAtLength(L*(x.lp||.5));els.push(label(tone,alsoWho(x),[m.x,m.y],x.off));}
+    a.paths=a.paths.map(e=>({e,L:e.getTotalLength(),done:false,span:x.k==="span"}));
+    /* arrow heads: drawn in screen units by strokes() */
+    for(const q of a.paths){q.h=document.createElementNS(NS,"path");q.h.setAttribute("class",`xh ${tone}`);$("#also").appendChild(q.h);if(q.span){q.h2=q.h.cloneNode();$("#also").appendChild(q.h2);}}
+    ALSO.push(a);
+    const show=()=>{els.forEach(e=>e.classList.add("in"));
+      for(const q of a.paths){if(wait===null||RM){q.done=true;continue;}
+        q.e.getBoundingClientRect();q.on=true;q.e.style.transition="stroke-dashoffset 1.1s cubic-bezier(.45,0,.2,1)";q.e.style.strokeDashoffset="0px";}
+      if(a.paths.some(q=>q.on))a.t=setTimeout(()=>{a.paths.forEach(q=>{q.on=false;q.done=true;q.e.style.transition="none";});strokes();},1150);
+      else strokes();};
+    if(wait===null||RM)show();else a.t=setTimeout(show,at);
+  });
+  place();
+}
+function alsoStrokes(u){
+  for(const a of ALSO)for(const q of a.paths){
+    q.e.style.strokeWidth=2.4*u+"px";
+    if(!q.done&&!q.on){q.e.style.strokeDasharray=q.L+"px "+q.L+"px";q.e.style.strokeDashoffset=q.L+"px";}
+    else if(q.done){q.e.style.strokeDasharray=`${6*u}px ${5*u}px`;q.e.style.strokeDashoffset="0px";}
+    const head=(h,l0,l1)=>{if(!h)return;h.style.opacity=q.done?1:0;const p=q.e.getPointAtLength(l1),o=q.e.getPointAtLength(l0),g=Math.atan2(p.y-o.y,p.x-o.x),z=9*u,c=(t,k)=>`${p.x+Math.cos(g+t)*k},${p.y+Math.sin(g+t)*k}`;
+      h.setAttribute("d",`M${p.x},${p.y}L${c(2.6,z)}L${c(-2.6,z)}Z`);};
+    const e=Math.min(7*u,q.L*.2);head(q.h,Math.max(0,q.L-e-8*u),q.L-e);if(q.h2)head(q.h2,Math.min(q.L,e+8*u),e);
+  }
+}
+/* a chip under its scene: shows that part of the story on the map */
+function alsoChips(s,i,k){const l=(s.also||[]).map((x,j)=>[x,j]).filter(([x])=>(x.s||0)===k);
+  return l.length?`<div class="xcs">${l.map(([x,j])=>`<button class="xc${x.k==="mark"?" mk":""} ${x.k==="move"||x.k==="mark"?"who":x.tone||"land"}" data-also="${i}:${j}" aria-label="${PAGE[lang].on}: ${alsoWho(x)}">${alsoWho(x)}</button>`).join("")}</div>`:"";}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-also]");if(!b)return;const [i,j]=b.dataset.also.split(":").map(Number);stop();
+  if(i!==cur)go(i,false);
+  const x=part.stops[i].also[j];drawAlso(200,j);fly(target([],alsoPts(x)),RM?0:900);
+  if(box.getBoundingClientRect().top<-60)$("#stage").scrollIntoView({behavior:RM?"auto":"smooth"});});
 /* pins and country labels */
 let PINS=[];
 function buildPins(){
-  pinsEl.innerHTML="";PINS=[];
+  clearAlso();pinsEl.innerHTML="";PINS=[];
   for(const c of COUNTRIES){const d=document.createElement("div");d.className="cty"+(c.sea?" sea":"")+(c.near?" near":"");d.textContent=isAr()?c.ar:c.en;pinsEl.appendChild(d);PINS.push({el:d,xy:[c.lon,my(c.lat)],near:c.near});}
   const ids=part.stops?[...new Set(part.stops.map(s=>s.p))]:[];
   const ctx=Object.keys(PLACES).filter(k=>PLACES[k].ctx&&!ids.includes(k));
@@ -144,7 +211,7 @@ function buildPins(){
 function place(){
   const W=box.clientWidth,H=box.clientHeight;
   svg.setAttribute("viewBox",`${vb.x} ${vb.y} ${vb.w} ${vb.h}`);
-  for(const p of PINS){if(p.near)p.el.classList.toggle("show",vb.w<(p.near===true?CFG.nearW||0:p.near));const x=(p.xy[0]-vb.x)/vb.w*W,y=(p.xy[1]-vb.y)/vb.h*H;p.el.style.transform=(p.el.classList.contains("cty")?`translate(${x}px,${y}px) translate(-50%,-50%)`:`translate(${x}px,${y}px)`);}
+  for(const p of PINS){if(p.near)p.el.classList.toggle("show",vb.w<(p.near===true?CFG.nearW||0:p.near));const x=(p.xy[0]-vb.x)/vb.w*W+(p.off?p.off[0]:0),y=(p.xy[1]-vb.y)/vb.h*H+(p.off?p.off[1]:0);p.el.style.transform=(p.el.classList.contains("cty")||p.el.classList.contains("xl")?`translate(${x}px,${y}px) translate(-50%,-50%)`:`translate(${x}px,${y}px)`);}
   strokes();
 }
 function pinState(){
@@ -155,12 +222,12 @@ function pinState(){
     p.el.classList.toggle("now",p.id===now);p.el.classList.toggle("off",!visited.has(p.id)&&!p.el.classList.contains("ctx"));}
 }
 /* camera */
-function target(ids){
+function target(ids,more=[]){
   const W=box.clientWidth,H=box.clientHeight,d=desk(),card=d?440:16;
   const hd=$("#head"),ht=hd?hd.offsetTop+hd.offsetHeight+24:150;
   const av={l:isAr()?card:96,r:isAr()?96:card,t:Math.max(d?150:80,ht),b:d?110:120};
   if(!d){av.l=56;av.r=56;}
-  const pts=ids.map(XY),xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]);
+  const pts=[...ids.map(XY),...more],xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]);
   let x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
   const aw=Math.max(W-av.l-av.r,120),ah=Math.max(H-av.t-av.b,120);
   const mw=part.minW||CFG.minW||[6,3.6],minW=d?mw[0]:mw[1];
@@ -182,7 +249,7 @@ function camFor(i){
   const s=part.stops,ids=[s[i].p];
   if(i>0)ids.push(s[i-1].p);
   if(i<s.length-1)ids.push(s[i+1].p);
-  return target(ids);
+  return target(ids,(s[i].also||[]).flatMap(alsoPts));
 }
 const overview=()=>target(part.stops.map(s=>s.p));
 
@@ -219,7 +286,7 @@ function card(){
   let h=`<div class="fade"><div class="label">${cur===0?U.start:U.stop(cur+1,n)}</div><h2>${title}</h2><div class="mod">${sub}</div>${badges(s)}${tr}${whenHTML(part.stops[cur])}</div>`;
   if(s.via)h+=`<p class="fade sref" style="margin-top:12px">${U.via}</p>`;
   if(part.recon)h+=`<p class="fade recon">${esc(U.recon)}</p>`;
-  for(const sc of s.scenes||[])h+=`<div class="fade"><h3>${esc(sc.t)}</h3>${sceneRef(sc.r)}<ul>${sc.b.map(b=>`<li>${esc(b)}</li>`).join("")}</ul></div>`;
+  (s.scenes||[]).forEach((sc,k)=>{h+=`<div class="fade"><h3>${esc(sc.t)}</h3>${sceneRef(sc.r)}<ul>${sc.b.map(b=>`<li>${esc(b)}</li>`).join("")}</ul>${alsoChips(s,cur,k)}</div>`;});
   if(s.letters)h+=`<div class="fade">${lettersHTML(s.letters)}</div>`;
   if(s.diff||s.out||s.note)h+=`<div class="fade">${diffHTML(s)}</div>`;
   h+=`<div class="fade"><button class="pill det" id="det">${U.details}</button></div>`;
@@ -253,7 +320,7 @@ function ctrl(){
   <button class="pill solid" id="play">${playing?U.pause:(cur>=n-1?U.restart:(started&&cur>0?U.resume:U.play))}</button>
   <button class="pill ic" id="next" aria-label="${U.next}" ${cur>=n-1?"disabled":""}>${isAr()?"←":"→"}</button>
   <div class="dots">${P.stops.map((s,i)=>`<button class="${i<=cur?"on":""} ${i===cur?"now":""} ${s.via?"via":""}" data-i="${i}" aria-label="${esc(pname(s.p))}"></button>`).join("")}</div>
-  <div class="key"><span><i></i>${U.byLand}</span>${PARTS.some(p=>(p.stops||[]).some(s=>s.by==="sea"))?`<span><i class="d"></i>${U.bySea}</span>`:""}${part.stops.some(s=>s.by==="unk")?`<span><i class="u"></i>${U.byUnk}</span>`:""}</div>`;
+  <div class="key"><span><i></i>${U.byLand}</span>${PARTS.some(p=>(p.stops||[]).some(s=>s.by==="sea"))?`<span><i class="d"></i>${U.bySea}</span>`:""}${part.stops.some(s=>s.by==="unk")?`<span><i class="u"></i>${U.byUnk}</span>`:""}${part.stops.some(s=>(s.also||[]).some(x=>x.k==="move"))?`<span><i class="o"></i>${PAGE[lang].others}</span>`:""}</div>`;
   $("#prev").onclick=()=>{stop();go(cur-1,true)};
   $("#next").onclick=()=>{stop();go(cur+1,true)};
   $("#play").onclick=()=>playing?stop():play();
@@ -265,6 +332,7 @@ function go(i,animate){
   const forward=i===cur+1;cur=i;started=true;
   showLegs(i,animate&&forward);
   pinState();card();ctrl();
+  drawAlso(animate?(forward&&LEGS[i]?1400:700):null);
   fly(camFor(i),animate?1300:0);
   document.querySelectorAll(".st").forEach(el=>el.classList.toggle("cur",+el.dataset.i===i));
 }
@@ -336,7 +404,7 @@ function story(){
     const w=WB.m[s.id];
     const op=!closed.has(s.id);
     h+=`<article class="st${op?"":" shut"}" data-i="${i}" data-id="${s.id}"><span class="n num">${k+1}</span><div class="top"><button class="tog" aria-expanded="${op}" aria-label="${op?U.collapse:U.expand}"><span class="chev" aria-hidden="true"></span><h3>${esc(pname(s.p))}</h3></button><span class="mod">${esc(pmod(s.p))}</span><button class="go" data-go="${i}">${U.showMap}</button></div><div class="body">${badges(s)}${whenHTML(part.stops[i])}`;
-    for(const sc of s.scenes)h+=`<div class="sc"><h4>${esc(sc.t)}</h4>${sceneRef(sc.r)}<ul>${sc.b.map(b=>`<li>${esc(b)}</li>`).join("")}</ul></div>`;
+    s.scenes.forEach((sc,j)=>{h+=`<div class="sc"><h4>${esc(sc.t)}</h4>${sceneRef(sc.r)}<ul>${sc.b.map(b=>`<li>${esc(b)}</li>`).join("")}</ul>${alsoChips(s,i,j)}</div>`;});
     if(s.letters)h+=lettersHTML(s.letters);
     h+=diffHTML(s);
     if(w){h+=`<details class="wb"><summary>${U.wb}</summary>`;
@@ -423,7 +491,7 @@ function render(intro){
     vb=overview();place();showLegs(0,false);pinState();card();ctrl();
     introT=setTimeout(()=>go(0,true),700);
   }else{
-    showLegs(cur,false);pinState();card();ctrl();fly(camFor(cur),0);
+    showLegs(cur,false);pinState();card();ctrl();drawAlso(null);fly(camFor(cur),0);
   }
 }
 /* ---------- free map: drag to pan, wheel or pinch to zoom, + / − / fit ---------- */
@@ -466,7 +534,7 @@ const zoomEl=document.createElement("div");zoomEl.className="zoom";box.appendChi
 function zoomUI(){zoomEl.innerHTML=`<button class="pill ic" data-z="in" aria-label="${U.zoomIn}">+</button><button class="pill ic" data-z="out" aria-label="${U.zoomOut}">−</button><button class="pill ic" data-z="fit" aria-label="${U.fit}" title="${U.fit}">⤢</button><button class="pill ic lk" data-z="look" aria-label="${PAGE[lang].look}" title="${PAGE[lang].look}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4 3.5 8.5 12 13l8.5-4.5zM3.5 13 12 17.5 20.5 13"/></svg></button>`;}
 zoomEl.onclick=e=>{const b=e.target.closest("[data-z]");if(!b)return;const W=box.clientWidth,H=box.clientHeight;
   if(b.dataset.z==="look"){$(look==="terrain"?"#s-clean":"#s-terrain").click();return;}
-  if(b.dataset.z==="fit"){fly(camFor(cur),RM?0:700);return;}
+  if(b.dataset.z==="fit"){drawAlso(null);fly(camFor(cur),RM?0:700);return;}
   user();const t={...vb};const f=b.dataset.z==="in"?.6:1/.6;const ux=vb.x+vb.w/2,uy=vb.y+vb.h/2;
   const nv={x:ux-vb.w*f/2,y:uy-vb.h*f/2,w:vb.w*f,h:vb.h*f};vb=nv;clampVB();const tgt={...vb};vb=t;fly(tgt,RM?0:350);};
 let rz;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(()=>{if(part&&part.stops)fly(camFor(cur),0);},120);});

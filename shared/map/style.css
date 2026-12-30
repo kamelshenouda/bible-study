@@ -310,3 +310,28 @@ footer p{margin:0 0 8px;max-width:860px}
 @media (max-width:900px){.mapmenu{width:min(320px,calc(100vw - 32px))}.mapbtn{font-size:14px;padding:6px 14px}}
 /* on a phone the bar has room for the map's name, the language and the theme: the terrain switch moves onto the map */
 @media (max-width:600px){.bar .brand,#style-seg{display:none}.zoom .lk{display:grid}}
+
+/* what else the text shows at a stop: other people's journeys (coral), the land (green), destruction (red) */
+:root,[data-theme="light"]{--who:#c74f00;--landc:#3c851b;--burn:#d6363c}
+[data-theme="dark"]{--who:#FFB27A;--landc:#C4F951;--burn:#FF8A8A}
+.who{--x:var(--who)}.land{--x:var(--landc)}.burn{--x:var(--burn)}
+.xa{fill:none;stroke:var(--x);stroke-linecap:round;stroke-linejoin:round}
+.xa.fill{stroke:none;fill:var(--x);opacity:0;transition:opacity .8s}
+.xa.fill.in{opacity:.24}
+.xh{fill:var(--x);opacity:0;transition:opacity .25s}
+.xl{position:absolute;left:0;top:0;font-family:Montserrat,sans-serif;font-weight:600;font-size:12px;line-height:1.3;color:var(--x);background:var(--halo);padding:2px 7px;border-radius:4px;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .5s;z-index:3}
+.xl.in{opacity:1}
+.xl.dir{font-size:11px;background:none;padding:0;text-shadow:0 0 4px var(--halo),0 0 8px var(--halo)}
+[dir="rtl"] .xl{font-family:Cairo,sans-serif;font-weight:700;font-size:13px}
+.pin.xp{opacity:0;cursor:default;transition:opacity .5s}.pin.xp.in,.pin.near.in{opacity:1}
+.pin.xp i{border-color:var(--who)}
+.xcs{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.xc{font-family:Montserrat,sans-serif;font-weight:600;font-size:12px;line-height:1.4;color:var(--x);background:none;border:1px solid var(--x);border-radius:4px;padding:4px 10px;cursor:pointer;min-height:32px;text-align:start}
+.xc::before{content:"";display:inline-block;width:14px;border-top:2px dashed var(--x);vertical-align:middle;margin-inline-end:7px}
+.xc:hover,.xc:focus-visible{background:var(--halo)}
+[dir="rtl"] .xc{font-family:Cairo,sans-serif;font-weight:700;font-size:13px}
+.key i.o{border-top:2.5px dashed var(--who)}
+.xc.mk::before{width:9px;height:9px;border:1.5px dashed var(--x);border-radius:50%}
+.has-also .pin.off:not(.in) .pl,.has-also .pin.now .pl span{opacity:0}
+.pin.lookat .pl{margin-top:-24px}
+.pin .pl.rb{left:12px;top:4px}
