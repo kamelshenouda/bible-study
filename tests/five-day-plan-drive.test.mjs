@@ -138,3 +138,9 @@ test("the nightly run: 30 days of safety copies and the first of every month", a
   const d = w.at(f => /everything/.test(f.name)).map(f => f.name.slice(0, 10)).sort(); assert.equal(d.length, 33); assert.deepEqual(d.slice(0, 3), ["2026-12-29", "2027-01-01", "2027-02-01"]); assert.equal(d.at(-1), "2027-03-08");
   const r = { end() {} }; await daily({ headers: {} }, r); assert.equal(r.statusCode, 400);
 });
+
+test("a reflection I gave another date has it in its file, and keeps it after an edit in Drive", async () => {
+  const w = await on(); await w.sync(); const p = w.plan(); p.days[0].dt = "2026-02-01"; if (p.days[0].more) p.days[0].more[1].dt = "2026-02-02"; p.days[0].t = w.now; w.plan(p); await w.sync();
+  assert.match(w.k("r:0").name, /^2026-02-01 Day 1 /); assert.match(w.k("r:0.1").name, /^2026-02-02 Day 1 /);
+  w.edit("r:0.1", t => t + "\nAnd one more line."); await w.sync(); assert.equal(w.plan().days[0].more[1].dt, "2026-02-02"); assert.equal(w.plan().days[0].dt, "2026-02-01");
+});

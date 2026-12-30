@@ -82,7 +82,7 @@ export async function gather(sub, fetchImpl) {
   const items = new Map(), photos = [], add = (k, it) => { if (String(it.note || "").trim() || it.sn) items.set(k, it); };
   for (const i of Object.keys(s.days).map(Number)) {
     const d = s.days[i], at = { kind: "bible", i, day: i + 1, date: F.iso(F.dateOf(s.start, i, s.lag)), t: d.t, reading: { en: [F.passage(F.otDay(i, s.ot), F.OT, "en"), F.passage(F.ntDay(i, s.nt), F.NT, "en")].join("; "), ar: [F.passage(F.otDay(i, s.ot), F.OT, "ar"), F.passage(F.ntDay(i, s.nt), F.NT, "ar")].join("؛ ") } };
-    add("r:" + i, { ...at, slot: 0, note: d.note, sn: d.sn }); for (const q of Object.keys(d.more || {})) add(`r:${i}.${q}`, { ...at, slot: +q, note: d.more[q].note, sn: d.more[q].sn });
+    add("r:" + i, { ...at, date: d.dt || at.date, slot: 0, note: d.note, sn: d.sn }); for (const q of Object.keys(d.more || {})) add(`r:${i}.${q}`, { ...at, date: d.more[q].dt || at.date, slot: +q, note: d.more[q].note, sn: d.more[q].sn });
     for (const id of d.ph || []) if (id[0] !== "l") photos.push(id);
   }
   for (const id of Object.keys(s.mine || {})) { const e = s.mine[id]; add("m:" + id, { kind: "mine", id, date: e.d || new Date(+id).toISOString().slice(0, 10), t: e.t, note: e.note, sn: e.sn }); for (const p of e.ph || []) if (p[0] !== "l") photos.push(p); }
@@ -106,7 +106,7 @@ async function bring(sub, it, got, fetchImpl, now) {
   const mine = it.kind === "mine", d = mine ? (s.mine || {})[it.id] : s.days[it.i]; if (!d) return false;
   const cur = it.slot ? (d.more || {})[it.slot] || {} : d; if ((cur.sn || "") !== (it.sn || "") || (cur.note || "") !== (it.note || "")) return false; // changed in the app this very moment: next time
   const p = { note: got.note, sn }, t = Math.max(now, (d.t || 0) + 1);
-  if (mine) s.mine[it.id] = { ...d, ...p, t }; else s.days[it.i] = it.slot ? { ...d, more: { ...d.more, [it.slot]: p }, t } : { ...d, ...p, t };
+  if (mine) s.mine[it.id] = { ...d, ...p, t }; else s.days[it.i] = it.slot ? { ...d, more: { ...d.more, [it.slot]: { ...cur, ...p } }, t } : { ...d, ...p, t };
   await redis(["SET", planKey(sub), JSON.stringify(F.cleanState(s))], fetchImpl);
   return true;
 }
