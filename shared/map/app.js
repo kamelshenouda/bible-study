@@ -5,7 +5,7 @@
    gospels (Jesus: the four Gospel book codes, which turns on the harmony / one-Gospel switch and the badges),
    nearW (pins and country names with near:true show only when the view is narrower than this many degrees; near can also be its own number),
    A stop can have "also": what else the text shows there, drawn after the traveller's own route and only at that stop. Each: s (scene number), k, who/whoAr, and
-   move: path [places] (someone else's journey) · span: path [a,b] (from here to there) · area: d [[lon,lat]...] (tone "burn" for destruction) · look: at (north, south, east, west) · mark: at. Labels: lab [lon,lat] (area), lp (how far along the line), off [x,y] pixels.
+   move: path [places] (someone else's journey) · span: path [a,b] (from here to there) · area: d [[lon,lat]...] (tone "burn" for destruction) · look: at (north, south, east, west) · mark: at. Labels: lab [lon,lat] (area), lp (how far along the line), off [x,y] pixels, bend (how much the line curves, minus for the other side; .14 if not set). minW on a stop or an item: [desktop, phone] how close the map may come there, in degrees.
    hours (show short trips in hours), pace [fast, slow] (km a day on foot; 30 to 20 if not set). LETTERS is Paul's only. */
 let CFG,PLACES,COUNTRIES,PARTS,LETTERS,BASE,VD,WB,EN,AR;
 const $=s=>document.querySelector(s);
@@ -58,9 +58,15 @@ let GOS=null,view="all";
 const refsOf=sc=>[sc.r,...(sc.also||[])];
 const tellsIn=(s,g)=>(s.scenes||[]).some(sc=>refsOf(sc).some(r=>r.startsWith(g+" ")));
 const posIn=(s,g)=>{for(const sc of s.scenes||[])for(const r of refsOf(sc))if(r.startsWith(g+" ")){const m=r.match(/ (\d+)(?::(\d+))?/);return +m[1]*1000+(+m[2]||0);}return 1e9;};
+/* one Gospel: only what its own scenes tell stays on the map, numbered by the scenes still shown */
+function ownAlso(s){
+  if(!s.also)return s;
+  let n=0;const at=s.scenes.map(sc=>refsOf(sc).some(r=>r.startsWith(view+" "))?n++:-1);
+  return {...s,also:s.also.filter(x=>at[x.s||0]>=0).map(x=>({...x,s:at[x.s||0]}))};
+}
 function viewPart(p){
   if(!GOS||view==="all"||!p.stops)return p;
-  const stops=p.stops.filter(s=>tellsIn(s,view)).sort((a,b)=>posIn(a,view)-posIn(b,view));
+  const stops=p.stops.filter(s=>tellsIn(s,view)).sort((a,b)=>posIn(a,view)-posIn(b,view)).map(ownAlso);
   return {...p,stops:stops.length?stops:null,none:!stops.length};
 }
 function sceneView(P){
@@ -139,10 +145,10 @@ function alsoPath(x){
   if(x.k==="area"){const q=alsoPts(x),m=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2],s=m(q[q.length-1],q[0]);
     return `M${s.map(f)}`+q.map((c,i)=>`Q${c.map(f)} ${m(c,q[(i+1)%q.length]).map(f)}`).join("")+"Z";}
   const q=x.path.map(XY);let d=`M${q[0].map(f)}`;
-  for(let i=1;i<q.length;i++){const [a,b]=q[i-1],[c,e]=q[i],k=x.k==="span"?0:.14*(x.flip?-1:1);d+=`Q${f((a+c)/2+(e-b)*k)},${f((b+e)/2-(c-a)*k)} ${f(c)},${f(e)}`;}
+  for(let i=1;i<q.length;i++){const [a,b]=q[i-1],[c,e]=q[i],k=x.k==="span"?0:x.bend??.14*(x.flip?-1:1);d+=`Q${f((a+c)/2+(e-b)*k)},${f((b+e)/2-(c-a)*k)} ${f(c)},${f(e)}`;}
   return d;
 }
-function clearAlso(){for(const a of ALSO)clearTimeout(a.t);ALSO=[];const g=$("#also");if(g)g.innerHTML=$("#areas").innerHTML="";pinsEl.querySelectorAll(".xl,.pin.xp").forEach(e=>e.remove());PINS=PINS.filter(p=>!p.x);}
+function clearAlso(){for(const a of ALSO)clearTimeout(a.t);ALSO=[];const g=$("#also");if(g)g.innerHTML=$("#areas").innerHTML="";pinsEl.querySelectorAll(".xl,.pin.xp").forEach(e=>e.remove());pinsEl.querySelectorAll(".pin.in").forEach(e=>e.classList.remove("in"));PINS=PINS.filter(p=>!p.x);}
 function label(cls,html,xy,off){const el=document.createElement("div");el.className="xl "+cls;el.innerHTML=html;pinsEl.appendChild(el);PINS.push({el,xy,x:true,off});return el;}
 function drawAlso(wait,only){ /* only: one item by itself, after its chip is tapped */
   clearAlso();const all=part.stops[cur].also||[],list=only===undefined?all:[all[only]];
@@ -151,13 +157,13 @@ function drawAlso(wait,only){ /* only: one item by itself, after its chip is tap
   list.forEach((x,n)=>{
     const at=wait===null?0:wait+n*1300,tone=x.k==="area"||x.k==="look"||x.k==="span"?(x.tone||"land"):"who",els=[],a={els,paths:[]};
     for(const id of alsoIds(x)){
-      const has=PINS.find(p=>p.id===id);if(has){if(has.near)els.push(has.el);continue;}
+      const has=PINS.find(p=>p.id===id);if(has){els.push(has.el);continue;}
       const p=PLACES[id],el=document.createElement("div");el.className="pin xp"+(p.region?" region":"");el.dataset.p=id;
       el.innerHTML=`<i></i><div class="pl ${p.pos||"r"}"><b>${esc(pname(id))}</b><span>${esc(pmod(id))}</span></div>`;pinsEl.appendChild(el);PINS.push({el,xy:XY(id),x:true});els.push(el);
     }
     const add=(d,cls,to)=>{const e=document.createElementNS(NS,"path");e.setAttribute("d",d);e.setAttribute("class",`xa ${tone} ${cls}`);$(to).appendChild(e);return e;};
     if(x.k==="area"){els.push(add(alsoPath(x),"fill","#areas"));const q=alsoPts(x);
-      els.push(label(tone,alsoWho(x),x.lab?[x.lab[0],my(x.lab[1])]:[q.reduce((t,c)=>t+c[0],0)/q.length,q.reduce((t,c)=>t+c[1],0)/q.length]));}
+      els.push(label(tone,alsoWho(x),x.lab?[x.lab[0],my(x.lab[1])]:[q.reduce((t,c)=>t+c[0],0)/q.length,q.reduce((t,c)=>t+c[1],0)/q.length],x.off));}
     else if(x.k==="look"){const [X,Y]=XY(x.at);alsoPts(x).forEach(([a1,b1],i)=>{a.paths.push(add(`M${X+(a1-X)*.22},${Y+(b1-Y)*.22}L${a1},${b1}`,"line","#also"));
       els.push(label(tone+" dir",PAGE[lang].dirs[i],[X+(a1-X)*1.16,Y+(b1-Y)*1.16]));});}
     else if(x.k!=="mark"){const e=add(alsoPath(x),"line"+(x.k==="span"?" span":""),"#also");a.paths.push(e);
@@ -190,7 +196,7 @@ function alsoChips(s,i,k){const l=(s.also||[]).map((x,j)=>[x,j]).filter(([x])=>(
   return l.length?`<div class="xcs">${l.map(([x,j])=>`<button class="xc${x.k==="mark"?" mk":""} ${x.k==="move"||x.k==="mark"?"who":x.tone||"land"}" data-also="${i}:${j}" aria-label="${PAGE[lang].on}: ${alsoWho(x)}">${alsoWho(x)}</button>`).join("")}</div>`:"";}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-also]");if(!b)return;const [i,j]=b.dataset.also.split(":").map(Number);stop();
   if(i!==cur)go(i,false);
-  const x=part.stops[i].also[j];drawAlso(200,j);fly(target([],alsoPts(x)),RM?0:900);
+  const x=part.stops[i].also[j];drawAlso(200,j);fly(target([],alsoPts(x),x.minW||part.stops[i].minW),RM?0:900);
   if(box.getBoundingClientRect().top<-60)$("#stage").scrollIntoView({behavior:RM?"auto":"smooth"});});
 /* pins and country labels */
 let PINS=[];
@@ -222,7 +228,7 @@ function pinState(){
     p.el.classList.toggle("now",p.id===now);p.el.classList.toggle("off",!visited.has(p.id)&&!p.el.classList.contains("ctx"));}
 }
 /* camera */
-function target(ids,more=[]){
+function target(ids,more=[],min){
   const W=box.clientWidth,H=box.clientHeight,d=desk(),card=d?440:16;
   const hd=$("#head"),ht=hd?hd.offsetTop+hd.offsetHeight+24:150;
   const av={l:isAr()?card:96,r:isAr()?96:card,t:Math.max(d?150:80,ht),b:d?110:120};
@@ -230,7 +236,7 @@ function target(ids,more=[]){
   const pts=[...ids.map(XY),...more],xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]);
   let x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
   const aw=Math.max(W-av.l-av.r,120),ah=Math.max(H-av.t-av.b,120);
-  const mw=part.minW||CFG.minW||[6,3.6],minW=d?mw[0]:mw[1];
+  const mw=min||part.minW||CFG.minW||[6,3.6],minW=d?mw[0]:mw[1];
   let bw=Math.max(x1-x0,minW),bh=Math.max(y1-y0,minW*ah/aw);
   bw*=1.25;bh*=1.25;
   const s=Math.min(aw/bw,ah/bh),cx=(x0+x1)/2,cy=(y0+y1)/2;
@@ -248,8 +254,8 @@ function fly(t,ms){
 function camFor(i){
   const s=part.stops,ids=[s[i].p];
   if(i>0)ids.push(s[i-1].p);
-  if(i<s.length-1)ids.push(s[i+1].p);
-  return target(ids,(s[i].also||[]).flatMap(alsoPts));
+  if(i<s.length-1&&(i||!s[i].minW))ids.push(s[i+1].p); /* a first stop with its own minW stays close */
+  return target(ids,(s[i].also||[]).flatMap(alsoPts),s[i].minW);
 }
 const overview=()=>target(part.stops.map(s=>s.p));
 

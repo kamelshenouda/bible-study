@@ -377,5 +377,17 @@
   "lat": 32.76,
   "pos": "l",
   "region": true
- }
+ },
+ "est": {"en": "The east", "ar": "المشرق", "mod": "the text does not name the country", "modAr": "النص ما بيسمّيش البلد", "lon": 37.6, "lat": 31.75, "pos": "t", "region": true},
+ "day": {"en": "A day’s journey", "ar": "مسيرة يوم", "mod": "the text names no place", "modAr": "النص ما بيسمّيش مكان", "lon": 35.27, "lat": 32.05, "pos": "r", "region": true},
+ "ram": {"en": "Ramah", "ar": "الرامة", "mod": "er-Ram, north of Jerusalem", "modAr": "الرام، شمال القدس", "lon": 35.232, "lat": 31.854, "pos": "r"},
+ "aen": {"en": "Aenon, near Salim", "ar": "عين نون، بقرب ساليم", "mod": "site uncertain, in the Jordan valley", "modAr": "المكان مش مؤكد، في وادي الأردن", "lon": 35.55, "lat": 32.38, "pos": "r"},
+ "syi": {"en": "Syria", "ar": "سورية", "mod": "the land to the north-east", "modAr": "الأرض شمال شرق", "lon": 36.3, "lat": 33.6, "pos": "r", "region": true},
+ "lks": {"en": "The lakeshore", "ar": "شط البحيرة", "mod": "Sea of Galilee; the spot is not named", "modAr": "بحر الجليل؛ المكان بالظبط مش مذكور", "lon": 35.553, "lat": 32.862, "pos": "rb", "region": true},
+ "idu": {"en": "Idumea", "ar": "أدومية", "mod": "south of Judea", "modAr": "جنوب اليهودية", "lon": 34.95, "lat": 31.3, "pos": "l", "region": true},
+ "mch": {"en": "Machaerus", "ar": "مكاور", "mod": "Josephus names this fortress; the Gospels name no place", "modAr": "يوسيفوس بيسمّي الحصن ده؛ الأناجيل ما بتسمّيش مكان", "lon": 35.624, "lat": 31.567, "pos": "r"},
+ "chz": {"en": "Chorazin", "ar": "كورزين", "mod": "Khirbet Karazeh, north of the lake, Israel", "modAr": "خربة كرازة، شمال البحيرة، إسرائيل", "lon": 35.564, "lat": 32.911, "pos": "t"},
+ "tbc": {"en": "Tiberias", "ar": "طبرية", "mod": "Tiberias, Israel", "modAr": "طبرية، إسرائيل", "lon": 35.531, "lat": 32.786, "pos": "l"},
+ "hak": {"en": "The potter’s field", "ar": "حقل الفخاري", "mod": "tradition: Hakeldama, Hinnom Valley", "modAr": "التقليد: حقل دما، وادي هنوم", "lon": 35.2335, "lat": 31.7682, "pos": "b"},
+ "hrd": {"en": "Where Herod is staying", "ar": "مكان إقامة هيرودس", "mod": "the text does not say; many suggest the Hasmonean palace", "modAr": "النص ما بيقولش؛ ناس كتير بترجّح قصر الحشمونيين", "lon": 35.2318, "lat": 31.7768, "pos": "b"}
 }
