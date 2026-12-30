@@ -4,7 +4,7 @@
   "title": "Birth and childhood",
   "refs": [
    "MAT 1:18-2:23",
-   "LUK 1:26-2:52"
+   "LUK 1:5-2:52"
   ],
   "date": "c. 6 BC – AD 8",
   "with": "Mary and Joseph, with the child Jesus",
@@ -44,7 +44,16 @@
      "t": "in the sixth month of Elizabeth’s pregnancy",
      "tAr": "في الشهر السادس من حَبَل أليصابات",
      "r": "LUK 1:26"
-    }
+    },
+    "also": [
+     {
+      "s": 0,
+      "k": "mark",
+      "who": "Elizabeth, six months pregnant",
+      "whoAr": "أليصابات، حامل في الشهر السادس",
+      "at": "jud"
+     }
+    ]
    },
    {
     "id": "jud1",
@@ -78,6 +87,15 @@
        "Filled with the Holy Spirit, Zechariah prophesies: God has visited his people and raised up a mighty Saviour from the house of David; and you, my child, will be called the prophet of the Most High.",
        "The child grows and becomes strong in spirit, and lives in the wilderness until he appears publicly to Israel."
       ]
+     },
+     {
+      "t": "Earlier: Zechariah in the temple",
+      "r": "LUK 1:5-25",
+      "b": [
+       "Zechariah the priest and his wife Elizabeth are righteous before God, but they have no children and both are very old.",
+       "While he burns incense in the temple, the angel Gabriel appears: your prayer has been heard. Elizabeth will bear you a son, and you will name him John.",
+       "Zechariah asks how he can be sure. Because he did not believe, he will be unable to speak until the day it happens. When his days of service end he goes home, and Elizabeth becomes pregnant."
+      ]
      }
     ],
     "when": {
@@ -85,7 +103,19 @@
      "t": "Mary stays about three months",
      "tAr": "مريم قعدت حوالي تلات شهور",
      "r": "LUK 1:56"
-    }
+    },
+    "also": [
+     {
+      "s": 3,
+      "k": "move",
+      "who": "Zechariah goes home",
+      "whoAr": "زكريا بيرجع بيته",
+      "path": [
+       "tem",
+       "jud"
+      ]
+     }
+    ]
    },
    {
     "id": "naz2",
@@ -163,6 +193,48 @@
      "t": "while Quirinius was governor of Syria; named on the eighth day",
      "tAr": "وكيرينيوس والي سوريا؛ واتسمّى في اليوم التامن",
      "r": "LUK 2:2"
+    },
+    "also": [
+     {
+      "s": 3,
+      "k": "area",
+      "who": "The shepherds’ fields",
+      "whoAr": "حقول الرعاة",
+      "d": [
+       [
+        35.215,
+        31.735
+       ],
+       [
+        35.275,
+        31.73
+       ],
+       [
+        35.285,
+        31.69
+       ],
+       [
+        35.225,
+        31.683
+       ]
+      ],
+      "lab": [
+       35.3,
+       31.665
+      ],
+      "off": [
+       80,
+       14
+      ],
+      "minW": [
+       0.15,
+       0.1
+      ]
+     }
+    ],
+    "out": {
+     "t": "The fields are drawn next to Bethlehem. Luke says only that the shepherds were nearby.",
+     "tAr": "الحقول مرسومة جنب بيت لحم. لوقا بيقول بس إن الرعاة كانوا في المنطقة."
     }
    },
    {
@@ -246,7 +318,41 @@
        "MAT 2:16"
       ]
      }
-    ]
+    ],
+    "also": [
+     {
+      "s": 0,
+      "k": "move",
+      "who": "The wise men",
+      "whoAr": "المجوس",
+      "path": [
+       "est",
+       "tem",
+       "bet"
+      ],
+      "lp": 0.4,
+      "bend": -0.08,
+      "off": [
+       0,
+       -14
+      ]
+     },
+     {
+      "s": 1,
+      "k": "move",
+      "who": "Home by another road",
+      "whoAr": "بيرجعوا من طريق تاني",
+      "path": [
+       "bet",
+       "est"
+      ],
+      "bend": -0.12
+     }
+    ],
+    "out": {
+     "t": "Matthew says “from the east” and names no country, so the line only shows the direction.",
+     "tAr": "متى بيقول «من المشرق» وما بيسمّيش بلد، فالخط بيوضّح الاتجاه بس."
+    }
    },
    {
     "id": "egy",
@@ -280,7 +386,49 @@
     "out": {
      "t": "Matthew does not say where in Egypt they stayed. The Coptic Church keeps a tradition of the Holy Family’s journey through many places in Egypt, from Sinai and the Delta to Upper Egypt; it is tradition, not the Scripture text.",
      "tAr": "متى مش بيقول فين في مصر قعدوا. الكنيسة القبطية عندها تقليد عن رحلة العيلة المقدسة في أماكن كتير في مصر، من سينا والدلتا لحد الصعيد؛ ده تقليد، مش نص الكتاب."
-    }
+    },
+    "also": [
+     {
+      "s": 1,
+      "k": "area",
+      "who": "Bethlehem and the area around it",
+      "whoAr": "بيت لحم وكل حدودها",
+      "d": [
+       [
+        35.12,
+        31.76
+       ],
+       [
+        35.28,
+        31.76
+       ],
+       [
+        35.29,
+        31.65
+       ],
+       [
+        35.12,
+        31.64
+       ]
+      ],
+      "tone": "burn",
+      "lab": [
+       35.1,
+       31.56
+      ],
+      "off": [
+       50,
+       16
+      ]
+     },
+     {
+      "s": 1,
+      "k": "mark",
+      "who": "“A cry is heard in Ramah”",
+      "whoAr": "«صوت سمع في الرامة»",
+      "at": "ram"
+     }
+    ]
    },
    {
     "id": "naz3",
@@ -310,7 +458,16 @@
      "t": "when Herod died",
      "tAr": "لما هيرودس مات",
      "r": "MAT 2:19"
-    }
+    },
+    "also": [
+     {
+      "s": 0,
+      "k": "mark",
+      "who": "Archelaus rules here",
+      "whoAr": "أرخيلاوس بيحكم هنا",
+      "at": "jud"
+     }
+    ]
    },
    {
     "id": "tem2",
@@ -342,6 +499,25 @@
      "t": "when he was twelve, at Passover; found after three days",
      "tAr": "لما كان عنده اتناشر سنة، في عيد الفصح؛ لقوه بعد تلات أيام",
      "r": "LUK 2:42"
+    },
+    "also": [
+     {
+      "s": 0,
+      "k": "move",
+      "who": "His parents, a day out and back",
+      "whoAr": "أبوه وأمه، يوم سفر ورجوع",
+      "path": [
+       "tem",
+       "day",
+       "tem"
+      ],
+      "bend": 0.3,
+      "lp": 0.3
+     }
+    ],
+    "out": {
+     "t": "Luke names no place for the day’s journey. The point north of Jerusalem is a guess at how far a day’s walk goes.",
+     "tAr": "لوقا ما بيسمّيش مكان لمسيرة اليوم. النقطة شمال أورشليم تقدير لمشي يوم واحد."
     }
    },
    {
@@ -443,7 +619,59 @@
      "t": "the fifteenth year of Tiberius Caesar",
      "tAr": "السنة الخمستاشر من طيباريوس قيصر",
      "r": "LUK 3:1"
-    }
+    },
+    "also": [
+     {
+      "s": 0,
+      "k": "area",
+      "who": "John goes through the Jordan valley",
+      "whoAr": "يوحنا بيمشي في وادي الأردن",
+      "d": [
+       [
+        35.5,
+        32.6
+       ],
+       [
+        35.62,
+        32.55
+       ],
+       [
+        35.62,
+        31.9
+       ],
+       [
+        35.6,
+        31.76
+       ],
+       [
+        35.48,
+        31.78
+       ],
+       [
+        35.48,
+        32.2
+       ]
+      ],
+      "lab": [
+       35.72,
+       32.25
+      ]
+     },
+     {
+      "s": 0,
+      "k": "move",
+      "who": "People from Jerusalem and Judea",
+      "whoAr": "ناس من أورشليم واليهودية",
+      "path": [
+       "tem",
+       "bap"
+      ],
+      "off": [
+       -70,
+       12
+      ]
+     }
+    ]
    },
    {
     "id": "wil1",
@@ -482,6 +710,15 @@
        "MRK 1:12-13"
       ]
      }
+    ],
+    "also": [
+     {
+      "s": 0,
+      "k": "mark",
+      "who": "The highest point of the temple",
+      "whoAr": "جناح الهيكل",
+      "at": "tem"
+     }
     ]
    },
    {
@@ -514,7 +751,30 @@
      "t": "the next day … the next day",
      "tAr": "تاني يوم … تاني يوم",
      "r": "JHN 1:29"
-    }
+    },
+    "also": [
+     {
+      "s": 0,
+      "k": "move",
+      "who": "Priests and Levites",
+      "whoAr": "كهنة ولاويين",
+      "path": [
+       "tem",
+       "bap"
+      ],
+      "off": [
+       -60,
+       4
+      ]
+     },
+     {
+      "s": 1,
+      "k": "mark",
+      "who": "Home of Andrew, Peter and Philip",
+      "whoAr": "بلد أندراوس وبطرس وفيلبس",
+      "at": "bsa"
+     }
+    ]
    },
    {
     "id": "can1",
@@ -625,6 +885,19 @@
     "by": "land",
     "when": {
      "y": "29"
+    },
+    "also": [
+     {
+      "s": 0,
+      "k": "mark",
+      "who": "John is baptising here",
+      "whoAr": "يوحنا بيعمّد هنا",
+      "at": "aen"
+     }
+    ],
+    "out": {
+     "t": "Where Aenon and Salim were is not certain. The map follows the common view, in the Jordan valley.",
+     "tAr": "مكان عين نون وساليم مش مؤكد. الخريطة ماشية مع الرأي الشائع، في وادي الأردن."
     }
    },
    {
@@ -669,6 +942,14 @@
       ]
      },
      {
+      "t": "Welcomed in Galilee",
+      "r": "JHN 4:43-45",
+      "b": [
+       "After two days with the Samaritans Jesus goes on to Galilee.",
+       "The Galileans welcome him, because they were in Jerusalem at the Passover festival and saw everything he did there."
+      ]
+     },
+     {
       "t": "The official’s son",
       "r": "JHN 4:46-54",
       "b": [
@@ -684,7 +965,26 @@
      "t": "the fever broke at one in the afternoon",
      "tAr": "الحمى سابته الساعة سابعة",
      "r": "JHN 4:52"
-    }
+    },
+    "also": [
+     {
+      "s": 2,
+      "k": "move",
+      "who": "The official, there and back",
+      "whoAr": "خادم الملك، رايح وراجع",
+      "path": [
+       "cap",
+       "can",
+       "cap"
+      ],
+      "bend": 0.3,
+      "lp": 0.25,
+      "off": [
+       0,
+       -24
+      ]
+     }
+    ]
    },
    {
     "id": "naz6",
@@ -741,6 +1041,52 @@
     "by": "land",
     "when": {
      "y": "29"
+    },
+    "also": [
+     {
+      "s": 0,
+      "k": "area",
+      "who": "Zebulun and Naphtali",
+      "whoAr": "زبولون ونفتاليم",
+      "d": [
+       [
+        35.18,
+        32.76
+       ],
+       [
+        35.35,
+        32.64
+       ],
+       [
+        35.5,
+        32.7
+       ],
+       [
+        35.6,
+        32.86
+       ],
+       [
+        35.6,
+        33.15
+       ],
+       [
+        35.4,
+        33.12
+       ],
+       [
+        35.2,
+        32.96
+       ]
+      ],
+      "lab": [
+       35.36,
+       33.02
+      ]
+     }
+    ],
+    "out": {
+     "t": "The coloured area is approximate: the text names the region, not its borders.",
+     "tAr": "المنطقة الملوّنة تقريبية: النص بيسمّي المنطقة، مش حدودها."
     }
    }
   ]
@@ -795,6 +1141,15 @@
       "also": [
        "MAT 8:14-17",
        "LUK 4:38-41"
+      ]
+     },
+     {
+      "t": "Nets full of fish",
+      "r": "LUK 5:1-11",
+      "b": [
+       "Luke tells more about the call: Jesus teaches the crowd from Simon’s boat, then says: go out where it is deeper and let down your nets.",
+       "They worked hard all night and caught nothing. But if you say so, Simon answers. The nets begin to tear, and two boats are so full that they are about to sink.",
+       "Simon falls at Jesus’ knees: leave me, Lord, I am a sinful man. Don’t be afraid, Jesus says, from now on you will be fishing for people. They leave everything and follow him."
       ]
      }
     ],
@@ -852,6 +1207,59 @@
      "t": "before daybreak",
      "tAr": "قبل الفجر",
      "r": "MRK 1:35"
+    },
+    "also": [
+     {
+      "s": 0,
+      "k": "area",
+      "who": "All through Galilee",
+      "whoAr": "في كل الجليل",
+      "d": [
+       [
+        35.1,
+        33.08
+       ],
+       [
+        35.55,
+        33.1
+       ],
+       [
+        35.62,
+        32.9
+       ],
+       [
+        35.56,
+        32.65
+       ],
+       [
+        35.35,
+        32.55
+       ],
+       [
+        35.05,
+        32.68
+       ],
+       [
+        35.02,
+        32.9
+       ]
+      ],
+      "lab": [
+       35.3,
+       33.02
+      ]
+     },
+     {
+      "s": 0,
+      "k": "mark",
+      "who": "The news reaches Syria",
+      "whoAr": "الخبر بيوصل لسورية",
+      "at": "syi"
+     }
+    ],
+    "out": {
+     "t": "The coloured area is approximate: the text names the region, not its borders.",
+     "tAr": "المنطقة الملوّنة تقريبية: النص بيسمّي المنطقة، مش حدودها."
     }
    },
    {
@@ -891,7 +1299,19 @@
      "t": "some days later",
      "tAr": "بعد كام يوم",
      "r": "MRK 2:1"
-    }
+    },
+    "also": [
+     {
+      "s": 0,
+      "k": "move",
+      "who": "Teachers from Judea and Jerusalem",
+      "whoAr": "معلّمين من اليهودية وأورشليم",
+      "path": [
+       "tem",
+       "cap"
+      ]
+     }
+    ]
    },
    {
     "id": "bsd1",
@@ -941,6 +1361,18 @@
        "MAT 12:1-14",
        "LUK 6:1-11"
       ]
+     },
+     {
+      "t": "Crowds from every side",
+      "r": "MRK 3:7-12",
+      "also": [
+       "MAT 12:15-21"
+      ],
+      "b": [
+       "Jesus goes out to the lake with his disciples, and a large crowd follows him from Galilee.",
+       "People come from Judea and Jerusalem, from Idumea, from beyond the Jordan, and from around Tyre and Sidon, because they have heard what he is doing.",
+       "He asks for a small boat so that the crowd will not crush him. He heals many, and evil spirits cry out that he is the Son of God, but he orders them not to make him known."
+      ]
      }
     ],
     "by": "land",
@@ -949,7 +1381,57 @@
      "t": "on a Sabbath",
      "tAr": "يوم سبت",
      "r": "MRK 2:23"
-    }
+    },
+    "also": [
+     {
+      "s": 1,
+      "k": "move",
+      "who": "From Idumea, Judea and Jerusalem",
+      "whoAr": "من أدومية واليهودية وأورشليم",
+      "path": [
+       "idu",
+       "tem",
+       "lks"
+      ],
+      "lp": 0.62,
+      "off": [
+       -60,
+       -14
+      ]
+     },
+     {
+      "s": 1,
+      "k": "move",
+      "who": "From beyond the Jordan",
+      "whoAr": "من عبر الأردن",
+      "path": [
+       "per",
+       "lks"
+      ],
+      "bend": -0.2,
+      "off": [
+       80,
+       14
+      ],
+      "lp": 0.3
+     },
+     {
+      "s": 1,
+      "k": "move",
+      "who": "From Tyre and Sidon",
+      "whoAr": "من صور وصيدا",
+      "path": [
+       "sid",
+       "tyr",
+       "lks"
+      ],
+      "lp": 0.55,
+      "off": [
+       60,
+       0
+      ]
+     }
+    ]
    },
    {
     "id": "mnt1",
@@ -1057,6 +1539,22 @@
        "Jesus tells of two debtors forgiven, one much and one little: which will love more? Her sins, and they are many, have been forgiven, so she has shown me much love.",
        "Your faith has saved you; go in peace."
       ]
+     },
+     {
+      "t": "From town to town",
+      "r": "LUK 8:1-3",
+      "b": [
+       "Soon afterward Jesus travels through towns and villages, telling the good news of the Kingdom of God, and the twelve are with him.",
+       "Some women he has healed are with them too: Mary Magdalene, Joanna the wife of Chuza, Herod’s manager, Susanna and many others. They support them from their own means."
+      ]
+     },
+     {
+      "t": "Towns that did not repent",
+      "r": "MAT 11:20-24",
+      "b": [
+       "Jesus speaks against the towns where he did most of his miracles, because they have not turned from their sins.",
+       "Chorazin and Bethsaida: if these miracles had been done in Tyre and Sidon, they would have repented long ago. And Capernaum: if they had been done in Sodom, it would still be standing."
+      ]
      }
     ],
     "by": "land",
@@ -1065,6 +1563,86 @@
      "t": "soon afterward",
      "tAr": "بعد كده بشوية",
      "r": "LUK 7:11"
+    },
+    "also": [
+     {
+      "s": 1,
+      "k": "move",
+      "who": "John’s two disciples",
+      "whoAr": "اتنين من تلاميذ يوحنا",
+      "path": [
+       "mch",
+       "nai",
+       "mch"
+      ],
+      "bend": 0.2,
+      "lp": 0.3
+     },
+     {
+      "s": 3,
+      "k": "area",
+      "who": "Through towns and villages",
+      "whoAr": "في المدن والقرى",
+      "d": [
+       [
+        35.1,
+        33.08
+       ],
+       [
+        35.55,
+        33.1
+       ],
+       [
+        35.62,
+        32.9
+       ],
+       [
+        35.56,
+        32.65
+       ],
+       [
+        35.35,
+        32.55
+       ],
+       [
+        35.05,
+        32.68
+       ],
+       [
+        35.02,
+        32.9
+       ]
+      ],
+      "lab": [
+       35.3,
+       33.22
+      ]
+     },
+     {
+      "s": 4,
+      "k": "mark",
+      "who": "“Woe to you, Chorazin”",
+      "whoAr": "«ويل لك يا كورزين»",
+      "at": "chz"
+     },
+     {
+      "s": 4,
+      "k": "mark",
+      "who": "And Bethsaida",
+      "whoAr": "وبيت صيدا",
+      "at": "bsa"
+     },
+     {
+      "s": 4,
+      "k": "mark",
+      "who": "And Capernaum",
+      "whoAr": "وكفرناحوم",
+      "at": "cap"
+     }
+    ],
+    "out": {
+     "t": "The Gospels do not name the place where John was held. Josephus, a Jewish historian of that century, says it was the fortress of Machaerus. The coloured area is approximate.",
+     "tAr": "الأناجيل ما بتسمّيش المكان اللي يوحنا كان محبوس فيه. يوسيفوس، مؤرخ يهودي من نفس القرن، بيقول إنه حصن مكاور. والمنطقة الملوّنة تقريبية."
     }
    },
    {
@@ -1104,7 +1682,19 @@
      "t": "the same day, as evening came",
      "tAr": "نفس اليوم، لما المسا جه",
      "r": "MRK 4:35"
-    }
+    },
+    "also": [
+     {
+      "s": 0,
+      "k": "move",
+      "who": "Teachers from Jerusalem",
+      "whoAr": "كتبة من أورشليم",
+      "path": [
+       "tem",
+       "cap"
+      ]
+     }
+    ]
    },
    {
     "id": "ger1",
@@ -1151,6 +1741,18 @@
       "refs": [
        "MRK 5:1-2",
        "MAT 8:28"
+      ]
+     }
+    ],
+    "also": [
+     {
+      "s": 1,
+      "k": "move",
+      "who": "The healed man tells the Ten Towns",
+      "whoAr": "اللي اتشفى بيحكي للعشر المدن",
+      "path": [
+       "ger",
+       "dec"
       ]
      }
     ]
@@ -1239,7 +1841,60 @@
        "MRK 6:1-6"
       ]
      }
-    ]
+    ],
+    "also": [
+     {
+      "s": 1,
+      "k": "area",
+      "who": "The twelve go out, two by two",
+      "whoAr": "الاتناشر بيخرجوا، اتنين اتنين",
+      "d": [
+       [
+        35.1,
+        33.08
+       ],
+       [
+        35.55,
+        33.1
+       ],
+       [
+        35.62,
+        32.9
+       ],
+       [
+        35.56,
+        32.65
+       ],
+       [
+        35.35,
+        32.55
+       ],
+       [
+        35.05,
+        32.68
+       ],
+       [
+        35.02,
+        32.9
+       ]
+      ],
+      "lab": [
+       35.3,
+       33.22
+      ]
+     },
+     {
+      "s": 2,
+      "k": "mark",
+      "who": "John is killed",
+      "whoAr": "يوحنا بيتقتل",
+      "at": "mch"
+     }
+    ],
+    "out": {
+     "t": "The Gospels do not name the place where John was held. Josephus, a Jewish historian of that century, says it was the fortress of Machaerus. The coloured area is approximate.",
+     "tAr": "الأناجيل ما بتسمّيش المكان اللي يوحنا كان محبوس فيه. يوسيفوس، مؤرخ يهودي من نفس القرن، بيقول إنه حصن مكاور. والمنطقة الملوّنة تقريبية."
+    }
    },
    {
     "id": "bsa1",
@@ -1267,7 +1922,24 @@
      "t": "the Passover was near",
      "tAr": "الفصح كان قريب",
      "r": "JHN 6:4"
-    }
+    },
+    "also": [
+     {
+      "s": 0,
+      "k": "move",
+      "who": "The crowd, on foot",
+      "whoAr": "الناس، ماشيين",
+      "path": [
+       "cap",
+       "bsa"
+      ],
+      "bend": -0.4,
+      "off": [
+       -90,
+       -14
+      ]
+     }
+    ]
    },
    {
     "id": "gen1",
@@ -1317,7 +1989,26 @@
      "t": "the next day",
      "tAr": "تاني يوم",
      "r": "JHN 6:22"
-    }
+    },
+    "also": [
+     {
+      "s": 0,
+      "k": "move",
+      "who": "The crowd, in boats from Tiberias",
+      "whoAr": "الناس، في سفن من طبرية",
+      "path": [
+       "tbc",
+       "bsa",
+       "cap"
+      ],
+      "lp": 0.3,
+      "bend": 0.2,
+      "off": [
+       100,
+       26
+      ]
+     }
+    ]
    }
   ]
  },
@@ -1352,7 +2043,19 @@
     ],
     "when": {
      "y": "30"
-    }
+    },
+    "also": [
+     {
+      "s": 0,
+      "k": "move",
+      "who": "Pharisees from Jerusalem",
+      "whoAr": "فريسيين من أورشليم",
+      "path": [
+       "tem",
+       "gen"
+      ]
+     }
+    ]
    },
    {
     "id": "tyr1",
@@ -1499,7 +2202,16 @@
     "by": "land",
     "when": {
      "y": "30"
-    }
+    },
+    "also": [
+     {
+      "s": 1,
+      "k": "mark",
+      "who": "Where he must suffer",
+      "whoAr": "المكان اللي لازم يتألم فيه",
+      "at": "tem"
+     }
+    ]
    },
    {
     "id": "hmt1",
@@ -1627,7 +2339,19 @@
      "t": "the Festival of Shelters was near",
      "tAr": "عيد المظال كان قريب",
      "r": "JHN 7:2"
-    }
+    },
+    "also": [
+     {
+      "s": 0,
+      "k": "move",
+      "who": "His brothers go to the festival",
+      "whoAr": "إخوته رايحين العيد",
+      "path": [
+       "cap",
+       "tem"
+      ]
+     }
+    ]
    },
    {
     "id": "sam1",
@@ -1641,11 +2365,73 @@
        "James and John ask: Lord, should we call down fire from heaven to burn them up? Jesus turns and rebukes them, and they go on to another village.",
        "Foxes have dens and birds have nests, but the Son of Man has no place even to lay his head. Anyone who puts a hand to the plough and then looks back is not fit for the Kingdom of God."
       ]
+     },
+     {
+      "t": "Seventy sent ahead",
+      "r": "LUK 10:1-24",
+      "b": [
+       "The Lord chooses seventy others (some manuscripts say seventy-two) and sends them ahead in pairs to every town and place he plans to visit.",
+       "The harvest is great, but the workers are few. Heal the sick, he says, and tell them: the Kingdom of God is near you now.",
+       "They come back full of joy: Lord, even the demons obey us in your name. Rejoice, he answers, because your names are written in heaven."
+      ]
      }
     ],
     "by": "land",
     "when": {
      "y": "30"
+    },
+    "also": [
+     {
+      "s": 0,
+      "k": "move",
+      "who": "The messengers go ahead",
+      "whoAr": "الرسل بيسبقوه",
+      "path": [
+       "cap",
+       "sam"
+      ],
+      "bend": 0.3
+     },
+     {
+      "s": 1,
+      "k": "area",
+      "who": "Towns ahead of him (not named)",
+      "whoAr": "المدن اللي قدامه (من غير أسامي)",
+      "d": [
+       [
+        35.1,
+        32.3
+       ],
+       [
+        35.4,
+        32.3
+       ],
+       [
+        35.55,
+        31.95
+       ],
+       [
+        35.45,
+        31.8
+       ],
+       [
+        35.15,
+        31.83
+       ],
+       [
+        35.08,
+        32.1
+       ]
+      ],
+      "lab": [
+       35.62,
+       32.12
+      ]
+     }
+    ],
+    "out": {
+     "t": "Luke does not name the towns the seventy visited. The coloured area only shows the land ahead, on the way to Jerusalem.",
+     "tAr": "لوقا ما بيسمّيش المدن اللي السبعين راحوها. المنطقة الملوّنة بتوضّح بس الأرض اللي قدامه في الطريق لأورشليم."
     }
    },
    {
@@ -1745,6 +2531,22 @@
        "JHN 11:1"
       ]
      }
+    ],
+    "also": [
+     {
+      "s": 0,
+      "k": "span",
+      "who": "The road in the story",
+      "whoAr": "الطريق اللي في المثل",
+      "path": [
+       "tem",
+       "jri"
+      ],
+      "off": [
+       50,
+       -16
+      ]
+     }
     ]
    },
    {
@@ -1781,12 +2583,32 @@
       ]
      },
      {
+      "t": "On the way to Jerusalem",
+      "r": "LUK 13:22-35",
+      "b": [
+       "Jesus goes through towns and villages, teaching as he presses on toward Jerusalem. Work hard to enter the narrow door, he says.",
+       "Some Pharisees tell him: get away from here, Herod Antipas wants to kill you. Go tell that fox, he answers, that I will keep on healing today and tomorrow, and on the third day I will finish.",
+       "O Jerusalem, how often I have wanted to gather your children as a hen protects her chicks under her wings, but you would not let me."
+      ]
+     },
+     {
       "t": "Lost and found",
       "r": "LUK 15:1-32",
       "b": [
        "Tax collectors and notorious sinners come to listen to Jesus, and the Pharisees complain: this man welcomes sinners and even eats with them!",
        "He tells of a shepherd who leaves ninety-nine sheep to find the one that is lost, and a woman who searches for a lost coin. There is joy in the presence of God’s angels when even one sinner repents.",
        "A younger son wastes his inheritance and comes home: Father, I have sinned. His father runs to him, embraces him, and throws a feast: this son of mine was dead and has now returned to life. He was lost, but now he is found."
+      ]
+     },
+     {
+      "t": "Asked about divorce",
+      "r": "MRK 10:1-12",
+      "also": [
+       "MAT 19:1-12"
+      ],
+      "b": [
+       "Jesus leaves for the region of Judea and the area beyond the Jordan. Crowds gather around him again, and he teaches them.",
+       "Pharisees ask whether a man may divorce his wife. From the beginning God made them male and female, he answers, and the two are united into one. Let no one split apart what God has joined together."
       ]
      },
      {
@@ -1806,7 +2628,16 @@
     "by": "land",
     "when": {
      "y": "30"
-    }
+    },
+    "also": [
+     {
+      "s": 1,
+      "k": "mark",
+      "who": "“O Jerusalem, Jerusalem”",
+      "whoAr": "«يا أورشليم يا أورشليم»",
+      "at": "tem"
+     }
+    ]
    },
    {
     "id": "bny2",
@@ -1845,7 +2676,20 @@
      "t": "in the grave four days",
      "tAr": "بقى له أربع أيام في القبر",
      "r": "JHN 11:17"
-    }
+    },
+    "also": [
+     {
+      "s": 0,
+      "k": "move",
+      "who": "The sisters’ message",
+      "whoAr": "رسالة الأختين",
+      "path": [
+       "bny",
+       "per"
+      ],
+      "bend": -0.3
+     }
+    ]
    },
    {
     "id": "eph1",
@@ -1872,6 +2716,15 @@
     "id": "jri1",
     "p": "jri",
     "scenes": [
+     {
+      "t": "Ten men with leprosy",
+      "r": "LUK 17:11-19",
+      "b": [
+       "As Jesus continues toward Jerusalem he reaches the border between Galilee and Samaria. In a village ten men with leprosy stand at a distance and cry out: Jesus, Master, have mercy on us!",
+       "Go show yourselves to the priests, he says, and as they go they are healed.",
+       "One of them comes back, praising God, and falls at Jesus’ feet to thank him. He is a Samaritan. Didn’t I heal ten? Where are the other nine?"
+      ]
+     },
      {
       "t": "Going up to Jerusalem",
       "r": "MRK 10:32-45",
@@ -1922,7 +2775,49 @@
        "LUK 18:35"
       ]
      }
-    ]
+    ],
+    "also": [
+     {
+      "s": 0,
+      "k": "area",
+      "who": "Between Galilee and Samaria",
+      "whoAr": "بين السامرة والجليل",
+      "d": [
+       [
+        35.0,
+        32.6
+       ],
+       [
+        35.2,
+        32.58
+       ],
+       [
+        35.5,
+        32.5
+       ],
+       [
+        35.55,
+        32.4
+       ],
+       [
+        35.3,
+        32.42
+       ],
+       [
+        35.02,
+        32.5
+       ]
+      ],
+      "lab": [
+       35.28,
+       32.66
+      ]
+     }
+    ],
+    "out": {
+     "t": "The coloured area is approximate: the text names the region, not its borders.",
+     "tAr": "المنطقة الملوّنة تقريبية: النص بيسمّي المنطقة، مش حدودها."
+    }
    }
   ]
  },
@@ -1971,6 +2866,19 @@
        "JHN 12:1-3",
        "MRK 14:1-3"
       ]
+     }
+    ],
+    "also": [
+     {
+      "s": 0,
+      "k": "move",
+      "who": "People come to see Lazarus",
+      "whoAr": "ناس جاية تشوف لعازر",
+      "path": [
+       "tem",
+       "bny"
+      ],
+      "bend": 0.3
      }
     ]
    },
@@ -2026,7 +2934,20 @@
      "t": "late in the afternoon",
      "tAr": "الوقت متأخر",
      "r": "MRK 11:11"
-    }
+    },
+    "also": [
+     {
+      "s": 0,
+      "k": "move",
+      "who": "The crowd goes out to meet him",
+      "whoAr": "الناس بتخرج تقابله",
+      "path": [
+       "tem",
+       "mol"
+      ],
+      "bend": 0.45
+     }
+    ]
    },
    {
     "id": "bny4",
@@ -2127,6 +3048,15 @@
        "MAT 21:23-23:39",
        "LUK 20:1-21:4"
       ]
+     },
+     {
+      "t": "Some Greeks want to see Jesus",
+      "r": "JHN 12:20-50",
+      "b": [
+       "Some Greeks who have come to the Passover festival tell Philip: sir, we want to meet Jesus.",
+       "Now the time has come for the Son of Man to enter into his glory, Jesus says. Unless a kernel of wheat falls into the ground and dies, it remains alone. But its death will produce many new kernels.",
+       "Father, bring glory to your name. A voice from heaven answers: I have already brought glory to my name, and I will do so again. When I am lifted up from the earth, Jesus says, I will draw everyone to myself."
+      ]
      }
     ],
     "by": "land",
@@ -2160,7 +3090,23 @@
     "by": "land",
     "when": {
      "y": "30"
-    }
+    },
+    "also": [
+     {
+      "s": 0,
+      "k": "span",
+      "who": "Looking across at the temple",
+      "whoAr": "قاعد قدام الهيكل",
+      "path": [
+       "mol",
+       "tem"
+      ],
+      "off": [
+       -60,
+       -22
+      ]
+     }
+    ]
    },
    {
     "id": "bny5",
@@ -2205,6 +3151,18 @@
       "refs": [
        "MRK 14:3",
        "JHN 12:3"
+      ]
+     }
+    ],
+    "also": [
+     {
+      "s": 1,
+      "k": "move",
+      "who": "Judas goes to the priests",
+      "whoAr": "يهوذا بيروح للكهنة",
+      "path": [
+       "bny",
+       "tem"
       ]
      }
     ]
@@ -2277,7 +3235,20 @@
      "t": "the first day of Unleavened Bread; that night",
      "tAr": "أول يوم من الفطير؛ الليلة دي",
      "r": "MRK 14:12"
-    }
+    },
+    "also": [
+     {
+      "s": 0,
+      "k": "move",
+      "who": "Peter and John go to prepare",
+      "whoAr": "بطرس ويوحنا رايحين يجهّزوا",
+      "path": [
+       "bny",
+       "upr"
+      ],
+      "bend": 0.3
+     }
+    ]
    },
    {
     "id": "gth1",
@@ -2319,7 +3290,20 @@
      "t": "that night",
      "tAr": "الليلة دي",
      "r": "MRK 14:30"
-    }
+    },
+    "also": [
+     {
+      "s": 1,
+      "k": "move",
+      "who": "Judas and the armed crowd",
+      "whoAr": "يهوذا والجمع بالسيوف",
+      "path": [
+       "cai",
+       "gth"
+      ],
+      "bend": -0.3
+     }
+    ]
    },
    {
     "id": "cai1",
@@ -2368,6 +3352,30 @@
      "t": "the rooster crowed the second time; very early in the morning",
      "tAr": "الديك صاح تاني مرة؛ الصبح بدري",
      "r": "MRK 14:72"
+    },
+    "also": [
+     {
+      "s": 2,
+      "k": "move",
+      "who": "Judas brings the silver back",
+      "whoAr": "يهوذا بيرجّع الفضة",
+      "path": [
+       "cai",
+       "tem"
+      ],
+      "bend": 0.3
+     },
+     {
+      "s": 2,
+      "k": "mark",
+      "who": "Bought with the thirty pieces",
+      "whoAr": "اتشرى بالتلاتين من الفضة",
+      "at": "hak"
+     }
+    ],
+    "out": {
+     "t": "Matthew does not say where the potter’s field was. Tradition places it in the Hinnom Valley, south of the city.",
+     "tAr": "متى ما بيقولش حقل الفخاري كان فين. التقليد بيحطّه في وادي هنوم، جنوب المدينة."
     }
    },
    {
@@ -2438,7 +3446,30 @@
        "MRK 15:25"
       ]
      }
-    ]
+    ],
+    "also": [
+     {
+      "s": 1,
+      "k": "move",
+      "who": "Sent to Herod and back",
+      "whoAr": "بيتبعت لهيرودس ويرجع",
+      "path": [
+       "pra",
+       "hrd",
+       "pra"
+      ],
+      "bend": 0.5,
+      "lp": 0.25,
+      "off": [
+       0,
+       -22
+      ]
+     }
+    ],
+    "out": {
+     "t": "Luke does not say where Herod was staying. Many suggest the old Hasmonean palace, inside the city.",
+     "tAr": "لوقا ما بيقولش هيرودس كان نازل فين. ناس كتير بترجّح قصر الحشمونيين القديم، جوه المدينة."
+    }
    },
    {
     "id": "gol1",
@@ -2524,7 +3555,41 @@
      "t": "from the third hour to the ninth: nine in the morning to three in the afternoon",
      "tAr": "من الساعة تلاتة للساعة تسعة: من تسعة الصبح لتلاتة العصر",
      "r": "MRK 15:25"
-    }
+    },
+    "also": [
+     {
+      "s": 4,
+      "k": "move",
+      "who": "Joseph asks Pilate for the body",
+      "whoAr": "يوسف بيطلب الجسد من بيلاطس",
+      "path": [
+       "gol",
+       "pra",
+       "gol"
+      ],
+      "bend": 0.6,
+      "lp": 0.25,
+      "off": [
+       -90,
+       -36
+      ]
+     },
+     {
+      "s": 5,
+      "k": "move",
+      "who": "The guards",
+      "whoAr": "الحراس",
+      "path": [
+       "pra",
+       "gol"
+      ],
+      "bend": -1.1,
+      "off": [
+       -50,
+       44
+      ]
+     }
+    ]
    }
   ]
  },
@@ -2558,6 +3623,14 @@
       "also": [
        "MAT 28:1-8",
        "LUK 24:1-8"
+      ]
+     },
+     {
+      "t": "Jesus meets the women",
+      "r": "MAT 28:9-10",
+      "b": [
+       "As the women go, Jesus meets them and greets them. They run to him, hold his feet and worship him.",
+       "Don’t be afraid! Go tell my brothers to leave for Galilee, and they will see me there."
       ]
      },
      {
@@ -2606,7 +3679,63 @@
        "JHN 20:11-12"
       ]
      }
-    ]
+    ],
+    "also": [
+     {
+      "s": 0,
+      "k": "move",
+      "who": "The women, to the disciples",
+      "whoAr": "الستات، للتلاميذ",
+      "path": [
+       "gol",
+       "upr"
+      ],
+      "bend": 0.35,
+      "off": [
+       -100,
+       0
+      ]
+     },
+     {
+      "s": 2,
+      "k": "move",
+      "who": "Peter and John run",
+      "whoAr": "بطرس ويوحنا بيجروا",
+      "path": [
+       "upr",
+       "gol"
+      ],
+      "bend": 0.35,
+      "off": [
+       76,
+       -8
+      ]
+     },
+     {
+      "s": 4,
+      "k": "move",
+      "who": "Some of the guards",
+      "whoAr": "ناس من الحراس",
+      "path": [
+       "gol",
+       "cai"
+      ],
+      "bend": -0.5,
+      "lp": 0.7,
+      "off": [
+       76,
+       10
+      ]
+     }
+    ],
+    "minW": [
+     0.03,
+     0.02
+    ],
+    "out": {
+     "t": "The Gospels do not say which house the disciples were in that morning. The map uses the upper room, as in Acts 1:13.",
+     "tAr": "الأناجيل ما بتقولش التلاميذ كانوا في أنهي بيت الصبح ده. الخريطة بتستخدم العلية، زي أعمال 1:13."
+    }
    },
    {
     "id": "emm1",
@@ -2629,7 +3758,24 @@
      "t": "that same day, toward evening",
      "tAr": "نفس اليوم، قرب المسا",
      "r": "LUK 24:29"
-    }
+    },
+    "also": [
+     {
+      "s": 0,
+      "k": "move",
+      "who": "The two hurry back",
+      "whoAr": "الاتنين بيرجعوا بسرعة",
+      "path": [
+       "emm",
+       "upr"
+      ],
+      "bend": 0.35
+     }
+    ],
+    "minW": [
+     0.2,
+     0.14
+    ]
    },
    {
     "id": "upr2",
@@ -2706,7 +3852,19 @@
     "by": "land",
     "when": {
      "y": "30"
-    }
+    },
+    "also": [
+     {
+      "s": 0,
+      "k": "move",
+      "who": "The eleven go to Galilee",
+      "whoAr": "الحداشر رايحين الجليل",
+      "path": [
+       "upr",
+       "mgl"
+      ]
+     }
+    ]
    },
    {
     "id": "mol2",
@@ -2743,6 +3901,71 @@
      "t": "forty days after his suffering",
      "tAr": "أربعين يوم بعد آلامه",
      "r": "ACT 1:3"
+    },
+    "also": [
+     {
+      "s": 0,
+      "k": "area",
+      "who": "Jerusalem, Judea and Samaria",
+      "whoAr": "أورشليم واليهودية والسامرة",
+      "d": [
+       [
+        35.0,
+        32.5
+       ],
+       [
+        35.5,
+        32.45
+       ],
+       [
+        35.5,
+        31.85
+       ],
+       [
+        35.45,
+        31.35
+       ],
+       [
+        34.9,
+        31.2
+       ],
+       [
+        34.65,
+        31.6
+       ],
+       [
+        34.85,
+        32.1
+       ]
+      ],
+      "lab": [
+       34.95,
+       32.3
+      ]
+     },
+     {
+      "s": 1,
+      "k": "move",
+      "who": "Back to Jerusalem with joy",
+      "whoAr": "راجعين أورشليم بفرح",
+      "path": [
+       "mol",
+       "tem"
+      ],
+      "bend": 0.45,
+      "off": [
+       0,
+       28
+      ],
+      "minW": [
+       0.05,
+       0.035
+      ]
+     }
+    ],
+    "out": {
+     "t": "The coloured area is approximate: the text names the region, not its borders.",
+     "tAr": "المنطقة الملوّنة تقريبية: النص بيسمّي المنطقة، مش حدودها."
     }
    }
   ]

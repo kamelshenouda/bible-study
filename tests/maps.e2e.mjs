@@ -61,12 +61,10 @@ const flow = {
     assert.deepEqual(p.errs, []);
   },
   async "other people's journeys, one by one"() {
-    for (const lang of ["en", "ar"]) {
-      const p = await open({ width: 1280, height: 860 }, { "maps-lang": lang }, "?map=abram");
-      const bad = await p.evaluate(() => {
+    const every = (p) => p.evaluate(() => {
         const out = [];
-        for (const part of PARTS) { selectPart(part.id);
-          part.stops.forEach((s, i) => { go(i, false); const l = s.also || [];
+        for (const one of PARTS) { selectPart(one.id);
+          (part.stops || []).forEach((s, i) => { go(i, false); const l = s.also || [];
             const chips = document.querySelectorAll("#card [data-also]").length, names = document.querySelectorAll("#pins .xl.in").length;
             const want = l.reduce((n, x) => n + (x.k === "mark" ? 0 : x.k === "look" ? 4 : 1), 0);
             if (chips !== l.length || names !== want) out.push([s.id, chips, names]);
@@ -74,7 +72,22 @@ const flow = {
           }); }
         return out;
       });
-      assert.deepEqual(bad, []);
+    await Promise.all(["paul", "jesus"].flatMap(m => ["en", "ar"].map(async lang => {
+      const p = await open({ width: 1280, height: 860 }, { "maps-lang": lang }, "?map=" + m);
+      assert.deepEqual(await every(p), [], m + " " + lang); assert.deepEqual(p.errs, []);
+    })));
+    for (const g of ["MAT", "MRK", "LUK", "JHN"]) { // one Gospel: only what it tells, each under its own scene
+      const p = await open({ width: 1280, height: 860 }, { "jesus-view": g }, "?map=jesus");
+      assert.deepEqual(await every(p), [], g);
+      const lost = await p.evaluate(g => PARTS.flatMap(o => { const w = viewPart(o); return (w.stops || []).flatMap(s => { const full = o.stops.find(x => x.id === s.id);
+        const told = full.scenes.filter(sc => refsOf(sc).some(r => r.startsWith(g + " ")));
+        const want = (full.also || []).filter(x => told.includes(full.scenes[x.s])).map(x => x.who + "|" + full.scenes[x.s].t), got = (s.also || []).map(x => x.who + "|" + told[x.s].t);
+        return JSON.stringify(want) === JSON.stringify(got) ? [] : [s.id]; }); }), g);
+      assert.deepEqual(lost, [], g);
+    }
+    for (const lang of ["en", "ar"]) {
+      const p = await open({ width: 1280, height: 860 }, { "maps-lang": lang }, "?map=abram");
+      assert.deepEqual(await every(p), []);
       await p.evaluate(() => { selectPart("egypt"); go(3, false); });
       assert.equal(await p.locator("#also .xa").count(), 5); // Lot's journey and the four directions
       await p.click('#card [data-also="3:1"]');

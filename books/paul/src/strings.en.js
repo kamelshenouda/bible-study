@@ -20,7 +20,7 @@ const EN={
  yr:y=>`c. AD <span dir="ltr">${y}</span>`,inText:"In the text",yrNote:"Approximate year, from outside the Scripture text. It is counted from a few fixed points in history: Herod Agrippa I died in AD 44 (Acts 12), Claudius ordered the Jews out of Rome about AD 49 (Acts 18:2), Gallio governed Achaia about AD 51–52, known from an inscription at Delphi (Acts 18:12), and Festus replaced Felix about AD 59–60 (Acts 24:27). Scholars differ by a year or two.",
  byUnk:"Way not stated",regionTxt:"The text names a region here, not a town, so no distance is estimated.",unkTxt:"The text does not say how they travelled or by which road.",
  recon:"Reconstructed: the letters name these places, but not the order or the route.",reconChip:"Reconstructed from the letters",
- letterHere:"Letter pinned here",lettersHere:"Letters pinned here",otherView:"Other view",
+ letterHere:"Letter pinned here",lettersHere:"Letters pinned here",otherView:"Other view",outside:"Outside the Scripture text",
  letterNote:"Where Paul wrote each letter is worked out from clues in the letters and in Acts. Where the text does not say, the place is a view, not the text.",
  books:{ACT:"Acts",ROM:"Romans","1CO":"1 Corinthians","2CO":"2 Corinthians",GAL:"Galatians",EPH:"Ephesians",PHP:"Philippians",COL:"Colossians","1TH":"1 Thessalonians","2TH":"2 Thessalonians","1TI":"1 Timothy","2TI":"2 Timothy",TIT:"Titus",PHM:"Philemon"}
 };
