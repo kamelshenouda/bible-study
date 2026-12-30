@@ -6,7 +6,7 @@
 
 ## Live: Bible Maps (`books/maps`), https://bible.kamelnabil.com/maps/
 
-- Abram's, Jesus' and Paul's journeys on one page with a selector at the top. Next: Wiersbe for Abram (`books/abram`). See `books/maps/NOTES.md`.
+- Abram's, Jesus' and Paul's journeys on one page with a selector at the top. Wiersbe is on all three. See `books/maps/NOTES.md`.
 
 ## Live: Paul's journeys (`books/paul`), on Bible Maps
 
