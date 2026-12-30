@@ -9,7 +9,7 @@ book, part = sys.argv[1:3]
 D = Path(__file__).resolve().parent.parent / "books" / book
 load = lambda f: json.loads((D / "data" / f).read_text())
 places, base = load("places.json"), load("basemap.json")
-R = (base.get("layers") or [{"name": "relief", **base["relief"]}])[0]
+R = next((l for l in base.get("layers", []) if l["name"] == "relief"), None) or {"name": "relief", **base["relief"]}
 my = lambda lat: -math.degrees(math.log(math.tan(math.pi / 4 + math.radians(lat) / 2)))
 pts = [(places[s["p"]]["lon"], my(places[s["p"]]["lat"])) for s in next(p for p in load("parts.json") if p["id"] == part)["stops"]]
 xs, ys = zip(*pts)

@@ -277,6 +277,7 @@ footer p{margin:0 0 8px;max-width:860px}
 .card .sub2{font-size:14px}
 .pin.near{opacity:0;pointer-events:none}
 .pin.near.show,.pin.near.now{opacity:1;pointer-events:auto}
+.cty{transition:opacity .3s}.cty.near:not(.show){opacity:0}
 .diff.out{border-inline-start-color:var(--muted);background:rgba(127,127,140,.07)}
 .diff.out .label{color:var(--muted)}
 /* crowded maps (Jesus): today's name only under the current place, or on hover */

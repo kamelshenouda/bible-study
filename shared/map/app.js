@@ -3,7 +3,8 @@
    MAPLIST: what the selector shows (slug, title, titleAr, sub, subAr, group "ot"/"nt", v).
    CFG: key (storage prefix), minW [desktop, mobile] (smallest camera width in degrees), minZoom (smallest view width),
    gospels (Jesus: the four Gospel book codes, which turns on the harmony / one-Gospel switch and the badges),
-   hours (show short trips in hours). LETTERS is Paul's only. */
+   nearW (pins and country names with near:true show only when the view is narrower than this many degrees; near can also be its own number),
+   hours (show short trips in hours), pace [fast, slow] (km a day on foot; 30 to 20 if not set). LETTERS is Paul's only. */
 let CFG,PLACES,COUNTRIES,PARTS,LETTERS,BASE,VD,WB,EN,AR;
 const $=s=>document.querySelector(s);
 const ENV=`<svg class="env" viewBox="0 0 14 10" aria-hidden="true"><rect x=".7" y=".7" width="12.6" height="8.6" rx="1.4"/><path d="M1.2 1.6 7 5.8l5.8-4.2"/></svg>`;
@@ -128,7 +129,7 @@ function strokes(){
 let PINS=[];
 function buildPins(){
   pinsEl.innerHTML="";PINS=[];
-  for(const c of COUNTRIES){const d=document.createElement("div");d.className="cty"+(c.sea?" sea":"");d.textContent=isAr()?c.ar:c.en;pinsEl.appendChild(d);PINS.push({el:d,xy:[c.lon,my(c.lat)]});}
+  for(const c of COUNTRIES){const d=document.createElement("div");d.className="cty"+(c.sea?" sea":"")+(c.near?" near":"");d.textContent=isAr()?c.ar:c.en;pinsEl.appendChild(d);PINS.push({el:d,xy:[c.lon,my(c.lat)],near:c.near});}
   const ids=part.stops?[...new Set(part.stops.map(s=>s.p))]:[];
   const ctx=Object.keys(PLACES).filter(k=>PLACES[k].ctx&&!ids.includes(k));
   for(const id of [...ctx,...ids]){
@@ -143,8 +144,7 @@ function buildPins(){
 function place(){
   const W=box.clientWidth,H=box.clientHeight;
   svg.setAttribute("viewBox",`${vb.x} ${vb.y} ${vb.w} ${vb.h}`);
-  const close=vb.w<(CFG.nearW||0);
-  for(const p of PINS){if(p.near)p.el.classList.toggle("show",close);const x=(p.xy[0]-vb.x)/vb.w*W,y=(p.xy[1]-vb.y)/vb.h*H;p.el.style.transform=(p.el.classList.contains("cty")?`translate(${x}px,${y}px) translate(-50%,-50%)`:`translate(${x}px,${y}px)`);}
+  for(const p of PINS){if(p.near)p.el.classList.toggle("show",vb.w<(p.near===true?CFG.nearW||0:p.near));const x=(p.xy[0]-vb.x)/vb.w*W,y=(p.xy[1]-vb.y)/vb.h*H;p.el.style.transform=(p.el.classList.contains("cty")?`translate(${x}px,${y}px) translate(-50%,-50%)`:`translate(${x}px,${y}px)`);}
   strokes();
 }
 function pinState(){
@@ -199,7 +199,7 @@ function trip(a,b,by){
   if(CFG.hours&&km<=CFG.hours){ /* short trips in hours: 4-5 km an hour on foot, 4-8 by boat on the lake */
     const [f,sl]=by==="sea"?[8,4]:[5,4],lo=Math.max(1,Math.round(km/f)),hi=Math.max(lo,Math.ceil(km/sl));
     return {km:Math.max(1,Math.round(km)),hrs:lo===hi?`${lo}`:`${lo}–${hi}`,oneH:hi===1};}
-  const [fast,slow]=by==="sea"?[150,80]:[30,20];
+  const [fast,slow]=by==="sea"?[150,80]:CFG.pace||[30,20];
   const lo=Math.max(1,Math.round(km/fast)),hi=Math.max(lo,Math.ceil(km/slow));
   return {km:r10,days:lo===hi?`${lo}`:`${lo}–${hi}`,one:hi===1};
 }
@@ -221,7 +221,7 @@ function card(){
   if(part.recon)h+=`<p class="fade recon">${esc(U.recon)}</p>`;
   for(const sc of s.scenes||[])h+=`<div class="fade"><h3>${esc(sc.t)}</h3>${sceneRef(sc.r)}<ul>${sc.b.map(b=>`<li>${esc(b)}</li>`).join("")}</ul></div>`;
   if(s.letters)h+=`<div class="fade">${lettersHTML(s.letters)}</div>`;
-  if(s.diff||s.out)h+=`<div class="fade">${diffHTML(s)}</div>`;
+  if(s.diff||s.out||s.note)h+=`<div class="fade">${diffHTML(s)}</div>`;
   h+=`<div class="fade"><button class="pill det" id="det">${U.details}</button></div>`;
   $("#card").innerHTML=h;$("#card").scrollTop=0;
   $("#det").onclick=()=>toStory(artFor(cur));
@@ -231,11 +231,13 @@ function lettersHTML(ls){
   return `<div class="letters"><div class="label">${ls.length>1?U.lettersHere:U.letterHere}</div>${ls.map(b=>{const L=LETTERS[b],a=isAr();
     return `<div class="letter"><h4>${ENV}${esc(U.books[b])} <small>${esc(a?L.dateAr:L.date)}</small></h4>${sceneRef(L.r)}<p>${esc(a?L.whyAr:L.why)}</p>${L.other?`<p class="other"><span class="tag">${U.otherView}</span>${esc(a?L.otherAr:L.other)}</p>`:""}</div>`;}).join("")}<p class="wbnote">${esc(U.letterNote)}</p></div>`;
 }
-/* when: the text's own time words (with the verse), and an approximate year from outside the text */
+/* when: his age (Abram: from the text, or worked out from the ages it gives), the text's own time words (with the verse), and an approximate year from outside the text */
 function whenHTML(s){
   const w=s.when;if(!w)return "";
-  let h=`<div class="when"><span class="yr">${U.yr(w.y)}</span><span class="est" tabindex="0" title="${esc(U.yrNote)}">${U.est}</span>`;
-  if(w.t){const r=ref(w.r);h+=`<span class="tt"><span class="tag">${U.inText}</span>${esc(isAr()?w.tAr:w.t)} <span class="wr">${r.label} · <a href="${r.nlt}" target="_blank" rel="noopener" data-nlt="${w.r}">NLT</a> · <a href="${r.avd}" target="_blank" rel="noopener" data-avd="${w.r}">AVD</a></span></span>`;}
+  const links=c=>{const r=ref(c);return `<span class="wr">${r.label} · <a href="${r.nlt}" target="_blank" rel="noopener" data-nlt="${c}">NLT</a> · <a href="${r.avd}" target="_blank" rel="noopener" data-avd="${c}">AVD</a></span>`;};
+  let h=`<div class="when">`+(w.age?`<span class="yr">${U.age(w.age)}</span>${w.calc?`<span class="est" tabindex="0" title="${esc(U.ageNote)}">${U.worked}</span>`:links(w.ar)}`
+    :`<span class="yr">${U.yr(w.y)}</span><span class="est" tabindex="0" title="${esc(U.yrNote)}">${U.est}</span>`);
+  if(w.t)h+=`<span class="tt"><span class="tag">${U.inText}</span>${esc(isAr()?w.tAr:w.t)} ${links(w.r)}</span>`;
   return h+`</div>`;
 }
 function toStory(i){
@@ -251,7 +253,7 @@ function ctrl(){
   <button class="pill solid" id="play">${playing?U.pause:(cur>=n-1?U.restart:(started&&cur>0?U.resume:U.play))}</button>
   <button class="pill ic" id="next" aria-label="${U.next}" ${cur>=n-1?"disabled":""}>${isAr()?"←":"→"}</button>
   <div class="dots">${P.stops.map((s,i)=>`<button class="${i<=cur?"on":""} ${i===cur?"now":""} ${s.via?"via":""}" data-i="${i}" aria-label="${esc(pname(s.p))}"></button>`).join("")}</div>
-  <div class="key"><span><i></i>${U.byLand}</span><span><i class="d"></i>${U.bySea}</span>${part.stops.some(s=>s.by==="unk")?`<span><i class="u"></i>${U.byUnk}</span>`:""}</div>`;
+  <div class="key"><span><i></i>${U.byLand}</span>${PARTS.some(p=>(p.stops||[]).some(s=>s.by==="sea"))?`<span><i class="d"></i>${U.bySea}</span>`:""}${part.stops.some(s=>s.by==="unk")?`<span><i class="u"></i>${U.byUnk}</span>`:""}</div>`;
   $("#prev").onclick=()=>{stop();go(cur-1,true)};
   $("#next").onclick=()=>{stop();go(cur+1,true)};
   $("#play").onclick=()=>playing?stop():play();
@@ -309,7 +311,8 @@ function badges(s){
 document.addEventListener("click",e=>{const b=e.target.closest(".gb.on[data-g]");if(b){setView(b.dataset.g===view?"all":b.dataset.g);}});
 /* where the Gospels differ: both accounts, with their references */
 function diffHTML(s){
-  const out=s.out?`<div class="diff out"><div class="label">${U.outside}</div><p>${esc(isAr()?s.out.tAr:s.out.t)}</p></div>`:"";
+  const box=(o,l)=>o?`<div class="diff out"><div class="label">${l}</div><p>${esc(isAr()?o.tAr:o.t)}</p></div>`:"";
+  const out=box(s.note,U.placeNote)+box(s.out,U.outside);
   if(!s.diff)return out;
   return out+s.diff.map(d=>`<div class="diff"><div class="label">${U.differ}</div><p>${esc(isAr()?d.tAr:d.t)}</p><p class="sref">${d.refs.map(c=>{const r=ref(c);return `<span class="nw">${r.label} · <a href="${r.nlt}" target="_blank" rel="noopener" data-nlt="${c}">NLT</a> · <a href="${r.avd}" target="_blank" rel="noopener" data-avd="${c}">AVD</a></span>`;}).join(" &nbsp;|&nbsp; ")}</p></div>`).join("");
 }

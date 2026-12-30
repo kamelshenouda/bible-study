@@ -1,5 +1,5 @@
 // Browser test for the Bible Maps page: opening, choosing a map, remembering it, Back, the old places kept, and a failed load.
-// Usage: node tools/build.mjs maps && NODE_PATH=$(npm root -g) node tests/maps.e2e.mjs
+// Usage: node tools/build.mjs maps && NODE_PATH=$(npm root -g) node tests/maps.e2e.mjs [part of a test's name]
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import http from "node:http";
@@ -49,19 +49,6 @@ const flow = {
     assert.ok(await p.locator("#gview").isVisible());
     await pick(p, "paul"); await p.goto(base); await p.waitForSelector("#mapbtn");
     assert.equal(await name(p), names.paul.en, "opens on the last map used");
-    // every map, every part, both languages
-    for (const l of ["en", "ar"]) {
-      for (const m of MAPS) {
-        if (await name(p) !== names[m][l]) await pick(p, m);
-        for (const id of await p.locator("#parts button").evaluateAll(x => x.map(e => e.dataset.id))) {
-          await p.click(`#parts [data-id=${id}]`);
-          assert.ok(await p.locator(".st").count(), `${m} ${id} ${l}`);
-          assert.ok(!/undefined|NaN/.test(await p.locator("main").innerText()), `${m} ${id} ${l}`);
-          for (let i = 0; i < 40 && await p.locator("#next").isEnabled(); i++) await p.click("#next");
-        }
-      }
-      if (l === "en") await p.click("#lang");
-    }
     assert.deepEqual(p.errs, []);
   },
   async "the place kept from the old pages"() {
@@ -92,6 +79,21 @@ const flow = {
     assert.equal(await p.locator("#mapmenu").isVisible(), false);
   },
 };
+// every stop of every part of every map, in both languages
+for (const l of ["en", "ar"]) for (const m of MAPS) flow[`walk: ${m} ${l}`] = async () => {
+  const p = await open({ width: 1280, height: 860 }, { "maps-lang": l }, `?map=${m}`);
+  assert.equal(await name(p), names[m][l]);
+  for (const id of await p.locator("#parts button").evaluateAll(x => x.map(e => e.dataset.id))) {
+    await p.click(`#parts [data-id=${id}]`);
+    assert.ok(await p.locator(".st").count(), id);
+    assert.ok(!/undefined|NaN/.test(await p.locator("main").innerText()), id);
+    for (let i = 0; i < 40 && await p.locator("#next").isEnabled(); i++) {
+      await p.click("#next");
+      assert.ok(!/undefined|NaN/.test(await p.locator("#card").innerText()), `${id} stop ${i + 2}`);
+    }
+  }
+  assert.deepEqual(p.errs, []);
+};
 for (const [n, size, l, t] of [["phone", { width: 390, height: 844 }, "en", "dark"], ["phone-ar", { width: 390, height: 844 }, "ar", "light"], ["narrow", { width: 320, height: 640 }, "en", "dark"], ["desktop", { width: 1280, height: 800 }, "en", "light"], ["desktop-ar", { width: 1280, height: 800 }, "ar", "dark"], ["tablet", { width: 768, height: 1000 }, "ar", "dark"]])
   flow[`look: ${n}`] = async () => {
     const p = await open(size, { "maps-lang": l, "maps-theme": t }, "?map=paul");
@@ -105,6 +107,6 @@ for (const [n, size, l, t] of [["phone", { width: 390, height: 844 }, "en", "dar
     assert.deepEqual(p.errs, []);
   };
 let bad = 0;
-await Promise.all(Object.entries(flow).map(async ([n, f]) => { try { await f(); console.log("ok   " + n); } catch (e) { bad++; console.log("FAIL " + n + "\n     " + e.message); } }));
+await Promise.all(Object.entries(flow).filter(([n]) => n.includes(process.argv[2] || "")).map(async ([n, f]) => { try { await f(); console.log("ok   " + n); } catch (e) { bad++; console.log("FAIL " + n + "\n     " + e.message); } }));
 await b.close(); srv.close();
 process.exit(bad ? 1 : 0);

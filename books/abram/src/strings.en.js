@@ -1,0 +1,26 @@
+/* English interface strings for Abram's Journeys. */
+const EN={
+ docTitle:"Abram’s Journeys: Genesis 11 to 25 on a Map",brand:"Abram’s Journeys",eyebrow:"Bible study · Genesis 11 to 25",
+ terrain:"Terrain",clean:"Clean",dark:"Dark",light:"Light",langBtn:"عربي",
+ play:"Play the journey",pause:"Pause",resume:"Resume",prev:"Previous stop",next:"Next stop",restart:"Start again",
+ stop:(i,n)=>`Stop ${i} of ${n}`,start:"Start",soon:"Coming soon",with:"Who travels",
+ byLand:"By land",bySea:"By sea",via:"passing through",ctx:"for context",
+ story:"The story, stop by stop",storySub:"Every point restates what the text says. Tap a place to see it on the map.",
+ showMap:"Show on the map ↑",
+ wb:"Warren Wiersbe’s teaching",wbHis:"His view",wbLife:"For my life",wbNote:(src)=>`Summarised in our own words from ${src}, with one short quote. His headings are his own.`,
+ dateNote:"Genesis gives Abram’s age at several moments but no calendar years, so none are shown.",
+ avdHead:"Van Dyke (AVD)",avdFoot:"Click AVD to read this passage on Bible.com.",readOn:"Read on Bible.com ↗",
+ nltHead:"New Living Translation (NLT)",nltBody:"The NLT text is copyrighted, so it isn’t shown inside this page.",nltFoot:"Click NLT to read this passage on Bible.com.",
+ foot:"Scripture links: New Living Translation (NLT) and Smith & Van Dyke (AVD) on Bible.com. The Van Dyke text shown in tooltips is in the public domain. He is called Abram until Genesis 17:5, where God names him Abraham. Places: Bible name, with today’s town and country underneath; several sites are known only by tradition or are debated, and the stop says so. Map: Natural Earth (public domain) and AWS Terrain Tiles (SRTM and other open sources). Routes are drawn as simple arcs, not the exact roads.",
+ home:"← All studies",
+ details:"Details below ↓",collapse:"Collapse this stop",expand:"Open this stop",collapseAll:"Collapse all",expandAll:"Open all",
+ zoomIn:"Zoom in",zoomOut:"Zoom out",fit:"Back to this stop",
+ tripTxt:(t,by)=>t.hrs?`about <span dir="ltr">${t.km}</span> km · about <span dir="ltr">${t.hrs}</span> ${t.oneH?"hour":"hours"} ${by==="sea"?"by boat":"on foot"}`:`about <span dir="ltr">${t.km}</span> km · about <span dir="ltr">${t.days}</span> ${t.one?"day":"days"} ${by==="sea"?"by boat":"on foot"}`,
+ est:"estimate",estNote:"Estimate from outside the Scripture text: the straight distance plus a little for the road, at about 15 to 25 km a day with flocks and a household. Genesis does not say how long each stage took, except the three days to Moriah.",
+ yr:y=>y,age:a=>a==="over 100"?"Over 100 years old":`Age <span dir="ltr">${a}</span>`,worked:"worked out",ageNote:"Not stated at this moment. Worked out from the ages Genesis does give: 75 on leaving Haran (12:4), ten years in Canaan (16:3), 86 when Ishmael was born (16:16), 99 (17:1), 100 when Isaac was born (21:5) and 175 when he died (25:7). Sarah was ten years younger (17:17) and died at 127 (23:1), and Isaac married at forty (25:20).",inText:"In the text",yrNote:"Approximate year, from outside the Scripture text. It is counted from a few fixed points in history: Herod Agrippa I died in AD 44 (Acts 12), Claudius ordered the Jews out of Rome about AD 49 (Acts 18:2), Gallio governed Achaia about AD 51–52, known from an inscription at Delphi (Acts 18:12), and Festus replaced Felix about AD 59–60 (Acts 24:27). Scholars differ by a year or two.",
+ byUnk:"Way not stated",regionTxt:"The text names a region here, not a town, so no distance is estimated.",unkTxt:"The text does not tell this move.",
+ recon:"Reconstructed: the letters name these places, but not the order or the route.",reconChip:"Reconstructed from the letters",
+ letterHere:"Letter pinned here",lettersHere:"Letters pinned here",otherView:"Other view",differ:"Genesis and Acts",outside:"Outside the Scripture text",placeNote:"Place not named",
+ letterNote:"Where Paul wrote each letter is worked out from clues in the letters and in Acts. Where the text does not say, the place is a view, not the text.",
+ books:{GEN:"Genesis",ACT:"Acts"}
+};

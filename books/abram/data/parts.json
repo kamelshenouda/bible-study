@@ -1,0 +1,1037 @@
+[
+ {
+  "id": "canaan",
+  "title": "From Ur to Canaan",
+  "refs": [
+   "GEN 11:27-12:9"
+  ],
+  "date": "Abram 75 when he leaves Haran",
+  "with": "Terah, Abram, Sarai and Lot; then Abram, Sarai and Lot",
+  "intro": "Terah takes his family out of Ur, heading for Canaan, but they settle in Haran. There the Lord’s call to Abram is told, and at seventy-five he sets out for a land he has not been shown yet.",
+  "stops": [
+   {
+    "id": "ur1",
+    "p": "ur",
+    "out": {
+     "t": "Most scholars place Ur at Tell el-Muqayyar in southern Iraq. Others look for it in the north, nearer Haran, and a local tradition points to Şanlıurfa in Türkiye.",
+     "tAr": "أغلب الدارسين بيحطوا أور في تل المقيّر في جنوب العراق. وناس تانية بتدوّر عليها في الشمال قريب من حاران، وفيه تقليد محلي بيقول إنها شانلي أورفا في تركيا."
+    },
+    "scenes": [
+     {
+      "t": "Terah’s family",
+      "r": "GEN 11:27-30",
+      "b": [
+       "Terah has three sons: Abram, Nahor and Haran. Haran is the father of Lot.",
+       "Haran dies in Ur of the Chaldeans, the land where he was born, while his father Terah is still alive.",
+       "Abram marries Sarai, and Nahor marries Milcah, Haran’s daughter. Sarai cannot have children."
+      ]
+     },
+     {
+      "t": "Leaving Ur",
+      "r": "GEN 11:31",
+      "b": [
+       "Terah takes his son Abram, his grandson Lot and his daughter-in-law Sarai, and they leave Ur together to go to the land of Canaan."
+      ]
+     }
+    ]
+   },
+   {
+    "id": "har1",
+    "p": "har",
+    "by": "land",
+    "when": {
+     "age": 75,
+     "ar": "GEN 12:4"
+    },
+    "diff": [
+     {
+      "t": "Genesis tells the call after the family reaches Haran. Stephen says God appeared to Abraham in Mesopotamia before he lived in Haran, and that he moved on from Haran after his father died.",
+      "tAr": "سفر التكوين بيحكي الدعوة بعد ما العيلة وصلت حاران. واستفانوس بيقول إن ربنا ظهر لإبراهيم في ما بين النهرين قبل ما يسكن في حاران، وإنه اتنقل من حاران بعد ما أبوه مات.",
+      "refs": [
+       "GEN 12:1",
+       "ACT 7:2-4"
+      ]
+     }
+    ],
+    "scenes": [
+     {
+      "t": "They settle in Haran",
+      "r": "GEN 11:31-32",
+      "b": [
+       "They come as far as Haran, and they settle there.",
+       "Terah lives 205 years, and he dies in Haran."
+      ]
+     },
+     {
+      "t": "The Lord’s call",
+      "r": "GEN 12:1-3",
+      "b": [
+       "The Lord tells Abram to leave his land, his relatives and his father’s house, and go to the land he will show him.",
+       "He promises to make him a great nation, to bless him, to make his name great, and to make him a blessing.",
+       "He will bless those who bless Abram and curse the one who curses him. In Abram all the families of the earth will be blessed."
+      ]
+     },
+     {
+      "t": "Abram sets out",
+      "r": "GEN 12:4-5",
+      "b": [
+       "Abram goes, as the Lord told him, and Lot goes with him. Abram is seventy-five years old when he leaves Haran.",
+       "He takes Sarai, Lot, everything they had gathered and the people who joined them in Haran, and they set out for Canaan."
+      ]
+     }
+    ]
+   },
+   {
+    "id": "she1",
+    "p": "she",
+    "by": "land",
+    "when": {
+     "age": "75–85",
+     "calc": true
+    },
+    "scenes": [
+     {
+      "t": "The Lord appears at Shechem",
+      "r": "GEN 12:6-7",
+      "b": [
+       "Abram travels through the land as far as Shechem, to the oak of Moreh. The Canaanites are living in the land at that time.",
+       "The Lord appears to him and says: I will give this land to your descendants.",
+       "Abram builds an altar there to the Lord who appeared to him."
+      ]
+     }
+    ]
+   },
+   {
+    "id": "bet1",
+    "p": "bet",
+    "by": "land",
+    "when": {
+     "age": "75–85",
+     "calc": true
+    },
+    "scenes": [
+     {
+      "t": "The tent between Bethel and Ai",
+      "r": "GEN 12:8",
+      "b": [
+       "He moves on to the hills east of Bethel and pitches his tent, with Bethel on the west and Ai on the east.",
+       "He builds an altar to the Lord there and calls on the name of the Lord."
+      ]
+     }
+    ]
+   },
+   {
+    "id": "neg1",
+    "p": "neg",
+    "by": "land",
+    "when": {
+     "age": "75–85",
+     "calc": true
+    },
+    "scenes": [
+     {
+      "t": "On toward the south",
+      "r": "GEN 12:9",
+      "b": [
+       "Abram keeps travelling, stage by stage, toward the Negev."
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "egypt",
+  "title": "Egypt and back",
+  "refs": [
+   "GEN 12:10-13:18"
+  ],
+  "date": "Abram 75 to 85",
+  "with": "Abram, Sarai and Lot",
+  "intro": "A famine sends Abram down to Egypt, where fear leads him to hide that Sarai is his wife. He comes back to the altar where he began, parts from Lot, and settles at Hebron.",
+  "stops": [
+   {
+    "id": "neg2",
+    "p": "neg",
+    "when": {
+     "age": "75–85",
+     "calc": true
+    },
+    "scenes": [
+     {
+      "t": "A famine in the land",
+      "r": "GEN 12:10",
+      "b": [
+       "A famine comes on the land. It is severe, so Abram goes down to Egypt to stay there for a while."
+      ]
+     }
+    ]
+   },
+   {
+    "id": "egy1",
+    "p": "egy",
+    "by": "land",
+    "when": {
+     "age": "75–85",
+     "calc": true
+    },
+    "scenes": [
+     {
+      "t": "“Say you are my sister”",
+      "r": "GEN 12:11-13",
+      "b": [
+       "Close to Egypt, Abram tells Sarai that she is beautiful, and that the Egyptians will kill him and let her live if they know she is his wife.",
+       "He asks her to say she is his sister, so that it goes well with him and his life is spared because of her."
+      ]
+     },
+     {
+      "t": "Sarai in Pharaoh’s house",
+      "r": "GEN 12:14-16",
+      "b": [
+       "The Egyptians see that Sarai is very beautiful. Pharaoh’s officials praise her to him, and she is taken into his house.",
+       "Pharaoh treats Abram well because of her: he has sheep, cattle, donkeys, servants and camels."
+      ]
+     },
+     {
+      "t": "Pharaoh sends them away",
+      "r": "GEN 12:17-20",
+      "b": [
+       "The Lord strikes Pharaoh and his household with great plagues because of Sarai, Abram’s wife.",
+       "Pharaoh calls Abram and asks: why didn’t you tell me she was your wife? Here she is. Take her and go.",
+       "Pharaoh orders his men to send Abram away, with his wife and all he has."
+      ]
+     }
+    ]
+   },
+   {
+    "id": "neg3",
+    "p": "neg",
+    "by": "land",
+    "when": {
+     "age": "75–85",
+     "calc": true
+    },
+    "scenes": [
+     {
+      "t": "Up from Egypt",
+      "r": "GEN 13:1-2",
+      "b": [
+       "Abram goes up from Egypt to the Negev with his wife, all he has, and Lot.",
+       "He is very rich in livestock, silver and gold."
+      ]
+     }
+    ]
+   },
+   {
+    "id": "bet2",
+    "p": "bet",
+    "by": "land",
+    "when": {
+     "age": "75–85",
+     "calc": true
+    },
+    "scenes": [
+     {
+      "t": "Back at the altar",
+      "r": "GEN 13:3-4",
+      "b": [
+       "He travels on by stages to the place between Bethel and Ai where his tent stood at the beginning.",
+       "At the altar he had made there first, Abram calls on the name of the Lord."
+      ]
+     },
+     {
+      "t": "Too many flocks for one place",
+      "r": "GEN 13:5-9",
+      "b": [
+       "Lot has flocks, herds and tents too. The land cannot support them both, and their herdsmen quarrel.",
+       "Abram says: let there be no quarrel between us, for we are family. If you go left, I will go right; if you go right, I will go left."
+      ]
+     },
+     {
+      "t": "Lot chooses the Jordan plain",
+      "r": "GEN 13:10-13",
+      "b": [
+       "Lot looks up and sees that the whole Jordan plain is well watered, like the garden of the Lord, like Egypt. This is before the Lord destroys Sodom and Gomorrah.",
+       "He chooses it for himself and sets out east. He moves his tents as far as Sodom, whose people are very wicked before the Lord."
+      ]
+     },
+     {
+      "t": "“Look in every direction”",
+      "r": "GEN 13:14-17",
+      "b": [
+       "After Lot leaves, the Lord tells Abram to look north, south, east and west: all the land you see I will give to you and your descendants for ever.",
+       "His descendants will be like the dust of the earth, which no one can count. The Lord tells him to walk through the length and breadth of the land."
+      ]
+     }
+    ]
+   },
+   {
+    "id": "mam1",
+    "p": "mam",
+    "by": "land",
+    "when": {
+     "age": "75–85",
+     "calc": true
+    },
+    "scenes": [
+     {
+      "t": "The oaks of Mamre",
+      "r": "GEN 13:18",
+      "b": [
+       "Abram moves his tents and settles by the oaks of Mamre, at Hebron, and builds an altar to the Lord there."
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "lot",
+  "title": "The rescue of Lot",
+  "refs": [
+   "GEN 14:1-24"
+  ],
+  "date": "Abram 75 to 85",
+  "with": "Abram, his 318 trained men, Aner, Eshcol and Mamre",
+  "intro": "Four kings from the east defeat the kings of the plain and carry Lot away. Abram goes after them past Damascus, brings everyone back, and is met by two kings.",
+  "stops": [
+   {
+    "id": "mam2",
+    "p": "mam",
+    "when": {
+     "age": "75–85",
+     "calc": true
+    },
+    "scenes": [
+     {
+      "t": "Four kings against five",
+      "r": "GEN 14:1-12",
+      "b": [
+       "Kedorlaomer of Elam and three allied kings come against Sodom, Gomorrah and three other cities that had served him twelve years and then rebelled.",
+       "They fight in the valley of Siddim, which is full of tar pits. The kings of Sodom and Gomorrah flee.",
+       "The victors carry off the goods of Sodom and Gomorrah, and take Lot too, because he is living in Sodom."
+      ]
+     },
+     {
+      "t": "Abram hears",
+      "r": "GEN 14:13-14",
+      "b": [
+       "A man who escaped tells Abram the Hebrew, who is living by the oaks of Mamre the Amorite. Mamre, Eshcol and Aner are his allies.",
+       "Abram calls out 318 trained men born in his household and goes after the kings."
+      ]
+     }
+    ]
+   },
+   {
+    "id": "dan1",
+    "p": "dan",
+    "by": "land",
+    "when": {
+     "age": "75–85",
+     "calc": true
+    },
+    "scenes": [
+     {
+      "t": "As far as Dan",
+      "r": "GEN 14:14",
+      "b": [
+       "He pursues them as far as Dan, in the far north of the land."
+      ]
+     }
+    ]
+   },
+   {
+    "id": "hob1",
+    "p": "hob",
+    "by": "land",
+    "when": {
+     "age": "75–85",
+     "calc": true,
+     "t": "by night",
+     "tAr": "بالليل",
+     "r": "GEN 14:15"
+    },
+    "scenes": [
+     {
+      "t": "By night, to Hobah",
+      "r": "GEN 14:15-16",
+      "b": [
+       "Abram divides his men against them by night, defeats them, and pursues them to Hobah, north of Damascus.",
+       "He brings back all the goods, and Lot with his possessions, and the women and the other people."
+      ]
+     }
+    ]
+   },
+   {
+    "id": "sal1",
+    "p": "sal",
+    "by": "land",
+    "when": {
+     "age": "75–85",
+     "calc": true
+    },
+    "out": {
+     "t": "Salem is usually understood as Jerusalem: Psalm 76:2 uses the two names Salem and Zion together. The exact place of the King’s Valley is not known.",
+     "tAr": "شاليم غالبًا هي أورشليم: مزمور ⁦76:2⁩ بيذكر شاليم وصهيون مع بعض. ومكان عمق الملك بالظبط مش معروف."
+    },
+    "scenes": [
+     {
+      "t": "Melchizedek blesses Abram",
+      "r": "GEN 14:17-20",
+      "b": [
+       "On his way back, the king of Sodom comes out to meet him in the valley of Shaveh, the King’s Valley.",
+       "Melchizedek, king of Salem and priest of God Most High, brings out bread and wine.",
+       "He blesses Abram by God Most High, maker of heaven and earth, who gave his enemies into his hand. Abram gives him a tenth of everything."
+      ]
+     },
+     {
+      "t": "Not even a thread",
+      "r": "GEN 14:21-24",
+      "b": [
+       "The king of Sodom says: give me the people, and keep the goods for yourself.",
+       "Abram has raised his hand to the Lord that he will not take even a thread or a sandal strap, so that the king can never say: I made Abram rich.",
+       "He accepts only what the young men have eaten, and a share for Aner, Eshcol and Mamre."
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "covenant",
+  "title": "The covenant at Mamre",
+  "refs": [
+   "GEN 15:1-19:38"
+  ],
+  "date": "Abram 75 to 99",
+  "with": "Abram and Sarai, who become Abraham and Sarah; Hagar and Ishmael",
+  "intro": "The tent stays in one place while the promise grows: a covenant under the stars, Ishmael’s birth, new names, three visitors at the door, and Abraham pleading for Sodom.",
+  "minW": [
+   0.5,
+   0.32
+  ],
+  "stops": [
+   {
+    "id": "mam3",
+    "p": "mam",
+    "when": {
+     "age": "75–85",
+     "calc": true
+    },
+    "note": {
+     "t": "Genesis does not name the place here. Abram settled at Mamre before this (13:18; 14:13) and is there again in 18:1, so it is shown at Mamre.",
+     "tAr": "سفر التكوين ما بيقولش المكان هنا. أبرام كان ساكن عند ممرا قبل كده (⁦13:18⁩؛ ⁦14:13⁩)، وبنلاقيه هناك تاني في ⁦18:1⁩، عشان كده المحطة محطوطة عند ممرا."
+    },
+    "scenes": [
+     {
+      "t": "Count the stars",
+      "r": "GEN 15:1-6",
+      "b": [
+       "The word of the Lord comes to Abram in a vision: do not be afraid, Abram. I am your shield, and your reward will be very great.",
+       "Abram says he has no child, and Eliezer of Damascus will be his heir. The Lord answers that a son from his own body will be his heir.",
+       "The Lord takes him outside to look at the sky and count the stars, if he can: so will your descendants be.",
+       "Abram believes the Lord, and the Lord counts it to him as righteousness."
+      ]
+     },
+     {
+      "t": "The covenant",
+      "r": "GEN 15:7-21",
+      "b": [
+       "The Lord says he brought him out of Ur of the Chaldeans to give him this land. Abram asks: how can I know?",
+       "At the Lord’s word he brings a heifer, a goat, a ram, a dove and a pigeon, cuts the animals in two, and drives the birds of prey away.",
+       "At sunset a deep sleep and a dreadful darkness fall on him. He hears that his descendants will be strangers and slaves in another land for four hundred years, and then come out with great wealth.",
+       "In the dark, a smoking oven and a flaming torch pass between the pieces. That day the Lord makes a covenant with Abram and gives his descendants the land from the river of Egypt to the Euphrates."
+      ]
+     }
+    ]
+   },
+   {
+    "id": "mam4",
+    "p": "mam",
+    "by": "land",
+    "when": {
+     "age": 86,
+     "ar": "GEN 16:16",
+     "t": "after ten years in Canaan",
+     "tAr": "بعد عشر سنين في كنعان",
+     "r": "GEN 16:3"
+    },
+    "note": {
+     "t": "Genesis does not name the place here. Abram settled at Mamre before this (13:18; 14:13) and is there again in 18:1, so it is shown at Mamre.",
+     "tAr": "سفر التكوين ما بيقولش المكان هنا. أبرام كان ساكن عند ممرا قبل كده (⁦13:18⁩؛ ⁦14:13⁩)، وبنلاقيه هناك تاني في ⁦18:1⁩، عشان كده المحطة محطوطة عند ممرا."
+    },
+    "scenes": [
+     {
+      "t": "Sarai and Hagar",
+      "r": "GEN 16:1-6",
+      "b": [
+       "After ten years in Canaan, Sarai still has no children. She gives Abram her Egyptian servant Hagar as a wife, and Abram agrees.",
+       "When Hagar knows she is pregnant, she looks down on Sarai. Sarai treats her harshly, and Hagar runs away."
+      ]
+     },
+     {
+      "t": "Hagar’s son",
+      "r": "GEN 16:7-16",
+      "b": [
+       "The angel of the Lord finds her by a spring in the wilderness, on the road to Shur. He tells her to go back, and to name her son Ishmael, for the Lord has heard her suffering.",
+       "She calls the Lord who spoke to her “the God who sees me”.",
+       "Hagar bears Abram a son, and Abram names him Ishmael. Abram is eighty-six."
+      ]
+     }
+    ]
+   },
+   {
+    "id": "mam5",
+    "p": "mam",
+    "by": "land",
+    "when": {
+     "age": 99,
+     "ar": "GEN 17:1"
+    },
+    "note": {
+     "t": "Genesis does not name the place here. Abram settled at Mamre before this (13:18; 14:13) and is there again in 18:1, so it is shown at Mamre.",
+     "tAr": "سفر التكوين ما بيقولش المكان هنا. أبرام كان ساكن عند ممرا قبل كده (⁦13:18⁩؛ ⁦14:13⁩)، وبنلاقيه هناك تاني في ⁦18:1⁩، عشان كده المحطة محطوطة عند ممرا."
+    },
+    "scenes": [
+     {
+      "t": "Abram becomes Abraham",
+      "r": "GEN 17:1-8",
+      "b": [
+       "When Abram is ninety-nine, the Lord appears to him: I am God Almighty. Walk before me and be blameless.",
+       "Abram falls on his face. God says his name is no longer Abram but Abraham, for he will be the father of many nations.",
+       "God promises an everlasting covenant with him and his descendants, and the whole land of Canaan where he now lives as a foreigner."
+      ]
+     },
+     {
+      "t": "The sign of the covenant",
+      "r": "GEN 17:9-14",
+      "b": [
+       "Every male is to be circumcised, when he is eight days old, as the sign of the covenant."
+      ]
+     },
+     {
+      "t": "Sarai becomes Sarah",
+      "r": "GEN 17:15-22",
+      "b": [
+       "God says Sarai’s name is now Sarah. He will bless her and give Abraham a son by her.",
+       "Abraham falls on his face and laughs: can a man of a hundred have a son, and Sarah at ninety? He asks that Ishmael may live before God.",
+       "God answers that Sarah will bear Isaac at this time next year, and the covenant will be with him. Ishmael will also be blessed and become a great nation."
+      ]
+     },
+     {
+      "t": "That same day",
+      "r": "GEN 17:23-27",
+      "b": [
+       "That very day Abraham circumcises Ishmael, who is thirteen, and every male in his household, and is circumcised himself at ninety-nine."
+      ]
+     }
+    ]
+   },
+   {
+    "id": "mam6",
+    "p": "mam",
+    "by": "land",
+    "when": {
+     "age": 99,
+     "calc": true,
+     "t": "in the heat of the day",
+     "tAr": "وقت حر النهار",
+     "r": "GEN 18:1"
+    },
+    "scenes": [
+     {
+      "t": "Three visitors",
+      "r": "GEN 18:1-8",
+      "b": [
+       "The Lord appears to Abraham by the oaks of Mamre as he sits at the door of his tent in the heat of the day.",
+       "He looks up, sees three men standing there, runs to meet them and bows to the ground. He offers water for their feet, rest under the tree, and food.",
+       "Sarah bakes bread, a servant prepares a tender calf, and Abraham stands by them under the tree while they eat."
+      ]
+     },
+     {
+      "t": "Sarah laughs",
+      "r": "GEN 18:9-15",
+      "b": [
+       "He is told that about this time next year Sarah will have a son. Sarah is listening at the tent door.",
+       "She and Abraham are old, and she laughs to herself. The Lord asks: is anything too hard for the Lord?",
+       "Sarah is afraid and says: I did not laugh. He says: no, you did laugh."
+      ]
+     }
+    ]
+   },
+   {
+    "id": "ovl1",
+    "p": "ovl",
+    "by": "land",
+    "when": {
+     "age": 99,
+     "calc": true
+    },
+    "out": {
+     "t": "Genesis does not name the spot. An old tradition points to Bani Na’im, on the hills east of Hebron. Where Sodom stood is debated: many place it south-east of the Dead Sea, others north of it.",
+     "tAr": "سفر التكوين ما بيقولش اسم المكان. وفيه تقليد قديم بيشاور على بني نعيم، على الجبال شرق حبرون. ومكان سدوم عليه خلاف: ناس كتير بتحطها جنوب شرق البحر الميت، وناس تانية شماله."
+    },
+    "scenes": [
+     {
+      "t": "Looking toward Sodom",
+      "r": "GEN 18:16-21",
+      "b": [
+       "The men get up and look toward Sodom, and Abraham walks with them to see them on their way.",
+       "The Lord says he will not hide from Abraham what he is about to do. The outcry against Sodom and Gomorrah is great, and their sin is very serious."
+      ]
+     },
+     {
+      "t": "Abraham pleads for the city",
+      "r": "GEN 18:22-33",
+      "b": [
+       "The men go on toward Sodom, but Abraham stays standing before the Lord. He asks: will you sweep away the righteous with the wicked?",
+       "The judge of all the earth will surely do what is right, he says. He asks for the city to be spared for fifty righteous people, then forty-five, forty, thirty, twenty and ten.",
+       "Each time the Lord agrees. For the sake of ten he will not destroy it. Then the Lord goes, and Abraham returns to his place."
+      ]
+     }
+    ]
+   },
+   {
+    "id": "mam7",
+    "p": "mam",
+    "by": "land",
+    "when": {
+     "age": 99,
+     "calc": true
+    },
+    "scenes": [
+     {
+      "t": "Sodom that night",
+      "r": "GEN 19:1-26",
+      "b": [
+       "Two angels come to Sodom in the evening, and Lot takes them into his house. They warn him that the Lord is about to destroy the city.",
+       "At dawn Lot lingers, so they take him, his wife and his two daughters by the hand, because the Lord has pity on him, and lead them out.",
+       "Lot reaches Zoar as the sun rises. The Lord rains sulphur and fire on Sodom and Gomorrah. Lot’s wife looks back and becomes a pillar of salt."
+      ]
+     }
+    ]
+   },
+   {
+    "id": "ovl2",
+    "p": "ovl",
+    "by": "land",
+    "when": {
+     "age": 99,
+     "calc": true,
+     "t": "early the next morning",
+     "tAr": "الصبح بدري",
+     "r": "GEN 19:27"
+    },
+    "note": {
+     "t": "The cave of Genesis 19:30-38 is in the mountains near Zoar, and the text gives no exact place. Abraham is not there, so the map stays with him.",
+     "tAr": "المغارة في تكوين ⁦19:30-38⁩ في الجبل قريب من صوغر، والنص ما بيحددش مكانها. وإبراهيم مش هناك، عشان كده الخريطة فاضلة معاه."
+    },
+    "scenes": [
+     {
+      "t": "Smoke over the plain",
+      "r": "GEN 19:27-29",
+      "b": [
+       "Early in the morning Abraham goes back to the place where he had stood before the Lord.",
+       "He looks down toward Sodom, Gomorrah and the whole plain, and sees the smoke of the land rising like smoke from a furnace.",
+       "When God destroyed the cities of the plain, he remembered Abraham and brought Lot out of the disaster."
+      ]
+     },
+     {
+      "t": "Lot and his daughters",
+      "r": "GEN 19:30-38",
+      "b": [
+       "Lot is afraid to stay in Zoar, so he goes up to the mountains and lives in a cave with his two daughters.",
+       "The older says to the younger that their father is old and there is no man left to marry them. They agree to give him wine and sleep with him, to keep his family line alive.",
+       "The older does this that night and the younger the next night. Lot does not know when they lie down or when they get up.",
+       "Both become pregnant by their father. The older names her son Moab, ancestor of the Moabites, and the younger names hers Ben-ammi, ancestor of the Ammonites."
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "gerar",
+  "title": "Gerar and Beersheba",
+  "refs": [
+   "GEN 20:1-21:34"
+  ],
+  "date": "Abraham 99 to over 100",
+  "with": "Abraham, Sarah, Hagar and Ishmael; then Isaac",
+  "intro": "Abraham moves south and again says Sarah is his sister. In Abimelech’s land the promised son is born, Hagar and Ishmael are sent away, and a well gives Beersheba its name.",
+  "stops": [
+   {
+    "id": "mam8",
+    "p": "mam",
+    "when": {
+     "age": 99,
+     "calc": true
+    },
+    "scenes": [
+     {
+      "t": "Leaving for the south",
+      "r": "GEN 20:1",
+      "b": [
+       "Abraham sets out from there toward the land of the Negev."
+      ]
+     }
+    ]
+   },
+   {
+    "id": "kad1",
+    "p": "kad",
+    "by": "land",
+    "when": {
+     "age": "99–100",
+     "calc": true
+    },
+    "scenes": [
+     {
+      "t": "Between Kadesh and Shur",
+      "r": "GEN 20:1",
+      "b": [
+       "He lives between Kadesh and Shur, and then stays as a foreigner in Gerar."
+      ]
+     }
+    ]
+   },
+   {
+    "id": "ger1",
+    "p": "ger",
+    "by": "land",
+    "when": {
+     "age": "99–100",
+     "calc": true
+    },
+    "scenes": [
+     {
+      "t": "Abimelech’s dream",
+      "r": "GEN 20:2-7",
+      "b": [
+       "Abraham says of Sarah: she is my sister. Abimelech, king of Gerar, sends for her and takes her.",
+       "God comes to Abimelech in a dream at night: the woman you took is married. Abimelech has not come near her, and says he acted with a clear conscience.",
+       "God says he kept him from sinning. Give the man his wife back; he is a prophet, and he will pray for you, and you will live."
+      ]
+     },
+     {
+      "t": "Abraham prays for Abimelech",
+      "r": "GEN 20:8-18",
+      "b": [
+       "Abimelech asks why he did this. Abraham says he thought there was no fear of God in this place and they would kill him for his wife. She is also his half-sister, his father’s daughter.",
+       "Abimelech gives Abraham sheep, cattle and servants, returns Sarah, and tells him to live wherever he likes in the land.",
+       "Abraham prays to God, and God heals Abimelech, his wife and his servants, so they can have children again."
+      ]
+     }
+    ]
+   },
+   {
+    "id": "ger2",
+    "p": "ger",
+    "by": "land",
+    "when": {
+     "age": 100,
+     "ar": "GEN 21:5"
+    },
+    "note": {
+     "t": "Genesis does not name the place of Isaac’s birth. It is shown at Gerar, because Abraham was last staying there, in Abimelech’s land.",
+     "tAr": "سفر التكوين ما بيقولش إسحاق اتولد فين. المحطة محطوطة عند جرار، عشان ده آخر مكان كان إبراهيم متغرّب فيه، في أرض أبيمالك."
+    },
+    "scenes": [
+     {
+      "t": "Isaac is born",
+      "r": "GEN 21:1-7",
+      "b": [
+       "The Lord does for Sarah what he promised. She bears Abraham a son in his old age, at the very time God had said.",
+       "Abraham names him Isaac and circumcises him when he is eight days old. Abraham is a hundred.",
+       "Sarah says: God has brought me laughter, and everyone who hears will laugh with me."
+      ]
+     },
+     {
+      "t": "Hagar and Ishmael sent away",
+      "r": "GEN 21:8-21",
+      "b": [
+       "At the feast when Isaac is weaned, Sarah sees Hagar’s son mocking and tells Abraham to send them away. It troubles Abraham deeply, because of his son.",
+       "God tells him to listen to Sarah: his line will be counted through Isaac, but the servant’s son will become a nation too.",
+       "Early in the morning he gives Hagar bread and a skin of water and sends her off with the boy. She wanders in the wilderness of Beersheba until the water runs out.",
+       "God hears the boy’s voice, and shows Hagar a well. God is with the boy as he grows up in the wilderness of Paran."
+      ]
+     }
+    ]
+   },
+   {
+    "id": "bee1",
+    "p": "bee",
+    "by": "unk",
+    "when": {
+     "age": "over 100",
+     "calc": true,
+     "t": "many days",
+     "tAr": "أيام كتير",
+     "r": "GEN 21:34"
+    },
+    "scenes": [
+     {
+      "t": "The oath at the well",
+      "r": "GEN 21:22-32",
+      "b": [
+       "Abimelech and Phicol, his army commander, say to Abraham: God is with you in everything you do. They ask him to swear to deal kindly with them.",
+       "Abraham complains about a well that Abimelech’s servants seized. Abimelech says he did not know until today.",
+       "They make a covenant, and Abraham sets apart seven lambs as a witness that he dug the well. The place is called Beersheba, because the two of them swore an oath there."
+      ]
+     },
+     {
+      "t": "The tamarisk tree",
+      "r": "GEN 21:33-34",
+      "b": [
+       "Abraham plants a tamarisk tree in Beersheba and calls there on the name of the Lord, the Everlasting God.",
+       "He stays in the land of the Philistines for a long time."
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "moriah",
+  "title": "Mount Moriah",
+  "refs": [
+   "GEN 22:1-19"
+  ],
+  "date": "Abraham over 100",
+  "with": "Abraham, Isaac and two servants",
+  "intro": "God tests Abraham. For three days he travels toward a mountain with the son he loves, and there the Lord provides the lamb.",
+  "stops": [
+   {
+    "id": "bee2",
+    "p": "bee",
+    "when": {
+     "age": "over 100",
+     "calc": true,
+     "t": "early in the morning",
+     "tAr": "الصبح بدري",
+     "r": "GEN 22:3"
+    },
+    "note": {
+     "t": "Genesis does not name where they set out from. It is shown at Beersheba, where Abraham was staying (21:33-34) and where he returns (22:19).",
+     "tAr": "سفر التكوين ما بيقولش خرجوا منين. المحطة محطوطة عند بئر سبع، عشان إبراهيم كان هناك (⁦21:33-34⁩) ورجعلها (⁦22:19⁩)."
+    },
+    "scenes": [
+     {
+      "t": "“Take your son”",
+      "r": "GEN 22:1-3",
+      "b": [
+       "God tests Abraham and calls him: Abraham! He answers: here I am.",
+       "God tells him to take his son, his only son Isaac, whom he loves, go to the land of Moriah, and offer him there as a burnt offering on a mountain he will show him.",
+       "Abraham gets up early, saddles his donkey, takes two servants and Isaac, cuts the wood, and sets out."
+      ]
+     }
+    ]
+   },
+   {
+    "id": "mor1",
+    "p": "mor",
+    "by": "land",
+    "when": {
+     "age": "over 100",
+     "calc": true,
+     "t": "on the third day",
+     "tAr": "في اليوم التالت",
+     "r": "GEN 22:4"
+    },
+    "out": {
+     "t": "Genesis says “the land of Moriah”. 2 Chronicles 3:1 gives the name Mount Moriah to the hill in Jerusalem where Solomon built the temple, so the place is shown there. Samaritan tradition points to Mount Gerizim.",
+     "tAr": "سفر التكوين بيقول «أرض المريا». و2 أخبار ⁦3:1⁩ بيسمّي الجبل اللي سليمان بنى عليه الهيكل في أورشليم «جبل المريا»، عشان كده المكان محطوط هناك. والتقليد السامري بيشاور على جبل جرزيم."
+    },
+    "scenes": [
+     {
+      "t": "The place in the distance",
+      "r": "GEN 22:4-8",
+      "b": [
+       "On the third day Abraham sees the place far off. He tells the servants to wait with the donkey: the boy and I will go there and worship, and then we will come back to you.",
+       "Isaac carries the wood; Abraham carries the fire and the knife. The two walk on together.",
+       "Isaac asks: here are the fire and the wood, but where is the lamb? Abraham says: God himself will provide the lamb, my son."
+      ]
+     },
+     {
+      "t": "The Lord provides",
+      "r": "GEN 22:9-14",
+      "b": [
+       "Abraham builds an altar, arranges the wood, binds Isaac and lays him on it. He takes the knife.",
+       "The angel of the Lord calls from heaven: Abraham, Abraham! Do not lay a hand on the boy. Now I know that you fear God, for you did not hold back your only son from me.",
+       "Abraham sees a ram caught by its horns in a thicket, and offers it in place of his son. He names the place “The Lord will provide”."
+      ]
+     },
+     {
+      "t": "The promise sworn",
+      "r": "GEN 22:15-18",
+      "b": [
+       "The angel of the Lord calls a second time. The Lord swears by himself to bless Abraham and make his descendants as many as the stars and the sand on the seashore.",
+       "In his offspring all the nations of the earth will be blessed, because he obeyed."
+      ]
+     }
+    ]
+   },
+   {
+    "id": "bee3",
+    "p": "bee",
+    "by": "land",
+    "when": {
+     "age": "over 100",
+     "calc": true
+    },
+    "scenes": [
+     {
+      "t": "Back to Beersheba",
+      "r": "GEN 22:19",
+      "b": [
+       "Abraham goes back to his servants, and they travel together to Beersheba, where he lives."
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "machpelah",
+  "title": "The cave at Machpelah",
+  "refs": [
+   "GEN 22:20-25:11"
+  ],
+  "date": "Abraham up to 175",
+  "with": "Abraham, Isaac and Ishmael",
+  "intro": "The first piece of the promised land Abraham owns is a grave. He buries Sarah there, sends for a wife for Isaac, and at 175 is buried beside her by his two sons.",
+  "minW": [
+   0.2,
+   0.13
+  ],
+  "stops": [
+   {
+    "id": "bee4",
+    "p": "bee",
+    "when": {
+     "age": "over 100",
+     "calc": true
+    },
+    "scenes": [
+     {
+      "t": "News of Nahor’s family",
+      "r": "GEN 22:20-24",
+      "b": [
+       "Abraham is told that Milcah has borne eight sons to his brother Nahor. One of them, Bethuel, is the father of Rebekah."
+      ]
+     }
+    ]
+   },
+   {
+    "id": "heb1",
+    "p": "heb",
+    "by": "unk",
+    "when": {
+     "age": 137,
+     "calc": true
+    },
+    "scenes": [
+     {
+      "t": "Sarah dies",
+      "r": "GEN 23:1-4",
+      "b": [
+       "Sarah dies at 127 in Kiriath-arba, that is Hebron. Abraham comes to mourn for her and weep.",
+       "He gets up from beside his dead and says to the Hittites: I am a stranger and a foreigner among you. Let me have a place to bury my dead."
+      ]
+     },
+     {
+      "t": "Four hundred shekels",
+      "r": "GEN 23:5-18",
+      "b": [
+       "They call him a prince of God among them and offer him the best of their tombs. He asks for the cave of Machpelah, at the end of Ephron’s field, at the full price.",
+       "Ephron offers to give it. Abraham insists on paying, and weighs out four hundred shekels of silver before them all.",
+       "The field, the cave and all its trees become Abraham’s property, in front of everyone at the city gate."
+      ]
+     }
+    ]
+   },
+   {
+    "id": "mac1",
+    "p": "mac",
+    "by": "land",
+    "when": {
+     "age": 137,
+     "calc": true
+    },
+    "out": {
+     "t": "By long tradition, the cave lies under the walled shrine in the old city of Hebron.",
+     "tAr": "حسب تقليد قديم، المغارة تحت المبنى المسوّر في البلدة القديمة في الخليل."
+    },
+    "scenes": [
+     {
+      "t": "Sarah’s burial",
+      "r": "GEN 23:19-20",
+      "b": [
+       "Abraham buries Sarah in the cave in the field of Machpelah, facing Mamre, in the land of Canaan."
+      ]
+     }
+    ]
+   },
+   {
+    "id": "heb2",
+    "p": "heb",
+    "by": "unk",
+    "when": {
+     "age": "140–175",
+     "calc": true
+    },
+    "note": {
+     "t": "Genesis does not say where Abraham was living in these years. He is shown at Hebron, the last place it names for him.",
+     "tAr": "سفر التكوين ما بيقولش إبراهيم كان ساكن فين في السنين دي. المحطة محطوطة عند حبرون، آخر مكان النص ذكره فيه."
+    },
+    "scenes": [
+     {
+      "t": "A wife for Isaac",
+      "r": "GEN 24:1-9",
+      "b": [
+       "Abraham is old, and the Lord has blessed him in everything. He makes his oldest servant swear not to take a Canaanite wife for Isaac, but to go to his own land and relatives.",
+       "Isaac must not be taken back there. The Lord, who brought me from my father’s house, will send his angel ahead of you, Abraham says."
+      ]
+     },
+     {
+      "t": "The servant brings Rebekah",
+      "r": "GEN 24:10-67",
+      "b": [
+       "The servant travels with ten camels to Nahor’s town in Aram-naharaim, and prays at the well. Before he finishes, Rebekah comes out with her jar, and waters his camels too.",
+       "Her family says: this comes from the Lord. They ask Rebekah if she will go with this man, and she says: I will go.",
+       "Isaac brings her into the tent of his mother Sarah. She becomes his wife, he loves her, and he is comforted after his mother’s death."
+      ]
+     },
+     {
+      "t": "Keturah’s sons",
+      "r": "GEN 25:1-6",
+      "b": [
+       "Abraham takes another wife, Keturah, who bears him six sons, Midian among them.",
+       "He gives everything he has to Isaac. To the other sons he gives gifts and, while he is still alive, sends them away eastward."
+      ]
+     }
+    ]
+   },
+   {
+    "id": "mac2",
+    "p": "mac",
+    "by": "unk",
+    "when": {
+     "age": 175,
+     "ar": "GEN 25:7"
+    },
+    "scenes": [
+     {
+      "t": "Buried beside Sarah",
+      "r": "GEN 25:7-11",
+      "b": [
+       "Abraham dies at 175, at a good old age, old and full of years, and is gathered to his people.",
+       "His sons Isaac and Ishmael bury him in the cave of Machpelah, in the field he bought from the Hittites, with Sarah his wife.",
+       "After his death God blesses his son Isaac, who lives near Beer-lahai-roi."
+      ]
+     }
+    ]
+   }
+  ]
+ }
+]
