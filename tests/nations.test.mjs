@@ -1,4 +1,4 @@
-// The Nations of Genesis 10: the data matches the Van Dyke text of Genesis 4, 5 and 10 and hangs together.
+// The Nations of Genesis 10: the data matches the Van Dyke text of Genesis 4, 5, 10 and 11:1-9 and hangs together.
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
@@ -38,8 +38,8 @@ test("'the name again' verses contain the name", () => {
   const seth = { "LUK 3:38": "شيت" }; // and Luke spells Seth with a different last letter
   for (const p of people) for (const r of p.again || []) assert.ok(text(r).includes(queen[r] || (p.id === "seth" && seth[r]) || other[p.id] || plain(p.ar)), `${p.en} in ${r}`);
 });
-test("the scenes cover Genesis 4, 5 and 10 in order and name everyone", () => {
-  let ch = 4, v = 1; const seen = new Set(), last = { 4: 26, 5: 32, 10: 32 }, next = { 4: 5, 5: 10 };
+test("the scenes cover Genesis 4, 5, 10 and 11:1-9 in order and name everyone", () => {
+  let ch = 4, v = 1; const seen = new Set(), last = { 4: 26, 5: 32, 10: 32, 11: 9 }, next = { 4: 5, 5: 10, 10: 11 };
   for (const s of scenes) {
     const [b, c, a, z] = parse(s.r); assert.deepEqual([b, c, a], ["GEN", ch, v]); v = z + 1;
     if (v > last[ch] && next[ch]) { ch = next[ch]; v = 1; }
@@ -47,7 +47,7 @@ test("the scenes cover Genesis 4, 5 and 10 in order and name everyone", () => {
     assert.equal(s.b.length, s.bAr.length);
     for (const n of s.names) { assert.ok(byId[n], n); seen.add(n); }
   }
-  assert.deepEqual([ch, v], [10, 33]); assert.equal(seen.size, people.length);
+  assert.deepEqual([ch, v], [11, 10]); assert.equal(seen.size, people.length);
 });
 test("every reference has its Van Dyke verses for the popover", () => {
   const refs = [...people.flatMap(p => [p.v, ...(p.again || []), ...(p.notes || []).map(n => n[2])]), ...scenes.flatMap(s => [s.r, s.also].filter(Boolean))];
