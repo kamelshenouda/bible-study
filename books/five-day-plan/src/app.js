@@ -1146,7 +1146,7 @@
     const r = e.target.closest(".day"); if (r) { const c = r.querySelector(".chk"); toggle(+c.dataset.i, c); }
   });
   $("weeks").addEventListener("change", e => { if (e.target.matches(".chk")) toggle(+e.target.dataset.i, e.target); });
-  const go = v => { entering = true; view = v; if (v === "story") { sIdx = 0; sLang = ""; } history.replaceState(null, "", v === "today" ? location.pathname : "#" + v); flash = ""; render(); window.scrollTo(0, 0); };
+  const go = v => { if (v !== view) trPick.clear(); entering = true; view = v; if (v === "story") { sIdx = 0; sLang = ""; } history.replaceState(null, "", v === "today" ? location.pathname : "#" + v); flash = ""; render(); window.scrollTo(0, 0); };
   $("setup").onclick = () => storyNext() ? showCard(sIdx + 1) : planOpen ? closePlan() : openPlan();
   $("planX").onclick = () => closePlan();
   addEventListener("hashchange", () => { if (location.hash === "#plan") openPlan(); else { if (location.hash === "#journal" || location.hash === "#story") view = location.hash.slice(1); if (planOpen) closePlan(); else render(); } });
@@ -1221,7 +1221,7 @@
   $("reader").addEventListener("cancel", e => { const lb = $("lbox"); if (lb && !lb.hidden) { e.preventDefault(); closePhoto(); } else if (cardOf(readNow())) { e.preventDefault(); readBack(); } });
   { let x0 = null; $("reader").addEventListener("touchstart", e => { x0 = e.touches[0].clientX; }, { passive: true });
     $("reader").addEventListener("touchend", e => { if (zHeld || x0 === null || $("lbox") && !$("lbox").hidden) return; const dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) < 60) return; rStep((dx > 0) !== (lang === "ar") ? 1 : -1); }); }
-  $("reader").addEventListener("close", () => { if (view === "journal") renderJournal();  const lb = $("lbox"); if (lb) { lb.hidden = true; document.body.appendChild(lb); } const a = document.querySelector(`#journal .eh[data-r="${rIds[rAt]}"]`) || document.querySelector(`#journal [data-co="${readNow()}"]`); if (a) a.focus({ preventScroll: true }); });
+  $("reader").addEventListener("close", () => { trPick.clear(); if (view === "journal") renderJournal();  const lb = $("lbox"); if (lb) { lb.hidden = true; document.body.appendChild(lb); } const a = document.querySelector(`#journal .eh[data-r="${rIds[rAt]}"]`) || document.querySelector(`#journal [data-co="${readNow()}"]`); if (a) a.focus({ preventScroll: true }); });
   $("expBtn").onclick = () => { exWhat = jIds().length && mineIds().length ? "" : "all"; const d = $("expSheet"); d.showModal(); renderExp(); const x = $("exX"); if (x) x.focus(); };
   $("expSheet").addEventListener("click", e => {
     const d = $("expSheet");
