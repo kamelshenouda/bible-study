@@ -99,14 +99,15 @@
       // sn: id of the notes made from the day's reflection (tidied reflection + Study Notes), kept by /api/five-day-plan-voice.
       const sn = typeof v.sn === "string" && /^[a-f0-9]{24}$/.test(v.sn) ? v.sn : "";
       // more: the day's other reflections (say, one for each Testament's reading), { slot 1–5: { note, sn } }. The first stays in note / sn.
-      const more = {};
+      // dt: the date I gave a reflection myself, in place of its reading day's (Kamel, 30 Dec 2026). The reading day stays as it is.
+      const more = {}, own = x => fromIso(x.dt) ? { dt: x.dt } : {};
       if (v.more && typeof v.more === "object") for (let k = 1; k < REFL_MAX; k++) {
         const m = v.more[k]; if (!m || typeof m !== "object") continue;
         const mn = typeof m.note === "string" ? m.note.slice(0, NOTE_MAX) : "", ms = typeof m.sn === "string" && /^[a-f0-9]{24}$/.test(m.sn) ? m.sn : "";
-        if (mn || ms) more[k] = { note: mn, ...(ms ? { sn: ms } : {}) };
+        if (mn || ms) more[k] = { note: mn, ...(ms ? { sn: ms } : {}), ...own(m) };
       }
       const hasMore = Object.keys(more).length > 0;
-      if (done || note || t || o || n || ph.length || sn || hasMore || hasCh) days[i] = { done, note, t, ...(o ? { o } : {}), ...(n ? { n } : {}), ...(hasCh ? { c } : {}), ...(ph.length ? { ph } : {}), ...(sn ? { sn } : {}), ...(hasMore ? { more } : {}) };
+      if (done || note || t || o || n || ph.length || sn || hasMore || hasCh) days[i] = { done, note, t, ...(o ? { o } : {}), ...(n ? { n } : {}), ...(hasCh ? { c } : {}), ...(ph.length ? { ph } : {}), ...(sn ? { sn } : {}), ...(note || sn || ph.length ? own(v) : {}), ...(hasMore ? { more } : {}) };
     }
     // mine: the personal journal, { "<moment it was begun, in ms>": { d: its date, note, sn, ph, ax, t } }. ax: the photos that are only
     // kept with the entry; the others were read into its words. It belongs to no reading day. A removed
@@ -140,7 +141,10 @@
   // A page opened before days could hold several reflections doesn't know `more` and would send the days back without it.
   // Such a page doesn't mark what it sends with v: 2, so the server puts back what it already has.
   function keepMore(old, sent, next) {
-    const v = sent && sent.v; if (!old || v === 6) return next;
+    const v = sent && sent.v; if (!old || v === 7) return next;
+    // A page from before a reflection could have its own date sends them without it.
+    for (const k in old.days) { const o = old.days[k], d = next.days[k]; if (!d) continue; if (o.dt && (d.note || d.sn || d.ph)) d.dt = o.dt; for (const q in o.more) if (o.more[q].dt && (d.more || {})[q]) d.more[q].dt = o.more[q].dt; }
+    if (v === 6) return next;
     // A page from before photos could be kept without being read doesn't know which ones are.
     if (v === 5 || v === 4) for (const k in old.mine) { const e = (next.mine || {})[k], ph = e && (e.ph || v === 4 && (e.note || e.sn) && old.mine[k].ph) || [], ax = (old.mine[k].ax || []).filter(p => ph.includes(p)); if (ax.length) e.ax = ax; }
     if (v === 5) return next;

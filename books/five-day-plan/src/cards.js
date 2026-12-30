@@ -16,13 +16,14 @@
   const CLIP = ICO("M20 11.5l-8.2 8.2a5 5 0 0 1-7.1-7.1l8.6-8.6a3.4 3.4 0 0 1 4.8 4.8l-8.6 8.6a1.7 1.7 0 0 1-2.4-2.4l7.8-7.8"); // or only this, at its foot, with their number when there are more
   const cardClip = n => n ? `<span class="jclip" role="img" aria-label="${esc(`${lk().photos}: ${n}`)}">${CLIP}${n > 1 ? `<b>${n}</b>` : ""}</span>` : "";
   const BOOKIC = ICO("M12 6.5C10 5 7 4.5 3.5 4.7v13.6c3.5-.2 6.5.3 8.5 1.8 2-1.5 5-2 8.5-1.8V4.7C17 4.5 14 5 12 6.5zM12 6.5V20");
+  const CALIC = ICO("M4.5 6.5h15v13h-15zM4.5 10.5h15M8.5 4v4M15.5 4v4");
   function cardMenu(k) {
     const x = vtOf(k), tr = trNow(k), busy = vBusy(k), item = (a, ic, s) => `<button type="button" ${a}="${k}">${ic}<span>${esc(s)}</span></button>`;
     return (copyParts(k).length ? item("data-copy", COPY, x.copy) : "") + (!busy && vCanMake(k) && !(vJobs.get(k) || {}).err ? item("data-mk", PAGEIC, makeWord(k)) : "") + (!busy && phLeft(k).length ? item("data-phr", PAGEIC, mt().phText) : "") + (tr.word ? item("data-tr", GLOBE, tr.word) : "")
-      + (busy ? "" : item("data-edit", PENCIL, x.edWords) + item("data-kind", SWAP, isMine(k) ? mt().toBible : mt().toMine) + (GOOGLE_CLIENT_ID ? item("data-rm", BIN, rmArm === k ? x.rm2 : x.rm) : ""));
+      + (busy ? "" : item("data-edit", PENCIL, x.edWords) + item("data-date", CALIC, mt().dateW) + item("data-kind", SWAP, isMine(k) ? mt().toBible : mt().toMine) + (GOOGLE_CLIENT_ID ? item("data-rm", BIN, rmArm === k ? x.rm2 : x.rm) : ""));
   }
   function cardOne(k) {
-    const i = dayOf(k), n = nOf(k), d = dateOf(i), M = isMine(k), title = n && n.title, pics = refs(i)[0] === k || !refs(i).length ? phOf(i) : [], id = "c" + k, x = vtOf(k), items = cardMenu(k), big = picBig(), sum = cardSum(k);
+    const i = dayOf(k), n = nOf(k), d = whenOf(k), M = isMine(k), title = n && n.title, pics = refs(i)[0] === k || !refs(i).length ? phOf(i) : [], id = "c" + k, x = vtOf(k), items = cardMenu(k), big = picBig(), sum = cardSum(k);
     const where = n && n.passage || otP(i) + " · " + ntP(i), name = title || F.mdPlain(noteNow(k)).trim().replace(/\s+/g, " ").slice(0, 90) || x.fresh;
     return `<article class="jc${M ? " my" : ""}${pics.length && big ? " pic" : ""}" data-ck="${k}">${big ? cardTop(pics) : ""}<button type="button" class="jo" data-co="${k}" aria-label="${esc(t().rOpen + ": " + name)}"></button>
       <div class="jb" inert>${title ? `<h3 dir="${dirOf(title)}">${esc(title)}</h3>` : ""}${sum || (pics.length && !big && !title ? `<div class="vnote jsum" ${vDir(lang)}><p>${esc(mt().phOnly)}</p></div>` : "")}</div><div class="vx jv" data-i="${k}">${GOOGLE_CLIENT_ID && vJobs.has(k) ? voiceBar(k, true) : ""}</div>
@@ -117,17 +118,32 @@
     if (!d.open) d.showModal(); d.focus();
   }
   function kindMove(k, day, box) { // box: still being written, so it goes on in the other box
-    noteCommit(k); const M = isMine(k), note = noteOf(k), made = !!snOf(k), old = snOf(k), i = dayOf(k), pics = M ? phOf(k) : refs(i).length < 2 ? phOf(i) : []; let to;
+    noteCommit(k); const M = isMine(k), own = M && F.iso(dateOf(k)) !== F.iso(new Date(k)) ? F.iso(dateOf(k)) : "", when = F.iso(whenOf(k)), note = noteOf(k), made = !!snOf(k), old = snOf(k), i = dayOf(k), pics = M ? phOf(k) : refs(i).length < 2 ? phOf(i) : []; let to;
     if (M) { to = slotFree(day); if (to === undefined) return toast(lk().full); if (phOf(day).length + pics.length > F.PHOTO_MAX) return toast(mt().phMax); }
-    else { const w = recOf(k).t, d = dateOf(i); to = w && F.iso(new Date(w)) === F.iso(d) ? w : new Date(d).setHours(12, 0, 0, 0); while ((state.mine || {})[to]) to++; }
+    else { const w = recOf(k).t, d = whenOf(k); to = w && F.iso(new Date(w)) === F.iso(d) ? w : new Date(d).setHours(12, 0, 0, 0); while ((state.mine || {})[to]) to++; }
     if ($("reader").open) $("reader").close(); if (old) { vnDrop(old); vApi("DELETE", { id: old }).catch(() => {}); }
     pendSet(k); vJobs.delete(k); delete drafts[k]; edit.delete(dayOf(k)); trPick.delete(k);
     if (!M || (state.mine || {})[k]) recSet(k, { note: "", sn: "", ...(M ? { ph: [] } : {}) }); if (!M && pics.length) setPhotos(i, []);
-    if (note.trim() || !M) recSet(to, { note, ...(M ? {} : { d: F.iso(dateOf(i)), ph: pics, ax: pics }) }); if (M && pics.length) setPhotos(day, [...phOf(day), ...pics]);
+    if (note.trim() || !M) recSet(to, { note, ...(M ? own ? { dt: own } : {} : { d: when, ph: pics, ax: pics }) }); if (M && pics.length) setPhotos(day, [...phOf(day), ...pics]);
     if (pics.length) phApi("POST", null, { move: pics, mine: !M }).catch(() => {}); state = F.cleanState(state); save();
     if (box) return openEdit(to); if (made && token) vMake(to, true); render(); toast(M ? mt().kDone(day + 1) : mt().kDoneMine);
   }
+  // ---------- the date of an entry ----------
+  // Kamel (30 Dec 2026): "Allow me to edit the date of a reflection". It moves in the Journal; the reading day it is about, and
+  // what I ticked there, stay as they are. Never a day that hasn't come, except the one it already has.
+  function dateAsk(k) {
+    const x = mt(), d = $("askSheet"), at = F.iso(whenOf(k)), today = F.iso(new Date());
+    d.innerHTML = `<h3 id="askH">${esc(x.dateW)}</h3><input type="date" id="kDate" aria-labelledby="askH" value="${at}" max="${at > today ? at : today}" required><button type="button" class="solid vbtn" data-dgo="${k}">${esc(x.dateGo)}</button><button type="button" class="ghost vbtn" data-kno>${esc(x.kNo)}</button>`;
+    $("kDate").oninput = () => { d.querySelector("[data-dgo]").disabled = !$("kDate").validity.valid; };
+    if (!d.open) d.showModal(); d.focus();
+  }
+  function dateSet(k, v) {
+    if (v === F.iso(whenOf(k))) return; noteCommit(k); vPatch(k, isMine(k) ? { d: v } : { dt: v === F.iso(dateOf(dayOf(k))) ? "" : v });
+    const r = $("reader"), y = r.scrollTop; if (view === "journal") renderJournal(); if (r.open) { renderReader(); r.scrollTop = y; } toast(mt().dateDone(fmtLong(whenOf(k))));
+  }
   document.addEventListener("click", e => {
+    const q = e.target.closest("[data-date]"); if (q) return dateAsk(+q.dataset.date);
+    const s = e.target.closest("[data-dgo]"); if (s) { const i = $("kDate"); if (!i.validity.valid) return; $("askSheet").close(); return dateSet(+s.dataset.dgo, i.value); }
     const a = e.target.closest("[data-kind]"); if (a) { return kindAsk(+a.dataset.kind, !!a.closest(".redit")); }
     const g = e.target.closest("[data-kgo]"); if (g) { const s = $("kDay"), day = s ? +s.value : 0; $("askSheet").close(); return kindMove(+g.dataset.kgo, day, "box" in g.dataset); }
     if (e.target.closest("[data-kno]")) $("askSheet").close();

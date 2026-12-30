@@ -165,7 +165,7 @@
     return `<div class="strip${L === 3 ? " d" + dayWay : ""}" id="strip">${L === 3 ? '<svg class="dgr" width="0" height="0" aria-hidden="true"><linearGradient id="dgrad" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#7AF5E6"/><stop offset=".6" stop-color="#2EA8F5"/><stop offset="1" stop-color="#3D6CF2"/></linearGradient></svg>' : ""}${L !== 2 ? Array.from({ length: WK() }, (_, w) => { const wd = wkDays(w), no = n => `<i class="sd sdx" aria-hidden="true">${L === 3 ? `<small>${esc(shortDow(n))}</small><b></b>` : ""}</i>`; return `<div class="wkp">${w ? "" : [0, 1, 2, 3, 4].slice(0, 5 - wd.length).map(no).join("")}${wd.map(one).join("")}${w ? [0, 1, 2, 3, 4].slice(wd.length).map(no).join("") : ""}</div>`; }).join("") : all.map(one).join("")}</div>`;
   }
   const shortDow = n => lang === "ar" ? t().days[n] : fmt(new Date(2023, 0, 1 + n), { weekday: "short" }); // 1 Jan 2023 was a Sunday
-  const shortDay = j => lang === "ar" ? dayName(j) : fmt(dateOf(j), { weekday: "short" }), dayMonth = d => fmt(d, { weekday: "long", day: "numeric", month: "long" });
+  const shortOf = d => lang === "ar" ? t().days[d.getDay()] : fmt(d, { weekday: "short" }), shortDay = j => shortOf(dateOf(j)), dayMonth = d => fmt(d, { weekday: "long", day: "numeric", month: "long" });
   // Where a reflection starts: the invitation, a pencil and a microphone. The writing box opens from it.
   const lookSay = (i, L) => { const x = lk(), pen = `<button type="button" class="kpen" data-kpen="${i}" aria-label="${esc(x.write)}">${PENCIL}</button>`, mic = GOOGLE_CLIENT_ID ? `<button type="button" class="kmic" data-kmic="${i}" aria-label="${esc(x.mic)}">${VMIC}</button>` : "";
     if (refs(i).length >= F.REFL_MAX) return "";
@@ -225,20 +225,20 @@
     const n = vnOf(k), codes = n ? [...n.verses.filter(Boolean).map(v => v.code), ...n.chapters.map(c => c.split(" ")[0])] : [];
     const bs = [...new Set(codes)].map(c => USFM.indexOf(c)).filter(q => q >= 0).map(q => q < 39 ? "o:" + q : "n:" + (q - 39)); return bs.length ? bs : jBooks(dayOf(k));
   }
-  const lookKeys = (what = "all") => journalDays(what).flatMap(i => refs(i).length ? refs(i).reverse() : [i]); // the latest one of a day first too (Kamel, 30 Dec 2026: "genesis 9 first then 8")
+  const lookKeys = (what = "all") => byDate(journalDays(what).flatMap(i => refs(i).length ? refs(i).reverse() : [i]), whenOf); // the latest one of a day first too (Kamel, 30 Dec 2026: "genesis 9 first then 8")
   function lookItem(k) {
     if (isMine(k)) return mineItem(k);
     const i = dayOf(k), n = nOf(k), raw = F.mdPlain(noteNow(k)).trim().replace(/\s+/g, " "), line = keyLine(n), title = n && n.title || raw.slice(0, 200) || (phOf(i).length && !refs(i).length ? lk().photos : vt().fresh);
-    return { k, i, line, title, own: !(n && n.title), where: n && n.passage || `${otP(i)} · ${ntP(i)}`, d: dateOf(i) };
+    return { k, i, line, title, own: !(n && n.title), where: n && n.passage || `${otP(i)} · ${ntP(i)}`, d: whenOf(k) };
   }
-  const lookText = k => (F.mdPlain(noteOf(k)) + " " + vnText(k) + " " + otP(dayOf(k)) + " " + ntP(dayOf(k)) + " " + fmtLong(dateOf(dayOf(k)))).toLowerCase();
+  const lookText = k => (F.mdPlain(noteOf(k)) + " " + vnText(k) + " " + otP(dayOf(k)) + " " + ntP(dayOf(k)) + " " + fmtLong(whenOf(k))).toLowerCase();
   const lookMatch = k => (jf === "all" || (jf === "ph" ? phOf(dayOf(k)).length > 0 : reflBooks(k).includes(jf))) && (!jq.trim() || lookText(k).includes(jq.trim().toLowerCase()));
   const ym = d => d.getFullYear() * 12 + d.getMonth(), ymDate = m => new Date(Math.floor(m / 12), m % 12, 1), ymName = m => fmt(ymDate(m), { month: "long", year: "numeric" });
   function lookCal(keys, m, lo, hi) {
-    const first = ymDate(m), days = new Date(first.getFullYear(), first.getMonth() + 1, 0).getDate(), on = new Map(), now = new Date(); keys.forEach(k => { const d = dateOf(dayOf(k)); if (ym(d) === m && !on.has(d.getDate())) on.set(d.getDate(), k); });
+    const first = ymDate(m), days = new Date(first.getFullYear(), first.getMonth() + 1, 0).getDate(), on = new Map(), now = new Date(); keys.forEach(k => { const d = whenOf(k); if (ym(d) === m && !on.has(d.getDate())) on.set(d.getDate(), k); });
     const nav = (d, l) => `<button type="button" class="kstep" data-jm="${m + d}" aria-label="${esc(l)}"${m + d < lo || m + d > hi ? " disabled" : ""}>${fwdIc(d > 0)}</button>`;
     return `<section class="kcal"><div class="kcalh"><h3>${esc(ymName(m))}</h3>${lo < hi ? nav(-1, t().calPrev) + nav(1, t().calNext) : ""}</div><div class="kgrid">${lk().wd.map(d => `<small aria-hidden="true">${d}</small>`).join("")}${"<span></span>".repeat(first.getDay())}${Array.from({ length: days }, (_, q) => { const n = q + 1, k = on.get(n), today = ym(now) === m && now.getDate() === n ? " now" : "";
-      return k === undefined ? `<span class="num${today}">${n}</span>` : `<button type="button" class="num${today}" data-rk="${k}" aria-label="${esc(t().rOpen + ": " + fmtLong(dateOf(dayOf(k))))}">${n}</button>`; }).join("")}</div></section>`;
+      return k === undefined ? `<span class="num${today}">${n}</span>` : `<button type="button" class="num${today}" data-rk="${k}" aria-label="${esc(t().rOpen + ": " + fmtLong(whenOf(k)))}">${n}</button>`; }).join("")}</div></section>`;
   }
   const lng = s => s.length > 130 ? " xl" : s.length > 80 ? " lng" : ""; // long lines are set smaller, so a page never holds only one
   let lkList = []; // the reflections on the screen, in order: what Earlier and Later walk through
@@ -259,9 +259,9 @@
     $("jChips").setAttribute("aria-label", tx.jFilter);
     $("jChips").innerHTML = L === 3 || jFold === "mine" ? "" : chip("all", tx.jAll) + [...cnt].sort((a, b) => b[1] - a[1]).slice(0, 8).map(([k]) => chip(k, bname(k[0], +k.slice(2)))).join("") + (ph ? chip("ph", tx.jPhotos) : "");
     let keys = all.filter(lookMatch), h = "";
-    const ms = all.map(k => ym(dateOf(dayOf(k)))), lo = Math.min(...ms), hi = Math.max(...ms), free = jf === "all" && !jq.trim();
+    const ms = all.map(k => ym(whenOf(k))), lo = Math.min(...ms), hi = Math.max(...ms), free = jf === "all" && !jq.trim();
     if (jMonth === "" || jMonth < lo || jMonth > hi) jMonth = hi;
-    if (L === 2 && free) { h += lookCal(all, jMonth, lo, hi); keys = keys.filter(k => ym(dateOf(dayOf(k))) === jMonth); }
+    if (L === 2 && free) { h += lookCal(all, jMonth, lo, hi); keys = keys.filter(k => ym(whenOf(k)) === jMonth); }
     if (L === 1 && calOn) h += lookCal(all, jMonth, lo, hi);
     if (L === 3 && bible) { // the shelf: every book you've reflected on, in Bible order
       const ord = [...cnt].sort((a, b) => (a[0][0] === b[0][0] ? a[0].slice(2) - b[0].slice(2) : a[0][0] === "o" ? -1 : 1)), tile = (k, l, n, c) => `<button type="button" class="ktile ${c}" data-jb="${k}" aria-pressed="${jf === k}" style="--n:${Math.max(...l.split(" ").map(w => w.length))}"><b lang="${lang}">${esc(l)}</b><strong class="num">${n}</strong></button>`;
@@ -273,7 +273,7 @@
     if (!keys.length) h += `<p class="sub jnone">${esc(free ? x.none : tx.jNone)}</p>`;
     let mon = ""; // By book: the same cards as under All and Personal (Kamel, 30 Dec 2026: "The new card layout needs to apply here also")
     if (L === 3) h += keys.length ? `<div class="jcs">${keys.map(cardOne).join("")}</div>` : ""; else keys.forEach((k, n) => {
-      const o = lookItem(k), m = ymName(ym(o.d)), pics = refs(o.i)[0] === k || !refs(o.i).length ? phOf(o.i).length : 0, day = shortDay(o.i);
+      const o = lookItem(k), m = ymName(ym(o.d)), pics = refs(o.i)[0] === k || !refs(o.i).length ? phOf(o.i).length : 0, day = shortOf(o.d);
       if (m !== mon) { if (!(L === 2 && free) && (mon || L !== 1)) h += `<h3 class="mon">${esc(m)}</h3>`; mon = m; }
       const pic = pics ? `<span class="phs jph">${phOf(o.i).slice(0, 3).map(id => `<span class="ph"><img data-pid="${id}" alt=""></span>`).join("")}</span>` : "", ttl = `dir="${dirOf(L === 1 && o.line || o.title)}" class="kt${o.own ? " own" : ""}${lng(L === 1 && o.line || o.title)}"`;
       h += L === 1 ? `<button type="button" class="kq${n ? "" : " first"}" data-rk="${k}"><span class="kl">${esc(day)} <span class="num">${o.d.getDate()}</span> · <bdi>${esc(o.where)}</bdi></span><b ${ttl}>${esc(o.line || o.title)}</b>${o.line ? `<span class="ks" dir="${dirOf(o.title)}">${esc(o.title)}</span>` : ""}${pic}</button>`
@@ -314,7 +314,7 @@
     d.setAttribute("aria-label", tx.vJournal);
     const nav = `<div class="rnav"><button type="button" id="rPrev"${rAt >= rIds.length - 1 ? " disabled" : ""}>${fwdIc(false)}<span>${esc(tx.rEarlier)}</span></button><span class="small num" role="status" aria-label="${esc(tx.rOf(rAt + 1, rIds.length))}">${rAt + 1} / ${rIds.length}</span><button type="button" id="rNext"${rAt <= 0 ? " disabled" : ""}><span>${esc(tx.rLater)}</span>${fwdIc(true)}</button></div>`;
     d.innerHTML = `<div class="rtop"><button type="button" class="kico" id="rX" aria-label="${esc(x.back)}">${fwdIc(false)}</button><span class="rtr">${has && GOOGLE_CLIENT_ID ? `<button type="button" class="kico" data-tr="${k}" aria-label="${esc(trName)}" title="${esc(trName)}" aria-pressed="${!!tr && trOn(k)}">${GLOBE}</button>` : ""}${n || raw ? copyBtn(k, "kico") : ""}<button type="button" class="kico kaa" id="kAa" aria-label="${esc(vt().size)}" aria-expanded="${d.classList.contains("sz")}">Aa</button><button type="button" class="kico" data-edit="${k}" aria-label="${esc(tx.rEdit)}">${PENCIL}</button></span></div><div class="kszr">${sizer()}</div>
-      <article class="rbody">${L === 2 ? `<div class="ke khead"><span class="kd"><small>${esc(shortDay(i))}</small><b class="num">${o.d.getDate()}</b></span><div class="kx"><span class="kl">${isMine(k) ? esc(mt().name) : esc(otP(i)) + " · " + esc(ntP(i))}</span>${h1}</div></div>` : `<span class="kl klab${L === 3 ? " ac" : ""}"><bdi>${L === 3 ? esc(isMine(k) ? mt().name : o.where) : day}</bdi></span>${h1}`}${busy ? bar : ""}${body}${isMine(k) ? mineBar(k) : ""}${pics}${tagBar(k)}${busy || isMine(k) ? "" : bar}${isMine(k) ? cardBody(k, "r") : ""}${L === 1 ? "" : `<p class="ks kend">${day}</p>`}${L === 2 ? nav : ""}</article>
+      <article class="rbody">${L === 2 ? `<div class="ke khead"><span class="kd"><small>${esc(shortOf(o.d))}</small><b class="num">${o.d.getDate()}</b></span><div class="kx"><span class="kl">${isMine(k) ? esc(mt().name) : esc(otP(i)) + " · " + esc(ntP(i))}</span>${h1}</div></div>` : `<span class="kl klab${L === 3 ? " ac" : ""}"><bdi>${L === 3 ? esc(isMine(k) ? mt().name : o.where) : day}</bdi></span>${h1}`}${busy ? bar : ""}${body}${isMine(k) ? mineBar(k) : ""}${pics}${tagBar(k)}${busy || isMine(k) ? "" : bar}${isMine(k) ? cardBody(k, "r") : ""}${L === 1 ? "" : `<p class="ks kend">${day}</p>`}${L === 2 ? nav : ""}</article>
       ${L === 2 ? `<nav class="tabbar ktabs">${$("tabbar").innerHTML}</nav>` : nav}`;
     d.scrollTop = 0; hydratePhotos();
   }

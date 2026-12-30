@@ -207,6 +207,8 @@
   // A day can hold several reflections. Each has a key: the first is the day's own number (12), the others 12.1 to 12.5.
   const dayOf = k => Math.floor(k), slotOf = k => Math.round((k - dayOf(k)) * 10), keyOf = (i, s) => s ? i + s / 10 : i;
   const recOf = k => { if (isMine(k)) return (state.mine || {})[k] || {}; const d = state.days[dayOf(k)] || {}, s = slotOf(k); return s ? (d.more || {})[s] || {} : d; };
+  // The date of one reflection: its reading day's, unless I gave it another. dayWhen: of a day's reflections together.
+  const whenOf = k => !isMine(k) && F.fromIso(recOf(k).dt) || dateOf(dayOf(k)), dayWhen = i => { const ds = refs(i).map(whenOf); return !ds.length ? whenOf(i) : ds.every(d => +d === +ds[0]) ? ds[0] : dateOf(i); };
   const recSet = (k, p) => { if (isMine(k)) { state.mine = { ...state.mine, [k]: { d: F.iso(new Date(k)), note: "", ...recOf(k), ...p, t: Date.now() } }; return; }
     const i = dayOf(k), s = slotOf(k), d = { done: false, note: "", ...state.days[i] };
     state.days[i] = { ...d, ...(s ? { more: { ...d.more, [s]: { note: "", ...(d.more || {})[s], ...p } } } : p), t: Date.now() }; };
@@ -229,7 +231,7 @@
   });
   function push(wipe) {
     if (!token) return;
-    const body = wipe ? null : { ...state, v: 6 }; // v: this page knows days with several reflections (2), single chapters (3), the personal journal (4) its photos (5) and which of them are only kept (6)
+    const body = wipe ? null : { ...state, v: 7 }; // v: this page knows days with several reflections (2), single chapters (3), the personal journal (4) its photos (5) and which of them are only kept (6), and reflections with a date of their own (7)
     queue = queue.then(() => body ? api("PUT", body) : api("DELETE"))
       .then(() => { syncMsg = "syncIn"; }, () => { if (syncMsg !== "syncAgain") syncMsg = "syncErr"; })
       .then(renderSync);
@@ -357,12 +359,12 @@
   function setRead(i, l, list) {
     const d = state.days[i] || {}, on = list.length === chsOf(i, l).length, o = l === "o" ? on : partDone(i, "o"), n = l === "n" ? on : partDone(i, "n"), c = {};
     for (const q of ["o", "n"]) { const r = q === l ? list : chRead(i, q); if (!(q === "o" ? o : n) && r.length) c[q] = r.map(x => CHS[q].indexOf(x)); }
-    state.days[i] = { done: o && n, note: d.note || "", t: Date.now(), ...(o && !n ? { o: true } : {}), ...(n && !o ? { n: true } : {}), ...(c.o || c.n ? { c } : {}), ...(d.ph ? { ph: d.ph } : {}), ...(d.sn ? { sn: d.sn } : {}), ...(d.more ? { more: d.more } : {}) };
+    state.days[i] = { done: o && n, note: d.note || "", t: Date.now(), ...(o && !n ? { o: true } : {}), ...(n && !o ? { n: true } : {}), ...(c.o || c.n ? { c } : {}), ...(d.ph ? { ph: d.ph } : {}), ...(d.sn ? { sn: d.sn } : {}), ...(d.dt ? { dt: d.dt } : {}), ...(d.more ? { more: d.more } : {}) };
     state = F.cleanState(state); save();
   }
   function setDay(i, done, note, soon) {
-    const { ph, sn, more } = state.days[i] || {};
-    state.days[i] = { done, note, t: Date.now(), ...(ph ? { ph } : {}), ...(sn ? { sn } : {}), ...(more ? { more } : {}) };
+    const { ph, sn, dt, more } = state.days[i] || {};
+    state.days[i] = { done, note, t: Date.now(), ...(ph ? { ph } : {}), ...(sn ? { sn } : {}), ...(dt ? { dt } : {}), ...(more ? { more } : {}) };
     state = F.cleanState(state);
     save(soon);
   }
@@ -896,7 +898,7 @@
   let jq = "", jf = "all"; // filter: "all", "ph" (with photos) or a book, "o:0" / "n:3"
   const jIds = () => Object.keys(state.days).map(Number).filter(i => refs(i).length || phOf(i).length).sort((a, b) => b - a);
   const jBooks = i => isMine(i) ? [] : [["o", F.otDay(i, state.ot)], ["n", F.ntDay(i, state.nt)]].flatMap(([l, chs]) => [...new Set(chs.map(c => c[0]))].map(b => l + ":" + b));
-  const jText = i => (refs(i).map(k => F.mdPlain(noteOf(k)) + " " + vnText(k)).join(" ") + " " + otP(i) + " " + ntP(i) + " " + fmtLong(dateOf(i))).toLowerCase();
+  const jText = i => (refs(i).map(k => F.mdPlain(noteOf(k)) + " " + vnText(k)).join(" ") + " " + otP(i) + " " + ntP(i) + " " + fmtLong(dayWhen(i))).toLowerCase();
   const jMatch = i => (jf === "all" || (jf === "ph" ? phOf(i).length > 0 : jBooks(i).includes(jf))) && (!jq.trim() || jText(i).includes(jq.trim().toLowerCase()));
   const DL = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>';
   const renderJournal = () => { drawFolders(); drawJournal(); drawTopics(); };
@@ -920,7 +922,7 @@
       <button type="button" class="solid cta-main" id="r0go">${esc(tx.reGo)} ✎</button></div>`; return; }
     if (!ids.length) { $("journal").innerHTML = `<p class="sub jnone">${esc(tx.jNone)}</p>`; return; }
     let h = "", mon = "";
-    ids.forEach(i => { const d = dateOf(i), m = fmt(d, { month: "long", year: "numeric" });
+    ids.forEach(i => { const d = dayWhen(i), m = fmt(d, { month: "long", year: "numeric" });
       if (m !== mon) { h += `<h3 class="mon">${esc(m)}</h3>`; mon = m; }
       h += `<article class="ent" data-r="${i}"><button type="button" class="eh" data-r="${i}" aria-label="${esc(tx.rOpen + ": " + fmtLong(d))}"><b>${esc(fmt(d, { weekday: "short", day: "numeric", month: "short" }))}</b><span class="small">${esc(isMine(i) ? mineWhen(i) : tx.dayRow(i + 1))}</span></button>
         <span class="ep">${isMine(i) ? esc(mt().name) : esc(otP(i)) + " · " + esc(ntP(i))}</span>${listHtml(i)}${phOf(i).length ? `<div class="phs jph">${thumbs(i, false, 4)}</div>` : ""}</article>`; });
@@ -938,7 +940,7 @@
     const prev = lang === "ar" ? "›" : "‹", next = lang === "ar" ? "‹" : "›";
     d.setAttribute("aria-label", tx.journalL);
     d.innerHTML = `<div class="rtop"><button type="button" class="shx" id="rX" aria-label="${esc(tx.close)}">✕</button><span class="small" role="status">${esc(tx.rOf(rAt + 1, rIds.length))}</span><span class="rtr">${sizer()}${refs(i).length < 2 ? `<button type="button" class="ghost" id="rEdit" data-edit="${refs(i)[0] ?? i}">${esc(tx.rEdit)}</button>` : ""}</span></div>
-      <article class="rbody"><span class="label">${esc(fmtLong(dateOf(i)))} · ${esc(isMine(i) ? mineWhen(i) : tx.dayRow(i + 1))}</span>${isMine(i) ? "" : `<h2 class="grad">${esc(otP(i))} · ${esc(ntP(i))}</h2>`}${readHtml(i)}${phOf(i).length ? `<div class="phs rph">${thumbs(i, false)}</div>` : ""}</article>
+      <article class="rbody"><span class="label">${esc(fmtLong(dayWhen(i)))} · ${esc(isMine(i) ? mineWhen(i) : tx.dayRow(i + 1))}</span>${isMine(i) ? "" : `<h2 class="grad">${esc(otP(i))} · ${esc(ntP(i))}</h2>`}${readHtml(i)}${phOf(i).length ? `<div class="phs rph">${thumbs(i, false)}</div>` : ""}</article>
       <div class="rnav"><button type="button" class="ghost" id="rPrev"${rAt >= rIds.length - 1 ? " disabled" : ""}>${prev} ${esc(tx.rEarlier)}</button><button type="button" class="ghost" id="rNext"${rAt <= 0 ? " disabled" : ""}>${esc(tx.rLater)} ${next}</button></div>`;
     d.scrollTop = 0; hydratePhotos();
   }
@@ -948,8 +950,8 @@
   let exWhat = "all"; // which of the two journals; "" until it is chosen: with both kinds it asks every time (Kamel, 29 Dec 2026)
   const exAll = () => exWhat ? journalDays(exWhat) : [];
   const exIds = () => { const all = exAll().slice().reverse(), now = new Date();
-    if (exRange === "month") return all.filter(i => { const d = dateOf(i); return d.getFullYear() === now.getFullYear() && d.getMonth() === now.getMonth(); });
-    if (exRange === "dates") return all.filter(i => { const v = F.iso(dateOf(i)); return (!exFrom || v >= exFrom) && (!exTo || v <= exTo); });
+    if (exRange === "month") return all.filter(i => { const d = dayWhen(i); return d.getFullYear() === now.getFullYear() && d.getMonth() === now.getMonth(); });
+    if (exRange === "dates") return all.filter(i => { const v = F.iso(dayWhen(i)); return (!exFrom || v >= exFrom) && (!exTo || v <= exTo); });
     return all; };
   function renderExp() {
     const tx = t(), d = $("expSheet"); if (!d.open) return;
@@ -966,7 +968,7 @@
   const fileDate = () => F.iso(new Date());
   function exportText(ids) {
     const tx = t(), L = [`# ${exTitle(ids)}`, `${tx.exSub} · ${fmtLong(new Date())}`, ""];
-    ids.forEach(i => { L.push(`## ${fmtLong(dateOf(i))} · ${isMine(i) ? mineWhen(i) : tx.dayRow(i + 1)}`, isMine(i) ? `*${mt().name}*` : `*${otP(i).replace(/[\u2066\u2069]/g, "")} · ${ntP(i).replace(/[\u2066\u2069]/g, "")}*`, ""); refs(i).forEach((k, n, a) => { if (a.length > 1) L.push(`### ${vt().nth(n + 1)}`, ""); if (noteOf(k).trim()) L.push(noteOf(k).trim(), ""); L.push(...vnMd(k)); }); if (phOf(i).length) L.push(`(${tx.exPhotos(phOf(i).length)})`, ""); });
+    ids.forEach(i => { L.push(`## ${fmtLong(dayWhen(i))} · ${isMine(i) ? mineWhen(i) : tx.dayRow(i + 1)}`, isMine(i) ? `*${mt().name}*` : `*${otP(i).replace(/[\u2066\u2069]/g, "")} · ${ntP(i).replace(/[\u2066\u2069]/g, "")}*`, ""); refs(i).forEach((k, n, a) => { if (a.length > 1) L.push(`### ${vt().nth(n + 1)}${ownDate(k)}`, ""); if (noteOf(k).trim()) L.push(noteOf(k).trim(), ""); L.push(...vnMd(k)); }); if (phOf(i).length) L.push(`(${tx.exPhotos(phOf(i).length)})`, ""); });
     const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([L.join("\n")], { type: "text/markdown;charset=utf-8" }));
     a.download = `${ids.some(isMine) ? "journal" : "reflections"}${lang === "ar" ? "-ar" : ""}-${fileDate()}.md`; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
     toast(tx.exDone);
@@ -976,8 +978,8 @@
     if (!w) { toast(tx.exPopup); return; }
     w.document.write(`<!DOCTYPE html><meta charset="utf-8"><title>${esc(tx.exTitle)}</title><p style="font:16px system-ui;padding:24px">${esc(tx.exBusy)}</p>`);
     const pics = {}; for (const i of ids) for (const id of phOf(i)) pics[id] = await getPhoto(id).catch(() => null);
-    const ar = lang === "ar", body = ids.map(i => `<section class="e"><h2>${esc(fmtLong(dateOf(i)))} <span>· ${esc(isMine(i) ? mineWhen(i) : tx.dayRow(i + 1))}</span></h2><p class="r">${isMine(i) ? esc(mt().name) : esc(otP(i)) + " · " + esc(ntP(i))}</p>${refs(i).map((k, n, a) => `${a.length > 1 ? `<p class="r sn">${esc(vt().nth(n + 1))}</p>` : ""}${noteOf(k).trim() ? `<div class="t" dir="${dirOf(noteOf(k))}">${F.mdToHtml(noteOf(k))}</div>` : ""}${vnPrint(k)}`).join("")}${phOf(i).filter(id => pics[id]).length ? `<div class="ph">${phOf(i).filter(id => pics[id]).map(id => `<img src="${pics[id]}" alt="">`).join("")}</div>` : ""}</section>`).join("");
-    const range = ids.length ? `${fmtLong(dateOf(ids[0]))} – ${fmtLong(dateOf(ids[ids.length - 1]))}` : "";
+    const ar = lang === "ar", body = ids.map(i => `<section class="e"><h2>${esc(fmtLong(dayWhen(i)))} <span>· ${esc(isMine(i) ? mineWhen(i) : tx.dayRow(i + 1))}</span></h2><p class="r">${isMine(i) ? esc(mt().name) : esc(otP(i)) + " · " + esc(ntP(i))}</p>${refs(i).map((k, n, a) => `${a.length > 1 ? `<p class="r sn">${esc(vt().nth(n + 1) + ownDate(k))}</p>` : ""}${noteOf(k).trim() ? `<div class="t" dir="${dirOf(noteOf(k))}">${F.mdToHtml(noteOf(k))}</div>` : ""}${vnPrint(k)}`).join("")}${phOf(i).filter(id => pics[id]).length ? `<div class="ph">${phOf(i).filter(id => pics[id]).map(id => `<img src="${pics[id]}" alt="">`).join("")}</div>` : ""}</section>`).join("");
+    const range = ids.length ? `${fmtLong(dayWhen(ids[0]))} – ${fmtLong(dayWhen(ids[ids.length - 1]))}` : "";
     w.document.open();
     w.document.write(`<!DOCTYPE html><html lang="${lang}" dir="${ar ? "rtl" : "ltr"}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(exTitle(ids))} · ${fileDate()}</title>
       <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&family=Montserrat:wght@600&family=Outfit:wght@300;400&family=Sora:wght@600&display=swap">
@@ -1048,7 +1050,7 @@
   // and opening any of them calls render().
   // A finished entrance still keeps each part of the page in a layer of its own, and the writing box can't rise above the cards
   // from inside one (Kamel's screenshots, 30 Dec 2026). So it is taken off once it is over, or as soon as the writing begins.
-  let enterT = 0; const settle = () => { clearTimeout(enterT); document.querySelectorAll(".view.enter,#today.dayin").forEach(v => v.classList.remove("enter", "dayin")); };
+  let enterT = 0; const settle = () => { clearTimeout(enterT); document.querySelectorAll(".view.enter,#today.dayin,#journal.dayin").forEach(v => v.classList.remove("enter", "dayin")); };
   function render() {
     renderStatic(); renderViews(); lifeFill(); renderToday(); renderSheet(); renderJourneyToggle(); renderReader(); renderExp(); renderEmpty();
     if (jOpen || look() && planOpen) { renderStats(); renderShelves(); renderYearRing(); renderMoments(); }
@@ -1163,17 +1165,19 @@
   const dayGo = j => { selDay = j === Math.min(pos().idx, DAYS - 1) ? null : j; stripMove = "smooth"; renderToday(); };
   // A finger moving left or right on Today goes to the next or previous day (Kamel, 25 Dec 2026). The days and the two cards
   // slide by themselves: on them it counts only when they can't slide further that way. Not while writing or recording, and not from
-  // the very edge of the screen, which is the phone's own Back.
-  { let s = null, quiet = 0; const el = $("today"), way = dx => (dx < 0) === (lang !== "ar") ? 1 : -1;
-    document.addEventListener("touchstart", e => { s = null; const p = e.touches[0], o = e.target.closest && e.target; if (!o || e.touches.length > 1 || view !== "today" || planOpen || vRec || isNote(document.activeElement) || p.clientX < 20 || p.clientX > innerWidth - 20 || o.closest("dialog,#lbox,#tabbar,input,textarea,.rich") || !el.offsetWidth) return;
+  // the very edge of the screen, which is the phone's own Back. In the Journal it goes between All, Bible and Personal (30 Dec 2026).
+  { let s = null, quiet = 0; const pane = () => $(view === "journal" ? "journal" : "today"), way = dx => (dx < 0) === (lang !== "ar") ? 1 : -1;
+    document.addEventListener("touchstart", e => { s = null; const p = e.touches[0], o = e.target.closest && e.target; if (!o || e.touches.length > 1 || view !== "today" && view !== "journal" || planOpen || vRec || isNote(document.activeElement) || p.clientX < 20 || p.clientX > innerWidth - 20 || o.closest("dialog,#lbox,#tabbar,input,textarea,.rich") || !pane().offsetWidth) return;
       let n = o; while (n && n !== document.body && !(n.scrollWidth > n.clientWidth + 2 && /auto|scroll/.test(getComputedStyle(n).overflowX))) n = n.parentElement; if (n === document.body) n = null;
       s = { x: p.clientX, y: p.clientY, t: e.timeStamp, room: n ? { left: Math.abs(n.scrollLeft), max: n.scrollWidth - n.clientWidth } : null }; }, { passive: true });
     document.addEventListener("touchmove", e => { if (e.touches.length > 1) s = null; }, { passive: true });
     document.addEventListener("touchcancel", () => { s = null; });
     document.addEventListener("touchend", e => { const a = s; s = null; if (!a) return; const p = e.changedTouches[0], dx = p.clientX - a.x, dy = p.clientY - a.y; if (Math.abs(dx) < 56 || Math.abs(dx) < Math.abs(dy) * 1.6 || e.timeStamp - a.t > 900 || !getSelection().isCollapsed) return;
       const to = way(dx); if (a.room && (to > 0 ? a.room.max - a.room.left > 4 : a.room.left > 4)) return;
-      const i = selDay !== null ? selDay : Math.min(pos().idx, DAYS - 1), j = i + to; if (pos().kind === "complete" || j < 0 || j >= DAYS) return;
-      quiet = e.timeStamp; dayGo(j); if (scrollY > 0) scrollTo({ top: 0, behavior: "instant" });
+      const el = pane();
+      if (view === "journal") { const f = FOLDS[FOLDS.indexOf(jFold) + to]; if (!f) return; quiet = e.timeStamp; foldSet(f); renderJournal(); }
+      else { const i = selDay !== null ? selDay : Math.min(pos().idx, DAYS - 1), j = i + to; if (pos().kind === "complete" || j < 0 || j >= DAYS) return; quiet = e.timeStamp; dayGo(j); }
+      if (scrollY > 0) scrollTo({ top: 0, behavior: "instant" });
       el.style.setProperty("--dx", (dx < 0 ? 36 : -36) + "px"); el.classList.remove("dayin"); void el.offsetWidth; el.classList.add("dayin"); setTimeout(() => el.classList.remove("dayin"), 420); }, { passive: true });
     document.addEventListener("click", e => { if (quiet && e.timeStamp - quiet < 350) { e.preventDefault(); e.stopPropagation(); } quiet = 0; }, true); }
   $("today").addEventListener("click", e => {
