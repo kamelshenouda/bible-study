@@ -5,8 +5,8 @@ import F from "../books/five-day-plan/src/fiveday.cjs";
 import { USFM, chapter } from "../tools/avd.mjs";
 
 const L = {
-  en: { own: "My own words", refl: "My reflections", sawIn: "What I saw in", saw: "What I saw", me: "For me", study: "Study Notes", principle: "Kingdom Principle", apply: "In my life", connect: "Connected to Day", journal: "Connected to my personal journal", live: "I need God's help to live this out", question: "A question to think about", mine: "My notes", day: "Day", none: "Reflection", entry: "Entry" },
-  ar: { own: "كلامي زي ما هو", refl: "تأملاتي", sawIn: "اللي شفته في", saw: "اللي شفته", me: "ليا أنا", study: "Study Notes", principle: "مبدأ الملكوت (Kingdom Principle)", apply: "تطبيقه على حياتي", connect: "مرتبط بتأمل يوم", journal: "مرتبط بيومياتي الشخصية", live: "محتاج ربنا يساعدني أعيش الكلام ده", question: "سؤال أفكر فيه", mine: "ملاحظاتي", day: "يوم", none: "تأمل", entry: "يومياتي" },
+  en: { own: "My own words", refl: "My reflections", sawIn: "What I saw in", saw: "What I saw", me: "For me", study: "Study Notes", principle: "Kingdom Principle", apply: "In my life", connect: "Connected to Day", journal: "Connected to my personal journal", live: "I need God's help to live this out", question: "A question to think about", ww: "Warren Wiersbe on my points", wwPlus: "He also saw, and I didn't mention", mine: "My notes", day: "Day", none: "Reflection", entry: "Entry" },
+  ar: { own: "كلامي زي ما هو", refl: "تأملاتي", sawIn: "اللي شفته في", saw: "اللي شفته", me: "ليا أنا", study: "Study Notes", principle: "مبدأ الملكوت (Kingdom Principle)", apply: "تطبيقه على حياتي", connect: "مرتبط بتأمل يوم", journal: "مرتبط بيومياتي الشخصية", live: "محتاج ربنا يساعدني أعيش الكلام ده", question: "سؤال أفكر فيه", ww: "وارن ويرزبي عن النقط بتاعتي", wwPlus: "حاجات تانية شافها وأنا ماقلتهاش", mine: "ملاحظاتي", day: "يوم", none: "تأمل", entry: "يومياتي" },
 };
 const BOOKS = [...F.OT, ...F.NT];
 const plain = s => String(s || "").replace(/[\u2066-\u2069\u200e\u200f]/g, "").replace(/\s+/g, " ").trim();
@@ -79,6 +79,8 @@ export function render(it) {
       const z = s.lang === "ar" ? "ar" : "en", y = L[z];
       p(`## ${y.study}${plain(s.title) ? ": " + put(s.title) : ""}`); p("### " + y.principle); p(put(s.principle));
       arr(s.sections).forEach((o, k) => { p(`### ${k + 1}. ${put(o.heading)}${refText(o.verse, z)}`); if (plain(o.observation)) p(put(o.observation)); if (arr(o.points).length) p(...o.points.map(v => "- " + put(v))); if (plain(o.apply)) p(`**${y.apply}:** ${put(o.apply)}`); });
+      if (s.ww && !s.ww.none) for (const [k, l, h] of [["ww", arr(s.ww.points), "on"], ["wwPlus", arr(s.ww.plus), "word"]]) if (l.length) { p("### " + y[k]);
+        for (const o of l) { out.push(`- **${put(o[h])}:** ${put(o.say)}`); if (o.quote) out.push(`    - “${put(o.quote)}”${z === "ar" && plain(o.mean) ? " " + put(o.mean) : ""}${o.src ? ` (${z === "ar" ? "ويرزبي" : "Wiersbe"}, ${z === "ar" ? o.src.ar : o.src.en} ${o.src.ref || o.src.ch})` : ""}`); } out.push(""); }
       if (s.connect) { p("### " + (s.connect.at ? y.journal : `${y.connect} ${s.connect.day}`)); p(put(s.connect.text)); }
       if (arr(s.live).length) { p("### " + y.live); p(...s.live.map(v => `- ${plain(v.word) ? `**${put(v.word)}:** ` : ""}${put(v.text)}`)); }
       if (plain(s.question)) { p("### " + y.question); p(put(s.question)); }
@@ -153,6 +155,9 @@ export function parse(md) {
       if (is(q.h, "question")) { s.question = text(q.l); continue; }
       const day = /^\d+$/.exec(after(q.h, "connect") || ""); if (day) { s.connect = { day: +day[0], text: text(q.l) }; continue; }
       if (is(q.h, "journal")) { s.connect = { mine: true, text: text(q.l) }; continue; }
+      if (is(q.h, "ww") || is(q.h, "wwPlus")) { // each point is a bullet; his quote is the bullet under it, and only its being there counts
+        const l = []; for (const b of blocksOf(q.l)) { if (b.b && l.length) { l[l.length - 1].quote = true; continue; } const m = /^\s*\*\*(.+?)\*\*\s*[:：]?\s*(.*)$/s.exec(b.s), say = get(m ? m[2] : b.s); l.push({ head: m ? get(m[1]).replace(/\s*[:：]$/, "") : "", say, quote: false }); }
+        s.ww = { ...s.ww, [is(q.h, "ww") ? "points" : "plus"]: l }; continue; }
       if (is(q.h, "live")) { s.live = blocksOf(q.l).map(b => { const m = /^\s*\*\*(.+?)\*\*\s*[:：]?\s*(.*)$/s.exec(b.s); return m ? { word: get(m[1]).replace(/\s*[:：]$/, ""), text: get(m[2]) } : { word: "", text: get(b.s) }; }).filter(o => o.word || o.text); continue; }
       const [heading, verse] = takeRef(get(q.h).replace(/^\d+[.)]\s*/, "")), o = { heading, verse, observation: "", points: [], apply: "" };
       let ap = false;
@@ -164,6 +169,13 @@ export function parse(md) {
   if (parts.length) { out.parts = parts.map(q => ({ h: get(q.h), items: blocksOf(q.l).map(b => ({ k: b.p ? "p" : "b", s: get(b.s) })).filter(i => i.s) })).map(o => o.items.length || !o.h ? o : { h: "", items: [{ k: "p", s: o.h }] }).filter(o => o.items.length); // the page shows no heading without words under it
     if (!out.parts.length) out.parts = null; }
   return out;
+}
+
+// The part from Wiersbe's commentary: what I changed or took out in the file goes into what the app has, which knows more (the source, the marks).
+function wwBack(was, now, have) {
+  if (same(was, now)) return have || null; if (!now) return null;
+  const old = have && !have.none ? have : { points: [], plus: [] }, row = (k, h) => arr(now[k]).filter(o => o.head || o.say).map((o, i, l) => { const from = arr(old[k]), m = from.find(x => plain(x[h]) === o.head) || l.length === from.length && from[i] || {}; return { ...m, [h]: o.head || plain(m[h]) || o.say, say: o.say, quote: o.quote ? m.quote || "" : "", mean: o.quote ? m.mean || "" : "", view: m.view === true, src: m.src || null }; });
+  return { ...old, points: row("points", "on"), plus: row("plus", "word") };
 }
 
 // What someone changed in the file, put into what the app has. Compared with the same item written and read back, so
@@ -186,6 +198,7 @@ export function apply(it, md) {
       const order = r.groups.flatMap(g => g.saw).concat(r.groups.flatMap(g => g.me)); if (!order.length) n.groups = null;
     }
     if (!same(was.study, now.study)) set(n, "study", now.study ? { ...low.study, ...now.study, lang: (low.study || n).lang, eg: true, lv: 1 } : null);
+    if (n.study && n.study !== low.study) n.study.ww = wwBack((was.study || {}).ww, (now.study || {}).ww, (low.study || {}).ww);
     const c = n.study && n.study.connect, o = low.study && low.study.connect; // the file doesn't show which personal entry it is
     if (c && c.mine) n.study.connect = o && o.at ? { ...o, text: c.text } : null;
     if (ch && !n.study) n.stopped = true; // I took the Study Notes out, or there were none: the page must not write new ones over my changes

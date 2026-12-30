@@ -17,8 +17,8 @@
       sReady: "تأملاتي جاهزة. أقدر أقراها لحد ما الـ Study Notes تتكتب.", sWrite: "بنكتب الـ Study Notes", sTime: "كام دقيقة، وممكن أقفل الصفحة كمان.", nNew: "جاهزة", parts: ["مبدأ الملكوت", "النص بيقول إيه", "تطبيقه على حياتي", "سؤال أفكر فيه"],
       wait: "واخدة وقت أكتر من العادي. بتكمّل لوحدها، دلوقتي أو لما أرجع.", off: "مافيش إنترنت. كلامي محفوظ، والملاحظات هتكمّل لوحدها لما النت يرجع.", wHear: "النت بطيء. بنجرّب تاني لوحدنا. أسيب الصفحة مفتوحة…", wPay: "الرصيد المجاني للشهر ده خلص. كلامي محفوظ، والملاحظات هتتعمل لوحدها لما يرجع.", wLimit: "وصلت لحد النهارده في عمل الملاحظات. كلامي محفوظ، والملاحظات هتتعمل لوحدها بكرة." } };
   // Labels inside the notes follow the language of the reflection, not the page's.
-  const NL = { en: { sawIn: "What I saw in", saw: "What I saw", me: "For me", principle: "Kingdom Principle", apply: "In my life:", connect: n => `Connected to Day ${n}`, live: "I need God's help to live this out", question: "A question to think about" },
-    ar: { sawIn: "اللي شفته في", saw: "اللي شفته", me: "ليا أنا", principle: "مبدأ الملكوت (Kingdom Principle)", apply: "تطبيقه على حياتي:", connect: n => `مرتبط بتأمل يوم ${n}`, live: "محتاج ربنا يساعدني أعيش الكلام ده", question: "سؤال أفكر فيه" } };
+  const NL = { en: { sawIn: "What I saw in", saw: "What I saw", me: "For me", principle: "Kingdom Principle", apply: "In my life:", connect: n => `Connected to Day ${n}`, live: "I need God's help to live this out", question: "A question to think about", ww: "Warren Wiersbe on my points", wwPlus: "He also saw, and I didn't mention", wwView: "This is his view. Churches read it differently.", wwFoot: "A summary of his commentary, not his words. Only what stands in quotation marks is his, word for word.", wwAsk: "Add what Wiersbe says", wwBusy: "Reading Wiersbe's commentary. It can take a few minutes.", wwNo: "Wiersbe doesn't speak about what I reflected on here, so I added nothing." },
+    ar: { sawIn: "اللي شفته في", saw: "اللي شفته", me: "ليا أنا", principle: "مبدأ الملكوت (Kingdom Principle)", apply: "تطبيقه على حياتي:", connect: n => `مرتبط بتأمل يوم ${n}`, live: "محتاج ربنا يساعدني أعيش الكلام ده", question: "سؤال أفكر فيه", ww: "وارن ويرزبي عن النقط بتاعتي", wwPlus: "حاجات تانية شافها وأنا ماقلتهاش", wwView: "ده رأيه هو. الكنايس بتفهمها بطرق مختلفة.", wwFoot: "ده ملخص لتفسيره، مش كلامه بالنص. اللي بين علامات التنصيص بس هو كلامه بالحرف.", wwAsk: "ضيف اللي ويرزبي قاله", wwBusy: "بنقرا تفسير ويرزبي. ممكن ياخد كام دقيقة.", wwNo: "ويرزبي مابيتكلمش عن اللي أنا اتأملت فيه هنا، فماضفتش حاجة." } };
   const VMIC = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg>';
   const VSTOP = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="1.5"/></svg>';
   const vt = () => VT[lang], VMAX = 600, vnKey = id => "five-day-plan-sn-" + id;
@@ -29,6 +29,12 @@
   // A saved note is only trusted to be text: anything of another shape is dropped here.
   // Which points belong to one idea: places in the two lists, trusted only when every point is there exactly once.
   const groupsOf = (g, saw, me) => { if (!Array.isArray(g)) return null; const all = k => g.flatMap(x => x && Array.isArray(x[k]) ? x[k] : [NaN]).sort((a, b) => a - b), ok = (l, n) => l.length === n && l.every((x, i) => x === i); return ok(all("saw"), saw.length) && ok(all("me"), me.length) ? g.map(x => ({ saw: x.saw, me: x.me })) : null; };
+  function wwClean(w, S) { // what Wiersbe's commentary says about my points; none: he doesn't speak of them, so nothing is shown
+    if (!w || typeof w !== "object") return null; if (w.none === true) return { none: true };
+    const src = o => o && typeof o === "object" ? { h: S(o.h), ref: S(o.ref), code: S(o.code), ch: o.ch | 0, en: S(o.en), ar: S(o.ar) } : null, one = o => ({ say: S(o.say), quote: S(o.quote), mean: S(o.mean), view: o.view === true, src: src(o.src) }), rows = x => (Array.isArray(x) ? x : []).filter(o => o && typeof o === "object");
+    const points = rows(w.points).map(o => ({ on: S(o.on), ...one(o) })).filter(o => o.on && o.say), plus = rows(w.plus).map(o => ({ word: S(o.word), ...one(o) })).filter(o => o.say);
+    return points.length + plus.length ? { points, plus } : { none: true };
+  }
   function vnClean(n, deep) {
     if (!n || typeof n !== "object") return null;
     const S = x => typeof x === "string" ? x : "", ver = v => v && typeof v === "object" && /^[1-3]?[A-Z]{2,3}$/.test(v.code) && Number.isInteger(v.ch) ? { code: v.code, ch: v.ch, from: v.from | 0, to: v.to | 0, en: S(v.en), ar: S(v.ar), text: S(v.text) } : null;
@@ -38,7 +44,7 @@
       tr: !deep && n.tr ? vnClean({ ...n.tr, verses: n.verses, groups: n.groups }, true) : null, // the same note in the other language
       study: s && S(s.principle) ? { lang: s.lang === "ar" ? "ar" : "en", title: S(s.title), principle: S(s.principle), question: S(s.question), checked: s.checked === true, eg: s.eg === true, lv: s.lv === 1 ? 1 : 0,
         sections: (Array.isArray(s.sections) ? s.sections : []).filter(Boolean).map(o => ({ heading: S(o.heading), verse: ver(o.verse), observation: S(o.observation), points: strs(o.points), apply: S(o.apply) })),
-        live: (Array.isArray(s.live) ? s.live : []).filter(Boolean).map(o => ({ word: S(o.word).replace(/[\s.:،,؛]+$/, ""), text: S(o.text) })), connect: s.connect && Number.isInteger(s.connect.day) && S(s.connect.text) ? { day: s.connect.day, text: s.connect.text, ...(F.isMine(s.connect.at) ? { at: s.connect.at } : {}) } : null } : null };
+        live: (Array.isArray(s.live) ? s.live : []).filter(Boolean).map(o => ({ word: S(o.word).replace(/[\s.:،,؛]+$/, ""), text: S(o.text) })), connect: s.connect && Number.isInteger(s.connect.day) && S(s.connect.text) ? { day: s.connect.day, text: s.connect.text, ...(F.isMine(s.connect.at) ? { at: s.connect.at } : {}) } : null, ...(s.wq === 1 ? { wq: 1 } : {}), ww: wwClean(s.ww, S) } : null };
   }
   const vnAll = i => { const id = snOf(i); if (!id) return null; if (!vnCache.has(id)) { const n = vnClean(store.get(vnKey(id))); if (n) vnCache.set(id, n); } return vnCache.get(id) || null; };
   // A personal entry whose words I changed shows my words as I wrote them, until I ask to have them organized again: only a recording
@@ -124,6 +130,17 @@
     const h4 = n.saw.length ? `<h4>${esc(n.passage ? L.sawIn + " " + n.passage : L.saw)}</h4>` : "", head = print || list.length < 2 ? h4 : `<div class="vhead">${h4}<button type="button" class="link vall" data-all="${esc(fid)}" ${vDir(lang)}>${esc(vt().openAll)}</button></div>`;
     return `<div class="vnote" ${vDir(n.lang)}>${n.title && !bare ? `<h3>${esc(n.title)}</h3>` : ""}${head}${ideas}</div>`;
   }
+  // Kamel (30 Dec 2026): a section only from Warren Wiersbe's commentary, on the points I reflected on, and then what he saw that I didn't mention.
+  const wwRef = (o, l) => o.src ? `${l === "ar" ? "ويرزبي" : "Wiersbe"} · ${l === "ar" ? o.src.ar : o.src.en} ${o.src.ref || o.src.ch}` : "", wwLines = w => w && !w.none ? [...w.points.map(o => [o, "on"]), ...w.plus.map(o => [o, "word"])].flatMap(([o, k]) => [[o, k], [o, "say"], [o, "mean"]]) : [];
+  function wwHtml(s) {
+    const L = NL[s.lang], w = s.ww, one = (o, head) => `<div class="wwi"><h6>${esc(head)}</h6><p>${esc(o.say)}</p>${o.quote ? `<blockquote><p lang="en" dir="ltr">“${esc(o.quote)}”</p>${s.lang === "ar" && o.mean ? `<p>${esc(o.mean)}</p>` : ""}</blockquote>` : ""}${o.src ? `<p class="wws"><bdi>${esc(wwRef(o, s.lang)).replace(/\d[\d:;,–—a-f -]*$/, m => `<bdi dir="ltr">${m}</bdi>`)}</bdi>${o.src.h ? ` · <bdi lang="en">${esc(o.src.h)}</bdi>` : ""}</p>` : ""}${o.view ? `<p class="wws">${esc(L.wwView)}</p>` : ""}</div>`;
+    return w.points.map(o => one(o, o.on)).join("") + (w.plus.length ? `<h4 class="me">${esc(L.wwPlus)}</h4>${w.plus.map(o => one(o, o.word)).join("")}` : "") + `<p class="small vfoot">${esc(L.wwFoot)}</p>`;
+  }
+  function wwBar(fid, l) { // while it is made, or to ask for it: only for notes that don't have it
+    const k = parseFloat(String(fid).slice(1)), n = Number.isFinite(k) && vnOf(k), L = NL[l], j = wwJobs.get(k); if (n && j === "none") return `<p class="small wwb" role="status">${esc(L.wwNo)}</p>`; if (!GOOGLE_CLIENT_ID || !n || !n.study || n.study.ww || n.src !== vHash(rawOf(k))) return "";
+    if (j === "busy" || wwNeeds(k) && token) return `<p class="small vmsg wwb" role="status"><i class="vspin" aria-hidden="true"></i><span>${esc(L.wwBusy)}</span></p>`;
+    return `<div class="wwb">${j ? `<p class="small bad" role="status">${esc(vt()[j])}</p>` : ""}<button type="button" class="ghost" data-ww="${k}">${PAGEIC}<span>${esc(L.wwAsk)}</span></button></div>`;
+  }
   function studyHtml(s, print, fid, bare) { // bare: the card already has a title
     const ar = s.lang === "ar", L = NL[s.lang]; let c = 0;
     // On the page every point opens and closes by itself; in print they are all there.
@@ -131,6 +148,7 @@
     return `<div class="vnote study" ${vDir(s.lang)}>${s.title && !bare ? `<h3>${esc(s.title)}</h3>` : ""}<div class="principle"><h4 class="me">${esc(L.principle)}</h4><p>${esc(s.principle)}</p></div>
       ${print ? "" : `<button type="button" class="link vall" data-all="${esc(fid)}" ${vDir(lang)}>${esc(vt().openAll)}</button>`}
       ${s.sections.map((o, k) => pt(`${k + 1}. ${esc(o.heading)}`, `${o.verse ? verseHtml(o.verse, ar, print) : ""}${o.observation ? `<p>${esc(o.observation)}</p>` : ""}${o.points.length ? `<ul>${o.points.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}${o.apply ? `<p><b>${esc(L.apply)}</b> ${esc(o.apply)}</p>` : ""}`)).join("")}
+      ${s.ww && !s.ww.none ? pt(esc(L.ww), wwHtml(s)) : print ? "" : wwBar(fid, s.lang)}
       ${s.connect ? pt(esc(s.connect.at ? MT[s.lang].kConnect : L.connect(s.connect.day)), `<p>${esc(s.connect.text)}</p>${print ? "" : s.connect.at ? noteOf(s.connect.at).trim() ? `<button type="button" class="vref" data-gomine="${s.connect.at}" ${vDir(lang)}>${esc(mt().kOpen)}</button>` : "" : `<button type="button" class="vref" data-goday="${s.connect.day - 1}" ${vDir(lang)}>${esc(vt().day(s.connect.day))}</button>`}`) : ""}
       ${s.live.length ? pt(esc(L.live), `<ul>${s.live.map(x => `<li>${x.word ? `<b>${esc(x.word)}:</b> ` : ""}${esc(x.text)}</li>`).join("")}</ul>`) : ""}
       ${s.question ? pt(esc(L.question), `<p>${esc(s.question)}</p>`) : ""}</div>`;
@@ -192,7 +210,7 @@
   // ---------- the same reflection in the other language ----------
   // Every line of a note, with how to put its translation back. Bible verses are not translated: each language shows its own.
   const trSlots = n => { const s = n.study; return [[n, "title"], [n, "passage"], ...n.saw.map((_, k) => [n.saw, k]), ...n.me.map((_, k) => [n.me, k]), ...mineSlots(n),
-    ...(s ? [[s, "title"], [s, "principle"], [s, "question"], ...s.sections.flatMap(o => [[o, "heading"], [o, "observation"], ...o.points.map((_, k) => [o.points, k]), [o, "apply"]]), ...s.live.flatMap(o => [[o, "word"], [o, "text"]]), ...(s.connect ? [[s.connect, "text"]] : [])] : [])].filter(([o, k]) => o[k]); };
+    ...(s ? [[s, "title"], [s, "principle"], [s, "question"], ...s.sections.flatMap(o => [[o, "heading"], [o, "observation"], ...o.points.map((_, k) => [o.points, k]), [o, "apply"]]), ...s.live.flatMap(o => [[o, "word"], [o, "text"]]), ...(s.connect ? [[s.connect, "text"]] : []), ...wwLines(s.ww)] : [])].filter(([o, k]) => o[k]); };
   // A reflection without notes keeps its translation on this device, tied to the exact words it was made from.
   const TRK = "five-day-plan-tr", trAll = () => store.get(TRK) || {}, trRaw = k => trAll()[vHash(noteOf(k))] || "", trJobs = new Map();
   const noteNow = k => !vnOf(k) && trOn(k) && trRaw(k) || noteOf(k); // the words as shown: translated when they have no notes
@@ -263,6 +281,23 @@
       if (await vnSave(k, { ...n, study: { ...n.study, live, lv: 1 }, tr }, gen)) trShow(k);
     } catch (e) { return e.say || "eNet"; }
   }
+  // Wiersbe on my points: by itself for new notes (wq), after them so they never wait for it; older ones have a button, because
+  // the free credit is shared. It is made from my own notes and put into the translation too.
+  const wwJobs = new Map(), wwId = k => "ww-" + snOf(k), wwFree = k => !vBusy(k) && !trJobs.has(k) && !(k in drafts) && edit.get(dayOf(k)) !== k;
+  const wwNeeds = k => { const n = vnOf(k); return !!(n && n.study && n.study.wq && !n.study.ww && n.src === vHash(rawOf(k))) && !wwJobs.has(k) && wwFree(k) && !egStop && ((store.get(TRF) || {})[wwId(k)] || 0) < 2; };
+  async function vWiersbe(k, asked) {
+    const n = vnOf(k), gen = vGen; if (!n || !n.study || n.study.ww || wwJobs.get(k) === "busy") return; if (needSignIn(() => vWiersbe(k, asked))) return;
+    const s = n.study, at = s.sections.map(o => o.verse).filter(Boolean).map(v => `${v.code} ${v.ch}`), often = [...new Set(at)].sort((a, b) => at.filter(x => x === b).length - at.filter(x => x === a).length);
+    wwJobs.set(k, "busy"); trShow(k);
+    try {
+      const { wiersbe } = await vApi("POST", null, { wiersbe: { points: s.sections.map(o => o.heading), saw: n.saw, me: n.me, chapters: [...new Set([...often, ...n.chapters])], lang: s.lang } }); if (gen !== vGen) return;
+      if (vnOf(k) !== n) { wwJobs.delete(k); return trShow(k); } // changed meanwhile: asked again for the new notes
+      const ww = wiersbe && wiersbe.points.length ? wiersbe : { none: true }; let tr = n.tr;
+      if (tr && tr.study) { const copy = JSON.parse(JSON.stringify(ww)), at2 = wwLines(copy).filter(([o, f]) => o[f]); if (at2.length) { const { lines } = await vApi("POST", null, { translate: { lines: at2.map(([o, f]) => o[f]), to: tr.lang } }); if (gen !== vGen) return; if (vnOf(k) !== n) { wwJobs.delete(k); return trShow(k); } at2.forEach(([o, f], q) => { o[f] = lines[q]; }); } tr = { ...tr, study: { ...tr.study, ww: copy } }; }
+      const ok = await vnSave(k, { ...n, study: { ...s, ww, ...(wiersbe && wiersbe.eg === false ? { eg: false } : {}) }, tr }, gen); if (ok && ww.none && asked) wwJobs.set(k, "none"); else wwJobs.delete(k); if (ok) trShow(k); // whoever pressed the button is told, once
+    } catch (e) { if (gen !== vGen) return; const err = e.say || "eNet"; wwJobs.set(k, err); trShow(k); return err; }
+  }
+  document.addEventListener("click", e => { const b = e.target.closest("[data-ww]"); if (b) vWiersbe(+b.dataset.ww, true); });
   // A reflection from before its points were sorted into ideas gets that once too, with a clear title. No point changes a word.
   const grId = k => "gr-" + snOf(k), grNeeds = k => { const n = vnOf(k); return !!(n && !n.groups && n.saw.length + n.me.length) && !vBusy(k) && !trJobs.has(k) && !(k in drafts) && edit.get(dayOf(k)) !== k && ((store.get(TRF) || {})[grId(k)] || 0) < 2; };
   async function vGroup(k) {
@@ -283,8 +318,9 @@
       if ([...vJobs.values()].some(j => !j.err && !j.idle)) { wait = 5000; break; }
       const k = allRefs().filter(trNeeds).sort((a, b) => trFails(a) - trFails(b) || b - a)[0];
       if (k === undefined) {
-        const g = egStop ? undefined : allRefs().filter(q => grNeeds(q) || egNeeds(q) || lvNeeds(q) || tgNeeds(q)).sort((a, b) => b - a)[0]; if (g === undefined) break;
-        const [idOf, make] = grNeeds(g) ? [grId, vGroup] : egNeeds(g) ? [egId, vEgyptian] : lvNeeds(g) ? [lvId, vLive] : [tgId, vTag], id = idOf(g), err = await make(g);
+        const g = egStop ? undefined : allRefs().filter(q => grNeeds(q) || egNeeds(q) || lvNeeds(q) || tgNeeds(q) || wwNeeds(q)).sort((a, b) => b - a)[0]; if (g === undefined) break;
+        const [idOf, make] = grNeeds(g) ? [grId, vGroup] : egNeeds(g) ? [egId, vEgyptian] : lvNeeds(g) ? [lvId, vLive] : tgNeeds(g) ? [tgId, vTag] : [wwId, vWiersbe], id = idOf(g), err = await make(g);
+        if (make === vWiersbe && err === "eBusy") wwJobs.delete(g); // the free minute is full: it goes on by itself
         if (err === "eBusy" && trBusyN++ < 5) { wait = 60000; break; }
         if (err === "ePay" || err === "eLimit" || err === "eBusy") { egStop = true; break; }
         if (err) store.set(TRF, { ...store.get(TRF), [id]: ((store.get(TRF) || {})[id] || 0) + 1 });
@@ -305,7 +341,7 @@
   const sizeSet = () => document.documentElement.style.setProperty("--rs", SIZES[sz]); sizeSet();
   document.addEventListener("click", e => { const b = e.target.closest("[data-sz]"); if (!b || !(sz + +b.dataset.sz in SIZES)) return; sz += +b.dataset.sz; store.set("five-day-plan-size", sz); sizeSet(); document.querySelectorAll("[data-sz]").forEach(q => { q.disabled = !(sz + +q.dataset.sz in SIZES); }); });
   const vnText = i => { const n = vnOf(i); return n ? words1(n) + (n.tr ? " " + words1(n.tr) : "") + " " + tagsOf(i).map(tagName).join(" ") : ""; };
-  const words1 = n => { const s = n.study; return [n.title, n.passage, ...n.saw, ...n.me, ...mineSlots(n).map(([o, k]) => o[k]), ...(s ? [s.title, s.principle, s.question, ...s.sections.flatMap(o => [o.heading, o.observation, ...o.points, o.apply]), ...s.live.map(o => o.word + " " + o.text)] : [])].join(" "); };
+  const words1 = n => { const s = n.study; return [n.title, n.passage, ...n.saw, ...n.me, ...mineSlots(n).map(([o, k]) => o[k]), ...(s ? [s.title, s.principle, s.question, ...s.sections.flatMap(o => [o.heading, o.observation, ...o.points, o.apply]), ...s.live.map(o => o.word + " " + o.text), ...wwLines(s.ww).map(([o, k]) => o[k])] : [])].join(" "); };
   // Export: the same three parts, as Markdown or for the printed booklet.
   function vnMd(i, n = vnOf(i)) {
     if (!n) return []; if (n.parts) return mineMd(n); const L = NL[n.lang], s = n.study, out = [], ref = (v, ar) => v ? ` (${ar ? v.ar : v.en} ${v.ch}${v.from ? ":" + v.from + (v.to > v.from ? "-" + v.to : "") : ""})` : "";
@@ -316,6 +352,8 @@
     }
     if (s) { const M = NL[s.lang], ar = s.lang === "ar"; out.push(`### Study Notes: ${s.title}`, "", `**${M.principle}**`, "", s.principle, "");
       s.sections.forEach((o, k) => out.push(`**${k + 1}. ${o.heading}**${ref(o.verse, ar)}`, "", ...(o.observation ? [o.observation, ""] : []), ...o.points.map(x => "- " + x), "", ...(o.apply ? [`**${M.apply}** ${o.apply}`, ""] : [])));
+      if (s.ww && !s.ww.none) { const one = (o, h) => out.push(`**${h}**`, "", o.say, "", ...(o.quote ? [`“${o.quote}”${ar && o.mean ? " " + o.mean : ""}`, ""] : []), ...(o.src ? [wwRef(o, s.lang) + (o.view ? ". " + M.wwView : ""), ""] : []));
+        out.push(`### ${M.ww}`, ""); s.ww.points.forEach(o => one(o, o.on)); if (s.ww.plus.length) { out.push(`### ${M.wwPlus}`, ""); s.ww.plus.forEach(o => one(o, o.word)); } out.push(M.wwFoot, ""); }
       if (s.connect) out.push(`**${s.connect.at ? MT[s.lang].kConnect : M.connect(s.connect.day)}**`, "", s.connect.text, "");
       if (s.live.length) out.push(`**${M.live}**`, "", ...s.live.map(x => `- ${x.word ? `**${x.word}:** ` : ""}${x.text}`), "");
       if (s.question) out.push(`**${M.question}**`, "", s.question, ""); }

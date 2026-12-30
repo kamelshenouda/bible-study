@@ -9,6 +9,7 @@
 //   POST {egyptian: {lines}} → {lines}      (Arabic lines in simple Egyptian, the meaning unchanged)
 //   POST {group: {saw, me, title}} → {title, groups}   (which points belong to one idea, as places in the two lists, and a clear title)
 //   POST {tags: {lines}}         → {tags}   (2 to 4 topics from the plan's list)
+//   POST {wiersbe: {points, saw, me, chapters, lang}} → {wiersbe}   (what his commentary says about the points, see _wiersbe.js; null: no pages of his)
 //   Any POST but {note} may carry `job`, 24 hex characters made by the page. The answer is then also kept for 20 minutes:
 //   GET ?job=…         → {job: {status, body} | {running: true} | null}
 //   Phones need it: Safari gives up on a request after 60 quiet seconds, and drops it when the screen locks.
@@ -25,6 +26,7 @@
 import { createHash, randomBytes } from "node:crypto";
 import { verifyPerson, isOwner, redis, readBody } from "./_sync.js";
 import { transcribe, tidy, shape, study, live, translate, egyptian, group, tags, readPhoto, lookPhoto, addedWords } from "./_voice.js";
+import { wiersbe } from "./_wiersbe.js";
 
 export const config = { maxDuration: 300 };
 const MAX_AUDIO = 4000000, MAX_TEXT = 40000, MAX_NOTE = 160000, MAX_NOTES = 6000; // Vercel accepts bodies up to 4.5 MB
@@ -88,7 +90,7 @@ export function makeHandler(fetchImpl = fetch, env = process.env, rand = () => r
       }
 
       let body; try { body = await readBody(req, MAX_AUDIO + 1000); } catch (e) { return send(e.status || 400, { error: "bad body" }); }
-      const { audio, photo, look, transcript, reading, study: s, translate: tr, egyptian: eg, live: lv, group: gr, tags: tg, make: mk, note } = body || {};
+      const { audio, photo, look, transcript, reading, study: s, translate: tr, egyptian: eg, live: lv, group: gr, tags: tg, wiersbe: ww, make: mk, note } = body || {};
       if (note !== undefined) {
         const raw = note && typeof note === "object" && !Array.isArray(note) ? JSON.stringify(note) : "";
         if (!raw || raw.length > MAX_NOTE) return send(400, { error: "bad note" });
@@ -146,6 +148,7 @@ export function makeHandler(fetchImpl = fetch, env = process.env, rand = () => r
       const good = l => Array.isArray(l) && l.length && l.length <= 400 && l.every(x => typeof x === "string") && l.some(x => x.trim()) && l.join("").length <= MAX_TEXT;
       if (eg && good(eg.lines)) { await spend("egyptian"); return send(200, { lines: await egyptian(eg.lines, token, fetchImpl) }); }
       if (lv && typeof lv.transcript === "string" && Array.isArray(lv.saw) && Array.isArray(lv.me) && good([lv.transcript, ...lv.saw, ...lv.me])) { await spend("live"); return send(200, { live: await live(lv, token, fetchImpl) }); }
+      if (ww && good([].concat(ww.points, ww.saw, ww.me)) && Array.isArray(ww.chapters)) { await spend("wiersbe"); return send(200, { wiersbe: await wiersbe(ww, token, fetchImpl, env) }); }
       if (tg && good(tg.lines)) { await spend("tags"); return send(200, { tags: await tags(tg.lines, token, fetchImpl) }); }
       if (gr && Array.isArray(gr.saw) && Array.isArray(gr.me) && good([...gr.saw, ...gr.me])) { await spend("group"); return send(200, await group(gr.saw, gr.me, typeof gr.title === "string" ? gr.title.slice(0, 300) : "", token, fetchImpl)); }
       if (tr && ["ar", "en"].includes(tr.to) && good(tr.lines)) {
