@@ -13,6 +13,8 @@
   // Framed like Apple Journal (Kamel, 29 Dec 2026, "Let's try r1"): the entry's photos stand in a frame at the top of its card. Only
   // photos: a banner with the chapters and the principle meant two titles, "a banner inside banner" (the same evening).
   const cardTop = pics => pics.length ? `<div class="jcov n${Math.min(3, pics.length)}" inert>${pics.slice(0, 3).map(x => `<img data-pid="${x}" alt="">`).join("")}${pics.length > 3 ? `<span>+${pics.length - 3}</span>` : ""}</div>` : "";
+  const CLIP = ICO("M20 11.5l-8.2 8.2a5 5 0 0 1-7.1-7.1l8.6-8.6a3.4 3.4 0 0 1 4.8 4.8l-8.6 8.6a1.7 1.7 0 0 1-2.4-2.4l7.8-7.8"); // or only this, at its foot, with their number when there are more
+  const cardClip = n => n ? `<span class="jclip" role="img" aria-label="${esc(`${lk().photos}: ${n}`)}">${CLIP}${n > 1 ? `<b>${n}</b>` : ""}</span>` : "";
   const BOOKIC = ICO("M12 6.5C10 5 7 4.5 3.5 4.7v13.6c3.5-.2 6.5.3 8.5 1.8 2-1.5 5-2 8.5-1.8V4.7C17 4.5 14 5 12 6.5zM12 6.5V20");
   function cardMenu(k) {
     const x = vtOf(k), tr = trNow(k), busy = vBusy(k), item = (a, ic, s) => `<button type="button" ${a}="${k}">${ic}<span>${esc(s)}</span></button>`;
@@ -20,11 +22,11 @@
       + (busy ? "" : item("data-edit", PENCIL, x.edWords) + item("data-kind", SWAP, isMine(k) ? mt().toBible : mt().toMine) + (GOOGLE_CLIENT_ID ? item("data-rm", BIN, rmArm === k ? x.rm2 : x.rm) : ""));
   }
   function cardOne(k) {
-    const i = dayOf(k), n = nOf(k), d = dateOf(i), M = isMine(k), title = n && n.title, pics = refs(i)[0] === k || !refs(i).length ? phOf(i) : [], id = "c" + k, x = vtOf(k), items = cardMenu(k);
+    const i = dayOf(k), n = nOf(k), d = dateOf(i), M = isMine(k), title = n && n.title, pics = refs(i)[0] === k || !refs(i).length ? phOf(i) : [], id = "c" + k, x = vtOf(k), items = cardMenu(k), big = picBig(), sum = cardSum(k);
     const where = n && n.passage || otP(i) + " · " + ntP(i), name = title || F.mdPlain(noteNow(k)).trim().replace(/\s+/g, " ").slice(0, 90) || x.fresh;
-    return `<article class="jc${M ? " my" : ""}${pics.length ? " pic" : ""}" data-ck="${k}">${cardTop(pics)}<button type="button" class="jo" data-co="${k}" aria-label="${esc(t().rOpen + ": " + name)}"></button>
-      <div class="jb" inert>${title ? `<h3 dir="${dirOf(title)}">${esc(title)}</h3>` : ""}${cardSum(k)}</div><div class="vx jv" data-i="${k}">${GOOGLE_CLIENT_ID && vJobs.has(k) ? voiceBar(k, true) : ""}</div>
-      <div class="jh"><span class="jw">${M ? PENCIL : BOOKIC}${M ? `<i>${esc(mt().name)}</i>` : `<bdi>${esc(where)}</bdi>`}<small>${esc(fmt(d, { ...(M ? { weekday: "short" } : {}), day: "numeric", month: M ? "long" : "short", ...(d.getFullYear() === new Date().getFullYear() ? {} : { year: "numeric" }) }))}</small></span>
+    return `<article class="jc${M ? " my" : ""}${pics.length && big ? " pic" : ""}" data-ck="${k}">${big ? cardTop(pics) : ""}<button type="button" class="jo" data-co="${k}" aria-label="${esc(t().rOpen + ": " + name)}"></button>
+      <div class="jb" inert>${title ? `<h3 dir="${dirOf(title)}">${esc(title)}</h3>` : ""}${sum || (pics.length && !big && !title ? `<div class="vnote jsum" ${vDir(lang)}><p>${esc(mt().phOnly)}</p></div>` : "")}</div><div class="vx jv" data-i="${k}">${GOOGLE_CLIENT_ID && vJobs.has(k) ? voiceBar(k, true) : ""}</div>
+      <div class="jh"><span class="jw">${M ? PENCIL : BOOKIC}${M ? `<i>${esc(mt().name)}</i>` : `<bdi>${esc(where)}</bdi>`}<small>${esc(fmt(d, { ...(M ? { weekday: "short" } : {}), day: "numeric", month: M ? "long" : "short", ...(d.getFullYear() === new Date().getFullYear() ? {} : { year: "numeric" }) }))}</small></span><span class="jmk">${trMark(k)}${big ? "" : cardClip(pics.length)}</span>
       <details class="pop cmore" data-dots="${id}"${dots === id ? " open" : ""}><summary aria-label="${esc(x.more2)}" title="${esc(x.more2)}">${DOTS}</summary><div class="popm">${items}</div></details></div></article>`;
   }
   function drawCards(keys) {
