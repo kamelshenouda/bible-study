@@ -212,6 +212,12 @@ try {
     await p.keyboard.press("Enter"); await p.keyboard.insertText("سطر ملصوق"); await is("rtl", "a pasted Arabic line too"); for (let k = 0; k < 9; k++) await p.keyboard.press("Backspace"); await p.keyboard.type("Now in English"); await is("ltr", "a line written over again turns");
     await p.keyboard.press("Enter"); await p.click('[data-cmd="insertUnorderedList"]'); await p.keyboard.type("نقطة أولى"); await is("rtl", "an Arabic point starts on the right"); await p.context().close(); }
   step("every line turns to its own side while writing");
+  // The latest reflection of a day stands first, and a new one goes after the last of its day even when an earlier one was removed.
+  { const words = JSON.parse(plan); words.days = { 0: { note: "The day before", t: 1 }, 1: { note: "", t: 1, more: { 1: { note: "Second of the day" }, 2: { note: "Third of the day" } } } }; words.mine = {};
+    db.set("five-day-plan:owner", JSON.stringify(words)); const p = await open("owner", devices["iPhone 13"]); await p.waitForSelector("#lkBtn"); await p.waitForSelector("#today h2"); await pick(p, 3); await p.click("#tabbar [data-v=journal]"); await p.waitForSelector("#journal .jc");
+    const list = () => p.evaluate(() => [...document.querySelectorAll("#journal .jc")].map(e => e.dataset.ck).join(" ")); expect(await list() === "1.2 1.1 0", "newest first, inside a day too: " + await list()); await p.click('[data-fd="bible"]'); expect(/^1\.2 1\.1/.test(await list()), "and under its book: " + await list());
+    await p.click('[data-fd="all"]'); await p.click('#journal [data-co="1.2"]'); await p.waitForSelector("#reader[open]"); await p.click("#rPrev"); expect((await p.textContent("#reader")).includes("Second of the day"), "the reader goes the same way"); await p.click("#rX"); await p.context().close(); }
+  step("the latest reflection of a day first");
   // The plus in the Journal when the iPhone doesn't bring its keyboard (Kamel, 30 Dec 2026): the page is never left held still.
   for (const way of [1, 2]) {
     db.set("five-day-plan:owner", plan); const p = await open("owner", devices["iPhone 13"]); await p.waitForSelector("#lkBtn"); await p.waitForSelector("#today h2"); await pick(p, 3); await p.evaluate(w => localStorage.setItem("five-day-plan-write", w), String(way)); await p.reload(); await p.waitForSelector("#today h2"); const size = p.viewportSize();
