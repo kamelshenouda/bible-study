@@ -30,7 +30,7 @@ export const WIERSBE_RULES = `You help a person see what the Bible teacher Warre
 Reply with one JSON object and nothing else:
 {"points": [{"point": 1, "from": 3, "say": "...", "quote": "...", "mean": "...", "view": false}], "plus": [{"near": 1, "from": 5, "word": "...", "say": "...", "quote": "", "mean": "", "view": false}]}
 - points: for each point of theirs that Wiersbe speaks about in <pages>, what HE says about that same thing. Leave a point out when he doesn't speak about it: a page that only shares a word or a general theme (God, prayer, trust) is not about it. Leaving out is right and expected, for all of them too: a note that has nothing to do with what the person was thinking about only confuses them.
-- plus: at most 3 things he brings out in this Bible passage that the person did not mention, but that carry one of their points further: someone who reads the point and then this sees at once why they stand together. near: the number of that point. Never something that is only in the same chapter, never a side detail, a date or an anecdote, and never something that repeats a point. word: its subject in 2 to 5 words. Use [] when there is none.
+- plus: at most 2 things he brings out in this Bible passage that the person did not mention, but that carry one of their points further: someone who reads the point and then this sees at once why they stand together. near: the number of that point. Never something that is only in the same chapter, never a side detail, a date or an anecdote, and never something that repeats a point of theirs or what you already wrote in a say: each one is a new thought. One good one is better than three; [] is fine. word: its subject in 2 to 5 words. Use [] when there is none.
 - from: the number of the one passage of <pages> it stands in.
 - say: one to three sentences with his thought, in your own words. Everything in it must stand in that passage. When he agrees with the person, completes them or sees it differently, show that plainly, without praising or correcting them.
 - quote: one short sentence or phrase of Wiersbe's own, 5 to 14 words, copied letter for letter from that passage, that carries the thought. Never a Bible verse, never the words of someone he quotes. "" when none fits.
@@ -54,6 +54,7 @@ Read every line beside its passage. Reply with one JSON array and nothing else, 
 - it gives him the person's own thought, when he doesn't say it;
 - it is marked with a point but he isn't speaking about that point there: remove it;
 - it is marked [plus] and has no clear connection with its point: remove it, because it would only confuse the person;
+- it is marked [plus] and tells again, even in other words or with another example, what an earlier line already says: remove it;
 - it is marked [copied]: say the same thought in other words;
 - it is so general that it would fit any passage: name what he says here.
 Keep the language, the length and the voice of each line. Good lines are left alone: if all are good, reply [].`;
@@ -96,7 +97,7 @@ export async function wiersbe({ points, saw, me, chapters, lang }, token, fetchI
   let j = await draft(); if (!right(j) || !same(j)) j = await draft(); if (!right(j)) throw fail(502, "the commentary came back incomplete");
   const make = o => { const p = book[o.from - 1], quote = exact(o.quote, p.text); return { from: o.from, say: unhang(clean(o.say)), quote, mean: quote ? (lang === "en" ? quote : unhang(clean(o.mean))) : "", view: o.view === true, src: source(p) }; };
   const got = []; for (const o of rows(j.points)) if (on[o.point - 1] && !got.some(x => x.n === o.point)) got.push({ n: o.point, ...make(o) });
-  const plus = rows(j.plus).filter(o => clean(o.word) && on[o.near - 1]).slice(0, 3).map(o => ({ word: unhang(clean(o.word)).replace(/[.:،]+$/, ""), near: o.near, ...make(o) })), all = got.length ? [...got, ...plus] : [];
+  const plus = rows(j.plus).filter(o => clean(o.word) && on[o.near - 1]).slice(0, 2).map(o => ({ word: unhang(clean(o.word)).replace(/[.:،]+$/, ""), near: o.near, ...make(o) })), all = got.length ? [...got, ...plus] : [];
   if (!same(j) && all.length) { const at = all.flatMap(o => [[o, "say"], ...(o.word ? [[o, "word"]] : []), ...(o.mean && lang === "ar" ? [[o, "mean"]] : [])]), l = await translate(at.map(([o, k]) => o[k]), lang, token, fetchImpl); at.forEach(([o, k], i) => { o[k] = l[i]; }); }
   if (all.length) {
     // Without this second reading nothing is shown: a failure here means trying again later.
