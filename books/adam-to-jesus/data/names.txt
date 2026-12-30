@@ -1,0 +1,661 @@
+# Every name in the family of Adam to Jesus. How to read and check this file: tools/names.mjs
+
+# From Adam to the nations of Genesis 10
+Adam=آدم #adam @GEN 5:1-2
+  Cain=قايين #cain @GEN 4:1
+    Enoch=حنوك @GEN 4:17
+      Irad=عيراد @GEN 4:18
+        Mehujael=محويائيل @GEN 4:18
+          Methushael=متوشائيل @GEN 4:18
+            Lamech=لامك #lamech-cain @GEN 4:18
+              Jabal=يابال @GEN 4:20
+              Jubal=يوبال @GEN 4:21
+              Tubal-cain=توبال قايين @GEN 4:22
+              Naamah=نعمة @GEN 4:22
+  Abel=هابيل #abel @GEN 4:2
+  Seth=شيث #seth @GEN 5:3
+    Enosh=أنوش @GEN 5:6
+      Kenan=قينان @GEN 5:9
+        Mahalalel=مهللئيل @GEN 5:12
+          Jared=يارد @GEN 5:15
+            Enoch=أخنوخ #enoch @GEN 5:18
+              Methuselah=متوشالح #methuselah @GEN 5:21
+                Lamech=لامك @GEN 5:25
+                  Noah=نوح #noah @GEN 5:29
+                    Japheth=يافث #japheth @GEN 10:2
+                      Gomer=جومر @GEN 10:2
+                        Ashkenaz=أشكناز @GEN 10:3
+                        Riphath=ريفاث @GEN 10:3
+                        Togarmah=توجرمة @GEN 10:3
+                      Magog=ماجوج @GEN 10:2
+                      Madai=ماداي @GEN 10:2
+                      Javan=ياوان @GEN 10:2
+                        Elishah=أليشة @GEN 10:4
+                        Tarshish=ترشيش @GEN 10:4
+                        Kittim=كتيم @GEN 10:4
+                        Rodanim=دودانيم @GEN 10:4
+                      Tubal=توبال @GEN 10:2
+                      Meshech=ماشك @GEN 10:2
+                      Tiras=تيراس @GEN 10:2
+                    Ham=حام #ham @GEN 10:6
+                      Cush=كوش @GEN 10:6
+                        Seba=سبا @GEN 10:7
+                        Havilah=حويلة @GEN 10:7
+                        Sabtah=سبتة @GEN 10:7
+                        Raamah=رعمة @GEN 10:7
+                          Sheba=شبا @GEN 10:7
+                          Dedan=ددان @GEN 10:7
+                        Sabteca=سبتكا @GEN 10:7
+                        Nimrod=نمرود #nimrod @GEN 10:8-12
+                      Mizraim=مصرايم @GEN 10:6
+                        ^Ludites=لوديم @GEN 10:13
+                        ^Anamites=عناميم @GEN 10:13
+                        ^Lehabites=لهابيم @GEN 10:13
+                        ^Naphtuhites=نفتوحيم @GEN 10:13
+                        ^Pathrusites=فتروسيم @GEN 10:14
+                        ^Casluhites=كسلوحيم @GEN 10:14
+                        ^Caphtorites=كفتوريم @GEN 10:14
+                          ^Philistines=فلشتيم @GEN 10:14
+                      Put=فوط @GEN 10:6
+                      Canaan=كنعان @GEN 10:6
+                        Sidon=صيدون @GEN 10:15
+                        ^Hittites=حث @GEN 10:15
+                        ^Jebusites=اليبوسي @GEN 10:16
+                        ^Amorites=الأموري @GEN 10:16
+                        ^Girgashites=الجرجاشي @GEN 10:16
+                        ^Hivites=الحوي @GEN 10:17
+                        ^Arkites=العرقي @GEN 10:17
+                        ^Sinites=السيني @GEN 10:17
+                        ^Arvadites=الأروادي @GEN 10:18
+                        ^Zemarites=الصماري @GEN 10:18
+                        ^Hamathites=الحماثي @GEN 10:18
+                    Shem=سام #shem @GEN 10:21
+                      Elam=عيلام @GEN 10:22
+                      Asshur=أشور @GEN 10:22
+                      Arphaxad=أرفكشاد @GEN 10:22
+                        Shelah=شالح @GEN 10:24
+                          Eber=عابر @GEN 10:24
+                            Peleg=فالج #peleg @GEN 10:25
+                            Joktan=يقطان @GEN 10:25
+                              Almodad=ألموداد @GEN 10:26
+                              Sheleph=شالف @GEN 10:26
+                              Hazarmaveth=حضرموت @GEN 10:26
+                              Jerah=يارح @GEN 10:26
+                              Hadoram=هدورام @GEN 10:27
+                              Uzal=أوزال @GEN 10:27
+                              Diklah=دقلة @GEN 10:27
+                              Obal=عوبال @GEN 10:28
+                              Abimael=أبيمايل @GEN 10:28
+                              Sheba=شبا @GEN 10:28
+                              Ophir=أوفير @GEN 10:29
+                              Havilah=حويلة @GEN 10:29
+                              Jobab=يوباب @GEN 10:29
+                      Lud=لود @GEN 10:22
+                      Aram=أرام @GEN 10:22
+                        Uz=عوص @GEN 10:23
+                        Hul=حول @GEN 10:23
+                        Gether=جاثر @GEN 10:23
+                        Mash=ماش @GEN 10:23
+
+# Terah and his family
+>> peleg
+Reu=رعو > Serug=سروج @GEN 11:20 > Nahor=ناحور #nahor @11:22 > Terah=تارح #terah @11:24
+  Haran=هاران #haran @11:26
+    Lot=لوط #lot @11:31
+      Moab=موآب @19:37, Ben-ammi=بن عمي @19:38
+    Milcah=ملكة #milcah, Iscah=يسكة #iscah @11:29
+  Nahor=ناحور #nahor-b @11:26
+    Uz=عوص #uz-n, Buz=بوز, Kemuel=قموئيل @22:21
+      Aram=أرام #aram-n
+    Kesed=كاسد, Hazo=حزو, Pildash=فلداش, Jidlaph=يدلاف, Bethuel=بتوئيل #bethuel @22:22
+      Laban=لابان #laban @24:29
+        Leah=ليئة #leah, Rachel=راحيل #rachel @29:16
+      Rebekah=رفقة #rebekah @22:23
+    Tebah=طابح, Gaham=جاحم, Tahash=تاحش, Maacah=معكة @22:24
+  Abraham=إبراهيم #abraham @17:5
+
+# Abraham to Jacob
+>> abraham
+Ishmael=إسماعيل #ishmael @GEN 16:15
+  Nebaioth=نبايوت, Kedar=قيدار, Adbeel=أدبئيل, Mibsam=مبسام @25:13, Mishma=مشماع, Dumah=دومة, Massa=مسا @25:14, Hadad=حدار, Tema=تيما, Jetur=يطور, Naphish=نافيش, Kedemah=قدمة @25:15
+  Basemath=بسمة #basemath-i @36:3, Mahalath=محلة @28:9
+Isaac=إسحق #isaac @21:3
+  Esau=عيسو #esau @25:25
+    Eliphaz=أليفاز #eliphaz @36:4
+      Teman=تيمان, Omar=أومار, Zepho=صفو, Gatam=جعثام, Kenaz=قناز @36:11, Amalek=عماليق @36:12
+    Reuel=رعوئيل @36:4
+      Nahath=نحث, Zerah=زارح, Shammah=شمة, Mizzah=مزة @36:13
+    Jeush=يعوش, Jalam=يعلام, Korah=قورح #korah-e @36:5
+  Jacob=يعقوب #jacob @25:26
+Zimran=زمران @25:2
+Jokshan=يقشان
+  Sheba=شبا #sheba-j, Dedan=ددان #dedan-j @25:3
+    ^Asshurites=أشوريم, ^Letushites=لطوشيم, ^Leummites=لأميم
+Medan=مدان, Midian=مديان @25:2
+  Ephah=عيفة, Epher=عفر, Hanoch=حنوك, Abida=أبيداع, Eldaah=ألدعة @25:4
+Ishbak=يشباق, Shuah=شوحا @25:2
+
+# The sons of Jacob
+>> jacob
+Reuben=رأوبين #reuben @GEN 46:8
+  Hanoch=حنوك, Pallu=فلو @46:9
+    Eliab=أليآب @NUM 26:8
+      Nemuel=نموئيل, Dathan=داثان, Abiram=أبيرام @26:9
+  Hezron=حصرون, Carmi=كرمي @GEN 46:9
+  ~Shedeur=شديئور > Elizur=أليصور @NUM 1:5
+  ~Zaccur=زكور > Shammua=شموع @13:4
+  ~Peleth=فالت > On=أون @16:1
+  ~Joel=يوئيل > Shemaiah=شمعيا > Gog=جوج > Shimei=شمعي @1CH 5:4 > Micah=ميخا > Reaiah=رآيا > Baal=بعل @5:5 > Beerah=بئيرة @5:6
+  ~Jeiel=يعيئيل, ~Zechariah=زكريا @5:7
+  ~Joel=يوئيل > Shema=شامع > Azaz=عزاز > Bela=بالع @5:8
+  ~Zicri=زكري > Eliezer=أليعزر @27:16
+  ~Shiza=شيزا > Adina=عدينا @11:42
+Simeon=شمعون #simeon @GEN 35:23
+  Jemuel=يموئيل, Jamin=يامين, Ohad=أوهد, Jakin=ياكين, Zohar=صوحر @46:10, Jarib=يريب @1CH 4:24
+  Shaul=شأول @GEN 46:10
+    Shallum=شلوم > Mibsam=مبسام > Mishma=مشماع @1CH 4:25 > Hammuel=حموئيل > Zaccur=زكور > Shimei=شمعي @4:26
+  ~Zurishaddai=صور يشداي > Shelumiel=شلوميئيل @NUM 1:6
+  ~Hori=حوري > Shaphat=شافاط @13:5
+  ~Salu=سالو > Zimri=زمري @25:14
+  ~Ammihud=عميهود > Shemuel=شموئيل @34:20
+  ~Maacah=معكة > Shephatiah=شفطيا @1CH 27:16
+  ~Meshobab=مشوباب, ~Jamlech=يمليك @4:34
+  ~Amaziah=أمصيا > Joshah=يوشا
+  ~Joel=يوئيل @4:35
+  ~Asiel=عسيئيل > Seraiah=سرايا > Joshibiah=يوشبيا > Jehu=ياهو
+  ~Elioenai=أليوعيناي, ~Jaakobah=يعقوبا, ~Jeshohaiah=يشوحايا, ~Asaiah=عسايا, ~Adiel=عديئيل, ~Jesimiel=يسيميئيل, ~Benaiah=بنايا @4:36
+  ~Shemaiah=شمعيا > Shimri=شمري > Jedaiah=يدايا > Allon=ألون > Shiphi=شفعي > Ziza=زيزا @4:37
+  ~Ishi=يشعي @4:42
+    Pelatiah=فلطيا, Neariah=نعريا, Rephaiah=رافايا, Uzziel=عزيئيل
+Levi=لاوي #levi @GEN 35:23
+Judah=يهوذا #judah @GEN 35:23
+Issachar=يساكر #issachar @GEN 35:23
+  Tola=تولاع @46:13
+    Uzzi=عزي @1CH 7:2
+      Izrahiah=يزرحيا @7:3
+        Michael=ميخائيل, Obadiah=عوبديا, Joel=يوئيل, Isshiah=يشيا
+    Rephaiah=رفايا, Jeriel=يريئيل, Jahmai=يحماي, Ibsam=يبسام, Shemuel=شموئيل @7:2
+  Puah=فوة @GEN 46:13, Jashub=ياشوب @NUM 26:24, Shimron=شمرون
+  ~Zuar=صوغر > Nethanel=نثنائيل @1:8
+  ~Joseph=يوسف > Igal=يجآل @13:7
+  ~Azzan=عزان > Paltiel=فلطيئيل @34:26
+  ~Dodo=دودو > Puah=فواة > Tola=تولع #tola-judge @JDG 10:1
+  ~Michael=ميخائيل > Omri=عمري @1CH 27:18
+  ~Ahijah=أخيا > Baasha=بعشا #baasha @1KI 15:27 > Elah=أيلة @16:6
+Zebulun=زبولون #zebulun @GEN 35:23
+  Sered=سارد, Elon=إيلون, Jahleel=ياحلئيل @46:14
+  ~Helon=حيلون > Eliab=أليآب @NUM 1:9
+  ~Sodi=سودي > Gaddiel=جديئيل @13:10
+  ~Parnach=فرناخ > Elizaphan=أليصافان @34:25
+  ~Elon=إيلون #elon-judge @JDG 12:11
+  ~Obadiah=عوبديا > Ishmaiah=يشمعيا @1CH 27:19
+Dinah=دينة #dinah @GEN 46:15
+Joseph=يوسف #joseph @GEN 35:24
+  Manasseh=منسى #manasseh-t @46:20
+    Makir=ماكير #makir > Gilead=جلعاد @NUM 26:29
+      Iezer=إيعزر, Helek=حالق @26:30, Asriel=أسريئيل, Shechem=شكم @26:31
+      Shemida=شميداع @26:32
+        Ahian=أخيان, Shechem=شكيم, Likhi=لقحي, Aniam=أنيعام @1CH 7:19
+      Hepher=حافر > Zelophehad=صلفحاد #zelophehad @NUM 27:1
+        Mahlah=محلة, Noah=نوعة, Hoglah=حجلة, Milcah=ملكة, Tirzah=ترصة
+    ~Hammoleketh=همولكة @1CH 7:18
+      Ishhod=إيشهود, Abiezer=أبيعزر, Mahlah=محلة
+    ~Pedahzur=فدهصور > Gamaliel=جمليئيل @NUM 1:10
+    ~Susi=سوسي > Gaddi=جدي @13:11
+    ~Ephod=إيفود > Hanniel=حنيئيل @34:23
+    ~Joash=يوآش > Gideon=جدعون #gideon @JDG 6:11
+      Jether=يثر @8:20, Abimelech=أبيمالك @8:31, Jotham=يوثام @9:5
+    ~Epher=عافر, ~Ishi=يشعي, ~Eliel=أليئيل, ~Azriel=عزريئيل, ~Jeremiah=يرميا, ~Hodaviah=هودوبا, ~Jahdiel=يحديئيل @1CH 5:24
+    ~Pedaiah=فدايا > Joel=يوئيل @27:20
+    ~Zechariah=زكريا > Iddo=يدو @27:21
+  Ephraim=أفرايم #ephraim @GEN 46:20
+    Shuthelah=شوتالح @NUM 26:35
+      Eran=عيران @26:36
+      Bered=برد > Tahath=تحث > Eleadah=ألعادا > Tahath=تحث @1CH 7:20 > Zabad=زاباد > Shuthelah=شوتالح @7:21
+    Beker=باكر, Tahan=تاحن @NUM 26:35, Ezer=عزر, Elead=ألعاد @1CH 7:21, Beriah=بريعة @7:23, Sheerah=شيرة @7:24
+    ~Rephah=رفح > Resheph=رشف > Telah=تلح > Tahan=تاحن @7:25 > Ladan=لعدان > Ammihud=عميهود > Elishama=أليشمع @7:26 > Nun=نون > Joshua=يهوشوع #joshua @7:27
+    ~Shiphtan=شفطان > Kemuel=قموئيل @NUM 34:24
+    ~Nebat=نباط > Jeroboam=يربعام #jeroboam @1KI 11:26
+      Nadab=ناداب @14:20, Abijah=أبيا @14:1
+    ~Azaziah=عزريا > Hoshea=هوشع @1CH 27:20
+    ~Jehohanan=يهوحانان > Azariah=عزريا @2CH 28:12
+    ~Meshillemoth=مشليموت > Berekiah=برخيا
+    ~Shallum=شلوم > Jehizkiah=يحزقيا
+    ~Hadlai=حدلاي > Amasa=عماسا
+Benjamin=بنيامين #benjamin @GEN 35:24
+Dan=دان #dan @GEN 35:25
+  Hushim=حوشيم @46:23
+  ~Ahisamach=أخيساماك > Oholiab=أهوليآب #oholiab @EXO 31:6
+  ~Dibri=دبري > Shelomith=شلومية @LEV 24:11
+  ~Ammishaddai=عميشداي > Ahiezer=أخيعزر @NUM 1:12
+  ~Gemalli=جملي > Ammiel=عميئيل @13:12
+  ~Jogli=يجلي > Bukki=بقي @34:22
+  ~Manoah=منوح @JDG 13:2 > Samson=شمشون #samson @13:24
+  ~Jeroham=يروحام > Azarel=عزرئيل @1CH 27:22
+Naphtali=نفتالي #naphtali @GEN 35:25
+  Jahzeel=ياحصئيل, Guni=جوني, Jezer=يصر, Shillem=شليم @46:24
+  ~Enan=عينن > Ahira=أخيرع @NUM 1:15
+  ~Vophsi=وفسي > Nahbi=نحبي @13:14
+  ~Ammihud=عميهود > Pedahel=فدهئيل @34:28
+  ~Azriel=عزرئيل > Jeremoth=يريموث @1CH 27:19
+Gad=جاد #gad @GEN 35:26
+  Zephon=صفيون, Haggi=حجي, Shuni=شوني, Ezbon=أصبون, Eri=عيري, Arodi=أرودي, Areli=أرئيلي @46:16
+  ~Deuel=دعوئيل > Eliasaph=ألياساف @NUM 1:14
+  ~Maki=ماكي > Geuel=جأوئيل @13:15
+  ~Joel=يوئيل, ~Shapham=شافاط, ~Janai=يعناي, ~Shaphat=شافاط @1CH 5:12
+  ~Buz=بوز > Jahdo=يحدو > Jeshishai=يشيشاي > Michael=ميخائيل > Gilead=جلعاد > Jaroah=ياروح > Huri=حوري > Abihail=أبيحايل @5:14
+    Michael=ميخائيل, Meshullam=مشلام, Sheba=شبع, Jorai=يوراي, Jacan=يعكان, Zia=زيع, Eber=عابر @5:13
+  ~Guni=جوني > Abdiel=عبديئيل > Ahi=أخي @5:15
+Asher=أشير #asher @GEN 35:26
+  Imnah=يمنة, Ishvah=يشوة, Ishvi=يشوي, Beriah=بريعة @46:17
+    Heber=حابر
+      Japhlet=يفليط @1CH 7:32
+        Pasach=فاسك, Bimhal=بمهال, Ashvath=عشوة @7:33
+      Shomer=شومير @7:32
+        Ahi=أخي, Rohgah=رهجة, Hubbah=يحبة, Aram=أرام @7:34
+      Hotham=حوثام, Shua=شوعا @7:32
+      ~Helem=هيلام @7:35
+        Zophah=صوفح
+          Suah=سوح, Harnepher=حرنفر, Shual=شوعال, Beri=بيري, Imrah=يمرة @7:36, Bezer=باصر, Hod=هود, Shamma=شما, Shilshah=شلشة, Ithran=يثران, Beera=بئيرا @7:37
+        Imna=يمناع, Shelesh=شالش, Amal=عامال @7:35
+    Malkiel=ملكيئيل @GEN 46:17 > Birzaith=برزاوث @1CH 7:31
+  Serah=سارح @GEN 46:17
+  ~Jether=يثر @1CH 7:38
+    Jephunneh=يفنة, Pispah=فسفة, Ara=أرا
+  ~Ulla=علا @7:39
+    Arah=آرح, Hanniel=حنيئيل, Rizia=رصيا
+  ~Ocran=عكرن > Pagiel=فجعيئيل @NUM 1:13
+  ~Michael=ميخائيل > Sethur=ستور @13:13
+  ~Shelomi=شلومي > Ahihud=أخيهود @34:27
+  ~Phanuel=فنوئيل > Anna=حنة #anna @LUK 2:36
+
+# Levi
+>> levi
+Gershon=جرشون #gershon @GEN 46:11
+  Libni=لبني #libni @EXO 6:17
+    Jahath=يحث > Zimmah=زمة @1CH 6:20 > Joah=يوآخ > Iddo=عدو > Zerah=زارح > Jeatherai=يأثراي @6:21
+    Jehiel=يحيئيل, Zetham=زيثام, Joel=يوئيل @23:8
+    ~Shimei=شمعي @23:9
+      Shelomoth=شلوميث, Haziel=حزيئيل, Haran=هاران
+  Shimei=شمعي @EXO 6:17
+    Jahath=يحث, Ziza=زينا, Jeush=يعوش, Beriah=بريعة @1CH 23:10
+  Jahath=يحث @6:43 > Shimei=شمعي > Zimmah=زمة > Ethan=أيثان @6:42 > Adaiah=عدايا > Zerah=زارح > Ethni=أثناي @6:41 > Malkijah=ملكيا > Baaseiah=بعسيا > Michael=ميخائيل @6:40 > Shimea=شمعي > Berekiah=برخيا > Asaph=آساف #asaph @6:39
+    Zaccur=زكور > Micaiah=ميخايا > Mattaniah=متنيا > Shemaiah=شمعيا > Jonathan=يوناثان > Zechariah=زكريا @NEH 12:35
+    Joseph=يوسف, Nethaniah=نثنيا, Asarelah=أشرئيلة @1CH 25:2
+    Zabdi=زبدي > Mica=ميخا > Mattaniah=متنيا @NEH 11:17 > Hashabiah=حشبيا > Bani=باني > Uzzi=عزي @11:22
+    ~Mattaniah=متنيا > Jeiel=يعيئيل > Benaiah=بنايا > Zechariah=زكريا > Jahaziel=يحزيئيل #jahaziel @2CH 20:14
+    ~Zechariah=زكريا, ~Mattaniah=متنيا @29:13
+  ~Lael=لايل > Eliasaph=ألياساف @NUM 3:24
+  ~Joel=يوئيل @1CH 15:7
+  ~Zimmah=زمة > Joah=يوآخ @2CH 29:12
+  ~Joah=يوآخ > Eden=عيدن
+Kohath=قهات #kohath @GEN 46:11
+  Amram=عمرام #amram @EXO 6:18
+    Aaron=هرون #aaron @6:20
+      Nadab=ناداب, Abihu=أبيهو @6:23
+      Eleazar=ألعازار #eleazar
+        Phinehas=فينحاس #phinehas @6:25
+          Abishua=أبيشوع @1CH 6:4 > Bukki=بقي > Uzzi=عزي @6:5 > Zerahiah=زرحيا > Meraioth=مرايوث @6:6 > Amariah=أمريا > Ahitub=أخيطوب @6:7 > Zadok=صادوق #zadok @6:8
+            Ahimaaz=أخيمعص > Azariah=عزريا > Johanan=يوحانان @6:9 > Azariah=عزريا @6:10 > Amariah=أمريا > Ahitub=أخيطوب @6:11 > Zadok=صادوق > Shallum=شلوم @6:12 > Hilkiah=حلقيا > Azariah=عزريا @6:13 > Seraiah=سرايا @6:14
+              Jehozadak=يهوصاداق @1CH 6:14 > Jeshua=يشوع #jeshua @NEH 12:10 > Joiakim=يوياقيم > Eliashib=ألياشيب @12:10 > Joiada=يوياداع > Johanan=يوناثان > Jaddua=يدوع @12:11
+              ~Ezra=عزرا #ezra @EZR 7:1
+            Azariah=عزرياهو @1KI 4:2
+          ~Gershom=جرشوم @EZR 8:2
+      Ithamar=إيثامار #ithamar @EXO 6:23
+        ~Eli=عالي #eli @1SA 1:3
+          Hophni=حفني, Phinehas=فينحاس
+            Ahitub=أخيطوب @14:3
+              Ahijah=أخيا @14:3, Ahimelech=أخيمالك @22:20
+                Abiathar=أبياثار #abiathar
+                  Jonathan=يوناثان @2SA 15:27, Ahimelech=أخيمالك @8:17
+            Ichabod=إيخابود @1SA 4:21
+        ~Daniel=دانيال @EZR 8:2
+      ~Jehoiarib=يهوياريب, ~Jedaiah=يدعيا @1CH 24:7, ~Harim=حاريم, ~Seorim=سعوريم @24:8, ~Malkijah=ملكيا, ~Mijamin=ميامين @24:9, ~Hakkoz=هقوص, ~Abijah=أبيا #abijah-priest @24:10
+        ~Zechariah=زكريا #zechariah-j @LUK 1:5 > John the Baptist=يوحنا #john @1:13
+      ~Jeshua=يشوع, ~Shecaniah=شكنيا @1CH 24:11, ~Eliashib=ألياشيب, ~Jakim=ياقيم @24:12, ~Huppah=حفة, ~Jeshebeab=يشبآب @24:13, ~Bilgah=بلجة, ~Immer=إيمير @24:14, ~Hezir=حيزير, ~Happizzez=هفصيص @24:15, ~Pethahiah=فتحيا, ~Jehezkel=يحزقيئيل @24:16, ~Jakin=ياكين, ~Gamul=جامول @24:17, ~Delaiah=دلايا, ~Maaziah=معزيا @24:18
+      ~Ahitub=أخيطوب > Meraioth=مرايوث > Zadok=صادوق > Meshullam=مشلام > Hilkiah=حلقيا > Seraiah=سرايا @NEH 11:11
+      ~Joiarib=يوياريب > Jedaiah=يدعيا @11:10
+      ~Malkijah=ملكيا > Pashhur=فشحور > Zechariah=زكريا > Amzi=أمصي > Pelaliah=فلليا > Jeroham=يروحام > Adaiah=عدايا @11:12
+      ~Immer=إمير @1CH 9:12
+        Meshillemith=مشليميت > Meshullam=مشلام > Jahzerah=يحزيره > Adiel=عديئيل > Maasai=معساي
+        Meshillemoth=مشليموث > Ahzai=أخزاي > Azarel=عزرئيل > Amashsai=عمشساي @NEH 11:13
+        Pashhur=فشحور @JER 20:1
+      ~Haggedolim=هجدوليم > Zabdiel=زبديئيل @NEH 11:14
+    Moses=موسى #moses @EXO 6:20
+      Gershom=جرشوم #gershom @18:3
+        Shebuel=شبوئيل @1CH 23:16
+          ~Jehdeiah=يحديا @24:20
+        ~Jonathan=يهوناثان #jonathan-dan @JDG 18:30
+      Eliezer=أليعازر @EXO 18:4 > Rehabiah=رحبيا @1CH 23:17
+        Jeshaiah=يشعيا > Joram=يورام > Zicri=زكري > Shelomoth=شلوميث @26:25
+        ~Isshiah=يشيا @24:21
+    Miriam=مريم #miriam @6:3
+  Izhar=يصهار @EXO 6:18
+    Korah=قورح #korah @6:21
+      Assir=أسير, Elkanah=ألقانة, Abiasaph=أبيأساف @6:24
+        Assir=أسير > Tahath=تحث @1CH 6:37
+          Uriel=أوريئيل > Uzziah=عزيا > Shaul=شاول @6:24
+          Zephaniah=صفنيا > Azariah=عزريا > Joel=يوئيل > Elkanah=ألقانة @6:36
+            Ahimoth=أخيموت @6:25
+            Amasai=عماساي > Mahath=محث > Elkanah=ألقانة > Zuph=صوف @6:35 > Toah=توح > Eliel=إيليئيل > Jeroham=يروحام > Elkanah=ألقانة #elkanah @6:34 > Samuel=صموئيل #samuel @6:33
+              Joel=يوئيل > Heman=هيمان #heman
+                Bukkiah=بقيا, Mattaniah=متنيا, Uzziel=عزيئيل, Shubael=شبوئيل, Jerimoth=يريموت, Hananiah=حننيا, Hanani=حناني, Eliathah=إيلياثة, Giddalti=جدلتي, Romamti-ezer=روممتي عزر, Joshbekashah=يشبقاشة, Mallothi=ملوثي, Hothir=هوثير, Mahazioth=محزيوث @25:4
+                ~Jehiel=يحيئيل, ~Shimei=شمعي @2CH 29:14
+              Abijah=أبيا @1SA 8:2
+        ~Kore=قوري > Shallum=شلوم @1CH 9:19 > Mattithiah=متثيا @9:31
+        ~Kore=قوري > Meshelemiah=مشلميا @26:1
+          Zechariah=زكريا, Jediael=يديعئيل, Zebadiah=زبديا, Jathniel=يثنئيل @26:2, Elam=عيلام, Jehohanan=يهو حانان, Eliehoenai=أليهو عيناي @26:3
+      ~Obed-edom=عوبيد أدوم #obed-edom @26:4
+        Shemaiah=شمعيا
+          Othni=عثني, Rephael=رفائيل, Obed=عوبيد, Elzabad=ألزاباد, ~Elihu=أليهو, ~Semakiah=سمكيا @26:7
+        Jehozabad=يهوزاباد, Joah=يوآخ, Sacar=ساكار, Nethanel=نثنئيل @26:4, Ammiel=عميئيل, Issachar=يساكر, Peullethai=فعلتاي @26:5
+    Nepheg=نافج, Zicri=ذكري @EXO 6:21
+    Shelomith=شلوميث @1CH 23:18
+      ~Jahath=يحث @24:22
+    ~Kenaniah=كننيا @26:29
+  Hebron=حبرون @EXO 6:18
+    Jeriah=يريا, Amariah=أمريا, Jahaziel=يحزيئيل, Jekameam=يقمعام @1CH 23:19
+    ~Eliel=إيليئيل @15:9, ~Hashabiah=حشبيا @26:30
+  Uzziel=عزيئيل @EXO 6:18
+    Mishael=ميشائيل, Elzaphan=ألصافان @6:22
+      ~Shemaiah=شمعيا @1CH 15:8, ~Shimri=شمري, ~Jeiel=يعيئيل @2CH 29:13
+    Sithri=سنري @EXO 6:22
+    Micah=ميخا @1CH 23:20
+      ~Shamir=شامور @24:24
+    Isshiah=يشيا @23:20
+      ~Zechariah=زكريا @24:25
+    ~Amminadab=عميناداب @15:10
+  ~Uriel=أوريئيل @15:5
+  ~Amasai=عماساي > Mahath=محث @2CH 29:12
+  ~Azariah=عزريا > Joel=يوئيل
+  ~Zechariah=زكريا, ~Meshullam=مشلام @34:12
+Merari=مراري #merari @GEN 46:11
+  Mahli=محلي @EXO 6:19
+    Eleazar=ألعازار, Kish=قيس @1CH 23:21
+      Jerahmeel=يرحمئيل @24:29
+    Libni=لبني > Shimei=شمعي > Uzzah=عزة @6:29 > Shimea=شمعي > Haggiah=حجيا > Asaiah=عسايا @6:30
+    ~Sherebiah=شربيا @EZR 8:18
+  Mushi=موشي @EXO 6:19
+    Mahli=محلي @1CH 6:47
+      Shemer=شامر @6:46 > Bani=باني @6:46 > Amzi=أمصي > Hilkiah=حلقيا @6:45 > Amaziah=أمصيا > Hashabiah=حشبيا @6:45 > Malluch=ملوخ @6:44 > Abdi=عبدي > Kishi=قيشي > Ethan=أيثان #ethan
+    Eder=عادر, Jerimoth=يريموث @23:23
+  Jaaziah=يعزيا @24:26
+    Beno=بنو, Shoham=شوهم, Zaccur=زوكور, Ibri=عبري @24:27
+  ~Abihail=أبيحايل > Zuriel=صوريئيل @NUM 3:35
+  ~Hosah=حوسة @1CH 26:10
+    Shimri=شمري @26:10, Hilkiah=حلقيا, Tebaliah=طبليا, Zechariah=زكريا @26:11
+  ~Abdi=عبدي > Kish=قيس @2CH 29:12
+  ~Jehallelel=يهللئيل > Azariah=عزريا
+  ~Jahath=يحث, ~Obadiah=عوبديا @34:12
+  ~Hashabiah=حشبيا > Azrikam=عزريقام > Hasshub=حشوب > Shemaiah=شمعيا @1CH 9:14
+  ~Hashabiah=حشبيا, ~Jeshaiah=يشعيا @EZR 8:19
+Jochebed=يوكابد #jochebed @NUM 26:59
+~Jeduthun=يدوثون #jeduthun @1CH 25:3
+  Gedaliah=جدليا, Zeri=صري, Jeshaiah=يشعيا, Hashabiah=حشبيا, Mattithiah=متثيا
+  ~Shemaiah=شمعيا, ~Uzziel=عزيئيل @2CH 29:14
+  ~Galal=جلال > Shammua=شموع > Abda=عبدا @NEH 11:17
+~Nethanel=نثنئيل > Shemaiah=شمعيا @1CH 24:6
+~Kemuel=قموئيل > Hashabiah=حشبيا @27:17
+~Elkanah=ألقانة > Asa=آسا > Berekiah=برخيا @9:16
+~Barnabas=برنابا #barnabas @ACT 4:36
+
+# Benjamin
+>> benjamin
+Bela=بالع @GEN 46:21
+  Ezbon=أصبون, Uzzi=عزي, Uzziel=عزيئيل, Jerimoth=يرموث, Iri=عيري @1CH 7:7
+  Addar=أدار, Gera=جيرا, Abihud=أبيهود @8:3, Abishua=أبيشوع, Naaman=نعمان, Ahoah=أخوخ @8:4, Gera=حيرا, Shephuphan=شفوفان, Huram=حورام @8:5
+Beker=باكر @GEN 46:21
+  Zemirah=زميرة, Joash=يوعاش, Eliezer=أليعزر, Elioenai=أليوعيناي, Omri=عمري, Jeremoth=يريموث, Abijah=أبيا, Anathoth=عناثوث, Alemeth=علامث @1CH 7:8
+Ashbel=أشبيل, Gera=جيرا, Naaman=نعمان, Ehi=إيحي, Rosh=روش, Muppim=مفيم, Huppim=حفيم, Ard=أرد @GEN 46:21
+Jediael=يديعئيل @1CH 7:6
+  Bilhan=بلهان @7:10
+    Jeush=يعيش, Benjamin=بنيامين, Ehud=أهود, Kenaanah=كنعنة, Zethan=زيتان, Tarshish=ترشيش, Ahishahar=أخيشاحر
+Aharah=أخرخ @8:1, Nohah=نوحة, Rapha=رافا @8:2
+~Ir=عير @7:12
+  Shuppim=شفيم, Huppim=حفيم
+~Aher=أحير > Hushim=حوشيم
+~Gera=جيرا > Ehud=أهود #ehud @JDG 3:15
+~Ehud=آحود @1CH 8:6
+  Naaman=نعمان, Ahijah=أخيا, Gera=جيرا @8:7
+    Uzza=عزا, Ahihud=أخيحود
+~Shaharaim=شجرايم #shaharaim @8:8
+  Jobab=يوباب, Zibia=ظبيا, Mesha=ميشا, Malcam=ملكام @8:9, Jeuz=يعوص, Sakia=شبيا, Mirmah=مرمة @8:10, Abitub=أبيطوب, Elpaal=ألفعل @8:11
+    Eber=عابر, Misham=مشعام, Shemed=شامر @8:12, Beriah=بريعة @8:13
+      Ahio=أخيو, Shashak=شاشق, Jeremoth=يريموت @8:14, Zebadiah=زبديا, Arad=عراد, Eder=عادر @8:15, Michael=ميخائيل, Ishpah=يشفة, Joha=يوخا @8:16
+    Shema=شمع @8:13, Zebadiah=زبديا, Meshullam=مشلام, Hizki=حزقي, Heber=حابر @8:17, Ishmerai=يشمراي, Izliah=يزلياه, Jobab=يوباب @8:18
+~Shimei=شمعي @8:21
+  Jakim=ياقيم, Zicri=زكري, Zabdi=زبدي @8:19, Elienai=أليعيناي, Zillethai=صلتاي, Eliel=إيليئيل @8:20, Adaiah=عدايا, Beraiah=برايا, Shimrath=شمرة @8:21
+~Shashak=شاشق @8:25
+  Ishpan=يشفان, Eber=عابر, Eliel=إيليئيل @8:22, Abdon=عبدون, Zicri=زكري, Hanan=حانان @8:23, Hananiah=حننيا, Elam=عيلام, Anthothijah=عنثوثيا @8:24, Iphdeiah=يفدايا, Penuel=فنوئيل @8:25
+~Jeroham=يروحام @8:27
+  Shamsherai=شمشراي, Shehariah=شحريا, Athaliah=عثليا @8:26, Jaareshiah=يعرشيا, Elijah=إيليا, Zicri=زكري @8:27
+~Jeiel=يعوئيل #jeiel-g @9:35
+  Abdon=عبدون, Zur=صور, Kish=قيس, Baal=بعل, Ner=نير @9:36
+    Kish=قيس #kish-ch @9:39
+  Nadab=ناداب @9:36, Gedor=حدور, Ahio=أخيو, Zechariah=زكريا, Mikloth=مقلوث @9:37
+    Shimeam=شمآم @9:38
+~Aphiah=أفيح > Becorath=بكورة > Zeror=صرور > Abiel=أبيئيل @1SA 9:1
+  Kish=قيس #kish @9:1 > Saul=شاول #saul @9:2
+    Jonathan=يوناثان #jonathan @14:49
+      Mephibosheth=مفيبوشث #mephibosheth @2SA 4:4 > Micah=ميخا @1CH 8:34
+        Pithon=فيثون, Melech=مالك, Tahrea=تاريع, Ahaz=آحاز @8:35
+          Jadah=يهوعدة @8:36
+            Alemeth=علمث, Azmaveth=عزموت, Zimri=زمري
+              Moza=موصا > Binea=بنعة > Rephaiah=رافة > Eleasah=ألعاسة @8:37
+                Azel=آصيل
+                  Azrikam=عزريقام, Bokeru=بكرو, Ishmael=إسماعيل, Sheariah=شعريا, Obadiah=عوبديا, Hanan=حانان @8:38
+                Eshek=عاشق @8:39
+                  Ulam=أولام, Jeush=يعوش, Eliphelet=أليفلط
+    Ishvi=يشوي, Malkishua=ملكيشوع @1SA 14:49, Abinadab=أبيناداب, Esh-baal=أشبعل #ishbosheth @1CH 8:33, Merab=ميرب, Michal=ميكال #michal @1SA 14:49, Armoni=أرموني, Mephibosheth=مفيبوشث @2SA 21:8
+  Ner=نير @1SA 14:51 > Abner=أبنير #abner > Jaasiel=يعسيئيل @1CH 27:21
+~Gera=جيرا > Shimei=شمعي #shimei-gera @2SA 16:5
+~Bicri=بكري > Sheba=شبع @20:1
+~Gideoni=جدعوني > Abidan=أبيدن @NUM 1:11
+~Raphu=رافو > Palti=فلطي @13:9
+~Kislon=كسلون > Elidad=أليداد @34:21
+~Kish=قيس > Shimei=شمعي > Jair=يائير > Mordecai=مردخاي #mordecai @EST 2:5
+~Abihail=أبيحائل > Esther=أستير #esther @2:15
+~Hassenuah=هسنواة > Hodaviah=هودويا > Meshullam=مشلام > Sallu=سلو #sallu-c @1CH 9:7
+~Jeroham=يروحام > Ibneiah=يبنيا @9:8
+~Micri=مكري > Uzzi=عزي > Elah=أيلة
+~Ibnijah=يبنيا > Reuel=رعوئيل > Shephatiah=شفطيا > Meshullam=مشلام
+~Jeshaiah=يشعيا > Ithiel=إيثيئيل > Maaseiah=معسيا > Kolaiah=قولايا > Pedaiah=فدايا > Joed=يوعيل > Meshullam=مشلام > Sallu=سلو #sallu-n @NEH 11:7
+~Zicri=زكري > Joel=يوئيل @11:9
+~Hassenuah=هسنوآة > Judah=يهوذا
+~Paul=بولس #paul @ACT 13:9
+
+# Judah to David
+>> judah
+Er=عير, Onan=أونان, Shelah=شيلة #shelah-j @GEN 46:12
+  Er=عير, Laadah=لعدة @1CH 4:21, ~Jokim=يوقيم, ~Joash=يوآش, ~Saraph=ساراف @4:22, ~Asaiah=عسايا @9:5
+  ~Zechariah=زكريا > Joiarib=يوياريب > Adaiah=عدايا > Hazaiah=حزايا > Col-hozeh=كلحوزة > Baruch=باروخ > Maaseiah=معسيا @NEH 11:5
+Perez=فارص #perez @GEN 46:12
+  Hezron=حصرون #hezron
+    Jerahmeel=يرحمئيل #jerahmeel @1CH 2:9
+      Ram=رام @2:25
+        Maaz=معص, Jamin=يمين, Eker=عاقر @2:27
+      Bunah=بونة, Oren=أورن, Ozem=أوصم, Ahijah=أخيا @2:25
+      Onam=أونام @2:26
+        Shammai=شماي @2:28
+          Nadab=ناداب
+            Seled=سلد, Appaim=أفايم @2:30 > Ishi=يشعي > Sheshan=شيشان #sheshan @2:31
+              Ahlai=أحلاي
+              ~Attai=عتاي #attai @2:35 > Nathan=ناثان > Zabad=زاباد @2:36 > Ephlal=أفلال > Obed=عوبيد @2:37 > Jehu=ياهو > Azariah=عزريا @2:38 > Helez=حالص > Eleasah=إلعاسة @2:39 > Sismai=سسماي > Shallum=شلوم @2:40 > Jekamiah=يقمية > Elishama=أليشمع @2:41
+          Abishur=أبيشور #abishur @2:28
+            Ahban=أحبان, Molid=موليد @2:29
+        Jada=ياداع @2:28
+          Jether=يثر, Jonathan=يوناثان @2:32
+            Peleth=فالت, Zaza=زازا @2:33
+    Caleb=كلوباي #caleb-h @2:9
+      Jesher=ياشر, Shobab=شوباب, Ardon=أردون @2:18
+      Hur=حور #hur @2:19
+        Uri=أوري > Bezalel=بصلئيل #bezalel @2:20
+        Shobal=شوبال @2:50
+          Haroeh=هرواه @2:52, Reaiah=رآيا > Jahath=يحث @4:2
+            Ahumai=أخوماي, Lahad=لاهد
+        Salma=سلما, Hareph=حاريف @2:51
+        ~Etam=عيطم @4:3
+          Jezreel=يزرعيل, Ishma=يشما, Idbash=يدباش, Hazzelelponi=هصللفوني
+        ~Penuel=فنوئيل, ~Ezer=عازر @4:4
+      Mesha=ميشاع > Ziph=زيف @2:42
+      ~Mareshah=مريشة > Hebron=حبرون
+        Korah=قورح, Tappuah=تفوح, Rekem=راقم @2:43
+          Shammai=شماي @2:44 > Maon=معون @2:45
+        Shema=شامع @2:43 > Raham=راقم > Jorkeam=يرقعا @2:44
+      Haran=حاران @2:46
+        Gazez=جازيز
+      Moza=موصا, Gazez=جازيز
+      ~Jahdai=يهداي @2:47
+        Regem=رجم, Jotham=يوثام, Geshan=جيشان, Pelet=فلط, Ephah=عيفة, Shaaph=شاعف
+      Sheber=شبر, Tirhanah=ترحنة @2:48, Shaaph=شاعف, Sheva=شوا, Acsah=عكسة #acsah @2:49
+    Segub=سجوب @2:21 > Jair=يائير @2:22
+    Ashhur=أشحور #ashhur @2:24
+      Ahuzzam=أخزام, Hepher=حافر, Temeni=التيماني, Haahashtari=الأخشتاري @4:6, Zereth=صرث, Izhar=صوحر, Ethnan=أثنان @4:7
+    Ram=رام #ram @RUT 4:19 > Amminadab=عميناداب #amminadab
+      Elisheba=أليشابع #elisheba @EXO 6:23
+      Nahshon=نحشون #nahshon @RUT 4:20 > Salmon=سلمون #salmon > Boaz=بوعز #boaz @4:21 > Obed=عوبيد #obed > Jesse=يسى #jesse @4:22
+        Eliab=أليآب #eliab @1CH 2:13
+          Abihail=أبيجايل @2CH 11:18
+        Abinadab=أبيناداب @1CH 2:13, Shimea=شمعى #shimea
+          Jonathan=يوناثان @2SA 21:21, Jonadab=يوناداب @13:3
+        Nethanel=نثنئيل, Raddai=رداي @1CH 2:14, Ozem=أوصم @2:15, ~Elihu=أليهو @27:18
+        Zeruiah=صروية #zeruiah @2:16
+          Abishai=أبشاي, Joab=يوآب #joab, Asahel=عسائيل
+            Zebadiah=زبديا @27:7
+        Abigail=أبيجايل #abigail @2:16 > Amasa=عماسا @2:17
+        David=داود #david @RUT 4:22
+  Hamul=حامول @GEN 46:12
+  ~Bani=باني > Imri=إمري > Omri=عمري > Ammihud=عميهود > Uthai=عوثاي @1CH 9:4
+  ~Mahalalel=مهللئيل > Shephatiah=شفطيا > Amariah=أمريا > Zechariah=زكريا > Uzziah=عزيا > Athaiah=عثايا @NEH 11:4
+  ~Zabdiel=زبديئيل > Jashobeam=يشبعام @1CH 27:2
+Zerah=زارح #zerah-j @GEN 46:12
+  Zimri=زمري @1CH 2:6 > Carmi=كرمي > Achan=عخان #achan @JOS 7:1
+  Ethan=إيثان @1CH 2:6 > Azariah=عزريا @2:8
+  Heman=هيمان, Calcol=كلكول, Darda=دارع @2:6
+  ~Jeuel=يعوئيل @9:6
+  ~Meshezabel=مشيزبئيل > Pethahiah=فتحيا @NEH 11:24
+~Jephunneh=يفنة > Caleb=كالب #caleb @NUM 13:6
+  Iru=عيرو, Elah=أيلة @1CH 4:15
+    Kenaz=قناز
+  Naam=ناعم
+~Kenaz=قناز @4:13
+  Othniel=عثنيئيل #othniel
+    Hathath=حثاث @4:13, Meonothai=معونوثاي @4:14
+      Ophrah=عفرة
+  Seraiah=سرايا @4:13 > Joab=يوآب @4:14
+~Koz=قوص @4:8
+  Anub=عانوب, Zobebah=هصوبيبة
+~Harum=هارم > Aharhel=أخرحيل
+~Jabez=يعبيص #jabez @4:9
+~Kelub=كلوب > Mehir=محير > Eshton=أشتون @4:11
+  Beth-rapha=بيت رافا, Paseah=فاسح, Tehinnah=تحنة @4:12
+~Jehallelel=يهللئيل @4:16
+  Ziph=زيف, Ziphah=زيفة, Tiria=تيريا, Asarel=أسرئيل
+~Ezrah=عزرة @4:17
+  Jether=يثر, Mered=مرد #mered
+    Miriam=مريم, Shammai=شماي, Ishbah=يشبح @4:17, Jered=يارد, Heber=حابر, Jekuthiel=يقوثيئيل @4:18
+  Epher=عافر, Jalon=يالون @4:17
+~Shimon=شيمون @4:20
+  Amnon=أمنون, Rinnah=رنة, Ben-hanan=بن حانان, Tilon=تيلون
+~Ishi=يشعي
+  Zoheth=زوحيت, Ben-zoheth=بنزوحيت
+~Elimelech=أليمالك #elimelech @RUT 1:2
+  Mahlon=محلون, Kilion=كليون
+
+# David to the exile
+>> david
+Amnon=أمنون #amnon @1CH 3:1, Kileab=كيلآب #kileab @2SA 3:3, Absalom=أبشالوم #absalom @1CH 3:2
+  Tamar=ثامار @2SA 14:27, Maacah=معكة @2CH 11:20
+Adonijah=أدونيا @1CH 3:2, Shephatiah=شفطيا, Ithream=يثرعام @3:3, Shammua=شمعى, Shobab=شوباب, Nathan=ناثان #nathan @3:5
+Ibhar=يبحار, Elishua=أليشامع, Elpelet=أليفالط @3:6, Nogah=نوجه, Nepheg=نافج, Japhia=يافيع @3:7, Elishama=أليشمع, Eliada=ألياداع, Eliphelet=أليفلط @3:8, Tamar=ثامار #tamar @3:9
+Jerimoth=يريموث > Mahalath=محلة @2CH 11:18
+~Elishama=أليشمع > Nethaniah=نثنيا > Ishmael=إسماعيل @2KI 25:25
+Solomon=سليمان #solomon @1CH 3:5
+  Taphath=طافة @1KI 4:11, Basemath=باسمة @4:15
+  Rehoboam=رحبعام #rehoboam @1CH 3:10
+    Jeush=يعوش, Shemariah=شمريا, Zaham=زاهم @2CH 11:19, Attai=عتاي, Ziza=زيزا, Shelomith=شلوميث @11:20
+    Abijah=أبيا #abijah @1CH 3:10 > Asa=آسا #asa > Jehoshaphat=يهوشافاط #jehoshaphat
+      Azariah=عزريا, Jehiel=يحيئيل, Zechariah=زكريا, Azariahu=عزرياهو, Michael=ميخائيل, Shephatiah=شفطيا @2CH 21:2
+      Jehoram=يورام #jehoram @1CH 3:11
+        Jehosheba=يهوشبع #jehosheba @2KI 11:2
+        Ahaziah=أخزيا #ahaziah @1CH 3:11 > Joash=يوآش #joash @3:11 > Amaziah=أمصيا #amaziah @3:12 > Uzziah=عزيا #uzziah @2CH 26:1 > Jotham=يوثام #jotham @1CH 3:12 > Ahaz=آحاز #ahaz @3:13
+          Maaseiah=معسيا @2CH 28:7
+          Hezekiah=حزقيا #hezekiah @1CH 3:13 > Manasseh=منسى #manasseh @3:13 > Amon=آمون #amon @3:14 > Josiah=يوشيا #josiah
+            Johanan=يوحانان, Zedekiah=صدقيا #zedekiah, Shallum=شلوم #jehoahaz @3:15
+            Jehoiakim=يهوياقيم #jehoiakim
+              Zedekiah=صدقيا @3:16
+              Jehoiachin=يكنيا #jehoiachin
+                Shealtiel=شألتيئيل #shealtiel @3:17, Malkiram=ملكيرام, Pedaiah=فدايا @3:18
+                  Shimei=شمعي @3:19
+                Shenazzar=شنأصر, Jekamiah=يقميا, Hoshama=هوشاماع, Nedabiah=ندبيا @3:18
+>> shealtiel
+Zerubbabel=زربابل #zerubbabel @MAT 1:12 > Abiud=أبيهود #abiud > Eliakim=ألياقيم #eliakim > Azor=عازور #azor @1:13 > Zadok=صادوق #zadok-m > Akim=أخيم #akim > Eliud=أليود #eliud @1:14 > Eleazar=أليعازر #eleazar-m > Matthan=متان #matthan > Jacob=يعقوب #jacob-m @1:15 > Joseph=يوسف #joseph-m @1:16 > ~Jesus=يسوع #jesus
+>> nathan
+Mattatha=متاثا #l1 > Menna=مينان #l2 > Melea=مليا #l3 @LUK 3:31 > Eliakim=ألياقيم #l4 > Jonam=يونان #l5 > Joseph=يوسف #l6 > Judah=يهوذا #l7 > Simeon=شمعون #l8 @3:30 > Levi=لاوي #l9 > Matthat=متثات #l10 > Jorim=يوريم #l11 > Eliezer=أليعازر #l12 > Joshua=يوسي #l13 @3:29 > Er=عير #l14 > Elmadam=ألمودام #l15 > Cosam=قصم #l16 > Addi=أدي #l17 > Melki=ملكي #l18 @3:28 > Neri=نيري #l19 > Shealtiel=شألتيئيل #l20 > Zerubbabel=زربابل #l21 > Rhesa=ريسا #l22 > Joanan=يوحنا #l23 @3:27 > Joda=يهوذا #l24 > Josech=يوسف #l25 > Semein=شمعي #l26 > Mattathias=متاثيا #l27 > Maath=مآث #l28 @3:26 > Naggai=نجاي #l29 > Esli=حسلي #l30 > Nahum=ناحوم #l31 > Amos=عاموص #l32 > Mattathias=متاثيا #l33 @3:25 > Joseph=يوسف #l34 > Jannai=ينا #l35 > Melki=ملكي #l36 > Levi=لاوي #l37 > Matthat=متثات #l38 @3:24 > Heli=هالي #heli @3:23
+>> zerubbabel
+Meshullam=مشلام, Hananiah=حننيا @1CH 3:19
+  Pelatiah=فلطيا, Jeshaiah=يشعيا @3:21
+    ~Rephaiah=رفايا > Arnan=أرنان > Obadiah=عوبديا @3:21 > Shecaniah=شكنيا > Shemaiah=شمعيا @3:22
+      Hattush=حطوش, Igal=يجآل, Bariah=باريح, Neariah=نعريا
+        Elioenai=إليوعيني @3:23
+          Hodaviah=هوداياهو, Eliashib=ألياشيب, Pelaiah=فلايا, Akkub=عقوب, Johanan=يوحانان, Delaiah=دلايا, Anani=عناني @3:24
+        Hizkiah=حزقيا, Azrikam=عزريقام @3:23
+      Shaphat=شافاط @3:22
+Shelomith=شلومية @3:19, Hashubah=حشوبة, Ohel=أوهل, Berekiah=برخيا, Hasadiah=حسديا, Jushab-hesed=يوشب حسد @3:20
+
+# After the exile, and the line in Luke 3
+
+# Tribe or priest's family given, but no line of fathers
+>> esau
+~Alvah=علوة, ~Jetheth=يتيت, ~Elah=أيلة, ~Pinon=فينون, ~Mibzar=مبصار, ~Magdiel=مجديئيل, ~Iram=عيرام @GEN 36:40-43
+>> makir
+Peresh=فرش @1CH 7:16
+  Ulam=أولام @7:16 > Bedan=بدان @7:17
+  Rakem=راقم @7:16
+Sheresh=شارش @7:16
+>> manasseh-t
+~Adnah=عدناح, ~Jozabad=يوزاباد, ~Jediael=يديعيئيل, ~Michael=ميخائيل, ~Jozabad=يوزاباد, ~Elihu=أليهو, ~Zillethai=صلتاي @1CH 12:20
+>> ephraim
+~Helez=حالص @1CH 27:10, ~Benaiah=بنايا @27:14
+>> gad
+~Ezer=عازر, ~Obadiah=عوبديا, ~Eliab=أليآب @1CH 12:9, ~Mishmannah=مشمنة, ~Jeremiah=يرميا @12:10, ~Attai=عتاي, ~Eliel=إيليئيل @12:11, ~Johanan=يوحانان, ~Elzabad=ألزاباد @12:12, ~Jeremiah=يرميا, ~Macbannai=مخبناي @12:13
+>> benjamin
+~Shemaah=شماعة @1CH 12:3
+  Ahiezer=أخيعزر, Joash=يوآش @12:3
+~Azmaveth=عزموت @12:3
+  Jeziel=يزوئيل, Pelet=فالط @12:3
+~Beracah=براخة, ~Jehu=ياهو @12:3, ~Ishmaiah=يشمعيا, ~Jeremiah=يرميا, ~Jahaziel=يحزيئيل, ~Johanan=يوحانان, ~Jozabad=يوزاباد @12:4
+~Eluzai=إلعوزاي, ~Jerimoth=يريموث, ~Bealiah=بعليا, ~Shemariah=شمريا, ~Shephatiah=شفطيا @12:5
+~Elkanah=ألقانة, ~Isshiah=يشيا, ~Azarel=عزرئيل, ~Joezer=يوعزر, ~Jashobeam=يشبعام @12:6
+~Jeroham=يروحام @12:7
+  Joelah=يوعيلة, Zebadiah=زبديا @12:7
+~Abiezer=أبيعزر @27:12, ~Eliada=ألياداع @2CH 17:17, ~Jehozabad=يهوزاباد @17:18
+~Rimmon=رمون @2SA 4:2
+  Baanah=بعنة, Recab=ركاب @4:2
+~Ribai=ريباي > Ittai=إتاي @2SA 23:29
+>> judah
+~Shuhah=شوحة @1CH 4:11, ~Naham=نحم @4:19, ~Adnah=عدنة @2CH 17:14, ~Jehohanan=يهوناثان @17:15
+~Zicri=زكري > Amasiah=عمسيا @2CH 17:16
+~Daniel=دانيال #daniel, ~Hananiah=حننيا, ~Mishael=ميشائيل, ~Azariah=عزريا @DAN 1:6
+>> zerah-j
+~Sibbecai=سبكاي @1CH 27:11, ~Maharai=مهراي @27:13
+>> othniel
+~Heldai=خلداي @1CH 27:15
+>> obed
+~Jonathan=يهوناثان @1CH 27:32
+>> caleb
+~Nabal=نابال #nabal @1SA 25:3
+>> aaron
+~Hilkiah=حلقيا > Jeremiah=أرميا #jeremiah @JER 1:1
+~Buzi=بوزي > Ezekiel=حزقيال #ezekiel @EZK 1:3
+~Jehoiada=يهوياداع #jehoiada > Zechariah=زكريا @2CH 24:20
+~Jehoiada=يهوياداع > Benaiah=بنايا #benaiah @1CH 27:5 > Ammizabad=عميزاباد @27:6
+~Elishama=أليشمع, ~Jehoram=يهورام @2CH 17:8
+~Hanani=حناني, ~Zebadiah=زبديا @EZR 10:20, ~Maaseiah=معسيا, ~Elijah=إيليا, ~Shemaiah=شمعيا, ~Jehiel=يحيئيل, ~Uzziah=عزيا @10:21
+~Elioenai=أليوعيناي, ~Maaseiah=معسيا, ~Ishmael=إسماعيل, ~Nethanel=نثنئيل, ~Jozabad=يوزاباد, ~Elasah=ألعاسة @EZR 10:22
+>> jeshua
+~Maaseiah=معشيا, ~Eliezer=أليعزر, ~Jarib=ياريب, ~Gedaliah=جدليا @EZR 10:18
+>> levi
+~Shemaiah=شمعيا, ~Nethaniah=نثنيا, ~Zebadiah=زبديا, ~Asahel=عسائيل, ~Shemiramoth=شميراموث, ~Jehonathan=يهوناثان, ~Adonijah=أدونيا, ~Tobijah=طوبيا, ~Tob-adonijah=طوب أدونيا @2CH 17:8
+~Bakbakkar=بقبقر, ~Heresh=حرش, ~Galal=جلال @1CH 9:15, ~Shallum=شلوم, ~Akkub=عقوب, ~Talmon=طلمون, ~Ahiman=أخيمان @9:17
+~Jozabad=يوزاباد, ~Shimei=شمعي, ~Kelaiah=قلايا, ~Pethahiah=فتحيا, ~Judah=يهوذا, ~Eliezer=أليعزر @EZR 10:23, ~Eliashib=ألياشيب, ~Shallum=شلوم, ~Telem=طالم, ~Uri=أوري @10:24

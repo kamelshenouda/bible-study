@@ -3,11 +3,13 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { chapter } from "../tools/avd.mjs";
+import { parse as outline } from "../tools/names.mjs";
 const load = f => JSON.parse(fs.readFileSync(new URL(`../books/adam-to-jesus/data/${f}.json`, import.meta.url)));
-const people = load("people"), chapters = load("chapters"), family = load("family"), VD = load("avd-verses");
+const people = load("people"), chapters = load("chapters"), family = load("family"), names = load("names"), notes = load("notes"), VD = load("avd-verses");
 const plain = s => s.replace(/[\u064B-\u0652\u200E\u200F]/g, "").replace(/[أإآ]/g, "ا");
 const parse = r => { const m = r.match(/^(\w+) (\d+):(\d+)(?:-(\d+))?$/); assert.ok(m, r); return [m[1], +m[2], +m[3], +(m[4] || m[3])]; };
 const text = r => { const [b, c, a, z] = parse(r); const v = chapter(b, c).slice(a - 1, z); assert.equal(v.length, z - a + 1, r); return plain(v.join(" ")); };
+const all = Object.fromEntries(names.map(([id, p, en, ar, v, k = 0]) => [id, { id, p, en, ar, v, k }]));
 const by = Object.fromEntries(people.map(p => [p.id, p])), main = people.filter(p => p.m);
 
 test("every name is in a verse on its card", () => {
@@ -33,15 +35,28 @@ test("main line plus the names in the gaps is Matthew 1 (with the kings Matthew 
   for (const n of all.slice(0, from)) assert.ok(gen.includes(n), n);
 });
 test("every reference has its Van Dyke verses, and chapters start on the main line", () => {
-  for (const r of [...people.flatMap(p => [p.v, p.r, p.also]), ...chapters.map(c => c.v), ...Object.values(family).flat().map(g => g[1])].filter(Boolean)) { const [b, c, a, z] = parse(r), k = VD[b]?.[c]; assert.ok(k && a >= k.o && z < k.o + k.v.length, r); }
+  for (const r of [...people.flatMap(p => [p.v, p.r, p.also]), ...chapters.map(c => c.v), ...Object.values(family).flat().map(g => g[1]), ...names.map(n => n[4]), ...Object.values(notes).map(n => n[2])].filter(Boolean)) { const [b, c, a, z] = parse(r), k = VD[b]?.[c]; assert.ok(k && a >= k.o && z < k.o + k.v.length, r); }
   for (const c of chapters) assert.ok(by[c.from].m);
 });
-test("every relative without a card is in the verse given, and belongs to someone with a card", () => {
-  const src = f => fs.readFileSync(new URL(`../books/adam-to-jesus/src/strings.${f}.js`, import.meta.url), "utf8");
-  const kin = ["en", "ar"].map(l => new Function(src(l) + `;return ${l.toUpperCase()}.kin`)());
-  for (const [id, groups] of Object.entries(family)) { assert.ok(by[id], id);
-    for (const [rel, r, names, other] of groups) { for (const k of kin) assert.ok(k[rel], rel);
-      for (const [en, ar] of [...names, ...(other ? [other] : [])]) assert.ok(text(r).includes(plain(ar)), `${en} (${id}) in ${r}`); } }
+const strings = l => new Function(fs.readFileSync(new URL(`../books/adam-to-jesus/src/strings.${l}.js`, import.meta.url), "utf8") + `;return ${l.toUpperCase()}`)();
+test("every one of the names is in its verse, and names.json is up to date with names.txt", () => {
+  const src = fs.readFileSync(new URL("../books/adam-to-jesus/data/names.txt", import.meta.url), "utf8");
+  assert.deepEqual(outline(src).map(r => [r.id, r.p || "", r.en, r.ar, r.v, r.k]), names.map(n => [...n.slice(0, 5), n[5] || 0]));
+  assert.ok(names.length > 1500); assert.equal(Object.keys(all).length, names.length);
+  for (const n of Object.values(all)) { assert.ok(n.id === "adam" || all[n.p], n.id); assert.ok(text(n.v).includes(plain(n.ar)), `${n.en} in ${n.v}`); }
+});
+test("the people with cards stand in the same family among all the names", () => {
+  const up = id => { const l = []; for (let k = all[id].p; k; k = all[k].p) l.push(k); return l; };
+  for (const p of people) { if (!p.of) assert.ok(all[p.id], p.id); if (p.p) assert.ok(up(p.id).includes(p.p), p.id); }
+  // the names in between on the line are the same in both files
+  for (const p of main.slice(1)) { const l = []; for (let k = all[p.id].p; k !== p.p; k = all[k].p) l.unshift(all[k].en); assert.deepEqual(l, (p.gap || []).map(g => g[0]), p.id); }
+});
+test("wives and mothers are in the verse given, notes belong to a name, and both languages have every word", () => {
+  const en = strings("en"), ar = strings("ar");
+  for (const [id, groups] of Object.entries(family)) { assert.ok(by[id] || all[id], id);
+    for (const [rel, r, list] of groups) { assert.ok(en.kin[rel] && ar.kin[rel], rel); for (const [n, a] of list) assert.ok(text(r).includes(plain(a)), `${n} (${id}) in ${r}`); } }
+  for (const [id, n] of Object.entries(notes)) { assert.ok(all[id] && !by[id], id); assert.equal(n.length, 3); }
+  for (const r of [...names.map(n => n[4]), ...Object.values(notes).map(n => n[2])]) assert.ok(en.books[r.slice(0, 3)] && ar.books[r.slice(0, 3)], r);
 });
 test("the family of Genesis 11:26-32 and all of Jacob's sons are on the tree", () => {
   const kids = id => people.filter(p => p.p === id).map(p => p.id);
