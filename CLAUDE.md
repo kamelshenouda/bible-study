@@ -46,7 +46,7 @@ shared/bible/          the whole Smith & Van Dyke Arabic Bible (public domain)
 shared/map/            the animated-map engine (app.js, style.css) behind Bible Maps (/maps/); each map's src/config.js sets it up
 shared/family/         the look shared by the family-tree studies (style.css), used by The Nations of Genesis 10 and Adam to Jesus
 shared/verses/         verse links and the Van Dyke popover (verses.js, style.css), used by Daniel, the family-tree studies and the Miracles
-tools/                 build.mjs, avd.mjs (verse lookup), verses.mjs (tooltip verses for a book), names.mjs (all the names of Adam to Jesus, checked against their verses), check-quotes.mjs, basemap.mjs + relief.py (map data for map studies)
+tools/                 build.mjs, avd.mjs (verse lookup), verses.mjs (tooltip verses for a book), names.mjs (all the names of Adam to Jesus, checked against their verses), check-quotes.mjs, wiersbe.mjs (his commentary cut by chapter and encrypted, for the Five-Day plan), basemap.mjs + relief.py (map data for map studies)
 tests/smoke.py         browser test: every page in EN/AR, dark/light, desktop/mobile, no errors
 commentary/            your copies of commentary books (gitignored, never commit)
 dist/                  build output (gitignored; Vercel builds it)
@@ -70,12 +70,14 @@ NODE_PATH=$(npm root -g) node tests/five-day-plan-cards.e2e.mjs - phone     # sa
 NODE_PATH=$(npm root -g) node tests/five-day-plan-looks.e2e.mjs             # same build: the three looks
 NODE_PATH=$(npm root -g) node tests/five-day-plan-app.e2e.mjs               # same build: the Home Screen app, offline and the reminder
 NODE_PATH=$(npm root -g) node tests/five-day-plan-drive.e2e.mjs             # same build: the Google Drive backup
+NODE_PATH=$(npm root -g) node tests/five-day-plan-wiersbe.e2e.mjs - phone      # same build: Wiersbe in the Study Notes; also: phone-ar, desktop, desktop-ar
 node tools/build.mjs maps && NODE_PATH=$(npm root -g) node tests/maps.e2e.mjs   # Bible Maps: the selector, every part of every map, the look
 ```
 
 - Pages can read public build-time settings: `"%ENV:PUBLIC_NAME%"` in a page becomes that env var as a JSON string. Only `PUBLIC_*` names, never secrets.
 - Making notes from a reflection (/five-day-plan/) is open to everyone who signs in, with limits (`api/five-day-plan-voice.js`). `REFLECTION_EMAILS` in Vercel lists Kamel's own Google emails: no limits, and Study Notes in "man of God" wording.
 - The Google Drive backup (/five-day-plan/, Kamel's accounts) needs `GOOGLE_CLIENT_SECRET` in Vercel; without it the row in the menu is hidden.
+- Wiersbe in the Study Notes needs `WIERSBE_KEY` in Vercel and the encrypted pages in Redis (`books/five-day-plan/NOTES.md`). Never commit the pages, not even encrypted, and never show more than a summary and short quotes.
 - /reading-plan/ was retired; it redirects to /five-day-plan/ (vercel.json).
 - The Five-Day plan's sync (/five-day-plan/) needs Vercel env vars `PUBLIC_GOOGLE_CLIENT_ID` and Upstash Redis (`KV_REST_API_URL`, `KV_REST_API_TOKEN`); without them the page works on each device only. See `books/five-day-plan/NOTES.md`. `ANTHROPIC_API_KEY` (optional, paid) lets Claude read photos of Arabic handwriting.
 
