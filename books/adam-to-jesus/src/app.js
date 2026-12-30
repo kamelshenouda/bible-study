@@ -24,7 +24,12 @@ function route(id){
 }
 const joint=id=>{while(!P[id].m)id=P[id].p;return id;};
 
-let sel=null;const openGaps=new Set();
+let sel=null;const openGaps=new Set(),openFams=new Set();
+
+/* close family that is named in Scripture but has no card: [relation, verse, names, the other parent] */
+function family(id,refs){
+  return FAMILY[id].map(([rel,v,names,by])=>`<div class="kin"><p><b>${U.kin[rel]}${by?" "+esc(pick(by)):""}:</b> ${names.map(n=>esc(pick(n))).join(isAr()?"، ":", ")}</p>${refs?sceneRef(v):""}</div>`).join("");
+}
 
 /* ---------- the tree ---------- */
 const btn=(id,cls)=>`<button type="button" class="node ${cls}" data-id="${id}">${esc(nm(id))}</button>`;
@@ -37,11 +42,12 @@ function drawTree(){
   let h='<svg id="links" aria-hidden="true"></svg>',alt=0;
   LINE.forEach((id,i)=>{
     const ch=CHAPTERS.findIndex(c=>c.from===id),p=P[id];
-    if(ch>=0)h+=`<div class="chap" data-chap="${ch}"><span class="label">${U.part(ch+1,CHAPTERS.length)}</span><h2>${esc(isAr()?CHAPTERS[ch].tAr:CHAPTERS[ch].t)}</h2>${CHAPTERS[ch].also?`<p>${esc(U.also)} ${CHAPTERS[ch].also.map(a=>esc(pick(a))).join(isAr()?"، ":", ")}</p>`:""}</div>`;
+    if(ch>=0)h+=`<div class="chap" data-chap="${ch}"><span class="label">${U.part(ch+1,CHAPTERS.length)}</span><h2>${esc(isAr()?CHAPTERS[ch].tAr:CHAPTERS[ch].t)}</h2></div>`;
     if(p.gap)h+=`<div class="gap"><button type="button" data-gap="${id}" aria-expanded="${openGaps.has(id)}">${U.more(p.gap.length)}</button>${openGaps.has(id)?`<ol aria-label="${U.moreLabel}">${p.gap.map(g=>`<li>${esc(pick(g))}</li>`).join("")}</ol>`:""}</div>`;
     const s=i?kids(LINE[i-1]):[];let L=[],R=[];
     if(s.length===1)(alt++%2?R:L).push(s[0]);else{L=s.slice(0,Math.floor(s.length/2));R=s.slice(L.length);}
     h+=`<div class="row" data-row="${id}">${side(L,"a")}<div class="pair${id==="jesus"?" goal":""}">${btn(id,"main")}${wives(id).map(w=>btn(w,"wife")).join("")}</div>${side(R,"b")}</div>`;
+    if(FAMILY[id])h+=`<div class="gap fam"><button type="button" data-fam="${id}" aria-expanded="${openFams.has(id)}">${U.fam(esc(nm(id)))}</button>${openFams.has(id)?`<div class="fams">${family(id,false)}</div>`:""}</div>`;
   });
   $("#tree").innerHTML=h;links();light();
 }
@@ -55,8 +61,8 @@ function links(){
   const add=(id,d,cls)=>{h+=`<path data-to="${id}" class="${cls}" d="${d}"/>`;};
   LINE.forEach((id,i)=>{
     if(!i)return;const a=pair(LINE[i-1]),b=pair(id),mid=a.x,s=kids(LINE[i-1]);
-    /* branches leave the line just above their row, then run down a rail beside the boxes */
-    for(const k of s){const c=node(k),left=c.x<mid,rail=left?c.r+9:c.l-9,edge=left?c.r:c.l,y0=b.t-13,dir=left?-1:1;
+    /* branches leave the line just above their row, then run down one rail beside the column */
+    for(const k of s){const c=node(k),left=c.x<mid,col=box(t.querySelector(`[data-id="${k}"]`).closest(".side")),rail=left?col.r+9:col.l-9,edge=left?c.r:c.l,y0=b.t-13,dir=left?-1:1;
       add(k,`M${f(mid)} ${f(y0-14)}Q${f(mid)} ${f(y0)} ${f(mid+dir*14)} ${f(y0)}H${f(rail-dir*8)}Q${f(rail)} ${f(y0)} ${f(rail)} ${f(y0+8)}V${f(c.y-7)}Q${f(rail)} ${f(c.y)} ${f(rail+dir*7)} ${f(c.y)}H${f(edge)}`,"link"+(P[k].far?" far":""));
       (function down(p){const q=node(p),rtl=isAr();for(const k2 of kids(p)){const d=node(k2),st=rtl?d.r:d.l,rx=st+(rtl?5:-5),dx=rtl?-6:6;
         add(k2,`M${f(rx)} ${f(q.b)}V${f(d.y-6)}Q${f(rx)} ${f(d.y)} ${f(rx+dx)} ${f(d.y)}H${f(st+(rtl?-3:3))}`,"link"+(P[k2].far?" far":""));down(k2);}})(k);
@@ -95,7 +101,7 @@ function card(){
    <h3>${U.how(esc(nm(sel)))}</h3><p class="says">${says(sel)}</p>
    ${r.length>1?`<div class="chips line">${r.map(id=>`<button class="chip${P[id].m?" on":""}" data-go="${id}">${esc(nm(id))}</button>`).join('<span aria-hidden="true">›</span>')}</div>`:""}
    ${p.r&&p.r!==p.v?`<div class="refs">${refChip(p.r)}</div>`:""}
-   <h3>${U.read}</h3><div class="refs">${[p.v,p.also].filter(Boolean).map(refChip).join("")}</div>${p.more?`<p class="more"><a href="${p.more}?lang=${lang}">${U.nations}</a></p>`:""}</div>
+   <h3>${U.read}</h3><div class="refs">${[p.v,p.also].filter(Boolean).map(refChip).join("")}</div>${FAMILY[sel]?`<h3>${U.fam(esc(nm(sel)))}</h3>${family(sel,true)}`:""}${p.more?`<p class="more"><a href="${p.more}?lang=${lang}">${U.nations}</a></p>`:""}</div>
    <div class="ctl"><button class="pill" data-step="-1" aria-label="${U.prev}" ${i?"":"disabled"}>${isAr()?"→":"←"}</button><button class="pill" data-step="1" aria-label="${U.next}" ${i<PEOPLE.length-1?"":"disabled"}>${isAr()?"←":"→"}</button><div class="prog"><i style="width:${(i+1)/PEOPLE.length*100}%"></i></div></div>`;
 }
 function choose(id){
@@ -110,11 +116,11 @@ function shut(){sel=null;card();light();}
 
 /* ---------- finding a person ---------- */
 const plain=s=>s.toLowerCase().replace(/[أإآ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").replace(/[^\p{L}\p{N} ]/gu,"").trim();
-const NAMES=[...PEOPLE.map(p=>({id:p.id,n:[p.en,p.ar]})),...PEOPLE.flatMap(p=>(p.gap||[]).map(g=>({gap:p.id,n:g}))),...CHAPTERS.flatMap((c,i)=>(c.also||[]).map(n=>({chap:i,n})))];
+const NAMES=[...PEOPLE.map(p=>({id:p.id,n:[p.en,p.ar]})),...PEOPLE.flatMap(p=>(p.gap||[]).map(g=>({gap:p.id,n:g}))),...Object.entries(FAMILY).flatMap(([id,g])=>g.flatMap(k=>k[2].map(n=>({fam:id,n}))))];
 function results(){
   const q=plain($("#q").value),out=$("#hits");out.hidden=!q;if(!q)return;
   const hit=NAMES.filter(x=>x.n.some(n=>plain(n).split(" ").some(w=>w.startsWith(q))||plain(n).startsWith(q))).slice(0,7);
-  out.innerHTML=hit.length?hit.map(x=>`<button type="button" ${x.id?`data-go="${x.id}"`:x.gap?`data-ingap="${x.gap}"`:`data-inchap="${x.chap}"`}>${esc(pick(x.n))}${x.id==="joseph"||x.id==="joseph-m"?` <small>${esc(nm(x.id==="joseph"?"jacob":"mary"))}</small>`:""}</button>`).join(""):`<p>${U.none}</p>`;
+  out.innerHTML=hit.length?hit.map(x=>`<button type="button" ${x.id?`data-go="${x.id}"`:x.gap?`data-ingap="${x.gap}"`:`data-go="${x.fam}"`}>${esc(pick(x.n))}${x.id==="joseph"||x.id==="joseph-m"?` <small>${esc(nm(x.id==="joseph"?"jacob":"mary"))}</small>`:x.fam?` <small>${U.fam(esc(nm(x.fam)))}</small>`:""}</button>`).join(""):`<p>${U.none}</p>`;
 }
 function clearFind(){$("#q").value="";$("#hits").hidden=true;}
 
@@ -135,7 +141,7 @@ document.addEventListener("click",e=>{
   else if(d.go){clearFind();choose(d.go);}
   else if(d.gap){openGaps.has(d.gap)?openGaps.delete(d.gap):openGaps.add(d.gap);drawTree();$(`[data-gap="${d.gap}"]`).focus({preventScroll:true});}
   else if(d.ingap){clearFind();sel=null;card();openGaps.add(d.ingap);drawTree();$(`[data-gap="${d.ingap}"]`).scrollIntoView({block:"center",behavior:RM?"auto":"smooth"});}
-  else if(d.inchap){clearFind();shut();$(`[data-chap="${d.inchap}"]`).scrollIntoView({block:"center",behavior:RM?"auto":"smooth"});}
+  else if(d.fam){openFams.has(d.fam)?openFams.delete(d.fam):openFams.add(d.fam);drawTree();$(`[data-fam="${d.fam}"]`).focus({preventScroll:true});}
   else if(d.step)choose(PEOPLE[PEOPLE.indexOf(P[sel])+ +d.step].id);
   else if("close" in d)shut();
   else if(b.id==="lang"){lang=isAr()?"en":"ar";U=isAr()?AR:EN;store.set("lang",lang);render();}

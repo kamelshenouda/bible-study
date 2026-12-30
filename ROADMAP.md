@@ -10,7 +10,7 @@
 
 ## Live: Adam to Jesus (`books/adam-to-jesus`), https://bible.kamelnabil.com/adam-to-jesus/
 
-- One family line with 59 key people, for youth in a study or on their own. Next: try it with 3 to 5 of them before adding names. See `books/adam-to-jesus/NOTES.md`.
+- One family line with 72 key people and their close families, for youth in a study or on their own. Next: try it with 3 to 5 of them. See `books/adam-to-jesus/NOTES.md`.
 
 ## Live: The Nations of Genesis 10 (`books/nations`), https://bible.kamelnabil.com/nations/
 
