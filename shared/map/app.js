@@ -371,7 +371,10 @@ $("#card").addEventListener("mouseenter",()=>hold=true);$("#card").addEventListe
 /* ---------- parts ---------- */
 function parts(){
   $("#parts").innerHTML=PARTS.map(p=>{const l=partL(p),dim=GOS&&view!=="all"&&p.stops&&!p.stops.some(s=>tellsIn(s,view));return `<button role="tab" data-id="${p.id}" aria-selected="${p.id===base.id}" ${p.soon?"disabled":""} class="${dim?"dim":""}">${esc(l.title)}${p.soon?`<small>${U.soon}</small>`:""}</button>`;}).join("");
-  $("#parts").onclick=e=>{const b=e.target.closest("button[data-id]");if(b&&!b.disabled)selectPart(b.dataset.id);};
+  $("#parts").onclick=e=>{const b=e.target.closest("button[data-id]");if(b&&!b.disabled){selectPart(b.dataset.id);if(box.getBoundingClientRect().top<0)scrollTo({top:0,behavior:RM?"auto":"smooth"});}};
+  /* the row slides sideways on a small screen: keep the chosen trip in sight */
+  const el=$("#parts"),on=el.querySelector('[aria-selected="true"]');
+  if(on){const a=on.getBoundingClientRect(),r=el.getBoundingClientRect();el.scrollBy({left:a.left+a.width/2-r.left-r.width/2,behavior:RM?"auto":"smooth"});}
 }
 function selectPart(id,atEnd){stop();base=PARTS.find(p=>p.id===id);store.set("part",id);cur=0;relocal();if(atEnd)cur=part.stops.length-1;render(!atEnd);}
 function relocal(){part=viewPart(base);P=sceneView(partL(part));}

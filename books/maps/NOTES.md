@@ -8,3 +8,4 @@
 - **Loading:** each map's data is its own file (`dist/maps/<slug>/data.js`), read only when that map is opened, so more maps do not make the page slower.
 - **Phone:** the bar holds the map's name, the language and the theme, so the terrain switch is a button on the map there.
 - **The arrows go on (Kamel, 30 Dec):** at the last stop, next opens the next trip instead of going dim; at the first stop, back opens the end of the trip before. They are dim only at the very start and end of the map. A trip the followed Gospel does not tell is skipped.
+- **Trips at the top (Kamel, 30 Dec):** the trip tabs are one row in the bar above the map, on every screen, and stay in sight while reading. The row slides sideways when it does not fit, and keeps the chosen trip in view.

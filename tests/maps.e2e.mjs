@@ -150,6 +150,13 @@ for (const [n, size, l, t] of [["phone", { width: 390, height: 844 }, "en", "dar
     await p.waitForLoadState("networkidle"); await p.waitForTimeout(300);
     assert.equal(await p.evaluate(() => document.documentElement.scrollWidth - innerWidth), 0, "nothing wider than the screen");
     await p.screenshot({ path: path.join(OUT, `maps-${n}.png`) });
+    for (const id of await p.locator("#parts button").evaluateAll(x => x.map(e => e.dataset.id))) { // the trips: above the map, one row, the chosen one in sight
+      await p.evaluate(id => selectPart(id), id);
+      const t = await p.locator(`#parts [data-id=${id}]`).boundingBox(), m = await p.locator("#mapbox").boundingBox();
+      assert.ok(t.x >= 0 && t.x + t.width <= size.width && t.y + t.height <= m.y, `${id} in sight above the map`);
+    }
+    await p.evaluate(() => scrollTo(0, 1500)); await p.locator("#parts button").last().click(); await p.locator("#parts button").first().click();
+    assert.equal(await p.evaluate(() => scrollY), 0, "a trip chosen while reading below opens at its map");
     await p.click("#mapbtn"); await p.waitForTimeout(100);
     const m = await p.locator("#mapmenu").boundingBox(); assert.ok(m.x >= 0 && m.x + m.width <= size.width, "menu inside the screen");
     await p.screenshot({ path: path.join(OUT, `maps-${n}-menu.png`) });
