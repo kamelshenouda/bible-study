@@ -39,5 +39,12 @@
    "thumb-dark.webp": "assets/thumb-dark.webp",
    "thumb-light.webp": "assets/thumb-light.webp"
   }
- }
+ },
+ "commentary": [
+  {
+   "name": "Warren W. Wiersbe, Be Obedient (Genesis 12–25)",
+   "data": "data/wiersbe.json",
+   "source": "commentary/ww/Warren Wiersbe OT 01 - Genesis.md"
+  }
+ ]
 }

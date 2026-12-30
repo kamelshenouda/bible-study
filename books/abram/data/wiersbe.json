@@ -1,5 +1,443 @@
 {
- "src": "",
- "ch": {},
- "m": {}
+ "src": "Warren W. Wiersbe’s Be Obedient (Genesis 12–25)",
+ "srcAr": "تفسير وارن ويرزبي «كن طائعًا» (تكوين ⁦12–25⁩)",
+ "ch": {
+  "G12": {
+   "en": "A New Beginning",
+   "ar": "بداية جديدة",
+   "ref": "Be Obedient, Genesis 11:27–12:9",
+   "refAr": "«كن طائعًا»، تكوين ⁦11:27–12:9⁩"
+  },
+  "G13": {
+   "en": "Famines, Flocks, and Fights",
+   "ar": "مجاعات وغنم وخناقات",
+   "ref": "Be Obedient, Genesis 12:10–13:18",
+   "refAr": "«كن طائعًا»، تكوين ⁦12:10–13:18⁩"
+  },
+  "G14": {
+   "en": "Faith Is the Victory",
+   "ar": "الإيمان هو الغلبة",
+   "ref": "Be Obedient, Genesis 14",
+   "refAr": "«كن طائعًا»، تكوين 14"
+  },
+  "G15": {
+   "en": "The Dark Night of the Soul",
+   "ar": "ليلة النفس الضلمة",
+   "ref": "Be Obedient, Genesis 15",
+   "refAr": "«كن طائعًا»، تكوين 15"
+  },
+  "G16": {
+   "en": "Beware of Detours!",
+   "ar": "خلّي بالك من الطرق الجانبية!",
+   "ref": "Be Obedient, Genesis 16",
+   "refAr": "«كن طائعًا»، تكوين 16"
+  },
+  "G17": {
+   "en": "What’s in a Name?",
+   "ar": "الاسم فيه إيه؟",
+   "ref": "Be Obedient, Genesis 17",
+   "refAr": "«كن طائعًا»، تكوين 17"
+  },
+  "G18": {
+   "en": "So as by Fire",
+   "ar": "كما بنار",
+   "ref": "Be Obedient, Genesis 18–19",
+   "refAr": "«كن طائعًا»، تكوين ⁦18–19⁩"
+  },
+  "G20": {
+   "en": "Abraham the Neighbor",
+   "ar": "إبراهيم الجار",
+   "ref": "Be Obedient, Genesis 20; 21:22–34",
+   "refAr": "«كن طائعًا»، تكوين 20; ⁦21:22–34⁩"
+  },
+  "G21": {
+   "en": "A Time to Weep, a Time to Laugh",
+   "ar": "للبكاء وقت وللضحك وقت",
+   "ref": "Be Obedient, Genesis 21:1–21",
+   "refAr": "«كن طائعًا»، تكوين ⁦21:1–21⁩"
+  },
+  "G22": {
+   "en": "The Greatest Test of All",
+   "ar": "أكبر امتحان",
+   "ref": "Be Obedient, Genesis 22",
+   "refAr": "«كن طائعًا»، تكوين 22"
+  },
+  "G24": {
+   "en": "Here Comes the Bride!",
+   "ar": "العروسة جاية!",
+   "ref": "Be Obedient, Genesis 24",
+   "refAr": "«كن طائعًا»، تكوين 24"
+  },
+  "G23": {
+   "en": "A Time to Die",
+   "ar": "للموت وقت",
+   "ref": "Be Obedient, Genesis 23; 25:1–11",
+   "refAr": "«كن طائعًا»، تكوين 23; ⁦25:1–11⁩"
+  }
+ },
+ "m": {
+  "ur1": {
+   "ch": "G12",
+   "sec": "A call (12:1a)",
+   "secAr": "دعوة",
+   "q": "God called Abraham and Sarah",
+   "qAr": "ربنا دعا إبراهيم وسارة",
+   "sum": "Wiersbe puts the first call here in Ur, following Stephen in Acts 7:2: Abram came from a home that served idols (Joshua 24:2) and had done nothing to earn it. God called him in love, to bless the whole world through him, and to show later believers how to walk by faith.",
+   "sumAr": "ويرزبي بيحط أول دعوة هنا في أور، زي ما استفانوس قال في أعمال ⁦7:2⁩: أبرام كان من بيت بيعبد أصنام (يشوع ⁦24:2⁩) وما عملش حاجة يستاهل بيها الدعوة. ربنا دعاه بمحبة، وعلشان يبارك بيه العالم كله، وعلشان يورّي المؤمنين بعده إزاي يمشوا بالإيمان.",
+   "life": "What did God call me out of, before I had done anything for Him?",
+   "lifeAr": "ربنا دعاني أخرج من إيه، قبل ما أعمل أي حاجة علشانه؟"
+  },
+  "har1": {
+   "ch": "G12",
+   "sec": "A covenant (12:1–3) · A compromise (11:27–32; 12:4)",
+   "secAr": "عهد · حل وسط",
+   "q": "First steps of faith are not always giant steps",
+   "qAr": "أول خطوات الإيمان مش دايمًا خطوات كبيرة",
+   "sum": "At Babel people said “let us”; to Abram God said “I will”. In Wiersbe’s view, bringing Terah and Lot along and stopping in Haran was only partial obedience. Genesis itself does not blame Abram for the stop. Then the day came when he left, holding only God’s promise.",
+   "sumAr": "في بابل الناس قالوا «هلمّ نبني»، ولأبرام ربنا قال «أنا هعمل». في رأي ويرزبي، إن تارح ولوط ييجوا معاه وإنه يقف في حاران كانت طاعة ناقصة. سفر التكوين نفسه ما بيلومش أبرام على الوقفة. وبعدين جه اليوم اللي مشي فيه، ومعاه وعد ربنا بس.",
+   "life": "Is there a Haran where I stopped halfway in obeying God?",
+   "lifeAr": "هل فيه «حاران» وقفت فيها في نص طريق الطاعة؟"
+  },
+  "she1": {
+   "ch": "G12",
+   "sec": "A commitment (12:4–9): Faith brings us in (12:6–8)",
+   "secAr": "التزام: الإيمان بيدخّلنا",
+   "q": "Obedience leads to new assurance and new promises from God",
+   "qAr": "الطاعة بتوصّل لاطمئنان جديد ووعود جديدة من ربنا",
+   "sum": "Abram arrived as a stranger among the Canaanites, and there the LORD appeared to him again and promised the land to his offspring. For Wiersbe, Canaan is not a picture of heaven but of a believer claiming by faith what God has prepared, with its tests and battles.",
+   "sumAr": "أبرام وصل غريب وسط الكنعانيين، وهناك الرب ظهر له تاني ووعد إن الأرض لنسله. عند ويرزبي، كنعان مش صورة للسما، دي صورة للمؤمن وهو بياخد بالإيمان اللي ربنا جهّزه له، بكل اللي فيه من امتحانات ومعارك.",
+   "life": "Which promise became clearer to me only after I obeyed?",
+   "lifeAr": "أنهي وعد وضح لي بس بعد ما أطعت؟"
+  },
+  "bet1": {
+   "ch": "G12",
+   "sec": "A commitment (12:4–9): Faith brings us in (12:6–8)",
+   "secAr": "التزام: الإيمان بيدخّلنا",
+   "q": "Whenever Abraham abandoned his tent and his altar, he got into trouble.",
+   "qAr": "كل ما إبراهيم ساب خيمته ومذبحه، وقع في مشاكل.",
+   "sum": "The tent said that Abram did not belong to this world; the altar said that he belonged to God. He worshipped openly in front of his neighbours, and Wiersbe says his steps could be traced by the altars he left behind.",
+   "sumAr": "الخيمة كانت بتقول إن أبرام مش من العالم ده، والمذبح كان بيقول إنه بتاع ربنا. كان بيعبد قدّام جيرانه من غير كسوف، وويرزبي بيقول إن خطواته ممكن تتتبّع بالمذابح اللي سابها وراه.",
+   "life": "If someone traced my steps, would they find altars?",
+   "lifeAr": "لو حد تتبّع خطواتي، هل هيلاقي مذابح؟"
+  },
+  "neg1": {
+   "ch": "G12",
+   "sec": "A commitment (12:4–9): Faith brings us on (12:9)",
+   "secAr": "التزام: الإيمان بيمشّينا لقدّام",
+   "q": "The life of faith must never stand still",
+   "qAr": "حياة الإيمان ما ينفعش تقف مكانها",
+   "sum": "Wiersbe points to the verbs: Abram departed, passed through, moved on and journeyed. God kept him moving, so that each new place would teach him to trust again.",
+   "sumAr": "ويرزبي بيلفت النظر للأفعال: أبرام خرج، واجتاز، وانتقل، وارتحل. ربنا كان مخليه ماشي، علشان كل مكان جديد يعلّمه يثق من تاني.",
+   "life": "Where am I standing still because it is comfortable?",
+   "lifeAr": "أنا واقف مكاني فين علشان المكان مريح؟"
+  },
+  "neg2": {
+   "ch": "G13",
+   "sec": "Circumstances (12:10)",
+   "secAr": "الظروف",
+   "q": "Tests often follow triumphs.",
+   "qAr": "الامتحانات كتير بتيجي بعد الانتصارات.",
+   "sum": "Right after the altars and the promise came a famine, in the very land God had shown him. Wiersbe sees going down to Egypt as failing this first test: Abram looked for help instead of staying where God had put him. Genesis tells the move without giving a verdict on it.",
+   "sumAr": "بعد المذابح والوعد على طول جت مجاعة، في نفس الأرض اللي ربنا ورّاها له. ويرزبي شايف النزول لمصر سقوط في أول امتحان: أبرام دوّر على مساعدة بدل ما يفضل مكان ما ربنا حطه. سفر التكوين بيحكي النزول من غير ما يحكم عليه.",
+   "life": "When things get hard, do I ask how to get out, or what I can learn?",
+   "lifeAr": "لما الدنيا تصعب، هل بسأل أخرج إزاي، ولا أتعلّم إيه؟"
+  },
+  "egy1": {
+   "ch": "G13",
+   "sec": "People (12:11—13:4)",
+   "secAr": "الناس",
+   "q": "Abraham moved from trusting to scheming.",
+   "qAr": "إبراهيم انتقل من الثقة للتخطيط بالحيلة.",
+   "sum": "Wiersbe counts four changes in Egypt: from trust to scheming, from confidence to fear, from others to self, and from bringing blessing to bringing judgment. No altar is mentioned there. Still, God protected Sarai and brought them out.",
+   "sumAr": "ويرزبي بيعدّ أربع تغييرات في مصر: من الثقة للحيلة، من الاطمئنان للخوف، من التفكير في غيره للتفكير في نفسه، ومن إنه يجيب بركة لإنه يجيب ضربات. ومفيش مذبح مذكور هناك. ومع كده ربنا حمى ساراي وخرّجهم.",
+   "life": "What am I scheming about instead of praying about?",
+   "lifeAr": "إيه اللي بخطط له بالحيلة بدل ما أصلي علشانه؟"
+  },
+  "neg3": {
+   "ch": "G13",
+   "sec": "People (12:11—13:4)",
+   "secAr": "الناس",
+   "q": "everything Abraham received in Egypt later caused trouble",
+   "qAr": "كل اللي إبراهيم أخده في مصر عمل مشاكل بعدين",
+   "sum": "Abram came up from Egypt very rich. Wiersbe follows what came after: the wealth led to the parting with Lot, and he understands Hagar, the Egyptian maid, as one of those who came back with them.",
+   "sumAr": "أبرام طلع من مصر غني جدًا. ويرزبي بيتتبّع اللي حصل بعد كده: الغنى وصّل للانفصال عن لوط، وهو فاهم إن هاجر، الجارية المصرية، من اللي رجعوا معاهم.",
+   "life": "What did I gain by a wrong road, and what did it cost me later?",
+   "lifeAr": "كسبت إيه من طريق غلط، وكلّفني إيه بعدين؟"
+  },
+  "bet2": {
+   "ch": "G13",
+   "sec": "Things (13:5–18)",
+   "secAr": "الحاجات",
+   "q": "The eyes see what the heart loves.",
+   "qAr": "العين بتشوف اللي القلب بيحبه.",
+   "sum": "Abram went back to his altar, and this time he passed the test: he was the elder, yet he gave Lot the first choice. Lot lifted his eyes and chose for himself; then God told Abram to lift his eyes and gave him all the land. Lot said “I will take”; God said “I will give”.",
+   "sumAr": "أبرام رجع لمذبحه، والمرة دي نجح في الامتحان: كان الكبير، ومع كده ساب لوط يختار الأول. لوط رفع عينيه واختار لنفسه، وبعدين ربنا قال لأبرام يرفع عينيه وأدّاه الأرض كلها. لوط قال «هاخد»، وربنا قال «هأدّي».",
+   "life": "Can I let someone else choose first, and let God choose for me?",
+   "lifeAr": "أقدر أسيب غيري يختار الأول، وأسيب ربنا يختار لي؟"
+  },
+  "mam1": {
+   "ch": "G13",
+   "sec": "Things (13:5–18)",
+   "secAr": "الحاجات",
+   "q": "he built his altar of witness and worship",
+   "qAr": "بنى مذبحه، مذبح الشهادة والعبادة",
+   "sum": "Abram had lifted up his eyes to look and his feet to walk; now, Wiersbe says, he lifted up his heart in worship. Sodom was proud of its wealth, while he had a wealth its people knew nothing about.",
+   "sumAr": "أبرام كان رفع عينيه يبص ورجليه يمشي، ودلوقتي، زي ما ويرزبي بيقول، رفع قلبه بالعبادة. سدوم كانت فخورة بغناها، وهو كان عنده غنى أهلها ما يعرفوش عنه حاجة.",
+   "life": "After God gives, do I stop to thank Him?",
+   "lifeAr": "بعد ما ربنا يدّيني، هل بقف أشكره؟"
+  },
+  "mam2": {
+   "ch": "G14",
+   "sec": "Abraham the watcher (14:1–12)",
+   "secAr": "إبراهيم المراقب",
+   "q": "If you identify with the world, then expect to suffer what the world suffers.",
+   "qAr": "لو حسبت نفسك مع العالم، توقّع إنك تتألم باللي العالم بيتألم بيه.",
+   "sum": "Wiersbe says this war is told because of Abram and Lot. Lot first looked toward Sodom, then moved near it, and now he was living in it, so when Sodom lost, he was carried away with it. Wiersbe takes his capture as God’s discipline.",
+   "sumAr": "ويرزبي بيقول إن الحرب دي اتحكت علشان أبرام ولوط. لوط في الأول بص ناحية سدوم، وبعدين نقل جنبها، ودلوقتي كان ساكن فيها، فلما سدوم خسرت اتاخد معاها. ويرزبي شايف إن أسره كان تأديب من ربنا.",
+   "life": "What am I moving a little closer to, step by step?",
+   "lifeAr": "أنا بقرّب من إيه خطوة خطوة؟"
+  },
+  "dan1": {
+   "ch": "G14",
+   "sec": "Abraham the warrior (14:13–16)",
+   "secAr": "إبراهيم المحارب",
+   "q": "Abraham was separated, but not isolated",
+   "qAr": "إبراهيم كان منفصل، بس مش منعزل",
+   "sum": "Abram kept out of the kings’ war until he heard about Lot; then he acted. Wiersbe notes that his men were born in his house, trained, and united behind one leader, and he draws from them a picture of the believer’s battle.",
+   "sumAr": "أبرام فضل بره حرب الملوك لحد ما سمع عن لوط، وساعتها اتحرّك. ويرزبي بيلاحظ إن رجالته كانوا مولودين في بيته ومتدرّبين وماشيين ورا قائد واحد، وبياخد منهم صورة لحرب المؤمن.",
+   "life": "Who needs me to stop watching and go to help?",
+   "lifeAr": "مين محتاجني أبطّل أتفرّج وأروح أساعده؟"
+  },
+  "hob1": {
+   "ch": "G14",
+   "sec": "Abraham the warrior (14:13–16)",
+   "secAr": "إبراهيم المحارب",
+   "q": "he fought because he loved Lot and wanted to help him",
+   "qAr": "حارب لأنه كان بيحب لوط وعايز يساعده",
+   "sum": "Lot had taken the best land, and Abram still risked his life to bring him back. Wiersbe adds the sad end: the rescue did not change Lot, for chapter 19 finds him in Sodom again.",
+   "sumAr": "لوط كان أخد أحسن أرض، ومع كده أبرام خاطر بحياته علشان يرجّعه. وويرزبي بيضيف النهاية الحزينة: الإنقاذ ما غيّرش لوط، لأن أصحاح 19 بيلاقيه في سدوم تاني.",
+   "life": "Can I help someone who did not treat me well?",
+   "lifeAr": "أقدر أساعد حد ما عاملنيش كويس؟"
+  },
+  "sal1": {
+   "ch": "G14",
+   "sec": "Abraham the worshipper (14:17–24)",
+   "secAr": "إبراهيم العابد",
+   "q": "Abraham lived by the blessing of the Lord, not the bribery of the world.",
+   "qAr": "إبراهيم عاش ببركة الرب، مش برشوة العالم.",
+   "sum": "Two kings met Abram after the victory. He took bread, wine and a blessing from Melchizedek and gave him a tenth, and refused even a sandal strap from Sodom. Wiersbe sees Melchizedek as pointing to Christ (Hebrews 7) and the bread and wine as a reminder of the cross. Orthodox and Catholic Christians also see in them a figure of the Eucharist.",
+   "sumAr": "ملكين قابلوا أبرام بعد النصرة. أخد من ملكي صادق خبز وخمر وبركة وأدّاله العُشر، ورفض ياخد من سدوم حتى شراك نعل. ويرزبي شايف إن ملكي صادق بيشاور على المسيح (عبرانيين 7)، والخبز والخمر بيفكّرونا بالصليب. والأرثوذكس والكاثوليك كمان شايفين فيهم رمز للإفخارستيا.",
+   "life": "Is there a gain I should refuse, so that God alone gets the credit?",
+   "lifeAr": "هل فيه مكسب لازم أرفضه، علشان الفضل يكون لربنا لوحده؟"
+  },
+  "mam3": {
+   "ch": "G15",
+   "sec": "His safety (15:1) · His heir (15:2–6) · His land (15:7–21)",
+   "secAr": "أمانه · وريثه · أرضه",
+   "q": "Even when life is dark, you can still see the stars.",
+   "qAr": "حتى لما الحياة تبقى ضلمة، لسه ممكن تشوف النجوم.",
+   "sum": "God answered three worries: for his safety, “I am”; for an heir, “I will”; for the land, “I have given”. God alone passed between the pieces, so the covenant rests on Him. Wiersbe uses verse 6 to teach salvation by faith alone; Orthodox and Catholic Christians read it together with James 2, where faith works with deeds. He also expects a future fulfilment of the land promise for Israel; many Christians see it fulfilled in Christ and His people.",
+   "sumAr": "ربنا رد على تلات مخاوف: على أمانه «أنا»، وعلى الوريث «هعمل»، وعلى الأرض «أعطيت». ربنا لوحده عدّى بين القطع، يبقى العهد قايم عليه هو. ويرزبي بيستخدم آية 6 علشان يعلّم إن الخلاص بالإيمان وحده، والأرثوذكس والكاثوليك بيقروها مع يعقوب 2، حيث الإيمان بيشتغل مع الأعمال. وهو كمان مستني إن وعد الأرض يتحقق لإسرائيل في المستقبل، ومسيحيين كتير شايفينه اتحقق في المسيح وشعبه.",
+   "life": "Which worry can I bring honestly to God tonight?",
+   "lifeAr": "أنهي خوف أقدر أجيبه لربنا بصراحة الليلة؟"
+  },
+  "mam4": {
+   "ch": "G16",
+   "sec": "Waiting (16:1a) · Scheming (16:1b–4a) · Fighting (16:4b–6) · Submitting (16:7–16)",
+   "secAr": "انتظار · حيلة · خناق · خضوع",
+   "q": "We never solve life’s problems by running away.",
+   "qAr": "عمرنا ما بنحل مشاكل الحياة بالهروب.",
+   "sum": "After ten years of waiting, Sarai’s plan was lawful in that day and seemed to work, yet it brought a fight into the home. God met Hagar in the wilderness, saw her and heard her. Wiersbe takes the Angel of the LORD to be Christ before His birth, as many early Fathers did; others see an angel speaking for God.",
+   "sumAr": "بعد عشر سنين انتظار، خطة ساراي كانت قانونية في أيامهم وباين إنها نجحت، بس دخّلت الخناق البيت. ربنا قابل هاجر في البرية وشافها وسمعها. ويرزبي شايف إن ملاك الرب هو المسيح قبل ميلاده، زي ما آباء كتير من الكنيسة الأولى شافوا، وناس تانية شايفينه ملاك بيتكلم باسم ربنا.",
+   "life": "Am I running ahead of God because waiting is hard?",
+   "lifeAr": "هل بسبق ربنا علشان الانتظار صعب؟"
+  },
+  "mam5": {
+   "ch": "G17",
+   "sec": "God Almighty (17:1–2) · Abraham (17:3–14, 23–27) · Sarah (17:15–17) · Isaac (17:18–22)",
+   "secAr": "الله القدير · إبراهيم · سارة · إسحاق",
+   "q": "God comes to us in the ways we need Him most.",
+   "qAr": "ربنا بيجي لنا بالطريقة اللي محتاجينه بيها أكتر.",
+   "sum": "After thirteen silent years God gave names: El Shaddai for Himself, then Abraham, Sarah and Isaac. The new names carried the promise before there was a child. Wiersbe says circumcision marked the covenant but gave no grace by itself, and he warns against resting on baptism in the same way; Orthodox and Catholic Christians hold that baptism, the “circumcision of Christ” (Colossians 2:11–12), does give grace.",
+   "sumAr": "بعد تلاتاشر سنة سكوت ربنا أدّى أسماء: «الله القدير» لنفسه، وبعدين إبراهيم وسارة وإسحاق. الأسماء الجديدة شالت الوعد قبل ما يكون فيه طفل. ويرزبي بيقول إن الختان كان علامة العهد بس ما بيدّيش نعمة لوحده، وبيحذّر من الاتكال على المعمودية بنفس الشكل، والأرثوذكس والكاثوليك بيؤمنوا إن المعمودية، «ختان المسيح» (كولوسي ⁦2:11–12⁩)، بتدّي نعمة.",
+   "life": "What does it mean for me to walk before God Almighty today?",
+   "lifeAr": "يعني إيه بالنسبة لي أمشي قدّام الله القدير النهارده؟"
+  },
+  "mam6": {
+   "ch": "G18",
+   "sec": "Abraham, the friend of God (18:1–15)",
+   "secAr": "إبراهيم، خليل الله",
+   "q": "faith does not delay when it comes to serving the Lord",
+   "qAr": "الإيمان ما بيتأخرش لما ييجي وقت خدمة الرب",
+   "sum": "At ninety-nine, in the heat of the day, Abraham ran, bowed, gave his best and stood by to serve. Wiersbe takes the visitors to be the Lord Jesus and two angels; Orthodox tradition also sees in the three an image of the Trinity. To Sarah’s laugh the answer was a question: is anything too hard for the LORD?",
+   "sumAr": "وهو عنده تسعة وتسعين سنة، في عز الحر، إبراهيم جري وسجد وقدّم أحسن ما عنده ووقف يخدم. ويرزبي شايف إن الضيوف هم الرب يسوع وملاكين، والتقليد الأرثوذكسي شايف كمان في التلاتة صورة للثالوث. والرد على ضحكة سارة كان سؤال: هل يستحيل على الرب شيء؟",
+   "life": "Do I give God my best and my quickest, or what is left?",
+   "lifeAr": "هل بدّي ربنا أحسن وأسرع ما عندي، ولا اللي فاضل؟"
+  },
+  "ovl1": {
+   "ch": "G18",
+   "sec": "Abraham, the friend of God: He ministered to a lost world (18:16–33)",
+   "secAr": "إبراهيم، خليل الله: خدم عالم ضايع",
+   "q": "Never underestimate the importance of even a small number of believers.",
+   "qAr": "ما تقلّلش أبدًا من أهمية حتى عدد صغير من المؤمنين.",
+   "sum": "The man who ran to serve now stood still to pray. He appealed to God’s justice, humbly, and came down from fifty to ten. Wiersbe says he cared about Lot, and also about the lost people of the city.",
+   "sumAr": "الراجل اللي كان بيجري يخدم وقف دلوقتي يصلي. اتكلم عن عدل ربنا باتضاع، ونزل من خمسين لعشرة. ويرزبي بيقول إنه كان شايل هم لوط، وكمان هم ناس المدينة الضايعين.",
+   "life": "For whom am I standing before God today?",
+   "lifeAr": "أنا واقف قدّام ربنا علشان مين النهارده؟"
+  },
+  "mam7": {
+   "ch": "G18",
+   "sec": "Lot, the friend of the world (19:1–26)",
+   "secAr": "لوط، صاحب العالم",
+   "q": "Lot’s heart was in Sodom long before his body arrived there.",
+   "qAr": "قلب لوط كان في سدوم قبل ما جسمه يوصلها بكتير.",
+   "sum": "Wiersbe sets the two men side by side: Abraham at his tent door, Lot at the city gate; Abraham blessing his home, Lot laughed at by his sons-in-law. Lot was a righteous man (2 Peter 2:7–8), yet he lingered, and the angels had to take him by the hand.",
+   "sumAr": "ويرزبي بيحط الاتنين جنب بعض: إبراهيم عند باب خيمته، ولوط في باب المدينة. إبراهيم بركة لبيته، ولوط أصهاره افتكروه بيهزّر. لوط كان بار (2 بطرس ⁦2:7–8⁩)، ومع كده اتأخر، والملاكين اضطروا يمسكوه من إيده.",
+   "life": "Where does my heart already live?",
+   "lifeAr": "قلبي ساكن فين دلوقتي؟"
+  },
+  "ovl2": {
+   "ch": "G18",
+   "sec": "Lot, the friend of the world: Consequences (19:27–38) · Jesus, the Friend of sinners",
+   "secAr": "لوط، صاحب العالم: النتايج · يسوع، صديق الخطاة",
+   "q": "God delivered Lot because of Abraham",
+   "qAr": "ربنا نجّى لوط علشان إبراهيم",
+   "sum": "Abraham looked down on the smoke, and God had remembered him and brought Lot out. Lot lost everything he had lived for. Wiersbe ends with hope: Jesus, the Friend of sinners, died for people like those of Sodom and for us.",
+   "sumAr": "إبراهيم بص من فوق على الدخان، وربنا كان افتكره وخرّج لوط. لوط خسر كل اللي عاش علشانه. وويرزبي بيختم برجاء: يسوع، صديق الخطاة، مات علشان ناس زي أهل سدوم وعلشاننا.",
+   "life": "Whose rescue might my prayers be part of?",
+   "lifeAr": "صلاتي ممكن تكون جزء من نجاة مين؟"
+  },
+  "mam8": {
+   "ch": "G20",
+   "sec": "Abraham the troublemaker (20)",
+   "secAr": "إبراهيم اللي عمل مشكلة",
+   "q": "his move put him in a dangerous position",
+   "qAr": "النقلة دي حطته في موقف خطر",
+   "sum": "The text does not say why Abraham left. Wiersbe wonders if the destruction of Sodom moved him, and counts the move as unwise: still inside the promised land, but close to danger.",
+   "sumAr": "النص ما بيقولش إبراهيم ساب المكان ليه. ويرزبي بيفكّر إن يمكن خراب سدوم هو السبب، وشايف إن النقلة ما كانتش حكيمة: لسه جوّه أرض الموعد، بس قريب من الخطر.",
+   "life": "Before I move, do I ask God or only my worries?",
+   "lifeAr": "قبل ما أتنقل، هل بسأل ربنا ولا بسأل مخاوفي بس؟"
+  },
+  "ger1": {
+   "ch": "G20",
+   "sec": "Abraham the troublemaker (20)",
+   "secAr": "إبراهيم اللي عمل مشكلة",
+   "q": "A half-truth has just enough fact in it to make it plausible",
+   "qAr": "نص الحقيقة فيه من الصح اللي يخليه يتصدّق",
+   "sum": "The old fear and the old plan from Egypt came back, because, Wiersbe says, they had admitted that sin but never truly left it. A king who did not know God’s promises rebuked a prophet. Yet God guarded Sarah, and when Abraham prayed, He healed Abimelech’s house.",
+   "sumAr": "الخوف القديم والخطة القديمة بتاعة مصر رجعوا، لأنهم، زي ما ويرزبي بيقول، اعترفوا بالخطية دي بس ما سابوهاش بجد. ملك ما يعرفش وعود ربنا وبّخ نبي. ومع كده ربنا حفظ سارة، ولما إبراهيم صلى، شفى بيت أبيمالك.",
+   "life": "Which old sin have I admitted but not left?",
+   "lifeAr": "أنهي خطية قديمة اعترفت بيها بس ما سبتهاش؟"
+  },
+  "ger2": {
+   "ch": "G21",
+   "sec": "Abraham and Sarah: faith and promise (21:1–7) · Isaac and Ishmael: Spirit and flesh (21:8–11) · Sarah and Hagar: grace and law (21:9–13) · God and Hagar: promise and provision (21:12–21)",
+   "secAr": "إبراهيم وسارة: إيمان ووعد · إسحاق وإسماعيل: الروح والجسد · سارة وهاجر: نعمة وناموس · الله وهاجر: وعد وتدبير",
+   "q": "God keeps His promises, in His own way, and in His own time.",
+   "qAr": "ربنا بيحفظ وعوده، بطريقته هو، وفي وقته هو.",
+   "sum": "Isaac came after twenty-five years, by God’s power alone. Following Galatians 4:21–31, Wiersbe reads the two sons and two mothers as a picture of flesh and Spirit, law and grace. And God did not forget Hagar and Ishmael: He heard the boy and opened her eyes to a well.",
+   "sumAr": "إسحاق جه بعد خمسة وعشرين سنة، بقوة ربنا لوحده. ويرزبي ماشي ورا غلاطية ⁦4:21–31⁩ وبيقرا الابنين والأمّين كصورة للجسد والروح، والناموس والنعمة. وربنا ما نسيش هاجر وإسماعيل: سمع الولد وفتح عينيها على بير.",
+   "life": "Is there a well near me that I need God to open my eyes to?",
+   "lifeAr": "هل فيه بير جنبي محتاج ربنا يفتح عينيّ عليه؟"
+  },
+  "bee1": {
+   "ch": "G20",
+   "sec": "Abraham the peacemaker (21:22–34)",
+   "secAr": "إبراهيم صانع السلام",
+   "q": "the Everlasting God would remain",
+   "qAr": "الإله السرمدي هيفضل",
+   "sum": "The neighbours could see that God was with Abraham. He raised the matter of the seized well openly, made a covenant, and gave seven lambs as a witness. Then he planted a tree and called on a new name, the Everlasting God: wells and treaties pass, He does not.",
+   "sumAr": "الجيران كانوا شايفين إن ربنا مع إبراهيم. اتكلم بصراحة عن البير اللي اتاخد منه، وعمل عهد، وأدّى سبع نعاج شهادة. وبعدين زرع شجرة ودعا باسم جديد، الإله السرمدي: الآبار والمعاهدات بتعدّي، وهو لأ.",
+   "life": "Can I raise a wrong honestly and still make peace?",
+   "lifeAr": "أقدر أتكلم عن الغلط بصراحة وبرضه أصنع سلام؟"
+  },
+  "bee2": {
+   "ch": "G22",
+   "sec": "Expect tests from God (22:1–2) · Focus on promises, not explanations (22:3–5)",
+   "secAr": "توقّع امتحانات من ربنا · ركّز على الوعود مش التفسيرات",
+   "q": "We live by promises, not by explanations.",
+   "qAr": "إحنا بنعيش بالوعود، مش بالتفسيرات.",
+   "sum": "God asked for the very son on whom the promise stood, and gave no reason. Abraham got up early and went. Wiersbe says he held on to the promise about Isaac, sure that God could even raise him from the dead (Hebrews 11:17–19).",
+   "sumAr": "ربنا طلب نفس الابن اللي الوعد واقف عليه، وما قالش السبب. إبراهيم قام بدري ومشي. ويرزبي بيقول إنه مسك في الوعد بتاع إسحاق، ومتأكد إن ربنا يقدر حتى يقيمه من الموت (عبرانيين ⁦11:17–19⁩).",
+   "life": "Which promise can I hold when I have no explanation?",
+   "lifeAr": "أنهي وعد أقدر أمسك فيه وأنا مش فاهم السبب؟"
+  },
+  "mor1": {
+   "ch": "G22",
+   "sec": "Depend on God’s provision (22:6–14) · Seek to glorify Christ",
+   "secAr": "اعتمد على تدبير ربنا · اطلب مجد المسيح",
+   "q": "God is never late.",
+   "qAr": "ربنا عمره ما بيتأخر.",
+   "sum": "The ram was there at the moment and in the place it was needed, and Abraham named the place “the LORD will provide”. Wiersbe sees here one of the clearest pictures of the cross: father and son going together, the wood laid on the son, and a substitute in his place. For Jesus there was no substitute; He is the Lamb of God.",
+   "sumAr": "الكبش كان موجود في اللحظة وفي المكان اللي احتاجوه فيهم، وإبراهيم سمّى المكان «يهوه يِرأه». ويرزبي شايف هنا واحدة من أوضح الصور للصليب: الأب والابن رايحين مع بعض، والحطب على الابن، وبديل مكانه. ويسوع ما كانش له بديل، هو حمل الله.",
+   "life": "What is God asking me to place on the altar?",
+   "lifeAr": "ربنا بيطلب مني أحط إيه على المذبح؟"
+  },
+  "bee3": {
+   "ch": "G22",
+   "sec": "Look forward to what God has for you (22:15—24)",
+   "secAr": "بص لقدّام للي ربنا مجهّزه لك",
+   "q": "God never wastes suffering",
+   "qAr": "ربنا عمره ما بيضيّع ألم",
+   "sum": "Abraham came down with God’s approval, his son given back to him, the promise repeated with an oath, and a new name for God. Wiersbe adds that God’s gifts must not take the place of the Giver.",
+   "sumAr": "إبراهيم نزل ومعاه رضا ربنا، وابنه اللي رجع له، والوعد اللي اتكرر بقَسَم، واسم جديد لربنا. ويرزبي بيقول إن عطايا ربنا ما ينفعش تاخد مكان العاطي نفسه.",
+   "life": "What did God give me on the far side of a hard test?",
+   "lifeAr": "ربنا أدّاني إيه بعد ما عدّيت امتحان صعب؟"
+  },
+  "bee4": {
+   "ch": "G22",
+   "sec": "Look forward to what God has for you (22:15—24)",
+   "secAr": "بص لقدّام للي ربنا مجهّزه لك",
+   "q": "a man with only one son, but Abraham did not fret",
+   "qAr": "راجل عنده ابن واحد بس، ومع كده إبراهيم ما قلقش",
+   "sum": "His brother Nahor had twelve sons, while the promise to Abraham rested on one. Wiersbe notices one name in the list: Rebekah, whom God was keeping for Isaac.",
+   "sumAr": "أخوه ناحور كان عنده اتناشر ابن، والوعد لإبراهيم كان واقف على واحد. ويرزبي بيلاحظ اسم واحد في اللستة: رفقة، اللي ربنا كان محضّرها لإسحاق.",
+   "life": "Do I measure God’s promise to me by what others have?",
+   "lifeAr": "هل بقيس وعد ربنا ليّ باللي عند غيري؟"
+  },
+  "heb1": {
+   "ch": "G23",
+   "sec": "The death of a princess (23:1–20)",
+   "secAr": "موت أميرة",
+   "q": "Grieving is one of God’s gifts to help heal broken hearts",
+   "qAr": "الحزن واحد من عطايا ربنا علشان يشفي القلوب المكسورة",
+   "sum": "Abraham wept for Sarah, and Wiersbe says his tears were no lack of faith. Then he rose to do what was needed. The people called him a mighty prince, and he would not take the field as a gift: he paid the full price in front of witnesses.",
+   "sumAr": "إبراهيم بكى على سارة، وويرزبي بيقول إن دموعه ما كانتش قلة إيمان. وبعدين قام يعمل اللي لازم يتعمل. الناس سمّوه رئيس من الله، وما رضيش ياخد الحقل هدية: دفع التمن كامل قدّام شهود.",
+   "life": "Do I let myself grieve before God, with hope?",
+   "lifeAr": "هل بسمح لنفسي أحزن قدّام ربنا، برجاء؟"
+  },
+  "mac1": {
+   "ch": "G23",
+   "sec": "The death of a princess: Abraham’s tomb (23:17–20)",
+   "secAr": "موت أميرة: قبر إبراهيم",
+   "q": "the four gospels end with an empty tomb!",
+   "qAr": "الأناجيل الأربعة بتنتهي بقبر فاضي!",
+   "sum": "All the land was his by promise, but the only piece he legally owned was a grave. Burying Sarah here, not back in Ur, was for Wiersbe a statement of faith in God’s word. By the end of Genesis this tomb is full; Jesus’ tomb is empty.",
+   "sumAr": "الأرض كلها كانت بتاعته بالوعد، بس الحتة الوحيدة اللي ملكها قانونيًا كانت قبر. إنه يدفن سارة هنا، مش في أور، كان عند ويرزبي إعلان إيمان بكلمة ربنا. في آخر التكوين القبر ده مليان، وقبر يسوع فاضي.",
+   "life": "What does the empty tomb change in how I see death?",
+   "lifeAr": "القبر الفاضي بيغيّر إيه في نظرتي للموت؟"
+  },
+  "heb2": {
+   "ch": "G24",
+   "sec": "The will of the father (24:1–9) · The witness of the servant (24:10–49) · The willingness of the bride (24:50–60) · The welcome of the bridegroom (24:61–67)",
+   "secAr": "إرادة الأب · شهادة العبد · استعداد العروسة · ترحيب العريس",
+   "q": "When the Lord is at work, that is the time to keep going!",
+   "qAr": "لما الرب يكون بيشتغل، ده وقت إننا نكمّل!",
+   "sum": "The servant prayed, and before he finished Rebekah was there. She had never seen Isaac, and still she said “I will go”. Wiersbe also reads the chapter as a picture: the Father choosing a bride for His Son, the Spirit inviting, and the church saying yes. That is his application; Genesis tells it as the story of a family.",
+   "sumAr": "العبد صلى، وقبل ما يخلّص كانت رفقة قدّامه. عمرها ما شافت إسحاق، ومع كده قالت «أذهب». ويرزبي بيقرا الأصحاح كمان كصورة: الآب بيختار عروسة لابنه، والروح بيدعو، والكنيسة بتقول نعم. ده تطبيقه هو، والتكوين بيحكيها كقصة عيلة.",
+   "life": "When God makes the way clear, how quickly do I say “I will go”?",
+   "lifeAr": "لما ربنا يوضّح الطريق، بقول «أذهب» بسرعة قد إيه؟"
+  },
+  "mac2": {
+   "ch": "G23",
+   "sec": "The death of a patriarch (25:1–11)",
+   "secAr": "موت أب الآباء",
+   "q": "he had walked by faith a day at a time",
+   "qAr": "مشي بالإيمان يوم بيوم",
+   "sum": "Abraham died old and satisfied, after a hundred years as a stranger in the land. Whenever he failed he came back to God and began again. Wiersbe says he left his goods to his family, and to the whole world an example of faith and, through his line, the Savior.",
+   "sumAr": "إبراهيم مات شيخ وشبعان أيام، بعد مية سنة غريب في الأرض. كل ما كان بيقع كان بيرجع لربنا ويبدأ من جديد. ويرزبي بيقول إنه ساب أملاكه لعيلته، وساب للعالم كله مثال في الإيمان، ومن نسله المخلّص.",
+   "life": "What will I leave behind besides my things?",
+   "lifeAr": "هسيب ورايا إيه غير حاجاتي؟"
+  }
+ }
 }
