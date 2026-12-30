@@ -702,7 +702,7 @@
   }
   function voiceReset(mineToo) { vGen++; store.set(VPK, {}); vNew.clear(); vNewSave(); [...naps].forEach(f => f()); trPick.clear(); trJobs.clear(); try { localStorage.removeItem(TRK); localStorage.removeItem(TRF); } catch (e) {} if (vRec) vRec.drop = true; vStop(); recDropAll(); allRefs().forEach(k => { if (snOf(k) && !isMine(k)) vnDrop(snOf(k)); }); vJobs.clear(); vnCache.clear(); vnTried.clear(); if (token) vApi("DELETE", { all: "1", ...(mineToo ? { mine: "1" } : {}) }).catch(() => {}); }
   // Pressing a button here must not take the focus out of the writing box first: that redraws the day and loses the press.
-  document.addEventListener("mousedown", e => { if (e.target.closest(".vbtn,.pop>summary")) e.preventDefault(); });
+  document.addEventListener("mousedown", e => { if (e.target.closest(".vbtn,.wkind,.pop>summary")) e.preventDefault(); });
   document.addEventListener("click", e => {
     const g = e.target.closest("[data-goday]"); if (g) { const r = $("reader"); if (r.open) r.close(); selDay = +g.dataset.goday; stripMove = "center"; go("today"); window.scrollTo({ top: 0 }); return; }
     const b = e.target.closest(".vbtn[data-a]"); if (!b) return; const i = +b.dataset.i, a = document.activeElement; if (isNote(a)) a.blur();

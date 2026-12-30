@@ -189,6 +189,19 @@ try {
     await p.reload(); await p.waitForSelector("#today h2"); expect(await p.evaluate(() => document.documentElement.dataset.write) === String(way), "remembered"); await p.context().close();
   }
   step("writing on a phone: the full page and the floating box");
+  // The writing box is in front of everything, cards and menu icon too (Kamel's screenshots, 30 Dec 2026): a new entry, an entry to
+  // change, and the box on Today, right after the page has come in and later, with motion on.
+  for (const way of [1, 2]) for (const L of ["en", "ar"]) {
+    const words = JSON.parse(plan), old = Date.now() - 864e5; words.mine = { [old]: { note: "Coffee with Sam. I told him the truth.", t: old }, [old - 5000]: { note: "A walk by the river.", t: old } }; words.days = { ...words.days, 0: { ...(words.days || {})[0], note: "God called the light good.", t: 1 }, 1: { note: "God walked in the garden.", t: 1 } };
+    db.set("five-day-plan:owner", JSON.stringify(words)); const p = await open("owner", { ...devices["iPhone 13"], reducedMotion: "no-preference" }); await p.waitForSelector("#lkBtn"); await p.waitForSelector("#today h2"); await pick(p, 3); await p.evaluate(([w, l]) => { localStorage.setItem("five-day-plan-write", w); localStorage.setItem("five-day-plan-lang", JSON.stringify(l)); }, [String(way), L]); await p.reload(); await p.waitForSelector("#today h2"); const size = p.viewportSize();
+    const front = async (id, what) => { await p.waitForSelector("#" + id); await p.setViewportSize({ width: size.width, height: 460 }); await p.waitForTimeout(450);
+      const bad = await p.evaluate(id => { const b = document.getElementById(id).closest(".redit"), r = b.getBoundingClientRect(), out = []; for (let x = r.left + 14; x < r.right - 8; x += 12) for (let y = r.top + 14; y < r.bottom - 8; y += 12) { const e = document.elementFromPoint(x, y); if (!b.contains(e)) out.push((e && (e.id || e.className)) + "@" + Math.round(x) + "," + Math.round(y)); } return { bad: out.slice(0, 4), wr: b.classList.contains("wr"), h: Math.round(r.height) }; }, id);
+      await p.screenshot({ path: `/tmp/j/front-${way}-${L}-${what}.png` }); expect(bad.wr && !bad.bad.length && bad.h > 150, `writing ${way} ${L}, ${what}: the box is in front: ` + JSON.stringify(bad)); await p.click("#" + id + " >> xpath=.. >> .wx"); await p.setViewportSize(size); await p.waitForTimeout(100); };
+    await p.click("#tabbar [data-v=journal]"); await p.click(".jplus"); await front("mineNote", "plus-at-once"); await p.waitForTimeout(1300); await p.click(".jplus"); await front("mineNote", "plus-later");
+    const card = p.locator("#journal .jc").first(); await card.locator("summary").first().click(); await card.locator("[data-edit]").first().click(); await front("mineNote", "edit");
+    await p.click("#tabbar [data-v=today]"); await p.waitForTimeout(1300); await p.click(".kpen"); await front("todayNote", "today"); await p.context().close();
+  }
+  step("the writing box is in front of the cards and the menu icon");
   // The plus in the Journal when the iPhone doesn't bring its keyboard (Kamel, 30 Dec 2026): the page is never left held still.
   for (const way of [1, 2]) {
     db.set("five-day-plan:owner", plan); const p = await open("owner", devices["iPhone 13"]); await p.waitForSelector("#lkBtn"); await p.waitForSelector("#today h2"); await pick(p, 3); await p.evaluate(w => localStorage.setItem("five-day-plan-write", w), String(way)); await p.reload(); await p.waitForSelector("#today h2"); const size = p.viewportSize();
