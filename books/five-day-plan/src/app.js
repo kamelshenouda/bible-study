@@ -1230,7 +1230,9 @@
   // Writing on a phone: only my words and their row, in exactly the space above the keyboard (Kamel, 26 Dec 2026: "the text …
   // stay in the screen fully while eliminating all distractions"). The keyboard makes only the visual viewport smaller, so the
   // page follows that one. Nothing moves in the document, so the keyboard and the cursor stay as they are.
-  const phone = matchMedia("(max-width:640px) and (pointer:coarse)"), vv = window.visualViewport; let wrBox = null, wrY = 0;
+  const phone = matchMedia("(max-width:640px) and (pointer:coarse)"), vv = window.visualViewport; let wrBox = null, wrY = 0, wrT = 0, vvTall = 0, vvWide = 0;
+  // Is the keyboard up? It takes far more of the height than Safari's own bars do.
+  function kbUp() { if (innerWidth !== vvWide) { vvWide = innerWidth; vvTall = 0; } if (Math.abs(vv.scale - 1) < .02) vvTall = Math.max(vvTall, vv.height); return vvTall - vv.height > 150; }
   function wrFit() {
     if (!wrBox) return; const st = document.documentElement.style; st.setProperty("--wt", vv.offsetTop + "px"); st.setProperty("--wh", vv.height + "px");
     const s = getSelection(); if (!s.rangeCount || !wrBox.contains(s.anchorNode)) return; // the line I'm on stays in view
@@ -1239,10 +1241,15 @@
   // Two ways to try (Kamel, 26 Dec 2026: "I need to try p1 and p2 to assess"): Menu > Writing, in the looks only. See html[data-write].
   function writing(box) {
     const root = document.documentElement; if (box ? wrBox === box || !vv || !look() || !phone.matches : !wrBox) return;
-    if (box) { if (!wrBox) wrY = scrollY; wrBox = box; root.classList.add("writing"); wrFit(); }
+    // The box carries its own class: an iPhone can put the cursor in it and still not count it as :focus.
+    clearTimeout(wrT); document.querySelectorAll(".redit.wr").forEach(e => e.classList.remove("wr"));
+    if (box) { if (!wrBox) wrY = scrollY; wrBox = box; root.classList.add("writing"); box.closest(".redit").classList.add("wr"); wrFit(); wrT = setTimeout(() => { if (!kbUp()) writing(null); }, 1000); }
     else { wrBox = null; root.classList.remove("writing"); window.scrollTo({ top: wrY, behavior: "instant" }); }
   }
   if (vv) ["resize", "scroll"].forEach(n => vv.addEventListener(n, wrFit));
+  // Kamel (30 Dec 2026): "When I tapped plus the keyboard didn't show and I also couldn't scroll the page". The page is held still
+  // only while the keyboard is really up: without one it is let go after a second, and a keyboard that comes later brings the writing back.
+  if (vv) { kbUp(); vv.addEventListener("resize", () => { const e = document.activeElement; if (kbUp() && !wrBox && isNote(e) && (!GOOGLE_CLIENT_ID || token) && Math.abs(vv.scale - 1) < .02) writing(e); }); }
   // iOS 26 (Kamel's screenshot, 27 Dec 2026): after the keyboard closes, the iPhone can leave the page pushed up by the
   // keyboard's height (visualViewport.offsetTop stays above 0), so the bar at the bottom and the background float mid-screen.
   // First a tiny scroll, which can make it measure again; whatever stays is taken back in CSS (html.vvoff, --vvo).
@@ -1257,7 +1264,7 @@
     vv.addEventListener("resize", () => vvSeat(true)); vv.addEventListener("scroll", () => vvSeat()); document.addEventListener("focusin", () => vvSeat());
     document.addEventListener("focusout", later); addEventListener("pageshow", later); document.addEventListener("visibilitychange", () => { if (!document.hidden) later(); });
   }
-  document.addEventListener("touchmove", e => { if (wrBox && !(wrBox.contains(e.target) && wrBox.scrollHeight > wrBox.clientHeight)) e.preventDefault(); }, { passive: false });
+  document.addEventListener("touchmove", e => { if (wrBox && (!wrBox.isConnected || document.activeElement !== wrBox)) writing(null); if (wrBox && !(wrBox.contains(e.target) && wrBox.scrollHeight > wrBox.clientHeight)) e.preventDefault(); }, { passive: false });
   // Writing a reflection waits for sign-in too; afterwards the same box is focused again.
   document.addEventListener("focusin", e => {
     if (!isNote(e.target)) return;

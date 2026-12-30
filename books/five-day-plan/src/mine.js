@@ -52,6 +52,7 @@
     edit.set(k, k); if (jFold === "bible") foldSet("all");
     if (view !== "journal") go("journal"); else renderJournal();
     const n = $("mineNote"); if (!n) return; n.scrollIntoView({ block: "center" }); if (quiet) return;
+    if (document.activeElement === n) n.blur(); // the cursor was left in it with the keyboard away: focusing it again would do nothing
     n.focus({ preventScroll: true }); getSelection().selectAllChildren(n); getSelection().collapseToEnd();
   }
   function mineNew() {
