@@ -104,7 +104,7 @@ try {
     for (const s of await p.$$("#today .card > summary")) await s.click();
     await p.evaluate(() => document.querySelectorAll("#today details").forEach(d => { d.open = true; })); await check("#today", "Today"); expect(await fits(p), "no sideways scroll");
     await p.click('#tabbar [data-v="journal"]'); await p.click(`#jFold [data-fd="bible"]`); if (L) await check("#journal", "Journal");
-    await p.click(L ? '#journal :is([data-rk="0"],[data-co="0"])' : "#journal .eh"); await p.evaluate(() => document.querySelectorAll("#reader details").forEach(d => { d.open = true; })); await check("#reader", "reader");
+    await p.click(L ? '#journal :is([data-rk="0"],[data-co="0"])' : "#journal .eh"); await p.evaluate(() => document.querySelectorAll("#reader details:not(.cmore)").forEach(d => { d.open = true; })); await check("#reader", "reader");
     if (L === 3) await p.click('[data-kseg="refl"]');
     expect(await p.locator("#reader .vraw").count() >= 1 && await p.evaluate(() => [...document.querySelectorAll("#reader .vraw")].every(e => e.previousElementSibling.matches(".vnote,.vfoot"))), `own words at the foot of the reflection, page ${lang}, look ${L}`);
     await c.close();
