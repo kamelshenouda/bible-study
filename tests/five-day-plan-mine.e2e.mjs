@@ -2,8 +2,8 @@
 // Run: PUBLIC_GOOGLE_CLIENT_ID=ours.apps.googleusercontent.com node tools/build.mjs five-day-plan
 //      NODE_PATH=$(npm root -g) node tests/five-day-plan-mine.e2e.mjs [screenshotDir or -] [phone|phone-ar|float|desktop|look1|look2-ar]
 import http from "node:http"; import fs from "node:fs"; import path from "node:path"; import { createRequire } from "node:module";
-// On a finished reflection Edit opens the editor; its own-words tab leads to the writing box.
-const viaEditor = async p => { await p.click("#edit[open] [data-et=own]"); await p.click("#edVoice"); };
+// On a finished reflection Edit opens the editor; the microphone beside my own words leads to the writing box.
+const viaEditor = async p => { await p.click("#edit[open] #edVoice"); };
 const require = createRequire(import.meta.url), { chromium, devices } = require("playwright");
 Object.assign(process.env, { PUBLIC_GOOGLE_CLIENT_ID: "ours.apps.googleusercontent.com", KV_REST_API_URL: "https://redis.test", KV_REST_API_TOKEN: "t", REFLECTION_EMAILS: "kamel@example.com" });
 const session = (await import("../api/five-day-plan-session.js")).makeHandler, sync = (await import("../api/five-day-plan.js")).makeHandler, voice = (await import("../api/five-day-plan-voice.js")).makeHandler;
