@@ -159,6 +159,7 @@ He tapped record by mistake, stopped at once, and notes were made from "So."
 ## Swiping between days, and one corner radius (25 Dec 2026)
 
 - A finger moving left or right on Today goes to the next or previous day, in every look (`touchstart`/`touchend` before the `#today` click handler in `app.js`; mirrored in Arabic). On the two cards it first slides from one card to the other; past the last or first card it changes the day. The strip of days still slides by itself. It does nothing while writing or recording, for slanted moves, or from the outer 20px, which is Safari's own Back.
+- The row of days is one element that stays when Today is drawn again (`drawToday` in `app.js`, 1 Jan 2027): replacing it sent it to day 1 after a visit to the Journal, made it jump instead of slide, and took it from under the finger. Drawn while hidden, it is centred on the selected day when it shows. News from the sync waits until the finger is lifted (`whenLifted`).
 - Kamel: "Let the radius be the same in all". Day squares, book cards, reflections, photos and the writing box are all 6px in the looks. Buttons stay pills and ticks stay round.
 
 ## The reflections section (25 Dec 2026)

@@ -257,6 +257,19 @@ try {
     await p.click('#today .sd[data-j="4"]').catch(() => p.evaluate(() => document.querySelector('#today .sd[data-j="4"]').click())); await p.waitForTimeout(600); await swipe(next, await mid(".khd")); expect(await day() === 5 && await p.evaluate(() => { const r = document.querySelector("#strip .sd.sel").getBoundingClientRect(); return r.left >= 0 && r.right <= innerWidth; }), `${l}: into the next week, its days come with it`);
     await p.context().close();
   }
+  for (const [L, l] of [[0, "en"], [1, "ar"], [2, "en"], [3, "en"], [3, "ar"]]) { // the row of days keeps its place, its slide and the finger on it
+    db.set("five-day-plan:owner", plan); const n = `look ${L} ${l}: `, p = await open("owner", { ...devices["iPhone 13"], reducedMotion: "no-preference" }); await p.waitForSelector("#lkBtn"); await p.waitForSelector("#today h2"); await pick(p, L); if (l === "ar") await p.evaluate(() => document.getElementById("lang").click()); await p.waitForTimeout(500);
+    const at = () => p.evaluate(() => { const s = document.getElementById("strip"), b = s.getBoundingClientRect(), r = s.querySelector(".sd.sel").getBoundingClientRect(); return { x: Math.round(s.scrollLeft), day: +s.querySelector(".sd.sel").dataset.j, seen: r.left >= b.left - 3 && r.right <= b.right + 3 }; });
+    const a = await at(); expect(a.seen && a.day > 9, n + "the selected day is in view: " + JSON.stringify(a));
+    await p.click('#tabbar [data-v="journal"]'); await p.click('#tabbar [data-v="today"]'); await p.waitForTimeout(100); expect((await at()).seen && (await at()).x === a.x, n + "back from the Journal, still on the same days: " + JSON.stringify(await at()));
+    await p.evaluate(() => document.getElementById("lang").click()); await p.waitForTimeout(100); expect((await at()).seen, n + "in the other language, still on the same days"); await p.evaluate(() => document.getElementById("lang").click()); await p.waitForTimeout(100);
+    const f = l === "ar" ? 1 : -1, c = await p.context().newCDPSession(p), b = await p.locator("#strip").boundingBox(), y = b.y + b.height / 2, x = b.x + b.width / 2 - f * 80, touch = (type, x) => c.send("Input.dispatchTouchEvent", { type, touchPoints: type === "touchEnd" ? [] : [{ x, y }] });
+    await p.waitForFunction(() => !document.getElementById("toast").classList.contains("show")); await p.waitForTimeout(400); await p.evaluate(() => { window.row = document.getElementById("strip"); }); await touch("touchStart", x); for (let k = 1; k <= 10; k++) { await touch("touchMove", x + f * 15 * k); await p.waitForTimeout(16); if (k === 5) await p.evaluate(() => document.querySelector("#today .chr").click()); } const drag = Math.abs((await at()).x - a.x); await touch("touchEnd");
+    expect(drag > 110 && await p.evaluate(() => window.row === document.getElementById("strip")), n + "drawn again under the finger, the days go on with it: " + drag); await p.waitForTimeout(700);
+    await p.evaluate(() => { const s = document.getElementById("strip"); window.xs = new Set(); s.addEventListener("scroll", () => window.xs.add(Math.round(s.scrollLeft))); document.querySelector('#strip .sd[data-j="35"]').click(); }); await p.waitForTimeout(900);
+    expect((await at()).seen && (await at()).day === 35 && await p.evaluate(() => window.xs.size) > 3, n + "the days slide to the new day, they don't jump: " + await p.evaluate(() => [...window.xs].join(" "))); await p.context().close();
+  }
+  step("the row of days keeps its place, in every look");
   step("swiping goes from day to day, in both languages");
   { // iOS 26 leaves the page pushed up after the keyboard closes: the bar and the background come back to the screen's bottom.
     db.set("five-day-plan:owner", plan); const p = await open("owner", { ...devices["iPhone 13"] }); await p.waitForSelector("#lkBtn"); await pick(p, 3); const y = s => p.$eval(s, e => Math.round(e.getBoundingClientRect().bottom)), b0 = await y("#tabbar");

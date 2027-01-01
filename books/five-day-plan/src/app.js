@@ -371,7 +371,13 @@
   function setSettings(patch) { state = F.cleanState({ ...state, ...patch, st: Date.now() }); save(); }
 
   // ---------- render ----------
+  // News from the sync or a translation waits while a finger is on the page, and until what it moved has come to rest: drawing
+  // again would take the days and the cards from under it, and the swipe would be lost.
+  let finger = -1e9; const held = () => performance.now() - finger < 1500, whenLifted = fn => held() ? setTimeout(whenLifted, 200, fn) : fn(); // a finger that hasn't moved for 1.5s isn't swiping
+  ["touchstart", "touchmove"].forEach(n => document.addEventListener(n, () => { finger = performance.now(); }, { passive: true, capture: true }));
+  ["touchend", "touchcancel"].forEach(n => document.addEventListener(n, () => { finger = performance.now() - 1000; }, { passive: true, capture: true }));
   function scheduleRender() {
+    if (held()) return whenLifted(scheduleRender);
     const a = document.activeElement;
     if (a && a.tagName === "TEXTAREA") return; // redraw after typing (focusout)
     render();
@@ -684,10 +690,28 @@
   const USFM = "GEN EXO LEV NUM DEU JOS JDG RUT 1SA 2SA 1KI 2KI 1CH 2CH EZR NEH EST JOB PSA PRO ECC SNG ISA JER LAM EZK DAN HOS JOL AMO OBA JON MIC NAM HAB ZEP HAG ZEC MAL MAT MRK LUK JHN ACT ROM 1CO 2CO GAL EPH PHP COL 1TH 2TH 1TI 2TI TIT PHM HEB JAS 1PE 2PE 1JN 2JN 3JN JUD REV".split(" ");
   const bibleUrl = x => { const code = USFM[x.l === "o" ? x.b : 39 + x.b] + "." + x.c; return lang === "ar" ? `https://www.bible.com/bible/13/${code}.AVD` : `https://www.bible.com/bible/116/${code}.NLT`; };
   const CHECK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+  // The row of days stays the same element when Today is drawn again: a new one starts at the first day and drops the finger
+  // and the slide that are on it. So what is around it is replaced, and in it only the days that changed.
+  // It is drawn afresh when the row itself is another one: another look, language or start of the plan.
+  const drawn = new WeakMap(), attrs = (a, b) => { for (const n of a.getAttributeNames()) if (!b.hasAttribute(n)) a.removeAttribute(n); for (const n of b.getAttributeNames()) if (a.getAttribute(n) !== b.getAttribute(n)) a.setAttribute(n, b.getAttribute(n)); };
+  function drawToday(el, html) {
+    const tp = document.createElement("template"); tp.innerHTML = html;
+    const old = $("strip"), now = tp.content.querySelector("#strip"), key = [look(), lang, F.iso(dateOf(0)), state.lag].join(), days = now ? [...now.querySelectorAll(".sd[data-j]")].map(b => [b, b.outerHTML]) : [];
+    if (!old || !now || old.dataset.key !== key) { el.replaceChildren(tp.content); if (now) { now.dataset.key = key; days.forEach(([b, h]) => drawn.set(b, h)); stripMove = "center"; } return; }
+    const around = (a, b, top) => { // a: on the page, b: the new drawing; both hold the row somewhere inside
+      if (!top) attrs(a, b); if (a === old) return;
+      const x = [...a.childNodes].find(n => n.contains(old)), y = [...b.childNodes].find(n => n.contains(now)), kids = [...b.childNodes], at = kids.indexOf(y);
+      [...a.childNodes].forEach(n => { if (n !== x) n.remove(); });
+      x.before(...kids.slice(0, at)); x.after(...kids.slice(at + 1)); around(x, y);
+    };
+    around(el, tp.content, true); old.dataset.key = key;
+    const was = old.querySelectorAll(".sd[data-j]");
+    days.forEach(([b, h], j) => { const a = was[j]; if (drawn.get(a) === h) return; drawn.set(a, h); attrs(a, b); a.replaceChildren(...b.childNodes); });
+  }
   // Today: a strip of every reading day, the day's chapters each with a circle to tick, and one button to read.
   function renderToday() {
     trSoon();
-    const tx = t(), p = pos(), el = $("today"), old = $("strip"), keep = old ? old.scrollLeft : 0;
+    const tx = t(), p = pos(), el = $("today");
     if (p.kind === "complete") { el.innerHTML = `<div class="thd"><h2>${tx.complete(state.ot, state.nt)}</h2></div>`; return; }
     const it = Math.min(p.idx, DAYS - 1), i = selDay !== null ? selDay : it, n = missed().length;
     const parts = [["o", F.otDay(i, state.ot)[0], otP(i)], ["n", F.ntDay(i, state.nt)[0], ntP(i)]], m = parts.filter(([l]) => partDone(i, l)).length;
@@ -710,19 +734,18 @@
     const readBtn = `<a class="solid readbtn" id="readBtn" href="${bibleUrl(go)}" target="_blank" rel="noopener" aria-label="${esc((nx < 0 ? tx.openBible + ": " + gp[2] : tx.readP(go.txt)) + " (" + tx.newTab + ")")}">${esc(nx < 0 ? tx.openBible : tx.readP(go.txt))} <span aria-hidden="true">${lang === "ar" ? "←" : "→"}</span></a>`;
     const tick = ([l, , txt], inner) => { const on = partDone(i, l); return `<button type="button" class="chr${on ? " on" : ""}" data-i="${i}" data-part="${l}" role="checkbox" aria-checked="${on}" aria-label="${esc((l === "o" ? tx.ot : tx.nt) + ", " + txt + ": " + (on ? tx.chRead : tx.chNot))}"><span class="ck" aria-hidden="true">${on ? CHECK : ""}</span>${inner === undefined ? `<span class="cn"><span class="label">${esc(l === "o" ? tx.ot : tx.nt)}</span><span class="t">${esc(txt)}</span></span>` : inner}</button>`; };
     const refl = note ? `<div class="trefl" id="refl" data-day="${i}"><div class="rfh"><span class="label">${tx.reflection(i + 1)}</span>${sizer()}</div>${reflList(i)}${photoBar(i)}</div>` : `<div class="trefl"><button type="button" class="link" id="reflBtn" data-i="${i}">${PENCIL}<span>${esc(tx.addNote)}</span></button></div>`;
-    el.innerHTML = look() ? lookToday({ i, it, p, n, parts, nx, catching, restCatch, readBtn, tick, refl, run, chips }) : `<div class="stripw"><button type="button" class="snav" data-s="-1" aria-label="${esc(tx.wPrev)}">${prev}</button><div class="strip" id="strip">${strip}</div><button type="button" class="snav" data-s="1" aria-label="${esc(tx.wNext)}">${next}</button></div>
+    drawToday(el, look() ? lookToday({ i, it, p, n, parts, nx, catching, restCatch, readBtn, tick, refl, run, chips }) : `<div class="stripw"><button type="button" class="snav" data-s="-1" aria-label="${esc(tx.wPrev)}">${prev}</button><div class="strip" id="strip">${strip}</div><button type="button" class="snav" data-s="1" aria-label="${esc(tx.wNext)}">${next}</button></div>
       ${catching}
       <div class="thd"><div><h2>${tx.dayN(i + 1)}</h2><p class="small tsub">${sub}</p></div>
         ${planPill}</div>
       ${restCatch}
       <ul class="chl">${parts.map(x => `<li>${tick(x)}${chips(x[0])}</li>`).join("")}</ul>
       <div class="tread">${readBtn}</div>
-      ${refl}`;
+      ${refl}`);
     cardShow(); daysGrow();
     const s = $("strip"), sel = s && s.querySelector(".sd.sel"), c = sel && sel.closest(".wkp") || sel;
-    s.scrollLeft = keep;
-    if (stripMove && c) { const r = c.getBoundingClientRect(), b = s.getBoundingClientRect(); s.scrollBy({ left: r.left + r.width / 2 - (b.left + b.width / 2), behavior: stripMove === "smooth" && !calm ? "smooth" : "auto" }); }
-    if (s && s.offsetWidth) stripMove = ""; // drawn while hidden (before the plan arrives): still to be centred
+    if (!s.offsetWidth) stripMove = "center"; // drawn while hidden (behind the Journal, or before the plan arrives): it has no place yet, so it is centred when it shows
+    else { if (stripMove && c) { const r = c.getBoundingClientRect(), b = s.getBoundingClientRect(); s.scrollTo({ left: s.scrollLeft + r.left + r.width / 2 - (b.left + b.width / 2), behavior: stripMove === "smooth" && !calm ? "smooth" : "instant" }); } stripMove = ""; }
     hydratePhotos();
   }
   // Your plan: progress, dates, "Catch me up" (asks first), and the missed days.
@@ -1167,9 +1190,11 @@
   // slide by themselves: on them it counts only when they can't slide further that way. Not while writing or recording, and not from
   // the very edge of the screen, which is the phone's own Back. In the Journal it goes between All, Bible and Personal (30 Dec 2026).
   { let s = null, quiet = 0; const pane = () => $(view === "journal" ? "journal" : "today"), way = dx => (dx < 0) === (lang !== "ar") ? 1 : -1;
+    // The two cards may still be sliding from the swipe before: they count as where they are going to stop.
+    const roomOf = n => { const left = Math.abs(n.scrollLeft), max = n.scrollWidth - n.clientWidth; return { left: !n.classList.contains("kbooks") ? left : left > max / 2 ? max : 0, max }; };
     document.addEventListener("touchstart", e => { s = null; const p = e.touches[0], o = e.target.closest && e.target; if (!o || e.touches.length > 1 || view !== "today" && view !== "journal" || planOpen || vRec || isNote(document.activeElement) || p.clientX < 20 || p.clientX > innerWidth - 20 || o.closest("dialog,#lbox,#tabbar,input,textarea,.rich") || !pane().offsetWidth) return;
       let n = o; while (n && n !== document.body && !(n.scrollWidth > n.clientWidth + 2 && /auto|scroll/.test(getComputedStyle(n).overflowX))) n = n.parentElement; if (n === document.body) n = null;
-      s = { x: p.clientX, y: p.clientY, t: e.timeStamp, room: n ? { left: Math.abs(n.scrollLeft), max: n.scrollWidth - n.clientWidth } : null }; }, { passive: true });
+      s = { x: p.clientX, y: p.clientY, t: e.timeStamp, room: n ? roomOf(n) : null }; }, { passive: true });
     document.addEventListener("touchmove", e => { if (e.touches.length > 1) s = null; }, { passive: true });
     document.addEventListener("touchcancel", () => { s = null; });
     document.addEventListener("touchend", e => { const a = s; s = null; if (!a) return; const p = e.changedTouches[0], dx = p.clientX - a.x, dy = p.clientY - a.y; if (Math.abs(dx) < 56 || Math.abs(dx) < Math.abs(dy) * 1.6 || e.timeStamp - a.t > 900 || !getSelection().isCollapsed) return;
