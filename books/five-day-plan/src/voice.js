@@ -468,7 +468,7 @@
   const vHere = id => document.querySelector(`.view:not([hidden]) #${id}`); // Today and the Journal can each have a writing box
   function renderVoiceBar() { const e = vHere("vx"); if (!e || !GOOGLE_CLIENT_ID) return; const h = voiceBar(+e.dataset.i); if (e.vh !== h) e.innerHTML = e.vh = h; }
   function renderVoice() { renderVoiceBar(); renderCards(); }
-  const redrawDay = i => { if (isMine(i)) return mineDraw(i); if (shownDay() !== i) return; isNote(document.activeElement) ? renderCards() : renderToday(); };
+  const redrawDay = i => { if (isMine(i)) return mineDraw(i); if (shownDay() !== i) return; isNote(document.activeElement) ? renderCards() : held() ? whenLifted(() => redrawDay(i)) : renderToday(); };
   const job = (i, j) => { if (j) vJobs.set(i, j); else vJobs.delete(i); redrawDay(dayOf(i)); renderVoice(); };
   const shownDay = () => { const e = $("refl"); return view === "today" && e ? +e.dataset.day : -1; };
   function openEdit(k) {
