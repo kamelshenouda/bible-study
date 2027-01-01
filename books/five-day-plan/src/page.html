@@ -86,12 +86,13 @@
   <!-- Journal: every reflection in full, by month, with search, filters, a reader and export -->
   <div class="view" id="v-journal" hidden>
     <section class="block jhead"><div><h2 id="journalH"></h2><p class="small" id="journalN"></p></div><div class="jtools"><span id="jSz"></span><button type="button" class="ghost" id="expBtn" aria-haspopup="dialog"></button></div></section>
-    <!-- The two journals, and a new personal entry -->
+    <!-- The two journals, and a new personal entry (its plus floats at the bottom right, see #jAdd) -->
     <div class="jfold" id="jFold"></div>
     <div id="jNew"></div>
     <div class="jseg" id="jSeg" role="group" hidden></div>
     <div class="jfind" id="jFind"><input type="search" id="jq" autocomplete="off"><div class="chips" id="jChips" role="group"></div></div>
     <div class="journal" id="journal"></div>
+    <button type="button" class="jplus" id="jAdd" data-mine-new></button>
   </div>
 
   <!-- Plan: what the plan is, set it up or change it any time, every day -->
@@ -126,6 +127,8 @@
   <dialog id="sheet" class="sheet" aria-labelledby="shH"></dialog>
   <dialog id="reader" class="reader" aria-label=""></dialog>
   <dialog id="expSheet" class="sheet" aria-labelledby="exH"></dialog>
+  <!-- Everything in one reflection, to edit -->
+  <dialog id="edit" aria-labelledby="edH" tabindex="-1"></dialog>
   <dialog id="askSheet" class="sheet ask" aria-labelledby="askH" tabindex="-1"></dialog>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <!-- The menu of the new looks: look, language, light or dark, text size, account -->

@@ -817,7 +817,7 @@ dialog.reader #lbox{z-index:10}
 .popm>*{display:flex;align-items:center;gap:12px;width:100%;min-height:46px;padding:0 12px;border:0;border-radius:calc(var(--ri,8px) - 5px);background:none;color:var(--ink);font:400 15px/1.4 Montserrat,sans-serif;letter-spacing:0;text-transform:none;text-align:start;white-space:nowrap;cursor:pointer}[lang="ar"] .popm>*{font:400 16px/1.5 Cairo,sans-serif}.popm svg{flex:none;width:20px;height:20px;margin:0;color:var(--sub)}
 @keyframes popin{from{opacity:0;transform:translateY(-6px)}}@media (prefers-reduced-motion:reduce){.popm{animation:none}}
 /* the iPhone left the page pushed up after the keyboard closed: what is fixed to the screen comes back down (see vvSeat) */
-.vvoff :is(.tabbar,.rib-wrap,.toast,.rnav){translate:0 var(--vvo)}.vvoff dialog[open]{top:var(--vvo);bottom:calc(-1*var(--vvo))}
+.vvoff :is(.tabbar,.jplus,.rib-wrap,.toast,.rnav){translate:0 var(--vvo)}.vvoff dialog[open]{top:var(--vvo);bottom:calc(-1*var(--vvo))}
 /* my voice while recording: bars that move with it, dots when I'm quiet */
 .vwave{display:block;width:100%;height:64px;margin:2px 0 14px}.redit:has(.vwave) .rich:empty{display:none}.redit:has(.vwave) .wfoot{padding-top:18px}.redit:has(.vwave) .rt{display:none}
 /* what to copy */
@@ -952,12 +952,17 @@ dialog.reader #lbox{z-index:10}
 .rmd button{white-space:nowrap;min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:999px;background:none;color:var(--ink);font:600 13px Montserrat,sans-serif;cursor:pointer}[lang="ar"] .rmd button{font-family:Cairo,sans-serif;font-size:15px}.rmd button.go{background:var(--btn);color:var(--btn-ink);border-color:transparent}.rmd :disabled{opacity:.5}
 #acctPop .rmd{flex-wrap:wrap;padding:8px 0}
 .rmdn{margin:0 0 12px;color:var(--sub);font-size:14px}.gdl{display:flex;flex-wrap:wrap;gap:4px 20px;margin-top:-8px}.gdl .link{display:inline-flex;align-items:center;min-height:44px;font-size:14px;text-decoration:none}
-/* The Journal's two folders: a plus for a personal entry, then the folder's name in ink and the others quiet */
+/* The Journal's two folders: the folder's name in ink and the others quiet */
 .jfold{display:flex;align-items:center;gap:18px;max-width:720px;margin:0 0 14px}
-.jplus{display:grid;place-items:center;flex:none;width:44px;height:44px;padding:0;border:0;border-radius:var(--rc,50%);background:var(--btn);color:var(--btn-ink);cursor:pointer}
+/* The plus for a personal entry floats at the bottom right, near the thumb, in Arabic too (Kamel, 1 Jan 2027): above the bar on a phone,
+   beside the cards where there is room. Away while recording and while a card's menu is open, and the last card can always be scrolled clear of it. */
+.jplus{position:fixed;z-index:50;right:max(20px,env(safe-area-inset-right),calc(50% - 440px));bottom:max(24px,env(safe-area-inset-bottom));display:grid;place-items:center;width:56px;height:56px;padding:0;border:0;border-radius:50%;background:var(--btn);color:var(--btn-ink);box-shadow:0 8px 24px rgba(0,0,0,.32);cursor:pointer}.jplus svg{width:26px;height:26px}[data-shape="square"] .jplus{border-radius:var(--rc,8px)}
+#jNew:has([data-a="vStop"])~.jplus{display:none}#journal:has(.cmore[open])~.jplus{visibility:hidden}
+@media (max-width:920px){#v-journal{padding-bottom:72px}}
+@media (max-width:640px){.jplus{bottom:calc(max(12px,env(safe-area-inset-bottom)) + 66px)}[data-look] .jplus{bottom:calc(max(8px,env(safe-area-inset-bottom)) + 77px)}}
 .jfs{display:flex;gap:4px;min-width:0}.jfs button{min-height:44px;padding:0 10px;border:0;background:none;color:var(--sub);font:400 15px Montserrat,sans-serif;white-space:nowrap;cursor:pointer}.jfs [aria-pressed="true"]{color:var(--ink);font-weight:600}
 [lang="ar"] .jfs button{font-family:Cairo,sans-serif;font-size:16px}[lang="ar"] .jfs [aria-pressed="true"]{font-weight:700}
-:is(.jplus,.jfs button):focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:var(--rc,8px)}
+:is(.jplus,.jfs button):focus-visible{outline:2px solid var(--accent);outline-offset:2px}.jfs button:focus-visible{border-radius:var(--rc,8px)}
 .wph{padding:0 18px 10px}.wph .ph{width:56px;height:56px;border-radius:var(--rc,8px)}.writing .redit.wr .wph{flex:none;padding-inline:22px}
 .rich hr,.md hr{width:40%;margin:14px auto;border:0;border-top:1px solid var(--line)}
 #jNew:not(:empty){max-width:720px;margin:0 0 22px}
@@ -993,3 +998,23 @@ dialog.reader #lbox{z-index:10}
 .exq{margin:0 0 8px;font:600 15px/1.4 Montserrat,sans-serif}[lang="ar"] .exq{font:700 16px/1.5 Cairo,sans-serif}.exw{margin-bottom:16px}
 .ask select{width:100%;min-height:48px;margin:0 0 14px;padding:0 14px;border:1px solid var(--line);border-radius:var(--ri,8px);background:var(--field);color:var(--ink);font:400 16px Outfit,Cairo,sans-serif}.ask input[type=date]{min-width:0;min-height:48px;margin:0 0 14px;padding:0 14px;border:1px solid var(--line);border-radius:var(--ri,8px);font:400 17px Outfit,Cairo,sans-serif;text-align:center;-webkit-appearance:none;appearance:none}.ask input::-webkit-date-and-time-value{text-align:center}.ask .vbtn:disabled{opacity:.45}.ask select option{background:var(--bg);color:var(--ink)}
 @media (prefers-reduced-motion:reduce){.jc{transition:none}.jc:has(.jo:active){transform:none}}
+/* ---------- everything in a reflection, to edit (edit.js) ---------- */
+#edit{--er:var(--rc,8px);border:0;padding:0;margin:0;width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;background:var(--bg);color:var(--ink);overflow:auto;overscroll-behavior:contain;scroll-padding:84px 0 40px}#edit::backdrop{background:var(--bg)}#edit:focus{outline:0}#edit[open]{animation:fadeIn .3s ease}@media (prefers-reduced-motion:reduce){#edit[open]{animation:none}}
+.edtop{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:8px;padding:max(10px,env(safe-area-inset-top)) max(12px,calc(50% - 352px)) 10px;background:var(--bg);border-bottom:1px solid var(--line)}.edtop h2{flex:1;margin:0;font-size:18px}.edtop .edx{color:var(--ink)}.edtop .solid{min-height:44px;padding:0 22px}
+.edbody{max-width:720px;margin:0 auto;padding:18px 16px max(120px,env(safe-area-inset-bottom))}#edSay:empty{display:none}#edSay{margin:0 0 14px}.edtr{margin:0 0 14px;color:var(--muted)}
+.edx{display:grid;place-items:center;flex:none;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:none;color:var(--muted);cursor:pointer}.edx:hover{color:var(--ink)}.edx svg{width:20px;height:20px}
+.edf{margin:0 0 18px}.edf>.label{margin-bottom:6px}
+#edit :where(textarea,.edv,.edw>.rich,.edf>.rich){display:block;width:100%;margin:0;padding:11px 14px;border:1px solid var(--line);border-radius:min(14px,var(--er));background:var(--field);color:var(--ink);font:300 max(16px,calc(17px*var(--rs,1)))/1.55 Outfit,Cairo,sans-serif;resize:none;overflow:hidden;min-height:0;max-height:none;-webkit-mask:none;mask:none;transition:border-color .2s}
+#edit :where(textarea,.edv,.edw>.rich,.edf>.rich)[dir="rtl"]{font:400 max(16px,calc(17px*var(--rs,1)))/1.8 Cairo,sans-serif}#edit :where(textarea,.edv,.edw>.rich,.edf>.rich):focus{outline:0;border-color:var(--accent)}#edit ::placeholder{color:var(--muted);opacity:.75}
+#edit .ttl textarea{font:600 20px/1.35 Sora,Cairo,sans-serif}#edit .ttl textarea[dir="rtl"]{font:700 21px/1.55 Cairo,sans-serif}#edit .h textarea{font-weight:600}#edit .h textarea[dir="rtl"]{font-weight:700}
+#edit .key>.label{color:var(--accent)}#edit .key textarea{border-color:color-mix(in srgb,var(--accent) 45%,transparent)}
+.edseg{display:flex;margin:4px 0 22px}.edseg button{flex:1 1 auto;min-height:44px;padding:0 6px;font-size:12px;line-height:1.25}[lang="ar"] .edseg button{font-size:14px}
+.edr{display:flex;align-items:flex-start;gap:2px;margin:0 -10px 8px 0}[dir="rtl"] .edr{margin:0 0 8px -10px}.edw{flex:1}.edr>.edx{margin-top:1px}.edw>*+*{margin-top:6px!important}.edr.two{margin-bottom:16px}.edr.two textarea:first-child{font-weight:600}
+#edit .edv{min-height:44px;padding-block:6px;border-style:dashed;background:none;color:var(--accent);font:600 16px/1.5 Montserrat,Cairo,sans-serif}#edit .edv[dir="rtl"]{font:700 16px/1.6 Cairo,sans-serif}#edit .edv[aria-invalid]{border-color:var(--down)}#edit .edw>.edv:placeholder-shown{display:none}#edit .edr:focus-within .edv{display:block}#edit .bad{margin:6px 0 0;color:var(--down)}
+.edw blockquote{margin:0;padding-inline-start:12px;border-inline-start:2px solid var(--accent);font:400 15px/1.5 Outfit,sans-serif;color:var(--sub)}
+.edg{padding:16px 0 10px;border-top:1px solid var(--line)}.edg .edf{margin-bottom:10px}.edme{margin:12px 0 0;padding-inline-start:14px;border-inline-start:2px solid var(--accent)}.edme .label{margin-bottom:6px;color:var(--accent)}
+.edadd{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 4px;border:0;background:none;color:var(--accent);font:600 13px/1.4 Montserrat,sans-serif;cursor:pointer}[lang="ar"] .edadd{font:700 15px/1.6 Cairo,sans-serif}.edadd svg{width:18px;height:18px}.edas{display:flex;flex-wrap:wrap;gap:0 18px}
+.edgone{display:flex;align-items:center;gap:14px;min-height:44px;margin-bottom:8px;color:var(--muted)}.edgone .link,.edrs{min-height:44px;padding:0}.edrs{color:var(--muted)}
+.edss{border-bottom:1px solid var(--line)}.edsec{border-top:1px solid var(--line)}.edsec>summary{min-height:56px;padding:8px 0}.edsec h3{margin:0;font:600 17px/1.4 Sora,Cairo,sans-serif;text-align:start}.edsec h3[dir="rtl"]{font:700 18px/1.55 Cairo,sans-serif}.edsec>.fb{padding:6px 0 14px}.edl{margin:16px 0 10px}.edss+.edadd{margin-bottom:18px}
+#edit .redit{margin:0}#edit .redit .rich{max-height:none;min-height:180px;-webkit-mask:none;mask:none}
+:is(.edx,.edadd,.edseg button):focus-visible,#edit summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}

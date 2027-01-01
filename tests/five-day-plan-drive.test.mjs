@@ -1,7 +1,7 @@
 // The Google Drive backup: the files, reading them back, and both sides staying the same. Google and Redis are faked.
 import test from "node:test"; import assert from "node:assert/strict"; import { createHash } from "node:crypto";
 Object.assign(process.env, { PUBLIC_GOOGLE_CLIENT_ID: "ours.apps.googleusercontent.com", GOOGLE_CLIENT_SECRET: "shh", KV_REST_API_URL: "https://redis.test", KV_REST_API_TOKEN: "t", REFLECTION_EMAILS: "kamel@example.com" });
-import F from "../books/five-day-plan/src/fiveday.cjs"; import { render, parse, apply, nameOf } from "../api/_drive_md.js"; import { sync, USERS, recKey, SCOPE } from "../api/_drive.js";
+import F from "../books/five-day-plan/src/fiveday.cjs"; import { render, parse, apply, nameOf, verseOf } from "../api/_drive_md.js"; import { sync, USERS, recKey, SCOPE } from "../api/_drive.js";
 import { makeHandler } from "../api/five-day-plan-drive.js"; import daily, { run } from "../api/five-day-plan-drive-daily.js"; import { makeHandler as planApi } from "../api/five-day-plan.js"; import { verse } from "../api/_voice.js";
 
 const v = verse("GEN 1:3"), en = () => ({ lang: "en", title: "God is never in a hurry", passage: "Genesis 1", saw: ["He spoke, and there was light", "He made it in order", "It was good_ish * really"], me: ["I need to slow down", "I can rest"], groups: [{ saw: [0, 2], me: [0] }, { saw: [1], me: [] }, { saw: [], me: [1] }], verses: [v, null, null], chapters: ["GEN 1"], tags: ["timing"], checked: true, added: ["x"], src: "abc", tr: { lang: "ar", title: "ربنا" },
@@ -143,4 +143,12 @@ test("a reflection I gave another date has it in its file, and keeps it after an
   const w = await on(); await w.sync(); const p = w.plan(); p.days[0].dt = "2026-02-01"; if (p.days[0].more) p.days[0].more[1].dt = "2026-02-02"; p.days[0].t = w.now; w.plan(p); await w.sync();
   assert.match(w.k("r:0").name, /^2026-02-01 Day 1 /); assert.match(w.k("r:0.1").name, /^2026-02-02 Day 1 /);
   w.edit("r:0.1", t => t + "\nAnd one more line."); await w.sync(); assert.equal(w.plan().days[0].more[1].dt, "2026-02-02"); assert.equal(w.plan().days[0].dt, "2026-02-01");
+});
+test("an old title with a full stop is shown without it in the file, and that is not a change", () => {
+  const n = en(); n.title += "."; n.study.title += "."; n.study.sections[0].heading += "."; const md = render(base(n));
+  assert.ok(md.includes("God is never in a hurry\n") && md.includes("Light comes first") && !/hurry\.|God prepares first\.|Light comes first\./.test(md), md);
+  const got = apply(base(en()), md); assert.equal(got.nChanged, false);
+});
+test("a verse typed by hand is looked up; one that doesn't exist is not accepted", () => {
+  assert.equal(verseOf("Genesis 1:3").osis, v.osis); assert.equal(verseOf("تكوين 1:3").osis, v.osis); assert.ok(!verseOf("Genesis 99:1")); assert.ok(!verseOf("hello"));
 });

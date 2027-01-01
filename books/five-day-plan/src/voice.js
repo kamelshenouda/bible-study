@@ -2,14 +2,14 @@
   // The writing box keeps the raw words (typed, or written down from the recording). What is made from them is one
   // saved note per day: state.days[i].sn is its id. Open to everyone; making notes asks for sign-in first.
   const VT = {
-    en: { rec: "Record", stop: "Stop", file: "Voice memo", other: "Another way to add my voice", edWords: "Edit my words", more2: "More for this reflection", make: "Make my Study Notes", again: "Make my Study Notes again", edit: "Edit", done: "Done", rm: "Remove", rm2: "Tap again to remove", add: "Add another reflection", nth: n => `Reflection ${n}`, fresh: "New reflection", openAll: "Open all", closeAll: "Close all", size: "Text size", smaller: "Smaller text", bigger: "Bigger text", copy: "Copy this reflection", copied: "Copied", cpQ: "What do I want to copy?", cpStudy: "My Study Notes", cpAll: "All of them", noCopy: "Couldn't copy", toAr: "Translate to Arabic", toEn: "Translate to English", mTr: "Translated", mOr: "Original", orig: "View original", trans: "View translation", trBusy: "Translating…", retry: "Try again", study: "Write Study Notes", cancel: "Cancel", yes: "Yes, go on", recAgain: "Record again", qShort: "That recording was very short. Should I use it?", qFew: w => `Only a few words were heard: “${w}” Should I make notes from them?`, askQ: "Make my Study Notes now?", askFew: "That’s only a few words. A full sentence gives better notes.", askYes: "Yes, make them", more: "Continue editing",
+    en: { rec: "Record", stop: "Stop", file: "Voice memo", other: "Another way to add my voice", edWords: "Edit my words", more2: "More for this reflection", make: "Make my Study Notes", again: "Make my Study Notes again", edit: "Edit", done: "Done", rm: "Remove", rm2: "Tap again to remove", add: "Add another reflection", nth: n => `Reflection ${n}`, fresh: "New reflection", openAll: "Open all", closeAll: "Close all", size: "Text size", smaller: "Smaller text", bigger: "Bigger text", copy: "Copy this reflection", copied: "Copied", cpQ: "What do I want to copy?", cpStudy: "My Study Notes", cpAll: "All of them", noCopy: "Couldn't copy", toAr: "Translate to Arabic", toEn: "Translate to English", mTr: "Translated", mOr: "Original", orig: "View original", trans: "View translation", trBusy: "Translating…", retry: "Try again", study: "Write Study Notes", cancel: "Cancel", yes: "Yes, go on", recAgain: "Record again", qShort: "That recording was very short. Should I use it?", qFew: w => `Only a few words were heard: “${w}” Should I make notes from them?`, askQ: "Make my Study Notes now?", askFew: "That’s only a few words. A full sentence gives better notes.", askYes: "Yes, make them", askEd: "They are made new, so what I changed by hand in them is replaced.", more: "Continue editing",
       recOn: "Listening. Tap Stop to finish.", recOnI: "Listening. I can open my Bible app and come back. Tap Stop to finish.", recOnH: "Listening. If I open another app, recording pauses, and goes on when I come back. Tap Stop to finish.", toSafari: "Record in Safari, where it goes on in other apps", recOnA: "Listening. This phone may turn the microphone off when I leave this page. Tap Stop to finish.",
       kBack: c => `My recording of ${c} is still here. Its words aren't written down yet.`, kCut: c => `The phone turned the microphone off. My ${c} so far is saved.`, goOn: "Continue recording", muted: "The phone paused the microphone. What I say now isn't recorded.", gap: c => `The microphone was off for ${c} while I was away. If I said something then, I need to say it again.`, prep: "Preparing my recording…", hear: "Writing down what I said…", shape: "Gathering my words into clear points. I can also close the page.", studying: "Writing my Study Notes, then checking them. A few minutes. I can close this page…",
       raw: "My own words", refl: "Reflections", myRefl: "My reflections", notes: "Study Notes", unchecked: "The second check didn't run this time, so it needs one careful read.", foot: "Study Notes open up my ideas, so not every word here is mine. Weigh them against Scripture.", changed: "I changed my words after these notes were made.", day: n => `Open Day ${n}`,
       eMic: "The microphone is blocked. Allow it in the browser settings, or write instead.", eNone: "No speech was heard in that recording.", eLong: "That recording is longer than 10 minutes. Please try a shorter one.", eRead: "This audio file couldn't be opened.", ePay: "This month's free AI credit has run out. My words are saved, so I can make the notes later.", eBusy: "Many people are making notes right now. My words are saved. Try again in a minute.", eLimit: "That's today's limit for making notes. My words are saved, so I can go on tomorrow.", eFull: "This day's box is full, so the end of the recording didn't fit.", eNet: "That didn't go through. My words are still here.", eStudy: "The Study Notes didn't come through. My reflection is saved.",
       sReady: "My reflections are ready. I can read them while my Study Notes are being written.", sWrite: "Writing my Study Notes", sTime: "A few minutes. I can also close the page.", nNew: "Ready", parts: ["Kingdom Principle", "What the passage says", "In my life", "A question to think about"],
       wait: "This is taking longer than usual. It goes on by itself, now or when I come back.", off: "I'm offline. My words are saved, and my notes go on by themselves when I'm back online.", wHear: "The connection is slow. Still trying by itself. Keep this page open…", wPay: "This month's free AI credit has run out. My words are saved, and the notes will be made by themselves when it's back.", wLimit: "That's today's limit for making notes. My words are saved, and the notes will be made by themselves tomorrow." },
-    ar: { rec: "سجّل", stop: "وقّف", file: "تسجيل من عندي", other: "طريقة تانية أضيف بيها صوتي", edWords: "عدّل كلامي", more2: "حاجات تانية للتأمل ده", make: "اعمل الـ Study Notes", again: "اعمل الـ Study Notes تاني", edit: "عدّل", done: "تمام", rm: "امسح", rm2: "دوس تاني علشان تمسح", add: "ضيف تأمل تاني", nth: n => `تأمل ${n}`, fresh: "تأمل جديد", openAll: "افتح الكل", closeAll: "اقفل الكل", size: "حجم الخط", smaller: "صغّر الخط", bigger: "كبّر الخط", copy: "انسخ التأمل", copied: "اتنسخ", cpQ: "عايز أنسخ إيه؟", cpStudy: "الـ Study Notes بتاعتي", cpAll: "كله", noCopy: "ماعرفتش أنسخ", toAr: "ترجم للعربي", toEn: "ترجم للإنجليزي", mTr: "مترجم", mOr: "الأصل", orig: "شوف الأصل", trans: "شوف الترجمة", trBusy: "بنترجم…", retry: "جرّب تاني", study: "اكتب الـ Study Notes", cancel: "إلغاء", yes: "أيوه، كمّل", recAgain: "سجّل تاني", qShort: "التسجيل ده قصير أوي. أستخدمه؟", qFew: w => `اتسمع كلام قليل بس: «${w}» أعمل منه ملاحظات؟`, askQ: "أعمل الـ Study Notes دلوقتي؟", askFew: "دول كام كلمة بس. جملة كاملة هتطلّع ملاحظات أحسن.", askYes: "أيوه، اعملها", more: "أكمّل كتابة",
+    ar: { rec: "سجّل", stop: "وقّف", file: "تسجيل من عندي", other: "طريقة تانية أضيف بيها صوتي", edWords: "عدّل كلامي", more2: "حاجات تانية للتأمل ده", make: "اعمل الـ Study Notes", again: "اعمل الـ Study Notes تاني", edit: "عدّل", done: "تمام", rm: "امسح", rm2: "دوس تاني علشان تمسح", add: "ضيف تأمل تاني", nth: n => `تأمل ${n}`, fresh: "تأمل جديد", openAll: "افتح الكل", closeAll: "اقفل الكل", size: "حجم الخط", smaller: "صغّر الخط", bigger: "كبّر الخط", copy: "انسخ التأمل", copied: "اتنسخ", cpQ: "عايز أنسخ إيه؟", cpStudy: "الـ Study Notes بتاعتي", cpAll: "كله", noCopy: "ماعرفتش أنسخ", toAr: "ترجم للعربي", toEn: "ترجم للإنجليزي", mTr: "مترجم", mOr: "الأصل", orig: "شوف الأصل", trans: "شوف الترجمة", trBusy: "بنترجم…", retry: "جرّب تاني", study: "اكتب الـ Study Notes", cancel: "إلغاء", yes: "أيوه، كمّل", recAgain: "سجّل تاني", qShort: "التسجيل ده قصير أوي. أستخدمه؟", qFew: w => `اتسمع كلام قليل بس: «${w}» أعمل منه ملاحظات؟`, askQ: "أعمل الـ Study Notes دلوقتي؟", askFew: "دول كام كلمة بس. جملة كاملة هتطلّع ملاحظات أحسن.", askYes: "أيوه، اعملها", askEd: "هتتعمل من جديد، فاللي عدّلته فيها بإيدي هيتغيّر.", more: "أكمّل كتابة",
       recOn: "التسجيل شغال. دوس وقّف علشان تخلّص.", recOnI: "التسجيل شغال. أقدر أفتح تطبيق الكتاب المقدس وأرجع. دوس وقّف علشان تخلّص.", recOnH: "التسجيل شغال. لو فتحت تطبيق تاني هيقف شوية، ويكمّل لما أرجع. دوس وقّف علشان تخلّص.", toSafari: "أسجّل من Safari، هناك مش بيقف", recOnA: "التسجيل شغال. التليفون ده ممكن يقفل المايك لو سبت الصفحة. دوس وقّف علشان تخلّص.",
       kBack: c => `تسجيلي (${c}) لسه هنا، وكلامه لسه ما اتكتبش.`, kCut: c => `التليفون قفل المايك. اللي سجّلته (${c}) محفوظ.`, goOn: "كمّل التسجيل", muted: "التليفون وقّف المايك. اللي بقوله دلوقتي مش بيتسجّل.", gap: c => `المايك كان مقفول ${c} وأنا برّه الصفحة. لو قلت حاجة ساعتها، محتاج أقولها تاني.`, prep: "بنجهّز التسجيل…", hear: "بنكتب اللي قلته…", shape: "بنجمّع كلامي في نقط واضحة. وممكن أقفل الصفحة كمان.", studying: "بنكتب الـ Study Notes ونراجعها. كام دقيقة، وممكن أقفل الصفحة…",
       raw: "كلامي زي ما هو", refl: "التأملات", myRefl: "تأملاتي", notes: "Study Notes", unchecked: "المراجعة التانية ما اشتغلتش المرة دي، فمحتاج يتقرا مرة بتركيز.", foot: "الـ Study Notes بتوسّع أفكاري، فمش كل كلمة هنا كلامي. راجعها على الكتاب المقدس.", changed: "غيّرت كلامي بعد ما الملاحظات دي اتعملت.", day: n => `افتح يوم ${n}`,
@@ -32,24 +32,27 @@
   function wwClean(w, S) { // what Wiersbe's commentary says about my points; none: he doesn't speak of them, so nothing is shown
     if (!w || typeof w !== "object") return null; if (w.none === true) return { none: true };
     const src = o => o && typeof o === "object" ? { h: S(o.h), ref: S(o.ref), code: S(o.code), ch: o.ch | 0, en: S(o.en), ar: S(o.ar) } : null, one = o => ({ say: S(o.say), quote: S(o.quote), mean: S(o.mean), view: o.view === true, src: src(o.src) }), rows = x => (Array.isArray(x) ? x : []).filter(o => o && typeof o === "object");
-    const points = rows(w.points).map(o => ({ on: S(o.on), ...one(o) })).filter(o => o.on && o.say), plus = rows(w.plus).map(o => ({ word: S(o.word), ...one(o) })).filter(o => o.say);
+    const points = rows(w.points).map(o => ({ on: F.noStop(S(o.on)), ...one(o) })).filter(o => o.on && o.say), plus = rows(w.plus).map(o => ({ word: F.noStop(S(o.word)), ...one(o) })).filter(o => o.say);
     return points.length + plus.length ? { points, plus } : { none: true };
   }
+  // ed: I changed something in it by hand. kept: the words it still belongs to, though it was made from others. todo: the lines
+  // (places in trSlots) of the original (o) and of the translation (t) that still have to follow what I changed in the other one.
+  const edMarks = (n, deep) => { if (deep) return {}; const at = x => (Array.isArray(x) ? x : []).filter(i => Number.isInteger(i) && i >= 0), td = n.tr && n.todo ? { o: at(n.todo.o), t: at(n.todo.t) } : null; return { ...(n.ed === true ? { ed: true } : {}), ...(typeof n.kept === "string" && n.kept ? { kept: n.kept } : {}), ...(td && td.o.length + td.t.length ? { todo: td } : {}) }; };
   function vnClean(n, deep) {
     if (!n || typeof n !== "object") return null;
     const S = x => typeof x === "string" ? x : "", ver = v => v && typeof v === "object" && /^[1-3]?[A-Z]{2,3}$/.test(v.code) && Number.isInteger(v.ch) ? { code: v.code, ch: v.ch, from: v.from | 0, to: v.to | 0, en: S(v.en), ar: S(v.ar), text: S(v.text) } : null;
     if (n.kind === "mine") return mineClean(n, S, deep);
     const s = n.study && typeof n.study === "object" ? n.study : null, saw = strs(n.saw), me = strs(n.me);
-    return { ...(!deep && F.cleanTags(n.tags) ? { tags: F.cleanTags(n.tags), mine: n.mine === true } : {}), src: S(n.src), making: /^[a-f0-9]{24}$/.test(n.making) ? n.making : "", ...(n.stopped === true ? { stopped: true } : {}), lang: n.lang === "ar" ? "ar" : "en", title: S(n.title), passage: S(n.passage), saw, me, groups: groupsOf(n.groups, saw, me), verses: saw.map((_, k) => ver((n.verses || [])[k])), added: strs(n.added), eg: n.eg === true, chapters: strs(n.chapters), checked: n.checked === true,
+    return { ...(!deep && F.cleanTags(n.tags) ? { tags: F.cleanTags(n.tags), mine: n.mine === true } : {}), src: S(n.src), making: /^[a-f0-9]{24}$/.test(n.making) ? n.making : "", ...edMarks(n, deep), ...(n.stopped === true ? { stopped: true } : {}), lang: n.lang === "ar" ? "ar" : "en", title: F.noStop(S(n.title)), passage: S(n.passage), saw, me, groups: groupsOf(n.groups, saw, me), verses: saw.map((_, k) => ver((n.verses || [])[k])), added: strs(n.added), eg: n.eg === true, chapters: strs(n.chapters), checked: n.checked === true,
       tr: !deep && n.tr ? vnClean({ ...n.tr, verses: n.verses, groups: n.groups }, true) : null, // the same note in the other language
-      study: s && S(s.principle) ? { lang: s.lang === "ar" ? "ar" : "en", title: S(s.title), principle: S(s.principle), question: S(s.question), checked: s.checked === true, eg: s.eg === true, lv: s.lv === 1 ? 1 : 0,
-        sections: (Array.isArray(s.sections) ? s.sections : []).filter(Boolean).map(o => ({ heading: S(o.heading), verse: ver(o.verse), observation: S(o.observation), points: strs(o.points), apply: S(o.apply) })),
+      study: s && (S(s.principle) || s.question || [s.sections, s.live].some(l => Array.isArray(l) && l.length)) ? { lang: s.lang === "ar" ? "ar" : "en", title: F.noStop(S(s.title)), principle: S(s.principle), question: S(s.question), checked: s.checked === true, eg: s.eg === true, lv: s.lv === 1 ? 1 : 0,
+        sections: (Array.isArray(s.sections) ? s.sections : []).filter(Boolean).map(o => ({ heading: F.noStop(S(o.heading)), verse: ver(o.verse), observation: S(o.observation), points: strs(o.points), apply: S(o.apply) })),
         live: (Array.isArray(s.live) ? s.live : []).filter(Boolean).map(o => ({ word: S(o.word).replace(/[\s.:،,؛]+$/, ""), text: S(o.text) })), connect: s.connect && Number.isInteger(s.connect.day) && S(s.connect.text) ? { day: s.connect.day, text: s.connect.text, ...(F.isMine(s.connect.at) ? { at: s.connect.at } : {}) } : null, ...(s.wq === 1 ? { wq: 1 } : {}), ww: wwClean(s.ww, S) } : null };
   }
   const vnAll = i => { const id = snOf(i); if (!id) return null; if (!vnCache.has(id)) { const n = vnClean(store.get(vnKey(id))); if (n) vnCache.set(id, n); } return vnCache.get(id) || null; };
   // A personal entry whose words I changed shows my words as I wrote them, until I ask to have them organized again: only a recording
   // or a photo is organized by itself (Kamel, 30 Dec 2026). The organized one is kept, and is back when the words are the same again.
-  const vnOf = i => { const n = vnAll(i); return n && isMine(i) && rawOf(i) && n.src !== vHash(rawOf(i)) ? null : n; };
+  const vnOf = i => { const n = vnAll(i); return n && isMine(i) && rawOf(i) && ![n.src, n.kept].includes(vHash(rawOf(i))) ? null : n; };
   // What is on the screen follows the page's language: English page, English reflection; Arabic page, Arabic reflection.
   // trPick holds what they chose for one reflection with the globe (true: the other language), until the page's language changes or they leave the page: the Journal
   // is always in the app's language (Kamel, 30 Dec 2026: "always display the reflection cards in the language of the app"), photographed pages too.
@@ -145,7 +148,7 @@
     const ar = s.lang === "ar", L = NL[s.lang]; let c = 0;
     // On the page every point opens and closes by itself; in print they are all there.
     const pt = (h, body) => print ? `<section><h5>${h}</h5>${body}</section>` : fold(`${fid}|p${c++}`, false, "pt", `<h5>${h}</h5>`, body);
-    return `<div class="vnote study" ${vDir(s.lang)}>${s.title && !bare ? `<h3>${esc(s.title)}</h3>` : ""}<div class="principle"><h4 class="me">${esc(L.principle)}</h4><p>${esc(s.principle)}</p></div>
+    return `<div class="vnote study" ${vDir(s.lang)}>${s.title && !bare ? `<h3>${esc(s.title)}</h3>` : ""}${s.principle ? `<div class="principle"><h4 class="me">${esc(L.principle)}</h4><p>${esc(s.principle)}</p></div>` : ""}
       ${print ? "" : `<button type="button" class="link vall" data-all="${esc(fid)}" ${vDir(lang)}>${esc(vt().openAll)}</button>`}
       ${s.sections.map((o, k) => pt(`${k + 1}. ${esc(o.heading)}`, `${o.verse ? verseHtml(o.verse, ar, print) : ""}${o.observation ? `<p>${esc(o.observation)}</p>` : ""}${o.points.length ? `<ul>${o.points.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}${o.apply ? `<p><b>${esc(L.apply)}</b> ${esc(o.apply)}</p>` : ""}`)).join("")}
       ${s.ww && !s.ww.none ? pt(esc(L.ww), wwHtml(s)) : print ? "" : wwBar(fid, s.lang)}
@@ -184,13 +187,13 @@
     // One quiet line: the topics, copy, and three dots with everything else (K2, Kamel, 26 Dec 2026). Copy is only in the
     // open card: on every closed one it "looked noisy".
     const x = vtOf(k), tg = tagWord(k), top = at === "r", /* the full-screen entry has the globe and the pencil on top */ t0 = (at === "t" || isMine(k)) && !vBusy(k), tr = trNow(k), item = (attr, ic, s) => `<button type="button" ${attr}="${k}">${ic}<span>${esc(s)}</span></button>`;
-    const items = (t0 && vCanMake(k) && !(vJobs.get(k) || {}).err ? item("data-mk", PAGEIC, makeWord(k)) : "") + (t0 && !vBusy(k) && phLeft(k).length ? item("data-phr", PAGEIC, mt().phText) : "") + (tr.word && !top ? item("data-tr", GLOBE, tr.word) : "") + (t0 && !top ? item("data-edit", PENCIL, x.edWords) : "") + (t0 ? item("data-date", CALIC, mt().dateW) : "") + (tg ? item("data-tge", TAGIC, tg) : "") + (t0 ? item("data-kind", SWAP, isMine(k) ? mt().toBible : mt().toMine) : "") + (t0 ? item("data-rm", BIN, rmArm === k ? x.rm2 : x.rm) : "");
+    const items = (t0 && vCanMake(k) && !(vJobs.get(k) || {}).err ? item("data-mk", PAGEIC, makeWord(k)) : "") + (t0 && !vBusy(k) && phLeft(k).length ? item("data-phr", PAGEIC, mt().phText) : "") + (tr.word && !top ? item("data-tr", GLOBE, tr.word) : "") + (t0 && !top ? item("data-edit", PENCIL, vnOf(k) ? x.edit : x.edWords) : "") + (t0 ? item("data-date", CALIC, mt().dateW) : "") + (tg ? item("data-tge", TAGIC, tg) : "") + (t0 ? item("data-kind", SWAP, isMine(k) ? mt().toBible : mt().toMine) : "") + (t0 ? item("data-rm", BIN, rmArm === k ? x.rm2 : x.rm) : "");
     if (top) return (tr.note.includes("bad") ? tr.note : "") + (items && `<div class="cfoot mfoot"><details class="pop cmore" data-dots="r${k}"${dots === "r" + k ? " open" : ""}><summary aria-label="${esc(x.more2)}" title="${esc(x.more2)}">${DOTS}</summary><div class="popm">${items}</div></details></div>`);
     const more = items && !(tagsOn(k) && tagEdit === k) ? `<details class="pop cmore" data-dots="${at + k}"${dots === at + k ? " open" : ""}><summary aria-label="${esc(x.more2)}" title="${esc(x.more2)}">${DOTS}</summary><div class="popm">${items}</div></details>` : "", foot = tagBar(k, true) + (tagsOn(k) && tagEdit === k ? "" : copyBtn(k, "cpy") + more);
     return (at === "t" ? vTop(k) : "") + partsHtml(k, at + k, false, true) + (foot ? `<div class="cfoot" dir="${lang === "ar" ? "rtl" : "ltr"}">${foot}</div>` : "") + tr.note;
   }
   function cardHtml(k, at) {
-    const n = nOf(k), x = vtOf(k), plain = F.mdPlain(noteNow(k)).trim().replace(/\s+/g, " "), title = (n && n.title) || plain.slice(0, 160) || x.fresh, id = at + k, open = folds.has(id) ? folds.get(id) : at === "j" && !!jq.trim(), dir = n ? (n.lang === "ar" ? "rtl" : "ltr") : dirOf(title);
+    const n = nOf(k), x = vtOf(k), plain = F.mdPlain(noteNow(k)).trim().replace(/\s+/g, " "), title = (n && n.title) || F.noStop(plain.slice(0, 160)) || x.fresh, id = at + k, open = folds.has(id) ? folds.get(id) : at === "j" && !!jq.trim(), dir = n ? (n.lang === "ar" ? "rtl" : "ltr") : dirOf(title);
     const head = `<span class="ch"><b class="${n && n.title ? "" : "pl"}">${esc(title)}</b><span class="small">${[at === "j" && esc(ownDate(k, true)), n && esc(n.passage || ""), n && n.study ? `<span class="${vIsNew(k) ? "vnew" : ""}">${esc(x.notes)}</span>` : ""].filter(Boolean).join(" · ")}${trMark(k)}</span></span>`;
     return `<div class="rcard" data-k="${k}" data-at="${at}">${fold(id, open, "card", head, open ? cardBody(k, at) : "", dir)}${(at === "t" || isMine(k)) && GOOGLE_CLIENT_ID ? `<div class="vx" data-i="${k}">${voiceBar(k, true)}</div>` : ""}</div>`;
   }
@@ -211,8 +214,9 @@
   });
   // ---------- the same reflection in the other language ----------
   // Every line of a note, with how to put its translation back. Bible verses are not translated: each language shows its own.
-  const trSlots = n => { const s = n.study; return [[n, "title"], [n, "passage"], ...n.saw.map((_, k) => [n.saw, k]), ...n.me.map((_, k) => [n.me, k]), ...mineSlots(n),
-    ...(s ? [[s, "title"], [s, "principle"], [s, "question"], ...s.sections.flatMap(o => [[o, "heading"], [o, "observation"], ...o.points.map((_, k) => [o.points, k]), [o, "apply"]]), ...s.live.flatMap(o => [[o, "word"], [o, "text"]]), ...(s.connect ? [[s.connect, "text"]] : []), ...wwLines(s.ww)] : [])].filter(([o, k]) => o[k]); };
+  const trSlots = (n, all) => { // all: the empty ones too, so a line has the same place in both languages
+     const s = n.study; return [[n, "title"], [n, "passage"], ...n.saw.map((_, k) => [n.saw, k]), ...n.me.map((_, k) => [n.me, k]), ...mineSlots(n),
+    ...(s ? [[s, "title"], [s, "principle"], [s, "question"], ...s.sections.flatMap(o => [[o, "heading"], [o, "observation"], ...o.points.map((_, k) => [o.points, k]), [o, "apply"]]), ...s.live.flatMap(o => [[o, "word"], [o, "text"]]), ...(s.connect ? [[s.connect, "text"]] : []), ...wwLines(s.ww)] : [])].filter(([o, k]) => all || o[k]); };
   // A reflection without notes keeps its translation on this device, tied to the exact words it was made from.
   const TRK = "five-day-plan-tr", trAll = () => store.get(TRK) || {}, trRaw = k => trAll()[vHash(noteOf(k))] || "", trJobs = new Map();
   const noteNow = k => !vnOf(k) && trOn(k) && trRaw(k) || noteOf(k); // the words as shown: translated when they have no notes
@@ -324,8 +328,8 @@
       if ([...vJobs.values()].some(j => !j.err && !j.idle)) { wait = 5000; break; }
       const k = allRefs().filter(trNeeds).sort((a, b) => trFails(a) - trFails(b) || b - a)[0];
       if (k === undefined) {
-        const g = egStop ? undefined : allRefs().filter(q => grNeeds(q) || egNeeds(q) || lvNeeds(q) || tgNeeds(q) || wwNeeds(q)).sort((a, b) => b - a)[0]; if (g === undefined) break;
-        const [idOf, make] = grNeeds(g) ? [grId, vGroup] : egNeeds(g) ? [egId, vEgyptian] : lvNeeds(g) ? [lvId, vLive] : tgNeeds(g) ? [tgId, vTag] : [wwId, vWiersbe], id = idOf(g), err = await make(g);
+        const g = egStop ? undefined : allRefs().filter(q => edNeeds(q) || grNeeds(q) || egNeeds(q) || lvNeeds(q) || tgNeeds(q) || wwNeeds(q)).sort((a, b) => b - a)[0]; if (g === undefined) break;
+        const [idOf, make] = edNeeds(g) ? [edId, vFollow] : grNeeds(g) ? [grId, vGroup] : egNeeds(g) ? [egId, vEgyptian] : lvNeeds(g) ? [lvId, vLive] : tgNeeds(g) ? [tgId, vTag] : [wwId, vWiersbe], id = idOf(g), err = await make(g);
         if (make === vWiersbe && err === "eBusy") wwJobs.delete(g); // the free minute is full: it goes on by itself
         if (err === "eBusy" && trBusyN++ < 5) { wait = 60000; break; }
         if (err === "ePay" || err === "eLimit" || err === "eBusy") { egStop = true; break; }
@@ -421,12 +425,12 @@
   const vTop = k => vMaking(k) === "study" ? `<p class="vtop"><i aria-hidden="true"></i><span>${esc(vt().sReady)}</span></p>` : "";
 
   // ---------- the controls under the writing box ----------
-  const vBusy = k => { const j = vJobs.get(k); return !!(j && !j.err && !j.idle) || !!(vRec && vRec.i === k); };
+  const vBusy = k => { const j = vJobs.get(k); return !!(j && !j.err && !j.idle) || !!(vRec && vRec.i === k) || !!(ed && ed.k === k); }; // in the editor: nothing else touches it
   const vNo = i => `<div class="vrow vno"><button type="button" class="ghost vbtn" data-a="vCancel" data-i="${i}">${esc(vt().cancel)}</button></div>`;
   // In the writing box: record, and Done. Under a finished card: only what is running or still to do.
   function voiceBar(i, card) {
     const wait = vWait(i, card); if (wait) return wait;
-    const x = vtOf(i), j = vJobs.get(i), on = vRec && vRec.i === i, idle = !!(j && j.idle), busy = !!(j && !j.err && !idle), n = vnOf(i), raw = rawOf(i), stale = !!(n && raw && n.src !== vHash(raw));
+    const x = vtOf(i), j = vJobs.get(i), on = vRec && vRec.i === i, idle = !!(j && j.idle), busy = !!(j && !j.err && !idle), n = vnOf(i), raw = rawOf(i), stale = !!(n && raw && ![n.src, n.kept].includes(vHash(raw)));
     const msg = on ? vSay(x) : j ? j.say || x[j.err || j.st] : stale && card ? x.changed : "";
     const b = (id, cls, inner, dis, say) => `<button type="button" class="${cls} vbtn" data-a="${id}" data-i="${i}"${say ? ` aria-label="${esc(say)}" title="${esc(say)}"` : ""}${dis ? " disabled" : ""}>${inner}</button>`;
     // A recording made by mistake: nothing goes on before I say so.
@@ -488,7 +492,7 @@
   function vDone(k) { vHeard(k); edit.delete(dayOf(k)); redrawBox(k); if (!isMine(k) && vCanMake(k)) vAskMake(k); } // what I write or change in a personal entry stays as it is, and nothing is asked (Kamel, 30 Dec 2026)
   function vAskMake(k) {
     const d = $("askSheet"), x = vtOf(k), b = (id, cls, s) => `<button type="button" class="${cls} vbtn" data-a="${id}" data-i="${k}">${esc(s)}</button>`;
-    d.innerHTML = `<h3 id="askH">${esc(x.askQ)}</h3>${fewWords(k) ? `<p>${esc(x.askFew)}</p>` : ""}${b("vMakeNow", "solid", x.askYes)}${b("vMore", "ghost", x.more)}`;
+    d.innerHTML = `<h3 id="askH">${esc(x.askQ)}</h3>${fewWords(k) ? `<p>${esc(x.askFew)}</p>` : ""}${(vnAll(k) || {}).ed ? `<p>${esc(x.askEd)}</p>` : ""}${b("vMakeNow", "solid", x.askYes)}${b("vMore", "ghost", x.more)}`;
     if (!d.open) d.showModal(); d.focus(); // no ring around a button before I choose
   }
   document.addEventListener("click", e => { const b = e.target.closest("[data-mk]"); if (b) vMake(+b.dataset.mk); });
@@ -499,7 +503,7 @@
     pendSet(k); vJobs.delete(k); delete drafts[k]; edit.delete(dayOf(k)); if (isMine(k)) { if ($("reader").open) $("reader").close(); phOf(k).forEach(id => { phDrop(id); if (id[0] !== "l") phApi("DELETE", { id }).catch(() => {}); }); } recSet(k, { note: "", sn: "", ...(isMine(k) ? { ph: [] } : {}) }); state = F.cleanState(state); save(); render();
   }
   document.addEventListener("click", e => {
-    const ed = e.target.closest("[data-edit]"); if (ed) { openEdit(+ed.dataset.edit); return; }
+    const ed = e.target.closest("[data-edit]"); if (ed) { edOpen(+ed.dataset.edit); return; }
     const ad = e.target.closest("#addRefl"); if (ad) { const i = +ad.dataset.i, s = slotFree(i); if (s !== undefined) openEdit(s); return; }
     const rm = e.target.closest("[data-rm]"); if (!rm || !rm.closest(".rcard,.mfoot,.jc")) return; const k = +rm.dataset.rm; clearTimeout(rmT);
     if (rmArm === k) { rmArm = null; reflRemove(k); } else { const say = s => document.querySelectorAll(`[data-rm="${k}"]>span`).forEach(e => { e.textContent = s; }); rmArm = k; say(vt().rm2); rmT = setTimeout(() => { rmArm = null; say(vt().rm); }, 4000); } // the menu stays open
@@ -612,9 +616,9 @@
   const SHORT = 3, FEW = 6; // seconds, words
   const vAsk = (i, ask) => { edit.set(dayOf(i), i); job(i, { ask, idle: true }); };
   function vYes(i) { const a = (vJobs.get(i) || {}).ask; if (!a) return; if (a.words === undefined) vTake(i, { blob: a.blob }, true); else vPut(i, a.words); }
-  function vMakeNow(i) { $("askSheet").close(); vMake(i, true); }
+  function vMakeNow(i) { $("askSheet").close(); vMake(i, true, true); }
   // Back in the box, at the end of my words.
-  function vMore(i) { $("askSheet").close(); edit.set(dayOf(i), i); renderToday(); const e = $("todayNote"); if (e) { e.focus(); getSelection().selectAllChildren(e); getSelection().collapseToEnd(); } }
+  function vMore(i) { $("askSheet").close(); if (isMine(i)) return mineOpen(i); edit.set(dayOf(i), i); renderToday(); const e = $("todayNote"); if (e) { e.focus(); getSelection().selectAllChildren(e); getSelection().collapseToEnd(); } }
   const vAgain = i => { vDropRec(i); vStart(i); };
   let lameP = null;
   const lame = () => lameP || (lameP = new Promise((ok, no) => { const s = document.createElement("script"); s.src = "/five-day-plan/voice-lame.js"; s.onload = ok; s.onerror = () => { lameP = null; s.remove(); no(new Error("lame")); }; document.head.appendChild(s); }));
@@ -673,18 +677,20 @@
   const vPatch = (k, p) => { recSet(k, p); state = F.cleanState(state); save(); };
   // Saves the note, points the day at it, then removes the one it replaces.
   // live: says if it is still wanted once it is saved (it may have been cancelled meanwhile).
-  async function vnSave(i, n, gen, live) {
+  // more: what changes in the day together with it. In one go, or the second change carries the same time and the server drops it.
+  async function vnSave(i, n, gen, live, more) {
     const had = snOf(i), { id } = await vApi("POST", null, { note: n }); if (gen !== vGen || live && !live() || had && !snOf(i)) // removed meanwhile (topics, a translation): it stays removed
     { vApi("DELETE", { id }).catch(() => {}); return false; }
-    const old = snOf(i); vnKeep(id, n); vPatch(i, { sn: id });
+    const old = snOf(i); vnKeep(id, n); vPatch(i, { sn: id, ...more });
     if (old) { vnDrop(old); vApi("DELETE", { id: old }).catch(() => {}); }
     return true;
   }
   const bare = s => s.replace(/[\u2066\u2069]/g, "");
-  async function vMake(i, sure) {
-    if (needSignIn(() => vMake(i, sure))) return;
+  async function vMake(i, sure, anew) { // anew: I said yes to replacing what I changed by hand
+    if (needSignIn(() => vMake(i, sure, anew))) return;
     const raw = rawOf(i), gen = vGen; if (!raw) return job(i);
     if (!sure && fewWords(i) && !isMine(i)) return vAskMake(i); // at least a sentence (Kamel, 25 Dec 2026)
+    if (!anew && (vnAll(i) || {}).ed) { edit.delete(dayOf(i)); job(i); redrawBox(i); return vAskMake(i); }
     edit.delete(dayOf(i)); // the box closes: from here the reflection is a note with its progress under it
     vQueue(i, false); if (isMine(i)) mineRead(i);
   }
@@ -769,7 +775,7 @@
     const j = vJobs.get(i) || {}, n = vnOf(i);
     if (j.pics) (j.pics.some(p => !p.id) ? vPhotos : vRead)(i, j.pics); else if (j.mp3) vTake(i, j.mp3); else if (j.study && n && n.src === vHash(rawOf(i))) vStudy(i); else vMake(i, true);
   }
-  function voiceReset(mineToo) { vGen++; store.set(VPK, {}); vNew.clear(); vNewSave(); [...naps].forEach(f => f()); trPick.clear(); trJobs.clear(); try { localStorage.removeItem(TRK); localStorage.removeItem(TRF); } catch (e) {} if (vRec) vRec.drop = true; vStop(); recDropAll(); allRefs().forEach(k => { if (snOf(k) && !isMine(k)) vnDrop(snOf(k)); }); vJobs.clear(); vnCache.clear(); vnTried.clear(); if (token) vApi("DELETE", { all: "1", ...(mineToo ? { mine: "1" } : {}) }).catch(() => {}); }
+  function voiceReset(mineToo) { vGen++; store.set(VPK, {}); vNew.clear(); vNewSave(); [...naps].forEach(f => f()); trPick.clear(); trJobs.clear(); try { localStorage.removeItem(TRK); localStorage.removeItem(TRF); localStorage.removeItem(EDK); } catch (e) {} if (vRec) vRec.drop = true; vStop(); recDropAll(); allRefs().forEach(k => { if (snOf(k) && !isMine(k)) vnDrop(snOf(k)); }); vJobs.clear(); vnCache.clear(); vnTried.clear(); if (token) vApi("DELETE", { all: "1", ...(mineToo ? { mine: "1" } : {}) }).catch(() => {}); }
   // Pressing a button here must not take the focus out of the writing box first: that redraws the day and loses the press.
   document.addEventListener("mousedown", e => { if (e.target.closest(".vbtn,.wkind,.pop>summary")) e.preventDefault(); });
   document.addEventListener("click", e => {
