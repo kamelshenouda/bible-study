@@ -3,14 +3,14 @@
   // saved note per day: state.days[i].sn is its id. Open to everyone; making notes asks for sign-in first.
   const VT = {
     en: { rec: "Record", stop: "Stop", file: "Voice memo", other: "Another way to add my voice", edWords: "Edit my words", more2: "More for this reflection", make: "Make my Study Notes", again: "Make my Study Notes again", edit: "Edit", done: "Done", rm: "Remove", rm2: "Tap again to remove", add: "Add another reflection", nth: n => `Reflection ${n}`, fresh: "New reflection", openAll: "Open all", closeAll: "Close all", size: "Text size", smaller: "Smaller text", bigger: "Bigger text", copy: "Copy this reflection", copied: "Copied", cpQ: "What do I want to copy?", cpStudy: "My Study Notes", cpAll: "All of them", noCopy: "Couldn't copy", toAr: "Translate to Arabic", toEn: "Translate to English", mTr: "Translated", mOr: "Original", orig: "View original", trans: "View translation", trBusy: "Translating…", retry: "Try again", study: "Write Study Notes", cancel: "Cancel", yes: "Yes, go on", recAgain: "Record again", qShort: "That recording was very short. Should I use it?", qFew: w => `Only a few words were heard: “${w}” Should I make notes from them?`, askQ: "Make my Study Notes now?", askFew: "That’s only a few words. A full sentence gives better notes.", askYes: "Yes, make them", askEd: "They are made new, so what I changed by hand in them is replaced.", more: "Continue editing",
-      recOn: "Listening. Tap Stop to finish.", recOnI: "Listening. I can open my Bible app and come back. Tap Stop to finish.", recOnA: "Listening. This phone may turn the microphone off when I leave this page. Tap Stop to finish.",
+      recOn: "Listening. Tap Stop to finish.", recOnI: "Listening. I can open my Bible app and come back. Tap Stop to finish.", recOnH: "Listening. If I open another app, recording pauses, and goes on when I come back. Tap Stop to finish.", recOnA: "Listening. This phone may turn the microphone off when I leave this page. Tap Stop to finish.",
       kBack: c => `My recording of ${c} is still here. Its words aren't written down yet.`, kCut: c => `The phone turned the microphone off. My ${c} so far is saved.`, goOn: "Continue recording", muted: "The phone paused the microphone. What I say now isn't recorded.", gap: c => `The microphone was off for ${c} while I was away. If I said something then, I need to say it again.`, prep: "Preparing my recording…", hear: "Writing down what I said…", shape: "Gathering my words into clear points. I can also close the page.", studying: "Writing my Study Notes, then checking them. A few minutes. I can close this page…",
       raw: "My own words", refl: "Reflections", myRefl: "My reflections", notes: "Study Notes", unchecked: "The second check didn't run this time, so it needs one careful read.", foot: "Study Notes open up my ideas, so not every word here is mine. Weigh them against Scripture.", changed: "I changed my words after these notes were made.", day: n => `Open Day ${n}`,
       eMic: "The microphone is blocked. Allow it in the browser settings, or write instead.", eNone: "No speech was heard in that recording.", eLong: "That recording is longer than 10 minutes. Please try a shorter one.", eRead: "This audio file couldn't be opened.", ePay: "This month's free AI credit has run out. My words are saved, so I can make the notes later.", eBusy: "Many people are making notes right now. My words are saved. Try again in a minute.", eLimit: "That's today's limit for making notes. My words are saved, so I can go on tomorrow.", eFull: "This day's box is full, so the end of the recording didn't fit.", eNet: "That didn't go through. My words are still here.", eStudy: "The Study Notes didn't come through. My reflection is saved.",
       sReady: "My reflections are ready. I can read them while my Study Notes are being written.", sWrite: "Writing my Study Notes", sTime: "A few minutes. I can also close the page.", nNew: "Ready", parts: ["Kingdom Principle", "What the passage says", "In my life", "A question to think about"],
       wait: "This is taking longer than usual. It goes on by itself, now or when I come back.", off: "I'm offline. My words are saved, and my notes go on by themselves when I'm back online.", wHear: "The connection is slow. Still trying by itself. Keep this page open…", wPay: "This month's free AI credit has run out. My words are saved, and the notes will be made by themselves when it's back.", wLimit: "That's today's limit for making notes. My words are saved, and the notes will be made by themselves tomorrow." },
     ar: { rec: "سجّل", stop: "وقّف", file: "تسجيل من عندي", other: "طريقة تانية أضيف بيها صوتي", edWords: "عدّل كلامي", more2: "حاجات تانية للتأمل ده", make: "اعمل الـ Study Notes", again: "اعمل الـ Study Notes تاني", edit: "عدّل", done: "تمام", rm: "امسح", rm2: "دوس تاني علشان تمسح", add: "ضيف تأمل تاني", nth: n => `تأمل ${n}`, fresh: "تأمل جديد", openAll: "افتح الكل", closeAll: "اقفل الكل", size: "حجم الخط", smaller: "صغّر الخط", bigger: "كبّر الخط", copy: "انسخ التأمل", copied: "اتنسخ", cpQ: "عايز أنسخ إيه؟", cpStudy: "الـ Study Notes بتاعتي", cpAll: "كله", noCopy: "ماعرفتش أنسخ", toAr: "ترجم للعربي", toEn: "ترجم للإنجليزي", mTr: "مترجم", mOr: "الأصل", orig: "شوف الأصل", trans: "شوف الترجمة", trBusy: "بنترجم…", retry: "جرّب تاني", study: "اكتب الـ Study Notes", cancel: "إلغاء", yes: "أيوه، كمّل", recAgain: "سجّل تاني", qShort: "التسجيل ده قصير أوي. أستخدمه؟", qFew: w => `اتسمع كلام قليل بس: «${w}» أعمل منه ملاحظات؟`, askQ: "أعمل الـ Study Notes دلوقتي؟", askFew: "دول كام كلمة بس. جملة كاملة هتطلّع ملاحظات أحسن.", askYes: "أيوه، اعملها", askEd: "هتتعمل من جديد، فاللي عدّلته فيها بإيدي هيتغيّر.", more: "أكمّل كتابة",
-      recOn: "التسجيل شغال. دوس وقّف علشان تخلّص.", recOnI: "التسجيل شغال. أقدر أفتح تطبيق الكتاب المقدس وأرجع. دوس وقّف علشان تخلّص.", recOnA: "التسجيل شغال. التليفون ده ممكن يقفل المايك لو سبت الصفحة. دوس وقّف علشان تخلّص.",
+      recOn: "التسجيل شغال. دوس وقّف علشان تخلّص.", recOnI: "التسجيل شغال. أقدر أفتح تطبيق الكتاب المقدس وأرجع. دوس وقّف علشان تخلّص.", recOnH: "التسجيل شغال. لو فتحت تطبيق تاني هيقف شوية، ويكمّل لما أرجع. دوس وقّف علشان تخلّص.", recOnA: "التسجيل شغال. التليفون ده ممكن يقفل المايك لو سبت الصفحة. دوس وقّف علشان تخلّص.",
       kBack: c => `تسجيلي (${c}) لسه هنا، وكلامه لسه ما اتكتبش.`, kCut: c => `التليفون قفل المايك. اللي سجّلته (${c}) محفوظ.`, goOn: "كمّل التسجيل", muted: "التليفون وقّف المايك. اللي بقوله دلوقتي مش بيتسجّل.", gap: c => `المايك كان مقفول ${c} وأنا برّه الصفحة. لو قلت حاجة ساعتها، محتاج أقولها تاني.`, prep: "بنجهّز التسجيل…", hear: "بنكتب اللي قلته…", shape: "بنجمّع كلامي في نقط واضحة. وممكن أقفل الصفحة كمان.", studying: "بنكتب الـ Study Notes ونراجعها. كام دقيقة، وممكن أقفل الصفحة…",
       raw: "كلامي زي ما هو", refl: "التأملات", myRefl: "تأملاتي", notes: "Study Notes", unchecked: "المراجعة التانية ما اشتغلتش المرة دي، فمحتاج يتقرا مرة بتركيز.", foot: "الـ Study Notes بتوسّع أفكاري، فمش كل كلمة هنا كلامي. راجعها على الكتاب المقدس.", changed: "غيّرت كلامي بعد ما الملاحظات دي اتعملت.", day: n => `افتح يوم ${n}`,
       eMic: "المايك مقفول. اسمح بيه من إعدادات المتصفح، أو اكتب بدل ما تسجّل.", eNone: "مفيش كلام مسموع في التسجيل ده.", eLong: "التسجيل أطول من 10 دقايق. جرّب واحد أقصر.", eRead: "ملف الصوت ده ما اتفتحش.", ePay: "الرصيد المجاني للشهر ده خلص. كلامي محفوظ، وأقدر أعمل الملاحظات بعدين.", eBusy: "ناس كتير بتعمل ملاحظات دلوقتي. كلامي محفوظ. جرّب تاني بعد دقيقة.", eLimit: "وصلت لحد النهارده في عمل الملاحظات. كلامي محفوظ، وأقدر أكمّل بكرة.", eFull: "مربع اليوم ده اتملى، فآخر التسجيل ما دخلش.", eNet: "ما وصلش. كلامي لسه هنا.", eStudy: "الـ Study Notes ما وصلتش. تأملي محفوظ.",
@@ -187,7 +187,7 @@
     // One quiet line: the topics, copy, and three dots with everything else (K2, Kamel, 26 Dec 2026). Copy is only in the
     // open card: on every closed one it "looked noisy".
     const x = vtOf(k), tg = tagWord(k), top = at === "r", /* the full-screen entry has the globe and the pencil on top */ t0 = (at === "t" || isMine(k)) && !vBusy(k), tr = trNow(k), item = (attr, ic, s) => `<button type="button" ${attr}="${k}">${ic}<span>${esc(s)}</span></button>`;
-    const items = (t0 && vCanMake(k) && !(vJobs.get(k) || {}).err ? item("data-mk", PAGEIC, makeWord(k)) : "") + (t0 && !vBusy(k) && phLeft(k).length ? item("data-phr", PAGEIC, mt().phText) : "") + (tr.word && !top ? item("data-tr", GLOBE, tr.word) : "") + (t0 && !top ? item("data-edit", PENCIL, vnOf(k) ? x.edit : x.edWords) : "") + (t0 ? item("data-date", CALIC, mt().dateW) : "") + (tg ? item("data-tge", TAGIC, tg) : "") + (t0 ? item("data-kind", SWAP, isMine(k) ? mt().toBible : mt().toMine) : "") + (t0 ? item("data-rm", BIN, rmArm === k ? x.rm2 : x.rm) : "");
+    const items = (t0 && vCanMake(k) && !(vJobs.get(k) || {}).err ? item("data-mk", PAGEIC, makeWord(k)) : "") + (t0 && !vBusy(k) && phLeft(k).length ? item("data-phr", PAGEIC, mt().phText) : "") + (tr.word && !top ? item("data-tr", GLOBE, tr.word) : "") + (t0 && !top ? item("data-edit", PENCIL, vnOf(k) ? x.edit : x.edWords) : "") + (t0 || at === "j" ? item("data-pin", PINIC, pinWord(k)) : "") + (t0 ? item("data-date", CALIC, mt().dateW) : "") + (tg ? item("data-tge", TAGIC, tg) : "") + (t0 ? item("data-kind", SWAP, isMine(k) ? mt().toBible : mt().toMine) : "") + (t0 ? item("data-rm", BIN, rmArm === k ? x.rm2 : x.rm) : "");
     if (top) return (tr.note.includes("bad") ? tr.note : "") + (items && `<div class="cfoot mfoot"><details class="pop cmore" data-dots="r${k}"${dots === "r" + k ? " open" : ""}><summary aria-label="${esc(x.more2)}" title="${esc(x.more2)}">${DOTS}</summary><div class="popm">${items}</div></details></div>`);
     const more = items && !(tagsOn(k) && tagEdit === k) ? `<details class="pop cmore" data-dots="${at + k}"${dots === at + k ? " open" : ""}><summary aria-label="${esc(x.more2)}" title="${esc(x.more2)}">${DOTS}</summary><div class="popm">${items}</div></details>` : "", foot = tagBar(k, true) + (tagsOn(k) && tagEdit === k ? "" : copyBtn(k, "cpy") + more);
     return (at === "t" ? vTop(k) : "") + partsHtml(k, at + k, false, true) + (foot ? `<div class="cfoot" dir="${lang === "ar" ? "rtl" : "ltr"}">${foot}</div>` : "") + tr.note;
@@ -201,7 +201,7 @@
   const ownDate = (k, bare) => { const d = whenOf(k); return +d === +dayWhen(dayOf(k)) ? "" : (bare ? "" : " · ") + fmtLong(d); };
   const readHtml = i => refs(i).map((k, _, a) => { const n = nOf(k); vSeen(k); // the reader shows the Study Notes open
     return `<section class="rone card lit">${n || noteNow(k).trim() ? copyBtn(k, "cpy") : ""}${ownDate(k) ? `<span class="label">${esc(ownDate(k, true))}</span>` : ""}${n && n.title ? `<h3 class="rtt" dir="${dirOf(n.title)}">${esc(n.title)}</h3>` : ""}${partsHtml(k, "r" + k, true)}${isMine(k) ? mineBar(k) : ""}${a.length > 1 ? `<div class="ctools"><button type="button" class="ghost" data-edit="${k}">${esc(vt().edit)}</button></div>` : ""}</section>`; }).join("");
-  const listHtml = i => refs(i).reverse().map(k => cardHtml(k, "j")).join("");
+  const listHtml = i => refs(i).reverse().filter(k => !pinned(k)).map(k => cardHtml(k, "j")).join("");
   document.addEventListener("click", e => {
     const s = e.target.closest("[data-fold] > summary"); if (s) {
       const d = s.parentNode, b = d.querySelector(".fb"), c = d.closest(".rcard"), k = c && parseFloat(c.dataset.k), fresh = c && !d.open && vIsNew(k); /* a day's second reflection is 20.1 */
@@ -500,7 +500,7 @@
   function reflRemove(k) {
     if (needSignIn(() => {})) return;
     const old = snOf(k); if (old) { vnDrop(old); vApi("DELETE", { id: old }).catch(() => {}); }
-    pendSet(k); vJobs.delete(k); delete drafts[k]; edit.delete(dayOf(k)); if (isMine(k)) { if ($("reader").open) $("reader").close(); phOf(k).forEach(id => { phDrop(id); if (id[0] !== "l") phApi("DELETE", { id }).catch(() => {}); }); } recSet(k, { note: "", sn: "", ...(isMine(k) ? { ph: [] } : {}) }); state = F.cleanState(state); save(); render();
+    pendSet(k); vJobs.delete(k); delete drafts[k]; edit.delete(dayOf(k)); if (isMine(k)) { if ($("reader").open) $("reader").close(); phOf(k).forEach(id => { phDrop(id); if (id[0] !== "l") phApi("DELETE", { id }).catch(() => {}); }); } recSet(k, { note: "", sn: "", pin: false, ...(isMine(k) ? { ph: [] } : {}) }); state = F.cleanState(state); save(); render();
   }
   document.addEventListener("click", e => {
     const ed = e.target.closest("[data-edit]"); if (ed) { edOpen(+ed.dataset.edit); return; }
@@ -514,11 +514,21 @@
   // Tested by Kamel (25 Dec 2026): Safari on the iPhone keeps recording while another app is in front. Chrome on Android
   // doesn't: after some seconds the page gets silence, and nothing tells it.
   const ANDROID = /Android/i.test(navigator.userAgent), IPHONE = /iPhone|iPad/.test(navigator.userAgent) && !/CriOS|FxiOS|EdgiOS/.test(navigator.userAgent);
-  const vSay = x => vRec.muted ? x.muted : vRec.gap ? x.gap(vClock(vRec.gap)) : IPHONE ? x.recOnI : ANDROID ? x.recOnA : x.recOn;
-  // kept: a recording that was cut off, to go on with ({ secs, parts, r }).
-  async function vStart(i, kept) {
+  const vSay = x => vRec.muted ? x.muted : vRec.gap ? x.gap(vClock(vRec.gap)) : isIos && installed ? x.recOnH : IPHONE ? x.recOnI : ANDROID ? x.recOnA : x.recOn;
+  // The iPhone takes the microphone from a Home Screen app that is not in front; Safari keeps it.
+  const AWAY = 10 * 60e3; // away for longer than this, it asks before the microphone goes on again
+  // Cut off while I was in another app: it goes on by itself once I'm back. When it can't, the three buttons are there.
+  function vBack(i, kept, at) {
+    const go = () => {
+      if (document.hidden) return; document.removeEventListener("visibilitychange", go); const gone = Date.now() - at;
+      if (!vRec && token && vKept(i) === kept && gone < AWAY && kept.secs < VMAX - 5) vStart(i, kept, gone / 1000);
+    };
+    if (document.hidden) document.addEventListener("visibilitychange", go); else go();
+  }
+  // kept: a recording that was cut off, to go on with ({ secs, parts, r }). gone: it goes on by itself, after so many seconds away.
+  async function vStart(i, kept, gone) {
     if (vRec || needSignIn(() => vStart(i, kept))) return;
-    const me = vRec = { i, secs: () => kept ? kept.secs : 0 }; if (!kept) recDrop(i); vJobs.delete(i); edit.set(dayOf(i), i); renderVoice();
+    const me = vRec = { i, gap: gone >= 2 ? gone : 0, secs: () => kept ? kept.secs : 0 }; if (!kept) recDrop(i); vJobs.delete(i); edit.set(dayOf(i), i); renderVoice();
     const stopAll = []; let sound = null; try { sound = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {} // made during the tap, or the iPhone keeps it silent
     if (sound) stopAll.push(() => { sound.close().catch(() => {}); });
     try {
@@ -531,22 +541,24 @@
       const tick = setInterval(() => { const s = me.secs(), e = vHere("vTime"); if (e) e.textContent = vMin(s); if (s >= VMAX - 1) vStop(); }, 250);
       stopAll.push(() => clearInterval(tick));
       mr.ondataavailable = e => { if (e.data.size) { chunks.push(e.data); recAdd(r, before.length, e.data, me.secs()); } };
+      let went = 0, here = 0, cut = null; // when I left, when I came back, and where the phone took the microphone
+      const taken = () => { if (isIos && installed && document.hidden && mr.state === "recording") { cut = own(); mr.stop(); } }; // ends there, not in silence
       // Stopped by me: its words are written down. Stopped by the phone: it waits, and I choose.
-      mr.onstop = () => { const secs = me.secs(), parts = chunks.length ? [...before, part()] : before; stopAll.forEach(f => f()); vRec = null; if (me.drop) vForget(i); else if (me.stop) vTake(i, { blob: parts, secs }); else { edit.set(dayOf(i), i); job(i, { kept: { i, secs, parts, r }, why: "cut", idle: true }); } };
+      mr.onstop = () => { const secs = cut === null ? me.secs() : base + cut, parts = chunks.length ? [...before, part()] : before; stopAll.forEach(f => f()); vRec = null; if (me.drop) vForget(i); else if (me.stop) vTake(i, { blob: parts, secs }); else { const k = { i, secs, parts, r }; edit.set(dayOf(i), i); job(i, { kept: k, why: "cut", idle: true }); if (document.hidden || Date.now() - here < 5000) vBack(i, k, went || Date.now()); } };
       // The microphone taken away for a while: by a phone call, or because another app is in front.
       let off = 0; if (track.muted) me.muted = true;
-      track.onmute = () => { off = own(); me.muted = true; renderVoice(); };
+      track.onmute = () => { off = own(); me.muted = true; renderVoice(); taken(); };
       track.onunmute = () => { if (!me.muted) return; const s = own() - off; me.muted = false; if (s >= 2) me.gap = s; renderVoice(); };
       let left = 0; const seen = async () => {
-        if (document.hidden) { left = own(); if (mr.state === "recording") mr.requestData(); return; } // saved up to here, in case the page is closed
-        awake(); const from = left, away = own() - from;
-        await new Promise(ok => setTimeout(ok, 1500)); if (vRec !== me || mr.state !== "recording" || document.hidden) return;
-        if (track.muted) { mr.stop(); return; } // it doesn't come back by itself
+        if (document.hidden) { left = own(); went = Date.now(); if (mr.state === "recording") mr.requestData(); if (track.muted) taken(); return; } // saved up to here, in case the page is closed
+        here = Date.now(); awake(); const from = left, away = own() - from;
+        await new Promise(ok => setTimeout(ok, ANDROID ? 1500 : 700)); if (vRec !== me || mr.state !== "recording" || document.hidden) return;
+        if (track.muted) { cut = Math.max(from, off); mr.stop(); return; } // it doesn't come back by itself: vBack opens it again
         if (ANDROID && away >= 5) { mr.requestData(); await new Promise(ok => setTimeout(ok, 300)); const s = await vQuiet(part(), from, own()); if (vRec === me && s >= 4) { me.gap = Math.min(s, away); renderVoice(); } }
       };
       document.addEventListener("visibilitychange", seen); stopAll.push(() => document.removeEventListener("visibilitychange", seen));
       awake(); me.mr = mr; mr.start(1000); if (sound) try { vWave(me, sound, stream); } catch (e) {} renderVoice();
-    } catch (e) { stopAll.forEach(f => f()); vRec = null; job(i, kept ? { kept, why: "back", mic: true, idle: true } : { err: "eMic" }); }
+    } catch (e) { stopAll.forEach(f => f()); vRec = null; job(i, kept ? gone === undefined ? { kept, why: "back", mic: true, idle: true } : { kept, why: "cut", idle: true } : { err: "eMic" }); }
   }
   // The wave of my voice while recording (Kamel, 26 Dec 2026): one bar for each moment, the newest at the end of the line.
   // It shows the real sound: when I'm quiet, or the phone has turned the microphone off, there are only dots. It only

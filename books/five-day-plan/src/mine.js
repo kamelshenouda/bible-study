@@ -3,14 +3,14 @@
   // Notes: "organizing everything I have said in points and paragraphs with title in case needed". Two folders, and one view with both.
   // An entry lives in state.mine, under the moment it was begun; what it was organized into is a saved note, like a reflection's.
   const MT = {
-    en: { folds: { all: "All", bible: "Bible", mine: "Personal" }, which: "Which journal", find: "Search my journal…", add: "New personal entry", name: "Personal", ph: "What's on my mind?", fresh: "New entry", empty: "What's on my mind today?", first: "Write or record",
+    en: { folds: { all: "All", bible: "Bible", mine: "Personal", pin: "Pinned" }, pin: "Pin to the top", unpin: "Unpin", pinDone: "Pinned to the top.", pinOff: "Not pinned any more.", pin0: "Nothing is pinned yet", pin0P: "The three dots on any card have “Pin to the top”. It stays first, and it shows here too.", which: "Which journal", find: "Search my journal…", add: "New personal entry", name: "Personal", ph: "What's on my mind?", fresh: "New entry", empty: "What's on my mind today?", first: "Write or record",
       n: n => n === 1 ? "1 entry" : `${n} entries`, exH: "Export my journal", exMine: "My personal journal", exAll: "My journal", more2: "More for this entry", askQ: "Organize my words again?", askYes: "Yes, organize them", askEd: "It is made new, so what I changed by hand in it is replaced.", make: "Organize my words", again: "Organize my words again",
       copy: "Copy this entry", myRefl: "My organized words", qFew: w => `Only a few words were heard: “${w}” Should I keep them?`, shape: "Organizing my words…", recOnI: "Listening. I can open another app and come back. Tap Stop to finish.", wait: "This is taking longer than usual. It goes on by itself.", off: "I'm offline. My words are saved, and they'll be organized when I'm back online.",
       ePay: "This month's free AI credit has run out. My words are saved, so I can organize them later.", eBusy: "Many people are using this right now. My words are saved. Try again in a minute.", eLimit: "That's today's limit. My words are saved, so I can organize them tomorrow.", wPay: "This month's free AI credit has run out. My words are saved, and they'll be organized when it's back.", wLimit: "That's today's limit. My words are saved, and they'll be organized tomorrow.",
       toBible: "Make it a Bible reflection", toMine: "Make it personal", kDay: "Which reading is it about?", kMine: "Make this personal?", kLose: "My words stay. The Study Notes made from them are removed.", dateW: "Change the date", dateGo: "Save the date", dateDone: d => `The date is ${d} now.`, kNo: "Not now", kDone: n => `It's a reflection on Day ${n} now.`, kDoneMine: "It's in my personal journal now.", kConnect: "Connected to my personal journal", kOpen: "Open that entry", exPick: "Which journal?", soH: "And my personal journal?", soKeep: "Keep it", soDel: "Delete it too",
       phAdd: "Add a photo", phText: "Bring out the text", phAsk: n => n > 1 ? "Bring out the text in these photos?" : "Bring out the text in this photo?", phYes: "Yes, bring out the text", phNo: "No, just keep the photo", look: "Looking at my photo…", read: "Reading my photo…", phMax: "Up to 6 photos in one entry.", phOnly: "Photo", phNone: "No words were found in this photo. The photo stays here.", phCheck: l => `I need to check: ${l}`, phOr: (a, b) => b ? `“${a}” (or “${b}”?)` : `“${a}”`,
       ePhoto: "This photo couldn't be opened.", ePhNet: "That didn't go through. My photo is still here.", ePhPay: "This month's AI credit has run out. My photo is saved, so I can read it later.", ePhLimit: "That's today's limit. My photo is saved, so I can read it tomorrow." },
-    ar: { folds: { all: "الكل", bible: "الكتاب المقدس", mine: "شخصي" }, which: "أنهي يوميات", find: "دوّر في يومياتي…", add: "يوميات شخصية جديدة", name: "شخصي", ph: "إيه اللي في بالي؟", fresh: "يوميات جديدة", empty: "إيه اللي في بالي النهارده؟", first: "أكتب أو أسجّل",
+    ar: { folds: { all: "الكل", bible: "الكتاب المقدس", mine: "شخصي", pin: "المثبّت" }, pin: "ثبّته فوق", unpin: "شيل التثبيت", pinDone: "اتثبّت فوق.", pinOff: "التثبيت اتشال.", pin0: "مافيش حاجة مثبّتة لسه", pin0P: "في التلات نقط على أي كارت هتلاقي «ثبّته فوق». هيفضل أول واحد، وهيظهر هنا كمان.", which: "أنهي يوميات", find: "دوّر في يومياتي…", add: "يوميات شخصية جديدة", name: "شخصي", ph: "إيه اللي في بالي؟", fresh: "يوميات جديدة", empty: "إيه اللي في بالي النهارده؟", first: "أكتب أو أسجّل",
       n: n => n === 1 ? "مرة واحدة" : n === 2 ? "مرتين" : n < 11 ? `${n} مرات` : `${n} مرة`, exH: "تصدير يومياتي", exMine: "يومياتي الشخصية", exAll: "يومياتي", more2: "حاجات تانية", askQ: "أرتّب كلامي تاني؟", askYes: "أيوه، رتّبه", askEd: "هيترتّب من جديد، فاللي عدّلته فيه بإيدي هيتغيّر.", make: "رتّب كلامي", again: "رتّب كلامي تاني",
       copy: "انسخ الكلام", myRefl: "كلامي بعد الترتيب", qFew: w => `اتسمع كلام قليل بس: «${w}» أحتفظ بيه؟`, shape: "بنرتّب كلامي…", recOnI: "التسجيل شغال. أقدر أفتح تطبيق تاني وأرجع. دوس وقّف علشان تخلّص.", wait: "واخدة وقت أكتر من العادي. بتكمّل لوحدها.", off: "مافيش إنترنت. كلامي محفوظ، وهيترتّب لما النت يرجع.",
       ePay: "الرصيد المجاني للشهر ده خلص. كلامي محفوظ، وأقدر أرتّبه بعدين.", eBusy: "ناس كتير بتستخدمها دلوقتي. كلامي محفوظ. جرّب تاني بعد دقيقة.", eLimit: "وصلت لحد النهارده. كلامي محفوظ، وأقدر أرتّبه بكرة.", wPay: "الرصيد المجاني للشهر ده خلص. كلامي محفوظ، وهيترتّب لما يرجع.", wLimit: "وصلت لحد النهارده. كلامي محفوظ، وهيترتّب بكرة.",
@@ -22,14 +22,14 @@
   const makeWord = k => vtOf(k)[snOf(k) ? "again" : "make"];
   const mineWhen = k => F.iso(dateOf(k)) !== F.iso(new Date(k)) ? mt().name : fmt(new Date(k), { hour: lang === "ar" ? "numeric" : "2-digit", minute: "2-digit" }); // the hour it was begun, unless I gave it another date
 
-  // ---------- the two folders, or both together ----------
-  const FOLDS = ["all", "bible", "mine"];
+  // ---------- the two folders, both together, or the pinned ones ----------
+  const FOLDS = ["all", "bible", "mine", "pin"];
   let jFold = "all"; // the Journal always opens on All (Kamel, 29 Dec 2026)
   function foldSet(f) { if (f !== jFold) { jf = "all"; jAll = false; } jFold = f; }
   // Newest first. In one view a personal entry stands by its date among the reading days. The one in the writing box isn't listed.
   const byDate = (ks, when) => { const at = new Map(ks.map(k => [k, F.iso(when(k))])); return ks.sort((x, y) => at.get(x) < at.get(y) ? 1 : at.get(x) > at.get(y) ? -1 : 0); }; // what shares a date keeps its order
   const journalDays = (what = jFold) => { const m = what === "bible" ? [] : mineIds().filter(k => k !== mineAt()), b = what === "mine" ? [] : jIds();
-    return byDate([...m, ...b].sort((x, y) => y - x), dayWhen); };
+    return byDate([...m, ...b].filter(i => what !== "pin" || keysOf(i).some(pinned)).sort((x, y) => y - x), dayWhen); };
   const countOf = ids => ids.some(isMine) ? mt().n(ids.length) : t().journalH(ids.length);
   const exTitle = ids => !ids.some(isMine) ? t().exTitle : ids.every(isMine) ? mt().exMine : mt().exAll;
   const PLUS = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5.5v13M5.5 12h13"/></svg>';
@@ -51,7 +51,7 @@
   function mineOpen(k, quiet) { // quiet: a recording that came back, so the keyboard stays away
     if ($("reader").open) $("reader").close();
     for (const j of [...edit.keys()]) if (isMine(j) && j !== k) edit.delete(j);
-    edit.set(k, k); if (jFold === "bible") foldSet("all");
+    edit.set(k, k); if (jFold === "bible" || jFold === "pin") foldSet("all");
     if (view !== "journal") go("journal"); else renderJournal();
     const n = $("mineNote"); if (!n) return; n.scrollIntoView({ block: "center" }); if (quiet) return;
     if (document.activeElement === n) n.blur(); // the cursor was left in it with the keyboard away: focusing it again would do nothing
