@@ -85,6 +85,8 @@
 - A recording can have parts, one for each time the microphone was opened; `vEncode` joins them into one MP3.
 - The recorder stopping without Stop or Cancel means the phone did it: nothing is sent, and the same three buttons show. A short pause (`mute`) is said with its length.
 - Chrome on Android gives silence in the background and tells the page nothing, so there the page listens to the part recorded while away and says so when 4 seconds or more had no sound at all. Not tested on a real Android phone. Neither is a reload during a recording on a real iPhone.
+- 1 Jan 2027: recording from the Home Screen icon on the iPhone stopped when another app was opened ("this is something important to me"). The iPhone takes the microphone from a Home Screen app behind another app; no page can prevent it. So there: the part ends where the microphone went, and the recording goes on by itself on coming back (`vBack`, away under 10 minutes, otherwise it asks), saying how long the microphone was off. The text says so beforehand, and "Record in Safari" opens Safari itself (`x-safari-https:`, iOS 17+, not documented by Apple) with a new entry ready (`?rec=mine`); it never starts the microphone by itself.
+- Not tested on a real iPhone: whether iOS lets the microphone open again without a tap (if not, Continue recording shows), and the Safari link.
 - Test: `node tests/five-day-plan-voice.e2e.mjs away`.
 
 ## Spoken reflections (trial, 23 Dec 2026)
@@ -184,7 +186,7 @@ He sent iPhone's Add to Home Screen sheet (a plain "F", a long name) and said "L
 - A new Home Screen app gets a copy of Safari's cookies, not its storage. The sign-in is a cookie already; language, colours, look and text size are now also in one (`fdp-prefs`).
 - Reminder (`src/homeapp.js`, `api/five-day-plan-push.js`, `api/five-day-plan-remind.js`, `api/_push.js`): in the menu, for signed-in readers with a plan. On iPhone only the installed app can have it. It names what is left to read, says nothing when the day is read, and on Friday and Saturday speaks only when a day was missed. Vercel Schedules (`vercel.json`) runs every 15 minutes and on the Hobby plan can start 15 minutes late, so the page says "around". The site's key pair is made once and kept in Redis (`five-day-plan-push-key`): never delete it, or every reminder stops.
 - Tapping a reminder only brings an open app forward, never reloads it, so a recording goes on.
-- Not tested on a real iPhone yet: recording while in another app (one report says the installed app loses the microphone, although Safari keeps it), Google's sign-in window, and the reminder itself.
+- Not tested on a real iPhone yet: Google's sign-in window, and the reminder itself.
 - Test: `node tests/five-day-plan-app.e2e.mjs`, same build as the other browser tests.
 
 **Round or square** (Kamel, 25 Dec 2026, 20:55: "How about making the reflection cards also round or square so that they match each other?"). In By book the corners follow Menu > Days (`cardShape`, `html[data-shape]`): with Rings the reflection cards are round, and so are the book cards, tags, photos and Journal tiles (24px outside, 15px inside, tags as pills), because he also asked for one radius everywhere; with Squares all are 6px. A fold now rises in only when it is opened by hand (`.op`), so a redraw no longer moves the words.
