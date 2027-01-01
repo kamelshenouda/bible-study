@@ -102,7 +102,7 @@ Adam=آدم #adam @GEN 5:1-2
 Reu=رعو > Serug=سروج @GEN 11:20 > Nahor=ناحور #nahor @11:22 > Terah=تارح #terah @11:24
   Haran=هاران #haran @11:26
     Lot=لوط #lot @11:31
-      Moab=موآب @19:37, Ben-ammi=بن عمي @19:38
+      Moab=موآب #moab @19:37, Ben-ammi=بن عمي #ben-ammi @19:38
     Milcah=ملكة #milcah, Iscah=يسكة #iscah @11:29
   Nahor=ناحور #nahor-b @11:26
     Uz=عوص #uz-n, Buz=بوز, Kemuel=قموئيل @22:21

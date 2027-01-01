@@ -159,6 +159,7 @@ He tapped record by mistake, stopped at once, and notes were made from "So."
 ## Swiping between days, and one corner radius (25 Dec 2026)
 
 - A finger moving left or right on Today goes to the next or previous day, in every look (`touchstart`/`touchend` before the `#today` click handler in `app.js`; mirrored in Arabic). On the two cards it first slides from one card to the other; past the last or first card it changes the day. The strip of days still slides by itself. It does nothing while writing or recording, for slanted moves, or from the outer 20px, which is Safari's own Back.
+- The row of days is one element that stays when Today is drawn again (`drawToday` in `app.js`, 1 Jan 2027): replacing it sent it to day 1 after a visit to the Journal, made it jump instead of slide, and took it from under the finger. Drawn while hidden, it is centred on the selected day when it shows. News from the sync waits until the finger is lifted (`whenLifted`).
 - Kamel: "Let the radius be the same in all". Day squares, book cards, reflections, photos and the writing box are all 6px in the looks. Buttons stay pills and ticks stay round.
 
 ## The reflections section (25 Dec 2026)
@@ -229,7 +230,7 @@ He sent iPhone's Add to Home Screen sheet (a plain "F", a long name) and said "L
 
 Kamel: "a plus button before everything that will allow me to add a personal journal note", two kinds of journal in different folders, "and I can switch between both, or have one view that has everything". When finished: not Study Notes, but "organizing everything I have said in points and paragraphs with title in case needed".
 
-- **Where:** Journal tab, `src/mine.js`. The row on top is the plus, then All · Bible · Personal (`#jFold`). It always opens on All. The writing box is in `#jNew`: the same editor, recording, full page and floating box as a reflection.
+- **Where:** Journal tab, `src/mine.js`. The row on top is All · Bible · Personal (`#jFold`). The plus (`#jAdd`) floats at the bottom right above the bar, in Arabic too, "closer to the thumb … without having it covering the tab, navbar or anything" (1 Jan 2027); it stays while the box is open, because tapping it again asks for the iPhone's keyboard again, and goes away while recording or while a card's menu is open. It always opens on All. The writing box is in `#jNew`: the same editor, recording, full page and floating box as a reflection.
 - **Data:** `state.mine = { "<ms it was begun>": { d, note, sn?, t } }`. A removed entry stays with an empty note and its `t`, so no device brings it back. Entries merge one by one by `t`. Pages send `v: 4`; `keepMore` protects entries from older pages. The key works like a day's key everywhere (`isMine(k)`, `dateOf`, `noteOf`, `recSet`, `vnOf`).
 - **Organized note:** saved like a reflection's, `{ kind: "mine", lang, title, parts: [{ h, items: [{ k: "p"|"b", s }] }], checked, tr }`, made by `tidy()` in `api/_voice.js` (`make` with `mine: true`). Everything said stays, only in order; nothing is added. Always a title and a heading for each part (Kamel, 29 Dec).
 - **Connections:** the 6 latest personal entries go along as `others` when Study Notes are made, so a note may link to one (`connect.at`). Nothing is added to the personal entry. They have no topics.

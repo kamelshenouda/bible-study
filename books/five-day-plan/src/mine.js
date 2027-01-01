@@ -34,8 +34,9 @@
   const exTitle = ids => !ids.some(isMine) ? t().exTitle : ids.every(isMine) ? mt().exMine : mt().exAll;
   const PLUS = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5.5v13M5.5 12h13"/></svg>';
   function drawFolders() {
-    const x = mt(), h = `<button type="button" class="jplus" data-mine-new aria-label="${esc(x.add)}" title="${esc(x.add)}">${PLUS}</button><div class="jfs" role="group" aria-label="${esc(x.which)}">${FOLDS.map(f => `<button type="button" data-fd="${f}" aria-pressed="${jFold === f}">${esc(x.folds[f])}</button>`).join("")}</div>`, e = $("jFold");
+    const x = mt(), h = `<div class="jfs" role="group" aria-label="${esc(x.which)}">${FOLDS.map(f => `<button type="button" data-fd="${f}" aria-pressed="${jFold === f}">${esc(x.folds[f])}</button>`).join("")}</div>`, e = $("jFold");
     if (e.jh !== h) e.innerHTML = e.jh = h; // left alone when nothing changed, so the focus stays
+    const p = $("jAdd"); if (p.title !== x.add) { p.innerHTML = PLUS; p.title = x.add; p.setAttribute("aria-label", x.add); }
     mineBox();
   }
   const mineEmpty = () => mineAt() ? "" : `<div class="mempty"><h3>${esc(mt().empty)}</h3><button type="button" class="solid" data-mine-new>${esc(mt().first)}</button></div>`;
