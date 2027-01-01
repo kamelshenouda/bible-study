@@ -67,12 +67,12 @@
   const openTopic = x => { const r = $("reader"); if (r.open) r.close(); tagEdit = null; foldSet("bible"); jTop = true; jt = x; go("journal"); window.scrollTo(0, 0); };
   document.addEventListener("click", e => {
     const b = e.target.closest("[data-jtop],[data-jt],[data-jt2],[data-th],[data-tg],[data-tge],[data-tgx],[data-tga]"); if (!b) return; const d = b.dataset, box = b.closest(".tags"), k = box ? +box.dataset.k : +d.tge;
-    const back = s => { const n = (box && box.closest("#reader") || document).querySelector(`.tags[data-k="${k}"] ${s}`); if (n) n.focus({ preventScroll: true }); };
+    const inRead = !box && $("reader").open, back = s => { const n = (inRead ? $("reader") : box && box.closest("#reader") || document).querySelector(`.tags[data-k="${k}"] ${s}`); if (n) n.focus({ preventScroll: true }); };
     if (d.jtop !== undefined) { jTop = !!d.jtop; renderJournal(); document.querySelector(`[data-jtop="${d.jtop}"]`).focus({ preventScroll: true }); }
     else if (d.jt || d.jt2) { jt = d.jt || d.jt2; renderJournal(); if (d.jt2) window.scrollTo(0, 0); $("jtRow").querySelector('[aria-pressed="true"]').focus({ preventScroll: true }); }
     else if (d.th) { const l = threadOf(jt).reverse(); rIds = look() ? l : [...new Set(l.map(dayOf))]; rAt = rIds.indexOf(look() ? +d.th : dayOf(+d.th)); const r = $("reader"); if (!r.open) r.showModal(); renderReader(); }
     else if (d.tg) openTopic(d.tg);
-    else if (d.tge) { tagEdit = tagEdit === k ? null : k; trShow(k); if (view === "journal" && !$("reader").open) renderJournal(); back(".tge"); }
+    else if (d.tge) { tagEdit = tagEdit === k ? null : k; trShow(k); if (view === "journal" && !$("reader").open) renderJournal(); back(".tge"); if (inRead) { const e = $("reader").querySelector(".tags.on"); if (e) e.scrollIntoView({ block: "center" }); } }
     else if (d.tgx) { tagSet(k, tagsOf(k).filter(t => t !== d.tgx)); back(".tge"); }
     else if (d.tga) { tagSet(k, [...tagsOf(k), d.tga]); back(".tge"); }
   });

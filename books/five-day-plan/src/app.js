@@ -967,12 +967,12 @@
     const i = rIds[rAt]; if (i === undefined) { d.close(); return; }
     const prev = lang === "ar" ? "›" : "‹", next = lang === "ar" ? "‹" : "›";
     d.setAttribute("aria-label", tx.journalL);
-    d.innerHTML = `<div class="rtop"><button type="button" class="shx" id="rX" aria-label="${esc(tx.close)}">✕</button><span class="small" role="status">${esc(tx.rOf(rAt + 1, rIds.length))}</span><span class="rtr">${sizer()}${refs(i).length < 2 ? `<button type="button" class="ghost" id="rEdit" data-edit="${refs(i)[0] ?? i}">${esc(tx.rEdit)}</button>` : ""}</span></div>
+    d.innerHTML = `<div class="rtop"><button type="button" class="shx" id="rX" aria-label="${esc(tx.close)}">✕</button><span class="small" role="status">${esc(tx.rOf(rAt + 1, rIds.length))}</span><span class="rtr">${refs(i).length < 2 ? readMenu(refs(i)[0] ?? i) : ""}</span></div>
       <article class="rbody"><span class="label">${esc(fmtLong(dayWhen(i)))} · ${esc(isMine(i) ? mineWhen(i) : tx.dayRow(i + 1))}</span>${isMine(i) ? "" : `<h2 class="grad">${esc(otP(i))} · ${esc(ntP(i))}</h2>`}${readHtml(i)}${phOf(i).length ? `<div class="phs rph">${thumbs(i, false)}</div>` : ""}</article>
       <div class="rnav"><button type="button" class="ghost" id="rPrev"${rAt >= rIds.length - 1 ? " disabled" : ""}>${prev} ${esc(tx.rEarlier)}</button><button type="button" class="ghost" id="rNext"${rAt <= 0 ? " disabled" : ""}>${esc(tx.rLater)} ${next}</button></div>`;
     d.scrollTop = 0; hydratePhotos();
   }
-  const rStep = k => { const n = rAt + k; if (n < 0 || n >= rIds.length) return; rAt = n; renderReader(); const b = $(k > 0 ? "rPrev" : "rNext"); if (b && !b.disabled) b.focus(); };
+  const rStep = k => { const n = rAt + k; if (n < 0 || n >= rIds.length) return; rAt = n; dots = null; renderReader(); const b = $(k > 0 ? "rPrev" : "rNext"); if (b && !b.disabled) b.focus(); };
   // Export: a PDF booklet (print → Save as PDF) or a Markdown text file; all, this month, or chosen dates.
   let exFmt = "pdf", exRange = "all", exFrom = "", exTo = "";
   let exWhat = "all"; // which of the two journals; "" until it is chosen: with both kinds it asks every time (Kamel, 29 Dec 2026)
@@ -1061,8 +1061,9 @@
     }
   }
   let toastTimer = null;
-  function toast(msg) {
-    const el = $("toast"), sh = $("sheet"); (sh.open ? sh : document.querySelector(".wrap")).appendChild(el); el.textContent = msg; el.classList.add("show");
+  const toastEl = $("toast"); // kept: the open page is drawn again with the message in it
+  function toast(msg) { // in the open page, which covers everything behind it
+    const el = toastEl, top = [$("sheet"), $("reader")].find(d => d.open); (top || document.querySelector(".wrap")).appendChild(el); el.textContent = msg; el.classList.add("show");
     clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
   }
   function celebrate(i, from) {

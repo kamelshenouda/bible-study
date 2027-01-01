@@ -300,7 +300,7 @@
     const L = look(), tx = t(), x = lk(), d = $("reader"), cur = rIds[rAt], full = lookKeys();
     rIds = rIds.filter(k => full.includes(k)); if (!rIds.length) { d.close(); return; }
     rAt = rIds.includes(cur) ? rIds.indexOf(cur) : Math.min(rAt, rIds.length - 1);
-    const k = rIds[rAt], i = dayOf(k), n = nOf(k), o = lookItem(k), raw = noteOf(k).trim(), has = refs(i).includes(k), v = vnOf(k), tr = v ? v.tr : trRaw(k), trName = tr && trOn(k) ? vt().orig : tr ? vt().trans : trLang(k) === "ar" ? vt().toEn : vt().toAr;
+    const k = rIds[rAt], i = dayOf(k), n = nOf(k), o = lookItem(k), raw = noteOf(k).trim();
     const day = `${esc(dayMonth(o.d))} · ${esc(isMine(k) ? mineWhen(k) : tx.dayRow(i + 1))}`, h1 = n && n.title ? `<h2 dir="${dirOf(n.title)}" class="${lng(n.title)}">${esc(n.title)}</h2>` : "", pics = phOf(i).length ? `<div class="phs rph">${thumbs(i, false)}</div>` : "";
     const bar = trBar(k), busy = trJobs.has(k), lab = l => `<span class="label">${esc(l)}</span>`, refl = n ? reflPart(n, "l" + k) + ownWords(k, "l" + k) : "", notes = n && n.study ? studyPart(n, "l" + k) : "";
     let body = n ? "" : raw ? rawHtml(k) : "";
@@ -314,8 +314,8 @@
     if (L === 3 && body && !isMine(k)) body = `<div class="card lit">${body}</div>`; // E2 Light, as on Today's cards
     d.setAttribute("aria-label", tx.vJournal);
     const nav = `<div class="rnav"><button type="button" id="rPrev"${rAt >= rIds.length - 1 ? " disabled" : ""}>${fwdIc(false)}<span>${esc(tx.rEarlier)}</span></button><span class="small num" role="status" aria-label="${esc(tx.rOf(rAt + 1, rIds.length))}">${rAt + 1} / ${rIds.length}</span><button type="button" id="rNext"${rAt <= 0 ? " disabled" : ""}><span>${esc(tx.rLater)}</span>${fwdIc(true)}</button></div>`;
-    d.innerHTML = `<div class="rtop"><button type="button" class="kico" id="rX" aria-label="${esc(x.back)}">${fwdIc(false)}</button><span class="rtr">${has && GOOGLE_CLIENT_ID ? `<button type="button" class="kico" data-tr="${k}" aria-label="${esc(trName)}" title="${esc(trName)}" aria-pressed="${!!tr && trOn(k)}">${GLOBE}</button>` : ""}${n || raw ? copyBtn(k, "kico") : ""}<button type="button" class="kico kaa" id="kAa" aria-label="${esc(vt().size)}" aria-expanded="${d.classList.contains("sz")}">Aa</button><button type="button" class="kico" data-edit="${k}" aria-label="${esc(tx.rEdit)}">${PENCIL}</button></span></div><div class="kszr">${sizer()}</div>
-      <article class="rbody">${L === 2 ? `<div class="ke khead"><span class="kd"><small>${esc(shortOf(o.d))}</small><b class="num">${o.d.getDate()}</b></span><div class="kx"><span class="kl">${isMine(k) ? esc(mt().name) : esc(otP(i)) + " · " + esc(ntP(i))}</span>${h1}</div></div>` : `<span class="kl klab${L === 3 ? " ac" : ""}"><bdi>${L === 3 ? esc(isMine(k) ? mt().name : o.where) : day}</bdi></span>${h1}`}${busy ? bar : ""}${body}${isMine(k) ? mineBar(k) : ""}${pics}${tagBar(k)}${busy || isMine(k) ? "" : bar}${isMine(k) ? cardBody(k, "r") : ""}${L === 1 ? "" : `<p class="ks kend">${day}</p>`}${L === 2 ? nav : ""}</article>
+    d.innerHTML = `<div class="rtop"><button type="button" class="kico" id="rX" aria-label="${esc(x.back)}">${fwdIc(false)}</button><span class="rtr">${readMenu(k)}</span></div>
+      <article class="rbody">${L === 2 ? `<div class="ke khead"><span class="kd"><small>${esc(shortOf(o.d))}</small><b class="num">${o.d.getDate()}</b></span><div class="kx"><span class="kl">${isMine(k) ? esc(mt().name) : esc(otP(i)) + " · " + esc(ntP(i))}</span>${h1}</div></div>` : `<span class="kl klab${L === 3 ? " ac" : ""}"><bdi>${L === 3 ? esc(isMine(k) ? mt().name : o.where) : day}</bdi></span>${h1}`}${busy ? bar : ""}${body}${readBar(k)}${pics}${tagBar(k)}${busy ? "" : bar}${L === 1 ? "" : `<p class="ks kend">${day}</p>`}${L === 2 ? nav : ""}</article>
       ${L === 2 ? `<nav class="tabbar ktabs">${$("tabbar").innerHTML}</nav>` : nav}`;
     d.scrollTop = 0; hydratePhotos();
   }
@@ -331,5 +331,4 @@
   $("reader").addEventListener("click", e => {
     const v = e.target.closest(".ktabs [data-v]"); if (v) { $("reader").close(); document.querySelector(`#tabbar [data-v="${v.dataset.v}"]`).click(); return; }
     const s = e.target.closest("[data-kseg]"); if (s) { lkSeg = s.dataset.kseg; const y = $("reader").scrollTop; renderReader(); $("reader").scrollTop = y; document.querySelector(`[data-kseg="${lkSeg}"]`).focus({ preventScroll: true }); return; }
-    if (e.target.closest("#kAa")) { const on = $("reader").classList.toggle("sz"); $("kAa").setAttribute("aria-expanded", on); }
   });

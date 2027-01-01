@@ -65,7 +65,7 @@
   // Redraws an entry wherever it shows: the box, the list and the reader.
   function mineDraw(k) {
     if (view === "journal") renderJournal();
-    const r = $("reader"); if (r.open && rIds[rAt] === k) { const y = r.scrollTop; renderReader(); r.scrollTop = y; }
+    const r = $("reader"); if (r.open && dayOf(rIds[rAt]) === dayOf(k)) { const y = r.scrollTop; renderReader(); r.scrollTop = y; }
   }
   // While its words are being organized an entry is open full screen, and turns into the organized one there.
   function mineRead(k) {
@@ -73,7 +73,7 @@
     zFrom = k; if (!look()) return openReader(k);
     rIds = lookKeys(jFold); if (!rIds.includes(k)) rIds = lookKeys("mine"); rAt = rIds.indexOf(k); r.showModal(); renderReader();
   }
-  const mineBar = k => GOOGLE_CLIENT_ID ? `<div class="vx" data-i="${k}">${voiceBar(k, true)}</div>` : "";
+  const mineBar = k => GOOGLE_CLIENT_ID ? `<div class="vx" data-i="${k}">${voiceBar(k, true)}</div>` : "", readBar = k => isMine(k) || vJobs.has(k) ? mineBar(k) : ""; // in the open page: what is being made from it
   document.addEventListener("click", e => {
     if (e.target.closest("[data-mine-new]")) return mineNew();
     const f = e.target.closest("[data-fd]"); if (f) { foldSet(f.dataset.fd); renderJournal(); document.querySelector(`[data-fd="${jFold}"]`).focus({ preventScroll: true }); }
