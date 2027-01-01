@@ -567,6 +567,7 @@
   const phDrop = id => { phCache.delete(id); try { localStorage.removeItem(phKey(id)); } catch (e) {} (async () => (await phBox()).delete(phKey(id)))().catch(() => {}); };
   function hydratePhotos() {
     document.querySelectorAll("img[data-pid]:not([src])").forEach(async im => { const d = await getPhoto(im.dataset.pid); if (d) im.src = d; else im.closest(".ph,.jcov").classList.add("gone"); });
+    mosaics();
   }
   // Shrink a picked photo to a JPEG of at most `max` characters (~400 KB; longest side 1600px, then smaller if needed).
   async function shrink(file, side = 1600, max = 400000) {
@@ -611,7 +612,7 @@
     if (id[0] !== "l" && token) phApi("DELETE", { id }).catch(() => {});
   }
   const thumbs = (i, edit, max) => { const ids = phOf(i), shown = max ? ids.slice(0, max) : ids, tx = t();
-    return shown.map(id => `<span class="ph"><button type="button" class="phv" data-pv="${id}" aria-label="${esc(tx.photoOpen)}"><img data-pid="${id}" alt=""></button>${edit ? `<button type="button" class="phx" data-rm="${id}" data-i="${i}" aria-label="${esc(tx.photoRm)}">×</button>` : ""}</span>`).join("")
+    return shown.map(id => `<span class="ph"><button type="button" class="phv" data-pv="${id}" data-pd="${i}" aria-label="${esc(tx.photoOpen)}"><img data-pid="${id}" alt=""></button>${edit ? `<button type="button" class="phx" data-rm="${id}" data-i="${i}" aria-label="${esc(tx.photoRm)}">×</button>` : ""}</span>`).join("")
       + (max && ids.length > max ? `<span class="ph more">+${ids.length - max}</span>` : ""); };
   const GRID = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 4v17M13 4v17M18 4v17"/><path d="M5 13l1 1 2-2" stroke-width="1.6"/></svg>`;
   const CAM = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>`;
@@ -1253,10 +1254,10 @@
     if (e.target.closest("#rPrev")) { rStep(1); return; } if (e.target.closest("#rNext")) { rStep(-1); return; }
   });
   $("reader").addEventListener("keydown", e => { if (e.key !== "ArrowLeft" && e.key !== "ArrowRight" || e.target.matches("input")) return; const earlier = (e.key === "ArrowLeft") !== (lang === "ar"); rStep(earlier ? 1 : -1); });
-  $("reader").addEventListener("cancel", e => { const lb = $("lbox"); if (lb && !lb.hidden) { e.preventDefault(); closePhoto(); } else if (cardOf(readNow())) { e.preventDefault(); readBack(); } });
+  $("reader").addEventListener("cancel", e => { if (cardOf(readNow())) { e.preventDefault(); readBack(); } });
   { let x0 = null; $("reader").addEventListener("touchstart", e => { x0 = e.touches[0].clientX; }, { passive: true });
     $("reader").addEventListener("touchend", e => { if (zHeld || x0 === null || $("lbox") && !$("lbox").hidden) return; const dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) < 60) return; rStep((dx > 0) !== (lang === "ar") ? 1 : -1); }); }
-  $("reader").addEventListener("close", () => { trPick.clear(); if (view === "journal") renderJournal();  const lb = $("lbox"); if (lb) { lb.hidden = true; document.body.appendChild(lb); } const a = document.querySelector(`#journal .eh[data-r="${rIds[rAt]}"]`) || document.querySelector(`#journal [data-co="${readNow()}"]`); if (a) a.focus({ preventScroll: true }); });
+  $("reader").addEventListener("close", () => { trPick.clear(); if (view === "journal") renderJournal(); const a = document.querySelector(`#journal .eh[data-r="${rIds[rAt]}"]`) || document.querySelector(`#journal [data-co="${readNow()}"]`); if (a) a.focus({ preventScroll: true }); });
   $("expBtn").onclick = () => { exWhat = jIds().length && mineIds().length ? "" : "all"; const d = $("expSheet"); d.showModal(); renderExp(); const x = $("exX"); if (x) x.focus(); };
   $("expSheet").addEventListener("click", e => {
     const d = $("expSheet");
@@ -1355,19 +1356,9 @@
     const a = e.target.closest("#addPh"); if (a) { if (!needSignIn(() => { const x = $("phIn"); if (x) x.click(); })) $("phIn").click(); else render(); return; }
     const x = e.target.closest(".phx"); if (x) { removePhoto(+x.dataset.i, x.dataset.rm); return; }
     const v = e.target.closest(".phv"); if (v) { openPhoto(v.dataset.pv, v); return; }
-    if (e.target.closest("#lbox")) closePhoto();
   });
   document.addEventListener("change", e => { if (e.target.id === "phIn" && e.target.files.length) { const i = +e.target.dataset.i, f = [...e.target.files]; e.target.value = ""; addPhotos(i, f); } });
-  let lbFrom = null;
-  async function openPhoto(id, from) {
-    const d = await getPhoto(id); if (!d) return;
-    lbFrom = from; let lb = $("lbox");
-    if (!lb) { lb = document.createElement("div"); lb.id = "lbox"; lb.setAttribute("role", "dialog"); lb.setAttribute("aria-modal", "true"); document.body.appendChild(lb); }
-    (document.querySelector("dialog.reader[open]") || document.body).appendChild(lb); lb.innerHTML = `<img src="${d}" alt=""><button type="button" class="lbx" aria-label="${esc(t().close || "Close")}">×</button>`; lb.hidden = false;
-    lb.querySelector(".lbx").focus();
-  }
-  function closePhoto() { const lb = $("lbox"); if (!lb || lb.hidden) return; lb.hidden = true; lb.innerHTML = ""; if (lbFrom && lbFrom.isConnected) lbFrom.focus(); }
-  document.addEventListener("keydown", e => { if (e.key === "Escape") closePhoto(); });
+/*@gallery*/
 /*@homeapp*/
 /*@drive*/
   let armed = null;
