@@ -28,25 +28,20 @@
     if (view === "journal") renderJournal(); else if (view === "today") renderToday(); if (r.open) { renderReader(); r.scrollTop = y; } toast(on ? mt().pinDone : mt().pinOff);
   }
   document.addEventListener("click", e => { const b = e.target.closest("[data-pin]"); if (b) pinSet(+b.dataset.pin); });
-  function cardMenu(k) {
-    const x = vtOf(k), tr = trNow(k), busy = vBusy(k), item = (a, ic, s) => `<button type="button" ${a}="${k}">${ic}<span>${esc(s)}</span></button>`;
-    return (copyParts(k).length ? item("data-copy", COPY, x.copy) : "") + (!busy && vCanMake(k) && !(vJobs.get(k) || {}).err ? item("data-mk", PAGEIC, makeWord(k)) : "") + (!busy && phLeft(k).length ? item("data-phr", PAGEIC, mt().phText) : "") + (tr.word ? item("data-tr", GLOBE, tr.word) : "")
-      + (busy ? "" : item("data-pin", PINIC, pinWord(k)) + item("data-edit", PENCIL, vnOf(k) ? x.edit : x.edWords) + item("data-date", CALIC, mt().dateW) + item("data-kind", SWAP, isMine(k) ? mt().toBible : mt().toMine) + (GOOGLE_CLIENT_ID ? item("data-rm", BIN, rmArm === k ? x.rm2 : x.rm) : ""));
-  }
   function cardOne(k) {
-    const i = dayOf(k), n = nOf(k), d = whenOf(k), M = isMine(k), title = n && n.title, pics = refs(i)[0] === k || !refs(i).length ? phOf(i) : [], id = "c" + k, x = vtOf(k), items = cardMenu(k), big = picBig(), sum = cardSum(k);
+    const i = dayOf(k), n = nOf(k), d = whenOf(k), M = isMine(k), title = n && n.title, pics = refs(i)[0] === k || !refs(i).length ? phOf(i) : [], id = "c" + k, x = vtOf(k), big = picBig(), sum = cardSum(k);
     const where = n && n.passage || otP(i) + " · " + ntP(i), name = title || F.mdPlain(noteNow(k)).trim().replace(/\s+/g, " ").slice(0, 90) || x.fresh;
     return `<article class="jc${M ? " my" : ""}${pinned(k) ? " pinned" : ""}${pics.length && big ? " pic" : ""}" data-ck="${k}">${big ? cardTop(pics) : ""}<button type="button" class="jo" data-co="${k}" aria-label="${esc(t().rOpen + ": " + name)}"></button>${pinned(k) ? `<span class="jpin" role="img" aria-label="${esc(mt().folds.pin)}">${PINIC}</span>` : ""}
       <div class="jb" inert>${title ? `<h3 dir="${dirOf(title)}">${esc(title)}</h3>` : ""}${sum || (pics.length && !big && !title ? `<div class="vnote jsum" ${vDir(lang)}><p>${esc(mt().phOnly)}</p></div>` : "")}</div><div class="vx jv" data-i="${k}">${GOOGLE_CLIENT_ID && vJobs.has(k) ? voiceBar(k, true) : ""}</div>
       <div class="jh"><span class="jw">${M ? PENCIL : BOOKIC}${M ? `<i>${esc(mt().name)}</i>` : `<bdi>${esc(where)}</bdi>`}<small>${esc(fmtDay(d))}</small></span><span class="jmk">${trMark(k)}${big ? "" : cardClip(pics.length)}</span>
-      <details class="pop cmore" data-dots="${id}"${dots === id ? " open" : ""}><summary aria-label="${esc(x.more2)}" title="${esc(x.more2)}">${DOTS}</summary><div class="popm">${items}</div></details></div></article>`;
+      ${dotsMenu(id, x.more2, actMenu(k, "jc"))}</div></article>`;
   }
   function drawCards(keys) {
     lkList = keys; $("journal").innerHTML = keys.length ? `<div class="jcs">${pinTop(keys).map(cardOne).join("")}</div>` : `<p class="sub jnone">${esc(t().jNone)}</p>`;
     hydratePhotos();
   }
   // The three dots stand at the card's foot: their menu opens upwards, or down where only that has room; never past the screen's top.
-  $("journal").addEventListener("toggle", e => { const d = e.target; if (!d.open || !d.matches(".jc .cmore")) return; const r = d.getBoundingClientRect(), m = d.querySelector(".popm"), h = m.offsetHeight + 12, dn = r.top < h && innerHeight - ($("tabbar").offsetHeight || 0) - r.bottom > h;
+  document.addEventListener("toggle", e => { const d = e.target; if (!d.open || !d.matches(":is(.jc,.rcard) .cmore")) return; const r = d.getBoundingClientRect(), m = d.querySelector(".popm"), h = m.offsetHeight + 12, dn = r.top < h && innerHeight - ($("tabbar").offsetHeight || 0) - r.bottom > h;
     d.classList.toggle("dn", dn); m.style.marginBottom = dn ? "" : Math.min(0, r.top - h) + "px"; }, true);
   const cardOf = k => document.querySelector(`#journal .jc[data-ck="${k}"]`);
   const readNow = () => { const k = rIds[rAt]; return !look() && dayOf(zFrom) === k ? zFrom : k; }; // the entry on the page
@@ -62,7 +57,7 @@
     zClear(); const ghost = c.cloneNode(true); ghost.classList.add("jghost"); ghost.inert = true; ghost.querySelectorAll("details").forEach(e => { e.open = false; }); ghost.querySelectorAll("[data-dots]").forEach(e => delete e.dataset.dots); ghost.removeAttribute("data-ck");
     ghost.style.cssText = `left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px`; const dim = document.createElement("div"); dim.className = "jdim"; document.body.append(dim); d.append(ghost); c.style.visibility = "hidden"; d.classList.add("zoom", "moving");
     const b = body.getBoundingClientRect(); body.style.transformOrigin = `${-b.left}px ${-b.top}px`;
-    return z = { c, r, d, body, ghost, dim, rad: parseFloat(getComputedStyle(c).borderTopLeftRadius) || 0, bars: [...d.querySelectorAll(".rtop,.rnav,.ktabs,.kszr")], bx: b.left, bw: b.width, p: 0, v: 0, pull: 0, dir: 1, px: 0, W: innerWidth, H: d.clientHeight };
+    return z = { c, r, d, body, ghost, dim, rad: parseFloat(getComputedStyle(c).borderTopLeftRadius) || 0, bars: [...d.querySelectorAll(".rtop,.rnav,.ktabs")], bx: b.left, bw: b.width, p: 0, v: 0, pull: 0, dir: 1, px: 0, W: innerWidth, H: d.clientHeight };
   }
   function zClear() {
     if (!z) return; cancelAnimationFrame(z.raf); z.ghost.remove(); z.dim.remove(); z.c.style.visibility = ""; z.body.style.cssText = ""; z.d.style.clipPath = ""; z.d.classList.remove("moving"); z.bars.forEach(b => { b.style.opacity = ""; }); z = null;
