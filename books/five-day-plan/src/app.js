@@ -189,6 +189,8 @@
   const fmtStart = d => lang === "ar" ? `${t().days[d.getDay()]}، ${fmt(d, { day: "numeric", month: "long" })} ${d.getFullYear()}`
     : `${fmt(d, { weekday: "short" })}, ${fmt(d, { day: "numeric", month: "short" })}, ${d.getFullYear()}`;
   const fmtShort = d => fmt(d, { day: "numeric", month: "short" });
+  // "Fri, 1 Jan" / "الجمعة، 1 يناير": every card in the Journal, and the day on Today
+  const fmtDay = d => (lang === "ar" ? `${t().days[d.getDay()]}، ` : fmt(d, { weekday: "short" }) + ", ") + fmtShort(d);
   // The personal journal's entries share the reflections' code. Their key is the moment they were begun, so it is never a reading day's.
   const isMine = F.isMine, dateOf = i => isMine(i) ? F.fromIso(((state.mine || {})[i] || {}).d) || new Date(i) : F.dateOf(state.start, i, state.lag);
   const pos = () => F.position(state.start, new Date(), state.lag);
@@ -949,7 +951,7 @@
     let h = "", mon = "";
     ids.forEach(i => { const d = dayWhen(i), m = fmt(d, { month: "long", year: "numeric" });
       if (m !== mon) { h += `<h3 class="mon">${esc(m)}</h3>`; mon = m; }
-      h += `<article class="ent" data-r="${i}"><button type="button" class="eh" data-r="${i}" aria-label="${esc(tx.rOpen + ": " + fmtLong(d))}"><b>${esc(fmt(d, { weekday: "short", day: "numeric", month: "short" }))}</b><span class="small">${esc(isMine(i) ? mineWhen(i) : tx.dayRow(i + 1))}</span></button>
+      h += `<article class="ent" data-r="${i}"><button type="button" class="eh" data-r="${i}" aria-label="${esc(tx.rOpen + ": " + fmtLong(d))}"><b>${esc(fmtDay(d))}</b><span class="small">${esc(isMine(i) ? mineWhen(i) : tx.dayRow(i + 1))}</span></button>
         <span class="ep">${isMine(i) ? esc(mt().name) : esc(otP(i)) + " · " + esc(ntP(i))}</span>${listHtml(i)}${phOf(i).length ? `<div class="phs jph">${thumbs(i, false, 4)}</div>` : ""}</article>`; });
     $("journal").innerHTML = h;
     hydratePhotos();
