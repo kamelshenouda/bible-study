@@ -17,21 +17,32 @@
   const cardClip = n => n ? `<span class="jclip" role="img" aria-label="${esc(`${lk().photos}: ${n}`)}">${CLIP}${n > 1 ? `<b>${n}</b>` : ""}</span>` : "";
   const BOOKIC = ICO("M12 6.5C10 5 7 4.5 3.5 4.7v13.6c3.5-.2 6.5.3 8.5 1.8 2-1.5 5-2 8.5-1.8V4.7C17 4.5 14 5 12 6.5zM12 6.5V20");
   const CALIC = ICO("M4.5 6.5h15v13h-15zM4.5 10.5h15M8.5 4v4M15.5 4v4");
+  // ---------- pinned ones ----------
+  // TKS (1 Jan 2027): "pin a reflection to be always on top and have a tab for the pinned ones", and "pinned ones to have a
+  // different look". On top in every tab, newest first like the rest. In the open page, Earlier and Later still go by date.
+  const PINIC = ICO("M8.5 4h7l-1 6.2 3.5 3.6H6l3.5-3.6zM12 13.8V20.5"), pinned = k => !!recOf(k).pin, pinTop = ks => [...ks.filter(pinned), ...ks.filter(k => !pinned(k))];
+  const keysOf = i => refs(i).length ? refs(i).reverse() : [i], pinWord = k => pinned(k) ? mt().unpin : mt().pin; // a day's reflections, or the day of a photo alone
+  const pinEmpty = () => `<div class="mempty"><h3>${esc(mt().pin0)}</h3><p class="sub">${esc(mt().pin0P)}</p></div>`;
+  function pinSet(k) {
+    const on = !pinned(k), r = $("reader"), y = r.scrollTop; noteCommit(k); dots = null; vPatch(k, { pin: on });
+    if (view === "journal") renderJournal(); else if (view === "today") renderToday(); if (r.open) { renderReader(); r.scrollTop = y; } toast(on ? mt().pinDone : mt().pinOff);
+  }
+  document.addEventListener("click", e => { const b = e.target.closest("[data-pin]"); if (b) pinSet(+b.dataset.pin); });
   function cardMenu(k) {
     const x = vtOf(k), tr = trNow(k), busy = vBusy(k), item = (a, ic, s) => `<button type="button" ${a}="${k}">${ic}<span>${esc(s)}</span></button>`;
     return (copyParts(k).length ? item("data-copy", COPY, x.copy) : "") + (!busy && vCanMake(k) && !(vJobs.get(k) || {}).err ? item("data-mk", PAGEIC, makeWord(k)) : "") + (!busy && phLeft(k).length ? item("data-phr", PAGEIC, mt().phText) : "") + (tr.word ? item("data-tr", GLOBE, tr.word) : "")
-      + (busy ? "" : item("data-edit", PENCIL, vnOf(k) ? x.edit : x.edWords) + item("data-date", CALIC, mt().dateW) + item("data-kind", SWAP, isMine(k) ? mt().toBible : mt().toMine) + (GOOGLE_CLIENT_ID ? item("data-rm", BIN, rmArm === k ? x.rm2 : x.rm) : ""));
+      + (busy ? "" : item("data-pin", PINIC, pinWord(k)) + item("data-edit", PENCIL, vnOf(k) ? x.edit : x.edWords) + item("data-date", CALIC, mt().dateW) + item("data-kind", SWAP, isMine(k) ? mt().toBible : mt().toMine) + (GOOGLE_CLIENT_ID ? item("data-rm", BIN, rmArm === k ? x.rm2 : x.rm) : ""));
   }
   function cardOne(k) {
     const i = dayOf(k), n = nOf(k), d = whenOf(k), M = isMine(k), title = n && n.title, pics = refs(i)[0] === k || !refs(i).length ? phOf(i) : [], id = "c" + k, x = vtOf(k), items = cardMenu(k), big = picBig(), sum = cardSum(k);
     const where = n && n.passage || otP(i) + " · " + ntP(i), name = title || F.mdPlain(noteNow(k)).trim().replace(/\s+/g, " ").slice(0, 90) || x.fresh;
-    return `<article class="jc${M ? " my" : ""}${pics.length && big ? " pic" : ""}" data-ck="${k}">${big ? cardTop(pics) : ""}<button type="button" class="jo" data-co="${k}" aria-label="${esc(t().rOpen + ": " + name)}"></button>
+    return `<article class="jc${M ? " my" : ""}${pinned(k) ? " pinned" : ""}${pics.length && big ? " pic" : ""}" data-ck="${k}">${big ? cardTop(pics) : ""}<button type="button" class="jo" data-co="${k}" aria-label="${esc(t().rOpen + ": " + name)}"></button>${pinned(k) ? `<span class="jpin" role="img" aria-label="${esc(mt().folds.pin)}">${PINIC}</span>` : ""}
       <div class="jb" inert>${title ? `<h3 dir="${dirOf(title)}">${esc(title)}</h3>` : ""}${sum || (pics.length && !big && !title ? `<div class="vnote jsum" ${vDir(lang)}><p>${esc(mt().phOnly)}</p></div>` : "")}</div><div class="vx jv" data-i="${k}">${GOOGLE_CLIENT_ID && vJobs.has(k) ? voiceBar(k, true) : ""}</div>
       <div class="jh"><span class="jw">${M ? PENCIL : BOOKIC}${M ? `<i>${esc(mt().name)}</i>` : `<bdi>${esc(where)}</bdi>`}<small>${esc(fmtDay(d))}</small></span><span class="jmk">${trMark(k)}${big ? "" : cardClip(pics.length)}</span>
       <details class="pop cmore" data-dots="${id}"${dots === id ? " open" : ""}><summary aria-label="${esc(x.more2)}" title="${esc(x.more2)}">${DOTS}</summary><div class="popm">${items}</div></details></div></article>`;
   }
   function drawCards(keys) {
-    lkList = keys; $("journal").innerHTML = keys.length ? `<div class="jcs">${keys.map(cardOne).join("")}</div>` : `<p class="sub jnone">${esc(t().jNone)}</p>`;
+    lkList = keys; $("journal").innerHTML = keys.length ? `<div class="jcs">${pinTop(keys).map(cardOne).join("")}</div>` : `<p class="sub jnone">${esc(t().jNone)}</p>`;
     hydratePhotos();
   }
   // The three dots stand at the card's foot: their menu opens upwards, or down where only that has room; never past the screen's top.
@@ -118,13 +129,13 @@
     if (!d.open) d.showModal(); d.focus();
   }
   function kindMove(k, day, box) { // box: still being written, so it goes on in the other box
-    noteCommit(k); const M = isMine(k), own = M && F.iso(dateOf(k)) !== F.iso(new Date(k)) ? F.iso(dateOf(k)) : "", when = F.iso(whenOf(k)), note = noteOf(k), made = !!snOf(k), old = snOf(k), i = dayOf(k), pics = M ? phOf(k) : refs(i).length < 2 ? phOf(i) : []; let to;
+    noteCommit(k); const M = isMine(k), own = M && F.iso(dateOf(k)) !== F.iso(new Date(k)) ? F.iso(dateOf(k)) : "", when = F.iso(whenOf(k)), note = noteOf(k), pin = pinned(k), made = !!snOf(k), old = snOf(k), i = dayOf(k), pics = M ? phOf(k) : refs(i).length < 2 ? phOf(i) : []; let to;
     if (M) { to = slotFree(day); if (to === undefined) return toast(lk().full); if (phOf(day).length + pics.length > F.PHOTO_MAX) return toast(mt().phMax); }
     else { const w = recOf(k).t, d = whenOf(k); to = w && F.iso(new Date(w)) === F.iso(d) ? w : new Date(d).setHours(12, 0, 0, 0); while ((state.mine || {})[to]) to++; }
     if ($("reader").open) $("reader").close(); if (old) { vnDrop(old); vApi("DELETE", { id: old }).catch(() => {}); }
     pendSet(k); vJobs.delete(k); delete drafts[k]; edit.delete(dayOf(k)); trPick.delete(k);
-    if (!M || (state.mine || {})[k]) recSet(k, { note: "", sn: "", ...(M ? { ph: [] } : {}) }); if (!M && pics.length) setPhotos(i, []);
-    if (note.trim() || !M) recSet(to, { note, ...(M ? own ? { dt: own } : {} : { d: when, ph: pics, ax: pics }) }); if (M && pics.length) setPhotos(day, [...phOf(day), ...pics]);
+    if (!M || (state.mine || {})[k]) recSet(k, { note: "", sn: "", pin: false, ...(M ? { ph: [] } : {}) }); if (!M && pics.length) setPhotos(i, []);
+    if (note.trim() || !M) recSet(to, { note, pin, ...(M ? own ? { dt: own } : {} : { d: when, ph: pics, ax: pics }) }); if (M && pics.length) setPhotos(day, [...phOf(day), ...pics]);
     if (pics.length) phApi("POST", null, { move: pics, mine: !M }).catch(() => {}); state = F.cleanState(state); save();
     if (box) return openEdit(to); if (made && token) vMake(to, true); render(); toast(M ? mt().kDone(day + 1) : mt().kDoneMine);
   }

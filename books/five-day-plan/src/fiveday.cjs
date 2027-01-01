@@ -78,6 +78,7 @@
   const MINE_KEY = /^[1-9]\d{12}$/, isMine = k => k >= 1e12; // a personal entry's key, told apart from a reading day (0 to 259)
   const TAG_MAX = 8, cleanTags = l => Array.isArray(l) ? [...new Set(l.filter(x => typeof x === "string" && (Object.hasOwn(TOPICS, x) || /^~\S.{0,29}$/u.test(x))))].slice(0, TAG_MAX) : null;
   const photoIds = x => Array.isArray(x) ? [...new Set(x.filter(p => typeof p === "string" && /^l?[a-f0-9]{24}$/.test(p)))].slice(0, PHOTO_MAX) : [];
+  const pinOf = x => x.pin === true ? { pin: true } : {};
   function cleanState(s) {
     if (!s || typeof s !== "object") return null;
     const d = fromIso(s.start);
@@ -99,8 +100,9 @@
       // sn: id of the notes made from the day's reflection (tidied reflection + Study Notes), kept by /api/five-day-plan-voice.
       const sn = typeof v.sn === "string" && /^[a-f0-9]{24}$/.test(v.sn) ? v.sn : "";
       // more: the day's other reflections (say, one for each Testament's reading), { slot 1–5: { note, sn } }. The first stays in note / sn.
+      // pin: kept on top of the Journal (TKS, 1 Jan 2027).
       // dt: the date I gave a reflection myself, in place of its reading day's (Kamel, 30 Dec 2026). The reading day stays as it is.
-      const more = {}, own = x => fromIso(x.dt) ? { dt: x.dt } : {};
+      const more = {}, own = x => ({ ...(fromIso(x.dt) ? { dt: x.dt } : {}), ...pinOf(x) });
       if (v.more && typeof v.more === "object") for (let k = 1; k < REFL_MAX; k++) {
         const m = v.more[k]; if (!m || typeof m !== "object") continue;
         const mn = typeof m.note === "string" ? m.note.slice(0, NOTE_MAX) : "", ms = typeof m.sn === "string" && /^[a-f0-9]{24}$/.test(m.sn) ? m.sn : "";
@@ -116,7 +118,7 @@
     if (s.mine && typeof s.mine === "object") for (const k of Object.keys(s.mine)) {
       const v = s.mine[k]; if (!MINE_KEY.test(k) || !v || typeof v !== "object") continue;
       const note = typeof v.note === "string" ? v.note.slice(0, NOTE_MAX) : "", sn = typeof v.sn === "string" && /^[a-f0-9]{24}$/.test(v.sn) ? v.sn : "", t = Number.isFinite(v.t) && v.t >= 0 ? v.t : 0, ph = photoIds(v.ph), ax = photoIds(v.ax).filter(p => ph.includes(p));
-      if (note || sn || t || ph.length) mine[k] = { d: fromIso(v.d) ? v.d : iso(new Date(+k)), note, ...(sn ? { sn } : {}), ...(ph.length ? { ph } : {}), ...(ax.length ? { ax } : {}), t };
+      if (note || sn || t || ph.length) mine[k] = { d: fromIso(v.d) ? v.d : iso(new Date(+k)), note, ...(sn ? { sn } : {}), ...(ph.length ? { ph } : {}), ...(ax.length ? { ax } : {}), ...(note || sn || ph.length ? pinOf(v) : {}), t };
     }
     const on = s.on === true || (s.on === undefined && Object.keys(days).length > 0);
     return { start: s.start, nt: s.nt, ot: OT_OPTS.includes(s.ot) ? s.ot : 1, on, lag: int(s.lag, 5000), mode: MODES.includes(s.mode) ? s.mode : "", ack: int(s.ack, DAYS),
@@ -141,7 +143,11 @@
   // A page opened before days could hold several reflections doesn't know `more` and would send the days back without it.
   // Such a page doesn't mark what it sends with v: 2, so the server puts back what it already has.
   function keepMore(old, sent, next) {
-    const v = sent && sent.v; if (!old || v === 7) return next;
+    const v = sent && sent.v; if (!old || v === 8) return next;
+    // A page from before reflections could be pinned sends them without it.
+    for (const k in old.days) { const o = old.days[k], d = next.days[k]; if (!d) continue; if (o.pin && (d.note || d.sn || d.ph)) d.pin = true; for (const q in o.more) if (o.more[q].pin && (d.more || {})[q]) d.more[q].pin = true; }
+    for (const k in old.mine) { const e = (next.mine || {})[k]; if (old.mine[k].pin && e && (e.note || e.sn || e.ph)) e.pin = true; }
+    if (v === 7) return next;
     // A page from before a reflection could have its own date sends them without it.
     for (const k in old.days) { const o = old.days[k], d = next.days[k]; if (!d) continue; if (o.dt && (d.note || d.sn || d.ph)) d.dt = o.dt; for (const q in o.more) if (o.more[q].dt && (d.more || {})[q]) d.more[q].dt = o.more[q].dt; }
     if (v === 6) return next;
