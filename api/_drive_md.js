@@ -13,6 +13,7 @@ const plain = s => String(s || "").replace(/[\u2066-\u2069\u200e\u200f]/g, "").r
 const put = s => plain(s).replace(/[\\*_]/g, "\\$&").replace(/^(#|[-+>]\s|\d+[.)]\s)/, "\\$1");
 const bold = s => put(s).replace(/\\\*\\\*(.+?)\\\*\\\*/g, "**$1**"); // words underlined on a photographed page
 const get = s => plain(String(s).replace(/&nbsp;/g, " ").replace(/\\([\\`*_{}[\]()#+\-.!>~|<&])/g, "\u0001$1").replace(/(^|[^\u0001])\*{1,3}/g, "$1").replace(/\u0001/g, ""));
+const head = s => put(F.noStop(plain(s))); // titles and headings end without a full stop, in the file as in the app
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 const label = s => get(s).replace(/[:：]\s*$/, "").toLowerCase();
 const is = (s, k) => label(s) === L.en[k].toLowerCase() || label(s) === L.ar[k].toLowerCase();
@@ -20,6 +21,12 @@ const after = (s, k) => { for (const l of ["en", "ar"]) { const p = L[l][k].toLo
 
 // ---------- verse references: "(Genesis 1:3-5)" at the end of a line ----------
 const refText = (v, l) => v ? ` (${l === "ar" ? v.ar : v.en} ${v.ch}${v.from ? ":" + v.from + (v.to > v.from ? "-" + v.to : "") : ""})` : "";
+// A verse as someone writes it in the editor, "Gen 1:3-5" or "التكوين 1:3" → the verse with its real text, or null
+export function verseOf(s) {
+  const m = /^(.*?\S)\s*(\d+(?:\s*[:.]\s*\d+(?:\s*[-–—]\s*\d+)?)?)$/u.exec(plain(s).replace(/[٠-٩]/g, d => d.charCodeAt(0) - 0x660)); if (!m) return null;
+  const q = m[1].toLowerCase(), hit = BOOKS.filter(b => b[0].toLowerCase() === q || b[1] === q || b[1] === "ال" + q), near = hit.length ? hit : q.length > 2 ? BOOKS.filter(b => [b[0].toLowerCase(), b[1], b[1].replace(/^ال/, "")].some(n => n.startsWith(q))) : [];
+  return near.length === 1 ? takeRef(`x (${near[0][0]} ${m[2].replace(/\s*\.\s*/, ":").replace("—", "-")})`)[1] : null;
+}
 function takeRef(s) {
   const m = /^(.*\S)\s*\(([^()]*?\S)\s+(\d+)(?:\s*:\s*(\d+)(?:\s*[-–]\s*(\d+))?)?\)$/u.exec(s); if (!m) return [s, null];
   const i = BOOKS.findIndex(b => b[0].toLowerCase() === m[2].toLowerCase() || b[1] === m[2]), ch = +m[3], from = +m[4] || 0, to = +m[5] || from;
@@ -57,7 +64,7 @@ function ownBack(lines, airy) {
 // ---------- writing ----------
 // it: { kind: "bible" | "mine", note, n, date: "2026-12-24", day, reading: { en, ar } }
 export const langOf = it => it.n ? (it.n.lang === "ar" ? "ar" : "en") : F.langOf(it.note || "");
-export function titleOf(it) { const n = it.n; if (n && plain(n.title)) return plain(n.title); if (n && plain(n.passage)) return plain(n.passage); const w = plain(F.mdPlain(it.note)).split(" "); return w.length > 7 ? w.slice(0, 7).join(" ") + "…" : w.join(" ") || L[langOf(it)][it.kind === "mine" ? "entry" : "none"]; }
+export function titleOf(it) { const n = it.n; if (n && plain(n.title)) return F.noStop(plain(n.title)); if (n && plain(n.passage)) return plain(n.passage); const w = plain(F.mdPlain(it.note)).split(" "); return w.length > 7 ? w.slice(0, 7).join(" ") + "…" : F.noStop(w.join(" ")) || L[langOf(it)][it.kind === "mine" ? "entry" : "none"]; }
 const longDate = (iso, l) => new Intl.DateTimeFormat(l === "ar" ? "ar-EG-u-nu-latn" : "en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(iso + "T12:00:00Z"));
 export function nameOf(it) {
   const t = titleOf(it).replace(/[\\/:*?"<>|#\u0000-\u001f]/g, " ").replace(/\s+/g, " ").trim().slice(0, 80).trim();
@@ -68,19 +75,19 @@ const arr = x => Array.isArray(x) ? x : [];
 
 export function render(it) {
   const n = it.n, l = langOf(it), x = L[l], out = [], p = (...a) => out.push(...a, "");
-  p("# " + (n && plain(n.title) ? put(n.title) : put(titleOf(it))));
+  p("# " + put(titleOf(it)));
   p(longDate(it.date, l) + (it.kind === "mine" ? "" : ` · ${x.day} ${it.day} · ${plain(it.reading[l])}`));
   // In the order of the app: the Study Notes (or the organized words) first, then the reflections, and my own words at the end.
   if (n && n.kind === "mine") {
     p("## " + x.mine);
-    for (const o of arr(n.parts)) { if (plain(o.h)) p("### " + put(o.h)); let bul = false; for (const i of arr(o.items)) { if (i.k === "b") { out.push("- " + bold(i.s)); bul = true; } else { if (bul) out.push(""); bul = false; p(bold(i.s)); } } if (bul) out.push(""); }
+    for (const o of arr(n.parts)) { if (plain(o.h)) p("### " + head(o.h)); let bul = false; for (const i of arr(o.items)) { if (i.k === "b") { out.push("- " + bold(i.s)); bul = true; } else { if (bul) out.push(""); bul = false; p(bold(i.s)); } } if (bul) out.push(""); }
   } else if (n) {
     const s = n.study; if (s) {
       const z = s.lang === "ar" ? "ar" : "en", y = L[z];
-      p(`## ${y.study}${plain(s.title) ? ": " + put(s.title) : ""}`); p("### " + y.principle); p(put(s.principle));
-      arr(s.sections).forEach((o, k) => { p(`### ${k + 1}. ${put(o.heading)}${refText(o.verse, z)}`); if (plain(o.observation)) p(put(o.observation)); if (arr(o.points).length) p(...o.points.map(v => "- " + put(v))); if (plain(o.apply)) p(`**${y.apply}:** ${put(o.apply)}`); });
+      p(`## ${y.study}${plain(s.title) ? ": " + head(s.title) : ""}`); p("### " + y.principle); p(put(s.principle));
+      arr(s.sections).forEach((o, k) => { p(`### ${k + 1}. ${head(o.heading)}${refText(o.verse, z)}`); if (plain(o.observation)) p(put(o.observation)); if (arr(o.points).length) p(...o.points.map(v => "- " + put(v))); if (plain(o.apply)) p(`**${y.apply}:** ${put(o.apply)}`); });
       if (s.ww && !s.ww.none) for (const [k, l, h] of [["ww", arr(s.ww.points), "on"], ["wwPlus", arr(s.ww.plus), "word"]]) if (l.length) { p("### " + y[k]);
-        for (const o of l) { out.push(`- **${put(o[h])}:** ${put(o.say)}`); if (o.quote) out.push(`    - “${put(o.quote)}”${z === "ar" && plain(o.mean) ? " " + put(o.mean) : ""}${o.src ? ` (${z === "ar" ? "ويرزبي" : "Wiersbe"}, ${z === "ar" ? o.src.ar : o.src.en} ${o.src.ref || o.src.ch})` : ""}`); } out.push(""); }
+        for (const o of l) { out.push(`- **${head(o[h])}:** ${put(o.say)}`); if (o.quote) out.push(`    - “${put(o.quote)}”${z === "ar" && plain(o.mean) ? " " + put(o.mean) : ""}${o.src ? ` (${z === "ar" ? "ويرزبي" : "Wiersbe"}, ${z === "ar" ? o.src.ar : o.src.en} ${o.src.ref || o.src.ch})` : ""}`); } out.push(""); }
       if (s.connect) { p("### " + (s.connect.at ? y.journal : `${y.connect} ${s.connect.day}`)); p(put(s.connect.text)); }
       if (arr(s.live).length) { p("### " + y.live); p(...s.live.map(v => `- ${plain(v.word) ? `**${put(v.word)}:** ` : ""}${put(v.text)}`)); }
       if (plain(s.question)) { p("### " + y.question); p(put(s.question)); }
@@ -119,12 +126,12 @@ export function parse(md) {
   let at = "top", h3 = null; const refl = [], study = [], parts = [];
   for (const raw of lines) {
     const m = /^\s{0,3}(#{1,6})\s+(.*?)\s*#*\s*$/.exec(raw), deep = m && m[1].length;
-    if (m && deep === 1 && !out.title && at === "top") { out.title = get(m[2]); at = "date"; continue; }
+    if (m && deep === 1 && !out.title && at === "top") { out.title = F.noStop(get(m[2])); at = "date"; continue; }
     if (m && deep <= 2) {
       if (is(m[2], "own")) { at = "own"; continue; }
       if (is(m[2], "refl")) { at = "refl"; h3 = { h: "", l: [] }; refl.push(h3); continue; }
       if (is(m[2], "mine")) { at = "parts"; h3 = { h: "", l: [] }; parts.push(h3); continue; }
-      const st = after(m[2], "study"); if (st !== null) { at = "study"; out.study = { title: st }; h3 = { h: "", l: [] }; study.push(h3); continue; }
+      const st = after(m[2], "study"); if (st !== null) { at = "study"; out.study = { title: F.noStop(st) }; h3 = { h: "", l: [] }; study.push(h3); continue; }
     }
     // The line with the date, day and reading is the app's own; anything else written up there is my own words.
     if (at === "top" || at === "date") { if (!raw.trim()) continue; if (at === "date" && !m && /\d{4}/.test(raw)) { at = "loose"; continue; } at = "loose"; }
@@ -159,14 +166,14 @@ export function parse(md) {
         const l = []; for (const b of blocksOf(q.l)) { if (b.b && l.length) { l[l.length - 1].quote = true; continue; } const m = /^\s*\*\*(.+?)\*\*\s*[:：]?\s*(.*)$/s.exec(b.s), say = get(m ? m[2] : b.s); l.push({ head: m ? get(m[1]).replace(/\s*[:：]$/, "") : "", say, quote: false }); }
         s.ww = { ...s.ww, [is(q.h, "ww") ? "points" : "plus"]: l }; continue; }
       if (is(q.h, "live")) { s.live = blocksOf(q.l).map(b => { const m = /^\s*\*\*(.+?)\*\*\s*[:：]?\s*(.*)$/s.exec(b.s); return m ? { word: get(m[1]).replace(/\s*[:：]$/, ""), text: get(m[2]) } : { word: "", text: get(b.s) }; }).filter(o => o.word || o.text); continue; }
-      const [heading, verse] = takeRef(get(q.h).replace(/^\d+[.)]\s*/, "")), o = { heading, verse, observation: "", points: [], apply: "" };
+      const [heading, verse] = takeRef(get(q.h).replace(/^\d+[.)]\s*/, "")), o = { heading: F.noStop(heading), verse, observation: "", points: [], apply: "" };
       let ap = false;
       for (const b of blocksOf(q.l)) { const a = led(b.s, "apply"), t = get(b.s); if (a !== null) { o.apply = a; ap = true; } else if (!t) continue; else if (b.p && ap) o.apply = (o.apply + " " + t).trim(); else if (b.p && !o.points.length) o.observation = (o.observation + " " + t).trim(); else o.points.push(t); }
       s.sections.push(o);
     }
     if (!s.principle && !s.sections.length && !s.live.length && !s.question) out.study = null;
   }
-  if (parts.length) { out.parts = parts.map(q => ({ h: get(q.h), items: blocksOf(q.l).map(b => ({ k: b.p ? "p" : "b", s: get(b.s) })).filter(i => i.s) })).map(o => o.items.length || !o.h ? o : { h: "", items: [{ k: "p", s: o.h }] }).filter(o => o.items.length); // the page shows no heading without words under it
+  if (parts.length) { out.parts = parts.map(q => ({ h: F.noStop(get(q.h)), items: blocksOf(q.l).map(b => ({ k: b.p ? "p" : "b", s: get(b.s) })).filter(i => i.s) })).map(o => o.items.length || !o.h ? o : { h: "", items: [{ k: "p", s: o.h }] }).filter(o => o.items.length); // the page shows no heading without words under it
     if (!out.parts.length) out.parts = null; }
   return out;
 }

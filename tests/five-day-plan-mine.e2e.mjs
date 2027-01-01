@@ -2,6 +2,8 @@
 // Run: PUBLIC_GOOGLE_CLIENT_ID=ours.apps.googleusercontent.com node tools/build.mjs five-day-plan
 //      NODE_PATH=$(npm root -g) node tests/five-day-plan-mine.e2e.mjs [screenshotDir or -] [phone|phone-ar|float|desktop|look1|look2-ar]
 import http from "node:http"; import fs from "node:fs"; import path from "node:path"; import { createRequire } from "node:module";
+// On a finished reflection Edit opens the editor; its own-words tab leads to the writing box.
+const viaEditor = async p => { await p.click("#edit[open] [data-et=own]"); await p.click("#edVoice"); };
 const require = createRequire(import.meta.url), { chromium, devices } = require("playwright");
 Object.assign(process.env, { PUBLIC_GOOGLE_CLIENT_ID: "ours.apps.googleusercontent.com", KV_REST_API_URL: "https://redis.test", KV_REST_API_TOKEN: "t", REFLECTION_EMAILS: "kamel@example.com" });
 const session = (await import("../api/five-day-plan-session.js")).makeHandler, sync = (await import("../api/five-day-plan.js")).makeHandler, voice = (await import("../api/five-day-plan-voice.js")).makeHandler;
@@ -58,7 +60,7 @@ try {
     // The other language, editing, and removing.
     if (look) {
       await p.locator(row).first().click(); await p.waitForSelector(READ); await p.click("#reader [data-tr]"); await p.waitForFunction(q => { const e = document.querySelector("#reader .mnote"); return e && e.lang !== q; }, L);
-      await p.click("#reader [data-edit]"); await p.waitForSelector(BOX); await p.keyboard.insertText(" " + T[L].more); const n = asked.filter(a => a.startsWith("You put")).length; await p.click("#jNew [data-a=vDone]"); await soon(() => mine().some(e => e.note.includes(T[L].more)), name + ": edited");
+      await p.click("#reader [data-edit]"); await viaEditor(p); await p.waitForSelector(BOX); await p.keyboard.press("Control+End"); await p.keyboard.insertText(" " + T[L].more); const n = asked.filter(a => a.startsWith("You put")).length; await p.click("#jNew [data-a=vDone]"); await soon(() => mine().some(e => e.note.includes(T[L].more)), name + ": edited");
       await p.waitForTimeout(700); expect(!(await p.isVisible("#askSheet")) && !(await p.isVisible("#reader")) && asked.filter(a => a.startsWith("You put")).length === n, name + ": changed words are not organized by themselves"); await shot("11-changed"); await p.locator(row).first().click(); await soon(async () => /سطر بالعربي|English line/.test(await p.textContent("#reader")) || (await p.textContent("#reader")).includes(T[L].more), name + ": the page shows my changed words"); expect(!(await p.locator(READ).count()), name + ": not the organized ones from before"); await shot("11-changed-page"); await p.click("#reader .mfoot summary"); await shot("11-menu"); expect(await p.isVisible("#reader [data-mk]"), name + ": changed words can be organized again");
       await p.click("#reader [data-rm]"); await p.click("#reader [data-rm]");
     } else { const card = p.locator(".jc").first(); await card.locator(".cmore summary").click(); await shot("11-menu"); await card.locator("[data-rm]").click(); await card.locator("[data-rm]").click(); }

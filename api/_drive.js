@@ -89,7 +89,7 @@ export async function gather(sub, fetchImpl) {
   const ids = [...items.values()].map(x => x.sn).filter(Boolean), notes = {};
   for (let a = 0; a < ids.length; a += 40) (await redis(["MGET", ...ids.slice(a, a + 40).map(id => noteKey(sub, id))], fetchImpl) || []).forEach((raw, q) => { const n = parseJson(raw); if (n && typeof n === "object") notes[ids[a + q]] = n; });
   for (const [k, it] of items) { it.n = notes[it.sn] || null; if (it.sn && !it.n) it.lost = true;
-    const own = it.kind === "mine" && it.n && F.mdPlain(it.note || "").trim(); if (own && it.n.src !== F.wordsId(own)) it.n = null; // changed since it was organized: the file has my words alone, like the app
+    const own = it.kind === "mine" && it.n && F.mdPlain(it.note || "").trim(); if (own && ![it.n.src, it.n.kept].includes(F.wordsId(own))) it.n = null; // changed since it was organized: the file has my words alone, like the app
     if (!it.n && !String(it.note || "").trim()) items.delete(k); }
   return { state: s, items, notes, photos };
 }

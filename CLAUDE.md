@@ -67,6 +67,7 @@ NODE_PATH=$(npm root -g) node tests/five-day-plan-voice.e2e.mjs desktop   # same
 NODE_PATH=$(npm root -g) node tests/five-day-plan-mine.e2e.mjs              # same build: the personal journal
 NODE_PATH=$(npm root -g) node tests/five-day-plan-photo.e2e.mjs             # same build: a photo of a written page
 NODE_PATH=$(npm root -g) node tests/five-day-plan-cards.e2e.mjs - phone     # same build: the Journal as cards; also run with: phone-ar, desktop, look1-ar
+NODE_PATH=$(npm root -g) node tests/five-day-plan-edit.e2e.mjs - phone       # same build: editing every part of a reflection; also: phone-ar, desktop, desktop-ar
 NODE_PATH=$(npm root -g) node tests/five-day-plan-looks.e2e.mjs             # same build: the three looks
 NODE_PATH=$(npm root -g) node tests/five-day-plan-app.e2e.mjs               # same build: the Home Screen app, offline and the reminder
 NODE_PATH=$(npm root -g) node tests/five-day-plan-drive.e2e.mjs             # same build: the Google Drive backup

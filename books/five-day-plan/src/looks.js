@@ -218,7 +218,7 @@
   // ---------- Journal: one row per reflection ----------
   let jMonth = "", calOn = false, jAll = false; // jAll: every book, in look 3
   // The line to reread first: the Kingdom Principle without its opening words, or what it meant "for me".
-  const keyLine = n => { if (!n) return ""; const s = n.study ? n.study.principle.replace(/^(As an? [^,]{3,40} of God|كرجل لله|عشان أنا من أولاد الله)[,،]\s*/i, "") : n.me[0] || ""; return s.charAt(0).toUpperCase() + s.slice(1); };
+  const keyLine = n => { if (!n) return ""; const s = n.study && n.study.principle ? n.study.principle.replace(/^(As an? [^,]{3,40} of God|كرجل لله|عشان أنا من أولاد الله)[,،]\s*/i, "") : n.me[0] || n.saw[0] || ""; return s.charAt(0).toUpperCase() + s.slice(1); };
   // The books a reflection is about: from its verses and chapters, or the day's readings when it has no notes.
   function reflBooks(k) {
     if (isMine(k)) return [];
@@ -228,7 +228,7 @@
   const lookKeys = (what = "all") => byDate(journalDays(what).flatMap(i => refs(i).length ? refs(i).reverse() : [i]), whenOf); // the latest one of a day first too (Kamel, 30 Dec 2026: "genesis 9 first then 8")
   function lookItem(k) {
     if (isMine(k)) return mineItem(k);
-    const i = dayOf(k), n = nOf(k), raw = F.mdPlain(noteNow(k)).trim().replace(/\s+/g, " "), line = keyLine(n), title = n && n.title || raw.slice(0, 200) || (phOf(i).length && !refs(i).length ? lk().photos : vt().fresh);
+    const i = dayOf(k), n = nOf(k), raw = F.mdPlain(noteNow(k)).trim().replace(/\s+/g, " "), line = keyLine(n), title = n && n.title || F.noStop(raw.slice(0, 200)) || (phOf(i).length && !refs(i).length ? lk().photos : vt().fresh);
     return { k, i, line, title, own: !(n && n.title), where: n && n.passage || `${otP(i)} · ${ntP(i)}`, d: whenOf(k) };
   }
   const lookText = k => (F.mdPlain(noteOf(k)) + " " + vnText(k) + " " + otP(dayOf(k)) + " " + ntP(dayOf(k)) + " " + fmtLong(whenOf(k))).toLowerCase();

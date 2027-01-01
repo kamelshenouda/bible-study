@@ -2,6 +2,8 @@
 // Run: PUBLIC_GOOGLE_CLIENT_ID=ours.apps.googleusercontent.com node tools/build.mjs five-day-plan
 //      NODE_PATH=$(npm root -g) node tests/five-day-plan-photo.e2e.mjs [screenshotDir or -] [phone|phone-ar|float|desktop]
 import http from "node:http"; import fs from "node:fs"; import path from "node:path"; import { createRequire } from "node:module";
+// On a finished reflection Edit opens the editor; its own-words tab leads to the writing box.
+const viaEditor = async p => { await p.click("#edit[open] [data-et=own]"); await p.click("#edVoice"); };
 const require = createRequire(import.meta.url), { chromium, devices } = require("playwright");
 Object.assign(process.env, { PUBLIC_GOOGLE_CLIENT_ID: "ours.apps.googleusercontent.com", KV_REST_API_URL: "https://redis.test", KV_REST_API_TOKEN: "t", REFLECTION_EMAILS: "kamel@example.com" });
 const load = async n => (await import(`../api/${n}.js`)).makeHandler, [session, sync, voice, photos] = await Promise.all(["five-day-plan-session", "five-day-plan", "five-day-plan-voice", "five-day-plan-photos"].map(load));
@@ -48,7 +50,7 @@ try {
       await way(1); await p.waitForSelector(row + " .jcov img[src]"); expect(!(await p.locator(row + " .jclip").count()), name + ": the big photo"); await p.reload(); await p.waitForSelector(".jplus"); await p.waitForSelector(row + " .jcov img[src]"); await way(2); await p.waitForSelector(row + " .jclip"); }
     else expect(await p.locator(row + " .jcov").count() === 1, name + ": the look without the menu keeps the photo"); await shot("3-list"); await fits("list");
     // Its words, line by line as on the page, to change.
-    await p.click(row + " .cmore summary, " + row + " .pop summary").catch(() => {}); await p.locator(row + " [data-edit]").first().click(); await p.waitForSelector(BOX + " hr"); const d = await p.evaluate(s => [...document.querySelectorAll(s + ">div")].map(e => [e.textContent, getComputedStyle(e).direction]), BOX);
+    await p.click(row + " .cmore summary, " + row + " .pop summary").catch(() => {}); await p.locator(row + " [data-edit]").first().click(); await viaEditor(p); await p.waitForSelector(BOX + " hr"); const d = await p.evaluate(s => [...document.querySelectorAll(s + ">div")].map(e => [e.textContent, getComputedStyle(e).direction]), BOX);
     expect(d.some(([t, w]) => t === "Quiet morning" && w === "ltr") && d.some(([t, w]) => t.startsWith("شربت") && w === "rtl"), name + ": every line reads its own way"); expect(await p.locator(BOX + " b").count() === 4, name + ": what was marked is bold");
     await p.locator("#jNew .redit").scrollIntoViewIfNeeded(); await shot("3-words"); await fits("words");
     // Changing a word keeps the rest as it was; Done asks nothing.

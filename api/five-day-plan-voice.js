@@ -17,6 +17,7 @@
 //     goes on when the page is gone. `have` ({saw, chapters}) asks for the Study Notes alone. Sending the same job again
 //     goes on where it stopped, or tells how far it is: {running, tries, note, study, err, why, over}. Kept for 3 days.
 //     `mine: true` in make: a personal journal entry. Its words are only organized (kind "mine"), and there are no Study Notes.
+//   POST {verses: ["Genesis 1:3-5"]} → {verses: [{code, ch, from, to, en, ar, text} | null]}   (looked up, no AI)
 //   POST {note}        → {id}                  (keeps what was made)
 //   DELETE ?job=…      → 204                  (cancelled: a {make} job stops before its next step)
 //   DELETE ?id=… or ?all=1 → 204          (all: every reflection's notes; the personal journal's stay, or go too with &mine=1)
@@ -26,6 +27,7 @@
 import { createHash, randomBytes } from "node:crypto";
 import { verifyPerson, isOwner, redis, readBody } from "./_sync.js";
 import { transcribe, tidy, shape, study, live, translate, egyptian, group, tags, readPhoto, lookPhoto, addedWords } from "./_voice.js";
+import { verseOf } from "./_drive_md.js";
 import { wiersbe } from "./_wiersbe.js";
 
 export const config = { maxDuration: 300 };
@@ -90,7 +92,7 @@ export function makeHandler(fetchImpl = fetch, env = process.env, rand = () => r
       }
 
       let body; try { body = await readBody(req, MAX_AUDIO + 1000); } catch (e) { return send(e.status || 400, { error: "bad body" }); }
-      const { audio, photo, look, transcript, reading, study: s, translate: tr, egyptian: eg, live: lv, group: gr, tags: tg, wiersbe: ww, make: mk, note } = body || {};
+      const { audio, photo, look, transcript, reading, study: s, translate: tr, egyptian: eg, live: lv, group: gr, tags: tg, wiersbe: ww, make: mk, note, verses } = body || {};
       if (note !== undefined) {
         const raw = note && typeof note === "object" && !Array.isArray(note) ? JSON.stringify(note) : "";
         if (!raw || raw.length > MAX_NOTE) return send(400, { error: "bad note" });
@@ -99,6 +101,7 @@ export function makeHandler(fetchImpl = fetch, env = process.env, rand = () => r
         await redis(["SET", key(id), raw], fetchImpl); await redis(["SADD", set, id], fetchImpl);
         return send(200, { id });
       }
+      if (Array.isArray(verses)) return verses.length && verses.length <= 60 && verses.every(s => typeof s === "string" && s.length <= 80) ? send(200, { verses: verses.map(verseOf) }) : send(400, { error: "bad verses" });
       const token = req.headers["x-vercel-oidc-token"];
       if (!token) return send(503, { error: "AI Gateway sign-in is not available" });
       if (mk) {
