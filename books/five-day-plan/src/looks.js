@@ -154,7 +154,7 @@
   const DAYEDGE = ["M23 2.5a20.5 20.5 0 1 1 0 41a20.5 20.5 0 1 1 0-41Z", "M23 2.5H39a4.5 4.5 0 0 1 4.5 4.5V39a4.5 4.5 0 0 1-4.5 4.5H7a4.5 4.5 0 0 1-4.5-4.5V7a4.5 4.5 0 0 1 4.5-4.5Z"];
   const dayMark = (j, dn) => { if (dn) { dayWas.delete(j); const e = DAYEDGE[dayWay - 1]; return `<b>${CHECK}<svg viewBox="0 0 46 46" fill="none" aria-hidden="true"><path class="dp" d="${e}"/></svg></b>`; }
     const v = Math.round(daysRead(j) * 100), was = dayWas.has(j) ? dayWas.get(j) : v, e = DAYEDGE[dayWay - 1]; dayWas.set(j, v);
-    return `<b><i class="num">${j + 1}</i><svg viewBox="0 0 46 46" fill="none" aria-hidden="true"><path class="de" d="${e}"/>${v || was ? `<path class="dp" d="${e}" pathLength="100" stroke-dasharray="${was} 200" data-v="${v}"/>` : ""}</svg></b>`; };
+    return `<b><span class="dm"><i class="num">${dateOf(j).getDate()}</i><i class="mo${dateOf(j).getMonth() === 7 ? " w" : ""}">${esc(fmt(dateOf(j), { month: "short" }))}</i></span><svg viewBox="0 0 46 46" fill="none" aria-hidden="true"><path class="de" d="${e}"/>${v || was ? `<path class="dp" d="${e}" pathLength="100" stroke-dasharray="${was} 200" data-v="${v}"/>` : ""}</svg></b>`; };
   // The edge grows from what it showed before to what is read now.
   function daysGrow() { const ps = [...document.querySelectorAll("#strip .dp[data-v]")].filter(e => parseInt(e.getAttribute("stroke-dasharray")) !== +e.dataset.v); if (!ps.length) return; void ps[0].getBoundingClientRect(); ps.forEach(e => { e.style.strokeDasharray = e.dataset.v + " 200"; }); }
   function lookStrip(L, i, it, p) {
