@@ -1,6 +1,6 @@
 /* Adam to Jesus: the main line runs down the middle, side branches stand beside it.
    Choosing a person opens a card and lights the way from that person down to Jesus.
-   PEOPLE are the 72 to know first. NAMES is everyone in the family; they open family by family, from top to bottom. */
+   PEOPLE are the 74 to know first. NAMES is everyone in the family; they open family by family, from top to bottom. */
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");
 const store={get:k=>{try{return localStorage.getItem("adam-to-jesus-"+k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem("adam-to-jesus-"+k,v)}catch(e){}}};
@@ -40,7 +40,7 @@ let sel=null;const openGaps=new Set();
 let fam=null; /* the open family: {root, path: the names opened under it, all: every name at once} */
 
 /* relatives by marriage and mothers: [relation, verse, names] */
-const family=id=>FAMILY[id].map(([rel,v,names])=>`<div class="kin"><p><b>${U.kin[rel]}:</b> ${names.map(n=>esc(pick(n))).join(isAr()?"، ":", ")}</p>${sceneRef(v)}</div>`).join("");
+const family=id=>FAMILY[id].map(([rel,v,names])=>`<div class="kin"><p><b>${U.kin[rel]}:</b> ${names.length?names.map(n=>esc(pick(n))).join(isAr()?"، ":", "):U.noName[rel]}</p>${sceneRef(v)}</div>`).join("");
 
 /* ---------- a whole family, from top to bottom ---------- */
 const chip=(id,on)=>{const m=P[id]&&P[id].m,n=m?0:count(id);return `<button type="button" class="name${m?" line":key(id)?" key":""}${on?" open":""}" data-name="${id}"${n?` aria-expanded="${!!on}"`:""}>${esc(nm(id))}${n?`<small dir="ltr">${n}</small>`:""}</button>`;};
