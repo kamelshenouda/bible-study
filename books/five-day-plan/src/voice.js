@@ -183,13 +183,28 @@
   const TAGIC = ICO("M4 5v6.5l8.5 8.5 7-7L11 4.5H4.5zM8.2 8.7h.01"), DOTS = '<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>', BIN = ICO("M5 7h14M10 7V4.5h4V7M7 7l.8 12.5h8.4L17 7");
   const PAGEIC = ICO("M7 3.5h7l4 4V20.5H7zM14 3.5v4h4M10 12.5h5M10 16h5");
   let dots = null; // the card whose three dots are open
+  // ---------- one menu with everything ----------
+  // TKS (1 Jan 2027): "The action menu shall have all the available actions organized". The same menu behind the three dots of a
+  // card, of an open card and of the open page, always in this order, with a thin line between the groups: reading it, changing
+  // it, where it stands, removing it. What can't be done now is left out. at: "read" (the open page: the text size too), "card"
+  // (an open card on Today or in the list: copy has its own icon beside the dots) or "jc" (a card in the Journal).
+  function actMenu(k, at) {
+    const x = vtOf(k), m = mt(), tr = trNow(k), busy = vBusy(k), own = !!(vnOf(k) || rawOf(k)), tg = busy || at === "jc" ? "" : tagWord(k), item = (a, ic, s) => `<button type="button" ${a}="${k}">${ic}<span>${esc(s)}</span></button>`;
+    return [
+      (own && tr.word ? item("data-tr", GLOBE, tr.word) : "") + (at !== "card" && copyParts(k).length ? item("data-copy", COPY, x.copy) : "") + (at === "read" ? `<div class="pz">${SIZEIC}<span>${esc(x.size)}</span>${sizer()}</div>` : ""),
+      busy ? "" : item("data-edit", PENCIL, vnOf(k) ? x.edit : x.edWords) + (vCanMake(k) && !(vJobs.get(k) || {}).err ? item("data-mk", PAGEIC, makeWord(k)) : "") + (phLeft(k).length ? item("data-phr", PAGEIC, m.phText) : "") + (tg ? item("data-tge", TAGIC, tg) : ""),
+      busy ? "" : item("data-pin", PINIC, pinWord(k)) + item("data-date", CALIC, m.dateW) + item("data-kind", SWAP, isMine(k) ? m.toBible : m.toMine),
+      busy || !(own || isMine(k)) ? "" : item("data-rm", BIN, rmArm === k ? x.rm2 : x.rm), // a day with only photos has no words to remove
+    ].filter(Boolean).join("<hr>");
+  }
+  const SIZEIC = ICO("M3 18.5l4.5-12 4.5 12M4.6 14.5h5.8M14 18.5l3.3-8.5 3.3 8.5M15.2 15.5h4.2");
+  const dotsMenu = (id, say, items) => `<details class="pop cmore" data-dots="${id}"${dots === id ? " open" : ""}><summary aria-label="${esc(say)}" title="${esc(say)}">${DOTS}</summary><div class="popm">${items}</div></details>`;
+  const readMenu = k => dotsMenu("r" + k, vtOf(k).more2, actMenu(k, "read"));
   function cardBody(k, at) {
     // One quiet line: the topics, copy, and three dots with everything else (K2, Kamel, 26 Dec 2026). Copy is only in the
     // open card: on every closed one it "looked noisy".
-    const x = vtOf(k), tg = tagWord(k), top = at === "r", /* the full-screen entry has the globe and the pencil on top */ t0 = (at === "t" || isMine(k)) && !vBusy(k), tr = trNow(k), item = (attr, ic, s) => `<button type="button" ${attr}="${k}">${ic}<span>${esc(s)}</span></button>`;
-    const items = (t0 && vCanMake(k) && !(vJobs.get(k) || {}).err ? item("data-mk", PAGEIC, makeWord(k)) : "") + (t0 && !vBusy(k) && phLeft(k).length ? item("data-phr", PAGEIC, mt().phText) : "") + (tr.word && !top ? item("data-tr", GLOBE, tr.word) : "") + (t0 && !top ? item("data-edit", PENCIL, vnOf(k) ? x.edit : x.edWords) : "") + (t0 || at === "j" ? item("data-pin", PINIC, pinWord(k)) : "") + (t0 ? item("data-date", CALIC, mt().dateW) : "") + (tg ? item("data-tge", TAGIC, tg) : "") + (t0 ? item("data-kind", SWAP, isMine(k) ? mt().toBible : mt().toMine) : "") + (t0 ? item("data-rm", BIN, rmArm === k ? x.rm2 : x.rm) : "");
-    if (top) return (tr.note.includes("bad") ? tr.note : "") + (items && `<div class="cfoot mfoot"><details class="pop cmore" data-dots="r${k}"${dots === "r" + k ? " open" : ""}><summary aria-label="${esc(x.more2)}" title="${esc(x.more2)}">${DOTS}</summary><div class="popm">${items}</div></details></div>`);
-    const more = items && !(tagsOn(k) && tagEdit === k) ? `<details class="pop cmore" data-dots="${at + k}"${dots === at + k ? " open" : ""}><summary aria-label="${esc(x.more2)}" title="${esc(x.more2)}">${DOTS}</summary><div class="popm">${items}</div></details>` : "", foot = tagBar(k, true) + (tagsOn(k) && tagEdit === k ? "" : copyBtn(k, "cpy") + more);
+    const x = vtOf(k), tr = trNow(k), items = actMenu(k, "card");
+    const more = items && !(tagsOn(k) && tagEdit === k) ? dotsMenu(at + k, x.more2, items) : "", foot = tagBar(k, true) + (tagsOn(k) && tagEdit === k ? "" : copyBtn(k, "cpy") + more);
     return (at === "t" ? vTop(k) : "") + partsHtml(k, at + k, false, true) + (foot ? `<div class="cfoot" dir="${lang === "ar" ? "rtl" : "ltr"}">${foot}</div>` : "") + tr.note;
   }
   function cardHtml(k, at) {
@@ -200,7 +215,7 @@
   // Its own date, where it stands under another one: beside the other reflections of its reading day.
   const ownDate = (k, bare) => { const d = whenOf(k); return +d === +dayWhen(dayOf(k)) ? "" : (bare ? "" : " · ") + fmtLong(d); };
   const readHtml = i => refs(i).map((k, _, a) => { const n = nOf(k); vSeen(k); // the reader shows the Study Notes open
-    return `<section class="rone card lit">${n || noteNow(k).trim() ? copyBtn(k, "cpy") : ""}${ownDate(k) ? `<span class="label">${esc(ownDate(k, true))}</span>` : ""}${n && n.title ? `<h3 class="rtt" dir="${dirOf(n.title)}">${esc(n.title)}</h3>` : ""}${partsHtml(k, "r" + k, true)}${isMine(k) ? mineBar(k) : ""}${a.length > 1 ? `<div class="ctools"><button type="button" class="ghost" data-edit="${k}">${esc(vt().edit)}</button></div>` : ""}</section>`; }).join("");
+    return `<section class="rone card lit${a.length > 1 ? " more" : ""}">${a.length > 1 ? readMenu(k) : ""}${ownDate(k) ? `<span class="label">${esc(ownDate(k, true))}</span>` : ""}${n && n.title ? `<h3 class="rtt" dir="${dirOf(n.title)}">${esc(n.title)}</h3>` : ""}${partsHtml(k, "r" + k, true)}${readBar(k)}</section>`; }).join("");
   const listHtml = i => refs(i).reverse().filter(k => !pinned(k)).map(k => cardHtml(k, "j")).join("");
   document.addEventListener("click", e => {
     const s = e.target.closest("[data-fold] > summary"); if (s) {
@@ -450,7 +465,7 @@
   const WAVE = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M4 10.5v3M8 7.5v9M12 4.5v15M16 8.5v7M20 10.5v3"/></svg>';
   // A card can be redrawn while its three dots are open (a translation arrives): they stay open, until something is chosen.
   document.addEventListener("toggle", e => { const d = e.target.dataset && e.target.dataset.dots; if (d) dots = e.target.open ? d : dots === d ? null : dots; }, true);
-  document.addEventListener("click", e => { const d = e.target.closest(".popm button:not([data-rm])"); if (d) { dots = null; d.closest(".pop").open = false; } }, true);
+  document.addEventListener("click", e => { const d = e.target.closest(".popm button:not([data-rm],[data-sz])"); if (d) { dots = null; d.closest(".pop").open = false; } }, true);
   // A small menu closes with a tap anywhere else, or Escape.
   document.addEventListener("click", e => document.querySelectorAll(".pop[open]").forEach(d => { if (!d.contains(e.target)) d.open = false; }));
   document.addEventListener("keydown", e => { const d = e.key === "Escape" && document.querySelector(".pop[open]"); if (d) { e.preventDefault(); d.open = false; d.querySelector("summary").focus(); } });
@@ -472,7 +487,7 @@
   const vHere = id => document.querySelector(`.view:not([hidden]) #${id}`); // Today and the Journal can each have a writing box
   function renderVoiceBar() { const e = vHere("vx"); if (!e || !GOOGLE_CLIENT_ID) return; const h = voiceBar(+e.dataset.i); if (e.vh !== h) e.innerHTML = e.vh = h; }
   function renderVoice() { renderVoiceBar(); renderCards(); }
-  const redrawDay = i => { if (isMine(i)) return mineDraw(i); if (shownDay() !== i) return; isNote(document.activeElement) ? renderCards() : held() ? whenLifted(() => redrawDay(i)) : renderToday(); };
+  const redrawDay = i => { if (isMine(i) || view === "journal") return mineDraw(i); if (shownDay() !== i) return; isNote(document.activeElement) ? renderCards() : held() ? whenLifted(() => redrawDay(i)) : renderToday(); };
   const job = (i, j) => { if (j) vJobs.set(i, j); else vJobs.delete(i); redrawDay(dayOf(i)); renderVoice(); };
   const shownDay = () => { const e = $("refl"); return view === "today" && e ? +e.dataset.day : -1; };
   function openEdit(k) {
@@ -500,12 +515,12 @@
   function reflRemove(k) {
     if (needSignIn(() => {})) return;
     const old = snOf(k); if (old) { vnDrop(old); vApi("DELETE", { id: old }).catch(() => {}); }
-    pendSet(k); vJobs.delete(k); delete drafts[k]; edit.delete(dayOf(k)); if (isMine(k)) { if ($("reader").open) $("reader").close(); phOf(k).forEach(id => { phDrop(id); if (id[0] !== "l") phApi("DELETE", { id }).catch(() => {}); }); } recSet(k, { note: "", sn: "", pin: false, ...(isMine(k) ? { ph: [] } : {}) }); state = F.cleanState(state); save(); render();
+    pendSet(k); vJobs.delete(k); delete drafts[k]; edit.delete(dayOf(k)); if ($("reader").open) $("reader").close(); if (isMine(k)) { phOf(k).forEach(id => { phDrop(id); if (id[0] !== "l") phApi("DELETE", { id }).catch(() => {}); }); } recSet(k, { note: "", sn: "", pin: false, ...(isMine(k) ? { ph: [] } : {}) }); state = F.cleanState(state); save(); render();
   }
   document.addEventListener("click", e => {
     const ed = e.target.closest("[data-edit]"); if (ed) { edOpen(+ed.dataset.edit); return; }
     const ad = e.target.closest("#addRefl"); if (ad) { const i = +ad.dataset.i, s = slotFree(i); if (s !== undefined) openEdit(s); return; }
-    const rm = e.target.closest("[data-rm]"); if (!rm || !rm.closest(".rcard,.mfoot,.jc")) return; const k = +rm.dataset.rm; clearTimeout(rmT);
+    const rm = e.target.closest("[data-rm]"); if (!rm || !rm.closest(".rcard,.reader,.jc")) return; const k = +rm.dataset.rm; clearTimeout(rmT);
     if (rmArm === k) { rmArm = null; reflRemove(k); } else { const say = s => document.querySelectorAll(`[data-rm="${k}"]>span`).forEach(e => { e.textContent = s; }); rmArm = k; say(vt().rm2); rmT = setTimeout(() => { rmArm = null; say(vt().rm); }, 4000); } // the menu stays open
   });
 
