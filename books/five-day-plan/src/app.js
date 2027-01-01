@@ -248,7 +248,7 @@
       if (JSON.stringify(merged) !== JSON.stringify(F.cleanState(cloud))) push();
       syncMsg = "syncIn";
       setTimeout(afterSignIn); loadNotes(allRefs()).finally(() => { trReady = true; vResume(); trSoon(); });
-      changed || relook ? scheduleRender() : renderSync(); gdAllow(drive); mineHere();
+      changed || relook ? scheduleRender() : renderSync(); gdAllow(drive);
     } catch (e) { if (syncMsg !== "syncAgain") syncMsg = "syncErr"; renderSync(); }
   }
   // Staying signed in on this device: api/five-day-plan-session.js swaps Google's one-hour token for a session kept in a

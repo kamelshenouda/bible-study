@@ -85,8 +85,8 @@
 - A recording can have parts, one for each time the microphone was opened; `vEncode` joins them into one MP3.
 - The recorder stopping without Stop or Cancel means the phone did it: nothing is sent, and the same three buttons show. A short pause (`mute`) is said with its length.
 - Chrome on Android gives silence in the background and tells the page nothing, so there the page listens to the part recorded while away and says so when 4 seconds or more had no sound at all. Not tested on a real Android phone. Neither is a reload during a recording on a real iPhone.
-- 1 Jan 2027: recording from the Home Screen icon on the iPhone stopped when another app was opened ("this is something important to me"). The iPhone takes the microphone from a Home Screen app behind another app; no page can prevent it. So there: the part ends where the microphone went, and the recording goes on by itself on coming back (`vBack`, away under 10 minutes, otherwise it asks), saying how long the microphone was off. The text says so beforehand, and "Record in Safari" opens Safari itself (`x-safari-https:`, iOS 17+, not documented by Apple) with a new entry ready (`?rec=mine`); it never starts the microphone by itself.
-- Not tested on a real iPhone: whether iOS lets the microphone open again without a tap (if not, Continue recording shows), and the Safari link.
+- 1 Jan 2027: recording from the Home Screen icon on the iPhone stopped when another app was opened ("this is something important to me"). The iPhone takes the microphone from a Home Screen app behind another app; no page can prevent it. So there: the part ends where the microphone went, and the recording goes on by itself on coming back (`vBack`, away under 10 minutes, otherwise it asks), saying how long the microphone was off. The text says so beforehand. A "Record in Safari" link was tried and taken out the same day ("so confusing when the user sees it").
+- Not tested on a real iPhone: whether iOS lets the microphone open again without a tap (if not, Continue recording shows).
 - Test: `node tests/five-day-plan-voice.e2e.mjs away`.
 
 ## Spoken reflections (trial, 23 Dec 2026)

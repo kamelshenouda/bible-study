@@ -62,9 +62,6 @@
     const open = mineAt(); if (open && !rawOf(open)) return mineOpen(open);
     let k = Date.now(); while ((state.mine || {})[k]) k++; mineOpen(k);
   }
-  // Opened from the Home Screen app to record here, in Safari: a new entry is ready once my plan is here. I tap Record.
-  let recHere = new URLSearchParams(location.search).get("rec") === "mine"; if (recHere) history.replaceState(null, "", location.pathname + location.hash);
-  function mineHere() { if (!recHere || vRec) return; recHere = false; let k = Date.now(); while ((state.mine || {})[k]) k++; mineOpen(k, true); }
   // Redraws an entry wherever it shows: the box, the list and the reader.
   function mineDraw(k) {
     if (view === "journal") renderJournal();
