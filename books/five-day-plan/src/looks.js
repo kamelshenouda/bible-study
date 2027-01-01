@@ -224,7 +224,7 @@
     const n = vnOf(k), codes = n ? [...n.verses.filter(Boolean).map(v => v.code), ...n.chapters.map(c => c.split(" ")[0])] : [];
     const bs = [...new Set(codes)].map(c => USFM.indexOf(c)).filter(q => q >= 0).map(q => q < 39 ? "o:" + q : "n:" + (q - 39)); return bs.length ? bs : jBooks(dayOf(k));
   }
-  const lookKeys = (what = "all") => byDate(journalDays(what).flatMap(i => refs(i).length ? refs(i).reverse() : [i]), whenOf); // the latest one of a day first too (Kamel, 30 Dec 2026: "genesis 9 first then 8")
+  const lookKeys = (what = "all") => byDate(journalDays(what).flatMap(keysOf), whenOf).filter(k => what !== "pin" || pinned(k)); // the latest one of a day first too (Kamel, 30 Dec 2026: "genesis 9 first then 8")
   function lookItem(k) {
     if (isMine(k)) return mineItem(k);
     const i = dayOf(k), n = nOf(k), raw = F.mdPlain(noteNow(k)).trim().replace(/\s+/g, " "), line = keyLine(n), title = n && n.title || F.noStop(raw.slice(0, 200)) || (phOf(i).length && !refs(i).length ? lk().photos : vt().fresh);
@@ -248,6 +248,7 @@
     $("expBtn").innerHTML = li("out"); $("expBtn").setAttribute("aria-label", tx.exBtn); $("expBtn").hidden = !all.length; $("jFind").hidden = !all.length || !find;
     q.placeholder = jFold === "bible" ? tx.jSearch : mt().find; q.setAttribute("aria-label", q.placeholder);
     if (!all.length && jFold === "mine") { $("journal").innerHTML = mineEmpty(); return; }
+    if (!all.length && jFold === "pin") { $("journal").innerHTML = pinEmpty(); return; }
     if (!all.length) { // the same invitation as in the current design
       const p = lookPick; lookPick = 0; drawJournal(); lookPick = p; $("journalH").textContent = tx.vJournal; $("jSz").innerHTML = ""; return; }
     if (!bible) { $("jChips").innerHTML = ""; return drawCards(all.filter(lookMatch)); }
@@ -257,7 +258,7 @@
     const chip = (k, l) => `<button type="button" class="chip" data-f="${k}" aria-pressed="${jf === k}">${esc(l)}</button>`, ph = all.some(k => phOf(dayOf(k)).length);
     $("jChips").setAttribute("aria-label", tx.jFilter);
     $("jChips").innerHTML = L === 3 || jFold === "mine" ? "" : chip("all", tx.jAll) + [...cnt].sort((a, b) => b[1] - a[1]).slice(0, 8).map(([k]) => chip(k, bname(k[0], +k.slice(2)))).join("") + (ph ? chip("ph", tx.jPhotos) : "");
-    let keys = all.filter(lookMatch), h = "";
+    let keys = all.filter(lookMatch), h = ""; const top = keys.filter(pinned), shown = keys; if (L !== 3) keys = keys.filter(k => !pinned(k)); // pinned ones stand above the list, as cards
     const ms = all.map(k => ym(whenOf(k))), lo = Math.min(...ms), hi = Math.max(...ms), free = jf === "all" && !jq.trim();
     if (jMonth === "" || jMonth < lo || jMonth > hi) jMonth = hi;
     if (L === 2 && free) { h += lookCal(all, jMonth, lo, hi); keys = keys.filter(k => ym(whenOf(k)) === jMonth); }
@@ -268,10 +269,11 @@
       h += `<div class="kshelf" id="kShelf">${ord.map(([k, n]) => tile(k, bname(k[0], +k.slice(2)), n, +k.slice(2) === curBook(k[0]) ? k[0] : "c")).join("")}${ph ? tile("ph", tx.jPhotos, all.filter(k => phOf(dayOf(k)).length).length, "c") : ""}</div>`;
       h += `<h3 class="kin">${esc(jf.includes(":") ? x.inBook(keys.length, bname(jf[0], +jf.slice(2))) : jf === "ph" ? tx.jPhotos : x.all)}</h3>`;
     }
-    lkList = keys;
-    if (!keys.length) h += `<p class="sub jnone">${esc(free ? x.none : tx.jNone)}</p>`;
+    if (L !== 3 && top.length) h += `<div class="jcs jtop">${top.map(cardOne).join("")}</div>`;
+    lkList = L === 3 ? keys : shown.filter(k => pinned(k) || keys.includes(k));
+    if (!keys.length && (L === 3 || !top.length)) h += `<p class="sub jnone">${esc(free ? x.none : tx.jNone)}</p>`;
     let mon = ""; // By book: the same cards as under All and Personal (Kamel, 30 Dec 2026: "The new card layout needs to apply here also")
-    if (L === 3) h += keys.length ? `<div class="jcs">${keys.map(cardOne).join("")}</div>` : ""; else keys.forEach((k, n) => {
+    if (L === 3) h += keys.length ? `<div class="jcs">${pinTop(keys).map(cardOne).join("")}</div>` : ""; else keys.forEach((k, n) => {
       const o = lookItem(k), m = ymName(ym(o.d)), pics = refs(o.i)[0] === k || !refs(o.i).length ? phOf(o.i).length : 0, day = shortOf(o.d);
       if (m !== mon) { if (!(L === 2 && free) && (mon || L !== 1)) h += `<h3 class="mon">${esc(m)}</h3>`; mon = m; }
       const pic = pics ? `<span class="phs jph">${phOf(o.i).slice(0, 3).map(id => `<span class="ph"><img data-pid="${id}" alt=""></span>`).join("")}</span>` : "", ttl = `dir="${dirOf(L === 1 && o.line || o.title)}" class="kt${o.own ? " own" : ""}${lng(L === 1 && o.line || o.title)}"`;

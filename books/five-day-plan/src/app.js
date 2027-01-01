@@ -233,7 +233,7 @@
   });
   function push(wipe) {
     if (!token) return;
-    const body = wipe ? null : { ...state, v: 7 }; // v: this page knows days with several reflections (2), single chapters (3), the personal journal (4) its photos (5) and which of them are only kept (6), and reflections with a date of their own (7)
+    const body = wipe ? null : { ...state, v: 8 }; // v: this page knows days with several reflections (2), single chapters (3), the personal journal (4) its photos (5) and which of them are only kept (6), reflections with a date of their own (7) and pinned ones (8)
     queue = queue.then(() => body ? api("PUT", body) : api("DELETE"))
       .then(() => { syncMsg = "syncIn"; }, () => { if (syncMsg !== "syncAgain") syncMsg = "syncErr"; })
       .then(renderSync);
@@ -942,14 +942,15 @@
     $("jChips").setAttribute("aria-label", tx.jFilter);
     $("jChips").innerHTML = jFold === "mine" ? "" : chip("all", tx.jAll) + top.map(k => chip(k, bname(k[0], +k.slice(2)))).join("") + (all.some(i => phOf(i).length) ? chip("ph", tx.jPhotos) : "");
     if (!all.length && jFold === "mine") { $("journal").innerHTML = mineEmpty(); return; }
+    if (!all.length && jFold === "pin") { $("journal").innerHTML = pinEmpty(); return; }
     if (!all.length) { $("journal").innerHTML = `<div class="panel refl0"><div class="r0-ghosts" aria-hidden="true"><i></i><i></i><i></i></div>
       <svg class="r0-pen" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="r0g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7AF5E6"/><stop offset="1" stop-color="#3D6CF2"/></linearGradient></defs><path d="M46 6c6 4 10 10 10 10L26 50l-14 6 6-14z" fill="none" stroke="url(#r0g)" stroke-width="3" stroke-linejoin="round"/><path d="M40 12l10 10M18 42l6 6" stroke="url(#r0g)" stroke-width="3" stroke-linecap="round"/><path class="r0-line" d="M8 60c8-3 16 3 24 0s16-3 24 0" fill="none" stroke="url(#r0g)" stroke-width="2.5" stroke-linecap="round"/></svg>
       <h3>${esc(tx.reH)}</h3><p class="sub">${esc(tx.reP)}</p>
       <p class="r0-q" dir="auto"><span id="r0q">${esc(tx.reQ[Math.floor(Date.now() / 864e5) % tx.reQ.length])}</span></p>
       <button type="button" class="solid cta-main" id="r0go">${esc(tx.reGo)} ✎</button></div>`; return; }
     if (!ids.length) { $("journal").innerHTML = `<p class="sub jnone">${esc(tx.jNone)}</p>`; return; }
-    let h = "", mon = "";
-    ids.forEach(i => { const d = dayWhen(i), m = fmt(d, { month: "long", year: "numeric" });
+    const pins = ids.flatMap(keysOf).filter(k => pinned(k)); let h = pins.length ? `<div class="jcs jtop">${pins.map(cardOne).join("")}</div>` : "", mon = "";
+    ids.filter(i => !keysOf(i).every(pinned)).forEach(i => { const d = dayWhen(i), m = fmt(d, { month: "long", year: "numeric" });
       if (m !== mon) { h += `<h3 class="mon">${esc(m)}</h3>`; mon = m; }
       h += `<article class="ent" data-r="${i}"><button type="button" class="eh" data-r="${i}" aria-label="${esc(tx.rOpen + ": " + fmtLong(d))}"><b>${esc(fmtDay(d))}</b><span class="small">${esc(isMine(i) ? mineWhen(i) : tx.dayRow(i + 1))}</span></button>
         <span class="ep">${isMine(i) ? esc(mt().name) : esc(otP(i)) + " · " + esc(ntP(i))}</span>${listHtml(i)}${phOf(i).length ? `<div class="phs jph">${thumbs(i, false, 4)}</div>` : ""}</article>`; });
@@ -986,7 +987,7 @@
     const opt = (k, ic, h, p) => `<button type="button" class="exopt" role="radio" aria-checked="${exFmt === k}" data-x="${k}"><span class="ic" aria-hidden="true">${ic}</span><span><b>${esc(h)}</b><span class="small">${esc(p)}</span></span></button>`;
     const rg = (k, l) => `<button type="button" class="chip" data-g="${k}" aria-pressed="${exRange === k}">${esc(l)}</button>`;
     d.innerHTML = `<div class="sh-top"><button type="button" class="shx" id="exX" aria-label="${esc(tx.close)}">✕</button><h2 id="exH">${esc(exWhat === "bible" || !mineIds().length ? tx.exH : mt().exH)}</h2><span class="shx-sp"></span></div>
-      <div class="expad">${jIds().length && mineIds().length ? `<p class="exq" id="exQ">${esc(mt().exPick)}</p><div class="chips exr exw" role="group" aria-labelledby="exQ">${FOLDS.map(f => `<button type="button" class="chip" data-w="${f}" aria-pressed="${exWhat === f}">${esc(mt().folds[f])}</button>`).join("")}</div>` : ""}<div role="radiogroup" aria-labelledby="exH"${exWhat ? "" : " hidden"}>${opt("pdf", "PDF", tx.exPdf, tx.exPdfD)}${opt("txt", "TXT", tx.exTxt, tx.exTxtD)}</div>
+      <div class="expad">${jIds().length && mineIds().length ? `<p class="exq" id="exQ">${esc(mt().exPick)}</p><div class="chips exr exw" role="group" aria-labelledby="exQ">${FOLDS.filter(f => f !== "pin").map(f => `<button type="button" class="chip" data-w="${f}" aria-pressed="${exWhat === f}">${esc(mt().folds[f])}</button>`).join("")}</div>` : ""}<div role="radiogroup" aria-labelledby="exH"${exWhat ? "" : " hidden"}>${opt("pdf", "PDF", tx.exPdf, tx.exPdfD)}${opt("txt", "TXT", tx.exTxt, tx.exTxtD)}</div>
       <div${exWhat ? "" : " hidden"}><div class="chips exr" role="group">${rg("all", tx.exAll(all))}${rg("month", tx.exMonth)}${rg("dates", tx.exDates)}</div>
       ${exRange === "dates" ? `<div class="exd"><label><span class="small">${esc(tx.exFrom)}</span><input type="date" id="exFrom" value="${exFrom}"></label><label><span class="small">${esc(tx.exTo)}</span><input type="date" id="exTo" value="${exTo}"></label></div>` : ""}
       <p class="small exn" role="status">${n ? esc(countOf(exIds())) : esc(tx.exNone)}</p>
@@ -1192,7 +1193,7 @@
   const dayGo = j => { selDay = j === Math.min(pos().idx, DAYS - 1) ? null : j; stripMove = "smooth"; renderToday(); };
   // A finger moving left or right on Today goes to the next or previous day (Kamel, 25 Dec 2026). The days and the two cards
   // slide by themselves: on them it counts only when they can't slide further that way. Not while writing or recording, and not from
-  // the very edge of the screen, which is the phone's own Back. In the Journal it goes between All, Bible and Personal (30 Dec 2026).
+  // the very edge of the screen, which is the phone's own Back. In the Journal it goes between its tabs (30 Dec 2026).
   { let s = null, quiet = 0; const pane = () => $(view === "journal" ? "journal" : "today"), way = dx => (dx < 0) === (lang !== "ar") ? 1 : -1;
     // The two cards may still be sliding from the swipe before: they count as where they are going to stop.
     const roomOf = n => { const left = Math.abs(n.scrollLeft), max = n.scrollWidth - n.clientWidth; return { left: !n.classList.contains("kbooks") ? left : left > max / 2 ? max : 0, max }; };

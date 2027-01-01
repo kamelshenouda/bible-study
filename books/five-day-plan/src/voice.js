@@ -187,7 +187,7 @@
     // One quiet line: the topics, copy, and three dots with everything else (K2, Kamel, 26 Dec 2026). Copy is only in the
     // open card: on every closed one it "looked noisy".
     const x = vtOf(k), tg = tagWord(k), top = at === "r", /* the full-screen entry has the globe and the pencil on top */ t0 = (at === "t" || isMine(k)) && !vBusy(k), tr = trNow(k), item = (attr, ic, s) => `<button type="button" ${attr}="${k}">${ic}<span>${esc(s)}</span></button>`;
-    const items = (t0 && vCanMake(k) && !(vJobs.get(k) || {}).err ? item("data-mk", PAGEIC, makeWord(k)) : "") + (t0 && !vBusy(k) && phLeft(k).length ? item("data-phr", PAGEIC, mt().phText) : "") + (tr.word && !top ? item("data-tr", GLOBE, tr.word) : "") + (t0 && !top ? item("data-edit", PENCIL, vnOf(k) ? x.edit : x.edWords) : "") + (t0 ? item("data-date", CALIC, mt().dateW) : "") + (tg ? item("data-tge", TAGIC, tg) : "") + (t0 ? item("data-kind", SWAP, isMine(k) ? mt().toBible : mt().toMine) : "") + (t0 ? item("data-rm", BIN, rmArm === k ? x.rm2 : x.rm) : "");
+    const items = (t0 && vCanMake(k) && !(vJobs.get(k) || {}).err ? item("data-mk", PAGEIC, makeWord(k)) : "") + (t0 && !vBusy(k) && phLeft(k).length ? item("data-phr", PAGEIC, mt().phText) : "") + (tr.word && !top ? item("data-tr", GLOBE, tr.word) : "") + (t0 && !top ? item("data-edit", PENCIL, vnOf(k) ? x.edit : x.edWords) : "") + (t0 || at === "j" ? item("data-pin", PINIC, pinWord(k)) : "") + (t0 ? item("data-date", CALIC, mt().dateW) : "") + (tg ? item("data-tge", TAGIC, tg) : "") + (t0 ? item("data-kind", SWAP, isMine(k) ? mt().toBible : mt().toMine) : "") + (t0 ? item("data-rm", BIN, rmArm === k ? x.rm2 : x.rm) : "");
     if (top) return (tr.note.includes("bad") ? tr.note : "") + (items && `<div class="cfoot mfoot"><details class="pop cmore" data-dots="r${k}"${dots === "r" + k ? " open" : ""}><summary aria-label="${esc(x.more2)}" title="${esc(x.more2)}">${DOTS}</summary><div class="popm">${items}</div></details></div>`);
     const more = items && !(tagsOn(k) && tagEdit === k) ? `<details class="pop cmore" data-dots="${at + k}"${dots === at + k ? " open" : ""}><summary aria-label="${esc(x.more2)}" title="${esc(x.more2)}">${DOTS}</summary><div class="popm">${items}</div></details>` : "", foot = tagBar(k, true) + (tagsOn(k) && tagEdit === k ? "" : copyBtn(k, "cpy") + more);
     return (at === "t" ? vTop(k) : "") + partsHtml(k, at + k, false, true) + (foot ? `<div class="cfoot" dir="${lang === "ar" ? "rtl" : "ltr"}">${foot}</div>` : "") + tr.note;
@@ -201,7 +201,7 @@
   const ownDate = (k, bare) => { const d = whenOf(k); return +d === +dayWhen(dayOf(k)) ? "" : (bare ? "" : " · ") + fmtLong(d); };
   const readHtml = i => refs(i).map((k, _, a) => { const n = nOf(k); vSeen(k); // the reader shows the Study Notes open
     return `<section class="rone card lit">${n || noteNow(k).trim() ? copyBtn(k, "cpy") : ""}${ownDate(k) ? `<span class="label">${esc(ownDate(k, true))}</span>` : ""}${n && n.title ? `<h3 class="rtt" dir="${dirOf(n.title)}">${esc(n.title)}</h3>` : ""}${partsHtml(k, "r" + k, true)}${isMine(k) ? mineBar(k) : ""}${a.length > 1 ? `<div class="ctools"><button type="button" class="ghost" data-edit="${k}">${esc(vt().edit)}</button></div>` : ""}</section>`; }).join("");
-  const listHtml = i => refs(i).reverse().map(k => cardHtml(k, "j")).join("");
+  const listHtml = i => refs(i).reverse().filter(k => !pinned(k)).map(k => cardHtml(k, "j")).join("");
   document.addEventListener("click", e => {
     const s = e.target.closest("[data-fold] > summary"); if (s) {
       const d = s.parentNode, b = d.querySelector(".fb"), c = d.closest(".rcard"), k = c && parseFloat(c.dataset.k), fresh = c && !d.open && vIsNew(k); /* a day's second reflection is 20.1 */
@@ -500,7 +500,7 @@
   function reflRemove(k) {
     if (needSignIn(() => {})) return;
     const old = snOf(k); if (old) { vnDrop(old); vApi("DELETE", { id: old }).catch(() => {}); }
-    pendSet(k); vJobs.delete(k); delete drafts[k]; edit.delete(dayOf(k)); if (isMine(k)) { if ($("reader").open) $("reader").close(); phOf(k).forEach(id => { phDrop(id); if (id[0] !== "l") phApi("DELETE", { id }).catch(() => {}); }); } recSet(k, { note: "", sn: "", ...(isMine(k) ? { ph: [] } : {}) }); state = F.cleanState(state); save(); render();
+    pendSet(k); vJobs.delete(k); delete drafts[k]; edit.delete(dayOf(k)); if (isMine(k)) { if ($("reader").open) $("reader").close(); phOf(k).forEach(id => { phDrop(id); if (id[0] !== "l") phApi("DELETE", { id }).catch(() => {}); }); } recSet(k, { note: "", sn: "", pin: false, ...(isMine(k) ? { ph: [] } : {}) }); state = F.cleanState(state); save(); render();
   }
   document.addEventListener("click", e => {
     const ed = e.target.closest("[data-edit]"); if (ed) { edOpen(+ed.dataset.edit); return; }

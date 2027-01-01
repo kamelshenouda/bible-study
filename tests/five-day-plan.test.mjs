@@ -257,7 +257,7 @@ test("personal journal: cleaned, merged entry by entry, and safe from pages that
   assert.equal(S({}).mine, undefined); assert.equal(F.isMine(A), true); assert.equal(F.isMine(259.5), false);
   const s = S({ [A]: { d: "2026-12-29", note: "hi", t: 5, sn: "x", other: 1 }, 12: { note: "a day's" }, [B]: "x" }); assert.deepEqual(s.mine, { [A]: { d: "2026-12-29", note: "hi", t: 5 } });
   const m = F.mergeState(S({ [A]: { d: "2026-12-29", note: "old", t: 5 }, [B]: { d: "2026-12-29", note: "kept", t: 1 } }), S({ [A]: { d: "2026-12-29", note: "", t: 6 } })); assert.deepEqual([m.mine[A].note, m.mine[B].note], ["", "kept"]);
-  for (const v of [2, 3]) assert.equal(F.keepMore(s, { v }, S()).mine[A].note, "hi"); assert.equal(F.keepMore(s, { v: 7 }, S()).mine, undefined);
+  for (const v of [2, 3]) assert.equal(F.keepMore(s, { v }, S()).mine[A].note, "hi"); assert.equal(F.keepMore(s, { v: 8 }, S()).mine, undefined);
   // A page from before photos sends its entries without them: they stay, unless it removed the entry.
   const P = "ab".repeat(12), old = S({ [A]: { note: "hi", t: 5, ph: [P, P, "bad"] }, [B]: { note: "", t: 5, ph: [P] } }); assert.deepEqual([old.mine[A].ph, old.mine[B].ph], [[P], [P]]);
   assert.deepEqual(F.keepMore(old, { v: 4 }, S({ [A]: { note: "hi!", t: 6 } })).mine[A].ph, [P]); assert.equal(F.keepMore(old, { v: 4 }, S({ [A]: { note: "", t: 6 } })).mine[A].ph, undefined);
@@ -283,4 +283,12 @@ test("a reflection keeps the date I gave it, also through a page that doesn't kn
 
 test("titles end without a full stop; a question, dots and B.C. stay", () => {
   for (const [a, b] of [["God keeps His promise.", "God keeps His promise"], ["ربنا أمين.", "ربنا أمين"], ["He said \"come.\"", "He said \"come\""], ["Where am I?", "Where am I?"], ["He waited…", "He waited…"], ["He waited...", "He waited..."], ["Babylon, 605 B.C.", "Babylon, 605 B.C."], ["No stop", "No stop"], ["", ""]]) { assert.equal(F.noStop(a), b); assert.equal(F.noStop(b), b); }
+});
+
+test("a pinned reflection stays pinned, also through a page that doesn't know pins", () => {
+  const A = "1767225600000", S = (days, mine) => F.cleanState({ start: "2026-01-04", nt: 1, on: true, st: 1, days, mine }), old = S({ 3: { note: "a", t: 5, pin: true, more: { 1: { note: "b", pin: true }, 2: { note: "c", pin: 1 } } }, 4: { t: 5, pin: true } }, { [A]: { note: "m", t: 5, pin: true } });
+  assert.equal(old.days[3].pin, true); assert.equal(old.days[3].more[1].pin, true); assert.equal(old.days[3].more[2].pin, undefined); assert.equal(old.days[4].pin, undefined); assert.equal(old.mine[A].pin, true);
+  const sent = () => S({ 3: { note: "a!", t: 6, more: { 1: { note: "b" } } } }, { [A]: { note: "m!", t: 6 } });
+  for (const v of [4, 6, 7]) { const k = F.keepMore(old, { v }, sent()); assert.equal(k.days[3].pin, true); assert.equal(k.days[3].more[1].pin, true); assert.equal(k.mine[A].pin, true); assert.equal(k.mine[A].note, "m!"); }
+  const off = F.keepMore(old, { v: 8 }, sent()); assert.equal(off.days[3].pin, undefined); assert.equal(off.mine[A].pin, undefined); assert.equal(F.mergeState(old, off).mine[A].pin, undefined);
 });
