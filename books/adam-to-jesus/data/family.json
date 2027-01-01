@@ -54,5 +54,9 @@
 "uzziah":[["mother","2KI 15:2",[["Jecoliah","يكليا"]]]],
 "jotham":[["mother","2KI 15:33",[["Jerusha","يروشا"]]]],
 "jeroboam":[["mother","1KI 11:26",[["Zeruah","صروعة"]]]],
-"zechariah-j":[["wife","LUK 1:5",[["Elizabeth","أليصابات"]]]]
+"zechariah-j":[["wife","LUK 1:5",[["Elizabeth","أليصابات"]]]],
+"cain":[["wifeNoName","GEN 4:17",[]]],
+"noah":[["wifeNoName","GEN 7:13",[]],["sonsWivesNoName","GEN 7:13",[]]],
+"lot":[["wifeNoName","GEN 19:26",[]],["daughtersNoName","GEN 19:30",[]]],
+"paul":[["sisterNoName","ACT 23:16",[]]]
 }
