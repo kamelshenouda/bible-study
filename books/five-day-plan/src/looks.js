@@ -188,8 +188,7 @@
       return `<div class="khd"><h2>${day}</h2><p class="ksub">${when}${back || miss ? dot : ""}${back || miss}</p></div><div class="ktop">${lookStrip(2, i, it, p)}</div>${catching}${restCatch}
       <ol class="krail">${ps.map(q => { const on = partDone(i, q[0]), nxt = q[0] === next; return `<li class="${on ? "on" : nxt ? "nx" : ""}">${tick(q, "")}<a class="klink" href="${href(q)}" target="_blank" rel="noopener"><span class="label">${esc(q[0] === "o" ? tx.ot : tx.nt)}</span><b>${esc(q[2])}</b></a>${chips(q[0])}${nxt ? read(begun(q[0]) ? tx.readP(run(q[0]).txt) : x.read, true) : ""}</li>`; }).join("")}<li class="krefl${wrote ? " on" : ""}"><span class="ck${wrote ? " on" : ""}" aria-hidden="true">${wrote ? CHECK : ""}</span>${box}</li></ol>`; }
     // Look 3, from Kamel's sketch: the day, the week's five days, whether I'm on track, then for each Testament a slim card and its chapters.
-    const short = d => (lang === "ar" ? `${tx.days[d.getDay()]}، ` : fmt(d, { weekday: "short" }) + ", ") + fmtShort(d);
-    const on3 = i !== it ? esc(short(dateOf(i))) : p.kind === "read" ? esc(short(new Date())) : esc(p.kind === "rest" ? tx.restSub(short(dateOf(i))) : tx.beforeSub(short(dateOf(0))));
+    const on3 = i !== it ? esc(fmtDay(dateOf(i))) : p.kind === "read" ? esc(fmtDay(new Date())) : esc(p.kind === "rest" ? tx.restSub(fmtDay(dateOf(i))) : tx.beforeSub(fmtDay(dateOf(0))));
     const track = cq || p.kind === "before" ? "" : n ? `<div class="klate"><p><b>${esc(x.missH(n))}</b><span>${esc(x.missP(p.kind === "rest"))}</span></p><button type="button" class="ghost" id="restCq">${esc(x.catchUp)}</button></div>` : "";
     const good = !cq && !n && p.kind !== "before" ? `<button type="button" class="kgood" id="planBtn" aria-haspopup="dialog">${esc(x.onTrack)}</button>` : "";
     const front = frontOf(i);
