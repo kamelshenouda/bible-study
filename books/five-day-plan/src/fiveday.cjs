@@ -219,9 +219,11 @@
     "أن|أنني|أنه|أنها|أنك|أنهم|أننا|لأنني|إنني|لأنك|إليك|إليه|إليها|إلي|إلينا|إليهم", "[أيتن]ريد|[أيتن]ريد(?:ني|ه|ها|ك|نا|هم)|أرغب|[أيتن]ستطيع|[أيتن]رى|[أيتن]راه|يراها|رأى|رأيت|أظل|يظل|تظل|يتغذى|مثله|مثلها|ليكون|لتكون|لنكون",
     "لأ(?!ن|ول|ي(?![\\u0600-\\u06ff])|هل|خ|حد|ب|م|د|ر)[\\u0621-\\u064a]{3,}", "سأ(?!ل)[\\u0621-\\u064a]{3,}", "لا [أيتن][\\u0621-\\u064a]{3,}"].join("|") + "))(?![\\u0600-\\u06ff])", "g");
   const formalWords = s => [...String(s).replace(/«[^»]*»/g, "").replace(/[\u064b-\u065f\u0670]/g, "").matchAll(FORMAL)].map(m => m[2]), formalAr = s => formalWords(s).length > 0;
+  // Titles and headings never end with a full stop (Kamel, 1 Jan 2027: some did, some didn't). "?", "!", "…" and "B.C." stay.
+  const noStop = s => { const t = String(s || "").trim(); return /(\.\.|…)["'”’»)]*$|\.\p{L}{1,2}\.$/u.test(t) ? t : t.replace(/\s*[.۔](?=["'”’»)]*$)/, ""); };
   // The language a note is in, by its words: Arabic with many English words in it ("slow down", "model") is still Arabic.
   const langOf = s => { const n = r => (String(s).match(r) || []).length, a = n(/[\u0600-\u06ff]+/g), e = n(/[a-z]+(?:['’-][a-z]+)*/gi); return a ? (a * 2 >= e ? "ar" : "en") : e ? "en" : "ar"; };
   // Tells whether words are still the ones a saved note was made from.
   const wordsId = s => { let h = 5381; for (const c of s) h = (h * 33 ^ c.codePointAt(0)) >>> 0; return h.toString(36) + "-" + s.length; };
-  return { wordsId, isMine, way, TOPICS, TAG_MAX, cleanTags, formalAr, formalWords, langOf, lifetime, mdToHtml, mdPlain, journey, streak, OT, NT, DAYS, WEEKS, NT_OPTS, OT_OPTS, NOTE_MAX, PHOTO_MAX, REFL_MAX, keepMore, OT_CH, NT_CH, dayCh, readCh, otDay, ntDay, passage, iso, fromIso, addDays, nextSunday, startOn, dateOf, position, cleanState, mergeState };
+  return { wordsId, noStop, isMine, way, TOPICS, TAG_MAX, cleanTags, formalAr, formalWords, langOf, lifetime, mdToHtml, mdPlain, journey, streak, OT, NT, DAYS, WEEKS, NT_OPTS, OT_OPTS, NOTE_MAX, PHOTO_MAX, REFL_MAX, keepMore, OT_CH, NT_CH, dayCh, readCh, otDay, ntDay, passage, iso, fromIso, addDays, nextSunday, startOn, dateOf, position, cleanState, mergeState };
 });

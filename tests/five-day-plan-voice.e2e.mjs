@@ -2,6 +2,8 @@
 // Run: PUBLIC_GOOGLE_CLIENT_ID=ours.apps.googleusercontent.com node tools/build.mjs five-day-plan
 //      NODE_PATH=$(npm root -g) node tests/five-day-plan-voice.e2e.mjs desktop|mobile|background|cancel|away [screenshotDir] [ar]
 import http from "node:http"; import fs from "node:fs"; import path from "node:path"; import { createRequire } from "node:module";
+// On a finished reflection Edit opens the editor; its own-words tab leads to the writing box.
+const viaEditor = async p => { await p.click("#edit[open] [data-et=own]"); await p.click("#edVoice"); };
 const require = createRequire(import.meta.url), { chromium, devices } = require("playwright");
 Object.assign(process.env, { PUBLIC_GOOGLE_CLIENT_ID: "ours.apps.googleusercontent.com", KV_REST_API_URL: "https://redis.test", KV_REST_API_TOKEN: "t" });
 const session = (await import("../api/five-day-plan-session.js")).makeHandler, sync = (await import("../api/five-day-plan.js")).makeHandler, voice = (await import("../api/five-day-plan-voice.js")).makeHandler, photos = (await import("../api/five-day-plan-photos.js")).makeHandler;
@@ -159,7 +161,7 @@ try {
   const g = await open("guest"); await g.waitForFunction(() => /guest/i.test(document.getElementById("acct").textContent)); await g.waitForSelector(MIC);
   expect(!(await g.$(".vai")) && (await g.textContent("#vx .vmsg")).trim() === "", "no grey text under the box"); await g.click("#acct"); expect(await g.isVisible("#privL") && /^\/privacy\//.test(await g.getAttribute("#privL", "href")), "Privacy is in the menu"); await g.keyboard.press("Escape"); await g.click("#todayNote"); await g.keyboard.type(SAID); await makeNotes(g); await g.waitForSelector(CARD + " .study .principle", att);
   expect((await g.textContent(CARD)).includes(ANYONE), "neutral wording for others"); step("anyone signed in: notes in wording that fits everyone");
-  db.set(`five-day-plan-use:${new Date().toISOString().slice(0, 10)}:shape:guest`, "6"); await act(g, CARD + " [data-edit]"); await g.keyboard.press("End"); await g.keyboard.type(" more"); await makeNotes(g); await g.waitForFunction(() => /limit|لحد/.test((document.querySelector("#refl .vmsg") || {}).textContent));
+  db.set(`five-day-plan-use:${new Date().toISOString().slice(0, 10)}:shape:guest`, "6"); await act(g, CARD + " [data-edit]"); await viaEditor(g); await g.keyboard.press("End"); await g.keyboard.type(" more"); await makeNotes(g); await g.waitForFunction(() => /limit|لحد/.test((document.querySelector("#refl .vmsg") || {}).textContent));
   expect(!(await g.$(RETRY)) && await g.$(CARD + " [data-edit]") !== undefined && await g.$(CARD + " .study"), "the daily limit is explained and nothing is lost"); step("the daily limit is explained; words and old notes stay");
   { // signed out: the box is there, and making notes asks for sign-in first
     const c = await browser.newContext(); c.setDefaultTimeout(9000); await c.route("https://accounts.google.com/gsi/client", r => r.abort()); const s = await c.newPage(); await s.addInitScript(pl => localStorage.setItem("five-day-plan-v1", pl), plan()); await s.goto(base);
@@ -236,7 +238,7 @@ try {
   await p.waitForFunction(() => !document.querySelector("[data-a=vStop]")); for (let k = 0; k < 40 && !(saved("kamel").days[day - 2] || {}).sn; k++) await p.waitForTimeout(150);
   expect(saved("kamel").days[day - 2].sn && +(await p.getAttribute("#refl", "data-day")) === day, "leaving the day finishes its recording for that day"); step("leaving the day while recording keeps the words with the right day");
 
-  if (!(await p.$(CARD + " [data-edit]"))) await p.click("#refl .card > summary"); await act(p, CARD + " [data-edit]"); await p.waitForSelector("#todayNote"); await p.keyboard.press("Control+End"); await p.keyboard.type(" more"); await p.waitForSelector(DONEB + ".solid"); await shot(p, "3b-edit");
+  if (!(await p.$(CARD + " [data-edit]"))) await p.click("#refl .card > summary"); await act(p, CARD + " [data-edit]"); await viaEditor(p); await p.waitForSelector("#todayNote"); await p.keyboard.press("Control+End"); await p.keyboard.type(" more"); await p.waitForSelector(DONEB + ".solid"); await shot(p, "3b-edit");
   await p.click("[data-a=vDone]"); await p.waitForSelector(YESMAKE); await p.mouse.click(20, 20); await p.waitForSelector(CARD + " .study", att); expect(await p.locator(CARD + " " + MAKE).count() === 1, "old notes stay, with the offer to make them again"); step("Edit reopens the box; changed words offer to make the notes again");
   { const id = saved("kamel").days[day].sn; await act(p, CARD + " " + MAKE); for (let k = 0; k < 40 && (saved("kamel").days[day].sn === id || !(await p.$(CARD + " .study"))); k++) await p.waitForTimeout(150); expect(saved("kamel").days[day].sn !== id && !(await p.$(CARD + " " + MAKE)), "made again"); step("making the notes again replaces them"); }
   await p.waitForTimeout(500);

@@ -280,3 +280,7 @@ test("a reflection keeps the date I gave it, also through a page that doesn't kn
   assert.equal(kept.dt, "2026-02-01"); assert.equal(kept.more[1].dt, "2026-02-02"); assert.equal(kept.note, "a!"); assert.equal(F.keepMore(old, { v: 7 }, sent()).days[3].dt, undefined);
   assert.equal(F.mergeState(old, S({ 3: { note: "a", t: 7, dt: "2026-03-01" } })).days[3].dt, "2026-03-01");
 });
+
+test("titles end without a full stop; a question, dots and B.C. stay", () => {
+  for (const [a, b] of [["God keeps His promise.", "God keeps His promise"], ["ربنا أمين.", "ربنا أمين"], ["He said \"come.\"", "He said \"come\""], ["Where am I?", "Where am I?"], ["He waited…", "He waited…"], ["He waited...", "He waited..."], ["Babylon, 605 B.C.", "Babylon, 605 B.C."], ["No stop", "No stop"], ["", ""]]) { assert.equal(F.noStop(a), b); assert.equal(F.noStop(b), b); }
+});

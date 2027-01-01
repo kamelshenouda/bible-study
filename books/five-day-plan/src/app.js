@@ -616,8 +616,9 @@
   // (Kamel, 26 Dec 2026). What you write is kept as simple Markdown.
   const editor = (i, id, buttons) => { const tx = t(), n = noteOf(i), ph = isMine(i) ? mt().ph : tx.placeholder;
     return `<div class="redit">${isMine(i) ? `<button type="button" class="wkind" data-kind="${i}" aria-label="${esc(mt().toBible)}" title="${esc(mt().toBible)}"><span>${esc(mt().name)}</span>${CHEV}</button>` : ""}<button type="button" class="vbtn wx" data-a="vShut" data-i="${i}" aria-label="${esc(tx.close)}" title="${esc(tx.close)}">${ICO("M6.5 6.5l11 11M17.5 6.5l-11 11")}</button><div class="rich" id="${id}" data-i="${i}" contenteditable="true" role="textbox" aria-multiline="true" aria-label="${esc(ph)}" data-ph="${esc(ph)}" dir="${dirOf(n)}">${n.trim() ? F.mdToHtml(n) : ""}</div>${isMine(i) && phOf(i).length ? `<div class="phs wph">${thumbs(i, !vBusy(i))}</div>` : ""}
-      <div class="wfoot"><div class="rt" role="toolbar" aria-label="${esc(tx.fmtBar)}" data-for="${id}">${[["bold", "<b>B</b>", tx.fmtB], ["italic", "<i>I</i>", tx.fmtI], ["insertUnorderedList", RT_UL, tx.fmtUl], ["insertOrderedList", RT_OL, tx.fmtOl], ["quote", RT_Q, tx.fmtQ]]
-      .map(([c, ic, l]) => `<button type="button" class="rtb" data-cmd="${c}" aria-label="${esc(l)}" title="${esc(l)}">${ic}</button>`).join("")}</div>${buttons}</div></div>`; };
+      <div class="wfoot">${rtBar(id)}${buttons}</div></div>`; };
+  const rtBar = id => { const tx = t(); return `<div class="rt" role="toolbar" aria-label="${esc(tx.fmtBar)}" data-for="${id}">${[["bold", "<b>B</b>", tx.fmtB], ["italic", "<i>I</i>", tx.fmtI], ["insertUnorderedList", RT_UL, tx.fmtUl], ["insertOrderedList", RT_OL, tx.fmtOl], ["quote", RT_Q, tx.fmtQ]]
+      .map(([c, ic, l]) => `<button type="button" class="rtb" data-cmd="${c}" aria-label="${esc(l)}" title="${esc(l)}">${ic}</button>`).join("")}</div>`; };
   const RT_UL = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/><path d="M9 6h11M9 12h11M9 18h11"/></svg>`;
   const RT_OL = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M10 6h10M10 12h10M10 18h10"/><path d="M4 4v4M3 14h2l-2 3h2" stroke-width="1.6"/></svg>`;
   const RT_Q = `<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 7h4v4c0 3-1.5 5-4 6l-.6-1.2C8 15 8.6 13.8 8.7 12H7zm8 0h4v4c0 3-1.5 5-4 6l-.6-1.2c1.6-.8 2.2-2 2.3-3.8H15z"/></svg>`;
@@ -648,7 +649,7 @@
     };
     return blocks(root).join("\n").replace(/\n{3,}/g, "\n\n").replace(/\s+$/, "");
   }
-  const isNote = el => el && (el.tagName === "TEXTAREA" || (el.classList && el.classList.contains("rich")));
+  const isNote = el => el && !el.closest("#edit") && (el.tagName === "TEXTAREA" || (el.classList && el.classList.contains("rich")));
   const noteVal = el => el.tagName === "TEXTAREA" ? el.value : htmlToMd(el);
   // Before Day 1 with nothing read: one welcoming preview instead of empty charts.
   function renderEmpty() {
@@ -673,6 +674,7 @@
 /*@mine*/
 /*@cards*/
 /*@topics*/
+/*@edit*/
 /*@story*/
   let selDay = null, stripMove = "center";
   const edit = new Map(); // day → key of the reflection open in the writing box
