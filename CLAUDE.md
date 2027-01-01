@@ -66,6 +66,7 @@ PUBLIC_GOOGLE_CLIENT_ID=ours.apps.googleusercontent.com node tools/build.mjs fiv
 NODE_PATH=$(npm root -g) node tests/five-day-plan-voice.e2e.mjs desktop   # same build; also run with: mobile, background, cancel, away, cancel
 NODE_PATH=$(npm root -g) node tests/five-day-plan-mine.e2e.mjs              # same build: the personal journal
 NODE_PATH=$(npm root -g) node tests/five-day-plan-photo.e2e.mjs             # same build: a photo of a written page
+NODE_PATH=$(npm root -g) node tests/five-day-plan-gallery.e2e.mjs - phone      # same build: a reflection's photos, collage and full screen; also: phone-ar, desktop, desktop-ar, calm
 NODE_PATH=$(npm root -g) node tests/five-day-plan-cards.e2e.mjs - phone     # same build: the Journal as cards; also run with: phone-ar, desktop, look1-ar
 NODE_PATH=$(npm root -g) node tests/five-day-plan-edit.e2e.mjs - phone       # same build: editing every part of a reflection; also: phone-ar, desktop, desktop-ar
 NODE_PATH=$(npm root -g) node tests/five-day-plan-looks.e2e.mjs             # same build: the three looks
